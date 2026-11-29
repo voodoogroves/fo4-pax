@@ -2,13 +2,19 @@
 
 Personal project repo.
 
-## Scripts
+## Build and install
 
-Papyrus sources are in `papyrus/`. On the Steam Deck, with the Creation Kit installed:
+On the Steam Deck, with the game, Nuka-World, the handmade shotgun Creation Club content and the Creation Kit installed:
 
 ```
-build/compile.sh PAX:Hello PAX:BlockWatch
+build/build.sh
 build/install-mo2.sh
 ```
 
-The game's base sources and all compiled output stay in `~/Games/papyrus/`, outside git. `install-mo2.sh` fills the MO2 mod "PAX Script Spike"; nothing is written to the game folder.
+`build.sh` extracts what it needs, writes the eight models, `PAX.esp` and the script into `~/Games/pax-build/PAX`, outside git. `install-mo2.sh` copies that into the MO2 mod "PAX"; nothing is written to the game folder.
+
+| Folder | Holds |
+|---|---|
+| `build/` | The build, the plugin builder (`build_plugin.py`) and the script compiler |
+| `models/` | The model writer (`writeleg.py`), the placement and file code it uses, and mockups (`mockup_hat.py`) |
+| `papyrus/` | Script sources |

@@ -15,3 +15,5 @@
 *.zip
 *.png
 *.jpg
+
+__pycache__/
