@@ -1,0 +1,17 @@
+# Never commit game files, compiled scripts or built mods (Rhodes docs/decisions.md, 2026-11-24)
+*.pex
+*.pas.log
+*.esp
+*.esm
+*.esl
+*.ba2
+*.bgsm
+*.bgem
+*.nif
+*.dds
+*.wav
+*.xwm
+*.fuz
+*.zip
+*.png
+*.jpg
