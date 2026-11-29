@@ -1,6 +1,6 @@
 Scriptname PAX:TorsoVolley extends ActiveMagicEffect
 {The Scrappy torso's guns: when the wearer blocks, one shell is used and a fan of pellets goes off.
-Runs while the torso is worn: PAXTest1.esp puts it on an effect of the torso's enchantment.
+Runs while the torso is worn: PAX.esp puts it on an effect of the torso's enchantment.
 
 A script's shot does not spread, so each pellet is fired from its own invisible point, turned at
 random. Most script calls wait for a game frame, so the points are made beforehand and each pellet
@@ -27,7 +27,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	wearer = akTarget
-	gun = Game.GetFormFromFile(0x000008B2, "PAXTest1.esp") as Weapon
+	gun = Game.GetFormFromFile(0x000008B2, "PAX.esp") as Weapon
 	shell = Game.GetForm(0x0001F673) as Ammo   ; AmmoShotgunShell
 	; A script's Sound is the sound descriptor itself: WPNShotgunDoubleBarrelFirePlayer.
 	blast = Game.GetForm(0x0016D542) as Sound

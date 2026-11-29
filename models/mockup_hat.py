@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""Mock up the PAX training hat on a head. Standard library only.
+
+  python3 -I mockup_hat.py MESHES OUTDIR
+
+MESHES holds these, extracted with baunpack (paths start meshes/):
+  from "Fallout4 - Meshes.ba2": actors/character/characterassets/basemalehead.nif,
+  clothes/hats/mininghelmet.nif, props/vacuumtube01.nif, props/ms11powerrelaycoil.nif,
+  actors/eyebot/characterassets/eyebotdish.nif, props/bosreflexcapacitor/bosreflexcapacitor.nif,
+  actors/robot/parts/headprotectron.nif, actors/protectron/protectron.nif,
+  actors/character/characterassets/malebody.nif
+Writes hat_<letter>_<name>.png (six views each) hat_compare.png (A to C, then D to F),
+and hat_f2_chosen.png (--pick draws only that one). Coordinates: X to the wearer's right, Y forward,
+Z up, as the head model. Previews only: no game model is written. The pictures are derived from
+game files: keep them out of every repo. Shared scripts are only read.
+"""
+import argparse
+import math
+import os
+import runpy
+import struct
+import zlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+harness = runpy.run_path(os.path.join(HERE, "placeharness.py"))
+nifpreview, Nif, render, model, prism = (harness[n] for n in ("nifpreview", "Nif", "render", "model", "prism"))
+
+# Preview colours (nifpreview part numbers).
+RED, BLUE, GREEN, ORANGE, PURPLE, TEAL, YELLOW, PINK, BROWN, GREY = range(1, 11)
+HOOD = dict(scale=0.56, at=(0.0, 2.5, 2.0))   # the Protectron's shell: its middle on the head model
+# The shoulder notches: how far the shell keeps above the shoulders, and an arch cut into each
+# side (from this far out, its middle front to back, its bottom, half length and height).
+CLEAR = 2.0
+NOTCH = dict(x=6.0, y=-0.5, z=-12.0, long=7.5, high=7.0)
+HAT_AT = (0.0, 0.0, 6.0)          # the helmet model's shift onto the head model
+
+
+def part(colour, verts, tris):
+    return (colour, ({"verts": verts, "tris": tris, "weights": [], "bones": []}, tris))
+
+
+def turn(v, angles):
+    """Rotate about X, then Y, then Z (degrees)."""
+    v = list(v)
+    for axis, degrees in enumerate(angles):
+        c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+        a, b = (axis + 1) % 3, (axis + 2) % 3
+        v[a], v[b] = v[a] * c - v[b] * s, v[a] * s + v[b] * c
+    return v
+
+
+def placed(shapes, colour, at, size, angles=(0, 0, 0)):
+    """The shapes as one object: middle moved to `at`, largest side scaled to `size`."""
+    used = [s["verts"][i] for s in shapes for t in s["tris"] for i in t]
+    low = [min(v[k] for v in used) for k in range(3)]
+    high = [max(v[k] for v in used) for k in range(3)]
+    scale = size / max(h - l for h, l in zip(high, low))
+
+    def world(v):
+        local = turn([(v[k] - (low[k] + high[k]) / 2) * scale for k in range(3)], angles)
+        return tuple(local[k] + at[k] for k in range(3))
+    return [part(colour, [world(v) for v in s["verts"]], s["tris"]) for s in shapes]
+
+
+def wire(colour, points, radius=0.28, steps=24):
+    """A cable along a Bezier curve through the control points."""
+    def curve(t):
+        p = list(points)
+        while len(p) > 1:
+            p = [tuple(a[k] + (b[k] - a[k]) * t for k in range(3)) for a, b in zip(p, p[1:])]
+        return p[0]
+    out = []
+    for i in range(steps):
+        a, b = curve(i / steps), curve((i + 1) / steps)
+        q = prism(a, tuple(b[k] - a[k] for k in range(3)), radius, math.dist(a, b), 6)
+        out.append(part(colour, q["verts"], q["tris"]))
+    return out
+
+
+class Parts:
+    def __init__(self, meshes):
+        self.meshes = meshes
+
+    def static(self, path):
+        return model(self.meshes, path)
+
+    def skinned(self, path):
+        return list(Nif(os.path.join(self.meshes, path + ".nif")).shapes())
+
+    def head(self):
+        return [part(GREY, s["verts"], s["tris"]) for s in self.skinned("actors/character/characterassets/basemalehead")]
+
+    def helmet(self):
+        out = []
+        for n, s in enumerate(self.skinned("clothes/hats/mininghelmet")):
+            moved = [tuple(v[k] + HAT_AT[k] for k in range(3)) for v in s["verts"]]
+            for m, tris in enumerate(nifpreview["loose_parts"](s)):
+                out.append(part(YELLOW if m == 0 else BROWN, moved, tris))
+        # The lamp's lens, lit.
+        lens = prism((0.0, 8.3, 8.2), (0.0, 1.0, 0.25), 1.7, 1.4, 12)
+        return out + [part(RED, lens["verts"], lens["tris"])]
+
+    def innards(self, at, size):
+        """The Protectron head's insides, without its flat effect cards. The model lies in bone
+        space (X up, Y forward, Z across), so it is stood up first."""
+        out = []
+        for s in self.skinned("actors/robot/parts/headprotectron"):
+            if s["name"].startswith("LightPlane"):
+                continue
+            tris = [t for group in nifpreview["loose_parts"](s) if len(group) > 4 for t in group]
+            out.append(dict(s, tris=tris, verts=[(-v[2], v[1], v[0]) for v in s["verts"]]))
+        return placed(out, PINK, at, size)
+
+    def shoulders(self):
+        s = self.skinned("actors/character/characterassets/malebody")
+        return [part(GREY, q["verts"], [t for t in q["tris"]
+                     if all(q["verts"][i][2] > -26 and abs(q["verts"][i][0]) < 20 for i in t)]) for q in s]
+
+    def hood(self, window):
+        """The Protectron head's shell shrunk over the whole head; `window` keeps its glass."""
+        s = next(s for s in self.skinned("actors/protectron/protectron") if s["name"] == "ProtectronHead")
+        groups = nifpreview["loose_parts"](s)          # largest first: shell, glass, neck block, trim
+        used = [s["verts"][i] for t in groups[0] + groups[1] for i in t]
+        middle = [(min(v[k] for v in used) + max(v[k] for v in used)) / 2 for k in range(3)]
+        verts = [tuple((v[k] - middle[k]) * HOOD["scale"] + HOOD["at"][k] for k in range(3)) for v in s["verts"]]
+        body = [v for q in self.skinned("actors/character/characterassets/malebody") for v in q["verts"]
+                if v[2] > -26]
+        under = {}                                    # the shoulders' height over a coarse grid
+        for x, y, z in body:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    cell = (round(x) + dx, round(y) + dy)
+                    under[cell] = max(z, under.get(cell, z))
+
+        def keep(c):
+            if c[2] < under.get((round(c[0]), round(c[1])), -math.inf) + CLEAR:
+                return False
+            n = NOTCH
+            return not (abs(c[0]) > n["x"] and ((c[1] - n["y"]) / n["long"]) ** 2
+                        + (max(c[2] - n["z"], 0.0) / n["high"]) ** 2 < 1)
+
+        def cut(tris):
+            """Split into small triangles, so a cut edge is smooth, and drop those in the way."""
+            points, tris = list(verts), list(tris)
+            for _ in range(3):
+                mids, split = {}, []
+
+                def mid(a, b):
+                    key = (min(a, b), max(a, b))
+                    if key not in mids:
+                        mids[key] = len(points)
+                        points.append(tuple((points[a][k] + points[b][k]) / 2 for k in range(3)))
+                    return mids[key]
+                for a, b, c in tris:
+                    ab, bc, ca = mid(a, b), mid(b, c), mid(c, a)
+                    split += [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]
+                tris = split
+            return points, [t for t in tris if keep([sum(points[i][k] for i in t) / 3 for k in range(3)])]
+        out = [part(YELLOW, *cut(groups[0]))]
+        return out + ([part(TEAL, *cut(groups[1]))] if window else [])
+
+    def tube(self, at, size, angles):
+        return placed(self.static("props/vacuumtube01"), TEAL, at, size, angles)
+
+    def coil(self, at, size, angles):
+        return placed(self.static("props/ms11powerrelaycoil"), ORANGE, at, size, angles)
+
+    def dish(self, at, size, angles):
+        return placed(self.skinned("actors/eyebot/characterassets/eyebotdish"), BLUE, at, size, angles)
+
+    def capacitor(self, at, size, angles):
+        return placed(self.static("props/bosreflexcapacitor/bosreflexcapacitor"), PURPLE, at, size, angles)
+
+
+def junk(p):
+    """A: base game only."""
+    out = p.helmet()
+    for side in (-1, 1):
+        out += p.coil((side * 8.0, -1.0, 8.0), 6.5, (0, 0, side * 90))
+        out += p.tube((side * 4.4, 1.0, 15.8), 7.5, (0, side * 24, 0))
+        out += wire(RED, ((side * 9.0, -1, 9.5), (side * 12, -3, 17), (side * 6, 0, 22), (side * 5.9, 1, 19.5)))
+        out += wire(GREEN, ((side * 8.0, -3, 7.0), (side * 9, -12, 5), (side * 3, -12, 8), (side * 1.5, -9, 9)))
+    out += p.tube((0.0, -3.0, 17.2), 9.0, (12, 0, 0))
+    out += wire(BROWN, ((0, -6.5, 12.0), (0, -9, 15), (0, -9.5, 18)), 0.45)
+    out += p.dish((0.0, -10.5, 20.0), 9.0, (115, 0, 0))
+    out += p.capacitor((0.0, -9.5, 9.0), 6.0, (-18, 0, 0))
+    return out
+
+
+def caged(p):
+    """B: the Protectron's insides worn on top, in a cage of bars."""
+    out = p.helmet() + p.innards((0.0, -1.0, 19.5), 15.0)
+    for side in (-1, 1):
+        out += p.coil((side * 8.0, -1.0, 8.0), 6.5, (0, 0, side * 90))
+        out += wire(RED, ((side * 9.0, -1, 9.5), (side * 12, 0, 17), (side * 7, 2, 18), (side * 3, 1, 17)))
+        out += wire(GREEN, ((side * 8.0, -3, 7.0), (side * 11, -11, 9), (side * 5, -10, 17), (side * 2, -5, 15)))
+    # Two bent bars as a cage, where a glass dome could go.
+    out += wire(BROWN, ((0, 8.0, 11.5), (0, 11.0, 36), (0, -13.0, 36), (0, -9.5, 10.5)), 0.35)
+    out += wire(BROWN, ((-7.2, -1, 11.0), (-11.5, -1, 36), (11.5, -1, 36), (7.2, -1, 11.0)), 0.35)
+    return out
+
+
+def both(p):
+    """C: the insides open to the air, with tubes and the dish."""
+    out = p.helmet() + p.innards((0.0, 0.0, 19.0), 14.0)
+    for side in (-1, 1):
+        out += p.coil((side * 8.0, -1.0, 8.0), 6.5, (0, 0, side * 90))
+        out += p.tube((side * 7.8, -3.0, 15.0), 7.5, (8, side * 34, 0))
+        out += wire(RED, ((side * 9.5, -3.5, 18.0), (side * 11, 0, 27), (side * 5, 1, 25), (side * 2.5, 0, 20)))
+        out += wire(GREEN, ((side * 8.0, -3, 7.0), (side * 9, -12, 5), (side * 3, -12, 9), (side * 2, -7, 13)))
+    out += wire(BROWN, ((0, -7.0, 12.0), (0, -12, 15), (0, -12, 20)), 0.45)
+    out += p.dish((0.0, -12.5, 23.0), 9.0, (115, 0, 0))
+    return out
+
+
+def hood_closed(p):
+    """D: the whole shell as a hood, window in."""
+    return p.shoulders() + p.hood(True)
+
+
+def hood_open(p):
+    """E: window out, so the face shows, the insides strutted over the back of the open crown."""
+    out = p.shoulders() + p.hood(False) + p.innards((0.0, -3.5, 16.0), 10.0)
+    for side in (-1, 1):
+        out += wire(BROWN, ((side * 7.0, -2.0, 11.5), (side * 3.0, -3.5, 14.0)), 0.5, 1)
+        out += p.coil((side * 10.6, 1.0, 3.0), 6.5, (0, 0, side * 90))
+        out += p.tube((side * 7.4, 1.0, 14.0), 7.5, (0, side * 28, 0))
+        out += wire(RED, ((side * 11.5, 1, 5), (side * 15, 1, 15), (side * 12, 1, 21), (side * 9.0, 1, 17.0)))
+        out += wire(GREEN, ((side * 10.0, -2, 1), (side * 13, -12, 6), (side * 5, -11, 17), (side * 2, -5, 15)))
+    return out
+
+
+def hood_dressed(p):
+    """F: the closed hood with the junk on the outside and the insides carried behind."""
+    out = p.shoulders() + p.hood(True) + p.innards((0.0, -9.5, 11.0), 10.0)
+    for side in (-1, 1):
+        out += p.coil((side * 10.6, 1.0, 3.0), 6.5, (0, 0, side * 90))
+        out += p.tube((side * 8.8, 0.0, 13.0), 7.5, (0, side * 32, 0))
+        out += wire(RED, ((side * 11.5, 1, 5), (side * 16, 0, 14), (side * 14, 0, 20), (side * 10.6, 0, 16.0)))
+        out += wire(GREEN, ((side * 10.0, -2, 1), (side * 13, -11, 2), (side * 6, -13, 6), (side * 2, -10, 8)))
+    return out
+
+
+def chosen(p, window=True):
+    """F2, the pick: closed hood, the insides on top over the back of the glass, one light."""
+    out = p.shoulders() + p.hood(window) + p.innards((0.0, -1.5, 17.2), 9.0)
+    # The light on a short stalk, standing on the insides.
+    out += wire(BROWN, ((0.0, -0.5, 20.2), (0.0, 1.0, 23.2)), 0.4, 1)
+    for z, radius, height in ((23.0, 0.9, 0.6), (23.6, 1.6, 1.4), (25.0, 1.1, 0.7)):
+        q = prism((0.0, 1.1, z), (0.0, 0.0, 1.0), radius, height, 12)
+        out.append(part(RED, q["verts"], q["tris"]))
+    for side in (-1, 1):
+        out += p.coil((side * 10.6, 1.0, 3.0), 6.5, (0, 0, side * 90))
+        out += p.tube((side * 8.8, 0.0, 13.0), 7.5, (0, side * 32, 0))
+        out += wire(RED, ((side * 11.5, 1, 5), (side * 16, 0, 14), (side * 14, 0, 20), (side * 10.6, 0, 16.0)))
+        out += wire(GREEN, ((side * 7.5, -0.5, 10.5), (side * 8, -3, 18), (side * 5, -2.5, 20), (side * 2.0, -1.5, 18)))
+    return out
+
+
+def pixels(path):
+    """The unfiltered image data of a picture render() wrote, and its header chunk."""
+    data = open(path, "rb").read()
+    at, packed, header = 8, b"", b""
+    while at < len(data):
+        n, tag = struct.unpack_from(">I4s", data, at)
+        if tag == b"IHDR":
+            header = data[at + 8:at + 8 + n]
+        if tag == b"IDAT":
+            packed += data[at + 8:at + 8 + n]
+        at += n + 12
+    return header, zlib.decompress(packed)
+
+
+def save(path, header, rows):
+    def chunk(tag, body):
+        return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body))
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(bytes(rows), 9))
+                + chunk(b"IEND", b""))
+
+
+def glassy(p, path, solid=0.3):
+    """The pick with see-through glass, faked: the pictures with and without it, mixed."""
+    render(p.head() + chosen(p, True), 500, path)
+    header, with_glass = pixels(path)
+    render(p.head() + chosen(p, False), 500, path)
+    without = pixels(path)[1]
+    save(path, header, bytes(a if a == b else round(a * solid + b * (1 - solid))
+                             for a, b in zip(with_glass, without)))
+
+
+def sheet(paths, out, tile=500):
+    """The last view of each picture, three across, in order."""
+    tiles = []
+    for path in paths:
+        data = open(path, "rb").read()
+        at, packed = 8, b""
+        while at < len(data):
+            n, tag = struct.unpack_from(">I4s", data, at)
+            if tag == b"IDAT":
+                packed += data[at + 8:at + 8 + n]
+            at += n + 12
+        raw, stride = zlib.decompress(packed), tile * 9 + 1
+        tiles.append([raw[y * stride + 1 + tile * 6:(y + 1) * stride] for y in range(tile, tile * 2)])
+    across = 3
+    tiles += [[b"\xf5" * (tile * 3)] * tile] * (-len(tiles) % across)
+    rows = bytearray()
+    for r in range(0, len(tiles), across):
+        for y in range(tile):
+            rows += b"\x00" + b"\x80\x80\x80".join(t[y] for t in tiles[r:r + across])
+
+    def chunk(tag, body):
+        return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body))
+    width, height = tile * across + across - 1, tile * (len(tiles) // across)
+    with open(out, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(bytes(rows), 9)) + chunk(b"IEND", b""))
+
+
+VARIANTS = (("a", "junk", junk), ("b", "protectron_caged", caged), ("c", "protectron_everything", both),
+            ("d", "hood_window", hood_closed), ("e", "hood_open", hood_open),
+            ("f", "hood_dressed", hood_dressed))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("meshes")
+    ap.add_argument("outdir")
+    ap.add_argument("--pick", action="store_true", help="draw only the chosen design")
+    args = ap.parse_args()
+    meshes = args.meshes
+    if os.path.isdir(os.path.join(meshes, "meshes")):
+        meshes = os.path.join(meshes, "meshes")
+    p = Parts(meshes)
+    os.makedirs(args.outdir, exist_ok=True)
+    drawn = []
+    for letter, name, make in () if args.pick else VARIANTS:
+        path = os.path.join(args.outdir, "hat_%s_%s.png" % (letter, name))
+        render(p.head() + make(p), 500, path)
+        drawn.append(path)
+        print("drawn", path)
+    if not args.pick:
+        sheet(drawn, os.path.join(args.outdir, "hat_compare.png"))
+    path = os.path.join(args.outdir, "hat_f2_chosen.png")
+    glassy(p, path)
+    print("drawn", path)
+
+
+if __name__ == "__main__":
+    main()
