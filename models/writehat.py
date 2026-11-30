@@ -15,7 +15,8 @@ of the skull), pushed out a little, keeping their weights so it bends with the n
 The bolt-ons are base game props, placed as mockup_hat.py's "lopsided" set, each with shapes of its own
 and its own textures. Round 1: the coil over one ear and the capacitor on the other. Round 2: two
 vacuum tubes on the crown, glass and all. Round 3: the Protectron head's insides, upright on
-the centre line. Round 4: the sign on the back. The output is derived from game files: keep
+the centre line. Round 4: the sign on the back. Round 5:
+the light on its stalk, glowing red, and wires in the hose's rubber. The output is derived from game files: keep
 it out of every repo.
 """
 import argparse
@@ -133,6 +134,8 @@ SIGN = "setdressing/signage/signbiohazard02"
 SIGN_WIDE, SIGN_BOTTOM, BOLT_IN, BOLT_RADIUS = 11.0, 3.5, 0.45, 0.35
 CUTS = 3                            # times each triangle is cut in four, so the board can bend
 SUNK = 0.15                         # how far the board's rear edge reaches into the helmet
+CABLE_AT = (15.0, 3.0, 0.0)         # a spot on the helmet's rubber hose: the wires' texture
+GLOW, GLOW_STRENGTH = (1.0, 0.08, 0.04), 2.0      # the bulb's colour and brightness
 
 
 def packed(c):
@@ -217,15 +220,14 @@ def sign(meshes, rear):
     return group, spots
 
 
-def bolts(spots, helmet, points, raws):
-    """Bolt heads at the spots, in the helmet's own metal: its shader, each textured from the
-    helmet vertex nearest to it."""
+def metal(solids, spot, helmet, points, raws):
+    """Plain solids in the helmet's own material: its shader, all textured from the helmet vertex
+    nearest to `spot`."""
     group = {"points": [], "body": bytearray(), "faces": [], "nif": helmet[0], "shader": helmet[1],
              "alpha": -1}
-    for spot in spots:
-        solid = harness["prism"](spot, (0.0, -1.0, 0.0), BOLT_RADIUS, 0.5, 6)
-        near = min(range(len(points)), key=lambda i: math.dist(points[i], spot))
-        anchor = struct.unpack_from("<2e", raws[near], 8)
+    near = min(range(len(points)), key=lambda i: math.dist(points[i], spot))
+    anchor = struct.unpack_from("<2e", raws[near], 8)
+    for solid in solids:
         # flat_faced spreads the texture round the part's own coordinates: centre them first.
         mid = tuple(sum(v[k] for v in solid["verts"]) / len(solid["verts"]) for k in range(3))
         shifted = {"verts": [(v[0] - mid[0] + 14, v[1] - mid[1], v[2] - mid[2]) for v in solid["verts"]],
@@ -233,14 +235,31 @@ def bolts(spots, helmet, points, raws):
         vertices, tris = claw["flat_faced"](shifted, None, anchor)
         base = len(group["points"])
         for at, uv, normal, tangent, bit in vertices:
-            point = (at[0] + mid[0] - 14, at[1] + mid[1], at[2] + mid[2])
-            group["points"].append(point)
-            group["body"] += (struct.pack("<3e", *point) + struct.pack("<e", bit[0]) + uv
-                              + bytes([packed(c) for c in normal]) + bytes((packed(bit[1]),))
-                              + bytes([packed(c) for c in tangent]) + bytes((packed(bit[2]),))
-                              + struct.pack("<4e4B", 1, 0, 0, 0, 0, 0, 0, 0))
+            add(group, (at[0] + mid[0] - 14, at[1] + mid[1], at[2] + mid[2]), uv, normal, tangent, bit)
         group["faces"] += [tuple(base + i for i in t) for t in tris]
     return group
+
+
+def add(group, point, uv, normal, tangent, bit):
+    group["points"].append(point)
+    group["body"] += (struct.pack("<3e", *point) + struct.pack("<e", bit[0]) + uv
+                      + bytes([packed(c) for c in normal]) + bytes((packed(bit[1]),))
+                      + bytes([packed(c) for c in tangent]) + bytes((packed(bit[2]),))
+                      + struct.pack("<4e4B", 1, 0, 0, 0, 0, 0, 0, 0))
+
+
+def glow_shader(name):
+    """An effect shader that ignores the lighting: one solid colour, so the bulb looks lit. `name`
+    is the string number of an empty name."""
+    def sized(text):
+        return struct.pack("<I", len(text)) + text
+    # Skinned and depth tested; depth written.
+    return (struct.pack("<iIiII4f", name, 0, -1, 0x80000002, 0x00000001, 0, 0, 1, 1)
+            + sized(b"textures\\Effects\\ColorWhiteUtility.dds") + bytes((3, 255, 0, 0))
+            + struct.pack("<4f4f2f", 1, 1, 1, 1, *GLOW, 1.0, GLOW_STRENGTH, 100.0)
+            + sized(b"") * 4 + struct.pack("<f", 1.0))
+
+
 
 
 def first(nif, kind):
@@ -402,13 +421,25 @@ def main():
     _, _, p = base.av_object(like)
     count = struct.unpack_from("<H", base.d, p + 40)[0]
     moved_raws = [blocks[like][NODE_HEAD + 46 + 32 * v:NODE_HEAD + 78 + 32 * v] for v in range(count)]
-    metal = (base, struct.unpack_from("<i", base.d, p + 20)[0])
-    placed += [board, bolts(spots, metal, [struct.unpack_from("<3e", r) for r in moved_raws], moved_raws)]
+    helmet = (base, struct.unpack_from("<i", base.d, p + 20)[0])
+    where = [struct.unpack_from("<3e", r) for r in moved_raws]
+    heads = [harness["prism"](spot, (0.0, -1.0, 0.0), BOLT_RADIUS, 0.5, 6) for spot in spots]
+    # The mockup's stalk (two pieces), its bulb and the wires.
+    wires = [piece[1][0] for piece in mock["wiring"]()]
+    bulb = wires.pop(2)
+    if len(bulb["verts"]) > 60:
+        raise SystemExit("FAIL: the mockup's third piece is not the bulb")
+    lamp = {"points": [], "body": bytearray(), "faces": list(bulb["tris"]), "raw": glow_shader(string("")),
+            "alpha": -1, "nif": None}
+    for v in bulb["verts"]:
+        add(lamp, v, struct.pack("<2e", 0.5, 0.5), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
+    placed += [board, metal(heads, spots[0], helmet, where, moved_raws),
+               metal(wires, CABLE_AT, helmet, where, moved_raws), lamp]
     for number, group in enumerate(placed):
         points, body, nif = group["points"], bytes(group["body"]), group["nif"]
         faces = b"".join(struct.pack("<3H", *t) for t in group["faces"])
-        kind = nif.blocks[group["shader"]][0]
-        shader = block_of(nif, group["shader"])
+        kind = "BSEffectShaderProperty" if "raw" in group else nif.blocks[group["shader"]][0]
+        shader = bytearray(group["raw"]) if "raw" in group else block_of(nif, group["shader"])
         # Where each kind of shader keeps its string references and flag words.
         if kind == "BSLightingShaderProperty":
             names_at, flags_at = (4, ROOT_MATERIAL), 16
@@ -422,6 +453,8 @@ def main():
         else:
             raise SystemExit("FAIL: a shader of kind " + kind)
         said = []
+        if "raw" in group:                  # our own shader: its name is already ours
+            names_at, said = (), []
         for offset in names_at:             # every string reference must point into our table
             old = struct.unpack_from("<i", shader, offset)[0]
             struct.pack_into("<i", shader, offset, -1 if old < 0 else string(nif.string(old)))
