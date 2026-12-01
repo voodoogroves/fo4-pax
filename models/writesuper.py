@@ -45,6 +45,7 @@ CHOP_MARGIN = 0.5                    # arm triangles this close under the helmet
 GRIND_AT = "inner"                   # where the helmet is ground off: "inner" the pauldron's end by the head, "x" its outer end,
                                      # "z" its lower end, None not at all
 GRIND = 0.0                          # the helmet is cut this far past the pauldron's end
+DISC = (18.0, 6.0, 126.0)            # the pauldron's bolted disc by the neck, which stays
 SHOULDER = "R_Pauldron"              # the bone the helmet rides: it moves with the shoulder pad
 N = 32                               # angular steps when measuring the arm's outline
 
@@ -157,6 +158,9 @@ def main():
         helmet(meshes, skeleton, arm_shapes, add, info=info)
         wrap(meshes, skeleton, arm_shapes, add)
         cut = covered(arm_shapes[0], info)
+        loose = shards(arm_shapes[0], cut)
+        print("%d more shoulder triangles are loose pieces the chop left; the disc stays" % len(loose))
+        cut |= loose
         shape_at = names.index("BSSubIndexTriShape")
         vertex_bytes = struct.unpack_from("<I", blocks[shape_at], NODE_HEAD + 42)[0] - 6 * len(arm_shapes[0]["tris"])
         chopped = chop(blocks, names, arm_shapes[0], cut)
@@ -333,6 +337,34 @@ def covered(shape, info, margin=CHOP_MARGIN):
         if low is not None and height(c) > low - margin:
             out.add(n)
     return out
+
+
+def shards(shape, cut, near=8.0):
+    """Pieces of the pauldron left loose by the chop: whole connected groups of the shoulder pad that are
+    not the bolted disc. Thin torn sheets read badly, so they go too."""
+    parent = {}
+
+    def find(a):
+        while parent.setdefault(a, a) != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    left = [n for n in range(len(shape["tris"])) if n not in cut]
+    for n in left:
+        t = shape["tris"][n]
+        for v in t[1:]:
+            parent[find(v)] = find(t[0])
+    groups = {}
+    for n in left:
+        groups.setdefault(find(shape["tris"][n][0]), []).append(n)
+    gone = set()
+    for group in groups.values():
+        if place["dominant"](shape, shape["tris"][group[0]][0]) != SHOULDER:
+            continue
+        centre = [sum(shape["verts"][i][k] for n in group for i in shape["tris"][n]) / (3 * len(group)) for k in range(3)]
+        if math.dist(centre, DISC) > near:
+            gone.update(group)
+    return gone
 
 
 def chop(blocks, names, shape, remove):
