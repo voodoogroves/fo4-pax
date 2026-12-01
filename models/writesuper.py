@@ -42,7 +42,7 @@ GREENS = {"materials\\actors\\powerarmor\\t45arm01.bgsm": "materials\\PAX\\PA_T4
           "materials\\actors\\powerarmor\\t45leg01.bgsm": "materials\\PAX\\PA_T45_SuperLeg.bgsm"}
 SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape block
 HELMET = "actors/supermutant/characterassets/smhat2.nif"
-N = 32                               # angular steps when measuring an outline
+N = 48                               # angular steps when measuring an outline
 SINK = 3.0                           # how far the helmet is slid into the shoulder (the mockup had 0.5)
 CHOP_MARGIN = 0.5                    # arm triangles this close under the helmet's inner surface go too
 GRIND_AT = "inner"                   # where the helmet is ground off: "inner" the pauldron's end by the head, "x" its outer end,
@@ -524,11 +524,11 @@ def plug(arm, arm_shapes, info, add):
 
 # ---- The legs ----
 
-CAGE_LOW, CAGE_HIGH, CAGE_TORN = 22.0, 39.5, 5.0     # the chain-link band's heights, and how far its top is torn down
+CAGE_LOW, CAGE_HIGH, CAGE_TORN = 22.0, 39.5, 2.5     # the chain-link band's heights, and how far its top is torn down
 CHAIN_SOURCE, CHAIN_SHAPE = leg["CHAIN_SOURCE"], leg["CHAIN_SHAPE"]
 COLUMNS, ROWS, DENSITY = leg["COLUMNS"], leg["ROWS"], leg["DENSITY"]
-KNEE_SCALE = 1.2                     # the Cage Helmet, as a knee guard
-KNEE_OUT = 0.55                      # how much of its depth stands out in front of the knee
+KNEE_SCALE = 1.0                     # the Cage Helmet, as a knee guard
+KNEE_OUT = 0.15                      # how much of its depth stands out in front of the knee
 
 
 def leg_points(shape):
@@ -602,7 +602,7 @@ def chain_band(meshes, skeleton, bone, points, add):
         row = []
         for k in range(COLUMNS + 1):          # the last column repeats the first, for the texture seam
             angle = 2 * math.pi * (k % COLUMNS) / COLUMNS
-            torn = CAGE_HIGH - CAGE_TORN * abs(math.sin((k % COLUMNS) * 1.7) * math.cos((k % COLUMNS) * 0.45))
+            torn = CAGE_HIGH - CAGE_TORN * (0.5 + 0.5 * math.sin((k % COLUMNS) * 2 * math.pi * 3 / COLUMNS))     # three gentle tears
             z = CAGE_LOW + (torn - CAGE_LOW) * i / (ROWS - 1)
             r = reach(z, angle)
             row.append((middle[0] + r * math.cos(angle), middle[1] + r * math.sin(angle), z))
@@ -660,7 +660,7 @@ def bone_outline(points, x):
     return cy, cz, r
 
 
-def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, pa_length, add, label, grow=0.8):
+def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, pa_length, add, label, grow=1.5):
     """Wear part of a super mutant model on a power armor bone: the part's triangles `pick` chooses, fitted
     bone to bone (stretched to the bone's length and girth, then pushed out of the armor), in the model's own
     cloth. `points` are the armor's surface in that bone's coordinates; `span` keeps only that part of the
@@ -695,12 +695,15 @@ def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, 
     def fit(v):
         x, y, z = place["to_bone"](sm[sm_bone], v)
         x *= kx
-        cy, cz, r = bone_outline(points, min(max(x, 0.0), pa_length))
+        at = min(max(x, 2.0), pa_length - 2.0)
+        cy, cz, r = bone_outline(points, at)
         y, z = cy + kr * y, cz + kr * z
         d = math.hypot(y - cy, z - cz)
         f = (math.atan2(z - cz, y - cy) % (2 * math.pi)) / (2 * math.pi) * N
         i = int(f) % N
-        need = max(r[i - 1], r[i], r[(i + 1) % N]) + grow
+        # The largest the armor reaches in this direction, a little around it and a little above and below.
+        need = max(max(rows[(i + k) % N] for k in range(-2, 3)) for rows in (r, bone_outline(points, at - 2.0)[2],
+                                                                           bone_outline(points, at + 2.0)[2])) + grow
         if d < need:                              # never inside the armor
             y, z = cy + (y - cy) * need / max(d, 1e-6), cz + (z - cz) * need / max(d, 1e-6)
         return (x, y, z)
