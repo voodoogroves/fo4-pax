@@ -44,7 +44,8 @@ for pair in torso:ScrappyTorso helmet:ScrappyHelmet left:ScrappyLeftLeg right:Sc
 done
 )
 
-# The Super T45: the green look, then the left arm (the T-45 arm with the super mutant gauntlet shield).
+# The Super T45: the green look, the left arm (the T-45 arm with the super mutant gauntlet shield)
+# and the right arm (bladed helmet on the shoulder, cloth wrap).
 python3 -I "$REPO/models/makegreen.py" "$MESHES" "$MOD"
 mkdir -p "$OUT/super"
 rm -f "$OUT/super/shield.nif"
@@ -52,6 +53,8 @@ python3 -I "$REPO/models/placeshield.py" "$MESHES/meshes" "$OUT/super" --slide 0
 	--arm pa_t45_larm.nif --mounts --no-render --write "$OUT/super/shield.nif" > "$OUT/SuperLeftArm.log"
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45LeftArm.nif" "$OUT/super/shield.nif"
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45LeftArm_1st.nif" --first
+python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45RightArm.nif" --piece right
+python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45RightArm_1st.nif" --piece right --first
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 "$REPO/build/compile.sh" PAX:TorsoVolley

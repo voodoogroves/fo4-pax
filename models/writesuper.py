@@ -1,33 +1,47 @@
 #!/usr/bin/env python3
-"""Merge a placed shield into the base game's T-45 left arm: the Super T45 left arm. Standard library.
+"""Merge parts into the base game's T-45 arms: the Super T45 arms. Standard library.
 
-  python3 -I writesuper.py MESHES OUT.nif SHIELD.nif
-  python3 -I writesuper.py MESHES OUT_1st.nif --first       (the first-person arm: green, no shield)
+  python3 -I writesuper.py MESHES OUT.nif SHIELD.nif          the left arm: the placed gauntlet shield
+  python3 -I writesuper.py MESHES OUT.nif --piece right       the right arm: bladed helmet and wrist wrap
+  python3 -I writesuper.py MESHES OUT_1st.nif --first [--piece right]    the first-person arm: green only
 
-MESHES is the extracted game meshes (it holds actors/powerarmor/characterassets/mods/pa_t45_larm.nif).
-SHIELD.nif is what `placeshield.py --mounts --write` makes for this arm (the super mutant Heavy
-Gauntlet's plate, two mount blocks, all weighted to LArm_ForeArm1 in that bone's coordinates).
-The vanilla arm's blocks are kept byte for byte; the shield's shape, skin, bone data, shader and
-textures are appended after them and the root node gains one child, as writeleg.py does for junk.
-The output is derived from game files: keep it out of every repo.
+MESHES is the extracted game meshes (it holds actors/powerarmor/characterassets/ and
+actors/supermutant/characterassets/). SHIELD.nif is what `placeshield.py --mounts --write` makes
+for the T-45 left arm (the super mutant Heavy Gauntlet's plate, two mount blocks, all weighted to
+LArm_ForeArm1 in that bone's coordinates). The right arm's two parts are placed as the mockup
+(`mock_t45.py`, owner's pick of 2026-12-01) has them: the Super Mutant Bladed Helmet on the shoulder,
+leaning outward so its blade runs along the upper arm, and a ragged cloth wrap near the wrist.
+The vanilla arm's blocks are kept byte for byte; new blocks are added after them and the root node
+gains their children, as writeleg.py does for junk. The arm's material name becomes our green one
+(makegreen.py). The output is derived from game files: keep it out of every repo.
 """
 import argparse
+import math
 import os
+import random
 import runpy
 import struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 claw = runpy.run_path(os.path.join(HERE, "writeclaw.py"))
 shield = runpy.run_path(os.path.join(HERE, "writeshield.py"))
+leg = runpy.run_path(os.path.join(HERE, "writeleg.py"))
+place = runpy.run_path(os.path.join(HERE, "placeshield.py"))
 Nif, NODES, ints, block_of = claw["Nif"], claw["NODES"], claw["ints"], claw["block_of"]
-NODE_HEAD, ROOT_MATERIAL = claw["NODE_HEAD"], claw["ROOT_MATERIAL"]
-header_parts = shield["header_parts"]
-ARM = "actors/powerarmor/characterassets/mods/pa_t45_larm.nif"
-ARM_FIRST = "actors/powerarmor/characterassets/mods/pa_t45_larm_1st.nif"
-BONE = "LArm_ForeArm1"
+NODE_HEAD, ROOT_MATERIAL, SKINNED_FLAG = claw["NODE_HEAD"], claw["ROOT_MATERIAL"], claw["SKINNED_FLAG"]
+shape_data, carried, sphere = claw["shape_data"], claw["carried"], claw["sphere"]
+SKINNED = claw["SKINNED_LAYOUT"]
+header_parts, shape_block = shield["header_parts"], leg["shape_block"]
+VERTEX_COLOURS = leg["VERTEX_COLOURS"]
+MODS = "actors/powerarmor/characterassets/mods/"
+ARMS = {"left": "pa_t45_larm", "right": "pa_t45_rarm"}
+LEFT_FOREARM = "LArm_ForeArm1"
 MATERIAL = "materials\\actors\\PowerArmor\\T45arm01.BGSM"     # the arm's own look, swapped for ours
 GREEN = "materials\\PAX\\PA_T45_Super.bgsm"                      # from makegreen.py
-SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in the shield's shape block
+SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape block
+HELMET, RAGS = "actors/supermutant/characterassets/smhat2.nif", "actors/supermutant/characterassets/smrags2_arms.nif"
+SHOULDER = "R_Pauldron"              # the bone the helmet rides: it moves with the shoulder pad
+N = 32                               # angular steps when measuring the arm's outline
 
 
 def main():
@@ -35,19 +49,16 @@ def main():
     ap.add_argument("meshes")
     ap.add_argument("out")
     ap.add_argument("shield", nargs="?")
+    ap.add_argument("--piece", choices=("left", "right"), default="left")
     ap.add_argument("--first", action="store_true", help="the first-person arm: only the green look")
     args = ap.parse_args()
     meshes = args.meshes
     if os.path.isdir(os.path.join(meshes, "meshes")):
         meshes = os.path.join(meshes, "meshes")
-    if bool(args.shield) == args.first:
-        raise SystemExit("give a shield model, or --first")
-    arm = Nif(os.path.join(meshes, ARM_FIRST if args.first else ARM))
-    donor = Nif(args.shield) if args.shield else None
-    kinds = [b[0] for b in donor.blocks] if donor else []
-    if donor and kinds[2:] != ["BSSubIndexTriShape", "BSSkin::Instance", "BSSkin::BoneData",
-                     "BSLightingShaderProperty", "BSShaderTextureSet"]:
-        raise SystemExit("FAIL: unexpected blocks in the shield model: %s" % kinds)
+    if not args.first and bool(args.shield) == (args.piece == "right"):
+        raise SystemExit("give a shield model (left) or --piece right, or --first")
+    arm = Nif(os.path.join(meshes, MODS + ARMS[args.piece] + ("_1st" if args.first else "") + ".nif"))
+    donor = Nif(args.shield) if args.shield and not args.first else None
     blocks = [bytes(block_of(arm, i)) for i in range(len(arm.blocks))]
     names = [b[0] for b in arm.blocks]
     strings = list(arm.strings)
@@ -56,37 +67,96 @@ def main():
         raise SystemExit("FAIL: the arm's material name is not as expected: %s" % strings)
     strings[same[0]] = GREEN                      # only the name moves; no block changes
     kept = len(blocks)
-    bone = next((i for i in range(kept) if names[i] in NODES and arm.av_object(i)[0] == BONE), None)
+    node_of = {arm.av_object(i)[0]: i for i in range(kept) if names[i] in NODES}
+    children, expected, added = [], [], []
 
     def string(s):
         if s not in strings:
             strings.append(s)
         return strings.index(s)
 
-    first = len(blocks)
-    expected = []
-    if donor:
-        shape, skin, data, shader, textures = (bytearray(block_of(donor, i)) for i in range(2, 7))
+    if donor:                                      # the left arm's shield, as written by placeshield
+        kinds = [b[0] for b in donor.blocks]
+        if kinds[2:] != ["BSSubIndexTriShape", "BSSkin::Instance", "BSSkin::BoneData",
+                         "BSLightingShaderProperty", "BSShaderTextureSet"]:
+            raise SystemExit("FAIL: unexpected blocks in the shield model: %s" % kinds)
+        first = len(blocks)
+        shape, _, data, shader, textures = (bytearray(block_of(donor, i)) for i in range(2, 7))
         struct.pack_into("<i", shape, 0, string("PAXSuperShield:0"))
         struct.pack_into("<3i", shape, SHAPE_REFS, first + 1, first + 3, -1)
-        skin = ints(0, first + 2) + struct.pack("<I", 1) + ints(bone) + struct.pack("<I", 0)
+        skin = ints(0, first + 2) + struct.pack("<I", 1) + ints(node_of[LEFT_FOREARM]) + struct.pack("<I", 0)
+        refs = []
         for at in (4, ROOT_MATERIAL):          # the shader's two string references
             old = struct.unpack_from("<i", shader, at)[0]
             text = donor.string(old) if old >= 0 else None
             struct.pack_into("<i", shader, at, -1 if text is None else string(text))
-            expected.append(text)
+            refs.append(text)
+        expected.append(tuple(refs))
         struct.pack_into("<i", shader, 40, first + 4)
         for kind, body in zip(kinds[2:], (shape, skin, data, shader, textures)):
             names.append(kind)
             blocks.append(bytes(body))
+        children.append(first)
 
-        root = blocks[0]
-        at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
-        count = struct.unpack_from("<I", root, at)[0]
-        if len(root) != at + 4 + 4 * count:
-            raise SystemExit("the root node is not laid out as expected")
-        children = struct.unpack_from("<%di" % count, root, at + 4) + (first,)
-        blocks[0] = root[:at] + struct.pack("<I", len(children)) + ints(*children)
+    def add(label, bone, vertices, tris, source, shader_at, alpha_at, clear=0):
+        """Append one skinned shape on `bone`, with a copy of another model's shader."""
+        node = node_of[bone]
+        shader = block_of(source, shader_at)
+        textures = struct.unpack_from("<i", shader, 40)[0]
+        if (textures >= 0 and source.blocks[textures][0] != "BSShaderTextureSet") or \
+                struct.unpack_from("<Ii", shader, 8) != (0, -1):
+            raise SystemExit("unexpected shader layout")
+        refs = []
+        for at in (4, ROOT_MATERIAL):          # every string reference must point into the new table
+            old = struct.unpack_from("<i", shader, at)[0]
+            text = source.string(old) if old >= 0 else None
+            struct.pack_into("<i", shader, at, -1 if text is None else string(text))
+            refs.append(text)
+        expected.append(tuple(refs))
+        struct.pack_into("<I", shader, 16, struct.unpack_from("<I", shader, 16)[0] | SKINNED_FLAG)
+        struct.pack_into("<I", shader, 20, struct.unpack_from("<I", shader, 20)[0] & ~clear)
+        first = len(blocks)
+        struct.pack_into("<i", shader, 40, first + 4 if textures >= 0 else -1)
+        if len(vertices) > 65535:
+            raise SystemExit("too many vertices")
+        centre = sphere([v[0] for v in vertices])
+        alpha_block = first + (5 if textures >= 0 else 4) if alpha_at >= 0 else -1
+        vanilla_shape = next(i for i, n in enumerate(names) if n.endswith("TriShape"))
+        flags = struct.unpack_from("<I", blocks[vanilla_shape], 12)[0]
+        new = [("BSTriShape", shape_block(string("PAXSuper%s:%d" % (label, len(added))), flags, vertices, tris,
+                                          first + 1, first + 3, alpha_block)),
+               ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
+               ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
+               ("BSLightingShaderProperty", bytes(shader))]
+        if textures >= 0:
+            new.append(("BSShaderTextureSet", bytes(block_of(source, textures))))
+        if alpha_at >= 0:
+            alpha = block_of(source, alpha_at)
+            name, extra, controller = struct.unpack_from("<iIi", alpha)
+            if source.blocks[alpha_at][0] != "NiAlphaProperty" or (extra, controller) != (0, -1):
+                raise SystemExit("unexpected alpha settings")
+            struct.pack_into("<i", alpha, 0, -1 if name < 0 else string(source.string(name)))
+            new.append(("NiAlphaProperty", bytes(alpha)))
+        for kind, body in new:
+            names.append(kind)
+            blocks.append(body)
+        children.append(first)
+        added.append((first, bone, len(vertices), len(tris)))
+        print("%s on %s: %d vertices, %d triangles, %s" % (label, bone, len(vertices), len(tris), refs[0]))
+
+    if args.piece == "right" and not args.first:
+        skeleton = place["skeleton"](os.path.join(meshes, "actors/powerarmor/characterassets/skeleton.nif"))
+        arm_shapes = place["posed"](os.path.join(meshes, MODS + "pa_t45_rarm.nif"), skeleton)
+        helmet(meshes, skeleton, arm_shapes, add)
+        wrap(meshes, skeleton, arm_shapes, add)
+
+    root = blocks[0]
+    at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
+    count = struct.unpack_from("<I", root, at)[0]
+    if len(root) != at + 4 + 4 * count:
+        raise SystemExit("the root node is not laid out as expected")
+    if children:
+        blocks[0] = root[:at] + struct.pack("<I", count + len(children)) + root[at + 4:] + ints(*children)
 
     (before, after), _ = header_parts(arm.d)
     types = list(dict.fromkeys(names))
@@ -114,18 +184,119 @@ def main():
             raise SystemExit("FAIL: vanilla block %d changed" % i)
     if check.strings[:len(arm.strings)] != strings[:len(arm.strings)]:
         raise SystemExit("FAIL: vanilla strings moved")
-    if not donor:
-        print("wrote %s, %d bytes; vanilla arm intact, green" % (args.out, len(out)))
-        return
-    refs = [struct.unpack_from("<i", check.d, check.blocks[first + 3][1] + a)[0] for a in (4, ROOT_MATERIAL)]
-    if any(not -1 <= r < len(check.strings) for r in refs) or \
-            [check.strings[r] if r >= 0 else None for r in refs] != expected:
-        raise SystemExit("FAIL: shader string references wrong: %s" % refs)
-    if struct.unpack_from("<i", check.d, check.blocks[first + 1][1] + 8)[0] != 1 or \
-            struct.unpack_from("<i", check.d, check.blocks[first + 1][1] + 12)[0] != bone:
-        raise SystemExit("FAIL: the shield's skin does not name %s" % BONE)
-    print("wrote %s, %d bytes; vanilla arm intact, shield on %s (block %d); strings %s"
-          % (args.out, len(out), BONE, bone, expected))
+    found = []
+    for i, (kind, offset, _) in enumerate(check.blocks):
+        if kind == "BSLightingShaderProperty" and i >= kept:
+            refs = [struct.unpack_from("<i", check.d, offset + a)[0] for a in (4, ROOT_MATERIAL)]
+            if any(not -1 <= r < len(check.strings) for r in refs):
+                raise SystemExit("FAIL: shader %d has a string reference outside the table" % i)
+            found.append(tuple(check.strings[r] if r >= 0 else None for r in refs))
+    if found != expected:
+        raise SystemExit("FAIL: shader names read back wrong: %s" % found)
+    print("wrote %s, %d bytes; vanilla arm intact, %d part(s) added; strings %s"
+          % (args.out, len(out), len(children), expected))
+
+
+def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=0.5):
+    """The Super Mutant Bladed Helmet, seated on the shoulder and leaning out so its blade runs along
+    the upper arm: the mockup's pauldron(), whose numbers the owner picked."""
+    a = math.radians(lean)
+    up, side, fwd = (math.sin(a), 0.0, math.cos(a)), (math.cos(a), 0.0, -math.sin(a)), (0.0, 1.0, 0.0)
+    at = (28.0, -6.0, 130.0)
+    far = 0.0
+    for q in arm_shapes:
+        for v in q["verts"]:
+            d = [v[k] - at[k] for k in range(3)]
+            if abs(sum(d[k] * side[k] for k in range(3))) < 5 and abs(d[1]) < 6:
+                far = max(far, sum(d[k] * up[k] for k in range(3)))
+    seat = [at[k] + up[k] * (far - sink) for k in range(3)]
+    suit = lambda v: tuple(seat[k] + scale * (side[k] * v[1] - fwd[k] * v[0] + up[k] * (v[2] + 2.0)) for k in range(3))
+    source = Nif(os.path.join(meshes, HELMET))
+    shape = next(iter(source.shapes()))
+    data = shape_data(source, shape["name"])
+    if data["desc"] != SKINNED or tuple(data["local"][1]) != (1, 0, 0, 0, 1, 0, 0, 0, 1):
+        raise SystemExit("FAIL: the helmet's layout is not as expected")
+    part = {"used": list(range(len(shape["verts"]))), "source": shape,
+            "fn": lambda v: place["to_bone"](skeleton[SHOULDER], suit(v))}
+    vertices = carried(part, data, lambda p: p)
+    tris = [tuple(t) for t in shape["tris"]]
+    check_facing(vertices, tris, "helmet")
+    shape_at = next(i for i, b in enumerate(source.blocks)
+                    if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
+    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
+    add("Helmet", SHOULDER, vertices, tris, source, data["shader"], alpha_at)
+
+
+def check_facing(vertices, tris, label):
+    facing = sum(claw["dot"](claw["cross"](claw["sub"](vertices[b][0], vertices[a][0]),
+                                           claw["sub"](vertices[c][0], vertices[a][0])),
+                             tuple(sum(vertices[i][2][k] for i in (a, b, c)) for k in range(3))) > 0
+                 for a, b, c in tris)
+    print("%s: triangles facing with their normals: %d of %d" % (label, facing, len(tris)))
+    if facing < 0.9 * len(tris):
+        raise SystemExit("winding disagrees with the normals")
+
+
+def wrap(meshes, skeleton, arm_shapes, add, z0=17.0, z1=23.0, turns=3.2):
+    """A ragged cloth wrap round the forearm near the wrist (the mockup's wrist()), in the Super Mutant
+    Wrist Wraps' own cloth. Every strip is doubled so both faces show."""
+    bone = "RArm_ForeArm1"
+    points = []
+    for s in arm_shapes:
+        for t in s["tris"]:
+            a, b, c = (s["verts"][i] for i in t)
+            points += [place["to_bone"](skeleton[bone], tuple(a[k] + (b[k] - a[k]) * i / 6 + (c[k] - a[k]) * j / 6
+                                                              for k in range(3)))
+                       for i in range(7) for j in range(7 - i)]
+    rnd = random.Random(11)
+    steps = int(turns * 40)
+
+    def outline(x):
+        near = [q for q in points if abs(q[0] - x) < 1.6]
+        cy = (min(q[1] for q in near) + max(q[1] for q in near)) / 2
+        cz = (min(q[2] for q in near) + max(q[2] for q in near)) / 2
+        r = [0.0] * N
+        for q in near:
+            n = int((math.atan2(q[2] - cz, q[1] - cy) % (2 * math.pi)) / (2 * math.pi) * N) % N
+            r[n] = max(r[n], math.hypot(q[1] - cy, q[2] - cz))
+        for n in range(N):
+            if not r[n]:
+                r[n] = max(r[(n - 1) % N], r[(n + 1) % N], 3.0)
+        return cy, cz, r
+
+    def point(x, th, grow):
+        cy, cz, r = outline(x)
+        n = int((th % (2 * math.pi)) / (2 * math.pi) * N) % N
+        d = max(r[n - 1], r[n], r[(n + 1) % N]) + grow
+        return (x, cy + d * math.cos(th), cz + d * math.sin(th)), (0.0, math.cos(th), math.sin(th))
+
+    source = Nif(os.path.join(meshes, RAGS))
+    shape = next(iter(source.shapes()))
+    data = shape_data(source, shape["name"])
+    uvs = [struct.unpack_from("<2e", v, 8) for v in data["vertices"]]
+    (u0, u1), (v0, v1) = [(min(u[k] for u in uvs), max(u[k] for u in uvs)) for k in (0, 1)]
+    cloth = lambda f, g: struct.pack("<2e", u0 + (u1 - u0) * (0.25 + 0.5 * f), v0 + (v1 - v0) * (0.25 + 0.5 * g))
+    vertices, tris = [], []
+    for i in range(steps + 1):
+        t = i / steps
+        th = 2 * math.pi * turns * t
+        x = z0 + (z1 - z0) * t
+        lift = 0.6 + 0.3 * math.sin(i * 1.9)
+        for edge, offset in ((0, 1.7 + rnd.uniform(-.4, .4)), (1, -1.7 + rnd.uniform(-.5, .5))):
+            p, normal = point(x + offset, th, lift)
+            tangent = (1.0, 0.0, 0.0)
+            vertices.append((p, cloth(t * turns % 1.0, edge), normal, tangent, claw["cross"](normal, tangent)))
+    base = len(vertices)
+    vertices += [(p, uv, tuple(-c for c in n), t, b) for p, uv, n, t, b in vertices]
+    for i in range(steps):
+        a = 2 * i
+        for p, q, r in ((a, a + 1, a + 3), (a, a + 3, a + 2)):
+            tris += [(p, q, r), (base + p, base + r, base + q)]
+    check_facing(vertices, tris, "wrap")
+    shape_at = next(i for i, b in enumerate(source.blocks)
+                    if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
+    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
+    add("Wrap", bone, vertices, tris, source, data["shader"], alpha_at, VERTEX_COLOURS)
 
 
 if __name__ == "__main__":
