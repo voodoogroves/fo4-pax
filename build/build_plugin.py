@@ -8,8 +8,8 @@ the game at build time, so the output is game-derived: keep it out of git.
 
 Pieces (health / armor / energy, with the Welded Plate they are crafted with): torso 500/220/100,
 helmet 250/120/50, each arm and leg 250/70/25. Every recipe uses up the matching Raider piece, from
-the inventory or the workshop. The bladed arm's punches bleed and poison; the brick arm's do 25%
-more and ignore a quarter of armor; the torso runs the script PAX:TorsoVolley, which fires a weak
+the inventory or the workshop. Each arm adds 10% to unarmed damage; with the bladed arm punches
+also poison, with the brick arm they ignore 10% of armor; the torso runs the script PAX:TorsoVolley, which fires a weak
 one-pellet weapon from several points. Backup recipes make a lost teddy bear, cooking pot or hubcap.
 
 Record IDs are fixed and never reused, because saved games hold them.
@@ -125,10 +125,9 @@ ARM = (LEG_HEALTH, LEG_ARMOR, LEG_ENERGY, 0x0018418A, "co_PA_Raider_Arm_Lining_B
 # 250 / 120 / 50.
 HELM = (200, 100, 50, 0x00184189, "co_PA_Raider_Helmet_Lining_B", 6)
 HEADLAMP = 0x001CFE4B                       # OMOD PA_Raider_Helmet_Headlamp, in the vanilla helmet
-TOOTH_BLADE = 0x0022576E                    # the loose sacrificial blade mod taken off Kremvh's Tooth
 BLADED_NAMING = 0x0100086D                  # its names read "Scrappy Raider Bladed"
 BLADED_SWAPS = {"Raider Power": "Scrappy Raider Bladed", "Raider Power II": "Scrappy Raider Bladed"}
-POWER_FIST = 0x0011B336                     # WEAP PowerFist
+SLEDGEHAMMER = 0x000E7AB9                   # WEAP Sledgehammer
 ALARM_CLOCK, BASEBALL_GLOVE = 0x00059B27, 0x00059A77   # MISC, worn behind the bladed arm's shoulder
 DOG_BOWL, LUNCHBOX = 0x00059A7E, 0x001E55E5            # MISC, behind the brick arm's shoulder
 DOUBLE_BARREL = 0x00092217                  # WEAP DoubleBarrelShotgun, for the torso's guns
@@ -148,10 +147,10 @@ LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our m
      "Scrappy Raider Torso", ((PLASTIC, 6), (DOUBLE_BARREL, 1)), TORSO),
     ((0x0100086A, 0x0100086B, 0x0100086C), 0x00140C53, 0x00137B7F, r"PAX\Armor\ScrappyBladedArm.nif",
      ("PAXScrapBladedModel", "PAXScrapBladedArm", "PAXScrapBladedRecipe"),
-     "Scrappy Raider Bladed Right Arm", ((TOOTH_BLADE, 1), (ALARM_CLOCK, 1), (BASEBALL_GLOVE, 1)), ARM),
+     "Scrappy Raider Bladed Right Arm", ((MACHETE, 1), (ALARM_CLOCK, 1), (BASEBALL_GLOVE, 1)), ARM),
     ((0x01000890, 0x01000891, 0x01000892), 0x00140C52, 0x00137B7D, r"PAX\Armor\ScrappyBrickArm.nif",
      ("PAXScrapBrickModel", "PAXScrapBrickArm", "PAXScrapBrickRecipe"),
-     "Scrappy Raider Brick Left Arm", ((POWER_FIST, 1), (DOG_BOWL, 1), (LUNCHBOX, 1)), ARM),
+     "Scrappy Raider Brick Left Arm", ((SLEDGEHAMMER, 1), (DOG_BOWL, 1), (LUNCHBOX, 1)), ARM),
     # The helmet wears a road sign, no inventory item: the extra steel in HELM pays for it.
     ((0x010008A0, 0x010008A1, 0x010008A2), 0x00140C54, 0x00137B7B, r"PAX\Armor\ScrappyHelmet.nif",
      ("PAXScrapHelmetModel", "PAXScrapHelmet", "PAXScrapHelmetRecipe"),
@@ -183,7 +182,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
             body.append(text("EDID", edids[1]))
         elif tag == "FULL":
             body.append(text("FULL", name))
-            if "Bladed" in name:                    # worn effects: the Tooth's bleed and poison
+            if "Bladed" in name:                    # worn effect: poisoned punches
                 body.append(u32("EITM", OWN_TOOTH_ENCH))
             if "Brick" in name:                     # harder punches that ignore some armor
                 body.append(u32("EITM", OWN_BRICK_ENCH))
@@ -240,14 +239,14 @@ def backups():
         u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
         for n, (edid, item, cost) in enumerate(BACKUPS)]
 OWN_TOOTH_SPELL, OWN_TOOTH_PERK, OWN_TOOTH_EFFECT, OWN_TOOTH_ENCH = 0x01000880, 0x01000881, 0x01000882, 0x01000883
-TOOTH_ENCHANTS = (0x0009733E, 0x00085700)     # Kremvh's Tooth: EnchWeapModBleed, its legendary poison
+TOOTH_ENCHANTS = (0x00085700,)     # Kremvh's Tooth's legendary poison; its bleed was dropped as too strong
 KNUCKLE_SPELL = 0x0014615A                    # SpellPA_RustyKnuckles, a spell delivered by a hit
 APPLY_ON_HIT = (51, 10)                       # perk entry point and function, as Rusty Knuckles' perk
 
 
 def tooth_effects():
-    """What wearing the bladed arm does: a hidden perk whose punches carry the Tooth's bleed and
-    poison, granted by a constant enchantment on the piece. No script."""
+    """What wearing the bladed arm does: a hidden perk whose punches carry the Tooth's poison,
+    granted by a constant enchantment on the piece. No script."""
     wanted = {KNUCKLE_SPELL, ADD_PERK_EFFECT, ADD_PERK_ENCH, *TOOTH_ENCHANTS}
     vanilla = {formid: fields for _, formid, fields in esp.records(str(GAME), {"MGEF", "ENCH", "SPEL"})
                if formid in wanted}
@@ -267,10 +266,15 @@ def tooth_effects():
     # Weapon tab (1 of 3): unarmed attacks only.
     perk_ = record("PERK", OWN_TOOTH_PERK, b"".join([
         text("EDID", "PAXToothPerk"), text("FULL", "Tooth Blade"),
-        text("DESC", "Punches cause bleeding and poison."), sub("DATA", bytes((0, 0, 1, 0, 1))),
+        text("DESC", "Punches hit a little harder and poison."), sub("DATA", bytes((0, 0, 1, 0, 1))),
         sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((*APPLY_ON_HIT, 3))),
         sub("PRKC", bytes((1,))), condition(HAS_KEYWORD, UNARMED),
-        sub("EPFT", b"\x05"), sub("EPFB", bytes(2)), u32("EPFD", OWN_TOOTH_SPELL), sub("PRKF", b"")]))
+        sub("EPFT", b"\x05"), sub("EPFB", bytes(2)), u32("EPFD", OWN_TOOTH_SPELL), sub("PRKF", b""),
+        # and the same attack damage entry as the brick arm's.
+        sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((ATTACK_DAMAGE, 3, 3))),
+        sub("PRKC", bytes((1,))), condition(HAS_KEYWORD, UNARMED),
+        sub("EPFT", b"\x01"), sub("EPFB", struct.pack("<H", 1)),
+        sub("EPFD", struct.pack("<f", ARM_DAMAGE)), sub("PRKF", b"")]))
     data = dict(vanilla[ADD_PERK_EFFECT])["DATA"]
     if data.count(VANILLA_PERK) != 1:
         raise SystemExit("FAIL: the vanilla add-perk effect is not as expected")
@@ -286,7 +290,8 @@ def tooth_effects():
 OWN_BRICK_PERK, OWN_BRICK_EFFECT, OWN_BRICK_ENCH = 0x01000894, 0x01000895, 0x01000896
 # Perk entries, both "multiply value" on unarmed attacks: attack damage up, and the target's damage
 # resistance down (entry 37, as the vanilla PlayerPerk's melee armor penetration).
-BRICK_ENTRIES = ((ATTACK_DAMAGE, 1.25), (37, 0.75))
+ARM_DAMAGE = 1.10                       # each arm, as a vanilla Brawling arm lining
+BRICK_ENTRIES = ((ATTACK_DAMAGE, ARM_DAMAGE), (37, 0.90))      # 10% of armor, as a Weighted lining
 
 
 def brick_effects():

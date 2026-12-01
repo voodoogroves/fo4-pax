@@ -9,7 +9,7 @@ the wearer, straight ahead.}
 
 ; Settings (script constants: changing them needs only a recompile).
 int Property Pellets = 8 AutoReadOnly          ; in the fan, besides the wearer's own
-float Property Arc = 35.0 AutoReadOnly         ; width of the fan in degrees
+float Property Arc = 25.0 AutoReadOnly         ; width of the fan in degrees
 float Property Look = 0.1 AutoReadOnly         ; seconds between looks for a block
 
 int Property LookTimer = 1 AutoReadOnly
