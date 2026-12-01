@@ -5,8 +5,8 @@
 
 EXTRACTED is the extracted game folder (the one holding meshes/, materials/ and textures/; it needs materials/actors/powerarmor/t45arm01.bgsm and
 textures/actors/powerarmor/pa_palette_d.dds). The T-45's diffuse texture is a grey mask: the colour
-comes from the palette, which the material names. This writes OUTDIR/Materials/PAX/PA_T45_Super.bgsm
-(the vanilla material with our palette) and OUTDIR/Textures/PAX/PA_palette_super.dds (every palette
+comes from the palette, which the material names. This writes OUTDIR/Materials/PAX/PA_T45_Super.bgsm and PA_T45_SuperLeg.bgsm
+(the vanilla arm and leg materials with our palette) and OUTDIR/Textures/PAX/PA_palette_super.dds (every palette
 entry shifted toward a sickly green, see VARIANTS). The output is derived from game files: keep it
 out of every repo.
 """
@@ -25,6 +25,7 @@ VARIANTS = {
     "worn": dict(hue=82, pull=0.85, floor=0.30, sat=0.95, bright=0.90, vanilla=0.35),
 }
 DEFAULT = "worn"
+MATERIALS = (("t45arm01", "PA_T45_Super"), ("t45leg01", "PA_T45_SuperLeg"))     # vanilla material, ours
 OLD, NEW = b"Actors/PowerArmor/PA_palette_d.dds", b"PAX/PA_palette_super.dds"
 HEADER, DXGI_B8G8R8A8 = 148, 87        # 128-byte DDS header, then the DX10 one
 
@@ -52,13 +53,14 @@ def main():
     os.makedirs(os.path.join(out, "Textures/PAX"), exist_ok=True)
     open(os.path.join(out, "Textures/PAX/PA_palette_super.dds"), "wb").write(dds[:HEADER] + bytes(body))
 
-    bgsm = open(os.path.join(root, "materials/actors/powerarmor/t45arm01.bgsm"), "rb").read()
     old = struct.pack("<I", len(OLD) + 1) + OLD + b"\0"
-    if bgsm.count(old) != 1:
-        raise SystemExit("FAIL: the palette string is not in the material exactly once")
     os.makedirs(os.path.join(out, "Materials/PAX"), exist_ok=True)
-    open(os.path.join(out, "Materials/PAX/PA_T45_Super.bgsm"), "wb").write(
-        bgsm.replace(old, struct.pack("<I", len(NEW) + 1) + NEW + b"\0"))
+    for source, target in MATERIALS:                    # the same palette serves the arm and the leg material
+        bgsm = open(os.path.join(root, "materials/actors/powerarmor/%s.bgsm" % source), "rb").read()
+        if bgsm.count(old) != 1:
+            raise SystemExit("FAIL: the palette string is not in %s exactly once" % source)
+        open(os.path.join(out, "Materials/PAX/%s.bgsm" % target), "wb").write(
+            bgsm.replace(old, struct.pack("<I", len(NEW) + 1) + NEW + b"\0"))
     print("wrote the %s green palette and material under %s" % (name, out))
 
 

@@ -403,18 +403,27 @@ def torso_effects():
 (SUPER_ARM_MOD, SUPER_ARM, SUPER_ARM_RECIPE, SUPER_SHIELD_PERK, SUPER_SHIELD_EFFECT, SUPER_ARM_ENCH,
  SUPER_NAMING) = range(0x010008D0, 0x010008D7)
 BLADED_HELMET = 0x00248FDD                          # ARMO SupermutantHat2_Playable, Super Mutant Bladed Helmet
+CAGE_HELMET, CHAINS = 0x00248FDF, 0x00248FE4        # ARMO SupermutantHat4_Playable, SuperMutantSuicideChains_Playable
 # One entry per Super T45 piece: records (model mod, piece, recipe, enchantment), the T-45 piece and
 # its model mod, our model, editor id stem, name, the super mutant item it also uses up, the description,
-# and what to call that item.
+# what to call that item, and which T-45 part it is.
 SUPER_PIECES = [
     ((SUPER_ARM_MOD, SUPER_ARM, SUPER_ARM_RECIPE, SUPER_ARM_ENCH), 0x00154ABD, 0x0018DFC3,
      r"PAX\Armor\SuperT45LeftArm.nif", "PAXSuperArmLeft", "Super T-45 Left Arm", GAUNTLET,
      "A T-45 left arm with a super mutant's Heavy Gauntlet as a shield. +1 Strength. While blocking, "
-     "hits and explosions hurt less.", "a super mutant's Heavy Gauntlets"),
+     "hits and explosions hurt less.", "a super mutant's Heavy Gauntlets", "left arm"),
     ((0x010008D7, 0x010008D8, 0x010008D9, 0x010008DA), 0x00154ABE, 0x00182D02,
      r"PAX\Armor\SuperT45RightArm.nif", "PAXSuperArmRight", "Super T-45 Right Arm", BLADED_HELMET,
      "A T-45 right arm with a super mutant's Bladed Helmet worn on the shoulder, and a cloth wrap. "
-     "+1 Strength.", "a super mutant's Bladed Helmet"),
+     "+1 Strength.", "a super mutant's Bladed Helmet", "right arm"),
+    ((0x010008DB, 0x010008DC, 0x010008DD, 0x010008DE), 0x00154AC0, 0x00182D01,
+     r"PAX\Armor\SuperT45LeftLeg.nif", "PAXSuperLegLeft", "Super T-45 Left Leg", CAGE_HELMET,
+     "A T-45 left leg with a super mutant's Cage Helmet as a knee guard, and cloth wraps. +1 Strength.",
+     "a super mutant's Cage Helmet", "left leg"),
+    ((0x010008DF, 0x010008E0, 0x010008E1, 0x010008E2), 0x00154AC1, 0x00182D03,
+     r"PAX\Armor\SuperT45RightLeg.nif", "PAXSuperLegRight", "Super T-45 Right Leg", CHAINS,
+     "A T-45 right leg with super mutant chains round the shin, and a cloth wrap. +1 Strength.",
+     "super mutant chains", "right leg"),
 ]
 SUPER_SWAPS = {w: "Super " + w for w in ("T-45", "T-45b", "T-45c", "T-45d", "T-45e", "T-45f")}
 FORTIFY_STRENGTH = 0x0004D885                       # MGEF AbFortifyStrength, as EnchPA_Strength uses
@@ -463,7 +472,7 @@ def super_arm_effects():
 
 def super_arm(spec):
     """A Super T45 arm: its model mod, the piece and the recipe that makes it from a T-45 arm."""
-    (own_mod, own, own_recipe, ench), piece, vanilla_mod, model, edid, name, item, desc, item_name = spec
+    (own_mod, own, own_recipe, ench), piece, vanilla_mod, model, edid, name, item, desc, item_name, part = spec
 
     def vanilla(kind, wanted):
         return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
@@ -500,8 +509,8 @@ def super_arm(spec):
     recipe = record("COBJ", own_recipe, b"".join([
         text("EDID", edid + "Recipe"),
         sub("FVPA", struct.pack("<2I", piece, 1) + struct.pack("<2I", item, 1)),
-        text("DESC", "Uses up a T-45 arm of the same side, yours or one in the workshop, and %s. Nothing "
-                     "from the arm carries over. Keep any you value out of both." % item_name),
+        text("DESC", "Uses up a T-45 %s, yours or one in the workshop, and %s. Nothing from the %s "
+                     "carries over. Keep any you value out of both." % (part, item_name, part.split()[-1])),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
     return omod, armo, recipe
 
@@ -514,12 +523,13 @@ def build():
     torso_effect, torso_ench = torso_effects()
     super_perk, super_effect, left_ench = super_arm_effects()
     super_mods, super_armors, super_recipes = (list(x) for x in zip(*(super_arm(spec) for spec in SUPER_PIECES)))
-    right_ench = super_ench(SUPER_PIECES[1][0][3], "PAXSuperArmRightEnch", "Super T-45 Arm", False)
+    plain_enchs = [super_ench(spec[0][3], spec[4] + "Ench", "Super T-45 " + spec[8].split()[-1].capitalize(), False)
+                   for spec in SUPER_PIECES[1:]]
     names = [naming(), naming(BLADED_NAMING, "PAXBladedNaming", BLADED_SWAPS),
              naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS),
              naming(SUPER_NAMING, "PAXSuperNaming", SUPER_SWAPS)]
     groups = [("MGEF", [tooth_effect, brick_effect, torso_effect, super_effect]),
-              ("ENCH", [tooth_ench, brick_ench, torso_ench, left_ench, right_ench]), ("SPEL", [tooth_spell]),
+              ("ENCH", [tooth_ench, brick_ench, torso_ench, left_ench] + plain_enchs), ("SPEL", [tooth_spell]),
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs + super_armors),
               ("COBJ", leg_recipes + backups() + super_recipes), ("PERK", [tooth_perk, brick_perk, super_perk]),
               ("OMOD", leg_mods + super_mods), ("INNR", names)]

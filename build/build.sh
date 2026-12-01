@@ -24,7 +24,7 @@ extract() {  # archive, then name patterns
 extract "Fallout4 - Meshes.ba2" actors/powerarmor/characterassets/ actors/character/characterassets/ \
 	setdressing/ weapons/ props/ armor/raiderheavy02/ vehicles/automotive/automotivehub
 extract "Fallout4 - Meshes.ba2" actors/supermutant/characterassets/
-extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t45arm01.bgsm
+extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t45arm01.bgsm materials/actors/powerarmor/t45leg01.bgsm
 for n in 1 2 3 4 5 6 7 8 9; do
 	extract "Fallout4 - Textures$n.ba2" textures/actors/powerarmor/pa_palette_d
 done
@@ -45,7 +45,7 @@ done
 )
 
 # The Super T45: the green look, the left arm (the T-45 arm with the super mutant gauntlet shield)
-# and the right arm (bladed helmet on the shoulder, cloth wrap).
+# the right arm (bladed helmet on the shoulder, cloth wrap) and the legs (cage knee guard, chain band, cloth).
 python3 -I "$REPO/models/makegreen.py" "$MESHES" "$MOD"
 mkdir -p "$OUT/super"
 rm -f "$OUT/super/shield.nif"
@@ -55,6 +55,8 @@ python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT4
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45LeftArm_1st.nif" --first
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45RightArm.nif" --piece right
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45RightArm_1st.nif" --piece right --first
+python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45LeftLeg.nif" --piece lleg
+python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45RightLeg.nif" --piece rleg
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 "$REPO/build/compile.sh" PAX:TorsoVolley

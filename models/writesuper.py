@@ -4,6 +4,8 @@
   python3 -I writesuper.py MESHES OUT.nif SHIELD.nif          the left arm: the placed gauntlet shield
   python3 -I writesuper.py MESHES OUT.nif --piece right       the right arm: bladed helmet and wrist wrap
   python3 -I writesuper.py MESHES OUT_1st.nif --first [--piece right]    the first-person arm: green only
+  python3 -I writesuper.py MESHES OUT.nif --piece lleg        the left leg: Cage Helmet knee guard, cloth wraps
+  python3 -I writesuper.py MESHES OUT.nif --piece rleg        the right leg: a chain-link band round the shin, cloth wrap
 
 MESHES is the extracted game meshes (it holds actors/powerarmor/characterassets/ and
 actors/supermutant/characterassets/). SHIELD.nif is what `placeshield.py --mounts --write` makes
@@ -34,10 +36,10 @@ SKINNED = claw["SKINNED_LAYOUT"]
 header_parts, shape_block = shield["header_parts"], leg["shape_block"]
 VERTEX_COLOURS = leg["VERTEX_COLOURS"]
 MODS = "actors/powerarmor/characterassets/mods/"
-ARMS = {"left": "pa_t45_larm", "right": "pa_t45_rarm"}
+ARMS = {"left": "pa_t45_larm", "right": "pa_t45_rarm", "lleg": "pa_t45_lleg", "rleg": "pa_t45_rleg"}
 LEFT_FOREARM = "LArm_ForeArm1"
-MATERIAL = "materials\\actors\\PowerArmor\\T45arm01.BGSM"     # the arm's own look, swapped for ours
-GREEN = "materials\\PAX\\PA_T45_Super.bgsm"                      # from makegreen.py
+GREENS = {"materials\\actors\\powerarmor\\t45arm01.bgsm": "materials\\PAX\\PA_T45_Super.bgsm",       # from makegreen.py
+          "materials\\actors\\powerarmor\\t45leg01.bgsm": "materials\\PAX\\PA_T45_SuperLeg.bgsm"}
 SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape block
 HELMET, RAGS = "actors/supermutant/characterassets/smhat2.nif", "actors/supermutant/characterassets/smrags2_arms.nif"
 SINK = 3.0                           # how far the helmet is slid into the shoulder (the mockup had 0.5)
@@ -55,23 +57,26 @@ def main():
     ap.add_argument("meshes")
     ap.add_argument("out")
     ap.add_argument("shield", nargs="?")
-    ap.add_argument("--piece", choices=("left", "right"), default="left")
+    ap.add_argument("--piece", choices=("left", "right", "lleg", "rleg"), default="left")
     ap.add_argument("--first", action="store_true", help="the first-person arm: only the green look")
     args = ap.parse_args()
     meshes = args.meshes
     if os.path.isdir(os.path.join(meshes, "meshes")):
         meshes = os.path.join(meshes, "meshes")
-    if not args.first and bool(args.shield) == (args.piece == "right"):
-        raise SystemExit("give a shield model (left) or --piece right, or --first")
+    if args.piece in ("lleg", "rleg") and args.first:
+        raise SystemExit("the legs have no first-person model")
+    if not args.first and bool(args.shield) != (args.piece == "left"):
+        raise SystemExit("give a shield model with --piece left (and only then)")
     arm = Nif(os.path.join(meshes, MODS + ARMS[args.piece] + ("_1st" if args.first else "") + ".nif"))
     donor = Nif(args.shield) if args.shield and not args.first else None
     blocks = [bytes(block_of(arm, i)) for i in range(len(arm.blocks))]
     names = [b[0] for b in arm.blocks]
     strings = list(arm.strings)
-    same = [i for i, s in enumerate(strings) if s.lower() == MATERIAL.lower()]    # the case differs by file
+    same = [i for i, s in enumerate(strings) if s.lower() in GREENS]    # the case differs by file
     if len(same) != 1:
-        raise SystemExit("FAIL: the arm's material name is not as expected: %s" % strings)
-    strings[same[0]] = GREEN                      # only the name moves; no block changes
+        raise SystemExit("FAIL: the piece's material name is not as expected: %s" % strings)
+    green = GREENS[strings[same[0]].lower()]
+    strings[same[0]] = green                      # only the name moves; no block changes
     kept = len(blocks)
     chopped, arm_shapes = None, None
     node_of = {arm.av_object(i)[0]: i for i in range(kept) if names[i] in NODES}
@@ -117,8 +122,8 @@ def main():
         for at in (4, ROOT_MATERIAL):          # every string reference must point into the new table
             old = struct.unpack_from("<i", shader, at)[0]
             text = source.string(old) if old >= 0 else None
-            if text is not None and text.lower() == MATERIAL.lower():
-                text = GREEN                           # the arm's own shader: ours is the green one
+            if text is not None and text.lower() in GREENS:
+                text = green                           # the piece's own shader: ours is the green one
             struct.pack_into("<i", shader, at, -1 if text is None else string(text))
             refs.append(text)
         expected.append(tuple(refs))
@@ -170,6 +175,19 @@ def main():
         chopped = chop(blocks, names, arm_shapes[0], cut)
         print("chopped %d of %d shoulder armor triangles the helmet sits in" % (len(cut), len(arm_shapes[0]["tris"])))
 
+    if args.piece in ("lleg", "rleg"):
+        skeleton = place["skeleton"](os.path.join(meshes, "actors/powerarmor/characterassets/skeleton.nif"))
+        leg_shapes = place["posed"](os.path.join(meshes, MODS + ARMS[args.piece] + ".nif"), skeleton)
+        points = leg_points(leg_shapes[0])
+        calf = ("L" if args.piece == "lleg" else "R") + "Leg_Calf"
+        if args.piece == "lleg":
+            knee_guard(meshes, skeleton, points, calf, add)
+            leg_cloth(meshes, skeleton, calf, points, add,
+                      ribbon(points, 20, 40, 4.0, 3.6, seed=2) + [tail(points, 39, 1.9, 11, 3.4)])
+        else:
+            chain_band(meshes, skeleton, calf, points, add)
+            leg_cloth(meshes, skeleton, calf, points, add, ribbon(points, 24, 28, 1.6, 3.6, seed=8))
+
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
     count = struct.unpack_from("<I", root, at)[0]
@@ -200,7 +218,7 @@ def main():
     # Read it back: vanilla blocks untouched, every string reference inside the table.
     check = Nif(args.out)
     for i in range(1, kept):
-        if i == shape_at and chopped is not None:        # only its triangle list may shrink
+        if chopped is not None and i == shape_at:        # only its triangle list may shrink
             was, now = bytes(block_of(arm, i)), bytes(block_of(check, i))
             tris_was = {struct.unpack_from("<3H", was, off) for off in range(NODE_HEAD + 46 + vertex_bytes, NODE_HEAD + 46 + vertex_bytes + 6 * len(arm_shapes[0]["tris"]), 6)}
             tris_now = [struct.unpack_from("<3H", now, NODE_HEAD + 46 + vertex_bytes + 6 * j) for j in range(len(chopped))]
@@ -500,6 +518,205 @@ def plug(arm, arm_shapes, info, add):
     print("plugged %d holes in the helmet" % count)
     shader_at = next(i for i, b in enumerate(arm.blocks) if b[0] == "BSLightingShaderProperty")
     add("Plug", SHOULDER, out_v, out_t, arm, shader_at, -1)
+
+
+# ---- The legs ----
+
+CAGE_LOW, CAGE_HIGH, CAGE_TORN = 22.0, 39.5, 5.0     # the chain-link band's heights, and how far its top is torn down
+CHAIN_SOURCE, CHAIN_SHAPE = leg["CHAIN_SOURCE"], leg["CHAIN_SHAPE"]
+COLUMNS, ROWS, DENSITY = leg["COLUMNS"], leg["ROWS"], leg["DENSITY"]
+KNEE_SCALE = 1.0                     # the Cage Helmet, as a knee guard
+KNEE_OUT = 0.35                      # how much of its depth stands out in front of the knee
+
+
+def leg_points(shape):
+    """Points spread over the leg's surface, in suit coordinates."""
+    out = []
+    for t in shape["tris"]:
+        a, b, c = (shape["verts"][i] for i in t)
+        out += [tuple(a[k] + (b[k] - a[k]) * i / 4 + (c[k] - a[k]) * j / 4 for k in range(3))
+                for i in range(5) for j in range(5 - i)]
+    return out
+
+
+def leg_ring(points, z):
+    """The leg's outline at height z: its middle, and how far out it is at each of N angles."""
+    near = [v for v in points if abs(v[2] - z) < 1.8]
+    cx = (min(v[0] for v in near) + max(v[0] for v in near)) / 2
+    cy = (min(v[1] for v in near) + max(v[1] for v in near)) / 2
+    r = [0.0] * N
+    for v in near:
+        n = int((math.atan2(v[1] - cy, v[0] - cx) % (2 * math.pi)) / (2 * math.pi) * N) % N
+        r[n] = max(r[n], math.hypot(v[0] - cx, v[1] - cy))
+    for n in range(N):
+        if not r[n]:
+            r[n] = max(r[(n - 1) % N], r[(n + 1) % N], 4.0)
+    return cx, cy, [max(r[n], (r[n - 1] + r[(n + 1) % N]) / 2) for n in range(N)]
+
+
+def leg_at(points, z, th, grow):
+    cx, cy, r = leg_ring(points, z)
+    f = (th % (2 * math.pi)) / (2 * math.pi) * N
+    i = int(f) % N
+    w = f - int(f)
+    d = r[i] * (1 - w) + r[(i + 1) % N] * w + grow
+    return (cx + d * math.cos(th), cy + d * math.sin(th), z)
+
+
+def ribbon(points, z0, z1, turns, width, phase=0.0, grow=0.7, seed=1):
+    """A ragged cloth strip winding round the leg from z0 to z1: steps of (top edge, bottom edge, outward)."""
+    rnd = random.Random(seed)
+    steps, out = int(abs(turns) * 40), []
+    for i in range(steps + 1):
+        t = i / steps
+        th = phase + 2 * math.pi * turns * t
+        z = z0 + (z1 - z0) * t
+        lift = grow + 0.35 * math.sin(i * 1.9)
+        out.append((leg_at(points, z + width / 2 + rnd.uniform(-.5, .5), th, lift),
+                    leg_at(points, z - width / 2 + rnd.uniform(-.7, .7), th, lift), (math.cos(th), math.sin(th), 0.0)))
+    return [out]
+
+
+def tail(points, z, th, length, width):
+    """A loose end of cloth hanging from the leg."""
+    top = leg_at(points, z, th, 1.4)
+    out, across = (math.cos(th), math.sin(th), 0.0), (-math.sin(th), math.cos(th), 0.0)
+    steps = []
+    for i in range(7):
+        t = i / 6
+        w = width * (1 - 0.55 * t) / 2
+        c = (top[0] + out[0] * 2.5 * t, top[1] + out[1] * 2.5 * t, top[2] - length * t)
+        steps.append((tuple(c[k] + across[k] * w for k in range(3)),
+                      tuple(c[k] - across[k] * w - (0, 0, 1.5 * (i % 2))[k] for k in range(3)), out))
+    return steps
+
+
+def leg_cloth(meshes, skeleton, bone, points, add, strips):
+    """Cloth strips on the leg, in the Super Mutant Wrist Wraps' own cloth, both faces drawn."""
+    source = Nif(os.path.join(meshes, RAGS))
+    shape = next(iter(source.shapes()))
+    data = shape_data(source, shape["name"])
+    uvs = [struct.unpack_from("<2e", v, 8) for v in data["vertices"]]
+    (u0, u1), (v0, v1) = [(min(u[k] for u in uvs), max(u[k] for u in uvs)) for k in (0, 1)]
+    cloth = lambda f, g: struct.pack("<2e", u0 + (u1 - u0) * (0.25 + 0.5 * f), v0 + (v1 - v0) * (0.25 + 0.5 * g))
+    vertices, tris = [], []
+    to_bone = lambda p: place["to_bone"](skeleton[bone], p)
+    for strip in strips:
+        base = len(vertices)
+        for i, (a, b, out) in enumerate(strip):
+            t = i / max(len(strip) - 1, 1)
+            for edge, p in ((0, a), (1, b)):
+                local = to_bone(p)
+                normal = claw["unit"](tuple(x - y for x, y in zip(to_bone(tuple(p[k] + out[k] for k in range(3))), local)))
+                tangent = claw["unit"](claw["cross"](normal, (0.0, 0.0, 1.0)) if abs(normal[2]) < 0.9
+                                       else claw["cross"](normal, (0.0, 1.0, 0.0)))
+                vertices.append((local, cloth(t * 3 % 1.0, edge), normal, tangent, claw["cross"](normal, tangent)))
+        for i in range(len(strip) - 1):
+            a = base + 2 * i
+            tris += [(a, a + 1, a + 3), (a, a + 3, a + 2)]
+    half = len(vertices)
+    vertices += [(p, uv, tuple(-c for c in n), t, b) for p, uv, n, t, b in vertices]
+    tris += [(half + a, half + c, half + b) for a, b, c in list(tris)]
+    # the winding of the first set must agree with the normals; else swap both sets
+    facing = sum(claw["dot"](claw["cross"](claw["sub"](vertices[b][0], vertices[a][0]),
+                                           claw["sub"](vertices[c][0], vertices[a][0])),
+                             tuple(sum(vertices[i][2][k] for i in (a, b, c)) for k in range(3))) > 0
+                 for a, b, c in tris[:len(tris) // 2])
+    if facing < len(tris) // 4:
+        tris = [(a, c, b) for a, b, c in tris]
+    shape_at = next(i for i, b in enumerate(source.blocks)
+                    if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
+    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
+    add("Cloth", bone, vertices, tris, source, data["shader"], alpha_at, VERTEX_COLOURS)
+
+
+def knee_guard(meshes, skeleton, points, bone, add):
+    """The Super Mutant Cage Helmet on the knee: its dome stands out in front, its open end against the leg."""
+    source = Nif(os.path.join(meshes, "actors/supermutant/characterassets/smhat4.nif"))
+    shape = next(iter(source.shapes()))
+    data = shape_data(source, shape["name"])
+    if data["desc"] != SKINNED or tuple(data["local"][1]) != (1, 0, 0, 0, 1, 0, 0, 0, 1):
+        raise SystemExit("FAIL: the cage helmet's layout is not as expected")
+    low = [min(v[k] for v in shape["verts"]) for k in range(3)]
+    high = [max(v[k] for v in shape["verts"]) for k in range(3)]
+    mid = [(low[k] + high[k]) / 2 for k in range(3)]
+    knee_z = place["to_model"](skeleton[bone], (0, 0, 0))[2]
+    near = [v for v in points if abs(v[2] - knee_z) < 3]
+    front = max(v[1] for v in near)
+    cx = (min(v[0] for v in near) + max(v[0] for v in near)) / 2
+    depth = (high[2] - low[2]) * KNEE_SCALE
+    centre = (cx, front - depth / 2 + KNEE_OUT * depth, knee_z)
+
+    def suit(v):                              # the helmet's up goes forward, its open end toward the leg
+        u = [(v[k] - mid[k]) * KNEE_SCALE for k in range(3)]
+        return (centre[0] + u[0], centre[1] + u[2], centre[2] - u[1])
+    part = {"used": list(range(len(shape["verts"]))), "source": shape,
+            "fn": lambda v: place["to_bone"](skeleton[bone], suit(v))}
+    vertices = carried(part, data, lambda p: p)
+    tris = [tuple(t) for t in shape["tris"]]
+    check_facing(vertices, tris, "knee guard")
+    shape_at = next(i for i, b in enumerate(source.blocks)
+                    if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
+    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
+    add("Knee", bone, vertices, tris, source, data["shader"], alpha_at)
+
+
+def chain_band(meshes, skeleton, bone, points, add):
+    """A band of chain links round the shin, torn along its top: the Overboss leg's chain-link look."""
+    harness = leg["harness"]
+    flat = [(p[0], p[1]) for p in points if CAGE_LOW - 1.6 < p[2] < CAGE_HIGH + 1.6]
+    middle = ((min(x for x, _ in flat) + max(x for x, _ in flat)) / 2,
+              (min(y for _, y in flat) + max(y for _, y in flat)) / 2)
+
+    def reach(z, angle):                      # how far the taut line round the leg is, that way
+        line = harness["loop"]([(p[0], p[1]) for p in points if abs(p[2] - z) < 1.8])
+        dx, dy = math.cos(angle), math.sin(angle)
+        for (x0, y0), (x1, y1) in zip(line, line[1:] + line[:1]):
+            ex, ey = x1 - x0, y1 - y0
+            det = ex * dy - ey * dx
+            if abs(det) < 1e-9:
+                continue
+            t = (ex * (y0 - middle[1]) - ey * (x0 - middle[0])) / det
+            s = (dx * (y0 - middle[1]) - dy * (x0 - middle[0])) / det
+            if t > 0 and -1e-6 <= s <= 1 + 1e-6:
+                return t + 0.55
+        raise SystemExit("FAIL: the chain band found no leg that way")
+    to_bone = lambda p: place["to_bone"](skeleton[bone], p)
+    grid = []
+    for i in range(ROWS):
+        row = []
+        for k in range(COLUMNS + 1):          # the last column repeats the first, for the texture seam
+            angle = 2 * math.pi * (k % COLUMNS) / COLUMNS
+            torn = CAGE_HIGH - CAGE_TORN * abs(math.sin((k % COLUMNS) * 1.7) * math.cos((k % COLUMNS) * 0.45))
+            z = CAGE_LOW + (torn - CAGE_LOW) * i / (ROWS - 1)
+            r = reach(z, angle)
+            row.append((middle[0] + r * math.cos(angle), middle[1] + r * math.sin(angle), z))
+        grid.append(row)
+    vertices, tris = [], []
+    for i, row in enumerate(grid):
+        run = 0.0
+        for k, p in enumerate(row):
+            if k:
+                run += math.dist(p, row[k - 1])
+            along = claw["unit"](claw["sub"](row[(k + 1) % COLUMNS], row[(k - 1) % COLUMNS]))
+            down = claw["unit"](claw["sub"](grid[max(i - 1, 0)][k], grid[min(i + 1, ROWS - 1)][k]))
+            out = claw["unit"](claw["cross"](along, claw["sub"]((0.0, 0.0, 0.0), down)))
+            if claw["dot"](out, (p[0] - middle[0], p[1] - middle[1], 0.0)) < 0:
+                out = tuple(-c for c in out)
+            origin = to_bone(p)
+            dirs = [claw["unit"](claw["sub"](to_bone(tuple(p[k2] + d[k2] for k2 in range(3))), origin))
+                    for d in (out, along, down)]
+            vertices.append((origin, struct.pack("<2e", run * DENSITY, (CAGE_HIGH - p[2]) * DENSITY), *dirs))
+    wide = COLUMNS + 1
+    for i in range(ROWS - 1):
+        for k in range(COLUMNS):
+            a = i * wide + k
+            tris += [(a, a + 1, a + wide + 1), (a, a + wide + 1, a + wide)]
+    chain = Nif(os.path.join(meshes, CHAIN_SOURCE))
+    chain_at = next(i for i, b in enumerate(chain.blocks)
+                    if b[0].endswith("TriShape") and chain.av_object(i)[0] == CHAIN_SHAPE)
+    chain_shader, chain_alpha = struct.unpack_from("<2i", chain.d, chain.av_object(chain_at)[2] + 20)
+    add("Chains", bone, vertices, tris, chain, chain_shader, chain_alpha, VERTEX_COLOURS)
 
 
 def shards(shape, cut, near=8.0):
