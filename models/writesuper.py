@@ -117,6 +117,8 @@ def main():
         for at in (4, ROOT_MATERIAL):          # every string reference must point into the new table
             old = struct.unpack_from("<i", shader, at)[0]
             text = source.string(old) if old >= 0 else None
+            if text is not None and text.lower() == MATERIAL.lower():
+                text = GREEN                           # the arm's own shader: ours is the green one
             struct.pack_into("<i", shader, at, -1 if text is None else string(text))
             refs.append(text)
         expected.append(tuple(refs))
@@ -157,6 +159,7 @@ def main():
         info = {}
         helmet(meshes, skeleton, arm_shapes, add, info=info)
         wrap(meshes, skeleton, arm_shapes, add)
+        liner(meshes, skeleton, arm, arm_shapes, info, add)
         cut = covered(arm_shapes[0], info)
         loose = shards(arm_shapes[0], cut)
         print("%d more shoulder triangles are loose pieces the chop left; the disc stays" % len(loose))
@@ -337,6 +340,87 @@ def covered(shape, info, margin=CHOP_MARGIN):
         if low is not None and height(c) > low - margin:
             out.add(n)
     return out
+
+
+LINER_DENSITY = 0.004               # texture distance per model unit, as the metal on the Scrappy pieces
+LINER_GAP = 1.0                      # how far under the helmet's inner surface the liner lies
+LINER_STEPS = (48, 20)               # grid round the helmet's axis, and from its top down to the rim
+LINER_SPREAD = 100.0                 # degrees down from the top the liner reaches
+
+
+def liner(meshes, skeleton, arm, arm_shapes, info, add):
+    """A smooth dome of the arm's own green metal just under the helmet, so the helmet's slots and open
+    underside show metal and not the sky. Rays from inside the bowl find its inner surface; the dome is
+    that surface pulled in by LINER_GAP, with the slots filled from their neighbours."""
+    up, side, fwd = info["up"], info["side"], info["fwd"]
+    pts = info["verts"]
+    ctr = [sum(p[k] for p in pts) / len(pts) for k in range(3)]
+    ctr = [ctr[k] - 3.0 * up[k] for k in range(3)]
+    tris = [tuple(pts[i] for i in t) for t in info["tris"]]
+    mounts = runpy.run_path(os.path.join(HERE, "mounts.py"))
+    n_round, n_down = LINER_STEPS
+    radius = {}
+    for a in range(n_round):
+        theta = 2 * math.pi * a / n_round
+        for b in range(n_down + 1):
+            phi = math.radians(LINER_SPREAD) * b / n_down
+            d = tuple(math.sin(phi) * (math.cos(theta) * side[k] + math.sin(theta) * fwd[k]) + math.cos(phi) * up[k]
+                      for k in range(3))
+            hits = mounts["hits"](ctr, d, tris)
+            radius[a, b] = min(h[0] for h in hits) if hits else None
+    # Fill the slots from their neighbours, then let each point keep the smallest radius near it, so the dome
+    # stays under the helmet wherever a slot let a ray reach a far part of it.
+    for _ in range(12):
+        fill = {}
+        for (a, b), r in radius.items():
+            if r is None:
+                near = [radius[(a + da) % n_round, b + db] for da, db in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                        if 0 <= b + db <= n_down and radius[(a + da) % n_round, b + db] is not None]
+                if near:
+                    fill[a, b] = sum(near) / len(near)
+        radius.update(fill)
+    if any(r is None for r in radius.values()):
+        raise SystemExit("FAIL: the helmet has parts the liner's rays cannot reach")
+    low = {key: min(radius[(key[0] + da) % n_round, min(max(key[1] + db, 0), n_down)]
+                    for da in (-1, 0, 1) for db in (-1, 0, 1)) - LINER_GAP for key in radius}
+
+    def at(a, b):
+        theta = 2 * math.pi * a / n_round
+        phi = math.radians(LINER_SPREAD) * b / n_down
+        d = tuple(math.sin(phi) * (math.cos(theta) * side[k] + math.sin(theta) * fwd[k]) + math.cos(phi) * up[k]
+                  for k in range(3))
+        r = low[a % n_round, b]
+        return tuple(ctr[k] + d[k] * r for k in range(3)), d
+    # The texture: a flat projection round one spot of the arm's own metal, near the helmet.
+    shape = next(iter(arm.shapes()))
+    data = shape_data(arm, shape["name"])
+    near = min(range(len(arm_shapes[0]["verts"])), key=lambda i: math.dist(arm_shapes[0]["verts"][i], ctr))
+    anchor = struct.unpack_from("<2e", data["vertices"][near], 8)
+    vertices, tris_out = [], []
+    for a in range(n_round):
+        for b in range(n_down):
+            corner = [(a, b), (a + 1, b), (a + 1, b + 1), (a, b + 1)]
+            quad = []
+            for ca, cb in corner:
+                p, d = at(ca, cb)
+                local = place["to_bone"](skeleton[SHOULDER], p)
+                u = (p[0] * side[0] + p[1] * side[1] + p[2] * side[2]) * LINER_DENSITY
+                v = (p[0] * fwd[0] + p[1] * fwd[1] + p[2] * fwd[2]) * LINER_DENSITY
+                normal = place["to_bone"](skeleton[SHOULDER], tuple(p[k] + d[k] for k in range(3)))
+                normal = tuple(normal[k] - local[k] for k in range(3))
+                quad.append((local, struct.pack("<2e", anchor[0] + u, anchor[1] + v), claw["unit"](normal)))
+            base = len(vertices)
+            for local, uv, normal in quad:
+                tangent = claw["unit"](claw["cross"](normal, (0.0, 0.0, 1.0)) if abs(normal[2]) < 0.9
+                                       else claw["cross"](normal, (0.0, 1.0, 0.0)))
+                vertices.append((local, uv, normal, tangent, claw["cross"](normal, tangent)))
+            tris_out += [(base, base + 2, base + 1), (base, base + 3, base + 2)]
+    base = len(vertices)           # both faces: the same dome again, facing inward
+    vertices += [(p, uv, tuple(-c for c in n), t, b) for p, uv, n, t, b in vertices]
+    tris_out += [(base + a, base + c, base + b) for a, b, c in tris_out[:len(tris_out)]]
+    check_facing(vertices[:base], tris_out[:len(tris_out) // 2], "liner")
+    shader_at = next(i for i, b in enumerate(arm.blocks) if b[0] == "BSLightingShaderProperty")
+    add("Liner", SHOULDER, vertices, tris_out, arm, shader_at, -1)
 
 
 def shards(shape, cut, near=8.0):
