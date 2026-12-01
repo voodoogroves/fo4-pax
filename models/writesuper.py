@@ -40,6 +40,8 @@ MATERIAL = "materials\\actors\\PowerArmor\\T45arm01.BGSM"     # the arm's own lo
 GREEN = "materials\\PAX\\PA_T45_Super.bgsm"                      # from makegreen.py
 SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape block
 HELMET, RAGS = "actors/supermutant/characterassets/smhat2.nif", "actors/supermutant/characterassets/smrags2_arms.nif"
+SINK = 3.0                           # how far the helmet is slid into the shoulder (the mockup had 0.5)
+CHOP_MARGIN = 0.5                    # arm triangles this close under the helmet's inner surface go too
 SHOULDER = "R_Pauldron"              # the bone the helmet rides: it moves with the shoulder pad
 N = 32                               # angular steps when measuring the arm's outline
 
@@ -67,6 +69,7 @@ def main():
         raise SystemExit("FAIL: the arm's material name is not as expected: %s" % strings)
     strings[same[0]] = GREEN                      # only the name moves; no block changes
     kept = len(blocks)
+    chopped, arm_shapes = None, None
     node_of = {arm.av_object(i)[0]: i for i in range(kept) if names[i] in NODES}
     children, expected, added = [], [], []
 
@@ -147,8 +150,14 @@ def main():
     if args.piece == "right" and not args.first:
         skeleton = place["skeleton"](os.path.join(meshes, "actors/powerarmor/characterassets/skeleton.nif"))
         arm_shapes = place["posed"](os.path.join(meshes, MODS + "pa_t45_rarm.nif"), skeleton)
-        helmet(meshes, skeleton, arm_shapes, add)
+        info = {}
+        helmet(meshes, skeleton, arm_shapes, add, info=info)
         wrap(meshes, skeleton, arm_shapes, add)
+        cut = covered(arm_shapes[0], info)
+        shape_at = names.index("BSSubIndexTriShape")
+        vertex_bytes = struct.unpack_from("<I", blocks[shape_at], NODE_HEAD + 42)[0] - 6 * len(arm_shapes[0]["tris"])
+        chopped = chop(blocks, names, arm_shapes[0], cut)
+        print("chopped %d of %d shoulder armor triangles the helmet sits in" % (len(cut), len(arm_shapes[0]["tris"])))
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
@@ -180,7 +189,14 @@ def main():
     # Read it back: vanilla blocks untouched, every string reference inside the table.
     check = Nif(args.out)
     for i in range(1, kept):
-        if bytes(block_of(check, i)) != bytes(block_of(arm, i)):
+        if i == shape_at and chopped is not None:        # only its triangle list may shrink
+            was, now = bytes(block_of(arm, i)), bytes(block_of(check, i))
+            tris_was = {struct.unpack_from("<3H", was, off) for off in range(NODE_HEAD + 46 + vertex_bytes, NODE_HEAD + 46 + vertex_bytes + 6 * len(arm_shapes[0]["tris"]), 6)}
+            tris_now = [struct.unpack_from("<3H", now, NODE_HEAD + 46 + vertex_bytes + 6 * j) for j in range(len(chopped))]
+            if now[NODE_HEAD + 46:NODE_HEAD + 46 + vertex_bytes] != was[NODE_HEAD + 46:NODE_HEAD + 46 + vertex_bytes] \
+                    or tris_now != chopped or not set(tris_now) <= tris_was:
+                raise SystemExit("FAIL: the chopped arm shape is not the vanilla one with triangles removed")
+        elif bytes(block_of(check, i)) != bytes(block_of(arm, i)):
             raise SystemExit("FAIL: vanilla block %d changed" % i)
     if check.strings[:len(arm.strings)] != strings[:len(arm.strings)]:
         raise SystemExit("FAIL: vanilla strings moved")
@@ -197,7 +213,7 @@ def main():
           % (args.out, len(out), len(children), expected))
 
 
-def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=0.5):
+def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=SINK, info=None):
     """The Super Mutant Bladed Helmet, seated on the shoulder and leaning out so its blade runs along
     the upper arm: the mockup's pauldron(), whose numbers the owner picked."""
     a = math.radians(lean)
@@ -221,10 +237,74 @@ def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=0.5):
     vertices = carried(part, data, lambda p: p)
     tris = [tuple(t) for t in shape["tris"]]
     check_facing(vertices, tris, "helmet")
+    if info is not None:                           # for the cut the helmet makes in the arm
+        info.update(verts=[suit(v) for v in shape["verts"]], tris=tris, up=up, side=side, fwd=fwd)
     shape_at = next(i for i, b in enumerate(source.blocks)
                     if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
     alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
     add("Helmet", SHOULDER, vertices, tris, source, data["shader"], alpha_at)
+
+
+def covered(shape, info, margin=CHOP_MARGIN):
+    """Numbers of the arm's triangles the helmet swallows: under its footprint (looking along its up)
+    and above its inner surface there, within `margin`."""
+    up, side, fwd = info["up"], info["side"], info["fwd"]
+    flat = lambda p: (sum(p[k] * side[k] for k in range(3)), sum(p[k] * fwd[k] for k in range(3)))
+    height = lambda p: sum(p[k] * up[k] for k in range(3))
+    cover = [(tuple(flat(info["verts"][i]) for i in t), tuple(height(info["verts"][i]) for i in t)) for t in info["tris"]]
+    boxes = [(min(p[0] for p in t), max(p[0] for p in t), min(p[1] for p in t), max(p[1] for p in t)) for t, _ in cover]
+
+    def lowest(pt):
+        low = None
+        for b, (t, hs) in zip(boxes, cover):
+            if not (b[0] <= pt[0] <= b[1] and b[2] <= pt[1] <= b[3]):
+                continue
+            (ax, ay), (bx, by), (cx, cy) = t
+            d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+            if abs(d) < 1e-12:
+                continue
+            l1 = ((by - cy) * (pt[0] - cx) + (cx - bx) * (pt[1] - cy)) / d
+            l2 = ((cy - ay) * (pt[0] - cx) + (ax - cx) * (pt[1] - cy)) / d
+            if l1 >= 0 and l2 >= 0 and l1 + l2 <= 1:
+                h = l1 * hs[0] + l2 * hs[1] + (1 - l1 - l2) * hs[2]
+                low = h if low is None else min(low, h)
+        return low
+    out = set()
+    for n, t in enumerate(shape["tris"]):
+        c = tuple(sum(shape["verts"][i][k] for i in t) / 3 for k in range(3))
+        low = lowest(flat(c))
+        if low is not None and height(c) > low - margin:
+            out.add(n)
+    return out
+
+
+def chop(blocks, names, shape, remove):
+    """Take the triangles `remove` out of the vanilla arm's shape block, as if the armor had been hacked
+    away to fit the helmet. Vertices stay as they are; the triangle list and segments are rewritten."""
+    at = names.index("BSSubIndexTriShape")
+    b = blocks[at]
+    ntris, = struct.unpack_from("<I", b, NODE_HEAD + 36)
+    nverts, size = struct.unpack_from("<HI", b, NODE_HEAD + 40)
+    desc, = struct.unpack_from("<Q", b, NODE_HEAD + 28)
+    first = NODE_HEAD + 46
+    faces = first + nverts * (desc & 0xF) * 4
+    if faces + ntris * 6 != first + size:
+        raise SystemExit("FAIL: the arm's shape block is not laid out as expected")
+    old = [struct.unpack_from("<3H", b, faces + 6 * i) for i in range(ntris)]
+    if old != [tuple(t) for t in shape["tris"]]:
+        raise SystemExit("FAIL: the arm's triangles are not the ones the preview reads")
+    segments = lambda total, k: struct.pack("<3I", total, k, k) + b"".join(
+        struct.pack("<IIiI", 0, total if j == k - 1 else 0, -1, 0) for j in range(k))
+    k = struct.unpack_from("<I", b, first + size + 4)[0]       # all the triangles sit in the last segment
+    if b[first + size:] != segments(ntris, k):
+        raise SystemExit("FAIL: the arm's segments are not the all-in-the-last pattern: %s" % b[first + size:].hex())
+    keep = [t for i, t in enumerate(old) if i not in remove]
+    n = len(keep)
+    new = bytearray(b[:faces]) + b"".join(struct.pack("<3H", *t) for t in keep) + segments(n, k)
+    struct.pack_into("<I", new, NODE_HEAD + 36, n)
+    struct.pack_into("<I", new, NODE_HEAD + 42, size - 6 * len(remove))
+    blocks[at] = bytes(new)
+    return keep
 
 
 def check_facing(vertices, tris, label):
