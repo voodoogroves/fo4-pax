@@ -41,7 +41,8 @@ LEFT_FOREARM = "LArm_ForeArm1"
 GREENS = {"materials\\actors\\powerarmor\\t45arm01.bgsm": "materials\\PAX\\PA_T45_Super.bgsm",       # from makegreen.py
           "materials\\actors\\powerarmor\\t45leg01.bgsm": "materials\\PAX\\PA_T45_SuperLeg.bgsm"}
 SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape block
-HELMET, RAGS = "actors/supermutant/characterassets/smhat2.nif", "actors/supermutant/characterassets/smrags2_arms.nif"
+HELMET = "actors/supermutant/characterassets/smhat2.nif"
+N = 32                               # angular steps when measuring an outline
 SINK = 3.0                           # how far the helmet is slid into the shoulder (the mockup had 0.5)
 CHOP_MARGIN = 0.5                    # arm triangles this close under the helmet's inner surface go too
 GRIND_AT = "inner"                   # where the helmet is ground off: "inner" the pauldron's end by the head, "x" its outer end,
@@ -49,15 +50,6 @@ GRIND_AT = "inner"                   # where the helmet is ground off: "inner" t
 GRIND = 0.0                          # the helmet is cut this far past the pauldron's end
 DISC = (18.0, 6.0, 126.0)            # the pauldron's bolted disc by the neck, which stays
 SHOULDER = "R_Pauldron"              # the bone the helmet rides: it moves with the shoulder pad
-CLOTH_UV = (0.04, 0.70, 0.03, 0.25)   # the clean tan cloth panel at the top of SMRags1's texture: u range, v range
-
-
-def cloth_uv(f, g):
-    """A texture coordinate in the cloth panel: f along the strip, g across it, both 0 to 1."""
-    return struct.pack("<2e", CLOTH_UV[0] + (CLOTH_UV[1] - CLOTH_UV[0]) * f, CLOTH_UV[2] + (CLOTH_UV[3] - CLOTH_UV[2]) * g)
-
-
-N = 32                               # angular steps when measuring the arm's outline
 
 
 def main():
@@ -171,7 +163,8 @@ def main():
         arm_shapes = place["posed"](os.path.join(meshes, MODS + "pa_t45_rarm.nif"), skeleton)
         info = {}
         helmet(meshes, skeleton, arm_shapes, add, info=info)
-        wrap(meshes, skeleton, arm_shapes, add)
+        borrow(meshes, skeleton, "RArm_ForeArm1", [place["to_bone"](skeleton["RArm_ForeArm1"], p) for p in surface_points(arm_shapes)],
+               "smrags2_arms.nif", lambda m, l: m[0] > 20, "RArm_ForeArm1", (0.5, 1.0), 27.0, add, "Wraps")
         liner(meshes, skeleton, arm, arm_shapes, info, add)
         plug(arm, arm_shapes, info, add)
         cut = covered(arm_shapes[0], info)
@@ -190,11 +183,12 @@ def main():
         calf = ("L" if args.piece == "lleg" else "R") + "Leg_Calf"
         if args.piece == "lleg":
             knee_guard(meshes, skeleton, points, calf, add)
-            leg_cloth(meshes, skeleton, calf, points, add,
-                      ribbon(points, 20, 40, 4.0, 6.0, seed=2) + [tail(points, 39, 1.9, 11, 3.4)])
+            borrow(meshes, skeleton, calf, [place["to_bone"](skeleton[calf], p) for p in points],
+                   "smrags1_lower.nif", lambda m, l: m[0] < 0 and m[2] < 46, calf, (0.12, 0.85), 42.0, add, "Boot")
         else:
             chain_band(meshes, skeleton, calf, points, add)
-            leg_cloth(meshes, skeleton, calf, points, add, ribbon(points, 23, 29, 2.0, 5.0, seed=8))
+            borrow(meshes, skeleton, calf, [place["to_bone"](skeleton[calf], p) for p in points],
+                   "smrags1_lower.nif", lambda m, l: m[0] > 0 and m[2] < 46, calf, (0.0, 0.85), 42.0, add, "Boot")
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
@@ -547,92 +541,8 @@ def leg_points(shape):
     return out
 
 
-def leg_ring(points, z):
-    """The leg's outline at height z: its middle, and how far out it is at each of N angles."""
-    near = [v for v in points if abs(v[2] - z) < 1.8]
-    cx = (min(v[0] for v in near) + max(v[0] for v in near)) / 2
-    cy = (min(v[1] for v in near) + max(v[1] for v in near)) / 2
-    r = [0.0] * N
-    for v in near:
-        n = int((math.atan2(v[1] - cy, v[0] - cx) % (2 * math.pi)) / (2 * math.pi) * N) % N
-        r[n] = max(r[n], math.hypot(v[0] - cx, v[1] - cy))
-    for n in range(N):
-        if not r[n]:
-            r[n] = max(r[(n - 1) % N], r[(n + 1) % N], 4.0)
-    return cx, cy, [max(r[n], (r[n - 1] + r[(n + 1) % N]) / 2) for n in range(N)]
 
 
-def leg_at(points, z, th, grow):
-    cx, cy, r = leg_ring(points, z)
-    f = (th % (2 * math.pi)) / (2 * math.pi) * N
-    i = int(f) % N
-    w = f - int(f)
-    d = r[i] * (1 - w) + r[(i + 1) % N] * w + grow
-    return (cx + d * math.cos(th), cy + d * math.sin(th), z)
-
-
-def ribbon(points, z0, z1, turns, width, phase=0.0, grow=0.7, seed=1):
-    """A ragged cloth strip winding round the leg from z0 to z1: steps of (top edge, bottom edge, outward)."""
-    rnd = random.Random(seed)
-    steps, out = int(abs(turns) * 40), []
-    for i in range(steps + 1):
-        t = i / steps
-        th = phase + 2 * math.pi * turns * t
-        z = z0 + (z1 - z0) * t
-        lift = grow + 0.15 * math.sin(i * 1.9)
-        out.append((leg_at(points, z + width / 2 + rnd.uniform(-.25, .25), th, lift),
-                    leg_at(points, z - width / 2 + rnd.uniform(-.35, .35), th, lift), (math.cos(th), math.sin(th), 0.0)))
-    return [out]
-
-
-def tail(points, z, th, length, width):
-    """A loose end of cloth hanging from the leg."""
-    top = leg_at(points, z, th, 1.4)
-    out, across = (math.cos(th), math.sin(th), 0.0), (-math.sin(th), math.cos(th), 0.0)
-    steps = []
-    for i in range(7):
-        t = i / 6
-        w = width * (1 - 0.55 * t) / 2
-        c = (top[0] + out[0] * 2.5 * t, top[1] + out[1] * 2.5 * t, top[2] - length * t)
-        steps.append((tuple(c[k] + across[k] * w for k in range(3)),
-                      tuple(c[k] - across[k] * w - (0, 0, 1.5 * (i % 2))[k] for k in range(3)), out))
-    return steps
-
-
-def leg_cloth(meshes, skeleton, bone, points, add, strips):
-    """Cloth strips on the leg, in the Super Mutant Wrist Wraps' own cloth, both faces drawn."""
-    source = Nif(os.path.join(meshes, RAGS))
-    shape = next(iter(source.shapes()))
-    data = shape_data(source, shape["name"])
-    vertices, tris = [], []
-    to_bone = lambda p: place["to_bone"](skeleton[bone], p)
-    for strip in strips:
-        base = len(vertices)
-        for i, (a, b, out) in enumerate(strip):
-            t = i / max(len(strip) - 1, 1)
-            for edge, p in ((0, a), (1, b)):
-                local = to_bone(p)
-                normal = claw["unit"](tuple(x - y for x, y in zip(to_bone(tuple(p[k] + out[k] for k in range(3))), local)))
-                tangent = claw["unit"](claw["cross"](normal, (0.0, 0.0, 1.0)) if abs(normal[2]) < 0.9
-                                       else claw["cross"](normal, (0.0, 1.0, 0.0)))
-                vertices.append((local, cloth_uv(t, edge), normal, tangent, claw["cross"](normal, tangent)))
-        for i in range(len(strip) - 1):
-            a = base + 2 * i
-            tris += [(a, a + 1, a + 3), (a, a + 3, a + 2)]
-    half = len(vertices)
-    vertices += [(p, uv, tuple(-c for c in n), t, b) for p, uv, n, t, b in vertices]
-    tris += [(half + a, half + c, half + b) for a, b, c in list(tris)]
-    # the winding of the first set must agree with the normals; else swap both sets
-    facing = sum(claw["dot"](claw["cross"](claw["sub"](vertices[b][0], vertices[a][0]),
-                                           claw["sub"](vertices[c][0], vertices[a][0])),
-                             tuple(sum(vertices[i][2][k] for i in (a, b, c)) for k in range(3))) > 0
-                 for a, b, c in tris[:len(tris) // 2])
-    if facing < len(tris) // 4:
-        tris = [(a, c, b) for a, b, c in tris]
-    shape_at = next(i for i, b in enumerate(source.blocks)
-                    if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
-    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
-    add("Cloth", bone, vertices, tris, source, data["shader"], alpha_at, VERTEX_COLOURS)
 
 
 def knee_guard(meshes, skeleton, points, bone, add):
@@ -724,6 +634,87 @@ def chain_band(meshes, skeleton, bone, points, add):
     add("Chains", bone, vertices, tris, chain, chain_shader, chain_alpha, VERTEX_COLOURS)
 
 
+def surface_points(shapes):
+    """Points spread over the shapes' surfaces, in suit coordinates."""
+    out = []
+    for s in shapes:
+        for t in s["tris"]:
+            a, b, c = (s["verts"][i] for i in t)
+            out += [tuple(a[k] + (b[k] - a[k]) * i / 4 + (c[k] - a[k]) * j / 4 for k in range(3))
+                    for i in range(5) for j in range(5 - i)]
+    return out
+
+
+def bone_outline(points, x):
+    """The outline of points (in a bone's coordinates, x along the bone) round x: the middle, and the radius at N angles."""
+    near = [q for q in points if abs(q[0] - x) < 1.6]
+    cy = (min(q[1] for q in near) + max(q[1] for q in near)) / 2
+    cz = (min(q[2] for q in near) + max(q[2] for q in near)) / 2
+    r = [0.0] * N
+    for q in near:
+        n = int((math.atan2(q[2] - cz, q[1] - cy) % (2 * math.pi)) / (2 * math.pi) * N) % N
+        r[n] = max(r[n], math.hypot(q[1] - cy, q[2] - cz))
+    for n in range(N):
+        if not r[n]:
+            r[n] = max(r[(n - 1) % N], r[(n + 1) % N], 3.0)
+    return cy, cz, r
+
+
+def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, pa_length, add, label, grow=0.8):
+    """Wear part of a super mutant model on a power armor bone: the part's triangles `pick` chooses, fitted
+    bone to bone (stretched to the bone's length and girth, then pushed out of the armor), in the model's own
+    cloth. `points` are the armor's surface in that bone's coordinates; `span` keeps only that part of the
+    super mutant bone's length (as fractions), `pa_length` is the armor bone's matching length."""
+    sm = place["skeleton"](os.path.join(meshes, "actors/supermutant/characterassets/skeleton.nif"))
+    path = os.path.join(meshes, "actors/supermutant/characterassets/" + source_name)
+    source = Nif(path)
+    shape = place["posed"](path, sm)[0]
+    data = shape_data(source, shape["name"])
+    if data["desc"] != SKINNED or tuple(data["local"][1]) != (1, 0, 0, 0, 1, 0, 0, 0, 1):
+        raise SystemExit("FAIL: %s is not laid out as expected" % source_name)
+    ends = {"RArm_ForeArm1": "RArm_Hand", "LLeg_Calf": "LLeg_Foot", "RLeg_Calf": "RLeg_Foot"}
+    length = place["to_bone"](sm[sm_bone], place["to_model"](sm[ends[sm_bone]], (0, 0, 0)))[0]
+    local = [place["to_bone"](sm[sm_bone], v) for v in shape["verts"]]
+    chosen = []
+    for t in shape["tris"]:
+        m = tuple(sum(shape["verts"][i][k] for i in t) / 3 for k in range(3))
+        l = tuple(sum(local[i][k] for i in t) / 3 for k in range(3))
+        if pick(m, l) and (span is None or span[0] * length <= l[0] <= span[1] * length):
+            chosen.append(tuple(t))
+    if not chosen:
+        raise SystemExit("FAIL: nothing of %s was picked" % source_name)
+    used = sorted({i for t in chosen for i in t})
+    kx = pa_length / length
+    src_r = sum(math.hypot(local[i][1], local[i][2]) for i in used) / len(used)
+    xs = [local[i][0] * kx for i in used]
+    out_r = sum(sum(bone_outline(points, min(max(x, 1.0), pa_length - 1.0))[2]) / N
+                for x in (min(xs), (min(xs) + max(xs)) / 2, max(xs))) / 3
+    kr = max(0.8, min(3.0, out_r / src_r * 1.05))
+    print("%s: %d triangles of %s, stretched x%.2f along and x%.2f round" % (label, len(chosen), source_name, kx, kr))
+
+    def fit(v):
+        x, y, z = place["to_bone"](sm[sm_bone], v)
+        x *= kx
+        cy, cz, r = bone_outline(points, min(max(x, 0.0), pa_length))
+        y, z = cy + kr * y, cz + kr * z
+        d = math.hypot(y - cy, z - cz)
+        f = (math.atan2(z - cz, y - cy) % (2 * math.pi)) / (2 * math.pi) * N
+        i = int(f) % N
+        need = max(r[i - 1], r[i], r[(i + 1) % N]) + grow
+        if d < need:                              # never inside the armor
+            y, z = cy + (y - cy) * need / max(d, 1e-6), cz + (z - cz) * need / max(d, 1e-6)
+        return (x, y, z)
+    part = {"used": used, "source": shape, "fn": fit}
+    vertices = carried(part, data, lambda p: p)
+    index = {old: n for n, old in enumerate(used)}
+    tris = [tuple(index[i] for i in t) for t in chosen]
+    check_facing(vertices, tris, label, 0.8)             # cloth with rope bands: some faces look the other way
+    shape_at = next(i for i, b in enumerate(source.blocks)
+                    if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
+    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
+    add(label, pa_bone, vertices, tris, source, data["shader"], alpha_at)
+
+
 def shards(shape, cut, near=8.0):
     """Pieces of the pauldron left loose by the chop: whole connected groups of the shoulder pad that are
     not the bolted disc. Thin torn sheets read badly, so they go too."""
@@ -781,73 +772,16 @@ def chop(blocks, names, shape, remove):
     return keep
 
 
-def check_facing(vertices, tris, label):
+def check_facing(vertices, tris, label, least=0.9):
     facing = sum(claw["dot"](claw["cross"](claw["sub"](vertices[b][0], vertices[a][0]),
                                            claw["sub"](vertices[c][0], vertices[a][0])),
                              tuple(sum(vertices[i][2][k] for i in (a, b, c)) for k in range(3))) > 0
                  for a, b, c in tris)
     print("%s: triangles facing with their normals: %d of %d" % (label, facing, len(tris)))
-    if facing < 0.9 * len(tris):
+    if facing < least * len(tris):
         raise SystemExit("winding disagrees with the normals")
 
 
-def wrap(meshes, skeleton, arm_shapes, add, z0=17.0, z1=23.0, turns=3.2):
-    """A ragged cloth wrap round the forearm near the wrist (the mockup's wrist()), in the Super Mutant
-    Wrist Wraps' own cloth. Every strip is doubled so both faces show."""
-    bone = "RArm_ForeArm1"
-    points = []
-    for s in arm_shapes:
-        for t in s["tris"]:
-            a, b, c = (s["verts"][i] for i in t)
-            points += [place["to_bone"](skeleton[bone], tuple(a[k] + (b[k] - a[k]) * i / 6 + (c[k] - a[k]) * j / 6
-                                                              for k in range(3)))
-                       for i in range(7) for j in range(7 - i)]
-    rnd = random.Random(11)
-    steps = int(turns * 40)
-
-    def outline(x):
-        near = [q for q in points if abs(q[0] - x) < 1.6]
-        cy = (min(q[1] for q in near) + max(q[1] for q in near)) / 2
-        cz = (min(q[2] for q in near) + max(q[2] for q in near)) / 2
-        r = [0.0] * N
-        for q in near:
-            n = int((math.atan2(q[2] - cz, q[1] - cy) % (2 * math.pi)) / (2 * math.pi) * N) % N
-            r[n] = max(r[n], math.hypot(q[1] - cy, q[2] - cz))
-        for n in range(N):
-            if not r[n]:
-                r[n] = max(r[(n - 1) % N], r[(n + 1) % N], 3.0)
-        return cy, cz, r
-
-    def point(x, th, grow):
-        cy, cz, r = outline(x)
-        n = int((th % (2 * math.pi)) / (2 * math.pi) * N) % N
-        d = max(r[n - 1], r[n], r[(n + 1) % N]) + grow
-        return (x, cy + d * math.cos(th), cz + d * math.sin(th)), (0.0, math.cos(th), math.sin(th))
-
-    source = Nif(os.path.join(meshes, RAGS))
-    shape = next(iter(source.shapes()))
-    data = shape_data(source, shape["name"])
-    vertices, tris = [], []
-    for i in range(steps + 1):
-        t = i / steps
-        th = 2 * math.pi * turns * t
-        x = z0 + (z1 - z0) * t
-        lift = 0.6 + 0.12 * math.sin(i * 1.9)
-        for edge, offset in ((0, 1.7 + rnd.uniform(-.2, .2)), (1, -1.7 + rnd.uniform(-.25, .25))):
-            p, normal = point(x + offset, th, lift)
-            tangent = (1.0, 0.0, 0.0)
-            vertices.append((p, cloth_uv(t, edge), normal, tangent, claw["cross"](normal, tangent)))
-    base = len(vertices)
-    vertices += [(p, uv, tuple(-c for c in n), t, b) for p, uv, n, t, b in vertices]
-    for i in range(steps):
-        a = 2 * i
-        for p, q, r in ((a, a + 1, a + 3), (a, a + 3, a + 2)):
-            tris += [(p, q, r), (base + p, base + r, base + q)]
-    check_facing(vertices, tris, "wrap")
-    shape_at = next(i for i, b in enumerate(source.blocks)
-                    if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
-    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
-    add("Wrap", bone, vertices, tris, source, data["shader"], alpha_at, VERTEX_COLOURS)
 
 
 if __name__ == "__main__":
