@@ -160,6 +160,7 @@ def main():
         helmet(meshes, skeleton, arm_shapes, add, info=info)
         wrap(meshes, skeleton, arm_shapes, add)
         liner(meshes, skeleton, arm, arm_shapes, info, add)
+        plug(arm, arm_shapes, info, add)
         cut = covered(arm_shapes[0], info)
         loose = shards(arm_shapes[0], cut)
         print("%d more shoulder triangles are loose pieces the chop left; the disc stays" % len(loose))
@@ -260,7 +261,7 @@ def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=SINK, i
     print("helmet ground off at the pauldron's %s end: %d of %d triangles remain" % (grind_at, len(tris), before))
     check_facing(vertices, tris, "helmet")
     if info is not None:                           # for the cut the helmet makes in the arm
-        info.update(verts=positions, tris=tris, up=up, side=side, fwd=fwd)
+        info.update(verts=positions, tris=tris, up=up, side=side, fwd=fwd, vertices=vertices)
     shape_at = next(i for i, b in enumerate(source.blocks)
                     if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
     alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
@@ -342,10 +343,12 @@ def covered(shape, info, margin=CHOP_MARGIN):
     return out
 
 
+PLUG_DENSITY = 0.004
 LINER_DENSITY = 0.004               # texture distance per model unit, as the metal on the Scrappy pieces
+LINER_FILL = 6                       # cells the liner reaches into a gap in the helmet
 LINER_GAP = 1.0                      # how far under the helmet's inner surface the liner lies
-LINER_STEPS = (48, 20)               # grid round the helmet's axis, and from its top down to the rim
-LINER_SPREAD = 100.0                 # degrees down from the top the liner reaches
+LINER_STEPS = (64, 30)               # grid round the helmet's axis, and from its top down to the rim
+LINER_SPREAD = 160.0                 # degrees down from the top the liner reaches
 
 
 def liner(meshes, skeleton, arm, arm_shapes, info, add):
@@ -368,9 +371,9 @@ def liner(meshes, skeleton, arm, arm_shapes, info, add):
                       for k in range(3))
             hits = mounts["hits"](ctr, d, tris)
             radius[a, b] = min(h[0] for h in hits) if hits else None
-    # Fill the slots from their neighbours, then let each point keep the smallest radius near it, so the dome
-    # stays under the helmet wherever a slot let a ray reach a far part of it.
-    for _ in range(12):
+    # Fill gaps (the slots) from their neighbours, but only two cells out from the helmet: the dome must not
+    # grow past its rim. Then each point keeps the smallest radius near it, so the dome stays under the helmet.
+    for _ in range(LINER_FILL):
         fill = {}
         for (a, b), r in radius.items():
             if r is None:
@@ -379,10 +382,12 @@ def liner(meshes, skeleton, arm, arm_shapes, info, add):
                 if near:
                     fill[a, b] = sum(near) / len(near)
         radius.update(fill)
-    if any(r is None for r in radius.values()):
-        raise SystemExit("FAIL: the helmet has parts the liner's rays cannot reach")
-    low = {key: min(radius[(key[0] + da) % n_round, min(max(key[1] + db, 0), n_down)]
-                    for da in (-1, 0, 1) for db in (-1, 0, 1)) - LINER_GAP for key in radius}
+    low = {}
+    for (a, b), r in radius.items():
+        if r is not None:
+            around = [radius[(a + da) % n_round, b + db] for da in (-1, 0, 1) for db in (-1, 0, 1)
+                      if 0 <= b + db <= n_down and radius[(a + da) % n_round, b + db] is not None]
+            low[a, b] = min(around) - LINER_GAP
 
     def at(a, b):
         theta = 2 * math.pi * a / n_round
@@ -395,11 +400,13 @@ def liner(meshes, skeleton, arm, arm_shapes, info, add):
     shape = next(iter(arm.shapes()))
     data = shape_data(arm, shape["name"])
     near = min(range(len(arm_shapes[0]["verts"])), key=lambda i: math.dist(arm_shapes[0]["verts"][i], ctr))
-    anchor = struct.unpack_from("<2e", data["vertices"][near], 8)
+    anchor = info["anchor"] = struct.unpack_from("<2e", data["vertices"][near], 8)
     vertices, tris_out = [], []
     for a in range(n_round):
         for b in range(n_down):
             corner = [(a, b), (a + 1, b), (a + 1, b + 1), (a, b + 1)]
+            if any(((ca % n_round), cb) not in low for ca, cb in corner):
+                continue                                  # beyond where the helmet reaches
             quad = []
             for ca, cb in corner:
                 p, d = at(ca, cb)
@@ -421,6 +428,78 @@ def liner(meshes, skeleton, arm, arm_shapes, info, add):
     check_facing(vertices[:base], tris_out[:len(tris_out) // 2], "liner")
     shader_at = next(i for i, b in enumerate(arm.blocks) if b[0] == "BSLightingShaderProperty")
     add("Liner", SHOULDER, vertices, tris_out, arm, shader_at, -1)
+
+
+PLUG_MAX = 24                        # holes in the helmet with at most this many edges get a plug
+PLUG_DEPTH = 1.0                     # how far behind the plate a plug sits
+
+
+def plug(arm, arm_shapes, info, add):
+    """Close the helmet's small holes (its windows and rivet holes) with patches of the arm's own metal, set a
+    little behind the plate. The big opening, where the helmet was ground off, stays open."""
+    vertices, tris = info["vertices"], info["tris"]
+    weld, canon = [], {}
+    for p in vertices:
+        weld.append(canon.setdefault(tuple(round(c, 3) for c in p[0]), len(canon)))
+    edges = {}
+    for t in tris:
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            a, b = weld[a], weld[b]
+            edges.setdefault((min(a, b), max(a, b)), []).append(1)
+    ring = {}
+    for (a, b), uses in edges.items():
+        if len(uses) == 1:
+            ring.setdefault(a, []).append(b)
+            ring.setdefault(b, []).append(a)
+    where, normal_of = {}, {}
+    for v, p in zip(weld, vertices):
+        where[v] = p[0]
+        normal_of.setdefault(v, []).append(p[2])
+    shape = next(iter(arm.shapes()))
+    data = shape_data(arm, shape["name"])
+    seen, out_v, out_t, count = set(), [], [], 0
+    for start in ring:
+        if start in seen:
+            continue
+        loop, prev, at = [start], None, start
+        seen.add(start)
+        while True:                                   # walk round the hole
+            nxt = [n for n in ring[at] if n != prev]
+            if not nxt or nxt[0] == start or nxt[0] in seen:
+                break
+            prev, at = at, nxt[0]
+            loop.append(at)
+            seen.add(at)
+        if len(loop) < 3 or len(loop) > PLUG_MAX or any(len(ring[v]) != 2 for v in loop):
+            continue
+        pts = [where[v] for v in loop]
+        centre = [sum(p[k] for p in pts) / len(pts) for k in range(3)]
+        out = claw["unit"](tuple(sum(n[k] for v in loop for n in normal_of[v]) for k in range(3)))
+        centre = tuple(centre[k] - out[k] * PLUG_DEPTH for k in range(3))
+        # a flat texture round the hole: any two directions square to the way out
+        t1 = claw["unit"](claw["cross"](out, (0.0, 0.0, 1.0)) if abs(out[2]) < 0.9 else claw["cross"](out, (0.0, 1.0, 0.0)))
+        t2 = claw["cross"](out, t1)
+        anchor = info["anchor"]                       # the liner's spot of the arm's own metal
+        for n in range(len(loop)):
+            tri = [centre, pts[n], pts[(n + 1) % len(loop)]]
+            facing = claw["dot"](claw["cross"](claw["sub"](tri[1], tri[0]), claw["sub"](tri[2], tri[0])), out)
+            if facing < 0:
+                tri = [tri[0], tri[2], tri[1]]
+            base = len(out_v)
+            for p in tri:
+                uv = struct.pack("<2e", anchor[0] + PLUG_DENSITY * sum(p[k] * t1[k] for k in range(3)),
+                                 anchor[1] + PLUG_DENSITY * sum(p[k] * t2[k] for k in range(3)))
+                out_v.append((p, uv, out, t1, t2))
+            out_t.append((base, base + 1, base + 2))
+        count += 1
+    if not out_t:
+        raise SystemExit("FAIL: no holes found to plug")
+    base = len(out_v)                                 # both faces
+    out_v += [(p, uv, tuple(-c for c in n), t, b) for p, uv, n, t, b in out_v]
+    out_t += [(base + a, base + c, base + b) for a, b, c in out_t]
+    print("plugged %d holes in the helmet" % count)
+    shader_at = next(i for i, b in enumerate(arm.blocks) if b[0] == "BSLightingShaderProperty")
+    add("Plug", SHOULDER, out_v, out_t, arm, shader_at, -1)
 
 
 def shards(shape, cut, near=8.0):
