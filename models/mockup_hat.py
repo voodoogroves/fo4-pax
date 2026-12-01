@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mock up the PAX training hat on a head. Standard library only.
 
-  python3 -I mockup_hat.py MESHES OUTDIR
+  python3 -I mockup_hat.py MESHES OUTDIR [--pick | --bases | --helmet]
 
 MESHES holds these, extracted with baunpack (paths start meshes/):
   from "Fallout4 - Meshes.ba2": actors/character/characterassets/basemalehead.nif,
@@ -10,7 +10,13 @@ MESHES holds these, extracted with baunpack (paths start meshes/):
   actors/robot/parts/headprotectron.nif, actors/protectron/protectron.nif,
   actors/character/characterassets/malebody.nif
 Writes hat_<letter>_<name>.png (six views each) hat_compare.png (A to C, then D to F),
-and hat_f2_chosen.png (--pick draws only that one). Coordinates: X to the wearer's right, Y forward,
+and hat_f2_chosen.png (--pick draws only that one). --bases instead draws the same junk on the hood,
+two flight helmets and the hazmat helmet (hat_base_<name>.png), on the female head with hair; also
+extract armor/flighthelmet/, armor/hazmatsuit/fhelmet.nif, characterassets/basefemalehead.nif and
+hair/female/femalehair21.nif.
+--helmet --wires MODEL.nif draws the light and wires on a built helmet. --helmet --sign N draws the lopsided set with Vault 88 construction sign N on the back (extract
+dlc06/setdressing/vaultworkshop/ from "DLCworkshop03 - Main.ba2"). --helmet draws three sets of bolt-ons on the T-45 helmet (helmet_bolts_<name>.png; the pick builds
+on "lopsided"); also extract actors/powerarmor/characterassets/mods/pa_t45_helmet.nif. Coordinates: X to the wearer's right, Y forward,
 Z up, as the head model. Previews only: no game model is written. The pictures are derived from
 game files: keep them out of every repo. Shared scripts are only read.
 """
@@ -100,7 +106,7 @@ class Parts:
         lens = prism((0.0, 8.3, 8.2), (0.0, 1.0, 0.25), 1.7, 1.4, 12)
         return out + [part(RED, lens["verts"], lens["tris"])]
 
-    def innards(self, at, size):
+    def innards(self, at, size, angles=(0, 0, 0)):
         """The Protectron head's insides, without its flat effect cards. The model lies in bone
         space (X up, Y forward, Z across), so it is stood up first."""
         out = []
@@ -109,7 +115,7 @@ class Parts:
                 continue
             tris = [t for group in nifpreview["loose_parts"](s) if len(group) > 4 for t in group]
             out.append(dict(s, tris=tris, verts=[(-v[2], v[1], v[0]) for v in s["verts"]]))
-        return placed(out, PINK, at, size)
+        return placed(out, PINK, at, size, angles)
 
     def shoulders(self):
         s = self.skinned("actors/character/characterassets/malebody")
@@ -257,6 +263,157 @@ def chosen(p, window=True):
     return out
 
 
+# Other bases, shown on the female head with hair, which stays now the hat takes no head slot.
+FLIGHT_AT = (0.0, 0.882, -120.844)     # the plain flight helmet is stored in suit coordinates
+
+
+def worn(p, paths, colour, shift=(0.0, 0.0, 0.0), glass=None):
+    """The shapes of worn models; those named in `glass` are left out when it is False."""
+    out = []
+    for path in paths:
+        for s in p.skinned(path):
+            see_through = s["name"] in ("glass:0", "Helmet01:1")
+            if see_through and glass is False:
+                continue
+            out.append(part(TEAL if see_through else colour,
+                            [tuple(v[k] + shift[k] for k in range(3)) for v in s["verts"]], s["tris"]))
+    return out
+
+
+def wearer(p):
+    head = "actors/character/characterassets/"
+    return (worn(p, [head + "basefemalehead"], GREY) + worn(p, [head + "hair/female/femalehair21"], BROWN)
+            + p.shoulders())
+
+
+def junk_on(p, side_x, coil_z, top):
+    """The chosen design's junk, fitted to a smaller shell: coils on the sides, tubes, the
+    insides and the light on a crown `top` high."""
+    out = p.innards((0.0, -1.5, top + 3.5), 8.0)
+    out += wire(BROWN, ((0.0, -0.5, top + 6.5), (0.0, 1.0, top + 9.0)), 0.4, 1)
+    q = prism((0.0, 1.1, top + 8.8), (0.0, 0.0, 1.0), 1.5, 2.0, 12)
+    out.append(part(RED, q["verts"], q["tris"]))
+    for side in (-1, 1):
+        out += p.coil((side * side_x, 0.0, coil_z), 5.5, (0, 0, side * 90))
+        out += p.tube((side * (side_x - 3.0), 0.0, top + 0.5), 6.5, (0, side * 36, 0))
+        out += wire(RED, ((side * (side_x + 0.8), 0, coil_z + 2), (side * (side_x + 5), 0, top),
+                          (side * (side_x + 2), 0, top + 6), (side * (side_x - 1), 0, top + 3)))
+        out += wire(GREEN, ((side * (side_x - 3.5), -0.5, top - 1.5), (side * 6.5, -3, top + 5),
+                            (side * 4, -2.5, top + 6), (side * 1.8, -1.5, top + 4)))
+    return out
+
+
+BASES = (("hood", lambda p, glass: p.hood(glass) + junk_on(p, 10.6, 3.0, 13.0)),
+         ("flight_plain", lambda p, glass: worn(p, ["armor/flighthelmet/helmet"], YELLOW, FLIGHT_AT, glass)
+          + junk_on(p, 8.8, 1.0, 11.5)),
+         ("flight_visor", lambda p, glass: worn(p, ["armor/flighthelmet/helmet01"], YELLOW, glass=glass)
+          + junk_on(p, 8.6, 1.0, 11.5)),
+         ("hazmat", lambda p, glass: worn(p, ["armor/hazmatsuit/fhelmet"], YELLOW) + junk_on(p, 10.6, 1.0, 11.5)))
+
+
+# The bolt-ons on the chosen base, the T-45 helmet as writehat.py wears it.
+HELMET_AT = (0.0, 3.67, -139.25)
+
+
+def bolted(p, insides):
+    """The T-45 helmet with a coil over each ear, two tubes and a light on the crown, and loose
+    wires; `insides` adds the Protectron's insides behind the light."""
+    out = p.shoulders() + worn(p, ["actors/powerarmor/characterassets/mods/pa_t45_helmet"], YELLOW, HELMET_AT)
+    light = (0.0, -1.0 if not insides else 2.0, 21.0 if not insides else 23.5)
+    if insides:
+        out += p.innards((0.0, -3.0, 18.5), 9.0)
+    foot = 15.0 if not insides else 20.5
+    out += wire(BROWN, ((0.0, light[1] - 1.5, foot), light), 0.4, 1)
+    q = prism((light[0], light[1], light[2] - 0.2), (0.0, 0.0, 1.0), 1.5, 2.0, 12)
+    out.append(part(RED, q["verts"], q["tris"]))
+    for side in (-1, 1):
+        out += p.coil((side * 12.8, -2.0, 6.0), 5.5, (0, 0, side * 90))
+        out += p.tube((side * 6.0, -1.0, 17.5), 6.5, (0, side * 32, 0))
+        out += wire(RED, ((side * 14.0, -2, 8), (side * 17, -2, 17), (side * 13, -1.5, 23),
+                          (side * 7.6, -1, 20.0)))
+        end = (side * 2.0, -3.0, 20.0) if insides else (side * 0.5, -2.0, 18.5)
+        out += wire(GREEN, ((side * 4.8, -1.5, 15.5), (side * 6, -5, 21), (side * 4, -5, 23), end))
+        out += wire(BROWN, ((side * 12.8, -3.0, 4.0), (side * 12, -10, 5), (side * 6, -13, 12),
+                            (side * 2.0, -8, 14.5)))
+    return out
+
+
+def wiring():
+    """The light on its kinked stalk, standing on the crown, and the uneven wires of the
+    "lopsided" set."""
+    out = []
+    for a, b in (((3.5, 1.5, 14.8), (4.4, 2.0, 20.0)), ((4.4, 2.0, 20.0), (7.0, 2.5, 22.6))):
+        out += wire(BROWN, (a, b), 0.4, 1)
+    q = prism((7.0, 2.5, 22.2), (0.5, 0.0, 0.85), 1.5, 2.0, 12)
+    out.append(part(RED, q["verts"], q["tris"]))
+    # Ear to tall tube, tall tube to insides, short tube to insides, capacitor to the back of the
+    # insides, and one from the coil round the back.
+    out += wire(RED, ((-14.5, -2, 8), (-20, -2, 17), (-17, -1, 27), (-10.8, 0, 20.5)))
+    out += wire(GREEN, ((-6.2, -0.5, 14.5), (-8, -5, 21), (-6, -6, 23), (-2.4, -3.5, 20.0)))
+    out += wire(GREEN, ((7.0, -4.3, 18.4), (7, -7, 23), (4, -6, 22.5), (2.4, -3.5, 19.5)))
+    out += wire(RED, ((15.0, -3, 9.0), (17, -7, 16), (10, -8, 18), (2.0, -5.0, 16.5)))
+    out += wire(BROWN, ((-12.8, -3.0, 4.0), (-14, -12, 6), (-8, -13, 15), (-2.0, -6.0, 16.0)))
+    return out
+
+
+def lopsided(p):
+    """The full set, off balance, weighted away from the helmet's own side lamp (which is on +X):
+    the insides on the centre line, a coil on that ear and a capacitor on the other, one tall tube and
+    one short, the light on a bent stalk towards +X."""
+    out = p.shoulders() + worn(p, ["actors/powerarmor/characterassets/mods/pa_t45_helmet"], YELLOW, HELMET_AT)
+    out += p.innards((0.0, -3.0, 18.5), 9.5)
+    out += p.coil((-13.0, -2.0, 6.0), 6.5, (0, 0, -90))
+    out += p.capacitor((13.0, -3.0, 6.0), 7.25, (0, 0, 90))
+    out += p.tube((-8.2, 0.0, 17.2), 9.0, (0, -40, 0))
+    out += p.tube((5.8, -4.0, 16.4), 5.5, (14, 22, 0))
+    out += wiring()
+    return out
+
+
+# A Vault 88 construction sign on the back: its width, its bottom edge, and the helmet's rearmost
+# y at some heights, which the plate is bent to follow (it also wraps round, by WRAP at x = 6).
+SIGN_WIDE, SIGN_BOTTOM, WRAP = 11.0, 2.8, 1.3
+BACK = ((2.0, -12.3), (4.0, -10.9), (6.0, -10.5), (8.0, -10.0), (10.0, -9.7), (12.0, -9.0), (14.0, -7.8))
+STANDOFF = 0.5
+
+
+def behind(z):
+    for (a, ya), (b, yb) in zip(BACK, BACK[1:]):
+        if z <= b:
+            return ya + (yb - ya) * max(z - a, 0.0) / (b - a)
+    return BACK[-1][1]
+
+
+def sign(p, number):
+    s = p.skinned("dlc06/setdressing/vaultworkshop/dlc06vaultsignconstruct%02d" % number)[0]
+    verts, tris = list(s["verts"]), list(s["tris"])
+    for _ in range(3):                  # cut finer, so the plate can bend
+        mids, cut = {}, []
+
+        def mid(a, b):
+            key = (min(a, b), max(a, b))
+            if key not in mids:
+                mids[key] = len(verts)
+                verts.append(tuple((verts[a][k] + verts[b][k]) / 2 for k in range(3)))
+            return mids[key]
+        for a, b, c in tris:
+            ab, bc, ca = mid(a, b), mid(b, c), mid(c, a)
+            cut += [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]
+        tris = cut
+    low = [min(v[k] for v in verts) for k in range(3)]
+    high = [max(v[k] for v in verts) for k in range(3)]
+    scale = SIGN_WIDE / (high[1] - low[1])
+    out = []
+    for v in verts:                     # it faces +X as stored: turned to face back
+        x = (v[1] - (low[1] + high[1]) / 2) * scale
+        z = SIGN_BOTTOM + (v[2] - low[2]) * scale
+        out.append((x, behind(z) - STANDOFF + WRAP * (x / 6.0) ** 2 - (v[0] - low[0]) * scale, z))
+    return [part(TEAL, out, tris)]
+
+
+BOLTED = (("full", True), ("light", False))
+
+
 def pixels(path):
     """The unfiltered image data of a picture render() wrote, and its header chunk."""
     data = open(path, "rb").read()
@@ -281,9 +438,14 @@ def save(path, header, rows):
 
 def glassy(p, path, solid=0.3):
     """The pick with see-through glass, faked: the pictures with and without it, mixed."""
-    render(p.head() + chosen(p, True), 500, path)
+    see_through(lambda window: p.head() + chosen(p, window), path, solid)
+
+
+def see_through(make, path, solid=0.3):
+    """Draw make(True) and make(False), the glass faked by mixing the two."""
+    render(make(True), 500, path)
     header, with_glass = pixels(path)
-    render(p.head() + chosen(p, False), 500, path)
+    render(make(False), 500, path)
     without = pixels(path)[1]
     save(path, header, bytes(a if a == b else round(a * solid + b * (1 - solid))
                              for a, b in zip(with_glass, without)))
@@ -327,12 +489,45 @@ def main():
     ap.add_argument("meshes")
     ap.add_argument("outdir")
     ap.add_argument("--pick", action="store_true", help="draw only the chosen design")
+    ap.add_argument("--lopsided", action="store_true", help="with --helmet, draw only that set")
+    ap.add_argument("--wires", help="with --helmet, draw the light and wires on this built model")
+    ap.add_argument("--sign", type=int, help="with --helmet, add Vault 88 construction sign N to the back")
+    ap.add_argument("--bases", action="store_true", help="draw the junk on other bases, with hair")
+    ap.add_argument("--helmet", action="store_true", help="draw the bolt-ons on the T-45 helmet")
     args = ap.parse_args()
     meshes = args.meshes
     if os.path.isdir(os.path.join(meshes, "meshes")):
         meshes = os.path.join(meshes, "meshes")
     p = Parts(meshes)
     os.makedirs(args.outdir, exist_ok=True)
+    if args.helmet and args.wires:
+        shapes = [q for q in Nif(args.wires).shapes() if not q["name"].startswith("HelmetNeck")]
+        colours = (PINK, YELLOW, ORANGE, PURPLE, TEAL, TEAL, TEAL, TEAL, PINK, TEAL, GREY)
+        built = [part(colours[min(n, 10)], q["verts"], q["tris"]) for n, q in enumerate(shapes)]
+        path = os.path.join(args.outdir, "helmet_wires.png")
+        render(p.shoulders() + built + wiring(), 500, path)
+        print("drawn", path)
+        return
+    if args.helmet and args.sign:
+        path = os.path.join(args.outdir, "helmet_sign_%02d.png" % args.sign)
+        render(lopsided(p) + sign(p, args.sign), 500, path)
+        print("drawn", path)
+        return
+    if args.helmet:
+        for name, insides in () if args.lopsided else BOLTED:
+            path = os.path.join(args.outdir, "helmet_bolts_%s.png" % name)
+            render(bolted(p, insides), 500, path)
+            print("drawn", path, flush=True)
+        path = os.path.join(args.outdir, "helmet_bolts_lopsided.png")
+        render(lopsided(p), 500, path)
+        print("drawn", path)
+        return
+    if args.bases:
+        for name, make in BASES:
+            path = os.path.join(args.outdir, "hat_base_%s.png" % name)
+            see_through(lambda glass: wearer(p) + make(p, glass), path)
+            print("drawn", path, flush=True)
+        return
     drawn = []
     for letter, name, make in () if args.pick else VARIANTS:
         path = os.path.join(args.outdir, "hat_%s_%s.png" % (letter, name))
