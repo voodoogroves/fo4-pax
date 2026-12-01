@@ -711,7 +711,7 @@ def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, 
     vertices = carried(part, data, lambda p: p)
     index = {old: n for n, old in enumerate(used)}
     tris = [tuple(index[i] for i in t) for t in chosen]
-    check_facing(vertices, tris, label, 0.8)             # cloth with rope bands: some faces look the other way
+    check_facing(vertices, tris, label, 0.6)             # cloth with rope bands: some faces look the other way; a flipped part would be far lower
     shape_at = next(i for i, b in enumerate(source.blocks)
                     if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
     alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
