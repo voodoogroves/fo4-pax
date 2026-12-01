@@ -527,8 +527,8 @@ def plug(arm, arm_shapes, info, add):
 CAGE_LOW, CAGE_HIGH, CAGE_TORN = 22.0, 39.5, 2.5     # the chain-link band's heights, and how far its top is torn down
 CHAIN_SOURCE, CHAIN_SHAPE = leg["CHAIN_SOURCE"], leg["CHAIN_SHAPE"]
 COLUMNS, ROWS, DENSITY = leg["COLUMNS"], leg["ROWS"], leg["DENSITY"]
-KNEE_SCALE = 1.0                     # the Cage Helmet, as a knee guard
-KNEE_OUT = 0.15                      # how much of its depth stands out in front of the knee
+KNEE_SCALE = 1.1                     # the Cage Helmet, as a knee guard
+KNEE_OUT = 0.35                      # how much of its depth stands out in front of the knee
 
 
 def leg_points(shape):
@@ -716,6 +716,48 @@ def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, 
                     if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
     alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
     add(label, pa_bone, vertices, tris, source, data["shader"], alpha_at)
+    sleeve(points, xs, [data["vertices"][i] for i in used], pa_bone, source, data["shader"], alpha_at, add, label, grow)
+
+
+def sleeve(points, xs, raws, pa_bone, source, shader_at, alpha_at, add, label, grow, rows=10, columns=32):
+    """A thin backing under borrowed cloth, in the same cloth, so a gap in the cloth shows cloth and not armor:
+    a two-sided shell just outside the armor's outline over the cloth's length."""
+    lo, hi = max(min(xs), 2.0) + 2.5, max(xs) - 2.5                 # a little short of the cloth's ragged ends
+    uvs = [struct.unpack_from("<2e", raw, 8) for raw in raws]
+    uv = struct.pack("<2e", sorted(u[0] for u in uvs)[len(uvs) // 2], sorted(u[1] for u in uvs)[len(uvs) // 2])
+    grid = []
+    for i in range(rows + 1):
+        x = lo + (hi - lo) * i / rows
+        cy, cz, r = bone_outline(points, min(max(x, 2.0), 1000.0))
+        row = []
+        for k in range(columns + 1):
+            theta = 2 * math.pi * (k % columns) / columns
+            j = int(theta / (2 * math.pi) * N) % N
+            reach = max(r[(j + d) % N] for d in range(-2, 3)) + grow * 0.5
+            row.append(((x, cy + reach * math.cos(theta), cz + reach * math.sin(theta)),
+                        claw["unit"]((0.0, math.cos(theta), math.sin(theta)))))
+        grid.append(row)
+    vertices, tris = [], []
+    for i in range(rows + 1):
+        for k in range(columns + 1):
+            p, n = grid[i][k]
+            tangent = (1.0, 0.0, 0.0)
+            vertices.append((p, uv, n, tangent, claw["cross"](n, tangent)))
+    wide = columns + 1
+    for i in range(rows):
+        for k in range(columns):
+            a = i * wide + k
+            tris += [(a, a + 1, a + wide + 1), (a, a + wide + 1, a + wide)]
+    facing = sum(claw["dot"](claw["cross"](claw["sub"](vertices[b][0], vertices[a][0]),
+                                           claw["sub"](vertices[c][0], vertices[a][0])),
+                             tuple(sum(vertices[i][2][k] for i in (a, b, c)) for k in range(3))) > 0
+                 for a, b, c in tris)
+    if facing < len(tris) / 2:
+        tris = [(a, c, b) for a, b, c in tris]
+    half = len(vertices)                                  # both faces
+    vertices += [(p, u, tuple(-c for c in n), t, b) for p, u, n, t, b in vertices]
+    tris += [(half + a, half + c, half + b) for a, b, c in list(tris)]
+    add(label + "Under", pa_bone, vertices, tris, source, shader_at, alpha_at)
 
 
 def shards(shape, cut, near=8.0):
