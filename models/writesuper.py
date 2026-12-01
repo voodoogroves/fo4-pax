@@ -42,8 +42,9 @@ SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape
 HELMET, RAGS = "actors/supermutant/characterassets/smhat2.nif", "actors/supermutant/characterassets/smrags2_arms.nif"
 SINK = 3.0                           # how far the helmet is slid into the shoulder (the mockup had 0.5)
 CHOP_MARGIN = 0.5                    # arm triangles this close under the helmet's inner surface go too
-GRIND_AT = "z"                       # where the helmet is ground off: "x" the pauldron's outer end, "z" its lower end, None not at all
-GRIND = 0.0                          # the helmet is cut this far past the pauldron's outer end
+GRIND_AT = "inner"                   # where the helmet is ground off: "inner" the pauldron's end by the head, "x" its outer end,
+                                     # "z" its lower end, None not at all
+GRIND = 0.0                          # the helmet is cut this far past the pauldron's end
 SHOULDER = "R_Pauldron"              # the bone the helmet rides: it moves with the shoulder pad
 N = 32                               # angular steps when measuring the arm's outline
 
@@ -238,13 +239,15 @@ def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=SINK, i
             "fn": lambda v: place["to_bone"](skeleton[SHOULDER], suit(v))}
     vertices = carried(part, data, lambda p: p)
     tris = [tuple(t) for t in shape["tris"]]
-    # Ground flat where the T-45 pauldron ends: GRIND_AT "x" at its outer end, "z" at its lower end.
+    # Ground flat where the T-45 pauldron ends: GRIND_AT "inner" at its end by the head.
     positions = [suit(v) for v in shape["verts"]]
     before = len(tris)
     pad = [v for q in arm_shapes for t in q["tris"] for i in t for v in (q["verts"][i],)
            if place["dominant"](q, i) == SHOULDER]
     if grind_at == "x":
         vertices, positions, tris = clip(vertices, positions, tris, max(v[0] for v in pad) + GRIND, 0, True)
+    elif grind_at == "inner":
+        vertices, positions, tris = clip(vertices, positions, tris, min(v[0] for v in pad) - GRIND, 0, False)
     elif grind_at == "z":
         vertices, positions, tris = clip(vertices, positions, tris, min(v[2] for v in pad) - GRIND, 2, False)
     print("helmet ground off at the pauldron's %s end: %d of %d triangles remain" % (grind_at, len(tris), before))
