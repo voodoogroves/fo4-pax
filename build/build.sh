@@ -51,6 +51,7 @@ rm -f "$OUT/super/shield.nif"
 python3 -I "$REPO/models/placeshield.py" "$MESHES/meshes" "$OUT/super" --slide 0 --tilt -12 --roll -40 --out 5.0 \
 	--arm pa_t45_larm.nif --mounts --no-render --write "$OUT/super/shield.nif" > "$OUT/SuperLeftArm.log"
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45LeftArm.nif" "$OUT/super/shield.nif"
+python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45LeftArm_1st.nif" --first
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 "$REPO/build/compile.sh" PAX:TorsoVolley

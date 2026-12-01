@@ -398,19 +398,113 @@ def torso_effects():
     return effect, worn
 
 
+# The Super T45 left arm: a T-45 arm with the super mutant gauntlet shield. The same stats as the
+# T-45 arm, +1 Strength, and while blocking the shield cuts damage (the values the test mod proved).
+T45_ARM, T45_ARM_MOD = 0x00154ABD, 0x0018DFC3        # ARMO Armor_Power_T45_ArmLeft, OMOD PA_T45_ArmLeft
+(SUPER_ARM_MOD, SUPER_ARM, SUPER_ARM_RECIPE, SUPER_SHIELD_PERK, SUPER_SHIELD_EFFECT, SUPER_ARM_ENCH,
+ SUPER_NAMING) = range(0x010008D0, 0x010008D7)
+SUPER_ARM_MODEL = r"PAX\Armor\SuperT45LeftArm.nif"
+SUPER_ARM_NAME = "Super T-45 Left Arm"
+SUPER_SWAPS = {w: "Super " + w for w in ("T-45", "T-45b", "T-45c", "T-45d", "T-45e", "T-45f")}
+FORTIFY_STRENGTH = 0x0004D885                       # MGEF AbFortifyStrength, as EnchPA_Strength uses
+IS_BLOCKING = 569                                   # condition function, as the Cavalier's legendary effect
+INCOMING, EXPLOSION = (36, 3), (124, 1)             # perk entry points and their number of condition tabs
+SHIELD_ENTRIES = ((EXPLOSION, 0.50), (INCOMING, 0.80))      # only while blocking: explosions x0.5, all damage x0.8
+
+
+def super_arm_effects():
+    """The shield perk, the effect that adds it and one constant enchantment: the perk and +1 Strength."""
+    vanilla = {formid: dict(fields) for _, formid, fields in esp.records(str(GAME), {"MGEF", "ENCH"})
+               if formid in (ADD_PERK_EFFECT, ADD_PERK_ENCH)}
+    body = [text("EDID", "PAXSuperShieldPerk"), text("FULL", "Gauntlet Shield"),
+            text("DESC", "While blocking, hits hurt less and explosions much less."),
+            sub("DATA", bytes((0, 0, 1, 0, 1)))]
+    for number, ((entry, tabs), factor) in enumerate(SHIELD_ENTRIES):
+        body += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((entry, 3, tabs))),
+                 sub("PRKC", bytes((0,))),          # the perk owner
+                 sub("CTDA", struct.pack("<B3xfH2xIIIIi", 0, 1.0, IS_BLOCKING, 0, 0, 0, 0, -1)),
+                 sub("EPFT", b"\x01"), sub("EPFB", struct.pack("<H", number)),
+                 sub("EPFD", struct.pack("<f", factor)), sub("PRKF", b"")]
+    perk_ = record("PERK", SUPER_SHIELD_PERK, b"".join(body))
+    data = vanilla[ADD_PERK_EFFECT]["DATA"]
+    if data.count(VANILLA_PERK) != 1:
+        raise SystemExit("FAIL: the vanilla add-perk effect is not as expected")
+    effect = record("MGEF", SUPER_SHIELD_EFFECT, b"".join([
+        text("EDID", "PAXSuperShieldAddPerk"), text("FULL", "Gauntlet Shield"),
+        sub("DATA", data.replace(VANILLA_PERK, struct.pack("<I", SUPER_SHIELD_PERK))),
+        sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    strength = next(dict(f) for _, i, f in esp.records(str(GAME), {"ENCH"}) if i == 0x00238383)   # EnchPA_Strength
+    if strength["ENIT"] != vanilla[ADD_PERK_ENCH]["ENIT"] or struct.unpack("<I", strength["EFID"])[0] != FORTIFY_STRENGTH:
+        raise SystemExit("FAIL: the vanilla Strength enchantment is not as expected")
+    ench = record("ENCH", SUPER_ARM_ENCH, b"".join([
+        text("EDID", "PAXSuperArmEnch"), sub("OBND", bytes(12)), text("FULL", "Super T-45 Arm"),
+        sub("ENIT", strength["ENIT"]),
+        u32("EFID", FORTIFY_STRENGTH), sub("EFIT", struct.pack("<fII", 1.0, 0, 0)),     # +1 Strength
+        u32("EFID", SUPER_SHIELD_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
+    return perk_, effect, ench
+
+
+def super_arm():
+    """The Super T45 left arm: its model mod, the piece and the recipe that makes it from a T-45 arm."""
+    def vanilla(kind, wanted):
+        return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
+    mod = dict(vanilla("OMOD", T45_ARM_MOD))
+    omod = record("OMOD", SUPER_ARM_MOD, b"".join([
+        text("EDID", "PAXSuperArmModel"), text("FULL", SUPER_ARM_NAME), text("DESC", ""),
+        text("MODL", SUPER_ARM_MODEL), sub("DATA", mod["DATA"])]))
+    body, names_, combos = [], 0, []
+    old = struct.pack("<I", T45_ARM_MOD)
+    for tag, data in vanilla("ARMO", T45_ARM):
+        if tag == "EDID":
+            body.append(text("EDID", "PAXSuperArmLeft"))
+        elif tag == "FULL" and not names_:
+            names_ = 1
+            body.append(text("FULL", SUPER_ARM_NAME))
+            body.append(u32("EITM", SUPER_ARM_ENCH))
+        elif tag == "DESC":
+            body.append(text("DESC", "A T-45 left arm with a super mutant's Heavy Gauntlet as a shield. "
+                                     "+1 Strength. While blocking, hits and explosions hurt less."))
+        elif tag == "INRD":
+            body.append(u32("INRD", SUPER_NAMING))
+        elif tag in ("OBTE", "OBTF", "FULL", "OBTS"):          # the default combination only
+            if tag == "OBTS" and not combos:
+                if data.count(old) != 1:
+                    raise SystemExit("FAIL: the T-45 arm's default combination is not as expected")
+                combos.append(data.replace(old, struct.pack("<I", SUPER_ARM_MOD)))
+        else:
+            body.append(sub(tag, data))
+    if not combos:
+        raise SystemExit("FAIL: the T-45 arm has no default combination")
+    # Put the combination where the vanilla ones started: before the end marker.
+    stop = body.index(sub("STOP", b""))
+    body[stop:stop] = [u32("OBTE", 1), sub("OBTS", combos[0])]
+    armo = record("ARMO", SUPER_ARM, b"".join(body))
+    # The recipe uses up a T-45 left arm and a pair of Heavy Gauntlets and costs nothing else.
+    recipe = record("COBJ", SUPER_ARM_RECIPE, b"".join([
+        text("EDID", "PAXSuperArmRecipe"),
+        sub("FVPA", struct.pack("<2I", T45_ARM, 1) + struct.pack("<2I", GAUNTLET, 1)),
+        text("DESC", "Uses up a T-45 left arm, yours or one in the workshop, and a super mutant's Heavy "
+                     "Gauntlets. Nothing from the arm carries over. Keep any you value out of both."),
+        u32("CNAM", SUPER_ARM), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
+    return omod, armo, recipe
+
+
 def build():
     leg_mods, legs, leg_recipes = map(list, zip(*(crafted_leg(*spec) for spec in LEGS)))
     tooth_spell, tooth_perk, tooth_effect, tooth_ench = tooth_effects()
     brick_perk, brick_effect, brick_ench = brick_effects()
     volley_aim, volley_weapon = volley_gun()
     torso_effect, torso_ench = torso_effects()
+    super_perk, super_effect, super_ench = super_arm_effects()
+    super_mod, super_armor, super_recipe = super_arm()
     names = [naming(), naming(BLADED_NAMING, "PAXBladedNaming", BLADED_SWAPS),
-             naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS)]
-    groups = [("MGEF", [tooth_effect, brick_effect, torso_effect]),
-              ("ENCH", [tooth_ench, brick_ench, torso_ench]), ("SPEL", [tooth_spell]),
-              ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
-              ("COBJ", leg_recipes + backups()), ("PERK", [tooth_perk, brick_perk]),
-              ("OMOD", leg_mods), ("INNR", names)]
+             naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS),
+             naming(SUPER_NAMING, "PAXSuperNaming", SUPER_SWAPS)]
+    groups = [("MGEF", [tooth_effect, brick_effect, torso_effect, super_effect]),
+              ("ENCH", [tooth_ench, brick_ench, torso_ench, super_ench]), ("SPEL", [tooth_spell]),
+              ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs + [super_armor]),
+              ("COBJ", leg_recipes + backups() + [super_recipe]), ("PERK", [tooth_perk, brick_perk, super_perk]),
+              ("OMOD", leg_mods + [super_mod]), ("INNR", names)]
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups
     # The next free ID is above every record here. IDs are never reused: saves hold them.
     header = record("TES4", 0, b"".join([
