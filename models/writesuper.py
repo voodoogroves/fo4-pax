@@ -49,6 +49,14 @@ GRIND_AT = "inner"                   # where the helmet is ground off: "inner" t
 GRIND = 0.0                          # the helmet is cut this far past the pauldron's end
 DISC = (18.0, 6.0, 126.0)            # the pauldron's bolted disc by the neck, which stays
 SHOULDER = "R_Pauldron"              # the bone the helmet rides: it moves with the shoulder pad
+CLOTH_UV = (0.04, 0.70, 0.03, 0.25)   # the clean tan cloth panel at the top of SMRags1's texture: u range, v range
+
+
+def cloth_uv(f, g):
+    """A texture coordinate in the cloth panel: f along the strip, g across it, both 0 to 1."""
+    return struct.pack("<2e", CLOTH_UV[0] + (CLOTH_UV[1] - CLOTH_UV[0]) * f, CLOTH_UV[2] + (CLOTH_UV[3] - CLOTH_UV[2]) * g)
+
+
 N = 32                               # angular steps when measuring the arm's outline
 
 
@@ -183,10 +191,10 @@ def main():
         if args.piece == "lleg":
             knee_guard(meshes, skeleton, points, calf, add)
             leg_cloth(meshes, skeleton, calf, points, add,
-                      ribbon(points, 20, 40, 4.0, 3.6, seed=2) + [tail(points, 39, 1.9, 11, 3.4)])
+                      ribbon(points, 20, 40, 4.0, 6.0, seed=2) + [tail(points, 39, 1.9, 11, 3.4)])
         else:
             chain_band(meshes, skeleton, calf, points, add)
-            leg_cloth(meshes, skeleton, calf, points, add, ribbon(points, 24, 28, 1.6, 3.6, seed=8))
+            leg_cloth(meshes, skeleton, calf, points, add, ribbon(points, 23, 29, 2.0, 5.0, seed=8))
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
@@ -525,8 +533,8 @@ def plug(arm, arm_shapes, info, add):
 CAGE_LOW, CAGE_HIGH, CAGE_TORN = 22.0, 39.5, 5.0     # the chain-link band's heights, and how far its top is torn down
 CHAIN_SOURCE, CHAIN_SHAPE = leg["CHAIN_SOURCE"], leg["CHAIN_SHAPE"]
 COLUMNS, ROWS, DENSITY = leg["COLUMNS"], leg["ROWS"], leg["DENSITY"]
-KNEE_SCALE = 1.0                     # the Cage Helmet, as a knee guard
-KNEE_OUT = 0.35                      # how much of its depth stands out in front of the knee
+KNEE_SCALE = 1.2                     # the Cage Helmet, as a knee guard
+KNEE_OUT = 0.55                      # how much of its depth stands out in front of the knee
 
 
 def leg_points(shape):
@@ -571,9 +579,9 @@ def ribbon(points, z0, z1, turns, width, phase=0.0, grow=0.7, seed=1):
         t = i / steps
         th = phase + 2 * math.pi * turns * t
         z = z0 + (z1 - z0) * t
-        lift = grow + 0.35 * math.sin(i * 1.9)
-        out.append((leg_at(points, z + width / 2 + rnd.uniform(-.5, .5), th, lift),
-                    leg_at(points, z - width / 2 + rnd.uniform(-.7, .7), th, lift), (math.cos(th), math.sin(th), 0.0)))
+        lift = grow + 0.15 * math.sin(i * 1.9)
+        out.append((leg_at(points, z + width / 2 + rnd.uniform(-.25, .25), th, lift),
+                    leg_at(points, z - width / 2 + rnd.uniform(-.35, .35), th, lift), (math.cos(th), math.sin(th), 0.0)))
     return [out]
 
 
@@ -596,9 +604,6 @@ def leg_cloth(meshes, skeleton, bone, points, add, strips):
     source = Nif(os.path.join(meshes, RAGS))
     shape = next(iter(source.shapes()))
     data = shape_data(source, shape["name"])
-    uvs = [struct.unpack_from("<2e", v, 8) for v in data["vertices"]]
-    (u0, u1), (v0, v1) = [(min(u[k] for u in uvs), max(u[k] for u in uvs)) for k in (0, 1)]
-    cloth = lambda f, g: struct.pack("<2e", u0 + (u1 - u0) * (0.25 + 0.5 * f), v0 + (v1 - v0) * (0.25 + 0.5 * g))
     vertices, tris = [], []
     to_bone = lambda p: place["to_bone"](skeleton[bone], p)
     for strip in strips:
@@ -610,7 +615,7 @@ def leg_cloth(meshes, skeleton, bone, points, add, strips):
                 normal = claw["unit"](tuple(x - y for x, y in zip(to_bone(tuple(p[k] + out[k] for k in range(3))), local)))
                 tangent = claw["unit"](claw["cross"](normal, (0.0, 0.0, 1.0)) if abs(normal[2]) < 0.9
                                        else claw["cross"](normal, (0.0, 1.0, 0.0)))
-                vertices.append((local, cloth(t * 3 % 1.0, edge), normal, tangent, claw["cross"](normal, tangent)))
+                vertices.append((local, cloth_uv(t, edge), normal, tangent, claw["cross"](normal, tangent)))
         for i in range(len(strip) - 1):
             a = base + 2 * i
             tris += [(a, a + 1, a + 3), (a, a + 3, a + 2)]
@@ -822,19 +827,16 @@ def wrap(meshes, skeleton, arm_shapes, add, z0=17.0, z1=23.0, turns=3.2):
     source = Nif(os.path.join(meshes, RAGS))
     shape = next(iter(source.shapes()))
     data = shape_data(source, shape["name"])
-    uvs = [struct.unpack_from("<2e", v, 8) for v in data["vertices"]]
-    (u0, u1), (v0, v1) = [(min(u[k] for u in uvs), max(u[k] for u in uvs)) for k in (0, 1)]
-    cloth = lambda f, g: struct.pack("<2e", u0 + (u1 - u0) * (0.25 + 0.5 * f), v0 + (v1 - v0) * (0.25 + 0.5 * g))
     vertices, tris = [], []
     for i in range(steps + 1):
         t = i / steps
         th = 2 * math.pi * turns * t
         x = z0 + (z1 - z0) * t
-        lift = 0.6 + 0.3 * math.sin(i * 1.9)
-        for edge, offset in ((0, 1.7 + rnd.uniform(-.4, .4)), (1, -1.7 + rnd.uniform(-.5, .5))):
+        lift = 0.6 + 0.12 * math.sin(i * 1.9)
+        for edge, offset in ((0, 1.7 + rnd.uniform(-.2, .2)), (1, -1.7 + rnd.uniform(-.25, .25))):
             p, normal = point(x + offset, th, lift)
             tangent = (1.0, 0.0, 0.0)
-            vertices.append((p, cloth(t * turns % 1.0, edge), normal, tangent, claw["cross"](normal, tangent)))
+            vertices.append((p, cloth_uv(t, edge), normal, tangent, claw["cross"](normal, tangent)))
     base = len(vertices)
     vertices += [(p, uv, tuple(-c for c in n), t, b) for p, uv, n, t, b in vertices]
     for i in range(steps):
