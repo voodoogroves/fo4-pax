@@ -11,7 +11,8 @@ two bolts and a turn of chain; --piece bladed1st the first-person arm, with a sm
 lower fins, to sit beside it as <name>_1st.nif; its blade rides the hand bone, which it reads from
 actors/powerarmor/characterassets/1stpersonpowerarmor.nif. --piece brick writes the left arm from what
 placeram.py mocks up: the brick, rebar, chain and Power Fist cuff with a bolted band;
---piece brick1st the first-person arm, smaller and without the band. Step 1: the street sign on the
+--piece brick1st the first-person arm, smaller and without the band, its brick and bars riding
+the hand bone. Step 1: the street sign on the
 thigh. (A second round of junk from placeextras.py goes on both legs and both arms: it replaces
 the left thigh's street sign, which now straps down the brick arm's cuff.) The vanilla leg's blocks are kept byte for byte and new blocks are added
 after them: for each piece of junk a skinned shape wholly weighted to one leg bone (stored in that
@@ -268,31 +269,37 @@ def main():
 
     jobs, bird_parts, mount, rack_metal = [], [], {}, {}
     own_nodes, own_frames = {}, {}         # bones the vanilla model does not name, added as nodes
+    forearm = ("L" if args.leg.startswith("brick") else "R") + "Arm_ForeArm1"
+
+    def own_node(bone):
+        """Add the first-person suit's `bone`, which the arm model lacks, as a node."""
+        if bone in own_nodes or any(names[i] in NODES and leg.av_object(i)[0] == bone for i in range(len(leg.blocks))):
+            return
+        # The first-person suit's own skeleton pose: its forearm is shorter than in third person.
+        frame = Nif(os.path.join(pa, FIRST_FRAME))
+        pose = {frame.av_object(i)[0]: frame.av_object(i)[1]
+                for i, b in enumerate(frame.blocks) if b[0] in NODES}
+        (ta, ra, _), (tb, rb, _) = pose[forearm], pose[bone]
+        apart = [tb[k] - ta[k] for k in range(3)]
+        own_frames[bone] = (                  # where the bone sits as the forearm sees it
+            [sum(ra[3 * k + i] * apart[k] for k in range(3)) for i in range(3)],
+            [[sum(ra[3 * k + i] * rb[3 * k + j] for k in range(3)) for j in range(3)] for i in range(3)])
+        own_nodes[bone] = len(blocks)
+        names.append("NiNode")
+        # Name, no extra data, no controller, usual flags, the bone's place, no collision, no
+        # children.
+        blocks.append(struct.pack("<iIiI13fiI", string(bone), 0, -1, 14, *tb, *rb, 1.0, -1, 0))
+        print("%s from the forearm: %s" % (bone, [round(x, 2) for x in own_frames[bone][0]]))
+
     for _, bone in JUNK[args.leg]:
-        if bone not in own_nodes and not any(names[i] in NODES and leg.av_object(i)[0] == bone
-                                             for i in range(len(leg.blocks))):
-            # The first-person suit's own skeleton pose: its forearm is shorter than in third person.
-            frame = Nif(os.path.join(pa, FIRST_FRAME))
-            pose = {frame.av_object(i)[0]: frame.av_object(i)[1]
-                    for i, b in enumerate(frame.blocks) if b[0] in NODES}
-            (ta, ra, _), (tb, rb, _) = pose["RArm_ForeArm1"], pose[bone]
-            apart = [tb[k] - ta[k] for k in range(3)]
-            own_frames[bone] = (                  # where the bone sits as the forearm sees it
-                [sum(ra[3 * k + i] * apart[k] for k in range(3)) for i in range(3)],
-                [[sum(ra[3 * k + i] * rb[3 * k + j] for k in range(3)) for j in range(3)] for i in range(3)])
-            own_nodes[bone] = len(blocks)
-            names.append("NiNode")
-            # Name, no extra data, no controller, usual flags, the bone's place, no collision, no
-            # children.
-            blocks.append(struct.pack("<iIiI13fiI", string(bone), 0, -1, 14, *tb, *rb, 1.0, -1, 0))
-            print("%s from the forearm: %s" % (bone, [round(x, 2) for x in own_frames[bone][0]]))
+        own_node(bone)
 
     def stored_at(bone, p):
         """A suit point in the coordinates the model stores for `bone`."""
         if bone not in own_frames:
             return place["to_bone"](bones[bone], p)
         at, turn = own_frames[bone]
-        local = place["to_bone"](bones["RArm_ForeArm1"], p)
+        local = place["to_bone"](bones[forearm], p)
         return tuple(sum(turn[k][i] * (local[k] - at[k]) for k in range(3)) for i in range(3))
     if args.leg.startswith("bladed"):
         blade = runpy.run_path(os.path.join(HERE, "placeblade.py"))
@@ -462,7 +469,17 @@ def main():
             at = next(i for i, b in enumerate(source.blocks)
                       if b[0].endswith("TriShape") and source.av_object(i)[0] == name)
             alpha_at = struct.unpack_from("<i", source.d, source.av_object(at)[2] + 24)[0]
-            add(name, "LArm_ForeArm1", vertices, tris, source, data["shader"], alpha_at)
+            bone = "LArm_ForeArm1"
+            # In first person the brick and its bars bob with the forearm while the hand stays
+            # fairly still, so they ride the hand, as the long blade does on the other arm.
+            if args.leg == "brick1st" and name == "RebarFist:0":
+                bone = "LArm_Hand"
+                own_node(bone)
+                at_, turn_ = own_frames[bone]
+                into = lambda d: tuple(sum(turn_[k][i] * d[k] for k in range(3)) for i in range(3))
+                vertices = [(into([p[k] - at_[k] for k in range(3)]), uv, into(n), into(t), into(b))
+                            for p, uv, n, t, b in vertices]
+            add(name, bone, vertices, tris, source, data["shader"], alpha_at)
         # The generated foot and band are in the same coordinates; the metal step wants suit ones.
         metal["LArm_ForeArm1"] = [
             dict(q, verts=[place["to_model"](bones["LArm_ForeArm1"], v) for v in q["verts"]])
