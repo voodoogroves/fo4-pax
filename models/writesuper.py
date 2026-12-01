@@ -42,6 +42,7 @@ SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape
 HELMET, RAGS = "actors/supermutant/characterassets/smhat2.nif", "actors/supermutant/characterassets/smrags2_arms.nif"
 SINK = 3.0                           # how far the helmet is slid into the shoulder (the mockup had 0.5)
 CHOP_MARGIN = 0.5                    # arm triangles this close under the helmet's inner surface go too
+GRIND_AT = "z"                       # where the helmet is ground off: "x" the pauldron's outer end, "z" its lower end, None not at all
 GRIND = 0.0                          # the helmet is cut this far past the pauldron's outer end
 SHOULDER = "R_Pauldron"              # the bone the helmet rides: it moves with the shoulder pad
 N = 32                               # angular steps when measuring the arm's outline
@@ -214,7 +215,7 @@ def main():
           % (args.out, len(out), len(children), expected))
 
 
-def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=SINK, info=None):
+def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=SINK, info=None, grind_at=GRIND_AT):
     """The Super Mutant Bladed Helmet, seated on the shoulder and leaning out so its blade runs along
     the upper arm: the mockup's pauldron(), whose numbers the owner picked."""
     a = math.radians(lean)
@@ -237,14 +238,16 @@ def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=SINK, i
             "fn": lambda v: place["to_bone"](skeleton[SHOULDER], suit(v))}
     vertices = carried(part, data, lambda p: p)
     tris = [tuple(t) for t in shape["tris"]]
-    # Ground flat where the T-45 pauldron ends on the outside: nothing of the helmet reaches past it.
-    pad_end = max(v[0] for q in arm_shapes for t in q["tris"] for i in t for v in (q["verts"][i],)
-                  if place["dominant"](q, i) == SHOULDER)
+    # Ground flat where the T-45 pauldron ends: GRIND_AT "x" at its outer end, "z" at its lower end.
     positions = [suit(v) for v in shape["verts"]]
     before = len(tris)
-    vertices, positions, tris = clip(vertices, positions, tris, pad_end + GRIND)
-    print("helmet ground off at x=%.1f (the pauldron ends at %.1f): %d of %d triangles remain"
-          % (pad_end + GRIND, pad_end, len(tris), before))
+    pad = [v for q in arm_shapes for t in q["tris"] for i in t for v in (q["verts"][i],)
+           if place["dominant"](q, i) == SHOULDER]
+    if grind_at == "x":
+        vertices, positions, tris = clip(vertices, positions, tris, max(v[0] for v in pad) + GRIND, 0, True)
+    elif grind_at == "z":
+        vertices, positions, tris = clip(vertices, positions, tris, min(v[2] for v in pad) - GRIND, 2, False)
+    print("helmet ground off at the pauldron's %s end: %d of %d triangles remain" % (grind_at, len(tris), before))
     check_facing(vertices, tris, "helmet")
     if info is not None:                           # for the cut the helmet makes in the arm
         info.update(verts=positions, tris=tris, up=up, side=side, fwd=fwd)
@@ -254,12 +257,12 @@ def helmet(meshes, skeleton, arm_shapes, add, scale=1.6, lean=48.0, sink=SINK, i
     add("Helmet", SHOULDER, vertices, tris, source, data["shader"], alpha_at)
 
 
-def clip(vertices, positions, tris, limit):
-    """Cut the helmet flat at suit x = limit and keep the x <= limit side. Triangles that cross the plane are
+def clip(vertices, positions, tris, limit, axis=0, below=True):
+    """Cut the helmet flat at suit coordinate `axis` = limit and keep the lower side (`below`) or the upper one. Triangles that cross the plane are
     cut along it (new points blend position, texture and directions), so the edge is straight and closed."""
     out_v, out_p, mapped, cache, out_t = [], [], {}, {}, []
 
-    def keep(i):
+    def take(i):
         if i not in mapped:
             mapped[i] = len(out_v)
             out_v.append(vertices[i])
@@ -269,7 +272,7 @@ def clip(vertices, positions, tris, limit):
     def cross(i, j):
         key = (min(i, j), max(i, j))
         if key not in cache:
-            a, b = positions[i][0] - limit, positions[j][0] - limit
+            a, b = positions[i][axis] - limit, positions[j][axis] - limit
             f = a / (a - b)
             mix = lambda u, v: tuple(u[k] + (v[k] - u[k]) * f for k in range(3))
             unit = lambda v: tuple(c / (math.sqrt(sum(x * x for x in v)) or 1.0) for c in v)
@@ -281,16 +284,16 @@ def clip(vertices, positions, tris, limit):
         return cache[key]
 
     for t in tris:
-        inside = [positions[i][0] <= limit for i in t]
+        inside = [(positions[i][axis] <= limit) == below for i in t]
         if all(inside):
-            out_t.append(tuple(keep(i) for i in t))
+            out_t.append(tuple(take(i) for i in t))
         elif any(inside):
             ring = []                                  # the polygon left of the plane, in order
             for n in range(3):
                 i, j = t[n], t[(n + 1) % 3]
-                if positions[i][0] <= limit:
-                    ring.append(keep(i))
-                if (positions[i][0] <= limit) != (positions[j][0] <= limit):
+                if inside[n]:
+                    ring.append(take(i))
+                if inside[n] != inside[(n + 1) % 3]:
                     ring.append(cross(i, j))
             out_t += [(ring[0], ring[k], ring[k + 1]) for k in range(1, len(ring) - 1)]
     return out_v, out_p, out_t
