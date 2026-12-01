@@ -22,9 +22,9 @@ ABILITY = 0x0004C93A                       # AbPerkNightPerson, an ability to co
 IS_BLOCKING = 569                          # condition function, as the Cavalier's legendary effect
 INCOMING, EXPLOSION = (36, 3), (124, 1)    # perk entry points and their number of condition tabs
 MULTIPLY = 3
-# entry, factor, blocking: explosions 20% less normally and 50% less while blocking; all damage
-# 20% less while blocking.
-ENTRIES = ((EXPLOSION, 0.80, False), (EXPLOSION, 0.50, True), (INCOMING, 0.80, True))
+# entry, factor, blocking: only while blocking, explosions x0.5 and all damage x0.8. A passive
+# x0.8 on explosions was dropped: in game it took a grenade from 53 health to 11.
+ENTRIES = ((EXPLOSION, 0.50, True), (INCOMING, 0.80, True))
 
 
 def vanilla(kind, wanted):
@@ -33,7 +33,7 @@ def vanilla(kind, wanted):
 
 def perk():
     body = [text("EDID", "PAXShieldTestPerk"), text("FULL", "PAX Shield Test"),
-            text("DESC", "Blocking and explosions hurt less."), sub("DATA", bytes((0, 0, 1, 0, 1)))]
+            text("DESC", "While blocking, hits and explosions hurt less."), sub("DATA", bytes((0, 0, 1, 0, 1)))]
     for number, ((entry, tabs), factor, blocking) in enumerate(ENTRIES):
         body += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((entry, MULTIPLY, tabs))),
                  sub("PRKC", bytes((0,))),          # the perk owner
