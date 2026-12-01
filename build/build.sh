@@ -23,6 +23,11 @@ extract() {  # archive, then name patterns
 }
 extract "Fallout4 - Meshes.ba2" actors/powerarmor/characterassets/ actors/character/characterassets/ \
 	setdressing/ weapons/ props/ armor/raiderheavy02/ vehicles/automotive/automotivehub
+extract "Fallout4 - Meshes.ba2" actors/supermutant/characterassets/
+extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t45arm01.bgsm
+for n in 1 2 3 4 5 6 7 8 9; do
+	extract "Fallout4 - Textures$n.ba2" textures/actors/powerarmor/pa_palette_d
+done
 extract "DLCNukaWorld - Main.ba2" actors/dlc04/overbosspowerarmor/overboss_lleg.nif
 extract "ccFRSFO4001-HandmadeShotgun - Main.ba2" weapons/handmadeshotgun/
 
@@ -38,6 +43,14 @@ for pair in torso:ScrappyTorso helmet:ScrappyHelmet left:ScrappyLeftLeg right:Sc
 		--piece "${pair%:*}" > "$OUT/$name.log" || { echo "FAIL $name, see $OUT/$name.log"; exit 1; }
 done
 )
+
+# The Super T45: the green look, then the left arm (the T-45 arm with the super mutant gauntlet shield).
+python3 -I "$REPO/models/makegreen.py" "$MESHES" "$MOD"
+mkdir -p "$OUT/super"
+rm -f "$OUT/super/shield.nif"
+python3 -I "$REPO/models/placeshield.py" "$MESHES/meshes" "$OUT/super" --slide 0 --tilt -12 --roll -40 --out 5.0 \
+	--arm pa_t45_larm.nif --mounts --no-render --write "$OUT/super/shield.nif" > "$OUT/SuperLeftArm.log"
+python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45LeftArm.nif" "$OUT/super/shield.nif"
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 "$REPO/build/compile.sh" PAX:TorsoVolley
