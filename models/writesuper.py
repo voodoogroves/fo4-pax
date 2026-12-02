@@ -42,6 +42,7 @@ GREENS = {"materials\\actors\\powerarmor\\t45arm01.bgsm": "materials\\PAX\\PA_T4
           "materials\\actors\\powerarmor\\t45leg01.bgsm": "materials\\PAX\\PA_T45_SuperLeg.bgsm"}
 SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape block
 HELMET = "actors/supermutant/characterassets/smhat2.nif"
+CLOTH_SPLIT = 2                      # times each triangle of borrowed cloth is cut in four before it is fitted
 N = 48                               # angular steps when measuring an outline
 SINK = 3.0                           # how far the helmet is slid into the shoulder (the mockup had 0.5)
 CHOP_MARGIN = 0.5                    # arm triangles this close under the helmet's inner surface go too
@@ -692,71 +693,41 @@ def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, 
     kr = max(0.8, min(3.0, out_r / src_r * 1.05))
     print("%s: %d triangles of %s, stretched x%.2f along and x%.2f round" % (label, len(chosen), source_name, kx, kr))
 
+    seen = {}
+
+    def outline(x):                           # measured once for each quarter unit along the bone
+        key = round(x * 4)
+        if key not in seen:
+            seen[key] = bone_outline(points, key / 4)
+        return seen[key]
+
     def fit(v):
         x, y, z = place["to_bone"](sm[sm_bone], v)
         x *= kx
         at = min(max(x, 2.0), pa_length - 2.0)
-        cy, cz, r = bone_outline(points, at)
+        cy, cz, r = outline(at)
         y, z = cy + kr * y, cz + kr * z
         d = math.hypot(y - cy, z - cz)
         f = (math.atan2(z - cz, y - cy) % (2 * math.pi)) / (2 * math.pi) * N
         i = int(f) % N
         # The largest the armor reaches in this direction, a little around it and a little above and below.
-        need = max(max(rows[(i + k) % N] for k in range(-2, 3)) for rows in (r, bone_outline(points, at - 2.0)[2],
-                                                                           bone_outline(points, at + 2.0)[2])) + grow
+        need = max(max(rows[(i + k) % N] for k in range(-2, 3)) for rows in (r, outline(at - 2.0)[2],
+                                                                           outline(at + 2.0)[2])) + grow
         if d < need:                              # never inside the armor
             y, z = cy + (y - cy) * need / max(d, 1e-6), cz + (z - cz) * need / max(d, 1e-6)
         return (x, y, z)
-    part = {"used": used, "source": shape, "fn": fit}
-    vertices = carried(part, data, lambda p: p)
+    # Cut the triangles finer first: a big triangle can sag inside the armor between its pushed-out corners.
     index = {old: n for n, old in enumerate(used)}
-    tris = [tuple(index[i] for i in t) for t in chosen]
+    positions, raw, tris = leg["split"]([shape["verts"][i] for i in used], [data["vertices"][i] for i in used],
+                                        [tuple(index[i] for i in t) for t in chosen], CLOTH_SPLIT)
+    part = {"used": list(range(len(positions))), "source": {"verts": positions}, "fn": fit}
+    vertices = carried(part, {"local": data["local"], "vertices": raw}, lambda p: p)
     check_facing(vertices, tris, label, 0.6)             # cloth with rope bands: some faces look the other way; a flipped part would be far lower
     shape_at = next(i for i, b in enumerate(source.blocks)
                     if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
     alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
     add(label, pa_bone, vertices, tris, source, data["shader"], alpha_at)
-    sleeve(points, xs, vertices, pa_bone, source, data["shader"], alpha_at, add, label, grow)
 
-
-def sleeve(points, xs, cloth, pa_bone, source, shader_at, alpha_at, add, label, grow, rows=10, columns=32):
-    """A thin backing under borrowed cloth, in the same cloth (each point takes the texture of the nearest cloth
-    vertex), so a gap in the cloth shows cloth and not armor: a two-sided shell just outside the armor's outline."""
-    lo, hi = max(min(xs), 2.0) + 2.5, max(xs) - 2.5                 # a little short of the cloth's ragged ends
-    nearest = lambda p: min(cloth, key=lambda c: (c[0][0] - p[0]) ** 2 + (c[0][1] - p[1]) ** 2 + (c[0][2] - p[2]) ** 2)[1]
-    grid = []
-    for i in range(rows + 1):
-        x = lo + (hi - lo) * i / rows
-        cy, cz, r = bone_outline(points, min(max(x, 2.0), 1000.0))
-        row = []
-        for k in range(columns + 1):
-            theta = 2 * math.pi * (k % columns) / columns
-            j = int(theta / (2 * math.pi) * N) % N
-            reach = max(r[(j + d) % N] for d in range(-2, 3)) + grow * 0.5
-            row.append(((x, cy + reach * math.cos(theta), cz + reach * math.sin(theta)),
-                        claw["unit"]((0.0, math.cos(theta), math.sin(theta)))))
-        grid.append(row)
-    vertices, tris = [], []
-    for i in range(rows + 1):
-        for k in range(columns + 1):
-            p, n = grid[i][k]
-            tangent = (1.0, 0.0, 0.0)
-            vertices.append((p, nearest(p), n, tangent, claw["cross"](n, tangent)))
-    wide = columns + 1
-    for i in range(rows):
-        for k in range(columns):
-            a = i * wide + k
-            tris += [(a, a + 1, a + wide + 1), (a, a + wide + 1, a + wide)]
-    facing = sum(claw["dot"](claw["cross"](claw["sub"](vertices[b][0], vertices[a][0]),
-                                           claw["sub"](vertices[c][0], vertices[a][0])),
-                             tuple(sum(vertices[i][2][k] for i in (a, b, c)) for k in range(3))) > 0
-                 for a, b, c in tris)
-    if facing < len(tris) / 2:
-        tris = [(a, c, b) for a, b, c in tris]
-    half = len(vertices)                                  # both faces
-    vertices += [(p, u, tuple(-c for c in n), t, b) for p, u, n, t, b in vertices]
-    tris += [(half + a, half + c, half + b) for a, b, c in list(tris)]
-    add(label + "Under", pa_bone, vertices, tris, source, shader_at, alpha_at)
 
 
 def shards(shape, cut, near=8.0):
