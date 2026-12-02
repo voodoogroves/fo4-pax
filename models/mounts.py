@@ -8,7 +8,7 @@ ray meets it, so it uses the plate's own metal.
 import math
 
 SINK, GAP = 0.8, 0.15            # how far the block reaches into the arm; how short of the plate
-STATIONS = ((3.0, 9.0), (16.0, 23.0))        # along the forearm: elbow 0, hand joint 27
+STATIONS = ((4.0, 9.0), (16.0, 23.0))        # along the forearm: elbow 0, hand joint 27
 HALF_ANGLE = 28.0                # degrees either side of the blocks' middle
 SWING = -20.0                    # the middle, in degrees from the plate's middle: where arm and plate are closest
 ALONG, AROUND = 8, 14            # grid cells
@@ -61,7 +61,7 @@ def build(arm, plate, plate_uvs, toward):
         if length > 1:
             density.append(math.dist(uv[0], uv[1]) / length)
     density = sorted(density)[len(density) // 2]
-    vertices, triangles = [], []
+    vertices, triangles, missed = [], [], []
     for x0, x1 in STATIONS:
         grid = []
         for i in range(ALONG + 1):
@@ -73,8 +73,9 @@ def build(arm, plate, plate_uvs, toward):
                 origin = (x, 0.0, 0.0)
                 on_arm, on_plate = hits(origin, d, arm), hits(origin, d, plate)
                 if not on_arm or not on_plate:
-                    raise SystemExit("mount at %.1f along, angle %d misses the %s"
-                                     % (x, j, "arm" if not on_arm else "plate"))
+                    missed.append("%.1f along, angle %d misses the %s" % (x, j, "arm" if not on_arm else "plate"))
+                    row.append(None)
+                    continue
                 surface = max(h[0] for h in on_arm)
                 near = min(on_plate)
                 # Sample around the ray too, so a flat block face cannot cut through a ridge.
@@ -92,6 +93,8 @@ def build(arm, plate, plate_uvs, toward):
                 high = tuple(origin[k] + d[k] * top for k in range(3))
                 row.append((low, high, uv))
             grid.append(row)
+        if missed:
+            continue
 
         points = [p for row in grid for cell in row for p in cell[:2]]
         middle = tuple(sum(p[k] for p in points) / len(points) for k in range(3))
@@ -134,4 +137,6 @@ def build(arm, plate, plate_uvs, toward):
             drop_a, drop_b = math.dist(a[0], a[1]) * density, math.dist(b[0], b[1]) * density
             quad([(a[1], a[2]), (b[1], b[2]), (b[0], (b[2][0], b[2][1] + drop_b)),
                   (a[0], (a[2][0], a[2][1] + drop_a))])
+    if missed:
+        raise SystemExit("mounts miss (%d points): %s" % (len(missed), "; ".join(missed[:12])))
     return vertices, triangles
