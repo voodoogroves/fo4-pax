@@ -760,7 +760,8 @@ WAIST_WIDEN, WAIST_GROW, WAIST_SPLIT = 1.04, 1.0, 1   # the mockup's waistcloth 
 COWL_SCALE, COWL_LIFT = 1.08, -1.5   # the mockup's bearskin cowl: scale about the head, and how far it is raised (the mockup's 6 sat too high)
 CHEST_FRONT = 5.0                    # the cowl's fur is only cut in front of this (suit y): the chest, not the back of the neck
 SNIP_X, SNIP_Z, SNIP_PAST = 5.0, 143.0, 0.3   # helmet triangles this far right and high, and this far past the fur, are cut away
-FUR_CLEAR = 1.6                      # fur this close to a hose or the pauldron is cut away
+FUR_CLEAR = 1.4                      # fur this close to a hose (over it) or the pauldron (under it) is cut away
+HOSE_X, HOSE_Z = 8.0, 141.0          # the vent hoses: this far to either side, and this low
 COWL_TUCK = 0.0                      # fur this close to the chest plate's edges, in front, is cut away so it hangs behind and beside the plate
 COWL_ABOUT = (0.0, -1.5, 142.0)
 
@@ -778,56 +779,69 @@ def cowl_load(meshes):
     return source, shape, data, where
 
 
-def near(points, centres, d):
-    """Numbers of the `centres` within d of any of `points` (a grid of d-sized cells keeps it quick)."""
+def near_side(samples, centres, d, outside):
+    """Numbers of the `centres` within d of a sample ((point, outward direction) pairs) and on the chosen side of it:
+    outside (over the surface) or inside (under it). A grid of d-sized cells keeps it quick."""
     cells = {}
-    for p in points:
-        cells.setdefault(tuple(int(c // d) for c in p), []).append(p)
+    for p, n in samples:
+        cells.setdefault(tuple(int(c // d) for c in p), []).append((p, n))
     out = set()
-    for n, c in enumerate(centres):
+    for k, c in enumerate(centres):
         base = tuple(int(x // d) for x in c)
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 for dz in (-1, 0, 1):
-                    if any(math.dist(c, p) <= d for p in cells.get((base[0] + dx, base[1] + dy, base[2] + dz), ())):
-                        out.add(n)
+                    for p, n in cells.get((base[0] + dx, base[1] + dy, base[2] + dz), ()):
+                        if math.dist(c, p) <= d:
+                            side = sum((c[i] - p[i]) * n[i] for i in range(3))
+                            if (side >= -0.3) if outside else (side <= 0.2):
+                                out.add(k)
     return out
 
 
 def helm_cleanup(meshes, skeleton, helm_shapes, where, ctris):
-    """Where the T-45 helmet and the cowl cut into each other: helmet bits that stick out of the fur at the top
-    right are snipped; fur that meets the vent hoses and the face parts is cut away so the metal shows in front;
-    fur that comes through the left pauldron is cut away too."""
+    """Where the T-45 helmet and the cowl cut into each other. A helmet bit at the top right that really sticks out of the
+    fur is snipped. The fur that covers a vent hose is cut away, so the hose shows in front of the fur. The fur that
+    comes through the left pauldron (under its surface) is cut away. Fur that merely lies on something stays."""
     mounts = runpy.run_path(os.path.join(HERE, "mounts.py"))
     fur = [tuple(where[i] for i in t) for t in ctris]
     centre = (0.0, -1.5, 141.0)
-    snip, out_points = {}, []
+    unit = lambda v: tuple(c / (math.sqrt(sum(x * x for x in v)) or 1.0) for c in v)
+    snip, hoses = {}, []
     for si, s in enumerate(helm_shapes):
         for n, t in enumerate(s["tris"]):
-            h = tuple(sum(s["verts"][i][k] for i in t) / 3 for k in range(3))
+            a, b, c = (s["verts"][i] for i in t)
+            h = tuple((a[k] + b[k] + c[k]) / 3 for k in range(3))
             d = tuple(h[k] - centre[k] for k in range(3))
             r = math.sqrt(sum(x * x for x in d))
             hits = mounts["hits"](centre, tuple(x / r for x in d), fur)
             if not hits or r <= max(x[0] for x in hits) - 0.2:
                 continue                                   # inside the fur, or in the opening the face shows through
-            if h[0] >= SNIP_X and h[2] >= SNIP_Z and r > max(x[0] for x in hits) + SNIP_PAST:
+            past = r - max(x[0] for x in hits)
+            if h[0] >= SNIP_X and h[2] >= SNIP_Z and past > SNIP_PAST:
                 snip.setdefault(si, set()).add(n)          # the bit at the top of the helmet, on its right, that really sticks out
-            else:
-                out_points += [s["verts"][i] for i in t]   # the vent hoses and the like: the fur gives way
-    # The left pauldron: the vanilla T-45 left arm's pad.
+            elif abs(h[0]) >= HOSE_X and h[2] <= HOSE_Z and h[1] >= 2.0:
+                normal = unit(claw["cross"](claw["sub"](b, a), claw["sub"](c, a)))
+                if sum(normal[k] * d[k] for k in range(3)) < 0:
+                    normal = tuple(-x for x in normal)     # away from the head
+                hoses += [(p, normal) for p in (a, b, c, h)]
+    # The left pauldron: the vanilla T-45 left arm's pad, with each sample's direction away from the pad's middle.
     arm_path = os.path.join(meshes, MODS + "pa_t45_larm.nif")
-    pad = []
+    raw = []
     for s in place["posed"](arm_path, skeleton):
         for t in s["tris"]:
             if all(place["dominant"](s, i) == "L_Pauldron" for i in t):
                 a, b, c = (s["verts"][i] for i in t)
-                pad += [tuple(a[k] + (b[k] - a[k]) * i / 3 + (c[k] - a[k]) * j / 3 for k in range(3))
+                raw += [tuple(a[k] + (b[k] - a[k]) * i / 3 + (c[k] - a[k]) * j / 3 for k in range(3))
                         for i in range(4) for j in range(4 - i)]
+    mid = tuple(sum(p[k] for p in raw) / len(raw) for k in range(3))
+    pad = [(p, unit(tuple(p[k] - mid[k] for k in range(3)))) for p in raw]
     centres = [tuple(sum(where[i][k] for i in t) / 3 for k in range(3)) for t in ctris]
-    drop = near(out_points, centres, FUR_CLEAR) | near(pad, centres, FUR_CLEAR)
-    print("helmet cleanup: %s snipped; %d fur triangles cut where they meet the hoses and the left pauldron"
-          % ({si: len(v) for si, v in snip.items()}, len(drop)))
-    return snip, drop
+    by_hose = near_side(hoses, centres, FUR_CLEAR, True)
+    by_pad = near_side(pad, centres, FUR_CLEAR, False)
+    print("helmet cleanup: %s snipped; fur cut: %d over the hoses, %d through the left pauldron"
+          % ({si: len(v) for si, v in snip.items()}, len(by_hose), len(by_pad)))
+    return snip, by_hose | by_pad
 
 
 def cowl(meshes, skeleton, add, source, shape, data, where, drop=()):
