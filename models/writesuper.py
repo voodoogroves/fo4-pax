@@ -748,13 +748,16 @@ WAIST_SIDE = 11.0                    # how far from the middle the front and bac
 WAIST_WIDEN, WAIST_GROW, WAIST_SPLIT = 1.04, 1.0, 1   # the mockup's waistcloth fit; times each triangle is cut in four
 
 
-COWL_SCALE, COWL_LIFT = 1.08, 6.0    # the mockup's bearskin cowl: scale about the head, and how far it is raised
+COWL_SCALE, COWL_LIFT = 1.08, 0.5    # the mockup's bearskin cowl: scale about the head, and how far it is raised (the mockup's 6 sat too high)
+CHEST_FRONT = 5.0                    # the cowl's fur is only cut in front of this (suit y): the chest, not the back of the neck
+COWL_TUCK = 2.0                      # fur this close to the chest plate's edges, in front, is cut away so it hangs behind and beside the plate
 COWL_ABOUT = (0.0, -1.5, 142.0)
 
 
 def cowl(meshes, skeleton, add):
-    """The Far Harbor Super Mutant Bearskin Outfit's bear head cowl, over the T-45 helmet: the mockup's cowl(). Only the
-    model is used, so the player need not have the outfit; it keeps the outfit's own look (Far Harbor's textures)."""
+    """The Far Harbor Super Mutant Bearskin Outfit's bear head cowl, over the T-45 helmet: the mockup's cowl(), set lower
+    than the mockup had it, and with the fur that would hang across the chest plate cut away so it tucks behind the plate
+    and hangs beside it. Only the model is used, so the player need not have the outfit; it keeps the outfit's own look."""
     path = os.path.join(meshes, "dlc03/armor/erikson/erikson.nif")
     source = Nif(path)
     shape = next(q for q in source.shapes() if "hat" in q["name"].lower())
@@ -764,10 +767,21 @@ def cowl(meshes, skeleton, add):
 
     def suit(v):
         return tuple(COWL_ABOUT[k] + (v[k] - COWL_ABOUT[k]) * COWL_SCALE + (COWL_LIFT if k == 2 else 0.0) for k in range(3))
-    part = {"used": list(range(len(shape["verts"]))), "source": shape,
-            "fn": lambda v: place["to_bone"](skeleton["HEAD"], suit(v))}
+    _, plate_q, _, _, plate_used, put = plate_setup(meshes)
+    plate = [put(plate_q["verts"][i]) for i in plate_used]
+    x0, x1, top = min(p[0] for p in plate) - COWL_TUCK, max(p[0] for p in plate) + COWL_TUCK, max(p[2] for p in plate) + COWL_TUCK
+    where = [suit(v) for v in shape["verts"]]
+    kept = []
+    for t in shape["tris"]:
+        x, y, z = (sum(where[i][k] for i in t) / 3 for k in range(3))
+        if not (x0 <= x <= x1 and z <= top and y > CHEST_FRONT):       # across the front of the plate
+            kept.append(tuple(t))
+    used = sorted({i for t in kept for i in t})
+    index = {old: n for n, old in enumerate(used)}
+    print("cowl: %d of %d triangles kept (the fur across the plate is cut away)" % (len(kept), len(shape["tris"])))
+    part = {"used": used, "source": shape, "fn": lambda v: place["to_bone"](skeleton["HEAD"], suit(v))}
     vertices = carried(part, data, lambda p: p)
-    tris = [tuple(t) for t in shape["tris"]]
+    tris = [tuple(index[i] for i in t) for t in kept]
     check_facing(vertices, tris, "cowl", 0.6)
     shape_at = next(i for i, b in enumerate(source.blocks)
                     if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
@@ -775,8 +789,9 @@ def cowl(meshes, skeleton, add):
     add("Cowl", "HEAD", vertices, tris, source, data["shader"], alpha_at)
 
 
-def chest_plate(meshes, skeleton, body_shapes, add):
-    """The Super Mutant Heavy Armor's front plate, on the chest: the mockup's chest(), seated on the T-45's front."""
+def plate_setup(meshes):
+    """The Heavy Armor's front plate: its source, the super mutant shape, the triangles that make it, their vertices, and
+    how the mockup places a point of it (scale, roll, height)."""
     sm = place["skeleton"](os.path.join(meshes, "actors/supermutant/characterassets/skeleton.nif"))
     path = os.path.join(meshes, "actors/supermutant/characterassets/smarmor2_torso.nif")
     source = Nif(path)
@@ -798,6 +813,12 @@ def chest_plate(meshes, skeleton, body_shapes, add):
     def put(u):
         x, y, z = ((u[k] - mid[k]) * PLATE_SCALE for k in range(3))
         return (x * c + z * sn, y, -x * sn + z * c + PLATE_MID)
+    return source, q, data, keep, sorted({i for t in keep for i in t}), put
+
+
+def chest_plate(meshes, skeleton, body_shapes, add):
+    """The Super Mutant Heavy Armor's front plate, on the chest: the mockup's chest(), seated on the T-45's front."""
+    source, q, data, keep, used, put = plate_setup(meshes)
     # How far forward to move it so it rests on the T-45's chest: the front of the body against the plate's back.
     front, inner = {}, {}
     for s in body_shapes:
@@ -808,7 +829,6 @@ def chest_plate(meshes, skeleton, body_shapes, add):
                     pt = tuple(a[k] + (b[k] - a[k]) * i / 6 + (d[k] - a[k]) * j / 6 for k in range(3))
                     key = (int(pt[0] // 2.5), int(pt[2] // 2.5))
                     front[key] = max(front.get(key, -99), pt[1])
-    used = sorted({i for t in keep for i in t})
     for i in used:
         x, y, z = put(q["verts"][i])
         key = (int(x // 2.5), int(z // 2.5))
