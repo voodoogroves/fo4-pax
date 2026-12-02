@@ -427,9 +427,9 @@ SUPER_PIECES = [
      "A T-45 right leg with super mutant chains round the shin, and a cloth wrap. +1 Strength.",
      "super mutant chains", "right leg"),
     ((0x010008E3, 0x010008E4, 0x010008E5, 0x010008E6), 0x00154AC2, 0x00182D04,
-     r"PAX\Armor\SuperT45Torso.nif", "PAXSuperTorso", "Super T-45 Torso", (HEAVY_ARMOR, WAISTCLOTH),
+     r"PAX\Armor\SuperT45Torso.nif", "PAXSuperTorso", "Super T-45 Torso", HEAVY_ARMOR,
      "A T-45 torso with a super mutant's Heavy Armor plate on the chest and a waistcloth hanging from it. "
-     "+1 Strength.", "a super mutant's Heavy Armor and Waistcloth", "torso"),
+     "+1 Strength.", "a super mutant's Heavy Armor", "torso"),
     ((0x010008E7, 0x010008E8, 0x010008E9, 0x010008EA), 0x00154ABF, 0x00182CFF,
      r"PAX\Armor\SuperT45Helmet.nif", "PAXSuperHelmet", "Super T-45 Helmet", (SM_HELMET, YAO_GUAI_HIDE),
      "A T-45 helmet under a bearskin cowl, from a super mutant's helmet and a yao guai hide. +1 Strength.",
