@@ -716,15 +716,14 @@ def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, 
                     if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
     alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
     add(label, pa_bone, vertices, tris, source, data["shader"], alpha_at)
-    sleeve(points, xs, [data["vertices"][i] for i in used], pa_bone, source, data["shader"], alpha_at, add, label, grow)
+    sleeve(points, xs, vertices, pa_bone, source, data["shader"], alpha_at, add, label, grow)
 
 
-def sleeve(points, xs, raws, pa_bone, source, shader_at, alpha_at, add, label, grow, rows=10, columns=32):
-    """A thin backing under borrowed cloth, in the same cloth, so a gap in the cloth shows cloth and not armor:
-    a two-sided shell just outside the armor's outline over the cloth's length."""
+def sleeve(points, xs, cloth, pa_bone, source, shader_at, alpha_at, add, label, grow, rows=10, columns=32):
+    """A thin backing under borrowed cloth, in the same cloth (each point takes the texture of the nearest cloth
+    vertex), so a gap in the cloth shows cloth and not armor: a two-sided shell just outside the armor's outline."""
     lo, hi = max(min(xs), 2.0) + 2.5, max(xs) - 2.5                 # a little short of the cloth's ragged ends
-    uvs = [struct.unpack_from("<2e", raw, 8) for raw in raws]
-    uv = struct.pack("<2e", sorted(u[0] for u in uvs)[len(uvs) // 2], sorted(u[1] for u in uvs)[len(uvs) // 2])
+    nearest = lambda p: min(cloth, key=lambda c: (c[0][0] - p[0]) ** 2 + (c[0][1] - p[1]) ** 2 + (c[0][2] - p[2]) ** 2)[1]
     grid = []
     for i in range(rows + 1):
         x = lo + (hi - lo) * i / rows
@@ -742,7 +741,7 @@ def sleeve(points, xs, raws, pa_bone, source, shader_at, alpha_at, add, label, g
         for k in range(columns + 1):
             p, n = grid[i][k]
             tangent = (1.0, 0.0, 0.0)
-            vertices.append((p, uv, n, tangent, claw["cross"](n, tangent)))
+            vertices.append((p, nearest(p), n, tangent, claw["cross"](n, tangent)))
     wide = columns + 1
     for i in range(rows):
         for k in range(columns):
