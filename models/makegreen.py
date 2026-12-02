@@ -5,8 +5,8 @@
 
 EXTRACTED is the extracted game folder (the one holding meshes/, materials/ and textures/; it needs materials/actors/powerarmor/t45arm01.bgsm and
 textures/actors/powerarmor/pa_palette_d.dds). The T-45's diffuse texture is a grey mask: the colour
-comes from the palette, which the material names. This writes OUTDIR/Materials/PAX/PA_T45_Super.bgsm and PA_T45_SuperLeg.bgsm
-(the vanilla arm and leg materials with our palette) and OUTDIR/Textures/PAX/PA_palette_super.dds (every palette
+comes from the palette, which the material names. This writes OUTDIR/Materials/PAX/PA_T45_Super.bgsm, PA_T45_SuperLeg.bgsm and PA_T45_SuperBody.bgsm
+(the vanilla arm, leg and body materials with our palette) and OUTDIR/Textures/PAX/PA_palette_super.dds (every palette
 entry shifted toward a sickly green, see VARIANTS). The output is derived from game files: keep it
 out of every repo.
 """
@@ -25,7 +25,7 @@ VARIANTS = {
     "worn": dict(hue=82, pull=0.85, floor=0.30, sat=0.95, bright=0.90, vanilla=0.35),
 }
 DEFAULT = "worn"
-MATERIALS = (("t45arm01", "PA_T45_Super"), ("t45leg01", "PA_T45_SuperLeg"))     # vanilla material, ours
+MATERIALS = (("t45arm01", "PA_T45_Super"), ("t45leg01", "PA_T45_SuperLeg"), ("t45body01", "PA_T45_SuperBody"))     # vanilla material, ours
 OLD, NEW = b"Actors/PowerArmor/PA_palette_d.dds", b"PAX/PA_palette_super.dds"
 HEADER, DXGI_B8G8R8A8 = 148, 87        # 128-byte DDS header, then the DX10 one
 

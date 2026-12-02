@@ -404,6 +404,7 @@ def torso_effects():
  SUPER_NAMING) = range(0x010008D0, 0x010008D7)
 BLADED_HELMET = 0x00248FDD                          # ARMO SupermutantHat2_Playable, Super Mutant Bladed Helmet
 CAGE_HELMET, CHAINS = 0x00248FDF, 0x00248FE4        # ARMO SupermutantHat4_Playable, SuperMutantSuicideChains_Playable
+HEAVY_ARMOR, WAISTCLOTH = 0x00248FDB, 0x00248FE0     # ARMO SupermutantArmor2_Torso_Playable, SupermutantRags1_Lower_Playable
 # One entry per Super T45 piece: records (model mod, piece, recipe, enchantment), the T-45 piece and
 # its model mod, our model, editor id stem, name, the super mutant item it also uses up, the description,
 # what to call that item, and which T-45 part it is.
@@ -424,6 +425,10 @@ SUPER_PIECES = [
      r"PAX\Armor\SuperT45RightLeg.nif", "PAXSuperLegRight", "Super T-45 Right Leg", CHAINS,
      "A T-45 right leg with super mutant chains round the shin, and a cloth wrap. +1 Strength.",
      "super mutant chains", "right leg"),
+    ((0x010008E3, 0x010008E4, 0x010008E5, 0x010008E6), 0x00154AC2, 0x00182D04,
+     r"PAX\Armor\SuperT45Torso.nif", "PAXSuperTorso", "Super T-45 Torso", (HEAVY_ARMOR, WAISTCLOTH),
+     "A T-45 torso with a super mutant's Heavy Armor plate on the chest and a waistcloth hanging from it. "
+     "+1 Strength.", "a super mutant's Heavy Armor and Waistcloth", "torso"),
 ]
 SUPER_SWAPS = {w: "Super " + w for w in ("T-45", "T-45b", "T-45c", "T-45d", "T-45e", "T-45f")}
 FORTIFY_STRENGTH = 0x0004D885                       # MGEF AbFortifyStrength, as EnchPA_Strength uses
@@ -508,7 +513,8 @@ def super_arm(spec):
     # The recipe uses up a T-45 arm and a super mutant item, and costs nothing else.
     recipe = record("COBJ", own_recipe, b"".join([
         text("EDID", edid + "Recipe"),
-        sub("FVPA", struct.pack("<2I", piece, 1) + struct.pack("<2I", item, 1)),
+        sub("FVPA", struct.pack("<2I", piece, 1)
+            + b"".join(struct.pack("<2I", i, 1) for i in (item if isinstance(item, tuple) else (item,)))),
         text("DESC", "Uses up a T-45 %s, yours or one in the workshop, and %s. Nothing from the %s "
                      "carries over. Keep any you value out of both." % (part, item_name, part.split()[-1])),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))

@@ -36,10 +36,11 @@ SKINNED = claw["SKINNED_LAYOUT"]
 header_parts, shape_block = shield["header_parts"], leg["shape_block"]
 VERTEX_COLOURS = leg["VERTEX_COLOURS"]
 MODS = "actors/powerarmor/characterassets/mods/"
-ARMS = {"left": "pa_t45_larm", "right": "pa_t45_rarm", "lleg": "pa_t45_lleg", "rleg": "pa_t45_rleg"}
+ARMS = {"left": "pa_t45_larm", "right": "pa_t45_rarm", "lleg": "pa_t45_lleg", "rleg": "pa_t45_rleg", "torso": "pa_t45_body"}
 LEFT_FOREARM = "LArm_ForeArm1"
 GREENS = {"materials\\actors\\powerarmor\\t45arm01.bgsm": "materials\\PAX\\PA_T45_Super.bgsm",       # from makegreen.py
-          "materials\\actors\\powerarmor\\t45leg01.bgsm": "materials\\PAX\\PA_T45_SuperLeg.bgsm"}
+          "materials\\actors\\powerarmor\\t45leg01.bgsm": "materials\\PAX\\PA_T45_SuperLeg.bgsm",
+          "materials\\actors\\powerarmor\\t45body01.bgsm": "materials\\PAX\\PA_T45_SuperBody.bgsm"}
 SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape block
 HELMET = "actors/supermutant/characterassets/smhat2.nif"
 CLOTH_SPLIT = 2                      # times each triangle of borrowed cloth is cut in four before it is fitted
@@ -58,14 +59,14 @@ def main():
     ap.add_argument("meshes")
     ap.add_argument("out")
     ap.add_argument("shield", nargs="?")
-    ap.add_argument("--piece", choices=("left", "right", "lleg", "rleg"), default="left")
+    ap.add_argument("--piece", choices=("left", "right", "lleg", "rleg", "torso"), default="left")
     ap.add_argument("--first", action="store_true", help="the first-person arm: only the green look")
     args = ap.parse_args()
     meshes = args.meshes
     if os.path.isdir(os.path.join(meshes, "meshes")):
         meshes = os.path.join(meshes, "meshes")
-    if args.piece in ("lleg", "rleg") and args.first:
-        raise SystemExit("the legs have no first-person model")
+    if args.piece in ("lleg", "rleg", "torso") and args.first:
+        raise SystemExit("the legs and the torso have no first-person model")
     if not args.first and bool(args.shield) != (args.piece == "left"):
         raise SystemExit("give a shield model with --piece left (and only then)")
     arm = Nif(os.path.join(meshes, MODS + ARMS[args.piece] + ("_1st" if args.first else "") + ".nif"))
@@ -190,6 +191,12 @@ def main():
             chain_band(meshes, skeleton, calf, points, add)
             borrow(meshes, skeleton, calf, [place["to_bone"](skeleton[calf], p) for p in points],
                    "smrags1_lower.nif", lambda m, l: m[0] > 0 and m[2] < 46, calf, (0.0, 0.85), 42.0, add, "Boot")
+
+    if args.piece == "torso":
+        skeleton = place["skeleton"](os.path.join(meshes, "actors/powerarmor/characterassets/skeleton.nif"))
+        body_shapes = place["posed"](os.path.join(meshes, MODS + ARMS["torso"] + ".nif"), skeleton)
+        chest_plate(meshes, skeleton, body_shapes, add)
+        waistcloth(meshes, skeleton, add)
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
@@ -728,6 +735,117 @@ def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, 
     alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
     add(label, pa_bone, vertices, tris, source, data["shader"], alpha_at)
 
+
+
+PLATE_SCALE, PLATE_ROLL, PLATE_MID = 0.82, 7.0, 110.0     # the mockup's chest plate: scale, roll in degrees, height
+PLATE_FIT = 0.76                     # how much of the chest's raised parts the plate clears (1 = all of it; the mockup's 0.76 lets the highest bits poke through)
+WAIST_LOW, WAIST_SIDE = 62.0, 11.0   # the cloth hangs down to this height; only its front and back, this far from the middle
+WAIST_WIDEN, WAIST_GROW, WAIST_SPLIT = 1.04, 1.0, 1   # the mockup's waistcloth fit; times each triangle is cut in four
+
+
+def chest_plate(meshes, skeleton, body_shapes, add):
+    """The Super Mutant Heavy Armor's front plate, on the chest: the mockup's chest(), seated on the T-45's front."""
+    sm = place["skeleton"](os.path.join(meshes, "actors/supermutant/characterassets/skeleton.nif"))
+    path = os.path.join(meshes, "actors/supermutant/characterassets/smarmor2_torso.nif")
+    source = Nif(path)
+    q = place["posed"](path, sm)[0]
+    data = shape_data(source, q["name"])
+    if data["desc"] != SKINNED or tuple(data["local"][1]) != (1, 0, 0, 0, 1, 0, 0, 0, 1):
+        raise SystemExit("FAIL: the heavy armor's layout is not as expected")
+    groups = sorted(place["nifpreview"]["loose_parts"](q), key=len, reverse=True)
+    main = groups[5]
+    box = lambda g: [(min(q["verts"][i][k] for t in g for i in t), max(q["verts"][i][k] for t in g for i in t)) for k in range(3)]
+    lo, hi = zip(*box(main))
+    keep = list(main)
+    for g in groups:                       # the bolts and edges that sit inside the plate's own bounds
+        if g is not main and all(lo[k] - 1.5 <= b[0] and b[1] <= hi[k] + 1.5 for k, b in enumerate(box(g))):
+            keep += g
+    mid = [(lo[k] + hi[k]) / 2 for k in range(3)]
+    c, sn = math.cos(math.radians(PLATE_ROLL)), math.sin(math.radians(PLATE_ROLL))
+
+    def put(u):
+        x, y, z = ((u[k] - mid[k]) * PLATE_SCALE for k in range(3))
+        return (x * c + z * sn, y, -x * sn + z * c + PLATE_MID)
+    # How far forward to move it so it rests on the T-45's chest: the front of the body against the plate's back.
+    front, inner = {}, {}
+    for s in body_shapes:
+        for t in s["tris"]:
+            a, b, d = (s["verts"][i] for i in t)
+            for i in range(7):
+                for j in range(7 - i):
+                    pt = tuple(a[k] + (b[k] - a[k]) * i / 6 + (d[k] - a[k]) * j / 6 for k in range(3))
+                    key = (int(pt[0] // 2.5), int(pt[2] // 2.5))
+                    front[key] = max(front.get(key, -99), pt[1])
+    used = sorted({i for t in keep for i in t})
+    for i in used:
+        x, y, z = put(q["verts"][i])
+        key = (int(x // 2.5), int(z // 2.5))
+        inner[key] = min(inner.get(key, 99), y)
+    gaps = sorted(front[k] - inner[k] for k in inner if k in front)
+    push = gaps[min(int(len(gaps) * PLATE_FIT), len(gaps) - 1)]
+    print("chest plate: %d triangles, moved %.2f forward" % (len(keep), push))
+    part = {"used": used, "source": q,
+            "fn": lambda v: place["to_bone"](skeleton["Chest"], (lambda p: (p[0], p[1] + push, p[2]))(put(v)))}
+    vertices = carried(part, data, lambda p: p)
+    index = {old: n for n, old in enumerate(used)}
+    tris = [tuple(index[i] for i in t) for t in keep]
+    check_facing(vertices, tris, "chest plate", 0.6)
+    shape_at = next(i for i, b in enumerate(source.blocks)
+                    if b[0].endswith("TriShape") and source.av_object(i)[0] == q["name"])
+    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
+    add("Plate", "Chest", vertices, tris, source, data["shader"], alpha_at)
+
+
+def waistcloth(meshes, skeleton, add):
+    """The Super Mutant Waistcloth's front and back, hanging from the hips: the mockup's waistcloth(), its cloth
+    pushed out round the body and legs so nothing sinks in, with the triangles cut finer first."""
+    sm = place["skeleton"](os.path.join(meshes, "actors/supermutant/characterassets/skeleton.nif"))
+    path = os.path.join(meshes, "actors/supermutant/characterassets/smrags1_lower.nif")
+    source = Nif(path)
+    q = place["posed"](path, sm)[0]
+    data = shape_data(source, q["name"])
+    if data["desc"] != SKINNED or tuple(data["local"][1]) != (1, 0, 0, 0, 1, 0, 0, 0, 1):
+        raise SystemExit("FAIL: the waistcloth's layout is not as expected")
+    chosen = [tuple(t) for t in q["tris"]
+              if sum(q["verts"][i][2] for i in t) / 3 >= WAIST_LOW and abs(sum(q["verts"][i][0] for i in t) / 3) < WAIST_SIDE]
+    # The body the cloth must clear: torso, legs and frame, without the arms, in the pose it will be worn in.
+    solid = []
+    pa = os.path.join(meshes, "actors/powerarmor/characterassets")
+    for name in ("mods/pa_t45_body.nif", "mods/pa_t45_lleg.nif", "mods/pa_t45_rleg.nif", "frame.nif"):
+        for s in place["posed"](os.path.join(pa, name), skeleton):
+            for t in s["tris"]:
+                if any(place["dominant"](s, i).startswith(("LArm", "RArm")) for i in t):
+                    continue
+                a, b, d = (s["verts"][i] for i in t)
+                solid += [tuple(a[k] + (b[k] - a[k]) * i / 5 + (d[k] - a[k]) * j / 5 for k in range(3))
+                          for i in range(6) for j in range(6 - i)]
+    M, H = 40, 3.0
+    hull = {}
+    for v in solid:
+        key = (int((math.atan2(v[1], v[0]) % (2 * math.pi)) / (2 * math.pi) * M) % M, int(v[2] // H))
+        hull[key] = max(hull.get(key, 0.0), math.hypot(v[0], v[1]))
+
+    def fit(v):
+        x, y, z = v[0] * WAIST_WIDEN, v[1] * WAIST_WIDEN, v[2]
+        n = int((math.atan2(y, x) % (2 * math.pi)) / (2 * math.pi) * M) % M
+        need = max(hull.get(((n + a) % M, int(z // H) + b), 0.0) for a in (-1, 0, 1) for b in (-1, 0, 1)) + WAIST_GROW
+        r = math.hypot(x, y)
+        if r < need and r > 1e-6:                      # the cloth goes out round the body, and flares a little
+            extra = need + 0.06 * r - r
+            x, y = x * (r + extra) / r, y * (r + extra) / r
+        return place["to_bone"](skeleton["Pelvis"], (x, y, z))
+    used = sorted({i for t in chosen for i in t})
+    index = {old: n for n, old in enumerate(used)}
+    positions, raw, tris = leg["split"]([q["verts"][i] for i in used], [data["vertices"][i] for i in used],
+                                        [tuple(index[i] for i in t) for t in chosen], WAIST_SPLIT)
+    print("waistcloth: %d triangles of the skirt, cut to %d" % (len(chosen), len(tris)))
+    part = {"used": list(range(len(positions))), "source": {"verts": positions}, "fn": fit}
+    vertices = carried(part, {"local": data["local"], "vertices": raw}, lambda p: p)
+    check_facing(vertices, tris, "waistcloth", 0.6)
+    shape_at = next(i for i, b in enumerate(source.blocks)
+                    if b[0].endswith("TriShape") and source.av_object(i)[0] == q["name"])
+    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
+    add("Waistcloth", "Pelvis", vertices, tris, source, data["shader"], alpha_at)
 
 
 def shards(shape, cut, near=8.0):
