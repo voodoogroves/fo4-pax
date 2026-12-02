@@ -967,7 +967,12 @@ def waistcloth(meshes, skeleton, add):
         if abs(x) >= WAIST_SIDE:
             return WAIST_SIDES
         return WAIST_FRONT if y > 0 else WAIST_BACK
-    chosen = [tuple(t) for t in q["tris"] if sum(q["verts"][i][2] for i in t) / 3 >= low(t)]
+    # Only the skirt itself: the rope loops, vine and skulls hung on it are thin, separate pieces that the body fit
+    # would twist (a rope was left poking out behind), so they stay off.
+    groups = place["nifpreview"]["loose_parts"](q)
+    height = lambda g: max(q["verts"][i][2] for t in g for i in t) - min(q["verts"][i][2] for t in g for i in t)
+    skirt = {tuple(t) for t in max(groups, key=height)}
+    chosen = [tuple(t) for t in q["tris"] if tuple(t) in skirt and sum(q["verts"][i][2] for i in t) / 3 >= low(t)]
     # The body the cloth must clear: torso, legs and frame, without the arms, in the pose it will be worn in.
     solid = []
     pa = os.path.join(meshes, "actors/powerarmor/characterassets")
