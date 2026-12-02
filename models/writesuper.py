@@ -748,9 +748,9 @@ WAIST_SIDE = 11.0                    # how far from the middle the front and bac
 WAIST_WIDEN, WAIST_GROW, WAIST_SPLIT = 1.04, 1.0, 1   # the mockup's waistcloth fit; times each triangle is cut in four
 
 
-COWL_SCALE, COWL_LIFT = 1.08, 0.5    # the mockup's bearskin cowl: scale about the head, and how far it is raised (the mockup's 6 sat too high)
+COWL_SCALE, COWL_LIFT = 1.08, -1.5   # the mockup's bearskin cowl: scale about the head, and how far it is raised (the mockup's 6 sat too high)
 CHEST_FRONT = 5.0                    # the cowl's fur is only cut in front of this (suit y): the chest, not the back of the neck
-COWL_TUCK = 2.0                      # fur this close to the chest plate's edges, in front, is cut away so it hangs behind and beside the plate
+COWL_TUCK = 0.0                      # fur this close to the chest plate's edges, in front, is cut away so it hangs behind and beside the plate
 COWL_ABOUT = (0.0, -1.5, 142.0)
 
 
