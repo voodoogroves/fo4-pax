@@ -196,7 +196,10 @@ def main():
         skeleton = place["skeleton"](os.path.join(meshes, "actors/powerarmor/characterassets/skeleton.nif"))
         helm_shapes = place["posed"](os.path.join(meshes, MODS + ARMS["helm"] + ".nif"), skeleton)
         source, shape, data, where = cowl_load(meshes)
-        snip, drop = helm_cleanup(meshes, skeleton, helm_shapes, where, [tuple(t) for t in shape["tris"]])
+        if HELM_CLEANUP:
+            snip, drop = helm_cleanup(meshes, skeleton, helm_shapes, where, [tuple(t) for t in shape["tris"]])
+        else:
+            snip, drop = {}, set()
         for si, remove in snip.items():                 # helmet bits that stick out of the fur
             at, kept_tris = chop(blocks, names, helm_shapes[si], remove, si)
             chopped[at] = (kept_tris, len(helm_shapes[si]["tris"]))
@@ -759,6 +762,9 @@ WAIST_WIDEN, WAIST_GROW, WAIST_SPLIT = 1.04, 1.0, 1   # the mockup's waistcloth 
 
 COWL_SCALE, COWL_LIFT = 1.08, -1.5   # the mockup's bearskin cowl: scale about the head, and how far it is raised (the mockup's 6 sat too high)
 CHEST_FRONT = 5.0                    # the cowl's fur is only cut in front of this (suit y): the chest, not the back of the neck
+# The helmet cleanup (snip the helmet bit at the top right; cut the fur over the hoses and under the left pauldron) is off:
+# in game the cowl looked best without it (the owner's call, 2026-12-01). helm_cleanup() stays for when it is wanted again.
+HELM_CLEANUP = False
 SNIP_X, SNIP_Z, SNIP_PAST = 5.0, 143.0, 0.3   # helmet triangles this far right and high, and this far past the fur, are cut away
 FUR_CLEAR = 1.4                      # fur this close to a hose (over it) or the pauldron (under it) is cut away
 HOSE_X, HOSE_Z = 8.0, 141.0          # the vent hoses: this far to either side, and this low
