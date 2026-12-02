@@ -738,8 +738,9 @@ def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, 
 
 
 PLATE_SCALE, PLATE_ROLL, PLATE_MID = 0.82, 7.0, 110.0     # the mockup's chest plate: scale, roll in degrees, height
-PLATE_FIT = 0.76                     # how much of the chest's raised parts the plate clears (1 = all of it; the mockup's 0.76 lets the highest bits poke through)
-WAIST_LOW, WAIST_SIDE = 62.0, 11.0   # the cloth hangs down to this height; only its front and back, this far from the middle
+PLATE_FIT = 0.95                     # how much of the chest's raised parts the plate clears (1 = all of it; the mockup's 0.76 lets the highest bits poke through)
+WAIST_BACK, WAIST_FRONT, WAIST_SIDES = 62.0, 76.0, 84.0   # how low the cloth hangs at the back, at the front (short, to clear the thighs) and at the sides
+WAIST_SIDE = 11.0                    # how far from the middle the front and back flaps reach before the sides start
 WAIST_WIDEN, WAIST_GROW, WAIST_SPLIT = 1.04, 1.0, 1   # the mockup's waistcloth fit; times each triangle is cut in four
 
 
@@ -797,7 +798,7 @@ def chest_plate(meshes, skeleton, body_shapes, add):
 
 
 def waistcloth(meshes, skeleton, add):
-    """The Super Mutant Waistcloth's front and back, hanging from the hips: the mockup's waistcloth(), its cloth
+    """The Super Mutant Waistcloth, hanging from the hips: a long back, a shorter front and short sides: the mockup's waistcloth(), its cloth
     pushed out round the body and legs so nothing sinks in, with the triangles cut finer first."""
     sm = place["skeleton"](os.path.join(meshes, "actors/supermutant/characterassets/skeleton.nif"))
     path = os.path.join(meshes, "actors/supermutant/characterassets/smrags1_lower.nif")
@@ -806,8 +807,12 @@ def waistcloth(meshes, skeleton, add):
     data = shape_data(source, q["name"])
     if data["desc"] != SKINNED or tuple(data["local"][1]) != (1, 0, 0, 0, 1, 0, 0, 0, 1):
         raise SystemExit("FAIL: the waistcloth's layout is not as expected")
-    chosen = [tuple(t) for t in q["tris"]
-              if sum(q["verts"][i][2] for i in t) / 3 >= WAIST_LOW and abs(sum(q["verts"][i][0] for i in t) / 3) < WAIST_SIDE]
+    def low(t):                           # the lowest this part of the skirt is allowed to hang
+        x, y = (sum(q["verts"][i][k] for i in t) / 3 for k in (0, 1))
+        if abs(x) >= WAIST_SIDE:
+            return WAIST_SIDES
+        return WAIST_FRONT if y > 0 else WAIST_BACK
+    chosen = [tuple(t) for t in q["tris"] if sum(q["verts"][i][2] for i in t) / 3 >= low(t)]
     # The body the cloth must clear: torso, legs and frame, without the arms, in the pose it will be worn in.
     solid = []
     pa = os.path.join(meshes, "actors/powerarmor/characterassets")
