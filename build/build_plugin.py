@@ -404,6 +404,7 @@ def torso_effects():
  SUPER_NAMING) = range(0x010008D0, 0x010008D7)
 BLADED_HELMET = 0x00248FDD                          # ARMO SupermutantHat2_Playable, Super Mutant Bladed Helmet
 CAGE_HELMET, CHAINS = 0x00248FDF, 0x00248FE4        # ARMO SupermutantHat4_Playable, SuperMutantSuicideChains_Playable
+SM_HELMET, YAO_GUAI_HIDE = 0x00248FDC, 0x0022B62A     # ARMO SupermutantHat1_Playable, MISC YaoGuaiHide (base game)
 HEAVY_ARMOR, WAISTCLOTH = 0x00248FDB, 0x00248FE0     # ARMO SupermutantArmor2_Torso_Playable, SupermutantRags1_Lower_Playable
 # One entry per Super T45 piece: records (model mod, piece, recipe, enchantment), the T-45 piece and
 # its model mod, our model, editor id stem, name, the super mutant item it also uses up, the description,
@@ -429,6 +430,10 @@ SUPER_PIECES = [
      r"PAX\Armor\SuperT45Torso.nif", "PAXSuperTorso", "Super T-45 Torso", (HEAVY_ARMOR, WAISTCLOTH),
      "A T-45 torso with a super mutant's Heavy Armor plate on the chest and a waistcloth hanging from it. "
      "+1 Strength.", "a super mutant's Heavy Armor and Waistcloth", "torso"),
+    ((0x010008E7, 0x010008E8, 0x010008E9, 0x010008EA), 0x00154ABF, 0x00182CFF,
+     r"PAX\Armor\SuperT45Helmet.nif", "PAXSuperHelmet", "Super T-45 Helmet", (SM_HELMET, YAO_GUAI_HIDE),
+     "A T-45 helmet under a bearskin cowl, from a super mutant's helmet and a yao guai hide. +1 Strength.",
+     "a super mutant's Helmet and a Yao Guai Hide", "helmet"),
 ]
 SUPER_SWAPS = {w: "Super " + w for w in ("T-45", "T-45b", "T-45c", "T-45d", "T-45e", "T-45f")}
 FORTIFY_STRENGTH = 0x0004D885                       # MGEF AbFortifyStrength, as EnchPA_Strength uses

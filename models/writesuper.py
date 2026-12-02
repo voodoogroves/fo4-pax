@@ -36,11 +36,12 @@ SKINNED = claw["SKINNED_LAYOUT"]
 header_parts, shape_block = shield["header_parts"], leg["shape_block"]
 VERTEX_COLOURS = leg["VERTEX_COLOURS"]
 MODS = "actors/powerarmor/characterassets/mods/"
-ARMS = {"left": "pa_t45_larm", "right": "pa_t45_rarm", "lleg": "pa_t45_lleg", "rleg": "pa_t45_rleg", "torso": "pa_t45_body"}
+ARMS = {"left": "pa_t45_larm", "right": "pa_t45_rarm", "lleg": "pa_t45_lleg", "rleg": "pa_t45_rleg", "torso": "pa_t45_body", "helm": "pa_t45_helmet"}
 LEFT_FOREARM = "LArm_ForeArm1"
 GREENS = {"materials\\actors\\powerarmor\\t45arm01.bgsm": "materials\\PAX\\PA_T45_Super.bgsm",       # from makegreen.py
           "materials\\actors\\powerarmor\\t45leg01.bgsm": "materials\\PAX\\PA_T45_SuperLeg.bgsm",
-          "materials\\actors\\powerarmor\\t45body01.bgsm": "materials\\PAX\\PA_T45_SuperBody.bgsm"}
+          "materials\\actors\\powerarmor\\t45body01.bgsm": "materials\\PAX\\PA_T45_SuperBody.bgsm",
+          "materials\\actors\\powerarmor\\t45helmet01.bgsm": "materials\\PAX\\PA_T45_SuperHelmet.bgsm"}
 SHAPE_REFS = NODE_HEAD + 16          # skin, shader, alpha references in a shape block
 HELMET = "actors/supermutant/characterassets/smhat2.nif"
 CLOTH_SPLIT = 2                      # times each triangle of borrowed cloth is cut in four before it is fitted
@@ -59,13 +60,13 @@ def main():
     ap.add_argument("meshes")
     ap.add_argument("out")
     ap.add_argument("shield", nargs="?")
-    ap.add_argument("--piece", choices=("left", "right", "lleg", "rleg", "torso"), default="left")
+    ap.add_argument("--piece", choices=("left", "right", "lleg", "rleg", "torso", "helm"), default="left")
     ap.add_argument("--first", action="store_true", help="the first-person arm: only the green look")
     args = ap.parse_args()
     meshes = args.meshes
     if os.path.isdir(os.path.join(meshes, "meshes")):
         meshes = os.path.join(meshes, "meshes")
-    if args.piece in ("lleg", "rleg", "torso") and args.first:
+    if args.piece in ("lleg", "rleg", "torso", "helm") and args.first:
         raise SystemExit("the legs and the torso have no first-person model")
     if not args.first and bool(args.shield) != (args.piece == "left"):
         raise SystemExit("give a shield model with --piece left (and only then)")
@@ -75,10 +76,10 @@ def main():
     names = [b[0] for b in arm.blocks]
     strings = list(arm.strings)
     same = [i for i, s in enumerate(strings) if s.lower() in GREENS]    # the case differs by file
-    if len(same) != 1:
+    if not same:
         raise SystemExit("FAIL: the piece's material name is not as expected: %s" % strings)
-    green = GREENS[strings[same[0]].lower()]
-    strings[same[0]] = green                      # only the name moves; no block changes
+    for i in same:                                # a piece may use two (the helmet does); only the names move
+        strings[i] = GREENS[strings[i].lower()]
     kept = len(blocks)
     chopped, arm_shapes = None, None
     node_of = {arm.av_object(i)[0]: i for i in range(kept) if names[i] in NODES}
@@ -125,7 +126,7 @@ def main():
             old = struct.unpack_from("<i", shader, at)[0]
             text = source.string(old) if old >= 0 else None
             if text is not None and text.lower() in GREENS:
-                text = green                           # the piece's own shader: ours is the green one
+                text = GREENS[text.lower()]            # the piece's own shader: ours is the green one
             struct.pack_into("<i", shader, at, -1 if text is None else string(text))
             refs.append(text)
         expected.append(tuple(refs))
@@ -192,6 +193,9 @@ def main():
             borrow(meshes, skeleton, calf, [place["to_bone"](skeleton[calf], p) for p in points],
                    "smrags1_lower.nif", lambda m, l: m[0] > 0 and m[2] < 46, calf, (0.0, 0.85), 42.0, add, "Boot")
 
+    if args.piece == "helm":
+        skeleton = place["skeleton"](os.path.join(meshes, "actors/powerarmor/characterassets/skeleton.nif"))
+        cowl(meshes, skeleton, add)
     if args.piece == "torso":
         skeleton = place["skeleton"](os.path.join(meshes, "actors/powerarmor/characterassets/skeleton.nif"))
         body_shapes = place["posed"](os.path.join(meshes, MODS + ARMS["torso"] + ".nif"), skeleton)
@@ -742,6 +746,33 @@ PLATE_FIT = 0.95                     # how much of the chest's raised parts the 
 WAIST_BACK, WAIST_FRONT, WAIST_SIDES = 62.0, 76.0, 84.0   # how low the cloth hangs at the back, at the front (short, to clear the thighs) and at the sides
 WAIST_SIDE = 11.0                    # how far from the middle the front and back flaps reach before the sides start
 WAIST_WIDEN, WAIST_GROW, WAIST_SPLIT = 1.04, 1.0, 1   # the mockup's waistcloth fit; times each triangle is cut in four
+
+
+COWL_SCALE, COWL_LIFT = 1.08, 6.0    # the mockup's bearskin cowl: scale about the head, and how far it is raised
+COWL_ABOUT = (0.0, -1.5, 142.0)
+
+
+def cowl(meshes, skeleton, add):
+    """The Far Harbor Super Mutant Bearskin Outfit's bear head cowl, over the T-45 helmet: the mockup's cowl(). Only the
+    model is used, so the player need not have the outfit; it keeps the outfit's own look (Far Harbor's textures)."""
+    path = os.path.join(meshes, "dlc03/armor/erikson/erikson.nif")
+    source = Nif(path)
+    shape = next(q for q in source.shapes() if "hat" in q["name"].lower())
+    data = shape_data(source, shape["name"])
+    if data["desc"] != SKINNED or tuple(data["local"][1]) != (1, 0, 0, 0, 1, 0, 0, 0, 1):
+        raise SystemExit("FAIL: the cowl's layout is not as expected")
+
+    def suit(v):
+        return tuple(COWL_ABOUT[k] + (v[k] - COWL_ABOUT[k]) * COWL_SCALE + (COWL_LIFT if k == 2 else 0.0) for k in range(3))
+    part = {"used": list(range(len(shape["verts"]))), "source": shape,
+            "fn": lambda v: place["to_bone"](skeleton["HEAD"], suit(v))}
+    vertices = carried(part, data, lambda p: p)
+    tris = [tuple(t) for t in shape["tris"]]
+    check_facing(vertices, tris, "cowl", 0.6)
+    shape_at = next(i for i, b in enumerate(source.blocks)
+                    if b[0].endswith("TriShape") and source.av_object(i)[0] == shape["name"])
+    alpha_at = struct.unpack_from("<i", source.d, source.av_object(shape_at)[2] + 24)[0]
+    add("Cowl", "HEAD", vertices, tris, source, data["shader"], alpha_at)
 
 
 def chest_plate(meshes, skeleton, body_shapes, add):

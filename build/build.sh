@@ -24,10 +24,11 @@ extract() {  # archive, then name patterns
 extract "Fallout4 - Meshes.ba2" actors/powerarmor/characterassets/ actors/character/characterassets/ \
 	setdressing/ weapons/ props/ armor/raiderheavy02/ vehicles/automotive/automotivehub
 extract "Fallout4 - Meshes.ba2" actors/supermutant/characterassets/
-extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t45arm01.bgsm materials/actors/powerarmor/t45leg01.bgsm materials/actors/powerarmor/t45body01.bgsm
+extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t45arm01.bgsm materials/actors/powerarmor/t45leg01.bgsm materials/actors/powerarmor/t45body01.bgsm materials/actors/powerarmor/t45helmet01.bgsm
 for n in 1 2 3 4 5 6 7 8 9; do
 	extract "Fallout4 - Textures$n.ba2" textures/actors/powerarmor/pa_palette_d
 done
+extract "DLCCoast - Main.ba2" dlc03/armor/erikson/erikson.nif
 extract "DLCNukaWorld - Main.ba2" actors/dlc04/overbosspowerarmor/overboss_lleg.nif
 extract "ccFRSFO4001-HandmadeShotgun - Main.ba2" weapons/handmadeshotgun/
 
@@ -58,6 +59,7 @@ python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT4
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45LeftLeg.nif" --piece lleg
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45RightLeg.nif" --piece rleg
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45Torso.nif" --piece torso
+python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45Helmet.nif" --piece helm
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 "$REPO/build/compile.sh" PAX:TorsoVolley
