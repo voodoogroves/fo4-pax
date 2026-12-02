@@ -7,7 +7,7 @@ MESHES holds these, extracted with baunpack (paths start meshes/ or at the folde
   from "Fallout4 - Meshes.ba2": actors/powerarmor/characterassets/{skeleton.nif, frame.nif,
       mods/pa_raider_*.nif}, weapons/powerfist/rebarfist.nif,
       weapons/shotgun/{shotgun, shotgunbarrelshort, shotgunstockshort}.nif and
-      weapons/combatshotgun/{combatshotgun, combatshotgunbarrelshort, stockshort, drummag}.nif
+      weapons/combatshotgun/{combatshotgun, combatshotgunbarrelshort, stockshort, combatshotgunsmallmag}.nif
   from "ccFRSFO4001-HandmadeShotgun - Main.ba2" (Creation Club):
       weapons/handmadeshotgun/handmadeshotgun_{receiver, triplereceiver, barrelshort,
       barreltripleshort, shortstock}.nif
@@ -39,7 +39,7 @@ COMBAT_BARREL_AT, COMBAT_MAG_AT = (0.0, 23.46, 2.78), (-0.05, 17.14, 0.32)
 GUNS = (
     ("triple", (13.8, -13.0, 138.0), (0.04, 1.0, 0.02), -54.0, 0.95, 1.0),     # along the collar, right
     ("combat", (-12.8, -14.0, 138.0), (-0.05, 1.0, -0.01), 52.0, 0.92, 0.85),  # along the collar, left
-    ("double", (14.5, -19.0, 99.0), (0.05, 1.0, -0.05), -66.0, 0.88, 0.55),    # at the belt, right
+    ("double", (14.5, -19.0, 99.0), (0.05, 1.0, -0.05), -66.0, 0.88, 0.75),    # at the belt, right (barrels 0.55 before: the muzzles sat behind the hip's metal piece)
     ("sawed", (-14.5, -20.0, 101.0), (-0.04, 1.0, 0.04), 62.0, 0.90, 0.55),    # at the belt, left
 )
 # Side straps: height, from and to along the suit (front is +), half height.
@@ -85,7 +85,8 @@ def gun_parts(meshes, kind, length):
         return out + [(WOOD, q, none) for q in load("shotgun/shotgunstockshort")]
     out = [(GUN, q, none) for q in load("combatshotgun/combatshotgun")]
     out += [(GUN, shortened(q, 0.0, length), COMBAT_BARREL_AT) for q in load("combatshotgun/combatshotgunbarrelshort")]
-    out += [(GUN, q, COMBAT_MAG_AT) for q in load("combatshotgun/drummag") if not q["name"].startswith("ShotgunShell")]
+    # The small box magazine, not the drum: the drum overlapped the helmet's hose (owner, 2026-12-02).
+    out += [(GUN, q, COMBAT_MAG_AT) for q in load("combatshotgun/combatshotgunsmallmag") if not q["name"].startswith("ShotgunShell")]
     return out + [(WOOD, q, none) for q in load("combatshotgun/stockshort")]
 
 
