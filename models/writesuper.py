@@ -741,7 +741,7 @@ def borrow(meshes, skeleton, pa_bone, points, source_name, pick, sm_bone, span, 
 
 
 
-PLATE_SCALE, PLATE_ROLL, PLATE_MID = 0.82, 7.0, 110.0     # the mockup's chest plate: scale, roll in degrees, height
+PLATE_SCALE, PLATE_ROLL, PLATE_MID = 0.82, 7.0, 114.0     # the mockup's chest plate: scale, roll in degrees, height (raised 4 from the mockup's 110)
 PLATE_FIT = 0.95                     # how much of the chest's raised parts the plate clears (1 = all of it; the mockup's 0.76 lets the highest bits poke through)
 WAIST_BACK, WAIST_FRONT, WAIST_SIDES = 62.0, 76.0, 84.0   # how low the cloth hangs at the back, at the front (short, to clear the thighs) and at the sides
 WAIST_SIDE = 11.0                    # how far from the middle the front and back flaps reach before the sides start
@@ -813,11 +813,26 @@ def chest_plate(meshes, skeleton, body_shapes, add):
         x, y, z = put(q["verts"][i])
         key = (int(x // 2.5), int(z // 2.5))
         inner[key] = min(inner.get(key, 99), y)
-    gaps = sorted(front[k] - inner[k] for k in inner if k in front)
-    push = gaps[min(int(len(gaps) * PLATE_FIT), len(gaps) - 1)]
-    print("chest plate: %d triangles, moved %.2f forward" % (len(keep), push))
+    # How far forward each height needs the plate so it rests on the body there: the plate bends to follow the
+    # body's profile from the chest to the belly, instead of standing off at one fixed distance.
+    rows = {}
+    for k in inner:
+        if k in front:
+            rows.setdefault(k[1], []).append(front[k] - inner[k])
+    need = {z: sorted(g)[min(int(len(g) * PLATE_FIT), len(g) - 1)] for z, g in rows.items()}
+    zs = sorted(need)
+    smooth = {z: sum(need[w] for w in zs if abs(w - z) <= 1) / sum(1 for w in zs if abs(w - z) <= 1) for z in zs}
+
+    def forward(z):                        # linear between the rows' heights (2.5 each), flat beyond the ends
+        f = z / 2.5 - 0.5
+        lo = min(max(int(math.floor(f)), zs[0]), zs[-1])
+        hi = min(lo + 1, zs[-1])
+        t = min(max(f - lo, 0.0), 1.0)
+        return smooth[lo] * (1 - t) + smooth[hi] * t
+    print("chest plate: %d triangles, forward from %.1f (belly) to %.1f (chest)"
+          % (len(keep), min(smooth.values()), max(smooth.values())))
     part = {"used": used, "source": q,
-            "fn": lambda v: place["to_bone"](skeleton["Chest"], (lambda p: (p[0], p[1] + push, p[2]))(put(v)))}
+            "fn": lambda v: place["to_bone"](skeleton["Chest"], (lambda p: (p[0], p[1] + forward(p[2]), p[2]))(put(v)))}
     vertices = carried(part, data, lambda p: p)
     index = {old: n for n, old in enumerate(used)}
     tris = [tuple(index[i] for i in t) for t in keep]
