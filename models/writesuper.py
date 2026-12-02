@@ -81,7 +81,7 @@ def main():
     for i in same:                                # a piece may use two (the helmet does); only the names move
         strings[i] = GREENS[strings[i].lower()]
     kept = len(blocks)
-    chopped, arm_shapes = None, None
+    chopped = {}                           # block number -> (triangles kept, triangles before), for the vanilla shapes we cut
     node_of = {arm.av_object(i)[0]: i for i in range(kept) if names[i] in NODES}
     children, expected, added = [], [], []
 
@@ -174,9 +174,8 @@ def main():
         loose = shards(arm_shapes[0], cut)
         print("%d more shoulder triangles are loose pieces the chop left; the disc stays" % len(loose))
         cut |= loose
-        shape_at = names.index("BSSubIndexTriShape")
-        vertex_bytes = struct.unpack_from("<I", blocks[shape_at], NODE_HEAD + 42)[0] - 6 * len(arm_shapes[0]["tris"])
-        chopped = chop(blocks, names, arm_shapes[0], cut)
+        at, kept_tris = chop(blocks, names, arm_shapes[0], cut)
+        chopped[at] = (kept_tris, len(arm_shapes[0]["tris"]))
         print("chopped %d of %d shoulder armor triangles the helmet sits in" % (len(cut), len(arm_shapes[0]["tris"])))
 
     if args.piece in ("lleg", "rleg"):
@@ -195,7 +194,13 @@ def main():
 
     if args.piece == "helm":
         skeleton = place["skeleton"](os.path.join(meshes, "actors/powerarmor/characterassets/skeleton.nif"))
-        cowl(meshes, skeleton, add)
+        helm_shapes = place["posed"](os.path.join(meshes, MODS + ARMS["helm"] + ".nif"), skeleton)
+        source, shape, data, where = cowl_load(meshes)
+        snip, drop = helm_cleanup(meshes, skeleton, helm_shapes, where, [tuple(t) for t in shape["tris"]])
+        for si, remove in snip.items():                 # helmet bits that stick out of the fur
+            at, kept_tris = chop(blocks, names, helm_shapes[si], remove, si)
+            chopped[at] = (kept_tris, len(helm_shapes[si]["tris"]))
+        cowl(meshes, skeleton, add, source, shape, data, where, drop)
     if args.piece == "torso":
         skeleton = place["skeleton"](os.path.join(meshes, "actors/powerarmor/characterassets/skeleton.nif"))
         body_shapes = place["posed"](os.path.join(meshes, MODS + ARMS["torso"] + ".nif"), skeleton)
@@ -232,13 +237,17 @@ def main():
     # Read it back: vanilla blocks untouched, every string reference inside the table.
     check = Nif(args.out)
     for i in range(1, kept):
-        if chopped is not None and i == shape_at:        # only its triangle list may shrink
+        if i in chopped:                                 # only its triangle list may shrink
+            keep_tris, before = chopped[i]
             was, now = bytes(block_of(arm, i)), bytes(block_of(check, i))
-            tris_was = {struct.unpack_from("<3H", was, off) for off in range(NODE_HEAD + 46 + vertex_bytes, NODE_HEAD + 46 + vertex_bytes + 6 * len(arm_shapes[0]["tris"]), 6)}
-            tris_now = [struct.unpack_from("<3H", now, NODE_HEAD + 46 + vertex_bytes + 6 * j) for j in range(len(chopped))]
-            if now[NODE_HEAD + 46:NODE_HEAD + 46 + vertex_bytes] != was[NODE_HEAD + 46:NODE_HEAD + 46 + vertex_bytes] \
-                    or tris_now != chopped or not set(tris_now) <= tris_was:
-                raise SystemExit("FAIL: the chopped arm shape is not the vanilla one with triangles removed")
+            nverts, = struct.unpack_from("<H", was, NODE_HEAD + 40)
+            stride = (struct.unpack_from("<Q", was, NODE_HEAD + 28)[0] & 0xF) * 4
+            first = NODE_HEAD + 46
+            vb = nverts * stride
+            tris_was = {struct.unpack_from("<3H", was, first + vb + 6 * j) for j in range(before)}
+            tris_now = [struct.unpack_from("<3H", now, first + vb + 6 * j) for j in range(len(keep_tris))]
+            if now[first:first + vb] != was[first:first + vb] or tris_now != keep_tris or not set(tris_now) <= tris_was:
+                raise SystemExit("FAIL: block %d is not the vanilla shape with triangles removed" % i)
         elif bytes(block_of(check, i)) != bytes(block_of(arm, i)):
             raise SystemExit("FAIL: vanilla block %d changed" % i)
     if check.strings[:len(arm.strings)] != strings[:len(arm.strings)]:
@@ -750,35 +759,95 @@ WAIST_WIDEN, WAIST_GROW, WAIST_SPLIT = 1.04, 1.0, 1   # the mockup's waistcloth 
 
 COWL_SCALE, COWL_LIFT = 1.08, -1.5   # the mockup's bearskin cowl: scale about the head, and how far it is raised (the mockup's 6 sat too high)
 CHEST_FRONT = 5.0                    # the cowl's fur is only cut in front of this (suit y): the chest, not the back of the neck
+SNIP_X, SNIP_Z, SNIP_PAST = 5.0, 143.0, 0.3   # helmet triangles this far right and high, and this far past the fur, are cut away
+FUR_CLEAR = 1.6                      # fur this close to a hose or the pauldron is cut away
 COWL_TUCK = 0.0                      # fur this close to the chest plate's edges, in front, is cut away so it hangs behind and beside the plate
 COWL_ABOUT = (0.0, -1.5, 142.0)
 
 
-def cowl(meshes, skeleton, add):
-    """The Far Harbor Super Mutant Bearskin Outfit's bear head cowl, over the T-45 helmet: the mockup's cowl(), set lower
-    than the mockup had it, and with the fur that would hang across the chest plate cut away so it tucks behind the plate
-    and hangs beside it. Only the model is used, so the player need not have the outfit; it keeps the outfit's own look."""
+def cowl_load(meshes):
+    """The bear head cowl's shape in the Far Harbor Bearskin Outfit's model, and where each of its points lies on the suit."""
     path = os.path.join(meshes, "dlc03/armor/erikson/erikson.nif")
     source = Nif(path)
     shape = next(q for q in source.shapes() if "hat" in q["name"].lower())
     data = shape_data(source, shape["name"])
     if data["desc"] != SKINNED or tuple(data["local"][1]) != (1, 0, 0, 0, 1, 0, 0, 0, 1):
         raise SystemExit("FAIL: the cowl's layout is not as expected")
+    where = [tuple(COWL_ABOUT[k] + (v[k] - COWL_ABOUT[k]) * COWL_SCALE + (COWL_LIFT if k == 2 else 0.0) for k in range(3))
+             for v in shape["verts"]]
+    return source, shape, data, where
 
-    def suit(v):
-        return tuple(COWL_ABOUT[k] + (v[k] - COWL_ABOUT[k]) * COWL_SCALE + (COWL_LIFT if k == 2 else 0.0) for k in range(3))
+
+def near(points, centres, d):
+    """Numbers of the `centres` within d of any of `points` (a grid of d-sized cells keeps it quick)."""
+    cells = {}
+    for p in points:
+        cells.setdefault(tuple(int(c // d) for c in p), []).append(p)
+    out = set()
+    for n, c in enumerate(centres):
+        base = tuple(int(x // d) for x in c)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    if any(math.dist(c, p) <= d for p in cells.get((base[0] + dx, base[1] + dy, base[2] + dz), ())):
+                        out.add(n)
+    return out
+
+
+def helm_cleanup(meshes, skeleton, helm_shapes, where, ctris):
+    """Where the T-45 helmet and the cowl cut into each other: helmet bits that stick out of the fur at the top
+    right are snipped; fur that meets the vent hoses and the face parts is cut away so the metal shows in front;
+    fur that comes through the left pauldron is cut away too."""
+    mounts = runpy.run_path(os.path.join(HERE, "mounts.py"))
+    fur = [tuple(where[i] for i in t) for t in ctris]
+    centre = (0.0, -1.5, 141.0)
+    snip, out_points = {}, []
+    for si, s in enumerate(helm_shapes):
+        for n, t in enumerate(s["tris"]):
+            h = tuple(sum(s["verts"][i][k] for i in t) / 3 for k in range(3))
+            d = tuple(h[k] - centre[k] for k in range(3))
+            r = math.sqrt(sum(x * x for x in d))
+            hits = mounts["hits"](centre, tuple(x / r for x in d), fur)
+            if not hits or r <= max(x[0] for x in hits) - 0.2:
+                continue                                   # inside the fur, or in the opening the face shows through
+            if h[0] >= SNIP_X and h[2] >= SNIP_Z and r > max(x[0] for x in hits) + SNIP_PAST:
+                snip.setdefault(si, set()).add(n)          # the bit at the top of the helmet, on its right, that really sticks out
+            else:
+                out_points += [s["verts"][i] for i in t]   # the vent hoses and the like: the fur gives way
+    # The left pauldron: the vanilla T-45 left arm's pad.
+    arm_path = os.path.join(meshes, MODS + "pa_t45_larm.nif")
+    pad = []
+    for s in place["posed"](arm_path, skeleton):
+        for t in s["tris"]:
+            if all(place["dominant"](s, i) == "L_Pauldron" for i in t):
+                a, b, c = (s["verts"][i] for i in t)
+                pad += [tuple(a[k] + (b[k] - a[k]) * i / 3 + (c[k] - a[k]) * j / 3 for k in range(3))
+                        for i in range(4) for j in range(4 - i)]
+    centres = [tuple(sum(where[i][k] for i in t) / 3 for k in range(3)) for t in ctris]
+    drop = near(out_points, centres, FUR_CLEAR) | near(pad, centres, FUR_CLEAR)
+    print("helmet cleanup: %s snipped; %d fur triangles cut where they meet the hoses and the left pauldron"
+          % ({si: len(v) for si, v in snip.items()}, len(drop)))
+    return snip, drop
+
+
+def cowl(meshes, skeleton, add, source, shape, data, where, drop=()):
+    """The Far Harbor Super Mutant Bearskin Outfit's bear head cowl, over the T-45 helmet: the mockup's cowl(), set lower
+    than the mockup had it, with the fur that would hang across the chest plate cut away so it tucks behind and hangs
+    beside the plate, and with `drop` (fur that meets the helmet's hoses or the pauldron) cut away too. Only the model is
+    used, so the player need not have the outfit; it keeps the outfit's own look."""
     _, plate_q, _, _, plate_used, put = plate_setup(meshes)
     plate = [put(plate_q["verts"][i]) for i in plate_used]
     x0, x1, top = min(p[0] for p in plate) - COWL_TUCK, max(p[0] for p in plate) + COWL_TUCK, max(p[2] for p in plate) + COWL_TUCK
-    where = [suit(v) for v in shape["verts"]]
     kept = []
-    for t in shape["tris"]:
+    for n, t in enumerate(shape["tris"]):
         x, y, z = (sum(where[i][k] for i in t) / 3 for k in range(3))
-        if not (x0 <= x <= x1 and z <= top and y > CHEST_FRONT):       # across the front of the plate
-            kept.append(tuple(t))
+        if n in drop or (x0 <= x <= x1 and z <= top and y > CHEST_FRONT):    # across the plate, or meeting a hose
+            continue
+        kept.append(tuple(t))
     used = sorted({i for t in kept for i in t})
     index = {old: n for n, old in enumerate(used)}
-    print("cowl: %d of %d triangles kept (the fur across the plate is cut away)" % (len(kept), len(shape["tris"])))
+    print("cowl: %d of %d triangles kept" % (len(kept), len(shape["tris"])))
+    suit = lambda v: tuple(COWL_ABOUT[k] + (v[k] - COWL_ABOUT[k]) * COWL_SCALE + (COWL_LIFT if k == 2 else 0.0) for k in range(3))
     part = {"used": used, "source": shape, "fn": lambda v: place["to_bone"](skeleton["HEAD"], suit(v))}
     vertices = carried(part, data, lambda p: p)
     tris = [tuple(index[i] for i in t) for t in kept]
@@ -947,10 +1016,10 @@ def shards(shape, cut, near=8.0):
     return gone
 
 
-def chop(blocks, names, shape, remove):
+def chop(blocks, names, shape, remove, which=0):
     """Take the triangles `remove` out of the vanilla arm's shape block, as if the armor had been hacked
     away to fit the helmet. Vertices stay as they are; the triangle list and segments are rewritten."""
-    at = names.index("BSSubIndexTriShape")
+    at = [i for i, n in enumerate(names) if n == "BSSubIndexTriShape"][which]
     b = blocks[at]
     ntris, = struct.unpack_from("<I", b, NODE_HEAD + 36)
     nverts, size = struct.unpack_from("<HI", b, NODE_HEAD + 40)
@@ -973,7 +1042,7 @@ def chop(blocks, names, shape, remove):
     struct.pack_into("<I", new, NODE_HEAD + 36, n)
     struct.pack_into("<I", new, NODE_HEAD + 42, size - 6 * len(remove))
     blocks[at] = bytes(new)
-    return keep
+    return at, keep
 
 
 def check_facing(vertices, tris, label, least=0.9):
