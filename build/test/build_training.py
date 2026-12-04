@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Build PAXTraining.esp, a throwaway test of the training menu: a holotape terminal with one option
+whose page changes with what the player has. Standard library.
+
+  python3 -I build/test/build_training.py OUT.esp
+
+The tape (a terminal holotape) opens a menu with one entry, "Stability Compensators I (test)". Its page
+shows: the description until the perk is owned, "Learned" once it is, "Not enough Agility" at Agility 1,
+and a Confirm item only when the perk is missing and Agility is above 1. Confirm runs the fragment, which
+lowers Agility by 1 and adds the test perk, then redraws. Console helpers are PAX:TrainingTest.
+Game-derived output: keep it out of git.
+"""
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_discovery import condition, copy  # noqa: E402
+from build_plugin import APPLY_ON_HIT, ATTACK_DAMAGE, UNARMED, group, record, sub, text, u32  # noqa: E402,F401
+from build_plugin import HAS_KEYWORD  # noqa: E402
+from build_plugin import condition as keyword_condition  # noqa: E402
+
+PERK, PAGE, MENU, TAPE = 0x01000800, 0x01000801, 0x01000802, 0x01000803
+HAS_PERK, GET_BASE_VALUE = 448, 277                      # condition functions
+AGILITY = 0x2C7                                          # the Agility actor value
+EQUAL, GREATER, LESS_EQUAL = 0x00, 0x40, 0xA0
+FRAGMENT_SCRIPT = "Fragments:Terminals:PAXTrainingTest"
+COMMON_HOLOTAPE = 0x0020B00E                             # a vanilla terminal holotape, copied for its look
+
+TITLE = "Stability Compensators I (test)"
+DESCRIPTION = ("Stability Compensators I. Incoming stagger drops one step. "
+               "Cost: 1 point of Agility, which you can buy back with a perk point.")
+
+
+def lenstr(value):
+    return struct.pack("<H", len(value)) + value.encode("ascii")
+
+
+def fragments(indexes):
+    """VMAD for a terminal: no attached scripts, one fragment script with a function per menu item."""
+    body = struct.pack("<hhH", 6, 2, 0) + struct.pack("<b", 3)
+    body += lenstr(FRAGMENT_SCRIPT) + struct.pack("<BH", 0, 0)
+    body += struct.pack("<H", len(indexes))
+    for index in indexes:
+        body += struct.pack("<IB", index, 1) + lenstr(FRAGMENT_SCRIPT) + lenstr("Fragment_Terminal_%02d" % index)
+    return sub("VMAD", body)
+
+
+def terminal(formid, edid, title, welcome, bodies, items, indexes=()):
+    """bodies: [(text, [conditions])]; items: [(text, type, id, submenu, [conditions])]."""
+    fields = [text("EDID", edid)]
+    if indexes:
+        fields.append(fragments(indexes))
+    fields += [sub("OBND", bytes(12)), text("WNAM", welcome), text("FULL", title),
+               sub("PNAM", bytes.fromhex("cc4c3300")), sub("FNAM", bytes(2)),
+               sub("MNAM", bytes.fromhex("01000040")), sub("WBDT", bytes(1)),
+               sub("SNAM", bytes(20) + b"\xff\xff\xff\xff"), u32("BSIZ", len(bodies))]
+    for words, conditions in bodies:
+        fields += [text("BTXT", words), *conditions]
+    fields.append(u32("ISIZ", len(items)))
+    for words, kind, number, submenu, conditions in items:
+        fields += [text("ITXT", words), sub("ANAM", bytes((kind,))), sub("ITID", struct.pack("<H", number))]
+        if submenu:
+            fields.append(u32("TNAM", submenu))
+        fields += conditions
+    return record("TERM", formid, b"".join(fields))
+
+
+def build():
+    has = lambda value: condition(HAS_PERK, PERK, op=EQUAL, value=value, on_player=True)       # noqa: E731
+    agility = lambda op, value: condition(GET_BASE_VALUE, AGILITY, op=op, value=value, on_player=True)  # noqa: E731
+    page = terminal(PAGE, "PAXTrainingTestPage", TITLE, "PAX training test", [
+        (DESCRIPTION, [has(0.0)]),
+        ("Learned. See Perks in your Pip-Boy.", [has(1.0)]),
+        ("Not enough Agility to train this.", [has(0.0), agility(LESS_EQUAL, 1.0)]),
+    ], [
+        ("Confirm training (-1 Agility)", 6, 1, 0, [has(0.0), agility(GREATER, 1.0)]),
+        ("Return", 5, 2, 0, []),
+    ], indexes=(1,))
+    menu = terminal(MENU, "PAXTrainingTestMenu", "PAX field notes (test)", "Advanced Training", [
+        ("Choose a training.", []),
+    ], [(TITLE, 4, 1, PAGE, [])])
+    # The perk's entry changes nothing (unarmed damage times 1); it exists so the perk is real.
+    perk = record("PERK", PERK, b"".join([
+        text("EDID", "PAXTestTrainingPerk"), text("FULL", TITLE),
+        text("DESC", "Incoming stagger drops one step."), sub("DATA", bytes((0, 0, 1, 0, 0))),
+        sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((ATTACK_DAMAGE, 3, 3))),
+        sub("PRKC", bytes((1,))), keyword_condition(HAS_KEYWORD, UNARMED),
+        sub("EPFT", b"\x01"), sub("EPFB", struct.pack("<H", 1)),
+        sub("EPFD", struct.pack("<f", 1.0)), sub("PRKF", b"")]))
+    tape = record("NOTE", TAPE, b"".join(copy(
+        "NOTE", COMMON_HOLOTAPE, TAPE, "PAXTestTrainingTape", "PAX Training Test Tape",
+        drop=("VMAD", "SNAM")) + [u32("SNAM", MENU)]))
+    groups = [("PERK", [perk]), ("NOTE", [tape]), ("TERM", [page, menu])]
+    count = sum(len(r) for _, r in groups) + len(groups)
+    header = record("TES4", 0, b"".join([
+        sub("HEDR", struct.pack("<fiI", 1.0, count, 0x820)), text("CNAM", "voodoogroves"),
+        text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), flags=0x200)
+    return header + b"".join(group(tag, records) for tag, records in groups)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    with open(sys.argv[1], "xb") as f:
+        f.write(build())
+    print(sys.argv[1])
