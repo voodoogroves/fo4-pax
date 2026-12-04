@@ -17,3 +17,6 @@
 *.jpg
 
 __pycache__/
+
+# local work: renders, backups, listening copies, throwaway scripts (never committed; Rhodes docs/decisions.md, 2026-12-04)
+/work/
