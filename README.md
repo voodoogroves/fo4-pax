@@ -18,3 +18,5 @@ build/install-mo2.sh
 | `build/` | The build, the plugin builder (`build_plugin.py`) and the script compiler |
 | `models/` | The model writer (`writeleg.py`), the placement and file code it uses, and mockups (`mockup_hat.py`) |
 | `papyrus/` | Script sources |
+| `docs/` | The handoff (`docs/handoff.md`, start here), the concept spec, `common.md` and the area notes (`docs/<area>/notes.md`) |
+| `work/` | Git-ignored: renders (`work/renders/`), plugin and model backups (`work/backups/`), listening copies (`work/audio/`). Pictures go here, not `~/Downloads` |
