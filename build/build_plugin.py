@@ -10,7 +10,8 @@ Pieces (health / armor / energy, with the Welded Plate they are crafted with): t
 helmet 250/120/50, each arm and leg 250/70/25. Every recipe uses up the matching Raider piece, from
 the inventory or the workshop. Each arm adds 10% to unarmed damage; with the bladed arm punches
 also poison, with the brick arm they ignore 10% of armor; the torso runs the script PAX:TorsoVolley, which fires a weak
-one-pellet weapon from several points. Backup recipes make a lost teddy bear, cooking pot or hubcap.
+one-pellet weapon from several points. Backup recipes make a lost teddy bear, cooking pot or hubcap. All recipes sit at the Chemistry Station
+in their own "PAX" tab (a new category keyword), not under Utility.
 
 Record IDs are fixed and never reused, because saved games hold them.
 """
@@ -25,7 +26,8 @@ import esp  # noqa: E402
 GAME = Path.home() / ".local/share/Steam/steamapps/common/Fallout 4/Data/Fallout4.esm"
 FORM_VERSION = 131
 GAUNTLET, STEEL = 0x00248FD3, 0x0001FABD            # SupermutantArmor0_Arms_Playable, c_Steel
-CHEMLAB, RECIPE_UTILITY = 0x00102158, 0x0006980C    # workbench and category keywords
+CHEMLAB, RECIPE_UTILITY = 0x00102158, 0x0006980C    # workbench keyword, and the vanilla Utility tab (the test plugins use it)
+PAX_CATEGORY = 0x010008EF                           # our recipe category keyword: the "PAX" tab (never reuse the ID)
 ENERGY = 0x00060A81                                 # damage type
 
 
@@ -48,6 +50,12 @@ def record(tag, formid, body, flags=0):
 def group(tag, records):
     body = b"".join(records)
     return b"GRUP" + struct.pack("<I4sIII", len(body) + 24, tag.encode(), 0, 0, 0) + body
+
+
+def category_keyword():
+    """The "PAX" tab at the Chemistry Station: a recipe-category keyword laid out as vanilla RecipeUtility."""
+    return record("KYWD", PAX_CATEGORY, b"".join([
+        text("EDID", "PAXRecipeCategory"), u32("CNAM", 0x00FFFFFF), u32("TNAM", 9), text("FULL", "PAX")]))
 
 
 def condition(function, parameter):
@@ -219,7 +227,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
     recipe = record("COBJ", own_recipe, b"".join([
         text("EDID", edids[2]), sub("FVPA", weld + parts),
         text("DESC", RECIPE_WARNING), u32("CNAM", own),
-        u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
+        u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
     return omod, armo, recipe
 COPPER, LEATHER, CLOTH = 0x0001FA9C, 0x0001FAAE, 0x001223C7        # components
 ADHESIVE, ALUMINUM, SCREWS = 0x0001FAA5, 0x0001FA91, 0x0003D294
@@ -236,7 +244,7 @@ def backups():
     return [record("COBJ", 0x01000870 + n, b"".join([
         text("EDID", edid), sub("FVPA", b"".join(struct.pack("<2I", *part) for part in cost)),
         text("DESC", "A stand-in for one lost to the scrap pile."), u32("CNAM", item),
-        u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
+        u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
         for n, (edid, item, cost) in enumerate(BACKUPS)]
 OWN_TOOTH_SPELL, OWN_TOOTH_PERK, OWN_TOOTH_EFFECT, OWN_TOOTH_ENCH = 0x01000880, 0x01000881, 0x01000882, 0x01000883
 TOOTH_ENCHANTS = (0x00085700,)     # Kremvh's Tooth's legendary poison; its bleed was dropped as too strong
@@ -551,7 +559,7 @@ def super_arm(spec):
             + b"".join(struct.pack("<2I", i, 1) for i in (item if isinstance(item, tuple) else (item,)))),
         text("DESC", "Uses up a T-45 %s, yours or one in the workshop, and %s. Nothing from the %s "
                      "carries over. Keep any you value out of both." % (part, item_name, part.split()[-1])),
-        u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
+        u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
     return omod, armo, recipe
 
 
@@ -569,7 +577,7 @@ def build():
     names = [naming(), naming(BLADED_NAMING, "PAXBladedNaming", BLADED_SWAPS),
              naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS),
              naming(SUPER_NAMING, "PAXSuperNaming", SUPER_SWAPS)]
-    groups = [("MGEF", [tooth_effect, brick_effect, torso_effect, super_effect, disguise_effect, piece_effect]),
+    groups = [("KYWD", [category_keyword()]), ("MGEF", [tooth_effect, brick_effect, torso_effect, super_effect, disguise_effect, piece_effect]),
               ("GLOB", [count]),
               ("ENCH", [tooth_ench, brick_ench, torso_ench, left_ench] + plain_enchs), ("SPEL", [tooth_spell, disguise_spell]),
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs + super_armors),
