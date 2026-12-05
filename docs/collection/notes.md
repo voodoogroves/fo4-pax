@@ -23,6 +23,16 @@ Where this and the rest of this file differ, this section is newer.
 - Fate (owner, direction only): he pitched the Brotherhood of Steel, who took his research and the gear he carried. He dies: in captivity, executed, or unable to survive the wasteland without his armor. **Which one, and whose voice tells it (his own or a Brotherhood record), is not decided.**
 - The advanced power armor training manual is the Brotherhood's collected copy: an owned item at Cambridge Police Station. The player can steal it or fight for it.
 
+## Cambridge Police Station: where the helmet, tool case or holotape could go (owner, 2026-12-05; read from Fallout4.esm, not yet seen in game)
+
+Inside is preferred (owner). Interior cell `CambridgePD01`; quest `DN130` switches about 1,000 of its 2,172 references with ~20 enable markers (stages 30, 40, 50, 60, 80, 90; the stage meanings are not matched to main-quest events). The plugin files of DLC and Creation Club were not checked for overrides. Only 2 references in the cell have an owner, so taking an item from the spots below should not be theft.
+
+Two spots whose surroundings never change:
+- **Garage (first choice):** x 4000, y 2750, z -256 to -130. Toolcase, toolbox, wrenches, hammer, blowtorch, cabinet and shelf; one static door in (3904, 2880, -256). The nearest changing object is 126 to 187 units away. Fits the engineer's bench and the tool case cue.
+- **Back workshop:** x 2390, y 2250, z 0. Two desks, a metal shelf, toolbox, chemistry set, wrench. Nearest changing object about 147 units away (a debris pile that goes at stage 60).
+
+To check in game: `coc CambridgePD01`, then `player.getpos x`, `y`, `z` for the exact shelf height. Not checked: the exterior (`CambridgePDExt`, `CambridgePDExt02`).
+
 ## How the unlocks work (owner decisions, 2026-11-28)
 
 - Each note is one **recipe set**. Sets can be found in any order and are independent. Example: the raider note unlocks the raider variant whenever it is found; the advanced manual unlocks another set.
