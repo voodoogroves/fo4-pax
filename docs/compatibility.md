@@ -7,7 +7,7 @@ Read from the built `PAX.esp` on 2026-12-05 (first release content: the Scrappy 
 ## The plugin
 - A light plugin (ESL flagged) with **Fallout4.esm as its only master**: no DLC or Creation Club master.
 - **It overrides no vanilla record.** The only non-new record is the file header. So no other mod can win a record conflict against PAX, and PAX wins none against them.
-- New records only (ID range `0x010008xx`): 1 keyword (the "PAX" recipe tab), 6 magic effects, 1 global, 9 enchantments, 2 spells, 3 perks, 12 armor pieces, 12 object mods, 15 recipes, 1 weapon with its ammo-model record (the torso's volley), 4 naming rules.
+- New records only (ID range `0x010008xx`): 1 keyword (the "PAX" recipe tab), 6 magic effects, 1 global, 9 enchantments, 2 spells, 3 perks, 12 armor pieces, 12 object mods, 15 recipes, 1 weapon with its aim model (the torso's volley), 4 naming rules.
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 
 ## Files
