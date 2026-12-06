@@ -189,7 +189,7 @@ In game (owner, 2026-11-29): still a little small and rides high; bare head visi
 
 ## Recipe section at the bench
 
-The owner asked for PAX recipes to sit in a `PAX` section instead of Utility. Written, built offline, then backed out so as not to disturb the Raider session. Not tested in game.
+The owner asked for PAX recipes to sit in a `PAX` tab instead of Utility. **Built into `build/build_plugin.py` (2026-12-05, branch `feature/pax-recipe-tab`): keyword `PAXRecipeCategory`, ID `0x010008EF`, every PAX recipe uses it. Output checked (15 recipes, no duplicate IDs); not yet seen in game.** The station's menu is flat (no nesting found in the vanilla data); several tabs are the substitute if one grows. Open tests: does the tab show at all, and does it vanish while every recipe in it is hidden. Later (owner, 2026-12-05): with five or six full suits, a station of our own becomes worth considering (a copy of the chem station record with its own workbench keyword; settlement build menus are the hard part).
 
 - `~/Repos/fo4-pax/work/backups/PAX-category.patch` targets the archived test builder. Make the change in `fo4-pax` `build/build_plugin.py` instead (it still uses `RECIPE_UTILITY`).
 - Change: add a `KYWD` record with `EDID` `PAXRecipeCategory`, `CNAM` `0x00FFFFFF`, `TNAM` 9, `FULL` "PAX" (layout of vanilla `RecipeUtility` `0006980C`), and use it as each recipe's `FNAM`. The test used ID `0x010008F0`; check it is free, and that the header's next object ID is above every used ID.
