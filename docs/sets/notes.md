@@ -112,6 +112,16 @@ MO2 mod "PAX Super Test" (`PAXSuperTest.esp`), `fo4-pax` branch `feature/super-t
 - **Changed (owner, 2026-12-01; latest):** weaken the passive and tie the protection to blocking. Read by the assistant as no passive explosion reduction; the blocking factors stay (explosion x0.5, all damage x0.8). Expected from the earlier run, not retested: grenade 53 not blocking, 0 blocking.
 - **Disguise script passed (in game, owner, 2026-12-01):** all four messages appeared (on, pass for one of them, cover blown on the first hit, pass again after the quiet time). Companion hits not tested (no companion; to check later).
 
+#### Disguise voice lines (owner, 2026-12-05; planned, not built)
+
+Play a vanilla super mutant line when the disguise starts and another when the cover is blown. Both are rare in the base game, so they will not be worn out. Sound files are `sound\voice\fallout4.esm\crsupermutant\<id>_1.fuz` in `Fallout4 - Voices.ba2`; the same ids also exist in `crsupermutant02` and `crsupermutant03` (other actors). Use one voice for both lines.
+- **Disguise starts (owner's pick): `0017396e`, "See me. I am Super Mutant, standing before you."** A banter-scene line (quest `DialogueSuperMutantConversations`), heard only when two mutants talk.
+- **Cover blown (owner's pick): `000e5595`, "So...the real monster...is man..."** One scripted scene line in quest `DN020` (display name only the stub "[Chelsea Community School Quest]"); no other voice has it. The owner reads it as cut content. When it plays in vanilla is not known, and its direction note is "Self reflective. A realization."
+- **Timing (owner, 2026-12-05):** the start line replays when the disguise returns after the 20 quiet seconds. No line when leaving the power armor, but the disguise must stop then.
+- Other lines considered (assistant): `0017396d` "I am Super Mutant. Strong. Deadly." and `FLEE` "Run! Run away!" (a common bark) as alternates.
+- Not yet checked: whether `PAX:SuperDisguise` can play a line from the player (a sound or a topic spoken by the player), whether the power armor changes how a player-voiced line sounds, and the DLC voice archives (Far Harbor, Nuka-World, Automatron) for a better "mistake" line.
+- Found with throwaway scripts that read the voice BA2, the INFO records of `Fallout4.esm` and the English string tables from `Fallout4 - Interface.ba2`; none are kept in the repo.
+
 
 ## Devil X-02 (owner, 2026-12-01)
 
