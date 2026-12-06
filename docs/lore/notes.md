@@ -4,6 +4,13 @@ How recipes and lore are found, and the Advanced Training hat. Updated 2026-11-2
 
 State, next steps and open questions are in [`../handoff.md`](../handoff.md). Design only, apart from the throwaway discovery test below: no release records, scripts or game models are built for this area.
 
+## Title and tag lines (owner, 2026-12-05)
+
+- **Title:** PAX - Power Armor Expansion
+- **Sub line:** Because an arm(or)ed society is a polite society. (A play on Heinlein's "An armed society is a polite society", *Beyond This Horizon*, 1942; source not checked.) PAX is also Latin for peace.
+- **Tag lines:** "Peace is a feature. Armor is how you get it." / "A peaceful life starts with protection."
+- Spares, not chosen: "Peace through superior plating."; "Every suit has a story. Somebody left the notes lying around."; "Start with a wreck. Finish with a deterrent."
+
 ## Holotapes and recipes (owner, 2026-11-29)
 
 - One PAX holotape that gathers sections. An engineer has been leaving tapes around.
