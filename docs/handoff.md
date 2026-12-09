@@ -1,161 +1,60 @@
 # Handoff: pax
-Updated: 2026-12-03, from Steam Deck (VS Code)
 
-**Where things live (since 2026-12-04):** all PAX work is in this repo: `docs/` (this handoff and the area notes), `build/`, `models/`, `papyrus/`. `work/` is git-ignored: renders in `work/renders/<topic>/`, old plugin and model backups in `work/backups/`, listening copies in `work/audio/`. Pictures go there, never `~/Downloads`. Rhodes holds only cross-project things.
+Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-**Any other device (phone, iPad):** branch from `main` in this repo with a typed branch (`feature/...`) and open the PR into `main`.
+Updated: 2026-12-08 (split from the long handoff; the state below is read from `main` and the notes, nothing new was played).
 
-One PAX work stream, one handoff: this file. Area notes hold the detail.
+## Start here
 
-## Now (2026-11-29, evening)
-- **The Raider set works in game** (owner, 2026-11-29): six crafted Scrappy pieces with their junk, the torso's shotguns firing on block, arm effects, first-person arms.
-- **The mod lives in `fo4-pax`:** `build/build.sh` then `build/install-mo2.sh` make the MO2 mod "PAX" (`PAX.esp`, 8 models, 1 script). Change the mod there.
-- **"PAX" works as expected in game** (owner, 2026-11-29, on a fresh save from just after leaving the vault). Pieces crafted under the old plugin are gone from saves and need recrafting.
-- The old test mods are in `~/Games/pax-archive/` on the Deck; the old builder is in Alexandria `historical/pax/`.
+1. Context prep: `python3 ~/Repos/Rhodes/scripts/memory/memindex.py ~/Repos/fo4-pax`, read the "Read now" docs.
+2. This file, then the area notes for the task (table below).
+3. **Before reading code, read [`build/MAP.md`](../build/MAP.md)**: which script makes what, where the records are, the next free id.
 
-## First release (owner, 2026-11-29; scope set 2026-12-03)
-**Scope (owner, 2026-12-03): TWO armor sets (Scrappy Raider and Super T45, both built and seen in game), plus the advanced training with its helmet and holotapes. No third set in this release.** Master tape and training menu design: [`lore/notes.md`](lore/notes.md), "Master holotape and training menu". Training options: [`perks/notes.md`](perks/notes.md), "First release training options". Build order: (1) a throwaway terminal test tape (menu conditions, Confirm script, perk in the Pip-Boy); (2) Stability Compensators; (3) Crushing Blows and Servo Control; (4) armor wear, after its own test perk; with the Scrappy and Super T45 tapes and the hat on the proven pickup mechanism.
+## State
 
-*Superseded (2026-12-02, kept for the later-sets list):* a third set was open (candidates in [`sets/notes.md`](sets/notes.md): Devil X-02, Quantum X-01, Nuka T-51, the engineer's T-51, the T-60 / Tesla re-think, and a **Warmonger** set from the Assaultron plates, owner 2026-12-02: see `scratch/fo4-assault/handoff.md` and Alexandria `fo4-parts-index`, Assaultron plate armor; its parts are about power-armor wide and deep but 60 to 70 percent of its height, so they would be scaled up about 1.4 to 1.65 times in height and refitted to the power armor skeleton; not tried). Left to build: the base PAX holotape (terminal menu; untested), the training helmet (hat) into the PAX build with its recipe and a found copy, the Scrappy tape and the Super T45 tape on the proven pickup-sets-a-global mechanism, and where each is found (all in Sanctuary for testing).
+- **In `main`, built by `build/build.sh`, played:** the Scrappy Raider set (six pieces, torso shotgun volley, arm effects) and the Super T45 set (six pieces, the shield, +1 Strength each, the full-set disguise). Recipes sit on their own **PAX** tab at the chemistry station (keyword `0x010008EF`).
+- **Proven in test mods, not in PAX yet:** the discovery mechanism (a picked-up tape sets a global that unlocks recipes; passed 2026-11-29) and the training helmet's model (`PAX Hat Test`, passed 2026-11-29).
+- **Built as a test, result not recorded:** the training menu tape (`build/test/training.sh`, MO2 mod `PAX Training Test`, 2026-12-03). Ask the owner whether it was played.
+- **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
 
-| Item | State |
+## First release scope (owner, 2026-12-03)
+
+Two armor sets (Scrappy Raider, Super T45) plus the advanced training with its helmet and holotapes. No third set.
+
+| Still to build | Notes |
 |---|---|
-| Holotape that gives the advanced training options | Not built |
-| Recipe among those options to craft a training helmet if it is lost | Not built |
-| An already crafted training helmet, found in the world | Helmet model built (test plugin); not placed |
-| Holotape that teaches the Scrappy Raider plans | Tape not built (unlock method passed in test); the armor works |
-| Separate holotape that teaches the Super T45 plans | Armor built and seen in game (all six pieces and the disguise); tape not built |
+| The master PAX holotape (terminal menu) | Design: `docs/lore/notes.md`, "Master holotape and training menu" |
+| Training options: Stability Compensators x2, Crushing Blows (Basher 1), Servo Control x2 (Sniper 1, costs Agility), armor wear x2 | `docs/perks/notes.md`, "First release training options"; the wear method is untested |
+| The training helmet in PAX, with a recipe on the tape and a found copy | Model done (`models/writehat.py`) |
+| The Scrappy tape and the Super T45 tape, on the proven pickup mechanism | All tapes go in Sanctuary for testing; final places later |
+| Release trims: the "PAX disguise: ..." test messages | Owner's call |
 
-Picking up any holotape gives the base one with the overview and that subject; finding another unlocks its section. Design: [`lore/notes.md`](lore/notes.md).
+## Next, in order
 
-## Next
-**Super T45: all six pieces and the disguise are built, installed and seen in game (owner, 2026-12-01).** Branch `fo4-pax` `feature/super-t45-arm` (PR opened; 29 commits). Each piece is the vanilla T-45 piece (same stats, its default combination) with our model, a constant enchantment (+1 Strength, so **17 with all six**; the frame gives 11) and a recipe at the power armor station under Utility that uses up the T-45 piece and the super mutant items. Record IDs `0x010008D0` to `0x010008EE`; the next free is `0x010008EF` (never reused).
+1. The disguise voice lines (one session, that task only; the plan is complete in `sets/notes.md`).
+2. Training: the test tape's result, then Stability Compensators, then Crushing Blows and Servo Control, then armor wear after its own test perk.
+3. The hat into PAX, then the two set tapes.
 
-| Piece | Look | Also uses up |
-|---|---|---|
-| Left arm | Heavy Gauntlet as a shield on the forearm; blocking: explosions x0.5, all damage x0.8 (perk) | Heavy Gauntlets |
-| Right arm | Bladed Helmet on the shoulder, ground flat at the pauldron's inner end, the pauldron cut away under it (the bolted disc stays), a liner and plugs so the slots do not show sky; the Wrist Wraps' own cloth | Bladed Helmet |
-| Left leg | Cage Helmet knee guard; cloth from the waistcloth model's boots | Cage Helmet |
-| Right leg | Chain-link band round the shin; boot cloth | Super Mutant Chains |
-| Torso | Heavy Armor front plate bent to the body's profile; the waistcloth's skirt (long back, short front and sides) | Heavy Armor (the waistcloth's model stays; it is no longer an ingredient, owner 2026-12-01) |
-| Helmet | Far Harbor bearskin cowl over the T-45 helmet (model only: no new master; Yao Guai Hide is a base game record; Far Harbor's textures show it) | Super Mutant Helmet, Yao Guai Hide |
+## Open (owner's calls)
 
-**The disguise (passed in game, owner, 2026-12-01):** every piece's enchantment has an effect that runs `PAX:SuperPiece`: it counts the worn piece in the global `PAXSuperCount` (`0x8EE`) and at six gives the player the ability `PAXSuperDisguise` (`0x8EC`, script `PAX:SuperDisguise`: out of combat they join `SuperMutantFaction`; the first hit by the player or a companion blows the cover; back after 20 quiet seconds). Below six the ability is taken away. Its "PAX disguise: ..." messages are test notices; trim them for release (owner's call).
-
-How it is built (`fo4-pax`): `models/writesuper.py` merges parts into the vanilla T-45 models (`--piece left|right|lleg|rleg|torso|helm`); `models/makegreen.py` writes the green (the T-45's diffuse is a grey mask, the colour is a palette; the owner chose "worn", a hue shift that keeps each column's tones) and one material per piece type; `build/build_plugin.py` holds the pieces as the table `SUPER_PIECES`. Lessons for the next set: borrow the super mutant models' own shapes and fit them bone to bone (`borrow()`), and **cut borrowed cloth finer before fitting** (big triangles sag into the armor); a thin generated sheet or a rope will not survive a vertex-by-vertex fit; a see-through check from several directions finds gaps no edge check does; the fit knobs are constants at the top of the file (`SINK`, `GRIND_AT`, `LINER_*`, `KNEE_*`, `PLATE_*`, `WAIST_*`, `COWL_*`).
-
-Not done or not checked:
-- Companion hits on the disguise. Save and reload with all six worn.
-- **Shield numbers checked in game (owner, 2026-12-01, full set, `cgf "PAX:SuperTest.Blast"`; its box says "Shield OFF" because it looks for the test perk):** a frag grenade cost 57 health not blocking and 0 blocking. The factors cut the raw 150 to about 60 before armor, which soaks about 93, so a grenade-size blast is absorbed whole; a much bigger blast would get through. Not tested: the all-damage x0.8 on bullets or melee. The owner accepts it, given the finicky timing.
-- The cowl has three small flaws the owner left alone: a bit of the helmet at the top right, fur tangled with the right vent hose, a little fur through the left pauldron. `helm_cleanup()` fixes them but also cut the fur beside the face, so `HELM_CLEANUP = False`; fix one at a time if wanted.
-- Left out: the red sash at the right knee (no red cloth source), the waistcloth's ropes and skulls, first-person detail on the arms (the first-person arms are plain green).
-- Test mod `PAX Super Test` also holds a `SuperDisguise`; keep it unticked with PAX.
-
-Next for Super T45: the PR; the holotape that teaches its plans and where the pieces are found (the early-path table in [`sets/notes.md`](sets/notes.md)).
-
-**Super T45 disguise voice lines (owner's picks, 2026-12-05; exploration done, nothing built).** One build session, this task only. Why and how the lines were found: [`sets/notes.md`](sets/notes.md), "Disguise voice lines".
-- **Disguise starts** (`PAXSuperDisguise` gained, six pieces worn): `0017396e` "See me. I am Super Mutant, standing before you."
-- **Cover blown** (first hit by the player or a companion): `000e5595` "So...the real monster...is man..."
-- Files: `sound\voice\fallout4.esm\crsupermutant\<id>_1.fuz` in `Fallout4 - Voices.ba2`. `0017396e` also exists under `crsupermutant02` and `crsupermutant03`; **`000e5595` exists only under `crsupermutant`**, so use that voice for both. Topic records: `0017396e` is a banter-scene line (`SCEN`, quest `DialogueSuperMutantConversations0x`, quest not start-game-enabled); `000e5595` is in quest `DN020`, topic `0xE5594`, `SCEN`. Neither is a bark topic, so `Actor.Say` on a normal topic will not find them without work.
-- **Open questions the build must settle by testing (none verified):** (1) how a script can play a vanilla voice file or INFO from the player (options: a new `SNDR` pointing at the vanilla `.fuz` path, or a loose copy of the audio under our own path; `Say` on a hidden mutant is the fallback; whether an `SNDR` accepts a `.fuz` is untested); (2) the suit filter: the owner hears a "weird microphone and speaker" modulation on anyone in power armor, but the game data has no record for it (read from `Fallout4.esm` on 2026-12-05: `AudioCategoryZPowerArmorInterior` is only the suit's ambient hum, not a voice filter), so it is probably engine-side and may not apply to a played sound. Test the same line three ways in power armor: plain player-side playback, through output model `SOMDialogue_FX_RADIOPIPBOY` (`0x1643C5`), and through `SOMDialogue_FX_VertibirdRadio` (`0x1D0206`); the owner picks by ear. `SOMDialogue_FX_INTERCOM_*` are further options. (`SOMDialogue_FX_PA_*` are public-address effects, not power armor.)
-- **Hooks:** start in `PAX:SuperDisguise` where the ability is gained and where the first hit blows the cover (the faction is dropped). **Owner, 2026-12-05:** the 20-second return replays the start line. Leaving the power armor plays no "end" line, but the disguise must stop: check in game that stepping out (or taking a piece off, which drops the count below six and removes the ability) leaves the player out of `SuperMutantFaction` at once and cancels the pending 20-second return, so nothing replays the start line or rejoins the faction afterward. Not yet checked whether the script removes the faction when the ability is taken away, or only when the cover is blown. Trim the "PAX disguise: ..." test messages at the same time (already on the release list).
-- **Do not commit game audio.** Keep extracted `.fuz` files in git-ignored `work/audio/` for listening; a release that needs a loose copy is the owner's decision (assets from the game are never committed). Add the new records' ids to the next-free list (`0x010008EF` is now the PAX tab keyword on branch `feature/pax-recipe-tab`; check the plugin for the next free id).
-- Done when: the start line plays on gaining the disguise and on every 20-second return, the cover-blown line plays on the first hit, nothing plays on leaving the suit, the disguise stops on leaving, the owner has picked the filter, and the test is recorded in `sets/notes.md`.
-
-Also waiting: the training helmet into the PAX build with its tape, and the Raider tape (details in the old list below).
-
-1. Hat: **the model is finished and passed in game** (owner, 2026-11-29; MO2 mod "PAX Hat Test": T-45 helmet, bolt-ons, hazard sign, glowing light, wires). Next: move it into the PAX build with the hat tape, its recipe and a found copy, all in Sanctuary for testing. Ground model is still the plain T-45; the neck cover is parked.
-2. Build the Raider tape on the proven mechanism: a global gates the Raider recipes, a pickup tape sets it. The base PAX holotape (terminal menu with conditional entries) is still untested.
-
-Discovery test **passed in game 2026-11-29** (lore notes, "First discovery test"): a locked recipe is hidden, a tape taken from the world or a container unlocks it and removes itself, and the unlock survives a reload.
-
-Also: Super T45 brainstorm is in `attachments/notes.md` (2026-11-29). Raider check: remove the welded lining from a Scrappy piece and read its look, name and values. Predicted from the build script, untested: stays Scrappy; torso 400/200/100, helmet 200/100/50, limbs 200/50/25 (health/armor/energy).
-
-Super T45 (agreed 2026-11-29, details in `attachments/notes.md`): new item consuming a basic T-45 piece, upgraded normally at the station (fallback: crafted at F), no base record overrides, no stats beyond T-45 except modest poison and chemical resistance. Open: shield and piston layout, more mods to survey. The name is **Super T45**, the armor set (extra armor bits); planned separately (owner, latest): a T-51 engineer set (servo arms wanted on one suit) and an X-01 utility set (stealth, jumping).
-
-**Super T45, latest (2026-12-01, [`sets/notes.md`](sets/notes.md), replaces the layout above where they differ):** green super mutant look from rare early items; left arm gauntlet shield (less damage, 50% less explosive while blocking); +1 Strength per piece; faction disguise with the full suit. The console faction test passed (2026-12-01): disguise works, retaliation is weak. Removing it turns them hostile at once; one hit blows the cover (agreed). Test mod `PAX Super Test` (`fo4-pax` branch `feature/super-test`): the shield passed and its numbers are kept; the disguise script passed (companion hits untested).
-
-Engineer set (owner, 2026-11-29): self repair, and robot workbench arms on a scaled-down workbench rail as a collar (`repair-bot/notes.md`).
-
-Engineer's story and the note hunt (PR #60, merged 2026-11-29; `collection/notes.md`, "Reconciled"): one pickup per recipe set in any order, the first also gives the master (base PAX) holotape. The pickups **must be visible**; tool case or bare holotape is a later thought (owner).
-
-Scrappy torso rack (2026-12-02, merged, `fo4-pax` PR #10; owner: "both look fantastic"): the combat shotgun takes its small box magazine (the drum overlapped the helmet's hose) and the right hip double's barrels are longer (0.75, was 0.55) so the muzzles clear the hip's metal piece. The owner also tested removing and re-adding a lining: no drift in the piece's limit; a base-plus-upgrade Scrappy (plate off the default mods, as on the T-45) is possible, not wanted yet.
-
-Scrappy balance (2026-12-01, merged): Machete and Sledgehammer recipes, each arm +10% unarmed, brick arm ignores 10% armor, bladed arm poisons, volley arc 30 degrees, first-person brick on the hand; the owner reports it looks good. Not separately reported: volley damage per blast with the arms.
-
-## Open
-Release and lore:
-1. ~~Which training options ship?~~ Resolved (owner, 2026-12-03): Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2. Settled 2026-12-03: Crushing Blows needs Basher 1; Servo Control needs Sniper 1 and costs Agility. Still open: Servo Control rank 2's prerequisite, the wear option's name, stat and prerequisite.
-2. ~~Does Super T45 hold back the first release?~~ Resolved (owner, 2026-12-02): it ships, with the Scrappy Raider. ~~Third set?~~ Resolved (owner, 2026-12-03): none; two sets.
-3. Final places for the tapes and the found helmet. For testing, all tapes go in Sanctuary and move later (owner, 2026-11-29). Raider tape suggestion: near Outpost Zimonja.
-4. Is the hat needed after training?
-5. Does a section tape gate anything besides recipes?
-6. Engineer: his name, whose voice tells his fate (given to the Brotherhood: captivity, execution or the wasteland), his home's location, and what "boomer" meant.
-7. Do notes replace the SPECIAL or perk cost, add to it, or stand in for research?
-8. T-51: the engineer set (latest) against the military or Gunner theme near Quincy, with a Nuka-World T-51 later.
-
-Raider set:
-- Not reported in game: save and reload with the torso script, frame rate, the volley's 35 degree width, crafting the torso and the new arm recipes, helmet headlamp, wear rate, movement with the new junk.
-- Backup recipes for the shoulder junk (clock, glove, dog bowl, lunchbox).
-- The crafting warning (a holotape or the download page); the SPECIAL cost.
-- Recipes in a `PAX` bench section instead of Utility (patch written, lore notes).
-- `fo4-pax` `models/` still carries old claw and shield code inside files the live models use.
-
-## Raider rules that hold
-- Each recipe consumes the matching Raider piece, from the inventory or the workshop, and may take a legendary; the recipe description does not show.
-- Durability over protection: Raider II protection, about 2.5 times its health (attachment notes). Tune in play.
-- Blocking with the torso worn fires one fan of pellets and uses one shell.
+- Servo Control rank 2's prerequisite; the wear option's name, stat and prerequisite.
+- Final places for the tapes and the found helmet; whether the hat is still needed after training.
+- Not yet checked in game: companion hits on the disguise, save and reload with all six Super T45 pieces, and the Raider list in the log ("Open", "Raider set").
 
 ## Areas
+
 | Area | Notes |
 |---|---|
-| Later sets: Devil X-02, Quantum X-01, Nuka T-51; T-45 and T-60 re-think | [`sets/notes.md`](sets/notes.md) |
+| Sets (built and later) | [`sets/notes.md`](sets/notes.md) |
 | Lore, holotapes, discovery, training hat | [`lore/notes.md`](lore/notes.md) |
-| Perks, augments, SPECIAL costs | [`perks/notes.md`](perks/notes.md), [`perks/power-armor-durability.md`](perks/power-armor-durability.md) |
-| Overclocks and overcharges | [`overclocks/notes.md`](overclocks/notes.md) |
-| Attachments: Raider set, shields, claws | [`attachments/notes.md`](attachments/notes.md) (a dated log; paths in it to `test1/` and `scripts/nif/` are old) |
-| Secondary weapons (grenade key, jetpack slot) | [`secondary-weapons/notes.md`](secondary-weapons/notes.md) |
-| Future options, not core: temporary turret mine, ambient fire, mounted guns, animations in armor, slim armor | [`future/notes.md`](future/notes.md) |
-| Repair bot (BARB1E) | [`repair-bot/notes.md`](repair-bot/notes.md) |
-| Engineer story, note hunt, places for sets | [`collection/notes.md`](collection/notes.md) |
+| Perks and training | [`perks/notes.md`](perks/notes.md), [`perks/power-armor-durability.md`](perks/power-armor-durability.md) |
+| Engineer (Paxton), note hunt, places | [`collection/notes.md`](collection/notes.md) |
+| Attachments (a dated log) | [`attachments/notes.md`](attachments/notes.md) |
+| Later: overclocks, secondary weapons, repair bot, future | [`overclocks/`](overclocks/notes.md), [`secondary-weapons/`](secondary-weapons/notes.md), [`repair-bot/`](repair-bot/notes.md), [`future/`](future/notes.md) |
+| What PAX touches in the game | [`compatibility.md`](compatibility.md) |
 
-Shared: [`common.md`](common.md) (goal and rules); [`concept-spec.md`](concept-spec.md) is the unverified starting draft.
+## Rules that bite
 
-## Shared
-- Round 2 proofs, no scripts, all passed in game: worn stat effects, suit-only perk (free sprint), suit-only lock prompt, crafting the shield from the super mutant gauntlet. Their code is in the archived builder.
-- Test mods Addictol (keep unticked: saves crashed with it, Alexandria `fo4-testing`), its crash logger and Address Library are installed in MO2; PAX does not depend on them.
-- A game exit with no crash report (2026-11-27) was SteamOS's low-memory guard (`earlyoom`). Close the browser before testing; restarting the Deck is very slow (owner).
-- Compiling: `fo4-pax` `build/compile.sh`; background in Alexandria `fo4-papyrus` and `fo4-deck-mo2-setup`.
-
-## Older attachment ideas (parked)
-- Left arm shield (a T-45 option): "blocking looks great" on the T-60; position accepted for now. Shield types: which, bonuses, SPECIAL stat; does Tesla differ from the reflect legendary; drawback; re-entry, reload and other suits unchecked.
-- Claws (ritual, officer, Assaultron) passed on the T-60 apart from crafting. Open: worn or built in, which suits, damage, SPECIAL stat, ingredients, effects. Unexplained: claws stacked in one slot until a restart.
-- How many attachments should PAX have, beside the skills that cost SPECIAL?
-
-## Perks
-State: design notes only, plus the shared proofs. Suit Lockpick: any suit. Suit Intrusion: now a T-60 / X-01 helmet module. Slower armor wear is a SPECIAL-cost augment, floor about 25%; method untested. The durability note is Gemini, partly checked; two setting or keyword names were wrong.
-
-Next: a test perk to see whether `Mod Incoming Limb Damage` slows power armor wear (not yet built).
-
-Open:
-1. Which SPECIAL stat each augment costs (proposed table, unconfirmed).
-2. Prerequisites: Crushing Blows, Servo Control, Fire Suppression (on hold). Rank 2 requirements and the guard stance name.
-3. Slower armor wear: which SPECIAL stat, how many ranks (suggested 75/50/25%), and what method?
-4. In game: stat trade effects on owned perks, health and reload; durability note items 2 and 4.
-
-## Overclocks
-State: design notes only, nothing tested.
-
-Next: build the detection test.
-
-Open: does `WornHasKeyword` see a vanilla mod on a worn suit, and can both bracer arms be counted (in game)?
-
-## Secondary weapons
-State: idea only; the launcher takes the jetpack's slot (owner), themed to X-01 with sentry and Nuka launchers. Untested: firing it as a grenade type.
-
-## Repair bot
-State: design notes only (BARB1E, a repair follower). A repair option is wanted, including out of combat through dialogue (owner, 2026-11-27); repair kit and perk ideas recorded. Obtained by find and repair (owner). Dialogue tree with a Repair slot proposed. Player voice: reuse stock lines, to be picked later. Voice: Automatron bleep sets A, B or C. Follower and eyebot mods compared offline.
-
-Next: test whether a script can read and repair a worn power armor piece's condition.
-
-Open: can it repair in combat, threshold, kit restock rate and cap, bot or perk does the repair, where the wreck goes and what the repair costs, whether Repair shows while not active, player voice lines, which bleep set, whether it repairs while not active, whether the plain Automatron eyebot works as the body.
+- Record ids are never reused; check `build/MAP.md` for the next free one. Game assets and audio are never committed (`work/` is git-ignored).
+- Close the browser before testing (SteamOS's low-memory guard kills the game). Keep Addictol and the test mods unticked with PAX.
+- One change per round; say what was played and what was not. Typed branch, PR, merge when the owner asks.

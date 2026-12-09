@@ -1,0 +1,60 @@
+# Build code map
+
+Where things are, so a session reads the right twenty lines instead of the whole file. Update this when a script is added, retired or takes on a new job, and when the next free id moves. Every script's docstring has its usage line.
+
+**Next free record id: `0x010008F0`** (the highest literal in `build_plugin.py` is `0x010008EF`, the PAX tab; `backups()` counts up from `0x01000870`, so check a new range against it). Ids are never reused.
+
+## The pipeline (`build/build.sh`, in order)
+
+1. Unpack vanilla meshes, materials and textures with `baunpack` into `~/Games/pax-build/extracted/` (base game, Far Harbor, Nuka-World, the handmade shotgun CC).
+2. **Scrappy Raider:** `models/writeleg.py --piece torso|helmet|left|right|bladed|brick` (plus `bladed1st`, `brick1st`), one at a time under a memory cap.
+3. **Super T45:** `models/makegreen.py` (palette and materials), `models/placeshield.py --write` (the left arm's shield), then `models/writesuper.py --piece …` for each piece and the `_1st` arms.
+4. `build/build_plugin.py`: `PAX.esp`.
+5. `build/compile.sh` for `PAX:TorsoVolley`, `PAX:SuperPiece`, `PAX:SuperDisguise`; the `.pex` files are copied into the mod.
+
+Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into the MO2 mod "PAX".
+
+## `build/build_plugin.py` (about 600 lines)
+
+| Lines (approx.) | What |
+|---|---|
+| 1 to 80 | Docstring, masters, `PAX_CATEGORY` (the tab), the Scrappy leg ids, naming ids. |
+| 34 to 105 | Record helpers: `sub`, `text`, `u32`, `record`, `group`, `category_keyword`, `condition`, `english_strings`. |
+| 105 to 170 | `naming` (the "Scrappy Raider ..." names), the bladed and brick naming tables. |
+| 145 to 170 | **The Scrappy pieces table** (ids, vanilla piece, vanilla mod, model per piece). |
+| 172 to 255 | `crafted_leg` (one Scrappy piece: mod, armor, recipe), `backups` (the shoulder-junk backup recipes). |
+| 255 to 415 | Scrappy effects: `tooth_effects` (bladed arm poison), `brick_effects`, `volley_gun`, `attached_script`, `torso_effects`. |
+| 413 to 455 | **The Super T45:** ingredient ids, the `SUPER_PIECES` table, the disguise ids. |
+| 457 to 565 | `super_ench`, `script_effect`, `disguise_records`, `super_arm_effects` (the shield perk), `super_arm`. |
+| 566 to the end | `build()`: puts it all together. |
+
+`build/esp.py` reads records from the game's plugins (the same reader as Rhodes `scripts/esp/esp.py`).
+
+## Model scripts (`models/`)
+
+| Script | Makes |
+|---|---|
+| `writeleg.py` | Every Scrappy Raider piece: the vanilla Raider piece with junk merged in. Loads (with `runpy`) `writeclaw.py`, `writeshield.py` and the `place*.py` scripts below. |
+| `writesuper.py` | Every Super T45 piece (about 1,090 lines): borrowed super mutant parts fitted bone to bone into the T-45 models. Loads `writeclaw.py`, `writeshield.py`, `writeleg.py`, `placeshield.py` and `mounts.py`. Fit knobs are constants at the top (`SINK`, `GRIND_AT`, `LINER_*`, `KNEE_*`, `PLATE_*`, `WAIST_*`, `COWL_*`, `HELM_CLEANUP`). |
+| `makegreen.py` | The Super T45 green palette and materials. |
+| `placeshield.py`, `writeshield.py`, `mounts.py` | The left arm's gauntlet shield: placed, cut into a skinned model, joined by mounting blocks. |
+| `placeharness.py`, `placerack.py`, `placeextras.py`, `placehelm.py`, `placeblade.py`, `placeram.py` | Scrappy placements, loaded by `writeleg.py`; run alone they render mockups. |
+| `writehat.py` | The training helmet (test mod only so far). |
+| `nifpreview.py` | A shared NIF reader: `info` (shapes, bones, connect points) and `render` (flat preview PNG). |
+| `writeclaw.py` | **In the build:** both model writers load it for its shared model code (it also still holds the old claw code: handoff log, "Raider set"). Do not retire it. |
+| `placeclaw.py`, `mockup_hat.py` | Claw and hat studies; not in the build. |
+
+## Test builds (`build/test/`)
+
+Each `<name>.sh` builds a throwaway plugin with `build_<name>.py` and installs its own MO2 mod. Keep these mods unticked when PAX is ticked.
+
+| Test | MO2 mod | What |
+|---|---|---|
+| `discovery` | PAX Discovery Test | Hidden recipes, a tape unlocks one on pickup (passed) |
+| `hat` | PAX Hat Test | The training helmet's model (passed) |
+| `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
+| `training` | PAX Training Test | The training menu tape (result not recorded) |
+
+## Papyrus (`papyrus/PAX/`)
+
+Live: `TorsoVolley` (the Scrappy torso's volley on block), `SuperPiece` (counts worn Super T45 pieces), `SuperDisguise` (the faction disguise). Test only: `DiscoveryTape`, `DiscoveryTest`, `SuperMeter`, `SuperTest`, `TrainingTest`, and the terminal fragments in `papyrus/Fragments/`. Compile with `build/compile.sh PAX:Name`.
