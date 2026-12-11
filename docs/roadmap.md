@@ -45,7 +45,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 
 ### X-01: glowing, feral, horror, bones (owner, 2026-12-10: locked as the X-01 theme)
 - One suit that folds the Dunwich and Pickman horror idea and the Children of Atom into a **glowing, feral, bone-covered** look: **glowing cracks** (if we can work it out), **vines**, bones.
-- **Name:** needs a Lovecraft-flavored name. Candidates, not chosen: *Starry Wisdom* (Lovecraft's cult, which also suits the Children of Atom), *The Whateley* (the Dunwich Horror family), *Pickman's Model* (a nod to the Pickman Gallery).
+- **Name (owner, 2026-12-10): leaning to *Dark Whisperer* or *Wandering Star*; not final.** Earlier candidates dropped for now: *Starry Wisdom*, *The Whateley*, *Pickman's Model*.
 - **Bone sources (read from record names and model paths, 2026-12-10; no model opened, sizes unchecked):**
   - Base game junk items (`Fallout4.esm` `MISC`): skull, upper skull, skull fragments x6, rib cage (x2) and rib cage with pelvis, spine, pelvis, femur (plus snapped x2), tibia, arms, legs, hands and feet (left and right), Brahmin skull.
   - Base game statics, same parts as `Bones...Static` (`setdressing/skeletons/`), plus `armyskeleton01`.
