@@ -66,9 +66,11 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Own project: slim skin-tight Assaultron-style frame (needs a new frame model and skeleton).
 
 ### To settle
-- T-51: engineer or Nuka?
-- X-01: which of the three?
-- T-60: the re-think.
+- The X-01 name: Dark Whisperer or Wandering Star.
+- T-51: the perk, and whether to avoid the faction (Railroad vs dockside rigger).
+- T-60: the hot rod perk; the Tesla ideas wait.
+- Children of Atom is folded into the X-01 (owner, 2026-12-10), so the T-60 does not carry it.
+- Post-1.0 list: the Pack X-01 variant and the second variants on shared chassis.
 
 ## B. Mechanics and non-frame things
 
