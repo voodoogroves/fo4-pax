@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Write the Pack Bear-Owl right arm: the X-01's right arm with the mockup's fur and flat feathers merged in. Standard library.
+
+  python3 -I writebearowl.py MESHES OUT.nif [--density N] [--seed N]
+
+MESHES is the build's extracted folder (it holds actors/powerarmor/characterassets, from
+"Fallout4 - Meshes.ba2"); the Pack meshes come from work/pack-study/meshes (DLC04 armor/pack).
+The vanilla arm's blocks are kept byte for byte and new ones added after them, as writeleg.py does:
+the cards the mockup (mockup_bearowl.py) lays on the red forearm, the blue dome and the purple
+elbow piece become fur shapes, and the cards it hangs over the orange band and the green piece
+become feather shapes, each shape wholly weighted to one arm bone, with the Pack's own shader,
+textures and alpha test copied from the source shape. All cards sharing a bone are one shape.
+The output is derived from game files: keep it out of every repo.
+"""
+import argparse
+import os
+import random
+import runpy
+import struct
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+PACK = os.path.join(REPO, "work/pack-study/meshes/dlc04/armor/pack/")
+claw = runpy.run_path(os.path.join(HERE, "writeclaw.py"))
+leg = runpy.run_path(os.path.join(HERE, "writeleg.py"))
+shield = runpy.run_path(os.path.join(HERE, "writeshield.py"))
+mock = runpy.run_path(os.path.join(HERE, "mockup_bearowl.py"))
+Nif, NODES, ints, block_of, sphere = (claw[n] for n in ("Nif", "NODES", "ints", "block_of", "sphere"))
+shape_data, SKINNED_FLAG, ROOT_MATERIAL, NODE_HEAD = (
+    claw["shape_data"], claw["SKINNED_FLAG"], claw["ROOT_MATERIAL"], claw["NODE_HEAD"])
+shape_block, header_parts, place = leg["shape_block"], shield["header_parts"], leg["place"]
+loose_parts = mock["loose_parts"]
+ARM = "actors/powerarmor/characterassets/mods/pa_x1_rarm.nif"
+# Each arm part (mockup numbering) rides the bone that moves it.
+BONE = {0: "RArm_ForeArm1", 1: "R_Pauldron", 2: "RArm_UpperArm", 3: "R_Pauldron", 4: "RArm_UpperArm_Armor"}
+FUR_PARTS, FEATHER_PARTS = (0, 4, 1), (3, 2)
+LIMIT = 60000                       # vertices in one shape (the format allows 65535)
+
+
+class Recorder(random.Random):
+    """A random generator that remembers the card `choice` picked last."""
+    last = None
+
+    def choice(self, seq):
+        pick = super().choice(seq)
+        if isinstance(pick, tuple) and len(pick) == 6:      # a card, not a colour
+            self.last = pick
+        return pick
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("meshes")
+    ap.add_argument("out")
+    ap.add_argument("--density", type=float, default=70.0)
+    ap.add_argument("--seed", type=int, default=7)
+    args = ap.parse_args()
+    meshes = args.meshes
+    if os.path.isdir(os.path.join(meshes, "meshes")):
+        meshes = os.path.join(meshes, "meshes")
+    pa = os.path.join(meshes, "actors/powerarmor/characterassets")
+    bones = place["skeleton"](os.path.join(pa, "skeleton.nif"))
+    mock["PA"] = pa + "/"
+    pieces = mock["suit_pieces"](bones)
+
+    # Source models, and which of their vertices each card (as the mockup lists them) uses.
+    sources = {}
+    for key, file_, match, skip in (("fur", "pack_underarmor_04_m.nif", "_Fur", False),
+                                    ("feather", "dlc04_zoogang_ultralightchest_02_m.nif", "UltraLightChest", True)):
+        nif = Nif(PACK + file_)
+        mock_cards = mock["cards_of"](PACK + file_, match, skip)
+        ids = []
+        for q in nif.shapes():
+            if match in q["name"]:
+                name = q["name"]
+                for g in loose_parts(q)[1 if skip else 0:]:
+                    ids.append(sorted({i for t in g for i in t}))
+        # cards_of drops a card with no area; keep the two lists in step.
+        if len(ids) != len(mock_cards):
+            raise SystemExit("FAIL: card lists differ for " + key)
+        data = shape_data(nif, name)
+        at = next(i for i, b in enumerate(nif.blocks) if b[0].endswith("TriShape") and nif.av_object(i)[0] == name)
+        alpha = struct.unpack_from("<i", nif.d, nif.av_object(at)[2] + 24)[0]
+        sources[key] = (nif, data, alpha, mock_cards, ids)
+
+    # Lay the cards, as the mockup does, remembering which card each copy is.
+    rnd = Recorder(args.seed)
+    placed = {"fur": {}, "feather": {}}            # kind -> bone -> [(card number, verts, tris)]
+    current = {}
+
+    def object_of(colour, verts, tris):
+        kind, bone = current["kind"], current["bone"]
+        number = sources[kind][3].index(rnd.last)
+        placed[kind].setdefault(bone, []).append((number, verts, tris))
+        return None
+    for fn in (mock["scatter"],):
+        fn.__globals__["object_of"] = object_of
+    for side in ("rarm",):
+        for part in FUR_PARTS:
+            tris = mock["part_surface"](pieces, side, part)
+            current.update(kind="fur", bone=BONE[part])
+            mock["scatter"](sources["fur"][3], tris, mock["axis_of"](tris), args.density, 1.35, 0.5, rnd)
+        for part in FEATHER_PARTS:
+            current.update(kind="feather", bone=BONE[part])
+            mock["flat_feathers"](pieces, sources["feather"][3], side, rnd, part)
+
+    arm = Nif(os.path.join(meshes, ARM))
+    blocks = [bytes(block_of(arm, i)) for i in range(len(arm.blocks))]
+    names = [b[0] for b in arm.blocks]
+    strings = list(arm.strings)
+    kept = len(blocks)
+    shape_flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
+    added, expected = [], []
+
+    def string(s):
+        if s not in strings:
+            strings.append(s)
+        return strings.index(s)
+
+    def add(label, bone, vertices, tris, source, shader_at, alpha_at):
+        """Append one skinned shape on `bone`, with a copy of the source's shader."""
+        node = next(i for i in range(len(arm.blocks)) if names[i] in NODES and arm.av_object(i)[0] == bone)
+        shader = block_of(source, shader_at)
+        textures = struct.unpack_from("<i", shader, 40)[0]
+        if (textures >= 0 and source.blocks[textures][0] != "BSShaderTextureSet") or \
+                struct.unpack_from("<Ii", shader, 8) != (0, -1):
+            raise SystemExit("unexpected shader layout")
+        refs = []
+        for at in (4, ROOT_MATERIAL):
+            old = struct.unpack_from("<i", shader, at)[0]
+            text = source.string(old) if old >= 0 else None
+            struct.pack_into("<i", shader, at, -1 if text is None else string(text))
+            refs.append(text)
+        expected.append(tuple(refs))
+        struct.pack_into("<I", shader, 16, struct.unpack_from("<I", shader, 16)[0] | SKINNED_FLAG)
+        first = len(blocks)
+        struct.pack_into("<i", shader, 40, first + 4 if textures >= 0 else -1)
+        if len(vertices) > 65535:
+            raise SystemExit("too many vertices")
+        centre = sphere([v[0] for v in vertices])
+        alpha_block = first + (5 if textures >= 0 else 4) if alpha_at >= 0 else -1
+        new = [("BSTriShape", shape_block(string("PAXBearOwl%d:0" % len(added)), shape_flags, vertices, tris,
+                                          first + 1, first + 3, alpha_block)),
+               ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
+               ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
+               ("BSLightingShaderProperty", bytes(shader))]
+        if textures >= 0:
+            new.append(("BSShaderTextureSet", bytes(block_of(source, textures))))
+        if alpha_at >= 0:
+            alpha = block_of(source, alpha_at)
+            name, extra, controller = struct.unpack_from("<iIi", alpha)
+            if source.blocks[alpha_at][0] != "NiAlphaProperty" or (extra, controller) != (0, -1):
+                raise SystemExit("unexpected alpha settings")
+            struct.pack_into("<i", alpha, 0, -1 if name < 0 else string(source.string(name)))
+            new.append(("NiAlphaProperty", bytes(alpha)))
+        for kind, body in new:
+            names.append(kind)
+            blocks.append(body)
+        added.append((first, bone, len(vertices), len(tris)))
+        print("%s on %s: %d vertices, %d triangles" % (label, bone, len(vertices), len(tris)))
+
+    unit, sub, cross, dot = claw["unit"], claw["sub"], claw["cross"], claw["dot"]
+    for kind in ("fur", "feather"):
+        nif, data, alpha_at, _, ids = sources[kind]
+        for bone, copies in placed[kind].items():
+            vertices, tris = [], []
+            batches = []
+
+            def flush():
+                nonlocal vertices, tris
+                if tris:
+                    batches.append((vertices, tris))
+                vertices, tris = [], []
+            for number, verts, ctris in copies:
+                if len(vertices) + len(verts) > LIMIT:
+                    flush()
+                # A flat card: one normal, one direction along its first edge.
+                area = (0.0, 0.0, 0.0)
+                for a, b, c in ctris:
+                    cr = cross(sub(verts[b], verts[a]), sub(verts[c], verts[a]))
+                    area = tuple(area[k] + cr[k] for k in range(3))
+                if dot(area, area) < 1e-12:
+                    continue
+                a0, b0, c0 = ctris[0]
+                edge = sub(verts[b0], verts[a0])
+                world = (unit(edge), unit(area))
+                base = len(vertices)
+                for local, old in enumerate(ids[number]):
+                    raw = data["vertices"][old]
+                    p = place["to_bone"](bones[bone], verts[local])
+                    d = lambda v: unit(sub(place["to_bone"](bones[bone], tuple(verts[local][k] + v[k] for k in range(3))), p))
+                    n, t = d(world[1]), d(world[0])
+                    b = unit(cross(n, t))
+                    vertices.append((p, raw[8:12], n, t, b))
+                tris += [tuple(base + i for i in t) for t in ctris]
+            flush()
+            for part, (vs, ts) in enumerate(batches):
+                add("%s%d" % (kind.upper(), part), bone, vs, ts, nif, data["shader"], alpha_at)
+
+    root = blocks[0]
+    at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
+    count = struct.unpack_from("<I", root, at)[0]
+    if len(root) != at + 4 + 4 * count:
+        raise SystemExit("the root node is not laid out as expected")
+    children = struct.unpack_from("<%di" % count, root, at + 4) + tuple(a[0] for a in added)
+    blocks[0] = root[:at] + struct.pack("<I", len(children)) + ints(*children)
+
+    (before, after), _ = header_parts(arm.d)
+    types = list(dict.fromkeys(names))
+    out = bytearray(before + struct.pack("<I", len(blocks)) + after)
+    out += struct.pack("<H", len(types))
+    for t in types:
+        out += struct.pack("<I", len(t)) + t.encode()
+    out += struct.pack("<%dH" % len(names), *(types.index(t) for t in names))
+    out += struct.pack("<%dI" % len(blocks), *(len(b) for b in blocks))
+    out += struct.pack("<II", len(strings), max(len(s) for s in strings))
+    for s in strings:
+        out += struct.pack("<I", len(s)) + s.encode("latin1")
+    out += struct.pack("<I", 0)
+    for b in blocks:
+        out += b
+    end = arm.blocks[-1][1] + arm.blocks[-1][2]
+    out += arm.d[end:]
+    with open(args.out, "xb") as f:
+        f.write(out)
+
+    # Read it back: the vanilla blocks untouched, every reference inside its table.
+    check = Nif(args.out)
+    for i in range(1, kept):
+        if bytes(block_of(check, i)) != bytes(block_of(arm, i)):
+            raise SystemExit("FAIL: vanilla block %d changed" % i)
+    if check.strings[:len(arm.strings)] != arm.strings:
+        raise SystemExit("FAIL: vanilla strings moved")
+    found = []
+    for i, (kind, offset, _) in enumerate(check.blocks):
+        if kind == "BSLightingShaderProperty" and i >= kept:
+            refs = [struct.unpack_from("<i", check.d, offset + at_)[0] for at_ in (4, ROOT_MATERIAL)]
+            if any(not -1 <= r < len(check.strings) for r in refs):
+                raise SystemExit("FAIL: shader %d has a string reference outside the table" % i)
+            found.append(tuple(check.strings[r] if r >= 0 else None for r in refs))
+    if found != expected:
+        raise SystemExit("FAIL: shader names read back wrong: %s" % found)
+    originals = place["posed"](os.path.join(meshes, ARM), bones)
+    shapes = place["posed"](args.out, bones)
+    if len(shapes) != len(originals) + len(added):
+        raise SystemExit("FAIL: expected %d shapes" % (len(originals) + len(added)))
+    for shape, (_, bone, nv, nt) in zip(shapes[len(originals):], added):
+        if shape["bones"] != [bone] or len(shape["tris"]) != nt or len(shape["verts"]) != nv:
+            raise SystemExit("FAIL: an added shape does not read back")
+    print("added %d shapes, %d triangles (vanilla %d); wrote %s, %d bytes; reads back" % (
+        len(added), sum(a[3] for a in added), sum(len(q["tris"]) for q in originals), args.out, len(out)))
+
+
+if __name__ == "__main__":
+    main()
