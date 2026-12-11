@@ -99,6 +99,12 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Animations in power armor.
 - Slim frame (above).
 
+### Animation (owner question, 2026-12-10; read from notes, mostly untested)
+- Animation stored in the model (scrolling texture, flicker, glow) copies with the shape and runs on armor: proven in game on the Assaultron suit.
+- Parts skinned to the suit's bones swing with them but are rigid (crane arms on the forearm).
+- Looping motion inside the model (a spinning fan or bobbing arm) might run on armor: untested, worth one cheap test.
+- Reactive motion (a crane that extends on an action) needs animations for the power armor skeleton: post-1.0 at the earliest.
+
 ## Working notes
 
 - Where a mechanic feeds a frame it is named in both places: Suit Intrusion (T-60, X-01), launcher (X-01), Liquid Diet (T-51).
