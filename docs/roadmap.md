@@ -1,4 +1,4 @@
-# PAX roadmap (draft, 2026-12-09)
+# PAX roadmap (draft, updated 2026-12-11)
 
 **Draft sort, not decisions.** Built from every note in `docs/`; the owner's calls are in `Rhodes/docs/decisions.md`. Current state is in [`handoff.md`](handoff.md).
 
@@ -8,6 +8,35 @@
 - The base-game frames are Raider, T-45, T-51, T-60 and X-01 (read from `Fallout4.esm`, 2026-12-09).
 - **Post-1.0:** other frames and the future ideas.
 - Builds in between are **internal** (0.x), never published.
+
+## Pick-up guide (2026-12-11; no set order, the owner picks)
+
+Start a session by naming one item below. Each has a first step and a done-when. Details are in the frame's section.
+
+**No set order; any item can go next.** Raider and T-45 are built. Pack Bear-Owl is a post-1.0 frame but can be worked on at any time. The spikes can run in any session and settle open risks cheaply.
+
+- **T-51 Railroad tool rig**
+  - First step: render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`), pick the blade and the pincer, and confirm they separate from the body. Decision to confirm with the owner: Mr. Handy arms are the preferred crane arms (about 200 to 250 triangles a segment); the workbench arms are the fallback.
+  - Then: lift one Operator strapped tool (sledgehammer on thigh) and fit it to the leg.
+  - Done when: a T-51 variant with two swan-neck arms and strapped tools shows in game on the Railroad paint. The tool bonus waits for spike 1.
+- **X-01 glowing, feral, horror, bones**
+  - First step: lift one Far Harbor whale tusk, fit it to a shoulder, and give it a bone material. Then add one glowing crack with a glow map (spike 4).
+  - Done when: a shoulder piece with a bone tusk and glowing cracks shows in game. Vines and the name come after.
+- **T-60 Atom Cats and more**
+  - First step: choose the hot rod parts (exhausts, coolant vents) and find or build one exhaust model. No part list exists yet.
+  - Done when: a T-60 variant with exhausts and vents shows in game. The perk is undecided.
+- **Pack Bear-Owl (post-1.0 release, can be started any time)**
+  - First step: spike 2 (feather cards on an arm), then the Raider chassis with the bird mask and necklace.
+  - Done when: a Raider-chassis suit with feathers on the chest, fur on the arms and claws shows in game.
+
+**Spikes (cheap tests, each settles one risk):**
+1. Tool-only perk matching: check the offline Creation Kit wiki, then a throwaway perk with a weapon-tab condition. Blocks the T-51 bonus.
+2. Feather cards (cutout) on a power armor mesh. Blocks Pack Bear-Owl.
+3. A looping animation inside a model running on armor (a spinning fan or bobbing arm). Informs the T-51 arms and the Animation notes.
+4. A glow map giving cracks on a suit. Blocks the X-01 look.
+5. Vines skinned to a suit: check one vine model for skinning. Blocks the X-01 vines.
+
+**Not frames, still needed for 1.0:** the training tapes and holotapes (section B), the training helmet, and the wear method test.
 
 ## A. Frames and frame-specific ideas
 
