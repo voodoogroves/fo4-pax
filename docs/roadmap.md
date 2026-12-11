@@ -25,14 +25,28 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Left out: wolf hood, bear arm.
 - Needs: Far Harbor textures (cowl); Scorched Sierra CC only if its arm is used.
 
-### T-51: Railroad (owner, 2026-12-10: "could work"; the engineer set)
-- Why: the game gives only the T-51 a Railroad paint (`PA_T51_Material_Railroad`, `Fallout4.esm`). The Railroad is the Commonwealth's hiding network and Paxton is in hiding, so this is the suit he kept ready to run in.
-- Look ideas: signal lantern, dead-drop pouches, a tinker's tool rack, the crane arms folded to look like a mechanic's rig.
-- Perk idea: quiet and tidy (sneak noise, or a lock helper; Suit Lockpick fits here). Not decided.
-- Caveat: the Railroad is a faction, though an off-center one. Alternative with no faction: a dockside rigger (chain, buoy, cleat).
-- Crane arms and motion: see "Animation" in section B.
-- Also on file: the Nuka-World T-51 ideas (Nuka radiation helmet mod, "Liquid Diet", Mr. Frosty propellers, Nuka boost). Not folded into this theme; see Post-1.0.
-- Needs: nothing known beyond base game; not audited.
+### T-51: Railroad, engineer's tool rig (owner, 2026-12-10)
+- Why: the game gives only the T-51 a Railroad paint (`PA_T51_Material_Railroad`, `Fallout4.esm`). The Railroad is the Commonwealth's hiding network and Paxton is in hiding, so this is the suit he kept ready to run in. The Railway Rifle is the Railroad's own spike gun.
+- **Idea (owner):** a bonus to certain equipment only: tools. Nail guns, Railway Rifles, saw blade launchers, hammers, wrenches, tire irons.
+- **Look (owner):** tools mounted on the armor in a usable way, **not haphazard like Scrappy**: strapped, looped and pouched like the Nuka-World **Operator** leg armor. Plus **two gantry/crane arms** like the ones on the Automatron robot workbench.
+- **Tool weapons in the game:**
+  - Base game player weapons: Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Ripper, Railway Rifle, the pipe guns.
+  - Creation Club `ccsbjfo4003-grenade.esl` (the grenade pack; the owner's "makeshift weapon pack", name not confirmed): **Nailgun**, **Saw Blade Launcher**, Pipe Grenade Launcher, Baseball Launcher, Piggy Bank Bomb and Mine, Chinese Grenade Launcher.
+  - Robot-arm weapons only (nail guns and saws on Protectron, Handy and Gutsy bots): not player weapons.
+  - Not the CC "Scavenger" pack (`ccrpsfo4001-scavenger.esl`): that is armor, a 12.7mm rifle and batons.
+- **Bonus mechanism (open):** a perk entry with a weapon-tab condition. Keyword conditions are proven (`fo4-perks-and-damage`), but there is no "tool" keyword; the known keywords are broad (one-handed melee, two-handed melee, unarmed) and would include swords and bats. How to match specific weapons is unconfirmed; check the offline Creation Kit wiki, then test with a throwaway perk. Editing vanilla weapons to add a keyword is ruled out.
+- **Strapped tools (rendered 2026-12-10):** the Operator light-armor legs (`meshes/dlc04/armor/operators/dlc04_clean_cut_set_lightarmor01_leg...`) carry a **sledgehammer strapped to a thigh plate** and a **wrench through a loop with a pouch**; the tool, straps and pouch look like separate shapes. Needs Nuka-World. Plan: lift tool, strap and pouch and fit each where it would hang (thigh, hip, back, forearm); the fitting method is in `fo4-fitting-to-the-player`. The strapped tools would be the weapons that get the bonus.
+- **Crane arms (read and rendered 2026-12-10):** `BotStationArm_01` and `_02` in `dlc01/furniture/workstations/workbenchrobot/workbenchrobot.nif` (Automatron). The station is a round platform about 235 units wide with two jointed arms (a base plus links A to E, tool tips) and a hoist. Each arm is about 61 parts and 7,900 triangles, so trim or decimate; scale to about a third for a power armor torso. Rigid, mounted over the shoulders or back, holding the larger tools.
+- **Simpler arm options:**
+  - `macmechtrackarmb01` (Automatron `mechanisttrackarm/`): 13 parts, 880 triangles; a pincer hand, not a whole arm. Best candidate for a hand on an arm we generate ourselves (cylinders for the links).
+  - Heavier than the workbench arm: `macrobotarm01` (7,500 triangles), `macrobotarm02` (16,700), `indmachinerobotarm01` (11,900), `indmachinerobotarm02` (17,100), `macmechtrackarma01` (26,100). `macrobotarmgantry01` has the same counts as `macrobotarm01`.
+  - Also named, not opened: the boat crane (`setdressing/boats/crane_01`), the Institute synth-lab arm (`inssynthproduction`), a forklift.
+- Look ideas still open: signal lantern, dead-drop pouches, the Automatron Handy "construction" armor parts (`dlc01/robot/parts/handy/handyconstruction...`, not opened).
+- Perk idea (open): quiet and tidy; Suit Lockpick fits here.
+- Caveat: the Railroad is a faction, though an off-center one. Alternative with no faction: a dockside rigger.
+- Motion: see "Animation" in section B (rigid arms; idle motion is a post-1.0 question).
+- Also on file: the Nuka-World T-51 ideas (Nuka radiation helmet mod, "Liquid Diet", Mr. Frosty propellers, Nuka boost); see Post-1.0.
+- Needs: Automatron (arms), Nuka-World (Operator parts), the grenade CC (nail gun, saw blade launcher).
 
 ### T-60: Atom Cats and more (owner, 2026-12-10: "hold that")
 - Why: the game gives only the T-60 an Atom Cats paint (`PA_T60_Material_AtomCat`). The Atom Cats are the greaser hot-rod gang.
