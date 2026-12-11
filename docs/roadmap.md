@@ -9,11 +9,11 @@
 - **Post-1.0:** other frames and the future ideas.
 - Builds in between are **internal** (0.x), never published.
 
-## Pick-up guide (2026-12-11; order is a suggestion, owner picks)
+## Pick-up guide (2026-12-11; no set order, the owner picks)
 
 Start a session by naming one item below. Each has a first step and a done-when. Details are in the frame's section.
 
-**Suggested order:** T-51, then X-01, then T-60. Pack Bear-Owl is post-1.0. Raider and T-45 are built. The spikes can run in any session and settle open risks cheaply.
+**No set order; any item can go next.** Raider and T-45 are built. Pack Bear-Owl is a post-1.0 frame but can be worked on at any time. The spikes can run in any session and settle open risks cheaply.
 
 - **T-51 Railroad tool rig**
   - First step: render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`), pick the blade and the pincer, and confirm they separate from the body. Decision to confirm with the owner: Mr. Handy arms are the preferred crane arms (about 200 to 250 triangles a segment); the workbench arms are the fallback.
@@ -25,8 +25,9 @@ Start a session by naming one item below. Each has a first step and a done-when.
 - **T-60 Atom Cats and more**
   - First step: choose the hot rod parts (exhausts, coolant vents) and find or build one exhaust model. No part list exists yet.
   - Done when: a T-60 variant with exhausts and vents shows in game. The perk is undecided.
-- **Pack Bear-Owl (post-1.0)**
-  - First step: spike 2 (feather cards on an arm).
+- **Pack Bear-Owl (post-1.0 release, can be started any time)**
+  - First step: spike 2 (feather cards on an arm), then the Raider chassis with the bird mask and necklace.
+  - Done when: a Raider-chassis suit with feathers on the chest, fur on the arms and claws shows in game.
 
 **Spikes (cheap tests, each settles one risk):**
 1. Tool-only perk matching: check the offline Creation Kit wiki, then a throwaway perk with a weapon-tab condition. Blocks the T-51 bonus.
