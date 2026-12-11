@@ -33,7 +33,8 @@ loose_parts = mock["loose_parts"]
 ARM = "actors/powerarmor/characterassets/mods/pa_x1_rarm.nif"
 # Each arm part (mockup numbering) rides the bone that moves it.
 BONE = {0: "RArm_ForeArm1", 1: "R_Pauldron", 2: "RArm_UpperArm", 3: "R_Pauldron", 4: "RArm_UpperArm_Armor"}
-FUR_PARTS, FEATHER_PARTS = (0, 4, 1), (3, 2)
+FUR_PARTS, FEATHER_PARTS = (0, 4, 1), (3,)       # feathers only on the orange band, owner 2026-12-11
+FEATHER_LIFT, FRINGE_LIFT = 1.5, 1.7               # how far the feathers and the fur over their tops stand off the armor
 LIMIT = 60000                       # vertices in one shape (the format allows 65535)
 
 
@@ -91,18 +92,31 @@ def main():
     def object_of(colour, verts, tris):
         kind, bone = current["kind"], current["bone"]
         number = sources[kind][3].index(rnd.last)
-        placed[kind].setdefault(bone, []).append((number, verts, tris))
+        centre = mock["mean"](verts)
+        out = mock["sub"](centre, mock["nearest_on"](current["axis"], centre))
+        placed[kind].setdefault(bone, []).append((number, verts, tris, out))
         return None
     for fn in (mock["scatter"],):
         fn.__globals__["object_of"] = object_of
     for side in ("rarm",):
         for part in FUR_PARTS:
             tris = mock["part_surface"](pieces, side, part)
-            current.update(kind="fur", bone=BONE[part])
-            mock["scatter"](sources["fur"][3], tris, mock["axis_of"](tris), args.density, 1.35, 0.5, rnd)
+            current.update(kind="fur", bone=BONE[part], axis=mock["axis_of"](tris))
+            mock["scatter"](sources["fur"][3], tris, current["axis"], args.density, 1.35, 0.5, rnd)
         for part in FEATHER_PARTS:
-            current.update(kind="feather", bone=BONE[part])
-            mock["flat_feathers"](pieces, sources["feather"][3], side, rnd, part)
+            tris = mock["part_surface"](pieces, side, part)
+            zs = [v[2] for t in tris for v in t]
+            top = max(zs)
+            span = top - min(zs)
+            axis = mock["axis_of"](tris)
+            # Feathers hang from the top 30% of the band; a fringe of fur over the top 40% hides
+            # where they meet the armor.
+            current.update(kind="feather", bone=BONE[part], axis=axis)
+            mock["scatter"](sources["feather"][3], tris, axis, 30.0, 1.9, FEATHER_LIFT, rnd, tilt=3.0, spin=0.2,
+                            hang=True, colour=mock["FEATHERS"], keep=lambda m, n, t=top, w=span: m[2] > t - 0.30 * w)
+            current.update(kind="fur")
+            mock["scatter"](sources["fur"][3], tris, axis, args.density * 1.6, 1.5, FRINGE_LIFT, rnd,
+                            keep=lambda m, n, t=top, w=span: m[2] > t - 0.40 * w)
 
     arm = Nif(os.path.join(meshes, ARM))
     blocks = [bytes(block_of(arm, i)) for i in range(len(arm.blocks))]
@@ -171,7 +185,7 @@ def main():
                 if tris:
                     batches.append((vertices, tris))
                 vertices, tris = [], []
-            for number, verts, ctris in copies:
+            for number, verts, ctris, out in copies:
                 if len(vertices) + len(verts) > LIMIT:
                     flush()
                 # A flat card: one normal, one direction along its first edge.
@@ -181,6 +195,8 @@ def main():
                     area = tuple(area[k] + cr[k] for k in range(3))
                 if dot(area, area) < 1e-12:
                     continue
+                if dot(area, out) < 0:             # light the card from the side that faces away from the arm
+                    area = tuple(-c for c in area)
                 a0, b0, c0 = ctris[0]
                 edge = sub(verts[b0], verts[a0])
                 world = (unit(edge), unit(area))
