@@ -2,7 +2,7 @@
 
 Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Updated: 2026-12-08 (split from the long handoff; the state below is read from `main` and the notes, nothing new was played).
+Updated: 2026-12-11 (scope changed to the bigger 1.0; the rest is as of 2026-12-08, nothing new was played).
 
 ## Start here
 
@@ -17,17 +17,11 @@ Updated: 2026-12-08 (split from the long handoff; the state below is read from `
 - **Built as a test, result not recorded:** the training menu tape (`build/test/training.sh`, MO2 mod `PAX Training Test`, 2026-12-03). Ask the owner whether it was played.
 - **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
 
-## First release scope (owner, 2026-12-03)
+## 1.0 scope (owner, 2026-12-09, logged 2026-12-11)
 
-Two armor sets (Scrappy Raider, Super T45) plus the advanced training with its helmet and holotapes. No third set.
+Frames and options, the advanced training and the tapes, **all DLC required**. Later frames and the future ideas come after 1.0. Builds in between (0.x) are internal. The frames, themes, sources and a pick-up guide with a first step per item are in [`roadmap.md`](roadmap.md); pick any item from it.
 
-| Still to build | Notes |
-|---|---|
-| The master PAX holotape (terminal menu) | Design: `docs/lore/notes.md`, "Master holotape and training menu" |
-| Training options: Stability Compensators x2, Crushing Blows (Basher 1), Servo Control x2 (Sniper 1, costs Agility), armor wear x2 | `docs/perks/notes.md`, "First release training options"; the wear method is untested |
-| The training helmet in PAX, with a recipe on the tape and a found copy | Model done (`models/writehat.py`) |
-| The Scrappy tape and the Super T45 tape, on the proven pickup mechanism | All tapes go in Sanctuary for testing; final places later |
-| Release trims: the "PAX disguise: ..." test messages | Owner's call |
+Still to build from the older list (unchanged): the master PAX holotape, the training options (design in `docs/perks/notes.md`; the wear method is untested), the training helmet in PAX, and the set tapes on the proven pickup mechanism (all in Sanctuary for testing). Release trims: the "PAX disguise: ..." test messages (owner's call).
 
 ## Next, in order
 
