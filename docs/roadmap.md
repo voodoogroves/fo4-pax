@@ -25,28 +25,43 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Left out: wolf hood, bear arm.
 - Needs: Far Harbor textures (cowl); Scorched Sierra CC only if its arm is used.
 
-### T-51
-- State: ideas only. Two themes on file, not reconciled.
-- **Engineer** set (owner, 2026-11-29): no detail yet.
-- **Nuka-World T-51:** Nuka radiation helmet mod (our own Rad Scrubbers), "Liquid Diet" torso, Mr. Frosty propellers, Nuka boost.
-- Needs: Nuka-World; Far Harbor (older table).
+### T-51: Railroad (owner, 2026-12-10: "could work"; the engineer set)
+- Why: the game gives only the T-51 a Railroad paint (`PA_T51_Material_Railroad`, `Fallout4.esm`). The Railroad is the Commonwealth's hiding network and Paxton is in hiding, so this is the suit he kept ready to run in.
+- Look ideas: signal lantern, dead-drop pouches, a tinker's tool rack, the crane arms folded to look like a mechanic's rig.
+- Perk idea: quiet and tidy (sneak noise, or a lock helper; Suit Lockpick fits here). Not decided.
+- Caveat: the Railroad is a faction, though an off-center one. Alternative with no faction: a dockside rigger (chain, buoy, cleat).
+- Crane arms and motion: see "Animation" in section B.
+- Also on file: the Nuka-World T-51 ideas (Nuka radiation helmet mod, "Liquid Diet", Mr. Frosty propellers, Nuka boost). Not folded into this theme; see Post-1.0.
+- Needs: nothing known beyond base game; not audited.
 
-### T-60
-- State: ideas only. The Tesla re-think is not yet described.
-- Robot and Tesla: Tesla shield (block and reflect shock), arcing Assaultron blades, back Tesla array or lobber, Tessa's Fist swap at the station, Suit Intrusion helmet.
-- Needs: Automatron.
+### T-60: Atom Cats and more (owner, 2026-12-10: "hold that")
+- Why: the game gives only the T-60 an Atom Cats paint (`PA_T60_Material_AtomCat`). The Atom Cats are the greaser hot-rod gang.
+- Direction: lean into the hot rod, not just fins: **extra exhausts and coolant vents**, chrome, flames, bottle caps.
+- Perk idea: something that suits a loud hot rod (engine rev on sprint, a small speed boost out of combat). Not decided.
+- No cat head or mascot head in FO4 as far as we know (the owner remembers one in Fallout 76); a custom one would be our own model.
+- Hot Rod paints (`PA_Material_HotRod01` to `03`) work on every frame.
+- The robot and Tesla ideas stay on file for later: Tesla shield (block and reflect shock), arcing Assaultron blades, back Tesla array or lobber, Tessa's Fist swap at the station, Suit Intrusion helmet (Automatron).
+- Needs: base game for the hot rod look.
 
-### X-01
-- State: ideas only. Three themes on file, not reconciled.
-- **Quantum X-01** (12-01): quantum pump, chiller, cryo resist, blue jets and visor.
-- **Utility "Batman"** (11-29): stealth, jumping.
-- **Sentry launcher** backpack (11-27).
-- Suit Intrusion helmet.
-- Needs: Nuka-World (Quantum, launchers); Automatron (sentry).
+### X-01: glowing, feral, horror, bones (owner, 2026-12-10: locked as the X-01 theme)
+- One suit that folds the Dunwich and Pickman horror idea and the Children of Atom into a **glowing, feral, bone-covered** look: **glowing cracks** (if we can work it out), **vines**, bones.
+- **Name:** needs a Lovecraft-flavored name. Candidates, not chosen: *Starry Wisdom* (Lovecraft's cult, which also suits the Children of Atom), *The Whateley* (the Dunwich Horror family), *Pickman's Model* (a nod to the Pickman Gallery).
+- **Bone sources (read from record names and model paths, 2026-12-10; no model opened, sizes unchecked):**
+  - Base game junk items (`Fallout4.esm` `MISC`): skull, upper skull, skull fragments x6, rib cage (x2) and rib cage with pelvis, spine, pelvis, femur (plus snapped x2), tibia, arms, legs, hands and feet (left and right), Brahmin skull.
+  - Base game statics, same parts as `Bones...Static` (`setdressing/skeletons/`), plus `armyskeleton01`.
+  - Beached whale carcass (`setdressing/whale/whalebeached01`, `02`).
+  - Far Harbor whale bones (`DLCCoast.esm`, `dlc03/setdressing/whalebones/`): skull, left and right **tusks** (shoulder or back spikes), left and right fins, four vertebrae, a collapsed rib pile.
+  - Far Harbor Children of Atom skull bowls (`dlc03/setdressing/childrenofatom/`, three variants).
+- **Vine sources:** `BlastedForestVines...` (base game; Nuka-World adds more clusters, corners and hanging vines), `Briar_Vines` (Nuka-World), roots and brambles (base game and Far Harbor). Not opened; whether they can be skinned to a suit is unknown.
+- **Glowing cracks:** the Assaultron suit proved emissive glow in game (Alexandria `fo4-palette-and-glow`): a surface glow set in the material, with a glow map to limit it to chosen parts (the cracks). A glow does not light its surroundings. A separate effect-shape halo is the fallback. Not tried on this suit.
+- Why X-01: the sleek frame gives the biggest contrast with the other four, and the glow is already proven.
+- Needs: Far Harbor (whale bones, skull bowls); Nuka-World if its vines are used.
 
 ### Post-1.0 frames
 - Warmonger Assaultron plates (dropped from the first release 12-03).
 - Hellfire, Ultracite, Excavator, Nuka-World T-51 (DLC each).
+- **Pack** variant of the X-01 (feathers, bone, face-paint colors; keep off pelts so it does not overlap the Super T45 bearskin cowl).
+- Second variants on a shared chassis are fine (owner, 2026-12-10: "we can reuse a chassis").
 - Overboss, Hellfire, X-02: judged "strong enough already" (11-27).
 - Own project: slim skin-tight Assaultron-style frame (needs a new frame model and skeleton).
 
