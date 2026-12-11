@@ -12,6 +12,11 @@ python3 -I "$REPO/build/test/build_bearowl.py" "$MOD/PAXBearOwlTest.esp"
 EXTRACTED="${PAX_BUILD:-$HOME/Games/pax-build}/extracted"
 python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlRightArm.nif"
 python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlRightArmLight.nif" --density 25
+A="$EXTRACTED/meshes/actors/powerarmor/characterassets/mods"
+cp "$A/pa_x1_rarm.nif" "$MOD/Meshes/PAX/Armor/BearOwlRightArmPlain.nif"
+for n in BearOwlRightArm BearOwlRightArmLight BearOwlRightArmPlain; do   # first-person arms, unchanged
+	cp "$A/pa_x1_rarm_1st.nif" "$MOD/Meshes/PAX/Armor/${n}_1st.nif"
+done
 HOST=()
 [ -f /.flatpak-info ] && HOST=(flatpak-spawn --host)
 if "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /dev/null; then

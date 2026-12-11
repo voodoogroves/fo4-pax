@@ -3,8 +3,9 @@
 
   python3 -I build/test/build_bearowl.py OUT.esp
 
-Two craftable X-01 right arms (chem lab, Utility tab; each uses up one X-01 right arm): "Bear-Owl Arm"
-with the full fur cover and "Bear-Owl Arm (Light)" with a third of it, to compare looks and frame rate.
+Three craftable X-01 right arms (chem lab, Utility tab; each uses up one X-01 right arm): "Bear-Owl Arm"
+with the full fur cover and "Bear-Owl Arm (Light)" with a third of it, to compare looks and frame rate, and "Bear-Owl Arm (Plain)", the unchanged X-01 model under our
+path, to tell a record problem from a model problem.
 Their models are PAX\\Armor\\BearOwlRightArm.nif and BearOwlRightArmLight.nif (models/writebearowl.py).
 Game-derived output: keep it out of git.
 """
@@ -20,7 +21,9 @@ X01_ARM, X01_ARM_MOD = 0x00154AC4, 0x001681ED     # the vanilla X-01 right arm a
 # Our records: model mod, piece, recipe; editor id, name, model.
 VARIANTS = (((0x01000900, 0x01000901, 0x01000902), "PAXBearOwlArm", "Bear-Owl Arm", r"PAX\Armor\BearOwlRightArm.nif"),
             ((0x01000903, 0x01000904, 0x01000905), "PAXBearOwlArmLight", "Bear-Owl Arm (Light)",
-             r"PAX\Armor\BearOwlRightArmLight.nif"))
+             r"PAX\Armor\BearOwlRightArmLight.nif"),
+            ((0x01000906, 0x01000907, 0x01000908), "PAXBearOwlArmPlain", "Bear-Owl Arm (Plain)",
+             r"PAX\Armor\BearOwlRightArmPlain.nif"))
 
 
 def vanilla(kind, wanted):
@@ -32,24 +35,22 @@ def variant(ids, edid, name, model):
     mod = dict(vanilla("OMOD", X01_ARM_MOD))
     omod = record("OMOD", own_mod, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
                                              text("MODL", model), sub("DATA", mod["DATA"])]))
-    body, named, combos, old = [], False, [], struct.pack("<I", X01_ARM_MOD)
+    # One default combination written out as the Scrappy pieces do (no keywords, 7 bytes per mod),
+    # with the vanilla arm's other mods and ours in place of its model mod.
+    included = (0x00197DEE, own_mod, 0x00077D3B, 0x00077D3A, 0x00077DA5)
+    combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
+                   + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
+    body, named = [], False
     for tag, data in vanilla("ARMO", X01_ARM):
         if tag == "EDID":
             body.append(text("EDID", edid))
         elif tag == "FULL" and not named:
             named = True
             body.append(text("FULL", name))
-        elif tag in ("OBTE", "OBTF", "FULL", "OBTS"):       # the default combination only
-            if tag == "OBTS" and not combos:
-                if data.count(old) != 1:
-                    raise SystemExit("FAIL: the X-01 arm's default combination is not as expected")
-                combos.append(data.replace(old, struct.pack("<I", own_mod)))
-        else:
+        elif tag == "OBTE":
+            body += [u32("OBTE", 1), sub("OBTS", combination)]
+        elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
-    if not combos:
-        raise SystemExit("FAIL: the X-01 arm has no default combination")
-    stop = body.index(sub("STOP", b""))
-    body[stop:stop] = [u32("OBTE", 1), sub("OBTS", combos[0])]
     armo = record("ARMO", own, b"".join(body))
     cobj = record("COBJ", recipe, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", struct.pack("<2I", X01_ARM, 1)),
