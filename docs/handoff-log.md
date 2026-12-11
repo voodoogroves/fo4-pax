@@ -2,6 +2,21 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-11: the two-set first release scope, replaced
+
+Was (owner, 2026-12-03): Two armor sets (Scrappy Raider, Super T45) plus the advanced training with its helmet and holotapes. No third set. Replaced by the bigger 1.0 in the roadmap.
+
+Two armor sets (Scrappy Raider, Super T45) plus the advanced training with its helmet and holotapes. No third set.
+
+| Still to build | Notes |
+|---|---|
+| The master PAX holotape (terminal menu) | Design: `docs/lore/notes.md`, "Master holotape and training menu" |
+| Training options: Stability Compensators x2, Crushing Blows (Basher 1), Servo Control x2 (Sniper 1, costs Agility), armor wear x2 | `docs/perks/notes.md`, "First release training options"; the wear method is untested |
+| The training helmet in PAX, with a recipe on the tape and a found copy | Model done (`models/writehat.py`) |
+| The Scrappy tape and the Super T45 tape, on the proven pickup mechanism | All tapes go in Sanctuary for testing; final places later |
+| Release trims: the "PAX disguise: ..." test messages | Owner's call |
+
+
 ## The whole handoff as of 2026-12-08, before the split into handoff and log
 
 
