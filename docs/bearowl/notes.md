@@ -32,7 +32,7 @@ Real vanilla mods installed by default in their slots (replacing the Misc null m
 
 The hidden effects: one own ENCH per piece (`locked_enchantment`) copies the effects of the vanilla mod's enchantment and adds an own peak-value effect per actor-value property (`PA_RustyKnuckles_AV`, `PA_OptimizedBracers_AV`). The plugin has DLCNukaWorld as a second master, so own ids start 0x02. The right-arm Pack item is 0x2740D; the owner's first code 0x27412 is `Heavy_LegRight`.
 
-**Played 2026-12-12:** the jetpack (flies, flames, smoke), unarmed damage, Rusty Knuckles' bleed, and two vents (landing took about 100 of 273 HP; one vent would be 50). **Not yet checked:** Optimized Bracers, Kinetic Dynamo, and whether the real mods now show in the slots.
+**Played 2026-12-12:** the jetpack (flies, flames, smoke), unarmed damage, Rusty Knuckles' bleed, and two vents (landing took about 100 of 273 HP; one vent would be 50). **Also played, by feel (owner, 2026-12-12; generic mods, not measured):** Kinetic Dynamo (AP rose when hit) and Optimized Bracers (power attacks seemed to cost less AP). The piece names pick up the real mods' prefixes (Vented, Hydraulic, Dynamo).
 
 **What did not work, and why (do not repeat):** a hidden bundle mod, then the vanilla jetpack mod, put in the default combination did nothing, because the vanilla default combination already fills the Misc slot with `PA_Misc_Null` (0x77D3A) and a second Misc mod loses. Stripping the Misc keyword, an own slot keyword and a label mod were all built and dropped for being more than needed.
 
