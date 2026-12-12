@@ -3,10 +3,9 @@
 
   python3 -I build/test/build_bearowl.py OUT.esp
 
-Three craftable X-01 right arms (chem lab, Utility tab; each uses up one X-01 right arm): "Bear-Owl Arm"
-with the full fur cover and "Bear-Owl Arm (Light)" with a third of it, to compare looks and frame rate, and "Bear-Owl Arm (Plain)", the unchanged X-01 model under our
-path, to tell a record problem from a model problem.
-Their models are PAX\\Armor\\BearOwlRightArm.nif and BearOwlRightArmLight.nif (models/writebearowl.py).
+Two craftable pieces (chem lab, Utility tab; each uses up the matching X-01 piece): "Bear-Owl Arm", the
+right arm, and "Bear-Owl Torso". Their models are PAX\\Armor\\BearOwlRightArm.nif and BearOwlTorso.nif
+(models/writebearowl.py). The first three test builds (full fur, light fur, plain) are gone; light stayed.
 Game-derived output: keep it out of git.
 """
 import struct
@@ -17,33 +16,48 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import esp  # noqa: E402
 from build_plugin import (CHEMLAB, GAME, RECIPE_UTILITY, group, naming, record, sub, text, u32)  # noqa: E402
 
-X01_ARM, X01_ARM_MOD = 0x00154AC4, 0x001681ED     # the vanilla X-01 right arm and its model mod
-NAMING = (0x01000909, 0x0100090A, 0x0100090B)      # the X-01 naming rules with "X-01" read "Bear-Owl", "Bear-Owl Light", "Bear-Owl Plain"
-WORDS = ("Bear-Owl", "Bear-Owl Light", "Bear-Owl Plain")
-# Our records: model mod, piece, recipe; editor id, name, model.
-VARIANTS = (((0x01000900, 0x01000901, 0x01000902), "PAXBearOwlArm", "Bear-Owl Arm", r"PAX\Armor\BearOwlRightArm.nif"),
-            ((0x01000903, 0x01000904, 0x01000905), "PAXBearOwlArmLight", "Bear-Owl Arm (Light)",
-             r"PAX\Armor\BearOwlRightArmLight.nif"),
-            ((0x01000906, 0x01000907, 0x01000908), "PAXBearOwlArmPlain", "Bear-Owl Arm (Plain)",
-             r"PAX\Armor\BearOwlRightArmPlain.nif"))
+# The vanilla X-01 right arm and torso, and each one's model mod. Our records per piece: model mod,
+# piece, recipe, naming rules; editor id, name, model, and what "X-01" reads as. IDs are never reused.
+VARIANTS = ((0x00154AC4, 0x001681ED, (0x01000903, 0x01000904, 0x01000905, 0x0100090A), "PAXBearOwlArm",
+             "Bear-Owl Arm", r"PAX\Armor\BearOwlRightArm.nif", "Bear-Owl", "right arm"),
+            (0x00154AC8, 0x001681E9, (0x0100090C, 0x0100090D, 0x0100090E, 0x0100090F), "PAXBearOwlTorso",
+             "Bear-Owl Torso", r"PAX\Armor\BearOwlTorso.nif", "Bear-Owl", "torso"))
 
 
 def vanilla(kind, wanted):
     return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
 
 
-def variant(number, ids, edid, name, model):
-    own_mod, own, recipe = ids
-    mod = dict(vanilla("OMOD", X01_ARM_MOD))
+def includes(armo, model_mod):
+    """The default combination's mods: every number in it that names a vanilla mod, in order."""
+    omods = {formid for _, formid, _ in esp.records(str(GAME), {"OMOD"})}
+    data = next(d for t, d in vanilla("ARMO", armo) if t == "OBTS")
+    # The first entry is not always a mod (the arm's is some other record), and sits at byte 16.
+    found, at = [struct.unpack_from("<I", data, 16)[0]], 20
+    while at + 4 <= len(data):
+        n = struct.unpack_from("<I", data, at)[0]
+        if n in omods:
+            found.append(n)
+            at += 4
+        else:
+            at += 1
+    if model_mod not in found:
+        raise SystemExit("FAIL: the model mod is not in the default combination: %s" % [hex(i) for i in found])
+    return found
+
+
+def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
+    own_mod, own, recipe, rules_id = ids
+    mod = dict(vanilla("OMOD", vanilla_mod))
     omod = record("OMOD", own_mod, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
                                              text("MODL", model), sub("DATA", mod["DATA"])]))
     # One default combination written out as the Scrappy pieces do (no keywords, 7 bytes per mod),
-    # with the vanilla arm's other mods and ours in place of its model mod.
-    included = (0x00197DEE, own_mod, 0x00077D3B, 0x00077D3A, 0x00077DA5)
+    # with our model mod in place of the vanilla one.
+    included = [own_mod if m == vanilla_mod else m for m in includes(piece, vanilla_mod)]
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
-    for tag, data in vanilla("ARMO", X01_ARM):
+    for tag, data in vanilla("ARMO", piece):
         if tag == "EDID":
             body.append(text("EDID", edid))
         elif tag == "FULL" and not named:
@@ -52,21 +66,21 @@ def variant(number, ids, edid, name, model):
         elif tag == "OBTE":
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag == "INRD":
-            body.append(u32("INRD", NAMING[number]))
+            body.append(u32("INRD", rules_id))
         elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
     armo = record("ARMO", own, b"".join(body))
     cobj = record("COBJ", recipe, b"".join([
-        text("EDID", edid + "Recipe"), sub("FVPA", struct.pack("<2I", X01_ARM, 1)),
-        text("DESC", "Uses up an X-01 right arm. Test of fur and feathers."),
+        text("EDID", edid + "Recipe"), sub("FVPA", struct.pack("<2I", piece, 1)),
+        text("DESC", "Uses up an X-01 %s. Test of fur and feathers." % part),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
-    return omod, armo, cobj
+    return omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word})
 
 
 def build():
-    made = [variant(n, *v) for n, v in enumerate(VARIANTS)]
-    rules = [naming(NAMING[n], "PAXBearOwlNaming%d" % n, {"X-01": WORDS[n]}) for n in range(3)]
-    groups = [("INNR", rules), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]), ("OMOD", [m[0] for m in made])]
+    made = [variant(*v) for v in VARIANTS]
+    groups = [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+              ("OMOD", [m[0] for m in made])]
     count = sum(len(r) for _, r in groups) + len(groups)
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),

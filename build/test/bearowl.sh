@@ -10,19 +10,18 @@ rm -rf "$MOD"
 mkdir -p "$MOD/Meshes/PAX/Armor"
 python3 -I "$REPO/build/test/build_bearowl.py" "$MOD/PAXBearOwlTest.esp"
 EXTRACTED="${PAX_BUILD:-$HOME/Games/pax-build}/extracted"
-python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlRightArm.nif"
-python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlRightArmLight.nif" --density 25
+python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlRightArm.nif" --piece rarm
+python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlTorso.nif" --piece body
 A="$EXTRACTED/meshes/actors/powerarmor/characterassets/mods"
-cp "$A/pa_x1_rarm.nif" "$MOD/Meshes/PAX/Armor/BearOwlRightArmPlain.nif"
-for n in BearOwlRightArm BearOwlRightArmLight BearOwlRightArmPlain; do   # first-person arms, unchanged
-	cp "$A/pa_x1_rarm_1st.nif" "$MOD/Meshes/PAX/Armor/${n}_1st.nif"
-done
+cp "$A/pa_x1_rarm_1st.nif" "$MOD/Meshes/PAX/Armor/BearOwlRightArm_1st.nif"     # first person: unchanged
+cp "$A/pa_x1_body_1st.nif" "$MOD/Meshes/PAX/Armor/BearOwlTorso_1st.nif" 2>/dev/null || true
 HOST=()
 [ -f /.flatpak-info ] && HOST=(flatpak-spawn --host)
 if "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /dev/null; then
 	echo "Fallout 4 is running; close it first" >&2
 	exit 1
 fi
+rm -rf "$DEST/Meshes"
 mkdir -p "$DEST"
 cp -r "$MOD/." "$DEST/"
 diff -r -x meta.ini "$MOD" "$DEST"
