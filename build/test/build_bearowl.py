@@ -21,7 +21,9 @@ from build_plugin import (CHEMLAB, GAME, RECIPE_UTILITY, group, naming, record, 
 VARIANTS = ((0x00154AC4, 0x001681ED, (0x01000903, 0x01000904, 0x01000905, 0x0100090A), "PAXBearOwlArm",
              "Bear-Owl Right Arm", r"PAX\Armor\BearOwlRightArm.nif", "Bear-Owl", "right arm"),
             (0x00154AC8, 0x001681E9, (0x0100090C, 0x0100090D, 0x0100090E, 0x0100090F), "PAXBearOwlTorso",
-             "Bear-Owl Torso", r"PAX\Armor\BearOwlTorso.nif", "Bear-Owl", "torso"))
+             "Bear-Owl Torso", r"PAX\Armor\BearOwlTorso.nif", "Bear-Owl", "torso"),
+            (0x00154AC3, 0x001681EB, (0x01000910, 0x01000911, 0x01000912, 0x01000913), "PAXBearOwlArmLeft",
+             "Bear-Owl Left Arm", r"PAX\Armor\BearOwlLeftArm.nif", "Bear-Owl", "left arm"))
 
 
 def vanilla(kind, wanted):
