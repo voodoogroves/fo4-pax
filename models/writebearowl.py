@@ -66,6 +66,7 @@ COLLAR_COUNT, COLLAR_SCALE, COLLAR_LIFT = 15, 2.2, 1.8
 BLADE_SCALE, BLADE_X, BLADE_Z = 2.2, 22.0, 6.0
 BLADE_ROWS = (-4.5, 0.0, 4.5)        # across the hand (the bone's Y), one per blade
 FOOT_LIFT = 1.5                 # the foot claws ride this far above where the cones were, clear of the floor
+JET_OUT, JET_IN = 9.0, 6.0               # nozzles: out toward the shoulders, in toward the frame (suit space)
 FOOT_BLADE = (0.9, 1.0, 1.2)      # length, thickness, width scale of a foot claw's blade
 LIMIT = 60000                       # vertices in one shape (the format allows 65535)
 
@@ -450,12 +451,14 @@ def main():
             raise SystemExit("FAIL: expected four nozzle parts in the jetpack, found %d" % len(keep))
         jv, jt, where = [], [], {}
         for g in keep:
+            side = 1.0 if sum(jq["verts"][i][0] for t in g for i in t) > 0 else -1.0
             for t in g:
                 for i in t:
                     if i not in where:
                         where[i] = len(jv)
                         raw = jd["vertices"][i]
-                        wp = tuple(jq["verts"][i])         # suit space: carry it into the chest bone's frame
+                        v_ = jq["verts"][i]                # suit space: moved out and in, then into the chest bone's frame
+                        wp = (v_[0] + side * JET_OUT, v_[1] + JET_IN, v_[2])
                         p0 = place["to_bone"](bones[BODY_BONE], wp)
                         dj = lambda v, wp=wp, p0=p0: unit(sub(place["to_bone"](
                             bones[BODY_BONE], tuple(wp[k] + v[k] for k in range(3))), p0))
