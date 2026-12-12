@@ -3,8 +3,8 @@
 
   python3 -I build/test/build_bearowl.py OUT.esp
 
-Two craftable pieces (chem lab, Utility tab; each uses up the matching X-01 piece): "Bear-Owl Arm", the
-right arm, and "Bear-Owl Torso". Their models are PAX\\Armor\\BearOwlRightArm.nif and BearOwlTorso.nif
+Three craftable pieces (chem lab, Utility tab; each uses up the matching X-01 piece): "Bear-Owl Right Arm", "Bear-Owl Left Arm"
+and "Bear-Owl Torso". Their models are PAX\\Armor\\BearOwlRightArm.nif and BearOwlTorso.nif
 (models/writebearowl.py). The first three test builds (full fur, light fur, plain) are gone; light stayed.
 Game-derived output: keep it out of git.
 """
@@ -19,7 +19,7 @@ from build_plugin import (CHEMLAB, GAME, RECIPE_UTILITY, group, naming, record, 
 # The vanilla X-01 right arm and torso, and each one's model mod. Our records per piece: model mod,
 # piece, recipe, naming rules; editor id, name, model, and what "X-01" reads as. IDs are never reused.
 VARIANTS = ((0x00154AC4, 0x001681ED, (0x01000903, 0x01000904, 0x01000905, 0x0100090A), "PAXBearOwlArm",
-             "Bear-Owl Arm", r"PAX\Armor\BearOwlRightArm.nif", "Bear-Owl", "right arm"),
+             "Bear-Owl Right Arm", r"PAX\Armor\BearOwlRightArm.nif", "Bear-Owl", "right arm"),
             (0x00154AC8, 0x001681E9, (0x0100090C, 0x0100090D, 0x0100090E, 0x0100090F), "PAXBearOwlTorso",
              "Bear-Owl Torso", r"PAX\Armor\BearOwlTorso.nif", "Bear-Owl", "torso"))
 

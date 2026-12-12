@@ -30,14 +30,16 @@ shape_data, SKINNED_FLAG, ROOT_MATERIAL, NODE_HEAD = (
     claw["shape_data"], claw["SKINNED_FLAG"], claw["ROOT_MATERIAL"], claw["NODE_HEAD"])
 shape_block, header_parts, place = leg["shape_block"], shield["header_parts"], leg["place"]
 loose_parts = mock["loose_parts"]
-PIECES = {   # model, the mockup's piece name, bone for each part, parts that get fur, part that hangs feathers
-    "rarm": ("actors/powerarmor/characterassets/mods/pa_x1_rarm.nif", "rarm", None, (0, 4, 1), 3),
-    # The back: fur over the neck cowl (part 2), feathers hanging from the top of the back plate (part 1).
-    "body": ("actors/powerarmor/characterassets/mods/pa_x1_body.nif", "body", ((0.0, -8.0, 90.0), (0.0, -8.0, 150.0)),
-             (2,), 1)}
-BODY_BONE = "Tank_Armor"
 # Each arm part (mockup numbering) rides the bone that moves it.
 BONE = {0: "RArm_ForeArm1", 1: "R_Pauldron", 2: "RArm_UpperArm", 3: "R_Pauldron", 4: "RArm_UpperArm_Armor"}
+PIECES = {   # model, the mockup's piece name, bone for each part, parts that get fur, part that hangs feathers
+    "rarm": ("actors/powerarmor/characterassets/mods/pa_x1_rarm.nif", "rarm", None, (0, 4, 1), 3, BONE),
+    "larm": ("actors/powerarmor/characterassets/mods/pa_x1_larm.nif", "larm", None, (0, 4, 1), 3,
+             {k: v.replace("RArm", "LArm").replace("R_P", "L_P") for k, v in BONE.items()}),
+    # The back: fur over the neck cowl (part 2), feathers hanging from the top of the back plate (part 1).
+    "body": ("actors/powerarmor/characterassets/mods/pa_x1_body.nif", "body", ((0.0, -8.0, 90.0), (0.0, -8.0, 150.0)),
+             (2,), 1, None)}
+BODY_BONE = "Tank_Armor"
 FRINGE_LIFT = 1.9               # how far the feathers and the fur over their tops stand off the armor
 # tilt (degrees off the armor), lift, size, density for each layer of feathers, innermost first
 FEATHER_LAYERS = ((3.0, 1.3, 2.0, 24.0), (14.0, 1.9, 1.9, 20.0), (27.0, 2.5, 1.7, 16.0))
@@ -108,7 +110,7 @@ def main():
         return None
     for fn in (mock["scatter"],):
         fn.__globals__["object_of"] = object_of
-    ARM, side, fixed_axis, fur_parts, feather_part = PIECES[args.piece]
+    ARM, side, fixed_axis, fur_parts, feather_part, bone_of = PIECES[args.piece]
     back_only = args.piece == "body"           # the back's cards face away from the wearer
 
     def facing(m, n):
@@ -116,7 +118,7 @@ def main():
     for part in fur_parts:
         tris = mock["part_surface"](pieces, side, part)
         axis = fixed_axis or mock["axis_of"](tris)
-        bone = BODY_BONE if back_only else BONE[part]
+        bone = BODY_BONE if back_only else bone_of[part]
         current.update(kind="fur", bone=bone, axis=axis)
         mock["scatter"](sources["fur"][3], tris, axis, args.density * (1.3 if back_only else 1.0), 1.35, 0.5, rnd,
                         keep=facing)
@@ -125,7 +127,7 @@ def main():
     top = max(zs)
     span = top - min(zs)
     axis = fixed_axis or mock["axis_of"](tris)
-    bone = BODY_BONE if back_only else BONE[feather_part]
+    bone = BODY_BONE if back_only else bone_of[feather_part]
     # Feathers hang from the top 36% of the part in three layers at different angles and distances,
     # so they fan out and overlap; their own random stream keeps both arms alike. A fringe of fur
     # over the top 40% hides where they meet the armor.
