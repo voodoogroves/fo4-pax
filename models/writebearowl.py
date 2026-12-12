@@ -254,6 +254,33 @@ def main():
             for part, (vs, ts) in enumerate(batches):
                 add("%s%d" % (kind.upper(), part), bone, vs, ts, nif, data["shader"], alpha_at)
 
+    if legs:
+        # Claws along the front of the foot, from the mockup's cones: in the leg's own metal and
+        # texture, the way writeleg.py makes its bolts, wholly on the foot bone.
+        got = []
+        glob = mock["scatter"].__globals__
+        hook = glob["object_of"]
+        glob["object_of"] = lambda colour, verts, tris: got.append((verts, tris))
+        mock["claws"](pieces, side, random.Random(args.seed + 2))
+        glob["object_of"] = hook
+        foot = ("L" if side == "lleg" else "R") + "Leg_Foot"
+        vanilla_name = arm.av_object(next(i for i, n in enumerate(names) if n.endswith("TriShape")))[0]
+        leg_data = shape_data(arm, vanilla_name)
+        posed = next(q for q in place["posed"](os.path.join(meshes, ARM), bones) if q["name"] == vanilla_name)
+        cv, ct = [], []
+        for verts, ctris in got:
+            centre = mock["mean"](verts)
+            near = min(range(len(posed["verts"])), key=lambda i: sum((posed["verts"][i][k] - centre[k]) ** 2 for k in range(3)))
+            anchor = struct.unpack_from("<2e", leg_data["vertices"][near], 8)
+            local = [place["to_bone"](bones[foot], v) for v in verts]
+            mid = mock["mean"](local)
+            shifted = {"verts": [(v[0] - mid[0] + 14, v[1] - mid[1], v[2] - mid[2]) for v in local], "tris": ctris}
+            faces, faced = claw["flat_faced"](shifted, None, anchor)
+            base = len(cv)
+            cv += [((p[0] + mid[0] - 14, p[1] + mid[1], p[2] + mid[2]), *rest) for p, *rest in faces]
+            ct += [tuple(base + i for i in t) for t in faced]
+        add("CLAWS", foot, cv, ct, arm, leg_data["shader"], -1)
+
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
     count = struct.unpack_from("<I", root, at)[0]
