@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build PAXBearOwlTest.esp, a throwaway test of the Bear-Owl right arm's fur and feathers. Standard library.
+"""Build PAXBearOwlTest.esp, a throwaway test of the Bear-Boar-Bird right arm's fur and feathers. Standard library.
 
   python3 -I build/test/build_bearowl.py OUT.esp
 
@@ -19,17 +19,17 @@ from build_plugin import (CHEMLAB, GAME, RECIPE_UTILITY, group, naming, record, 
 # The vanilla X-01 right arm and torso, and each one's model mod. Our records per piece: model mod,
 # piece, recipe, naming rules; editor id, name, model, and what "X-01" reads as. IDs are never reused.
 VARIANTS = ((0x00154AC4, 0x001681ED, (0x02000903, 0x02000904, 0x02000905, 0x0200090A), "PAXBearOwlArm",
-             "Bear-Owl Right Arm", r"PAX\Armor\BearOwlRightArm.nif", "Bear-Owl", "right arm"),
+             "Bear-Boar-Bird Right Arm", r"PAX\Armor\BearOwlRightArm.nif", "Bear-Boar-Bird", "right arm"),
             (0x00154AC8, 0x001681E9, (0x0200090C, 0x0200090D, 0x0200090E, 0x0200090F), "PAXBearOwlTorso",
-             "Bear-Owl Torso", r"PAX\Armor\BearOwlTorso.nif", "Bear-Owl", "torso"),
+             "Bear-Boar-Bird Torso", r"PAX\Armor\BearOwlTorso.nif", "Bear-Boar-Bird", "torso"),
             (0x00154AC3, 0x001681EB, (0x02000910, 0x02000911, 0x02000912, 0x02000913), "PAXBearOwlArmLeft",
-             "Bear-Owl Left Arm", r"PAX\Armor\BearOwlLeftArm.nif", "Bear-Owl", "left arm"),
+             "Bear-Boar-Bird Left Arm", r"PAX\Armor\BearOwlLeftArm.nif", "Bear-Boar-Bird", "left arm"),
             (0x00154AC6, 0x001681EC, (0x02000914, 0x02000915, 0x02000916, 0x02000917), "PAXBearOwlLegLeft",
-             "Bear-Owl Left Leg", r"PAX\Armor\BearOwlLeftLeg.nif", "Bear-Owl", "left leg"),
+             "Bear-Boar-Bird Left Leg", r"PAX\Armor\BearOwlLeftLeg.nif", "Bear-Boar-Bird", "left leg"),
             (0x00154AC7, 0x001681EE, (0x02000918, 0x02000919, 0x0200091A, 0x0200091B), "PAXBearOwlLegRight",
-             "Bear-Owl Right Leg", r"PAX\Armor\BearOwlRightLeg.nif", "Bear-Owl", "right leg"),
+             "Bear-Boar-Bird Right Leg", r"PAX\Armor\BearOwlRightLeg.nif", "Bear-Boar-Bird", "right leg"),
             (0x00154AC5, 0x001681EA, (0x0200091C, 0x0200091D, 0x0200091E, 0x0200091F), "PAXBearOwlHelmet",
-             "Bear-Owl Helmet", r"PAX\Armor\BearOwlHelmet.nif", "Bear-Owl", "helmet"))
+             "Bear-Boar-Bird Helmet", r"PAX\Armor\BearOwlHelmet.nif", "Bear-Boar-Bird", "helmet"))
 
 
 # What each piece also locks in and costs. Own bundle mod (one hidden mod holding the properties of the
