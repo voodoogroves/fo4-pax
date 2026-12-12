@@ -41,6 +41,9 @@ BONE = {0: "RArm_ForeArm1", 1: "R_Pauldron", 2: "RArm_UpperArm", 3: "R_Pauldron"
 FRINGE_LIFT = 1.9               # how far the feathers and the fur over their tops stand off the armor
 # tilt (degrees off the armor), lift, size, density for each layer of feathers, innermost first
 FEATHER_LAYERS = ((3.0, 1.3, 2.0, 24.0), (14.0, 1.9, 1.9, 20.0), (27.0, 2.5, 1.7, 16.0))
+# The back hangs its feathers closer to the plate: gentler angles, and none from surfaces that face up
+# (those have no "down along the surface", so their feathers point straight out).
+BODY_LAYERS = ((2.0, 1.3, 2.0, 24.0), (7.0, 1.7, 1.9, 20.0), (12.0, 2.1, 1.7, 16.0))
 LIMIT = 60000                       # vertices in one shape (the format allows 65535)
 
 
@@ -128,11 +131,11 @@ def main():
     # over the top 40% hides where they meet the armor.
     lay_rnd = Recorder(args.seed + 1)
     current.update(kind="feather", bone=bone, axis=axis, rnd=lay_rnd)
-    for tilt, lift, size, density in FEATHER_LAYERS:
+    for tilt, lift, size, density in (BODY_LAYERS if back_only else FEATHER_LAYERS):
         density *= 0.6 if back_only else 1.0
         mock["scatter"](sources["feather"][3], tris, axis, density, size, lift, lay_rnd, tilt=tilt, spin=0.55,
                         hang=True, colour=mock["FEATHERS"],
-                        keep=lambda m, n, t=top, w=span: m[2] > t - 0.36 * w and facing(m, n))
+                        keep=lambda m, n, t=top, w=span: m[2] > t - 0.36 * w and facing(m, n) and (not back_only or n[2] < 0.5))
     current.update(kind="fur", rnd=rnd)
     mock["scatter"](sources["fur"][3], tris, axis, args.density * 1.6, 1.5, FRINGE_LIFT, rnd,
                     keep=lambda m, n, t=top, w=span: m[2] > t - 0.40 * w and facing(m, n))
