@@ -34,7 +34,9 @@ ARM = "actors/powerarmor/characterassets/mods/pa_x1_rarm.nif"
 # Each arm part (mockup numbering) rides the bone that moves it.
 BONE = {0: "RArm_ForeArm1", 1: "R_Pauldron", 2: "RArm_UpperArm", 3: "R_Pauldron", 4: "RArm_UpperArm_Armor"}
 FUR_PARTS, FEATHER_PARTS = (0, 4, 1), (3,)       # feathers only on the orange band, owner 2026-12-11
-FEATHER_LIFT, FRINGE_LIFT = 1.5, 1.7               # how far the feathers and the fur over their tops stand off the armor
+FRINGE_LIFT = 1.9               # how far the feathers and the fur over their tops stand off the armor
+# tilt (degrees off the armor), lift, size, density for each layer of feathers, innermost first
+FEATHER_LAYERS = ((3.0, 1.3, 2.0, 24.0), (14.0, 1.9, 1.9, 20.0), (27.0, 2.5, 1.7, 16.0))
 LIMIT = 60000                       # vertices in one shape (the format allows 65535)
 
 
@@ -87,11 +89,11 @@ def main():
     # Lay the cards, as the mockup does, remembering which card each copy is.
     rnd = Recorder(args.seed)
     placed = {"fur": {}, "feather": {}}            # kind -> bone -> [(card number, verts, tris)]
-    current = {}
+    current = {"rnd": rnd}
 
     def object_of(colour, verts, tris):
         kind, bone = current["kind"], current["bone"]
-        number = sources[kind][3].index(rnd.last)
+        number = sources[kind][3].index(current["rnd"].last)
         centre = mock["mean"](verts)
         out = mock["sub"](centre, mock["nearest_on"](current["axis"], centre))
         placed[kind].setdefault(bone, []).append((number, verts, tris, out))
@@ -112,8 +114,15 @@ def main():
             # Feathers hang from the top 30% of the band; a fringe of fur over the top 40% hides
             # where they meet the armor.
             current.update(kind="feather", bone=BONE[part], axis=axis)
-            mock["scatter"](sources["feather"][3], tris, axis, 30.0, 1.9, FEATHER_LIFT, rnd, tilt=3.0, spin=0.2,
-                            hang=True, colour=mock["FEATHERS"], keep=lambda m, n, t=top, w=span: m[2] > t - 0.30 * w)
+            # Three layers at different angles and distances, so the feathers fan out and overlap
+            # instead of lying in one row; their own random stream keeps both arms alike.
+            lay_rnd = Recorder(args.seed + 1)
+            current["rnd"] = lay_rnd
+            for tilt, lift, size, density in FEATHER_LAYERS:
+                mock["scatter"](sources["feather"][3], tris, axis, density, size, lift, lay_rnd, tilt=tilt,
+                                spin=0.55, hang=True, colour=mock["FEATHERS"],
+                                keep=lambda m, n, t=top, w=span: m[2] > t - 0.36 * w)
+            current["rnd"] = rnd
             current.update(kind="fur")
             mock["scatter"](sources["fur"][3], tris, axis, args.density * 1.6, 1.5, FRINGE_LIFT, rnd,
                             keep=lambda m, n, t=top, w=span: m[2] > t - 0.40 * w)

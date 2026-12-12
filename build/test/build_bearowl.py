@@ -18,7 +18,8 @@ import esp  # noqa: E402
 from build_plugin import (CHEMLAB, GAME, RECIPE_UTILITY, group, naming, record, sub, text, u32)  # noqa: E402
 
 X01_ARM, X01_ARM_MOD = 0x00154AC4, 0x001681ED     # the vanilla X-01 right arm and its model mod
-NAMING = 0x01000909                               # the X-01 naming rules with "X-01" read "Bear-Owl"
+NAMING = (0x01000909, 0x0100090A, 0x0100090B)      # the X-01 naming rules with "X-01" read "Bear-Owl", "Bear-Owl Light", "Bear-Owl Plain"
+WORDS = ("Bear-Owl", "Bear-Owl Light", "Bear-Owl Plain")
 # Our records: model mod, piece, recipe; editor id, name, model.
 VARIANTS = (((0x01000900, 0x01000901, 0x01000902), "PAXBearOwlArm", "Bear-Owl Arm", r"PAX\Armor\BearOwlRightArm.nif"),
             ((0x01000903, 0x01000904, 0x01000905), "PAXBearOwlArmLight", "Bear-Owl Arm (Light)",
@@ -31,7 +32,7 @@ def vanilla(kind, wanted):
     return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
 
 
-def variant(ids, edid, name, model):
+def variant(number, ids, edid, name, model):
     own_mod, own, recipe = ids
     mod = dict(vanilla("OMOD", X01_ARM_MOD))
     omod = record("OMOD", own_mod, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
@@ -51,7 +52,7 @@ def variant(ids, edid, name, model):
         elif tag == "OBTE":
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag == "INRD":
-            body.append(u32("INRD", NAMING))
+            body.append(u32("INRD", NAMING[number]))
         elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
     armo = record("ARMO", own, b"".join(body))
@@ -63,9 +64,9 @@ def variant(ids, edid, name, model):
 
 
 def build():
-    made = [variant(*v) for v in VARIANTS]
-    rules = naming(NAMING, "PAXBearOwlNaming", {"X-01": "Bear-Owl"})
-    groups = [("INNR", [rules]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]), ("OMOD", [m[0] for m in made])]
+    made = [variant(n, *v) for n, v in enumerate(VARIANTS)]
+    rules = [naming(NAMING[n], "PAXBearOwlNaming%d" % n, {"X-01": WORDS[n]}) for n in range(3)]
+    groups = [("INNR", rules), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]), ("OMOD", [m[0] for m in made])]
     count = sum(len(r) for _, r in groups) + len(groups)
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
