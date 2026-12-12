@@ -39,5 +39,5 @@ The hidden effects: one own ENCH per piece (`locked_enchantment`) copies the eff
 ## Still open
 
 - A set-contingent bonus (the owner dropped the plain jump-height bonus: a big jump triggers the power armor landing all the time).
-- Frame rate on the Deck is not measured (the set adds about 56k triangles).
+- Frame rate: the owner took the full set through downtown Boston on the Deck on 2026-12-12 and it "seems to hold up" (no overlay numbers; the set adds about 56k triangles).
 - The beak sticks out below the chin line in the mockup; not asked for in game. Dark fur patches: left, owner is fine with it.
