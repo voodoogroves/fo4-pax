@@ -83,6 +83,11 @@ def includes(armo, model_mod):
     return found
 
 
+# A test: the right arm and the legs lose the Misc slot, the left arm and torso keep it, to see whether
+# the locked mods still apply without it (the jetpack did nothing with it removed).
+STRIPPED = {"right arm", "left leg", "right leg"}
+
+
 def mod_costs(mods):
     """Summed components and the perk checks (raw CTDA by perk) of the vanilla recipes for these mods."""
     total, perks = {}, {}
@@ -125,9 +130,9 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     body, named = [], False
     misc = next(f for _, f, r in esp.records(str(GAME), {"KYWD"}) if esp.edid(r) == "ma_PA_Misc")
     for tag, data in vanilla("ARMO", piece):
-        if tag == "KSIZ" and bundle_id:
+        if tag == "KSIZ" and bundle_id and part in STRIPPED:
             continue
-        if tag == "KWDA" and bundle_id:     # no Misc slot: nothing to swap out or take off
+        if tag == "KWDA" and bundle_id and part in STRIPPED:     # no Misc slot: nothing to swap out or take off
             keys = [k for (k,) in struct.iter_unpack("<I", data) if k != misc]
             body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
         elif tag == "DESC":     # the vanilla one is a string-table number, which reads as junk in our plugin
