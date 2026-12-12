@@ -44,10 +44,11 @@ EXTRA = {"right arm": (0x02000920, (0x1CCE17, 0x203747), PACK | 0x2740D, (0x264D
          "helmet": (None, (), PACK | 0x27709, ())}
 
 
-LOCKED = {"right arm": "Locked in: Rusty Knuckles and Hydraulic Bracers.",
-          "left arm": "Locked in: Hydraulic Bracers and Optimized Bracers.",
-          "torso": "Locked in: a jetpack and faster AP regeneration.",
-          "left leg": "Locked in: Explosive Vent.", "right leg": "Locked in: Explosive Vent.",
+LOCKED = {"right arm": "Locked in, no slot: Rusty Knuckles (bleeding punches) and Hydraulic Bracers (+15 unarmed damage).",
+          "left arm": "Locked in, no slot: Hydraulic Bracers (+15 unarmed damage) and Optimized Bracers.",
+          "torso": "Locked in, no slot: a jetpack (flies on AP) and Core Assembly (+6 AP regeneration).",
+          "left leg": "Locked in, no slot: Explosive Vent (harder landings). Both legs make the biggest.",
+          "right leg": "Locked in, no slot: Explosive Vent (harder landings). Both legs make the biggest.",
           "helmet": "Fur, feathers and a mask. Mod slots stay open."}
 
 
