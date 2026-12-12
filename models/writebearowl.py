@@ -263,6 +263,8 @@ def main():
         glob["object_of"] = lambda colour, verts, tris: got.append((verts, tris))
         mock["claws"](pieces, side, random.Random(args.seed + 2))
         glob["object_of"] = hook
+        # The outermost claw hangs off the side of the foot (owner, 2026-12-11): keep the other three.
+        got.remove(max(got, key=lambda g: abs(mock["mean"](g[0])[0])))
         foot = ("L" if side == "lleg" else "R") + "Leg_Foot"
         vanilla_name = arm.av_object(next(i for i, n in enumerate(names) if n.endswith("TriShape")))[0]
         leg_data = shape_data(arm, vanilla_name)
