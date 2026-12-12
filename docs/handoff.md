@@ -15,6 +15,7 @@ Updated: 2026-12-11 (scope changed to the bigger 1.0; the rest is as of 2026-12-
 - **In `main`, built by `build/build.sh`, played:** the Scrappy Raider set (six pieces, torso shotgun volley, arm effects) and the Super T45 set (six pieces, the shield, +1 Strength each, the full-set disguise). Recipes sit on their own **PAX** tab at the chemistry station (keyword `0x010008EF`).
 - **Proven in test mods, not in PAX yet:** the discovery mechanism (a picked-up tape sets a global that unlocks recipes; passed 2026-11-29) and the training helmet's model (`PAX Hat Test`, passed 2026-11-29).
 - **Built as a test, result not recorded:** the training menu tape (`build/test/training.sh`, MO2 mod `PAX Training Test`, 2026-12-03). Ask the owner whether it was played.
+- **Pack Bear-Owl (test mod, played 2026-12-11):** six X-01 pieces with fur, feathers, claws, helmet mask and chest collar; `build/test/bearowl.sh`, branch `feature/bear-owl-forearm-test`, notes in [`bearowl/notes.md`](bearowl/notes.md). Left: arm claws and punch bonus, jump bonus, a possible new name, frame rate on the Deck.
 - **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
 
 ## 1.0 scope (owner, 2026-12-09, logged 2026-12-11)

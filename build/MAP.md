@@ -36,7 +36,7 @@ Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into th
 |---|---|
 | `writeleg.py` | Every Scrappy Raider piece: the vanilla Raider piece with junk merged in. Loads (with `runpy`) `writeclaw.py`, `writeshield.py` and the `place*.py` scripts below. |
 | `writesuper.py` | Every Super T45 piece (about 1,090 lines): borrowed super mutant parts fitted bone to bone into the T-45 models. Loads `writeclaw.py`, `writeshield.py`, `writeleg.py`, `placeshield.py` and `mounts.py`. Fit knobs are constants at the top (`SINK`, `GRIND_AT`, `LINER_*`, `KNEE_*`, `PLATE_*`, `WAIST_*`, `COWL_*`, `HELM_CLEANUP`). |
-| `mockup_bearowl.py`, `writebearowl.py` | Pack Bear-Owl on the X-01: the flat-colour mockup, and the writer that merges its fur and feather cards into `pa_x1_rarm.nif` (`--density` sets the fur; loads the mockup and `writeleg.py`). |
+| `mockup_bearowl.py`, `writebearowl.py` | Pack Bear-Owl on the X-01: the flat-colour mockup, and the writer that merges fur, feathers, claws, the helmet mask and the chest collar into the X-01 models (`--piece rarm|larm|body|lleg|rleg|helmet`; `--density` sets the fur; loads the mockup and `writeleg.py`). |
 | `makegreen.py` | The Super T45 green palette and materials. |
 | `placeshield.py`, `writeshield.py`, `mounts.py` | The left arm's gauntlet shield: placed, cut into a skinned model, joined by mounting blocks. |
 | `placeharness.py`, `placerack.py`, `placeextras.py`, `placehelm.py`, `placeblade.py`, `placeram.py` | Scrappy placements, loaded by `writeleg.py`; run alone they render mockups. |
@@ -54,7 +54,7 @@ Each `<name>.sh` builds a throwaway plugin with `build_<name>.py` and installs i
 | `discovery` | PAX Discovery Test | Hidden recipes, a tape unlocks one on pickup (passed) |
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
-| `bearowl` | PAX BearOwl Test | The Bear-Owl right arm, full and light fur (not yet played) |
+| `bearowl` | PAX BearOwl Test | The six Bear-Owl pieces (arms, torso, legs, helmet), ids 0x01000903-0x0100091F; played 2026-12-11 |
 | `training` | PAX Training Test | The training menu tape (result not recorded) |
 
 ## Papyrus (`papyrus/PAX/`)

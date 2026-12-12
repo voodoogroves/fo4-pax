@@ -281,7 +281,7 @@ def bird_mask(at, scale, spin=0.0):
     return out
 
 
-MASK_AT = ((-1.2, 10.5, 141.5), 2.6)      # where the bird mask sits on the helmet, and its scale
+MASK_AT = ((-1.2, 9.0, 143.0), 2.6)      # where the bird mask sits on the helmet, and its scale
 
 
 def chop_helmet(pieces, mask):

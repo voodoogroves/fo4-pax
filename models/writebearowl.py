@@ -54,8 +54,12 @@ FEATHER_LAYERS = ((3.0, 1.3, 2.0, 24.0), (14.0, 1.9, 1.9, 20.0), (27.0, 2.5, 1.7
 # (those have no "down along the surface", so their feathers point straight out).
 BODY_LAYERS = ((2.0, 1.3, 2.0, 24.0), (7.0, 1.7, 1.9, 20.0), (12.0, 2.1, 1.7, 16.0))
 # Feathers laid back over the helmet's crown (heading: backward and a little down), in three layers.
-HEAD_LAYERS = ((3.0, 1.3, 2.0, 7.0), (10.0, 1.9, 1.9, 6.0), (18.0, 2.5, 1.7, 5.0))
+HEAD_LAYERS = ((-9.0, 0.2, 2.0, 7.0), (-5.0, 0.4, 1.9, 6.0), (0.0, 0.7, 1.7, 5.0))   # the crown curves away, so the first layer presses in
 MASK_TILT = 14.0                    # degrees the mask's top leans back
+# The front collar line is an ellipse round the neck opening (centre y, radii), the angle it spans each side
+# of the front, the height of its front, and the crest feathers hung from it.
+COLLAR_CY, COLLAR_RX, COLLAR_RY, COLLAR_Z, COLLAR_SPAN = -4.0, 17.0, 24.0, 123.0, 80.0
+COLLAR_COUNT, COLLAR_SCALE, COLLAR_LIFT = 15, 2.2, 1.8
 LIMIT = 60000                       # vertices in one shape (the format allows 65535)
 
 
@@ -175,6 +179,16 @@ def main():
             mock["scatter"](sources["feather"][3], tris, axis, density, size, lift, lay_rnd, tilt=tilt, spin=0.55,
                             hang=True, colour=mock["FEATHERS"], heading=(0.0, -1.0, -0.35),
                             keep=lambda m, n: m[2] > 139.0 and n[2] > 0.15 and m[1] < 6.0)
+        current.update(kind="fur", rnd=rnd)          # a fringe of fur over the roots, as on the arms
+        mock["scatter"](sources["fur"][3], tris, axis, args.density * 1.4, 1.4, 1.2, rnd,
+                        keep=lambda m, n: m[2] > 139.0 and n[2] > 0.15 and m[1] < 6.0)
+
+    if args.piece == "body":
+        # A small fur scarf where they are rooted: fur over the front of the chest's top and the collar's sides.
+        scarf = mock["part_surface"](pieces, side, 0)
+        current.update(kind="fur", bone=BODY_BONE, axis=((0.0, -4.0, 100.0), (0.0, -4.0, 101.0)), bone_at=None, rnd=rnd)
+        mock["scatter"](sources["fur"][3], scarf, current["axis"], args.density * 1.2, 1.5, 1.0, rnd,
+                        keep=lambda m, n: m[2] > 125.0 and m[1] > -4.0 and n[2] > -0.2)
 
     arm = Nif(os.path.join(meshes, ARM))
     blocks = [bytes(block_of(arm, i)) for i in range(len(arm.blocks))]
@@ -322,6 +336,57 @@ def main():
             bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
             vs.append((p0, raw[8:12], d(val(raw[12:15])), d(val(raw[16:19])), d(bit)))
         add("MASK", head, vs, [tuple(t) for t in mq["tris"]], mask_nif, mdata["shader"], alpha_at)
+
+    if args.piece == "body":
+        # The collar: the bird mask's curved crest feathers rooted along the front collar line, hanging down
+        # and out over the chest and curling in toward it (owner, 2026-12-11). One shape on the chest bone,
+        # in the mask's own shader.
+        mk_nif = Nif(PACK + "dlc04_zoogang_mask02_m.nif")
+        mk_q = next(iter(mk_nif.shapes()))
+        mk_data = shape_data(mk_nif, mk_q["name"])
+        mk_alpha = next(i for i, b_ in enumerate(mk_nif.blocks) if b_[0] == "NiAlphaProperty")
+        crest = loose_parts(mk_q)[1:]
+        cr = random.Random(args.seed + 3)
+        norm_ = lambda v: unit(v)
+        cv, ct = [], []
+        for k in range(COLLAR_COUNT):
+            phi = math.radians(-COLLAR_SPAN + 2 * COLLAR_SPAN * (k + 0.5) / COLLAR_COUNT)
+            radial = (math.sin(phi), math.cos(phi), 0.0)
+            root = (COLLAR_RX * radial[0], COLLAR_CY + COLLAR_RY * radial[1], COLLAR_Z + 3.0 * math.sin(phi) ** 2)
+            part = cr.choice(crest)
+            ids = sorted({i for t in part for i in t})
+            pts = [mk_q["verts"][i] for i in ids]
+            low = sorted(pts, key=lambda p: p[2])
+            r0 = mock["mean"](low[:3])
+            tip = mock["mean"](low[-3:])
+            a_ = unit(sub(tip, r0))
+            n_ = unit(sub((0.0, 1.0, 0.0), tuple(a_[j] * a_[1] for j in range(3))))
+            s_ = cross(a_, n_)
+            down = unit((radial[0] * 0.5 - 0.15 * math.sin(phi), radial[1] * 0.5, -0.85))      # down, a little out
+            out = unit((radial[0] * 0.3, radial[1], 0.35))
+            A = down
+            N = unit(sub(out, tuple(A[j] * dot(out, A) for j in range(3))))
+            S = cross(A, N)
+            bend = dot(sub(tip, r0), n_)
+            if bend > 0:                                    # bend toward the chest, not away: turn it over its length
+                N, S = tuple(-c for c in N), tuple(-c for c in S)
+            grown = cr.uniform(0.9, 1.2) * COLLAR_SCALE
+            turn = lambda v: tuple(A[j] * dot(v, a_) + N[j] * dot(v, n_) + S[j] * dot(v, s_) for j in range(3))
+            base = len(cv)
+            at0 = tuple(root[j] + COLLAR_LIFT * out[j] for j in range(3))
+            where = {}
+            for number, i in enumerate(ids):
+                local = tuple(grown * (mk_q["verts"][i][j] - r0[j]) for j in range(3))
+                wp = tuple(at0[j] + turn(local)[j] for j in range(3))
+                p0 = place["to_bone"](bones[BODY_BONE], wp)
+                dd = lambda v, wp=wp, p0=p0: unit(sub(place["to_bone"](bones[BODY_BONE], tuple(wp[j] + turn(v)[j] for j in range(3))), p0))
+                raw = mk_data["vertices"][i]
+                val = lambda b_: tuple(x / 127.5 - 1 for x in b_)
+                bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
+                cv.append((p0, raw[8:12], dd(val(raw[12:15])), dd(val(raw[16:19])), dd(bit)))
+                where[i] = base + number
+            ct += [tuple(where[i] for i in t) for t in part]
+        add("COLLAR", BODY_BONE, cv, ct, mk_nif, mk_data["shader"], mk_alpha)
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
