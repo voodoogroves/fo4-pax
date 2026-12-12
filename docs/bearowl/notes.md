@@ -17,22 +17,24 @@ Formerly "Bear-Owl" (renamed 2026-12-12, owner's call; test names, ids and the M
 - Fur and feathers on all six pieces; arm blades (three parallel copies of the middle Bladed Knuckles blade, poking out along the forearm) and foot blades (shorter, unpainted, level, lifted `FOOT_LIFT`); helmet mask leaned back, crown feathers with a fur fringe; chest collar of the mask's crest feathers under a fur scarf.
 - **Jetpack nozzles** on the torso: the two thruster cans and tips cut from `jetpack_x01.nif`, capped, moved out/in/down beside the back wheel (`JET_OUT/IN/DOWN`). Owner: "I think you got it".
 
-## Locked bonuses (owner's design, 2026-12-11/12)
+## Locked bonuses (owner's design, 2026-12-11/12; simplified 2026-12-12)
 
-Vanilla abilities stacked on one piece, no slot (our own keyword replaces the Misc one on those pieces, and a label mod sits in the slot, replacing the Misc null mod 0x77D3A), paid for with the summed recipes of the real mods, the Pack item, and the highest perk of the set.
+Real vanilla mods installed by default in their slots (replacing the Misc null mod 0x77D3A in the default combination; the player may swap them), plus a few that cannot come off, kept as a worn enchantment on the piece (EITM). The recipe is the summed cost of all the mods, the Pack item, and the highest perk of the set, even though some mods are removable.
 
-| Piece | Locked in | Pack item (DLCNukaWorld) | Perk gate |
-|---|---|---|---|
-| Right arm | Rusty Knuckles, Hydraulic Bracers | `Heavy_ArmRight` 0x2740D | Blacksmith 3 |
-| Left arm | Hydraulic Bracers, Optimized Bracers | `Heavy_ArmLeft` 0x2740B | Blacksmith 3 |
-| Torso | Jetpack, Kinetic Dynamo (AP back when hit) | `UltraLight_Torso_02` 0x3B8A9 | Science 4, Armorer 4 |
-| Left leg | Explosive Vent | `Underarmor_02` 0x27423 | Science 3 |
-| Right leg | Explosive Vent | `Underarmor_04` 0x27425 | Science 3 |
-| Helmet | none (slots stay open) | `Light_Helmet_Mask_02` 0x27709 | none |
+| Piece | In the slot (real mod) | Hidden (own enchantment) | Pack item (DLCNukaWorld) | Perk gate |
+|---|---|---|---|---|
+| Right arm | Hydraulic Bracers | Rusty Knuckles | `Heavy_ArmRight` 0x2740D | Blacksmith 3 |
+| Left arm | Hydraulic Bracers | Optimized Bracers | `Heavy_ArmLeft` 0x2740B | Blacksmith 3 |
+| Torso | Kinetic Dynamo | Jetpack | `UltraLight_Torso_02` 0x3B8A9 | Science 4, Armorer 4 |
+| Left leg | Explosive Vent | none | `Underarmor_02` 0x27423 | Science 3 |
+| Right leg | Explosive Vent | none | `Underarmor_04` 0x27425 | Science 3 |
+| Helmet | none (slots stay open) | none | `Light_Helmet_Mask_02` 0x27709 | none |
 
-How: one own ENCH per piece (`locked_enchantment` in the build) copies the effects of the vanilla mods' enchantments and adds an own peak-value effect per actor-value property (the vent's `PowerArmorVent`, `PA_RustyKnuckles_AV`, `PA_Unarmed_AV`, `PA_OptimizedBracers_AV`). The plugin has DLCNukaWorld as a second master, so own ids start 0x02; the next free test id is 0x02000936 for records, effects count up from `NEXT`. The right-arm Pack item is 0x2740D; the owner's first code 0x27412 is `Heavy_LegRight`.
+The hidden effects: one own ENCH per piece (`locked_enchantment`) copies the effects of the vanilla mod's enchantment and adds an own peak-value effect per actor-value property (`PA_RustyKnuckles_AV`, `PA_OptimizedBracers_AV`). The plugin has DLCNukaWorld as a second master, so own ids start 0x02. The right-arm Pack item is 0x2740D; the owner's first code 0x27412 is `Heavy_LegRight`.
 
-**Not yet checked in game:** the unarmed damage on both arms, Rusty Knuckles' bleed, the AP regeneration, and whether two vents give the tier-2 landing (100 damage, larger radius; the landing tests `PowerArmorVent` = 2).
+**Played 2026-12-12:** the jetpack (flies, flames, smoke), unarmed damage, Rusty Knuckles' bleed, and two vents (landing took about 100 of 273 HP; one vent would be 50). **Not yet checked:** Optimized Bracers, Kinetic Dynamo, and whether the real mods now show in the slots.
+
+**What did not work, and why (do not repeat):** a hidden bundle mod, then the vanilla jetpack mod, put in the default combination did nothing, because the vanilla default combination already fills the Misc slot with `PA_Misc_Null` (0x77D3A) and a second Misc mod loses. Stripping the Misc keyword, an own slot keyword and a label mod were all built and dropped for being more than needed.
 
 ## Still open
 

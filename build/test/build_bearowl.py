@@ -83,33 +83,11 @@ def includes(armo, model_mod):
     return found
 
 
-# Pieces that lose the Misc slot (nothing to swap out): all that lock in mods. The locked mods' effects ride
-# on the piece's own enchantment, as the Scrappy pieces' do: pre-installing the Misc mods did nothing in game.
-STRIPPED = {"right arm", "left arm", "torso", "left leg", "right leg"}
-NEXT = [0x02000930]         # the next free id for our effects that set the mods' actor values
-
-
-# The slot shows what is locked in: our own keyword stands in for ma_PA_Misc on the piece, and one display mod
-# (a name and a text, no properties: the effects ride on the enchantment) targets only that keyword, so no
-# vanilla Misc mod is offered and nothing else can go in.
-SLOT_KEYWORD = 0x02000940
-SLOT_MODS = {"right arm": 0x02000941, "left arm": 0x02000942, "torso": 0x02000943,
-             "left leg": 0x02000944, "right leg": 0x02000945}
-
-
-def slot_keyword():
-    fields = vanilla("KYWD", next(f for _, f, r in esp.records(str(GAME), {"KYWD"}) if esp.edid(r) == "ma_PA_Misc"))
-    return record("KYWD", SLOT_KEYWORD, b"".join(text("EDID", "PAXLockedMiscSlot") if t == "EDID" else sub(t, d)
-                                                  for t, d in fields))
-
-
-def slot_mod(part, edid, first_mod):
-    """The display mod: attach point of the vanilla Misc mods, no properties, matched only by our keyword."""
-    data = dict(vanilla("OMOD", first_mod))["DATA"]
-    head = struct.pack("<II", 0, 0) + data[8:28]
-    return record("OMOD", SLOT_MODS[part], b"".join([
-        text("EDID", edid + "Slot"), text("FULL", TEXT[part]["mod name"]), text("DESC", TEXT[part]["mod description"]),
-        sub("DATA", head), sub("MNAM", struct.pack("<I", SLOT_KEYWORD))]))
+# The real vanilla mods installed by default in the Misc slot (replacing the null placeholder 0x77D3A), which the
+# player may swap or remove; and the ones kept hidden on the piece's own enchantment, which cannot come off.
+SLOT = {"right arm": 0x203747, "left arm": 0x203747, "torso": 0x1D0332, "left leg": 0x1D0271, "right leg": 0x1D0271}
+HIDDEN = {"right arm": (0x1CCE17,), "left arm": (0x1CFE47,), "torso": (0x18357C,)}
+NEXT = [0x02000930]         # the next free id for our effects that set the hidden mods' actor values
 
 
 def mod_costs(mods):
@@ -173,21 +151,15 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     # with our model mod in place of the vanilla one.
     bundle_id, mods, pack, _ = EXTRA[part]
     included = [own_mod if m == vanilla_mod else m for m in includes(piece, vanilla_mod)]
-    if part in SLOT_MODS:      # the Misc slot is already filled by a null mod (0x77D3A): ours goes in its place
+    if part in SLOT:           # the Misc slot is filled by a null mod (0x77D3A) in the default combination
         if 0x77D3A not in included:
             raise SystemExit("FAIL: the default combination has no Misc null mod to replace")
-        included = [SLOT_MODS[part] if m == 0x77D3A else m for m in included]
+        included = [SLOT[part] if m == 0x77D3A else m for m in included]
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
-    misc = next(f for _, f, r in esp.records(str(GAME), {"KYWD"}) if esp.edid(r) == "ma_PA_Misc")
     for tag, data in vanilla("ARMO", piece):
-        if tag == "KSIZ" and bundle_id and part in STRIPPED:
-            continue                                  # rewritten with the keywords
-        if tag == "KWDA" and bundle_id and part in STRIPPED:     # no Misc slot: nothing to swap out or take off
-            keys = [SLOT_KEYWORD if k == misc else k for (k,) in struct.iter_unpack("<I", data)]
-            body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
-        elif tag == "FULL" and not named and bundle_id:
+        if tag == "FULL" and not named and part in HIDDEN:
             named = True
             body += [text("FULL", name), u32("EITM", bundle_id)]
         elif tag == "DESC":     # the vanilla one is a string-table number, which reads as junk in our plugin
@@ -212,10 +184,9 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in perks if k in EXTRA[part][3]]))
     made = [omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word})]
-    extra = [slot_mod(part, edid, mods[0])] if part in SLOT_MODS else []
-    if bundle_id:
-        more, NEXT[0] = locked_enchantment(bundle_id, edid, mods, NEXT[0])
-        extra += more
+    extra = []
+    if part in HIDDEN:
+        extra, NEXT[0] = locked_enchantment(bundle_id, edid, HIDDEN[part], NEXT[0])
     return made, extra
 
 
@@ -223,8 +194,7 @@ def build():
     both = [variant(*v) for v in VARIANTS]
     made = [b[0] for b in both]
     groups = [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-              ("KYWD", [slot_keyword()]),
-              ("OMOD", [m[0] for m in made] + [x for b in both for x in b[1] if x[:4] == b"OMOD"]),
+              ("OMOD", [m[0] for m in made]),
               ("ENCH", [x for b in both for x in b[1] if x[:4] == b"ENCH"]),
               ("MGEF", [x for b in both for x in b[1] if x[:4] == b"MGEF"])]
     count = sum(len(r) for _, r in groups) + len(groups)
