@@ -455,8 +455,12 @@ def main():
                     if i not in where:
                         where[i] = len(jv)
                         raw = jd["vertices"][i]
-                        jv.append((tuple(jq["verts"][i]), raw[8:12], val(raw[12:15]), val(raw[16:19]),
-                                   (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)))
+                        wp = tuple(jq["verts"][i])         # suit space: carry it into the chest bone's frame
+                        p0 = place["to_bone"](bones[BODY_BONE], wp)
+                        dj = lambda v, wp=wp, p0=p0: unit(sub(place["to_bone"](
+                            bones[BODY_BONE], tuple(wp[k] + v[k] for k in range(3))), p0))
+                        jv.append((p0, raw[8:12], dj(val(raw[12:15])), dj(val(raw[16:19])),
+                                   dj((struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1))))
             jt += [tuple(where[i] for i in t) for t in g]
         add("JETPACK", BODY_BONE, jv, jt, jn, jd["shader"], jalpha)
 

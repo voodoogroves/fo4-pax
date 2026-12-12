@@ -44,6 +44,13 @@ EXTRA = {"right arm": (0x02000920, (0x1CCE17, 0x203747), PACK | 0x2740D, (0x264D
          "helmet": (None, (), PACK | 0x27709, ())}
 
 
+LOCKED = {"right arm": "Locked in: Rusty Knuckles and Hydraulic Bracers.",
+          "left arm": "Locked in: Hydraulic Bracers and Optimized Bracers.",
+          "torso": "Locked in: a jetpack and faster AP regeneration.",
+          "left leg": "Locked in: Explosive Vent.", "right leg": "Locked in: Explosive Vent.",
+          "helmet": "Fur, feathers and a mask. Mod slots stay open."}
+
+
 def vanilla(kind, wanted):
     return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
 
@@ -113,6 +120,8 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
         if tag == "KWDA" and bundle_id:     # no Misc slot: nothing to swap out or take off
             keys = [k for (k,) in struct.iter_unpack("<I", data) if k != misc]
             body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
+        elif tag == "DESC":     # the vanilla one is a string-table number, which reads as junk in our plugin
+            body.append(text("DESC", LOCKED[part]))
         elif tag == "EDID":
             body.append(text("EDID", edid))
         elif tag == "FULL" and not named:
