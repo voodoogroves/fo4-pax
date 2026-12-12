@@ -18,18 +18,30 @@ from build_plugin import (CHEMLAB, GAME, RECIPE_UTILITY, group, naming, record, 
 
 # The vanilla X-01 right arm and torso, and each one's model mod. Our records per piece: model mod,
 # piece, recipe, naming rules; editor id, name, model, and what "X-01" reads as. IDs are never reused.
-VARIANTS = ((0x00154AC4, 0x001681ED, (0x01000903, 0x01000904, 0x01000905, 0x0100090A), "PAXBearOwlArm",
+VARIANTS = ((0x00154AC4, 0x001681ED, (0x02000903, 0x02000904, 0x02000905, 0x0200090A), "PAXBearOwlArm",
              "Bear-Owl Right Arm", r"PAX\Armor\BearOwlRightArm.nif", "Bear-Owl", "right arm"),
-            (0x00154AC8, 0x001681E9, (0x0100090C, 0x0100090D, 0x0100090E, 0x0100090F), "PAXBearOwlTorso",
+            (0x00154AC8, 0x001681E9, (0x0200090C, 0x0200090D, 0x0200090E, 0x0200090F), "PAXBearOwlTorso",
              "Bear-Owl Torso", r"PAX\Armor\BearOwlTorso.nif", "Bear-Owl", "torso"),
-            (0x00154AC3, 0x001681EB, (0x01000910, 0x01000911, 0x01000912, 0x01000913), "PAXBearOwlArmLeft",
+            (0x00154AC3, 0x001681EB, (0x02000910, 0x02000911, 0x02000912, 0x02000913), "PAXBearOwlArmLeft",
              "Bear-Owl Left Arm", r"PAX\Armor\BearOwlLeftArm.nif", "Bear-Owl", "left arm"),
-            (0x00154AC6, 0x001681EC, (0x01000914, 0x01000915, 0x01000916, 0x01000917), "PAXBearOwlLegLeft",
+            (0x00154AC6, 0x001681EC, (0x02000914, 0x02000915, 0x02000916, 0x02000917), "PAXBearOwlLegLeft",
              "Bear-Owl Left Leg", r"PAX\Armor\BearOwlLeftLeg.nif", "Bear-Owl", "left leg"),
-            (0x00154AC7, 0x001681EE, (0x01000918, 0x01000919, 0x0100091A, 0x0100091B), "PAXBearOwlLegRight",
+            (0x00154AC7, 0x001681EE, (0x02000918, 0x02000919, 0x0200091A, 0x0200091B), "PAXBearOwlLegRight",
              "Bear-Owl Right Leg", r"PAX\Armor\BearOwlRightLeg.nif", "Bear-Owl", "right leg"),
-            (0x00154AC5, 0x001681EA, (0x0100091C, 0x0100091D, 0x0100091E, 0x0100091F), "PAXBearOwlHelmet",
+            (0x00154AC5, 0x001681EA, (0x0200091C, 0x0200091D, 0x0200091E, 0x0200091F), "PAXBearOwlHelmet",
              "Bear-Owl Helmet", r"PAX\Armor\BearOwlHelmet.nif", "Bear-Owl", "helmet"))
+
+
+# What each piece also locks in and costs. Own bundle mod (one hidden mod holding the properties of the
+# vanilla Misc mods listed, so they stack on one piece); the Pack item the recipe uses up; the perk checks.
+# Perks are copied from the vanilla recipes: Blacksmith03, Science03, Science04, Armorer04.
+PACK = 0x01000000    # DLCNukaWorld.esm is our second master, so its records read 01xxxxxx
+EXTRA = {"right arm": (0x02000920, (0x1CCE17, 0x203747), PACK | 0x2740D, (0x264D8,)),
+         "left arm": (0x02000921, (0x203747, 0x1CFE47), PACK | 0x2740B, (0x264D8,)),
+         "torso": (0x02000922, (0x18357C, 0x1D0320), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
+         "left leg": (0x02000923, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
+         "right leg": (0x02000924, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
+         "helmet": (None, (), PACK | 0x27709, ())}
 
 
 def vanilla(kind, wanted):
@@ -54,6 +66,32 @@ def includes(armo, model_mod):
     return found
 
 
+def mod_costs(mods):
+    """Summed components and the perk checks (raw CTDA by perk) of the vanilla recipes for these mods."""
+    total, perks = {}, {}
+    for _, formid, fields in esp.records(str(GAME), {"COBJ"}):
+        for tag, data in fields:
+            if tag == "CNAM" and len(data) == 4 and struct.unpack("<I", data)[0] in mods:
+                for tag2, d2 in fields:
+                    if tag2 == "FVPA":
+                        for item, n in struct.iter_unpack("<II", d2):
+                            total[item] = total.get(item, 0) + n
+                    elif tag2 == "CTDA":
+                        perks[struct.unpack_from("<I", d2, 12)[0]] = d2
+    return total, perks
+
+
+def bundle(own_id, edid, mods):
+    """One hidden mod carrying every property of the vanilla mods (none of their models)."""
+    omods = {f: dict(r) for _, f, r in esp.records(str(GAME), {"OMOD"}) if f in mods}
+    props = b"".join(omods[m]["DATA"][28:] for m in mods)
+    first = omods[mods[0]]["DATA"]
+    data = struct.pack("<II", 0, len(props) // 24) + first[8:28] + props
+    return record("OMOD", own_id, b"".join([text("EDID", edid + "Locked"), text("FULL", "Locked"), text("DESC", ""),
+                                            sub("DATA", data), sub("MNAM", omods[mods[0]]["MNAM"]),
+                                            sub("LNAM", omods[mods[0]]["LNAM"])]))
+
+
 def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     own_mod, own, recipe, rules_id = ids
     mod = dict(vanilla("OMOD", vanilla_mod))
@@ -61,12 +99,21 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
                                              text("MODL", model), sub("DATA", mod["DATA"])]))
     # One default combination written out as the Scrappy pieces do (no keywords, 7 bytes per mod),
     # with our model mod in place of the vanilla one.
+    bundle_id, mods, pack, _ = EXTRA[part]
     included = [own_mod if m == vanilla_mod else m for m in includes(piece, vanilla_mod)]
+    if bundle_id:
+        included.append(bundle_id)
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
+    misc = next(f for _, f, r in esp.records(str(GAME), {"KYWD"}) if esp.edid(r) == "ma_PA_Misc")
     for tag, data in vanilla("ARMO", piece):
-        if tag == "EDID":
+        if tag == "KSIZ" and bundle_id:
+            continue
+        if tag == "KWDA" and bundle_id:     # no Misc slot: nothing to swap out or take off
+            keys = [k for (k,) in struct.iter_unpack("<I", data) if k != misc]
+            body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
+        elif tag == "EDID":
             body.append(text("EDID", edid))
         elif tag == "FULL" and not named:
             named = True
@@ -78,21 +125,27 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
         elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
     armo = record("ARMO", own, b"".join(body))
+    total, perks = mod_costs(mods)
+    parts = [(piece, 1), (pack, 1)] + sorted(total.items())
     cobj = record("COBJ", recipe, b"".join([
-        text("EDID", edid + "Recipe"), sub("FVPA", struct.pack("<2I", piece, 1)),
-        text("DESC", "Uses up an X-01 %s. Test of fur and feathers." % part),
-        u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
-    return omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word})
+        text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *p) for p in parts)),
+        text("DESC", "Uses up an X-01 %s and a Pack item." % part),
+        u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]
+        + [sub("CTDA", perks[k]) for k in perks if k in EXTRA[part][3]]))
+    made = [omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word})]
+    return made, [bundle(bundle_id, edid, mods)] if bundle_id else []
 
 
 def build():
-    made = [variant(*v) for v in VARIANTS]
+    both = [variant(*v) for v in VARIANTS]
+    made = [b[0] for b in both]
     groups = [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-              ("OMOD", [m[0] for m in made])]
+              ("OMOD", [m[0] for m in made] + [x for b in both for x in b[1]])]
     count = sum(len(r) for _, r in groups) + len(groups)
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
-        text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), flags=0x200)
+        text("MAST", "Fallout4.esm"), sub("DATA", bytes(8)),
+        text("MAST", "DLCNukaWorld.esm"), sub("DATA", bytes(8))]), flags=0x200)
     return header + b"".join(group(tag, records) for tag, records in groups)
 
 

@@ -433,6 +433,33 @@ def main():
             ct += [tuple(where[i] for i in t) for t in part]
         add("COLLAR", BODY_BONE, cv, ct, mk_nif, mk_data["shader"], mk_alpha)
 
+    if args.piece == "body":
+        # The jetpack, nozzles only (the owner's set bonus gives the torso a jetpack, 2026-12-11): the two lower
+        # thruster cans and their nozzle tips from the vanilla X-01 jetpack, kept where they sit on the back so
+        # the fur and feathers hide the rest. The source is already in this bone's own coordinates.
+        jn = Nif(os.path.join(meshes, "actors/powerarmor/characterassets/mods/jetpack_x01.nif"))
+        jq = next(q for q in jn.shapes() if q["name"].startswith("Jetpack"))
+        jd = shape_data(jn, jq["name"])
+        jalpha = next((i for i, b_ in enumerate(jn.blocks) if b_[0] == "NiAlphaProperty"), -1)
+        keep = []
+        for g in loose_parts(jq):
+            pts = [jq["verts"][i] for i in sorted({i for t in g for i in t})]
+            if len(g) == 218 or (len(g) == 126 and max(p_[2] for p_ in pts) < 116.0):     # cans and tips
+                keep.append(g)
+        if len(keep) != 4:
+            raise SystemExit("FAIL: expected four nozzle parts in the jetpack, found %d" % len(keep))
+        jv, jt, where = [], [], {}
+        for g in keep:
+            for t in g:
+                for i in t:
+                    if i not in where:
+                        where[i] = len(jv)
+                        raw = jd["vertices"][i]
+                        jv.append((tuple(jq["verts"][i]), raw[8:12], val(raw[12:15]), val(raw[16:19]),
+                                   (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)))
+            jt += [tuple(where[i] for i in t) for t in g]
+        add("JETPACK", BODY_BONE, jv, jt, jn, jd["shader"], jalpha)
+
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
     count = struct.unpack_from("<I", root, at)[0]
