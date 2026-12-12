@@ -83,6 +83,10 @@ def includes(armo, model_mod):
     return found
 
 
+# A test: the torso carries the vanilla jetpack mod itself (not our bundle), to see whether a jetpack works
+# at all on our torso. Empty this to go back to the bundles.
+DIRECT = {"torso": 0x18357C}
+
 # A test: the right arm and the legs lose the Misc slot, the left arm and torso keep it, to see whether
 # the locked mods still apply without it (the jetpack did nothing with it removed).
 STRIPPED = {"right arm", "left leg", "right leg"}
@@ -124,7 +128,7 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     bundle_id, mods, pack, _ = EXTRA[part]
     included = [own_mod if m == vanilla_mod else m for m in includes(piece, vanilla_mod)]
     if bundle_id:
-        included.append(bundle_id)
+        included.append(DIRECT.get(part, bundle_id))
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
