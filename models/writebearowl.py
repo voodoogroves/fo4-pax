@@ -465,6 +465,38 @@ def main():
                         jv.append((p0, raw[8:12], dj(val(raw[12:15])), dj(val(raw[16:19])),
                                    dj((struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1))))
             jt += [tuple(where[i] for i in t) for t in g]
+        # The cans were cut from the pipe hub, so their tops are open: lid each one with a flat fan.
+        for g in keep:
+            if len(g) != 218:
+                continue
+            side = 1.0 if sum(jq["verts"][i][0] for t in g for i in t) > 0 else -1.0
+            ids = sorted({i for t in g for i in t})
+            shift = lambda v_: (v_[0] + side * JET_OUT, v_[1] + JET_IN, v_[2])
+            # The open end: vertices on edges used by one triangle (seams split by position), high on the can.
+            seen = {}
+            for t in g:
+                for e in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+                    seen.setdefault(frozenset(tuple(round(c, 2) for c in jq["verts"][i]) for i in e), []).append(e)
+            lone = {i for es in seen.values() if len(es) == 1 for i in es[0]}
+            rim = [i for i in sorted(lone) if jq["verts"][i][2] > 125.0]
+            low = [i for i in sorted(lone) if jq["verts"][i][2] < 120.0]
+            mean = lambda ii: tuple(sum(shift(jq["verts"][i])[k] for i in ii) / len(ii) for k in range(3))
+            ctr, base = mean(rim), mean(low)
+            axis = unit(sub(ctr, base))
+            ref = unit(cross(axis, (0.0, 1.0, 0.0)))
+            ref2 = cross(axis, ref)
+            rim.sort(key=lambda i: math.atan2(dot(sub(shift(jq["verts"][i]), ctr), ref2),
+                                              dot(sub(shift(jq["verts"][i]), ctr), ref)))
+            def vert(wp, i_, up):
+                p0 = place["to_bone"](bones[BODY_BONE], wp)
+                dj = lambda v, wp=wp, p0=p0: unit(sub(place["to_bone"](
+                    bones[BODY_BONE], tuple(wp[k] + v[k] for k in range(3))), p0))
+                jv.append((p0, jd["vertices"][i_][8:12], dj(up), dj(ref), dj(ref2)))
+                return len(jv) - 1
+            centre_i = vert(ctr, rim[0], axis)
+            ring = [vert(shift(jq["verts"][i]), i, axis) for i in rim]
+            for a_, b_ in zip(ring, ring[1:] + ring[:1]):
+                jt.append((centre_i, a_, b_))
         add("JETPACK", BODY_BONE, jv, jt, jn, jd["shader"], jalpha)
 
     root = blocks[0]
