@@ -83,13 +83,10 @@ def includes(armo, model_mod):
     return found
 
 
-# A test: the torso carries the vanilla jetpack mod itself (not our bundle), to see whether a jetpack works
-# at all on our torso. Empty this to go back to the bundles.
-DIRECT = {"torso": 0x18357C}
-
-# A test: the right arm and the legs lose the Misc slot, the left arm and torso keep it, to see whether
-# the locked mods still apply without it (the jetpack did nothing with it removed).
-STRIPPED = {"right arm", "left leg", "right leg"}
+# Pieces that lose the Misc slot (nothing to swap out): all that lock in mods. The locked mods' effects ride
+# on the piece's own enchantment, as the Scrappy pieces' do: pre-installing the Misc mods did nothing in game.
+STRIPPED = {"right arm", "left arm", "torso", "left leg", "right leg"}
+NEXT = [0x02000930]         # the next free id for our effects that set the mods' actor values
 
 
 def mod_costs(mods):
@@ -107,15 +104,41 @@ def mod_costs(mods):
     return total, perks
 
 
-def bundle(own_id, edid, mods):
-    """One hidden mod carrying every property of the vanilla mods (none of their models)."""
+def locked_enchantment(own_id, edid, mods, next_id):
+    """One worn enchantment holding every effect of the vanilla mods' enchantments, plus an effect that sets each
+    mod's actor value (the landing, bleed and bracer checks read those). Returns the records and the next free id."""
     omods = {f: dict(r) for _, f, r in esp.records(str(GAME), {"OMOD"}) if f in mods}
-    props = b"".join(omods[m]["DATA"][28:] for m in mods)
-    first = omods[mods[0]]["DATA"]
-    data = struct.pack("<II", 0, len(props) // 24) + first[8:28] + props
-    return record("OMOD", own_id, b"".join([text("EDID", edid + "Locked"), text("FULL", "Locked"), text("DESC", ""),
-                                            sub("DATA", data), sub("MNAM", omods[mods[0]]["MNAM"]),
-                                            sub("LNAM", omods[mods[0]]["LNAM"])]))
+    enchants = {f: r for _, f, r in esp.records(str(GAME), {"ENCH"})}
+    effects, extra = [], []
+    template = vanilla("MGEF", 0x1D6CCB)                    # fortify unarmed damage: a plain peak value mod
+    for m in mods:
+        data = omods[m]["DATA"]
+        for k in range(struct.unpack_from("<I", data, 4)[0]):
+            vt, fn, pid, v1, v2, _ = struct.unpack_from("<6I", data, 28 + 24 * k)
+            if (vt, pid) == (4, 0):                           # its enchantment: copy every effect
+                for tag, d in enchants[v1]:
+                    if tag in ("EFID", "EFIT", "CTDA", "CIS1", "CIS2"):
+                        effects.append(sub(tag, d))
+            elif (vt, pid) == (6, 10):                        # an actor value: our own effect that sets it
+                body = []
+                for tag, d in template:
+                    if tag == "EDID":
+                        body.append(text("EDID", "PAXLockedAV%X_%X" % (v1, next_id & 0xFFF)))
+                    elif tag == "FULL":
+                        body.append(text("FULL", "Locked mod"))
+                    elif tag == "DATA":
+                        words = list(struct.unpack("<%dI" % (len(d) // 4), d))
+                        words[17] = v1
+                        body.append(sub("DATA", struct.pack("<%dI" % len(words), *words)))
+                    else:
+                        body.append(sub(tag, d))
+                extra.append(record("MGEF", next_id, b"".join(body)))
+                effects += [u32("EFID", next_id), sub("EFIT", struct.pack("<fII", struct.unpack("<f", struct.pack("<I", v2))[0], 0, 0))]
+                next_id += 1
+    enit = dict(enchants[0x125C84])["ENIT"]               # a plain worn enchantment
+    ench = record("ENCH", own_id, b"".join([text("EDID", edid + "Locked"), sub("OBND", bytes(12)),
+                                            text("FULL", "Locked mods"), sub("ENIT", enit)] + effects))
+    return [ench] + extra, next_id
 
 
 def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
@@ -127,8 +150,6 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     # with our model mod in place of the vanilla one.
     bundle_id, mods, pack, _ = EXTRA[part]
     included = [own_mod if m == vanilla_mod else m for m in includes(piece, vanilla_mod)]
-    if bundle_id:
-        included.append(DIRECT.get(part, bundle_id))
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
@@ -139,6 +160,9 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
         if tag == "KWDA" and bundle_id and part in STRIPPED:     # no Misc slot: nothing to swap out or take off
             keys = [k for (k,) in struct.iter_unpack("<I", data) if k != misc]
             body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
+        elif tag == "FULL" and not named and bundle_id:
+            named = True
+            body += [text("FULL", name), u32("EITM", bundle_id)]
         elif tag == "DESC":     # the vanilla one is a string-table number, which reads as junk in our plugin
             body.append(text("DESC", LOCKED[part]))
         elif tag == "EDID":
@@ -161,14 +185,19 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in perks if k in EXTRA[part][3]]))
     made = [omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word})]
-    return made, [bundle(bundle_id, edid, mods)] if bundle_id else []
+    extra = []
+    if bundle_id:
+        extra, NEXT[0] = locked_enchantment(bundle_id, edid, mods, NEXT[0])
+    return made, extra
 
 
 def build():
     both = [variant(*v) for v in VARIANTS]
     made = [b[0] for b in both]
     groups = [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-              ("OMOD", [m[0] for m in made] + [x for b in both for x in b[1]])]
+              ("OMOD", [m[0] for m in made]),
+              ("ENCH", [x for b in both for x in b[1] if x[:4] == b"ENCH"]),
+              ("MGEF", [x for b in both for x in b[1] if x[:4] == b"MGEF"])]
     count = sum(len(r) for _, r in groups) + len(groups)
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
