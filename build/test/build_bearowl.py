@@ -16,20 +16,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import esp  # noqa: E402
 from build_plugin import (CHEMLAB, GAME, RECIPE_UTILITY, group, naming, record, sub, text, u32)  # noqa: E402
 
+def read_text():
+    """docs/bearowl/text.md: {section: {key: value}}, the owner's words for every name and description."""
+    out, here = {}, None
+    for line in (Path(__file__).resolve().parents[2] / "docs/bearowl/text.md").read_text().splitlines():
+        if line.startswith("## "):
+            here = out.setdefault(line[3:].strip(), {})
+        elif here is not None and ": " in line:
+            key, value = line.split(": ", 1)
+            here[key.strip()] = value.strip()
+    return out
+
+
+TEXT = read_text()
+LOCKED = {part: TEXT[part]["description"] for part in TEXT if part != "general"}
+WORD = TEXT["general"]["word"]
+
+
 # The vanilla X-01 right arm and torso, and each one's model mod. Our records per piece: model mod,
 # piece, recipe, naming rules; editor id, name, model, and what "X-01" reads as. IDs are never reused.
 VARIANTS = ((0x00154AC4, 0x001681ED, (0x02000903, 0x02000904, 0x02000905, 0x0200090A), "PAXBearOwlArm",
-             "Bear-Boar-Bird Right Arm", r"PAX\Armor\BearOwlRightArm.nif", "Bear-Boar-Bird", "right arm"),
+             TEXT["right arm"]["name"], r"PAX\Armor\BearOwlRightArm.nif", WORD, "right arm"),
             (0x00154AC8, 0x001681E9, (0x0200090C, 0x0200090D, 0x0200090E, 0x0200090F), "PAXBearOwlTorso",
-             "Bear-Boar-Bird Torso", r"PAX\Armor\BearOwlTorso.nif", "Bear-Boar-Bird", "torso"),
+             TEXT["torso"]["name"], r"PAX\Armor\BearOwlTorso.nif", WORD, "torso"),
             (0x00154AC3, 0x001681EB, (0x02000910, 0x02000911, 0x02000912, 0x02000913), "PAXBearOwlArmLeft",
-             "Bear-Boar-Bird Left Arm", r"PAX\Armor\BearOwlLeftArm.nif", "Bear-Boar-Bird", "left arm"),
+             TEXT["left arm"]["name"], r"PAX\Armor\BearOwlLeftArm.nif", WORD, "left arm"),
             (0x00154AC6, 0x001681EC, (0x02000914, 0x02000915, 0x02000916, 0x02000917), "PAXBearOwlLegLeft",
-             "Bear-Boar-Bird Left Leg", r"PAX\Armor\BearOwlLeftLeg.nif", "Bear-Boar-Bird", "left leg"),
+             TEXT["left leg"]["name"], r"PAX\Armor\BearOwlLeftLeg.nif", WORD, "left leg"),
             (0x00154AC7, 0x001681EE, (0x02000918, 0x02000919, 0x0200091A, 0x0200091B), "PAXBearOwlLegRight",
-             "Bear-Boar-Bird Right Leg", r"PAX\Armor\BearOwlRightLeg.nif", "Bear-Boar-Bird", "right leg"),
+             TEXT["right leg"]["name"], r"PAX\Armor\BearOwlRightLeg.nif", WORD, "right leg"),
             (0x00154AC5, 0x001681EA, (0x0200091C, 0x0200091D, 0x0200091E, 0x0200091F), "PAXBearOwlHelmet",
-             "Bear-Boar-Bird Helmet", r"PAX\Armor\BearOwlHelmet.nif", "Bear-Boar-Bird", "helmet"))
+             TEXT["helmet"]["name"], r"PAX\Armor\BearOwlHelmet.nif", WORD, "helmet"))
 
 
 # What each piece also locks in and costs. Own bundle mod (one hidden mod holding the properties of the
@@ -42,14 +59,6 @@ EXTRA = {"right arm": (0x02000920, (0x1CCE17, 0x203747), PACK | 0x2740D, (0x264D
          "left leg": (0x02000923, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
          "right leg": (0x02000924, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
          "helmet": (None, (), PACK | 0x27709, ())}
-
-
-LOCKED = {"right arm": "Locked in, no slot: Rusty Knuckles (bleeding punches) and Hydraulic Bracers (+15 unarmed damage).",
-          "left arm": "Locked in, no slot: Hydraulic Bracers (+15 unarmed damage) and Optimized Bracers.",
-          "torso": "Locked in, no slot: a jetpack (flies on AP) and Core Assembly (+6 AP regeneration).",
-          "left leg": "Locked in, no slot: Explosive Vent (harder landings). Both legs make the biggest.",
-          "right leg": "Locked in, no slot: Explosive Vent (harder landings). Both legs make the biggest.",
-          "helmet": "Fur, feathers and a mask. Mod slots stay open."}
 
 
 def vanilla(kind, wanted):
