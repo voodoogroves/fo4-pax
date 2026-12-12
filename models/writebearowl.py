@@ -60,6 +60,13 @@ MASK_TILT = 14.0                    # degrees the mask's top leans back
 # of the front, the height of its front, and the crest feathers hung from it.
 COLLAR_CY, COLLAR_RX, COLLAR_RY, COLLAR_Z, COLLAR_SPAN = -4.0, 17.0, 24.0, 123.0, 80.0
 COLLAR_COUNT, COLLAR_SCALE, COLLAR_LIFT = 15, 2.2, 1.8
+# Arm claws: the three long blades of the Bladed Knuckles mod, laid over the back of the hand from the wrist
+# (owner, 2026-12-11): the forearm bone's X runs to the hand, Z out of the back of the hand. Scale, where the
+# blades start along the forearm, and their height off the bone.
+BLADE_SCALE, BLADE_X, BLADE_Z = 2.2, 22.0, 6.0
+BLADE_ROWS = (-4.5, 0.0, 4.5)        # across the hand (the bone's Y), one per blade
+FOOT_LIFT = 1.5                 # the foot claws ride this far above where the cones were, clear of the floor
+FOOT_BLADE = (0.9, 1.0, 1.2)      # length, thickness, width scale of a foot claw's blade
 LIMIT = 60000                       # vertices in one shape (the format allows 65535)
 
 
@@ -245,6 +252,15 @@ def main():
         added.append((first, bone, len(vertices), len(tris)))
         print("%s on %s: %d vertices, %d triangles" % (label, bone, len(vertices), len(tris)))
 
+    bl_nif = Nif(os.path.join(meshes, "weapons/knuckles/mod_blades.nif"))
+    bq = next(q for q in bl_nif.shapes() if q["name"].endswith(":1"))
+    bl_data = shape_data(bl_nif, bq["name"])
+    blades = [g for g in loose_parts(bq) if len(g) == 52][:3]
+    if len(blades) != 3:
+        raise SystemExit("FAIL: expected three blades in mod_blades.nif")
+    val = lambda b_: tuple(x / 127.5 - 1 for x in b_)
+    flip = lambda v: (-v[0], -v[1], v[2])                     # blades point at the hand: turn half way round the up axis
+
     unit, sub, cross, dot = claw["unit"], claw["sub"], claw["cross"], claw["dot"]
     for kind in ("fur", "feather"):
         nif, data, alpha_at, _, ids = sources[kind]
@@ -297,23 +313,52 @@ def main():
         # The mockup lays four; the outermost hangs off the side of the foot (owner, 2026-12-11), so keep the three
         # that sit on it (spread evenly, which is why the middle ones no longer pile up).
         got.remove(max(got, key=lambda g: abs(mock["mean"](g[0])[0])))
+        # The claws are short versions of the same Bladed Knuckles blades, in their own unpainted metal,
+        # one on each laid cone's line (owner, 2026-12-11: the painted claws looked like they stretched the paint).
         foot = ("L" if side == "lleg" else "R") + "Leg_Foot"
-        vanilla_name = arm.av_object(next(i for i, n in enumerate(names) if n.endswith("TriShape")))[0]
-        leg_data = shape_data(arm, vanilla_name)
-        posed = next(q for q in place["posed"](os.path.join(meshes, ARM), bones) if q["name"] == vanilla_name)
         cv, ct = [], []
-        for verts, ctris in got:
-            centre = mock["mean"](verts)
-            near = min(range(len(posed["verts"])), key=lambda i: sum((posed["verts"][i][k] - centre[k]) ** 2 for k in range(3)))
-            anchor = struct.unpack_from("<2e", leg_data["vertices"][near], 8)
-            local = [place["to_bone"](bones[foot], v) for v in verts]
-            mid = mock["mean"](local)
-            shifted = {"verts": [(v[0] - mid[0] + 14, v[1] - mid[1], v[2] - mid[2]) for v in local], "tris": ctris}
-            faces, faced = claw["flat_faced"](shifted, None, anchor)
+        mid = sorted(blades, key=lambda g: abs(mock["mean"]([bq["verts"][i] for t in g for i in t])[1]))[0]   # the straight middle blade
+        ids = sorted({i for t in mid for i in t})
+        for verts, _ in got:
+            tip, ring = verts[0], verts[1:]
+            root = mock["mean"](ring)
+            root = (root[0], root[1], root[2] + FOOT_LIFT)
+            A = (0.0, 1.0, 0.0)                            # level with the ground, pointing forward (owner, 2026-12-11)
+            V = unit(cross(A, (0.0, 0.0, 1.0)))            # across the foot: the plate's thin way
+            W = cross(A, V)                                # the plate's wide way, up and down
             base = len(cv)
-            cv += [((p[0] + mid[0] - 14, p[1] + mid[1], p[2] + mid[2]), *rest) for p, *rest in faces]
-            ct += [tuple(base + i for i in t) for t in faced]
-        add("CLAWS", foot, cv, ct, arm, leg_data["shader"], -1)
+            lay = lambda s: tuple(s[0] * A[j] + s[1] * V[j] + s[2] * W[j] for j in range(3))
+            for i in ids:
+                raw = bl_data["vertices"][i]
+                u = flip(bq["verts"][i])
+                world = tuple(root[j] + lay(((u[0] + 2.0) * FOOT_BLADE[0], u[1] * FOOT_BLADE[1], u[2] * FOOT_BLADE[2]))[j]
+                              for j in range(3))
+                p0 = place["to_bone"](bones[foot], world)
+                dd = lambda v, world=world, p0=p0: unit(sub(place["to_bone"](bones[foot], tuple(
+                    world[j] + lay(v)[j] for j in range(3))), p0))
+                bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
+                cv.append((p0, raw[8:12], dd(flip(val(raw[12:15]))), dd(flip(val(raw[16:19]))), dd(flip(bit))))
+            ct += [tuple(base + ids.index(i) for i in t) for t in mid]
+        add("CLAWS", foot, cv, ct, bl_nif, bl_data["shader"], -1)
+
+    if args.piece in ("rarm", "larm"):
+        # Three parallel copies of the straight middle blade, poking out of the end of the forearm along the
+        # lower arm bone (owner, 2026-12-11): the knuckles' own blades splay, these do not.
+        mid = sorted(blades, key=lambda g: abs(mock["mean"]([bq["verts"][i] for t in g for i in t])[1]))[0]
+        ids = sorted({i for t in mid for i in t})
+        bv, bt = [], []
+        for off in BLADE_ROWS:
+            base = len(bv)
+            for i in ids:
+                raw = bl_data["vertices"][i]
+                u = flip(bq["verts"][i])
+                p0 = (BLADE_X + BLADE_SCALE * (u[0] + 2.0), off + BLADE_SCALE * u[1], BLADE_Z + BLADE_SCALE * u[2])
+                bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
+                bv.append((p0, raw[8:12], unit(flip(val(raw[12:15]))), unit(flip(val(raw[16:19]))), unit(flip(bit))))
+            bt += [tuple(base + ids.index(i) for i in t) for t in mid]
+        add("BLADES", bone_of[0], bv, bt, bl_nif, bl_data["shader"], -1)
+        zs = [v[0][2] for v in bv]
+        print("blades x %.1f..%.1f z %.1f..%.1f" % (min(v[0][0] for v in bv), max(v[0][0] for v in bv), min(zs), max(zs)))
 
     if args.piece == "helmet":
         mask_nif = Nif(PACK + "dlc04_zoogang_mask02_m.nif")
