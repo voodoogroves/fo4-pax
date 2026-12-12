@@ -38,7 +38,11 @@ PIECES = {   # model, the mockup's piece name, bone for each part, parts that ge
              {k: v.replace("RArm", "LArm").replace("R_P", "L_P") for k, v in BONE.items()}),
     # The back: fur over the neck cowl (part 2), feathers hanging from the top of the back plate (part 1).
     "body": ("actors/powerarmor/characterassets/mods/pa_x1_body.nif", "body", ((0.0, -8.0, 90.0), (0.0, -8.0, 150.0)),
-             (2,), 1, None)}
+             (2,), 1, None),
+    # The legs: fur on the red shell (part 0), each card on the bone of the nearest shell vertex, so
+    # the thigh and calf fur bend with the knee. No feathers; the feet get claws later.
+    "lleg": ("actors/powerarmor/characterassets/mods/pa_x1_lleg.nif", "lleg", None, (0,), None, None),
+    "rleg": ("actors/powerarmor/characterassets/mods/pa_x1_rleg.nif", "rleg", None, (0,), None, None)}
 BODY_BONE = "Tank_Armor"
 FRINGE_LIFT = 1.9               # how far the feathers and the fur over their tops stand off the armor
 # tilt (degrees off the armor), lift, size, density for each layer of feathers, innermost first
@@ -102,9 +106,10 @@ def main():
     current = {"rnd": rnd}
 
     def object_of(colour, verts, tris):
-        kind, bone = current["kind"], current["bone"]
+        kind = current["kind"]
         number = sources[kind][3].index(current["rnd"].last)
         centre = mock["mean"](verts)
+        bone = current["bone_at"](centre) if current.get("bone_at") else current["bone"]
         out = mock["sub"](centre, mock["nearest_on"](current["axis"], centre))
         placed[kind].setdefault(bone, []).append((number, verts, tris, out))
         return None
@@ -113,34 +118,46 @@ def main():
     ARM, side, fixed_axis, fur_parts, feather_part, bone_of = PIECES[args.piece]
     back_only = args.piece == "body"           # the back's cards face away from the wearer
 
+    legs = args.piece.endswith("leg")
+
     def facing(m, n):
+        if legs:                               # not on the inner side, where the legs meet
+            return n[0] * (1 if m[0] > 0 else -1) > -0.3
         return n[1] < -0.2 if back_only else True
     for part in fur_parts:
         tris = mock["part_surface"](pieces, side, part)
         axis = fixed_axis or mock["axis_of"](tris)
-        bone = BODY_BONE if back_only else bone_of[part]
-        current.update(kind="fur", bone=bone, axis=axis)
+        bone = BODY_BONE if back_only else None if legs else bone_of[part]
+        current.update(kind="fur", bone=bone, axis=axis, bone_at=None)
+        if legs:
+            q, loose = pieces[side][-1]
+            shell = [(q["verts"][i], place["dominant"](q, i)) for i in {i for t in loose[part] for i in t}]
+            current["bone_at"] = lambda c: min(shell, key=lambda vb: sum((vb[0][k] - c[k]) ** 2 for k in range(3)))[1]
         mock["scatter"](sources["fur"][3], tris, axis, args.density * (1.3 if back_only else 1.0), 1.35, 0.5, rnd,
                         keep=facing)
-    tris = mock["part_surface"](pieces, side, feather_part)
-    zs = [v[2] for t in tris for v in t]
-    top = max(zs)
-    span = top - min(zs)
-    axis = fixed_axis or mock["axis_of"](tris)
-    bone = BODY_BONE if back_only else bone_of[feather_part]
-    # Feathers hang from the top 36% of the part in three layers at different angles and distances,
-    # so they fan out and overlap; their own random stream keeps both arms alike. A fringe of fur
-    # over the top 40% hides where they meet the armor.
-    lay_rnd = Recorder(args.seed + 1)
-    current.update(kind="feather", bone=bone, axis=axis, rnd=lay_rnd)
-    for tilt, lift, size, density in (BODY_LAYERS if back_only else FEATHER_LAYERS):
-        density *= 0.6 if back_only else 1.0
-        mock["scatter"](sources["feather"][3], tris, axis, density, size, lift, lay_rnd, tilt=tilt, spin=0.55,
-                        hang=True, colour=mock["FEATHERS"],
-                        keep=lambda m, n, t=top, w=span: m[2] > t - 0.36 * w and facing(m, n) and (not back_only or n[2] < 0.5))
-    current.update(kind="fur", rnd=rnd)
-    mock["scatter"](sources["fur"][3], tris, axis, args.density * 1.6, 1.5, FRINGE_LIFT, rnd,
-                    keep=lambda m, n, t=top, w=span: m[2] > t - 0.40 * w and facing(m, n))
+    if feather_part is None:
+        tris = None
+    else:
+        tris = mock["part_surface"](pieces, side, feather_part)
+    if tris is not None:
+        zs = [v[2] for t in tris for v in t]
+        top = max(zs)
+        span = top - min(zs)
+        axis = fixed_axis or mock["axis_of"](tris)
+        bone = BODY_BONE if back_only else bone_of[feather_part]
+        # Feathers hang from the top 36% of the part in three layers at different angles and distances,
+        # so they fan out and overlap; their own random stream keeps both arms alike. A fringe of fur
+        # over the top 40% hides where they meet the armor.
+        lay_rnd = Recorder(args.seed + 1)
+        current.update(kind="feather", bone=bone, axis=axis, rnd=lay_rnd)
+        for tilt, lift, size, density in (BODY_LAYERS if back_only else FEATHER_LAYERS):
+            density *= 0.6 if back_only else 1.0
+            mock["scatter"](sources["feather"][3], tris, axis, density, size, lift, lay_rnd, tilt=tilt, spin=0.55,
+                            hang=True, colour=mock["FEATHERS"],
+                            keep=lambda m, n, t=top, w=span: m[2] > t - 0.36 * w and facing(m, n) and (not back_only or n[2] < 0.5))
+        current.update(kind="fur", rnd=rnd)
+        mock["scatter"](sources["fur"][3], tris, axis, args.density * 1.6, 1.5, FRINGE_LIFT, rnd,
+                        keep=lambda m, n, t=top, w=span: m[2] > t - 0.40 * w and facing(m, n))
 
     arm = Nif(os.path.join(meshes, ARM))
     blocks = [bytes(block_of(arm, i)) for i in range(len(arm.blocks))]

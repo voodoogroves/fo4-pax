@@ -3,8 +3,8 @@
 
   python3 -I build/test/build_bearowl.py OUT.esp
 
-Three craftable pieces (chem lab, Utility tab; each uses up the matching X-01 piece): "Bear-Owl Right Arm", "Bear-Owl Left Arm"
-and "Bear-Owl Torso". Their models are PAX\\Armor\\BearOwlRightArm.nif and BearOwlTorso.nif
+Five craftable pieces (chem lab, Utility tab; each uses up the matching X-01 piece): both arms, the torso
+and both legs. Their models are PAX\\Armor\\BearOwl*.nif
 (models/writebearowl.py). The first three test builds (full fur, light fur, plain) are gone; light stayed.
 Game-derived output: keep it out of git.
 """
@@ -23,7 +23,11 @@ VARIANTS = ((0x00154AC4, 0x001681ED, (0x01000903, 0x01000904, 0x01000905, 0x0100
             (0x00154AC8, 0x001681E9, (0x0100090C, 0x0100090D, 0x0100090E, 0x0100090F), "PAXBearOwlTorso",
              "Bear-Owl Torso", r"PAX\Armor\BearOwlTorso.nif", "Bear-Owl", "torso"),
             (0x00154AC3, 0x001681EB, (0x01000910, 0x01000911, 0x01000912, 0x01000913), "PAXBearOwlArmLeft",
-             "Bear-Owl Left Arm", r"PAX\Armor\BearOwlLeftArm.nif", "Bear-Owl", "left arm"))
+             "Bear-Owl Left Arm", r"PAX\Armor\BearOwlLeftArm.nif", "Bear-Owl", "left arm"),
+            (0x00154AC6, 0x001681EC, (0x01000914, 0x01000915, 0x01000916, 0x01000917), "PAXBearOwlLegLeft",
+             "Bear-Owl Left Leg", r"PAX\Armor\BearOwlLeftLeg.nif", "Bear-Owl", "left leg"),
+            (0x00154AC7, 0x001681EE, (0x01000918, 0x01000919, 0x0100091A, 0x0100091B), "PAXBearOwlLegRight",
+             "Bear-Owl Right Leg", r"PAX\Armor\BearOwlRightLeg.nif", "Bear-Owl", "right leg"))
 
 
 def vanilla(kind, wanted):

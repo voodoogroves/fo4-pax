@@ -12,6 +12,8 @@ python3 -I "$REPO/build/test/build_bearowl.py" "$MOD/PAXBearOwlTest.esp"
 EXTRACTED="${PAX_BUILD:-$HOME/Games/pax-build}/extracted"
 python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlRightArm.nif" --piece rarm
 python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlLeftArm.nif" --piece larm
+python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlLeftLeg.nif" --piece lleg
+python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlRightLeg.nif" --piece rleg
 python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlTorso.nif" --piece body
 A="$EXTRACTED/meshes/actors/powerarmor/characterassets/mods"
 cp "$A/pa_x1_rarm_1st.nif" "$MOD/Meshes/PAX/Armor/BearOwlRightArm_1st.nif"     # first person: unchanged
