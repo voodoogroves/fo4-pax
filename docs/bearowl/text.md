@@ -8,31 +8,31 @@ word: Bear-Boar-Bird
 
 ## right arm
 name: Bear-Boar-Bird Right Arm
-description: Locked in, no slot: Rusty Knuckles (bleeding punches) and Hydraulic Bracers (+15 unarmed damage).
+description: Locked in: Rusty Knuckles (bleeding punches) and Hydraulic Bracers (+15 unarmed damage).
 mod name: Rusty Knuckles and Hydraulic Bracers
 mod description: Bleeding punches, and +15 unarmed damage.
 
 ## left arm
 name: Bear-Boar-Bird Left Arm
-description: Locked in, no slot: Hydraulic Bracers (+15 unarmed damage) and Optimized Bracers.
+description: Locked in: Hydraulic Bracers (+15 unarmed damage) and Optimized Bracers.
 mod name: Hydraulic and Optimized Bracers
 mod description: +15 unarmed damage, and the Optimized Bracers bonus.
 
 ## torso
 name: Bear-Boar-Bird Torso
-description: Locked in, no slot: a jetpack (flies on AP) and Core Assembly (+6 AP regeneration).
-mod name: Jetpack and Core Assembly
-mod description: Fly on AP, and +6 AP regeneration.
+description: Locked in: a jetpack (flies on AP) and Kinetic Dynamo (regenerates AP when you take damage).
+mod name: Jetpack and Kinetic Dynamo
+mod description: Fly on AP, and regain AP when you take damage.
 
 ## left leg
 name: Bear-Boar-Bird Left Leg
-description: Locked in, no slot: Explosive Vent (harder landings). Both legs make the biggest.
+description: Locked in: Explosive Vent (harder landings). Both legs make the biggest.
 mod name: Explosive Vent
 mod description: Harder landings. Both legs make the biggest.
 
 ## right leg
 name: Bear-Boar-Bird Right Leg
-description: Locked in, no slot: Explosive Vent (harder landings). Both legs make the biggest.
+description: Locked in: Explosive Vent (harder landings). Both legs make the biggest.
 mod name: Explosive Vent
 mod description: Harder landings. Both legs make the biggest.
 

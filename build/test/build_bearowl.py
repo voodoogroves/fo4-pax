@@ -55,7 +55,7 @@ VARIANTS = ((0x00154AC4, 0x001681ED, (0x02000903, 0x02000904, 0x02000905, 0x0200
 PACK = 0x01000000    # DLCNukaWorld.esm is our second master, so its records read 01xxxxxx
 EXTRA = {"right arm": (0x02000920, (0x1CCE17, 0x203747), PACK | 0x2740D, (0x264D8,)),
          "left arm": (0x02000921, (0x203747, 0x1CFE47), PACK | 0x2740B, (0x264D8,)),
-         "torso": (0x02000922, (0x18357C, 0x1D0320), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
+         "torso": (0x02000922, (0x18357C, 0x1D0332), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
          "left leg": (0x02000923, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
          "right leg": (0x02000924, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
          "helmet": (None, (), PACK | 0x27709, ())}
@@ -173,8 +173,10 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     # with our model mod in place of the vanilla one.
     bundle_id, mods, pack, _ = EXTRA[part]
     included = [own_mod if m == vanilla_mod else m for m in includes(piece, vanilla_mod)]
-    if part in SLOT_MODS:
-        included.append(SLOT_MODS[part])
+    if part in SLOT_MODS:      # the Misc slot is already filled by a null mod (0x77D3A): ours goes in its place
+        if 0x77D3A not in included:
+            raise SystemExit("FAIL: the default combination has no Misc null mod to replace")
+        included = [SLOT_MODS[part] if m == 0x77D3A else m for m in included]
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False

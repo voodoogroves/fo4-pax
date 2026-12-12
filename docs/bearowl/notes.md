@@ -19,13 +19,13 @@ Formerly "Bear-Owl" (renamed 2026-12-12, owner's call; test names, ids and the M
 
 ## Locked bonuses (owner's design, 2026-12-11/12)
 
-Vanilla abilities stacked on one piece, no slot (the Misc keyword is removed on those pieces), paid for with the summed recipes of the real mods, the Pack item, and the highest perk of the set.
+Vanilla abilities stacked on one piece, no slot (our own keyword replaces the Misc one on those pieces, and a label mod sits in the slot, replacing the Misc null mod 0x77D3A), paid for with the summed recipes of the real mods, the Pack item, and the highest perk of the set.
 
 | Piece | Locked in | Pack item (DLCNukaWorld) | Perk gate |
 |---|---|---|---|
 | Right arm | Rusty Knuckles, Hydraulic Bracers | `Heavy_ArmRight` 0x2740D | Blacksmith 3 |
 | Left arm | Hydraulic Bracers, Optimized Bracers | `Heavy_ArmLeft` 0x2740B | Blacksmith 3 |
-| Torso | Jetpack, Core Assembly (+6 AP regen) | `UltraLight_Torso_02` 0x3B8A9 | Science 4, Armorer 4 |
+| Torso | Jetpack, Kinetic Dynamo (AP back when hit) | `UltraLight_Torso_02` 0x3B8A9 | Science 4, Armorer 4 |
 | Left leg | Explosive Vent | `Underarmor_02` 0x27423 | Science 3 |
 | Right leg | Explosive Vent | `Underarmor_04` 0x27425 | Science 3 |
 | Helmet | none (slots stay open) | `Light_Helmet_Mask_02` 0x27709 | none |
