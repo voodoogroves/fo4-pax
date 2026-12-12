@@ -66,7 +66,7 @@ COLLAR_COUNT, COLLAR_SCALE, COLLAR_LIFT = 15, 2.2, 1.8
 BLADE_SCALE, BLADE_X, BLADE_Z = 2.2, 22.0, 6.0
 BLADE_ROWS = (-4.5, 0.0, 4.5)        # across the hand (the bone's Y), one per blade
 FOOT_LIFT = 1.5                 # the foot claws ride this far above where the cones were, clear of the floor
-JET_OUT, JET_IN = 9.0, 6.0               # nozzles: out toward the shoulders, in toward the frame (suit space)
+JET_OUT, JET_IN, JET_DOWN = 7.0, 9.0, 12.0   # nozzles beside the back wheel: out, in against the frame, and down (suit space)
 FOOT_BLADE = (0.9, 1.0, 1.2)      # length, thickness, width scale of a foot claw's blade
 LIMIT = 60000                       # vertices in one shape (the format allows 65535)
 
@@ -458,7 +458,7 @@ def main():
                         where[i] = len(jv)
                         raw = jd["vertices"][i]
                         v_ = jq["verts"][i]                # suit space: moved out and in, then into the chest bone's frame
-                        wp = (v_[0] + side * JET_OUT, v_[1] + JET_IN, v_[2])
+                        wp = (v_[0] + side * JET_OUT, v_[1] + JET_IN, v_[2] - JET_DOWN)
                         p0 = place["to_bone"](bones[BODY_BONE], wp)
                         dj = lambda v, wp=wp, p0=p0: unit(sub(place["to_bone"](
                             bones[BODY_BONE], tuple(wp[k] + v[k] for k in range(3))), p0))
@@ -471,7 +471,7 @@ def main():
                 continue
             side = 1.0 if sum(jq["verts"][i][0] for t in g for i in t) > 0 else -1.0
             ids = sorted({i for t in g for i in t})
-            shift = lambda v_: (v_[0] + side * JET_OUT, v_[1] + JET_IN, v_[2])
+            shift = lambda v_: (v_[0] + side * JET_OUT, v_[1] + JET_IN, v_[2] - JET_DOWN)
             # The open end: vertices on edges used by one triangle (seams split by position), high on the can.
             seen = {}
             for t in g:
