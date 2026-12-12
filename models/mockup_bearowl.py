@@ -140,7 +140,7 @@ def lay(card, at, A, N, size, spin=0.0):
 
 # ---- scattering fur ------------------------------------------------------------------------
 def scatter(cards, tris, axis, density, size, lift, rnd, keep=None, tilt=16.0, colour=FUR, spin=0.4,
-            hang=False):
+            hang=False, heading=(0.0, 0.0, -1.0)):
     """Copies of the fur cards over a surface, long side down; density is cards per 100 square units."""
     areas, normals = [], []
     for a, b, c in tris:
@@ -167,7 +167,7 @@ def scatter(cards, tris, axis, density, size, lift, rnd, keep=None, tilt=16.0, c
             u, v = 1 - u, 1 - v
         pt = add(a, add(mul(sub(b, a), u), mul(sub(c, a), v)))
         N = normals[i]
-        down = sub((0.0, 0.0, -1.0), mul(N, N[2] * -1.0))      # gravity along the surface
+        down = sub(heading, mul(N, dot(N, heading)))             # which way is down (or back) along the surface
         if dot(down, down) < 0.05:                              # facing up or down: any direction
             down = (math.cos(rnd.uniform(0, 6.3)), math.sin(rnd.uniform(0, 6.3)), 0.0)
         A = norm(down)
@@ -204,19 +204,21 @@ def fur_cover(pieces, cards, rnd, density=70.0, size=1.35):
     return out
 
 
-def claws(pieces, side, rnd, count=4, length=8.0, radius=1.3):
+def claws(pieces, side, rnd, count=4, length=8.0, radius=1.3, inset=0.0):
     """Claws along the front of a foot (the blue foot block, part 1 of the leg): cones pointing
     forward and down, set on the foot's front edge."""
     foot = part_surface(pieces, side, 1)
     vs = [v for t in foot for v in t]
     lo, hi = min(v[0] for v in vs), max(v[0] for v in vs)
+    lo, hi = lo + inset * (hi - lo), hi - inset * (hi - lo)     # inset pulls the outer claws in off the tapered edge
     out = []
     for n in range(count):
         x = lo + (hi - lo) * (n + 0.5) / count
         near = [v for v in vs if abs(v[0] - x) < (hi - lo) / count / 2 and v[2] < 12]
-        if not near:
-            continue
+        if not near:                                   # none in the window: the nearest few
+            near = sorted((v for v in vs if v[2] < 12), key=lambda v: abs(v[0] - x))[:6]
         tip = max(near, key=lambda v: v[1])
+        tip = (x, tip[1], tip[2])                       # spread evenly even where the foot's vertices are few
         base = add(tip, (0.0, -1.0, 0.3))
         axis = norm((0.0, 1.0, -0.45))
         u = norm(cross(axis, (1.0, 0.0, 0.0)))
@@ -279,7 +281,7 @@ def bird_mask(at, scale, spin=0.0):
     return out
 
 
-MASK_AT = ((-1.2, 10.5, 136.0), 2.3)      # where the bird mask sits on the helmet, and its scale
+MASK_AT = ((-1.2, 10.5, 141.5), 2.6)      # where the bird mask sits on the helmet, and its scale
 
 
 def chop_helmet(pieces, mask):

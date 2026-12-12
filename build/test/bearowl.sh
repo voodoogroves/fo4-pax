@@ -15,6 +15,7 @@ python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/Be
 python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlLeftLeg.nif" --piece lleg
 python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlRightLeg.nif" --piece rleg
 python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlTorso.nif" --piece body
+python3 -I "$REPO/models/writebearowl.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/BearOwlHelmet.nif" --piece helmet
 A="$EXTRACTED/meshes/actors/powerarmor/characterassets/mods"
 cp "$A/pa_x1_rarm_1st.nif" "$MOD/Meshes/PAX/Armor/BearOwlRightArm_1st.nif"     # first person: unchanged
 cp "$A/pa_x1_larm_1st.nif" "$MOD/Meshes/PAX/Armor/BearOwlLeftArm_1st.nif"

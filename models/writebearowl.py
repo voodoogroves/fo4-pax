@@ -13,6 +13,7 @@ textures and alpha test copied from the source shape. All cards sharing a bone a
 The output is derived from game files: keep it out of every repo.
 """
 import argparse
+import math
 import os
 import random
 import runpy
@@ -42,7 +43,9 @@ PIECES = {   # model, the mockup's piece name, bone for each part, parts that ge
     # The legs: fur on the red shell (part 0), each card on the bone of the nearest shell vertex, so
     # the thigh and calf fur bend with the knee. No feathers; the feet get claws later.
     "lleg": ("actors/powerarmor/characterassets/mods/pa_x1_lleg.nif", "lleg", None, (0,), None, None),
-    "rleg": ("actors/powerarmor/characterassets/mods/pa_x1_rleg.nif", "rleg", None, (0,), None, None)}
+    "rleg": ("actors/powerarmor/characterassets/mods/pa_x1_rleg.nif", "rleg", None, (0,), None, None),
+    # The helmet: the Pack bird mask (and its feather crest) set on the face, wholly on the head bone.
+    "helmet": ("actors/powerarmor/characterassets/mods/pa_x1_helmet.nif", "helmet", None, (), None, None)}
 BODY_BONE = "Tank_Armor"
 FRINGE_LIFT = 1.9               # how far the feathers and the fur over their tops stand off the armor
 # tilt (degrees off the armor), lift, size, density for each layer of feathers, innermost first
@@ -50,6 +53,9 @@ FEATHER_LAYERS = ((3.0, 1.3, 2.0, 24.0), (14.0, 1.9, 1.9, 20.0), (27.0, 2.5, 1.7
 # The back hangs its feathers closer to the plate: gentler angles, and none from surfaces that face up
 # (those have no "down along the surface", so their feathers point straight out).
 BODY_LAYERS = ((2.0, 1.3, 2.0, 24.0), (7.0, 1.7, 1.9, 20.0), (12.0, 2.1, 1.7, 16.0))
+# Feathers laid back over the helmet's crown (heading: backward and a little down), in three layers.
+HEAD_LAYERS = ((3.0, 1.3, 2.0, 7.0), (10.0, 1.9, 1.9, 6.0), (18.0, 2.5, 1.7, 5.0))
+MASK_TILT = 14.0                    # degrees the mask's top leans back
 LIMIT = 60000                       # vertices in one shape (the format allows 65535)
 
 
@@ -159,6 +165,17 @@ def main():
         mock["scatter"](sources["fur"][3], tris, axis, args.density * 1.6, 1.5, FRINGE_LIFT, rnd,
                         keep=lambda m, n, t=top, w=span: m[2] > t - 0.40 * w and facing(m, n))
 
+    if args.piece == "helmet":
+        q = pieces["helmet"][-1][0]
+        tris = [tuple(q["verts"][i] for i in t) for t in q["tris"]]
+        axis = ((0.0, 0.0, 130.0), (0.0, 0.0, 150.0))
+        lay_rnd = Recorder(args.seed + 1)
+        current.update(kind="feather", bone="HEAD", axis=axis, rnd=lay_rnd)
+        for tilt, lift, size, density in HEAD_LAYERS:
+            mock["scatter"](sources["feather"][3], tris, axis, density, size, lift, lay_rnd, tilt=tilt, spin=0.55,
+                            hang=True, colour=mock["FEATHERS"], heading=(0.0, -1.0, -0.35),
+                            keep=lambda m, n: m[2] > 139.0 and n[2] > 0.15 and m[1] < 6.0)
+
     arm = Nif(os.path.join(meshes, ARM))
     blocks = [bytes(block_of(arm, i)) for i in range(len(arm.blocks))]
     names = [b[0] for b in arm.blocks]
@@ -261,9 +278,10 @@ def main():
         glob = mock["scatter"].__globals__
         hook = glob["object_of"]
         glob["object_of"] = lambda colour, verts, tris: got.append((verts, tris))
-        mock["claws"](pieces, side, random.Random(args.seed + 2))
+        mock["claws"](pieces, side, random.Random(args.seed + 2), inset=0.1)
         glob["object_of"] = hook
-        # The outermost claw hangs off the side of the foot (owner, 2026-12-11): keep the other three.
+        # The mockup lays four; the outermost hangs off the side of the foot (owner, 2026-12-11), so keep the three
+        # that sit on it (spread evenly, which is why the middle ones no longer pile up).
         got.remove(max(got, key=lambda g: abs(mock["mean"](g[0])[0])))
         foot = ("L" if side == "lleg" else "R") + "Leg_Foot"
         vanilla_name = arm.av_object(next(i for i, n in enumerate(names) if n.endswith("TriShape")))[0]
@@ -282,6 +300,28 @@ def main():
             cv += [((p[0] + mid[0] - 14, p[1] + mid[1], p[2] + mid[2]), *rest) for p, *rest in faces]
             ct += [tuple(base + i for i in t) for t in faced]
         add("CLAWS", foot, cv, ct, arm, leg_data["shader"], -1)
+
+    if args.piece == "helmet":
+        mask_nif = Nif(PACK + "dlc04_zoogang_mask02_m.nif")
+        mq = next(iter(mask_nif.shapes()))
+        mdata = shape_data(mask_nif, mq["name"])
+        alpha_at = next(i for i, b in enumerate(mask_nif.blocks) if b[0] == "NiAlphaProperty")
+        base = [mq["verts"][i] for t in loose_parts(mq)[0] for i in t]
+        centre = mock["mean"](base)
+        at_, scale = mock["MASK_AT"]
+        head = "HEAD"
+        ca, sa = math.cos(math.radians(MASK_TILT)), math.sin(math.radians(MASK_TILT))
+        lean = lambda v: (v[0], v[1] * ca - v[2] * sa, v[1] * sa + v[2] * ca)       # the top leans back
+        vs = []
+        for i, raw in enumerate(mdata["vertices"]):
+            world = lean(tuple(scale * (mq["verts"][i][k] - centre[k]) for k in range(3)))
+            world = tuple(at_[k] + world[k] for k in range(3))
+            p0 = place["to_bone"](bones[head], world)
+            d = lambda v: unit(sub(place["to_bone"](bones[head], tuple(world[k] + lean(v)[k] for k in range(3))), p0))
+            val = lambda b: tuple(x / 127.5 - 1 for x in b)
+            bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
+            vs.append((p0, raw[8:12], d(val(raw[12:15])), d(val(raw[16:19])), d(bit)))
+        add("MASK", head, vs, [tuple(t) for t in mq["tris"]], mask_nif, mdata["shader"], alpha_at)
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
