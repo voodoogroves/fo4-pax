@@ -82,9 +82,9 @@ CLONES = {0x01000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action P
 # hard-to-find extra per piece: torso coolant caps, helmet nuclear material, arms connecting rods, legs hubcaps. Perks: the craft screen
 # lists only two, so the mod's Science perk and Armorer 1 (Lining C asks Science 1 and Armorer 1).
 COOLANT_CAP, CONNECTING_ROD, HUBCAP, NUCLEAR = 0x000E1FF0, 0x000E1FF7, 0x0007E941, 0x0001FAB3
-EXTRAS = {"PAXCherryBombTorso": ((COOLANT_CAP, 4),), "PAXCherryBombHelmet": ((NUCLEAR, 6),),
-          "PAXCherryBombArmLeft": ((CONNECTING_ROD, 4),), "PAXCherryBombArmRight": ((CONNECTING_ROD, 4),),
-          "PAXCherryBombLegLeft": ((HUBCAP, 2),), "PAXCherryBombLegRight": ((HUBCAP, 2),)}
+EXTRAS = {"PAXCherryBombTorso": ((COOLANT_CAP, 2),), "PAXCherryBombHelmet": ((NUCLEAR, 3),),
+          "PAXCherryBombArmLeft": ((CONNECTING_ROD, 2),), "PAXCherryBombArmRight": ((CONNECTING_ROD, 2),),
+          "PAXCherryBombLegLeft": ((HUBCAP, 1),), "PAXCherryBombLegRight": ((HUBCAP, 1),)}
 ARMORER_1 = 0x0004B254
 LINING_OF = {0x179D35: 0, 0x179D3E: 0, 0x179D38: 0, 0x179D3B: 0}
 
