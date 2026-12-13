@@ -33,7 +33,9 @@ ARMS = {"larm": ("actors/powerarmor/characterassets/mods/pa_t51_larm.nif", "LArm
         "rarm": ("actors/powerarmor/characterassets/mods/pa_t51_rarm.nif", "RArm_ForeArm1")}
 LEGS = {"lleg": ("actors/powerarmor/characterassets/mods/pa_t51_lleg.nif", "LLeg_Foot", -1),
         "rleg": ("actors/powerarmor/characterassets/mods/pa_t51_rleg.nif", "RLeg_Foot", 1)}
-MARKERS = True                                  # the leg running lights (played, no crash, 2026-12-13)
+MARKERS = True                                  # the leg running lights (played, 2026-12-13)
+PAULDRON = {"larm": "L_Pauldron", "rarm": "R_Pauldron"}
+WHITE = (1.0, 0.96, 0.85)
 MARKER_BONES = {-1: "LLeg_Calf", 1: "RLeg_Calf"}
 CAR = "vehicles/automotive/sportscar01.nif"
 KEEP = (1, 2, 3, 4)               # the red housing, the blue tube, the arm, the nub (the mockup's numbering)
@@ -120,7 +122,8 @@ def fin_shape(meshes, bones, piece):
 
 
 
-def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-20.0, z=91.4, sides=(-1, 1)):
+def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-20.0, z=91.4, sides=(-1, 1),
+                 cols=((0.0, -1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0))):
     """The two waist brake lights, one on each of the torso's lower plate bolts: the car's tail light (parts 17, 18) cut
     into a chrome collar and a dome flattened to `flat` of its depth, the dome facing back. Returns (collars, domes),
     each (vertices, triangles, source nif, shader block)."""
@@ -128,7 +131,6 @@ def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-
     mock["car_parts"].__globals__["CAR"] = mock["CAR"]
     car = mock["car_parts"]()
     nif = Nif(mock["CAR"])
-    cols = ((0.0, -1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0))      # car X (the dome) to the suit's back, car Y to the right
     val = lambda b_: tuple(q / 127.5 - 1 for q in b_)
     out = {"collar": ([], []), "dome": ([], [])}
     shader_at = None
@@ -212,6 +214,7 @@ def main():
         label, verts, tris, source, shader_at = "HEEL LIGHT", [], [], None, None
     else:
         model, bone = ARMS[args.piece]
+        side = -1 if args.piece == "larm" else 1
         label = "FINS"
         verts, tris, source, shader_at = fin_shape(meshes, bones, args.piece)
     if len(verts) > 65535:
@@ -289,8 +292,16 @@ def main():
             marker_node = next(i for i in range(kept) if names[i] in NODES and body.av_object(i)[0] == MARKER_BONES[side])
             node = marker_node
             add_lit("PAXMarker:0", pod[0], pod[1], collars[2], collars[3])
-            hat["glow_shader"].__globals__["GLOW"] = (1.0, 0.96, 0.85)
+            hat["glow_shader"].__globals__["GLOW"] = WHITE
             add_glow("PAXMarkerLens:0", lens_[0], lens_[1])
+    if args.piece in ARMS:                  # the white running light on the front of the shoulder hinge bolt
+        pauldron = PAULDRON[args.piece]
+        node = next(i for i in range(kept) if names[i] in NODES and body.av_object(i)[0] == pauldron)
+        front = ((0.0, 1.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 0.0, 1.0))      # car X (the dome) to the front
+        collars, domes = brake_shapes(meshes, bones, pauldron, size=0.60, x=side * 18.15, y=6.6, z=123.9, sides=(side,), cols=front)
+        add_lit("PAXShoulder:0", collars[0], collars[1], collars[2], collars[3])
+        hat["glow_shader"].__globals__["GLOW"] = WHITE
+        add_glow("PAXShoulderLens:0", domes[0], domes[1])
     if args.piece == "body":
         collars, domes = brake_shapes(meshes, bones)
         add_lit("PAXBrake:0", collars[0], collars[1], collars[2], collars[3])
