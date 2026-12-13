@@ -87,6 +87,7 @@ def includes(armo, model_mod):
 # player may swap or remove; and the ones kept hidden on the piece's own enchantment, which cannot come off.
 SLOT = {"right arm": 0x203747, "left arm": 0x203747, "torso": 0x1D0332, "left leg": 0x1D0271, "right leg": 0x1D0271}
 HIDDEN = {"right arm": (0x1CCE17,), "left arm": (0x1CFE47,), "torso": (0x18357C,)}
+MISC_SLOT = next(f for _, f, r in esp.records(str(GAME), {"KYWD"}) if esp.edid(r) == "ma_PA_Misc")
 NEXT = [0x02000930]         # the next free id for our effects that set the hidden mods' actor values
 
 
@@ -159,7 +160,12 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
     for tag, data in vanilla("ARMO", piece):
-        if tag == "FULL" and not named and part in HIDDEN:
+        if tag == "KSIZ" and part in SLOT:
+            continue                                  # rewritten with the keywords, just below
+        if tag == "KWDA" and part in SLOT:            # no Misc slot: the mod in it cannot be swapped or removed
+            keys = [k for (k,) in struct.iter_unpack("<I", data) if k != MISC_SLOT]
+            body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
+        elif tag == "FULL" and not named and part in HIDDEN:
             named = True
             body += [text("FULL", name), u32("EITM", bundle_id)]
         elif tag == "DESC":     # the vanilla one is a string-table number, which reads as junk in our plugin
