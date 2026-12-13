@@ -19,6 +19,7 @@ claw = runpy.run_path(os.path.join(HERE, "writeclaw.py"))
 leg = runpy.run_path(os.path.join(HERE, "writeleg.py"))
 shield = runpy.run_path(os.path.join(HERE, "writeshield.py"))
 mock = runpy.run_path(os.path.join(HERE, "mockup_cherrybomb.py"))
+hat = runpy.run_path(os.path.join(HERE, "writehat.py"))
 Nif, NODES, ints, block_of, sphere = (claw[n] for n in ("Nif", "NODES", "ints", "block_of", "sphere"))
 shape_data, SKINNED_FLAG, ROOT_MATERIAL, NODE_HEAD = (
     claw["shape_data"], claw["SKINNED_FLAG"], claw["ROOT_MATERIAL"], claw["NODE_HEAD"])
@@ -113,6 +114,56 @@ def fin_shape(meshes, bones, piece):
     return verts, tris, nif, data["shader"]
 
 
+
+def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-20.0, z=91.4):
+    """The two waist brake lights, one on each of the torso's lower plate bolts: the car's tail light (parts 17, 18) cut
+    into a chrome collar and a dome flattened to `flat` of its depth, the dome facing back. Returns (collars, domes),
+    each (vertices, triangles, source nif, shader block)."""
+    mock["CAR"] = os.path.join(meshes, CAR)
+    mock["car_parts"].__globals__["CAR"] = mock["CAR"]
+    car = mock["car_parts"]()
+    nif = Nif(mock["CAR"])
+    cols = ((0.0, -1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0))      # car X (the dome) to the suit's back, car Y to the right
+    val = lambda b_: tuple(q / 127.5 - 1 for q in b_)
+    out = {"collar": ([], []), "dome": ([], [])}
+    shader_at = None
+    for side, n in ((-1, 17), (1, 18)):
+        shape, ptris = car[n]
+        name = next(q["name"] for q in nif.shapes() if len(q["verts"]) == len(shape["verts"])
+                    and q["verts"][ptris[0][0]] == shape["verts"][ptris[0][0]])
+        data = shape_data(nif, name)
+        shader_at = data["shader"]
+        ids = {i for t in ptris for i in t}
+        xs = [shape["verts"][i][0] for i in ids]
+        collar_x = min(xs) + 1.5 if max(xs) > min(xs) + 2 else min(xs)
+        cy = sum(shape["verts"][i][1] for i in ids) / len(ids)
+        cz = sum(shape["verts"][i][2] for i in ids) / len(ids)
+        base = (min(xs), cy, cz)
+        at = (side * x, y, z)
+        for kind in ("collar", "dome"):
+            tris_ = [t for t in ptris if (max(shape["verts"][i][0] for i in t) <= collar_x) == (kind == "collar")]
+            where = {}
+            hv, ht = out[kind]
+            for t in tris_:
+                for i in t:
+                    if i in where:
+                        continue
+                    where[i] = len(hv)
+                    raw = data["vertices"][i]
+                    r_ = list(shape["verts"][i])
+                    if r_[0] > collar_x:
+                        r_[0] = collar_x + (r_[0] - collar_x) * flat
+                    k = (size, size, size)
+                    v = tuple(at[a] + sum((r_[q] - base[q]) * k[q] * cols[q][a] for q in range(3)) for a in range(3))
+                    p0 = place["to_bone"](bones[bone], v)
+                    dj = lambda d, v=v, p0=p0: unit(sub(place["to_bone"](bones[bone], tuple(v[a] + d[a] for a in range(3))), p0))
+                    dirn = lambda d: tuple(sum(d[q] * cols[q][a] for q in range(3)) for a in range(3))
+                    bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
+                    hv.append((p0, raw[8:12], dj(dirn(val(raw[12:15]))), dj(dirn(val(raw[16:19]))), bit))
+            ht += [tuple(where[i] for i in t) for t in tris_]
+    return (out["collar"][0], out["collar"][1], nif, shader_at), (out["dome"][0], out["dome"][1], nif, shader_at)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("meshes")
@@ -147,38 +198,67 @@ def main():
             strings.append(s)
         return strings.index(s)
 
-    shader = block_of(source, shader_at)
-    textures = struct.unpack_from("<i", shader, 40)[0]
-    if (textures >= 0 and source.blocks[textures][0] != "BSShaderTextureSet") or \
-            struct.unpack_from("<Ii", shader, 8) != (0, -1):
-        raise SystemExit("unexpected shader layout")
-    shader = bytearray(shader)
-    expected = []
-    for at_ in (4, ROOT_MATERIAL):
-        old = struct.unpack_from("<i", shader, at_)[0]
-        text = source.string(old) if old >= 0 else None
-        struct.pack_into("<i", shader, at_, -1 if text is None else string(text))
-        expected.append(text)
-    struct.pack_into("<I", shader, 16, struct.unpack_from("<I", shader, 16)[0] | SKINNED_FLAG)
-    first = len(blocks)
-    struct.pack_into("<i", shader, 40, first + 4 if textures >= 0 else -1)
-    centre = sphere([v[0] for v in verts])
-    new = [("BSTriShape", shape_block(string("PAXCherryBomb:0"), shape_flags, verts, tris, first + 1, first + 3, -1)),
-           ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
-           ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
-           ("BSLightingShaderProperty", bytes(shader))]
-    if textures >= 0:
-        new.append(("BSShaderTextureSet", bytes(block_of(source, textures))))
-    for kind, b in new:
-        names.append(kind)
-        blocks.append(b)
+    first_new = len(blocks)
+    added = []
+
+    def add_lit(tag, verts_, tris_, src, at_, material=None, alpha_at=None):
+        shader = bytearray(block_of(src, at_))
+        textures = struct.unpack_from("<i", shader, 40)[0]
+        if (textures >= 0 and src.blocks[textures][0] != "BSShaderTextureSet") or \
+                struct.unpack_from("<Ii", shader, 8) != (0, -1):
+            raise SystemExit("unexpected shader layout")
+        for at2 in (4, ROOT_MATERIAL):
+            old = struct.unpack_from("<i", shader, at2)[0]
+            text = src.string(old) if old >= 0 else None
+            if material and at2 == ROOT_MATERIAL:
+                text = material
+            struct.pack_into("<i", shader, at2, -1 if text is None else string(text))
+        struct.pack_into("<I", shader, 16, struct.unpack_from("<I", shader, 16)[0] | SKINNED_FLAG)
+        first = len(blocks)
+        struct.pack_into("<i", shader, 40, first + 4 if textures >= 0 else -1)
+        centre = sphere([v[0] for v in verts_])
+        new = [("BSTriShape", shape_block(string(tag), shape_flags, verts_, tris_, first + 1, first + 3,
+                                          first + 5 if alpha_at is not None else -1)),
+               ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
+               ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
+               ("BSLightingShaderProperty", bytes(shader))]
+        if textures >= 0:
+            new.append(("BSShaderTextureSet", bytes(block_of(src, textures))))
+        if alpha_at is not None:
+            new.append(("NiAlphaProperty", bytes(block_of(src, alpha_at))))
+        for kind, b_ in new:
+            names.append(kind)
+            blocks.append(b_)
+        added.append(first)
+
+    def add_glow(tag, verts_, tris_):
+        """A solid unlit red, the shader the training hat's bulb uses (played: glows with a halo)."""
+        eff = bytearray(hat["glow_shader"](string("")))
+        f1, f2 = struct.unpack_from("<2I", eff, 12)
+        struct.pack_into("<2I", eff, 12, f1 | SKINNED_FLAG, f2 & ~hat["VERTEX_COLOURS"])
+        first = len(blocks)
+        centre = sphere([v[0] for v in verts_])
+        new = [("BSTriShape", shape_block(string(tag), shape_flags, verts_, tris_, first + 1, first + 3, -1)),
+               ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
+               ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
+               ("BSEffectShaderProperty", bytes(eff))]
+        for kind, b_ in new:
+            names.append(kind)
+            blocks.append(b_)
+        added.append(first)
+
+    add_lit("PAXCherryBomb:0", verts, tris, source, shader_at)
+    if args.piece == "body":
+        collars, domes = brake_shapes(meshes, bones)
+        add_lit("PAXBrake:0", collars[0], collars[1], collars[2], collars[3])
+        add_glow("PAXBrakeLens:0", domes[0], domes[1])
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
     count = struct.unpack_from("<I", root, at)[0]
     if len(root) != at + 4 + 4 * count:
         raise SystemExit("the root node is not laid out as expected")
-    children = struct.unpack_from("<%di" % count, root, at + 4) + (first,)
+    children = struct.unpack_from("<%di" % count, root, at + 4) + tuple(added)
     blocks[0] = root[:at] + struct.pack("<I", len(children)) + ints(*children)
 
     (before, after), _ = header_parts(body.d)
@@ -206,7 +286,7 @@ def main():
             raise SystemExit("FAIL: vanilla block %d changed" % i)
     originals = place["posed"](os.path.join(meshes, model), bones)
     shapes = place["posed"](args.out, bones)
-    if len(shapes) != len(originals) + 1 or shapes[-1]["bones"] != [bone] or len(shapes[-1]["tris"]) != len(tris):
+    if shapes[-len(added)]["bones"] != [bone] or len(shapes) != len(originals) + len(added):
         raise SystemExit("FAIL: the added shape does not read back")
     print("%s on %s: %d vertices, %d triangles; wrote %s, %d bytes; reads back" % (
         label, bone, len(verts), len(tris), args.out, len(out)))
