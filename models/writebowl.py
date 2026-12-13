@@ -14,6 +14,7 @@ bone's frame. The vanilla blocks stay byte for byte, except the triangle lists. 
 output out of every repo.
 """
 import argparse
+import math
 import os
 import runpy
 import struct
@@ -61,7 +62,7 @@ def save(body, blocks, names, strings, path):
     return bytes(out)
 
 
-def two_lamps(meshes, bones, quat, side, spot, path):
+def two_lamps(meshes, bones, quat, side, spot, path, turn=0.0):
     """The vanilla headlamp model with a second lamp: one each side (+-side along suit X) of the connect point.
     The light itself is the model's AddOnNode, so each lamp carries its own."""
     lamp = Nif(os.path.join(meshes, "actors/powerarmor/characterassets/mods/pa_t51_headlamp.nif"))
@@ -86,6 +87,9 @@ def two_lamps(meshes, bones, quat, side, spot, path):
         return bytes(b)
     minus = tuple(-c for c in local)
     helper2 = bytearray(moved_by(blocks[3], minus))
+    if turn:                                                      # test: aim the second light another way
+        c, n = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        struct.pack_into("<9f", helper2, 28, c, -n, 0, n, c, 0, 0, 0, 1)
     struct.pack_into("<I", helper2, len(helper2) - 4, 9)                       # its child: the second value node
     blocks[3], blocks[5] = moved_by(blocks[3], local), moved_by(blocks[5], local)
     blocks += [bytes(helper2), blocks[4], moved_by(blocks[5], minus)]
@@ -163,6 +167,7 @@ def main():
     ap.add_argument("--dz", type=float, default=0.0)
     ap.add_argument("--dy", type=float, default=0.0)
     ap.add_argument("--lamp", default="13,8,133")      # the right headlamp, in suit coordinates (x is mirrored)
+    ap.add_argument("--turn", type=float, default=0.0, help="test: turn the second lamp's light this many degrees")
     ap.add_argument("--lamps", help="also write the two-lamp model here (needs the vanilla lamp model beside the meshes)")
     args = ap.parse_args()
     global BONE
@@ -288,7 +293,7 @@ def main():
         add("PAXBowlCowl:2", verts, tris, shader_at, alpha_at, suit)
 
     if args.lamps:
-        two_lamps(meshes, bones, quat, lamp[0], spot, args.lamps)
+        two_lamps(meshes, bones, quat, lamp[0], spot, args.lamps, args.turn)
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
     count = struct.unpack_from("<I", root, at)[0]
