@@ -5,10 +5,10 @@ Branch `feature/cherrybomb`. Nothing here is in the main PAX plugin yet.
 ## Theme and agreed plan
 
 Speed, like the Cherry Bomb car: cherry red and chrome on the T-51. Order: lights, paint, mechanics, housekeeping.
-- **Mechanics (not built):** a worn enchantment per piece with vanilla-style mods: legs Overdrive Servos, arms Kinetic Servos, torso Kinetic Dynamo, helmet Optimized Servos. No Pain Train. Paint is our own cherry red and fixed (see below); the "atom cats paint benefit" is unchecked.
+- **Mechanics (not built):** a worn enchantment per piece with vanilla-style mods: legs Overdrive Servos, arms Kinetic Servos, torso Kinetic Dynamo, helmet Optimized Servos. No Pain Train. Paint is our own cherry red and the appearance is fixed (see below); the "atom cats paint benefit" is unchecked.
 - **Lights:** waist and heel brake lights built and played (2026-12-12, "looks good"); leg running lights built and played ("good", 2026-12-13); shoulder hinge lights built and played ("I think that did it", 2026-12-13); still to build: helmet lamp pair (last; study the X-01 headlamp: AddOnNode + connect point + fx mesh).
 - **Brake light recipe:** car part 17/18 (the small tail-light dome, not 27/28, which is the exhaust bell) split at its collar (chrome, car shader) and a dome squashed to 55% depth, scaled 0.30 (about 3.6 across). The dome uses the training hat's unlit red effect shader (`glow_shader` in `writehat.py`): glows, shows at night. Failed routes: the X-01 headlamp fx shader recoloured (no red), a vanilla red bulb .bgsm (dark red). Waist: x 4.5, y -20.0, z 91.4 on `Tank_Armor`, over the plate bolts. Heels: x 18.4, y -17.6, z 13.5 on `LLeg_Foot`/`RLeg_Foot`, two new leg pieces (ids 0C-13).
-- **The paint is fixed (owner, 2026-12-13), as on the Super T45: whatever paint a player applies, the Cherry Bomb stays cherry red.** Build the red as our own material named in the model (not a vanilla paint's swap target), and test in game that a vanilla paint does not change it. This replaces the "fallback vanilla Atom Cats" idea.
+- **The appearance is fixed (owner, 2026-12-13), as on the Super T45: whatever paint a player applies, the Cherry Bomb stays cherry red.** Build the red as our own material named in the model (not a vanilla paint's swap target), and test in game that a vanilla paint does not change it. This replaces the "fallback vanilla Atom Cats" idea.
 - **Pipeline:** mockup, then stand-in piece, then own model, one object per round, the owner judges in game.
 
 ## What is built and installed (test mod `PAX CherryBomb Test`)
