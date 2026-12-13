@@ -21,6 +21,7 @@ leg = runpy.run_path(os.path.join(HERE, "writeleg.py"))
 shield = runpy.run_path(os.path.join(HERE, "writeshield.py"))
 mock = runpy.run_path(os.path.join(HERE, "mockup_cherrybomb.py"))
 hat = runpy.run_path(os.path.join(HERE, "writehat.py"))
+cherry = runpy.run_path(os.path.join(HERE, "makecherry.py"))
 Nif, NODES, ints, block_of, sphere = (claw[n] for n in ("Nif", "NODES", "ints", "block_of", "sphere"))
 shape_data, SKINNED_FLAG, ROOT_MATERIAL, NODE_HEAD = (
     claw["shape_data"], claw["SKINNED_FLAG"], claw["ROOT_MATERIAL"], claw["NODE_HEAD"])
@@ -39,10 +40,12 @@ WHITE = (1.0, 0.96, 0.85)
 MARKER_BONES = {-1: "LLeg_Calf", 1: "RLeg_Calf"}
 CAR = "vehicles/automotive/sportscar01.nif"
 KEEP = (1, 2)                     # the red housing, the blue tube (the mockup's numbering); the connector arm (3) and hex cap (4) showed behind the helmet
+TUBE_MATERIAL = "materials\\PAX\\CherryChromeLauncher.bgsm"      # from makechrome.py: the car's chrome with the sentry launcher's own detail
 
 
-def launcher_shape(meshes, bones):
-    """The sentry launchers as one shape in the Tank_Armor bone's frame: (vertices, triangles, source nif, its shader block)."""
+def launcher_shape(meshes, bones, keep=KEEP, chrome=False):
+    """The sentry launcher parts `keep` as one shape in the Tank_Armor bone's frame: (vertices, triangles, source nif, its shader block).
+    With `chrome` the parts get the car's chrome shader (the caller names the material); the UVs stay the sentry's, so its detail shows."""
     mock["shoulder_launchers"].__globals__["LAUNCHER"] = os.path.join(meshes, LAUNCHER)
     frames = []
     mock["shoulder_launchers"](frames=frames)
@@ -58,7 +61,7 @@ def launcher_shape(meshes, bones):
         bx, by, bz = f["b"]
         s, at, base = f["s"], f["at"], f["base"]
         move = lambda d: tuple(d[0] * bx[a] + d[1] * by[a] + d[2] * bz[a] for a in range(3))
-        for n in KEEP:
+        for n in keep:
             shape, ptris = f["parts"][n]
             for t in ptris:
                 for i in t:
@@ -75,6 +78,10 @@ def launcher_shape(meshes, bones):
                     bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
                     verts.append((p0, raw[8:12], dj(val(raw[12:15])), dj(val(raw[16:19])), bit))
             tris += [tuple(where[(word, i)] for i in t) for t in ptris]
+    if chrome:
+        mock["CAR"] = os.path.join(meshes, CAR)
+        car = Nif(mock["CAR"])
+        source, shader_at = car, shape_data(car, "SportsCar01:2")["shader"]       # the chassis material, chrome in game on the fins
     return verts, tris, source, shader_at
 
 
@@ -173,7 +180,7 @@ def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-
     return (out["collar"][0], out["collar"][1], nif, shader_at), (out["dome"][0], out["dome"][1], nif, shader_at)
 
 
-def marker_shapes(bones, bone, side, uv, outer=23.4, y=3.0, z=51.0, lean=12.0):
+def marker_shapes(bones, bone, side, uv, outer=22.5, y=3.0, z=51.0, lean=12.0):
     """The leg's fender marker, a look-alike of the Cherry Bomb's (a chrome oval pod with a white lens underneath, which
     is part of the car body and can't be lifted), on the outside of the leg below the knee, turned square to the leg
     bone (it leans forward at the top by `lean` degrees). Returns (pod, lens), each (vertices, triangles)."""
@@ -208,7 +215,8 @@ def main():
     mock["PA"] = pa + "/"
     if args.piece == "body":
         model, bone, label = BODY, BODY_BONE, "LAUNCHERS"
-        verts, tris, source, shader_at = launcher_shape(meshes, bones)
+        verts, tris, source, shader_at = launcher_shape(meshes, bones, keep=(1,))
+        tube = launcher_shape(meshes, bones, keep=(2,), chrome=True)
     elif args.piece in LEGS:
         model, bone, side = LEGS[args.piece]
         label, verts, tris, source, shader_at = "HEEL LIGHT", [], [], None, None
@@ -222,7 +230,7 @@ def main():
     body = Nif(os.path.join(meshes, model))
     blocks = [bytes(block_of(body, i)) for i in range(len(body.blocks))]
     names = [b[0] for b in body.blocks]
-    strings = list(body.strings)
+    strings = cherry["swap"](body.strings)   # the car's red
     kept = len(blocks)
     shape_flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
     node = next(i for i in range(kept) if names[i] in NODES and body.av_object(i)[0] == bone)
@@ -244,7 +252,7 @@ def main():
         for at2 in (4, ROOT_MATERIAL):
             old = struct.unpack_from("<i", shader, at2)[0]
             text = src.string(old) if old >= 0 else None
-            if material and at2 == ROOT_MATERIAL:
+            if material:                                 # both references name the material file
                 text = material
             struct.pack_into("<i", shader, at2, -1 if text is None else string(text))
         struct.pack_into("<I", shader, 16, struct.unpack_from("<I", shader, 16)[0] | SKINNED_FLAG)
@@ -283,6 +291,8 @@ def main():
 
     if verts:
         add_lit("PAXCherryBomb:0", verts, tris, source, shader_at)
+    if args.piece == "body":
+        add_lit("PAXLauncherTube:0", *tube, material=TUBE_MATERIAL)
     if args.piece in LEGS:
         collars, domes = brake_shapes(meshes, bones, bone, x=side * 18.4, y=-17.6, z=13.5, sides=(side,))
         add_lit("PAXHeel:0", collars[0], collars[1], collars[2], collars[3])
