@@ -52,6 +52,13 @@ LOCKED = {"PAXCherryBombLegLeft": (0x0100091A, 0x1D024E),         # Overdrive Se
           "PAXCherryBombTorso": (0x0100091E, 0x1D0331),           # Kinetic Dynamo
           "PAXCherryBombHelmet": (0x0100091F, 0x17A5B8)}          # Optimized Servos
 NEXT = [0x01000930]
+# Round 2: the enchantment copies were not noticed in game, so the real vanilla mod goes in the Misc slot instead
+# (replacing the null placeholder, as Bear-Boar-Bird does). Left swappable for now: first see that it works. The arms
+# take Optimized Bracers (Kinetic Servos is a leg mod and has no arm slot); the helmet has no Misc slot and keeps its
+# enchantment.
+SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,        # Overdrive Servos
+        "PAXCherryBombArmLeft": 0x17A5A6, "PAXCherryBombArmRight": 0x17A5A6,        # Optimized Bracers
+        "PAXCherryBombTorso": 0x1D0331}                                             # Kinetic Dynamo
 
 
 def vanilla(kind, wanted):
@@ -93,6 +100,10 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, lamps=None
             [text("EDID", EDID + "Lamps"), text("FULL", "Cherry Bomb headlamps"), text("DESC", ""), text("MODL", LAMPS_MODEL)]
             + [sub(t, d) for t, d in vanilla("OMOD", HEADLAMP) if t in ("DATA", "MNAM", "LNAM")])))
         included = [lamps if m == HEADLAMP else m for m in included]
+    if EDID in SLOT:
+        if 0x77D3A not in included:
+            raise SystemExit("FAIL: %s has no Misc null mod to replace: %s" % (EDID, [hex(i) for i in included]))
+        included = [SLOT[EDID] if m == 0x77D3A else m for m in included]
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
@@ -102,8 +113,10 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, lamps=None
             body.append(text("EDID", EDID))
         elif tag == "FULL" and not named:
             named = True
-            body += [text("FULL", NAME), u32("EITM", locked[0])]
-            extra, NEXT[0] = locked_enchantment(locked[0], EDID, (locked[1],), NEXT[0])
+            body.append(text("FULL", NAME))
+            if EDID not in SLOT:
+                body.append(u32("EITM", locked[0]))
+                extra, NEXT[0] = locked_enchantment(locked[0], EDID, (locked[1],), NEXT[0])
         elif tag == "DESC":
             body.append(text("DESC", desc))
         elif tag == "OBTE":
