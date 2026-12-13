@@ -52,13 +52,20 @@ LOCKED = {"PAXCherryBombLegLeft": (0x0100091A, 0x1D024E),         # Overdrive Se
           "PAXCherryBombTorso": (0x0100091E, 0x1D0331),           # Kinetic Dynamo
           "PAXCherryBombHelmet": (0x0100091F, 0x17A5B8)}          # Optimized Servos
 NEXT = [0x01000930]
+CLONED = set()
 # Round 2: the enchantment copies were not noticed in game, so the real vanilla mod goes in the Misc slot instead
 # (replacing the null placeholder, as Bear-Boar-Bird does). Left swappable for now: first see that it works. The arms
 # take Optimized Bracers (Kinetic Servos is a leg mod and has no arm slot); the helmet has no Misc slot and keeps its
 # enchantment.
 SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,        # Overdrive Servos
-        "PAXCherryBombArmLeft": 0x17A5A6, "PAXCherryBombArmRight": 0x17A5A6,        # Optimized Bracers
+        "PAXCherryBombArmLeft": 0x01000920, "PAXCherryBombArmRight": 0x01000920,    # Kinetic Servos, arm copy
+        "PAXCherryBombHelmet": 0x01000921,                                          # Optimized Servos, helmet copy
         "PAXCherryBombTorso": 0x1D0331}                                             # Kinetic Dynamo
+# The leg mods have no arm or helmet version, but every Misc mod shares one attach point (0x17DAA7); they differ in
+# the target keywords (MNAM). So a copy of the leg mod's records with another piece's target keywords fits that piece:
+# our id: (vanilla mod to copy, vanilla mod whose target keywords it takes, name, description).
+CLONES = {0x01000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action Point refresh speed while moving."),
+          0x01000921: (0x17A5B8, 0x16B6E6, "Optimized Servos", "Reduces Action Point cost for sprinting.")}
 
 
 def vanilla(kind, wanted):
@@ -93,6 +100,13 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, lamps=None
     omod = record("OMOD", OMOD_ID, b"".join([text("EDID", EDID + "Model"), text("FULL", NAME), text("DESC", ""),
                                              text("MODL", MODEL), sub("DATA", mod["DATA"])]))
     mods = [omod]
+    if EDID in SLOT and SLOT[EDID] in CLONES:
+        source, like, label, words = CLONES[SLOT[EDID]]
+        if SLOT[EDID] not in CLONED:
+            CLONED.add(SLOT[EDID])
+            mods.append(record("OMOD", SLOT[EDID], b"".join(
+                [text("EDID", "PAXCherryBombMod%X" % (SLOT[EDID] & 0xFFF)), text("FULL", label), text("DESC", words),
+                 sub("DATA", dict(vanilla("OMOD", source))["DATA"]), sub("MNAM", dict(vanilla("OMOD", like))["MNAM"])])))
     included = [OMOD_ID if m == MODEL_MOD else m for m in includes(TORSO, MODEL_MOD)]
     if lamps:                                   # our own headlamp model mod: a copy of the vanilla one, two lamps
         old = dict(vanilla("OMOD", HEADLAMP))
