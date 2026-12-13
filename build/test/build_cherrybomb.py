@@ -37,7 +37,7 @@ PIECES = ((0x00140C51, 0x001739BC, (0x01000900, 0x01000901, 0x01000902, 0x010009
           # that leaves the hair and head slots free (46 headband, 50 and 52 only), so the player's head shows inside it.
           (0x00140C4E, 0x001739BD, (0x01000914, 0x01000915, 0x01000916, 0x01000917), "PAXCherryBombHelmet",
            "Cherry Bomb helmet", r"PAX\Armor\CherryBombHelmet.nif",
-           "A T-51 helmet that is a glass bowl: your head shows inside it.", 0x01000918, 0x01000919))
+           "A T-51 helmet that is a glass bowl: your head shows inside it.", 0x01000918))        # lamps=0x01000919 builds the two-lamp model mod: only one light spawned
 HELMET_SLOTS = 0x00510000     # biped slots 46, 50, 52: not 30, 31 (hair), 32 (head), 47 to 49 (eyes, beard, mouth)
 
 
