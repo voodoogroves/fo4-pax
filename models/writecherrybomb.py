@@ -38,7 +38,7 @@ PAULDRON = {"larm": "L_Pauldron", "rarm": "R_Pauldron"}
 WHITE = (1.0, 0.96, 0.85)
 MARKER_BONES = {-1: "LLeg_Calf", 1: "RLeg_Calf"}
 CAR = "vehicles/automotive/sportscar01.nif"
-KEEP = (1, 2, 3, 4)               # the red housing, the blue tube, the arm, the nub (the mockup's numbering)
+KEEP = (1, 2)                     # the red housing, the blue tube (the mockup's numbering); the connector arm (3) and hex cap (4) showed behind the helmet
 
 
 def launcher_shape(meshes, bones):

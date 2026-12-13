@@ -130,7 +130,7 @@ def fit_axis(vs):
     return c, a, r[len(r) // 2]
 
 
-def shoulder_launchers(rise=17.0, forward=5.0, spread=1.5, frames=None):
+def shoulder_launchers(rise=21.0, forward=5.0, spread=1.5, frames=None):
     """The sentry's shoulder launcher (whole piece, left and right), scaled so its blue tube is as wide as a
     T-51 canister, stood upright on the canister's axis. The red housing is sunk over the canister dome: the
     housing's floor sits `rise` below the dome top. `spread` moves each launcher outward from the canister axis: from
