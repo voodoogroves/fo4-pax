@@ -60,6 +60,9 @@ KEEP_KEYWORDS = {0x18DFC8, 0x18DFCB}                      # ma_PA_T51, ma_PA_Mat
 MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"})
                 if dict(r).get("EDID", b"").startswith(b"ma_") and f not in KEEP_KEYWORDS}
 CLONED = set()
+# The lining is fixed at C (owner, 2026-12-13): the real vanilla Lining_C in place of Lining_A in the default combination
+# (+40 DR and +40 ER a piece, a full set +240 of each; F would be +100). The slot itself is gone with the keywords.
+LINING = {0x77D9D: 0x179D35, 0x77D9C: 0x179D3E, 0x77D45: 0x179D38, 0x77D44: 0x179D3B}      # torso, leg, helmet, arm
 # Round 2: the enchantment copies were not noticed in game, so the real vanilla mod goes in the Misc slot instead
 # (replacing the null placeholder, as Bear-Boar-Bird does). Left swappable for now: first see that it works. The arms
 # take Optimized Bracers (Kinetic Servos is a leg mod and has no arm slot); the helmet has no Misc slot and keeps its
@@ -121,6 +124,10 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, lamps=None
             [text("EDID", EDID + "Lamps"), text("FULL", "Cherry Bomb headlamps"), text("DESC", ""), text("MODL", LAMPS_MODEL)]
             + [sub(t, d) for t, d in vanilla("OMOD", HEADLAMP) if t in ("DATA", "MNAM", "LNAM")])))
         included = [lamps if m == HEADLAMP else m for m in included]
+    ours = [m for m in included if m in LINING]
+    if len(ours) != 1:
+        raise SystemExit("FAIL: %s has no single Lining_A to replace: %s" % (EDID, [hex(i) for i in included]))
+    included = [LINING.get(m, m) for m in included]
     if EDID in SLOT:
         if 0x77D3A not in included:
             raise SystemExit("FAIL: %s has no Misc null mod to replace: %s" % (EDID, [hex(i) for i in included]))
