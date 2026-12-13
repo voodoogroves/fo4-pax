@@ -2,6 +2,14 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-13: handoff cleanup after the Cherry Bomb and Bear-Boar-Bird sessions
+
+Moved out of the handoff (it read as the next step but was already done): "Next: tweaks to the back, then lights, paint and enchantments (not built)" for the Cherry Bomb, and the header "nothing new was played". Previous Cherry Bomb line, kept whole:
+
+> **Cherry Bomb T-51 frame (test mod, branch `feature/cherrybomb`; 2026-12-12):** sentry launchers on the torso (approved) and a car tail fin per forearm (played, "looks solid"; left is the mirror twin of the right). Next: tweaks to the back, then lights, paint and enchantments (not built). Start with [`cherrybomb/notes.md`](cherrybomb/notes.md).
+
+Also changed: `common.md` lost its stale "next session" and suit-theme tables (git history has them); the frame themes now live only in `roadmap.md`. Review behind it: `work/review/pax-session-review.md` (local, not committed).
+
 ## 2026-12-11: the two-set first release scope, replaced
 
 Was (owner, 2026-12-03): Two armor sets (Scrappy Raider, Super T45) plus the advanced training with its helmet and holotapes. No third set. Replaced by the bigger 1.0 in the roadmap.

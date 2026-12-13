@@ -36,35 +36,12 @@ Draft sensor toggles and companion support are not in these.
 - Do not change existing records, so other power armor mods don't conflict.
 - Example: a perk that overclocks Motion-Assist Servos, +1 Strength per perk spent up to a maximum, only in power armor.
 
-## Next session (owner request, 2026-11-25)
+## Frames and themes
 
-- Owner wants to be told how to install the Creation Kit (seen on Steam) on the Deck alongside Mod Organizer 2, or whether to use a different compiler.
-- Facts so far: Steam app `1946160`; reports of running it under Proton were mixed and mostly old; Caprica is an alternative compiler that still needs the vanilla base script sources. The loose sources in the game folder looked like F4SE's set only. Back up `Data/Scripts` before installing.
-- Then: compile a trivial script, test a stat change from script, detection test for overclocks, Stagger Compensation end to end.
-- Still unchecked from the stat test: owned perks, health, save and reload, behaviour at 11.
+Which frame carries which theme, and what is built, lives in one place: [`roadmap.md`](roadmap.md) (decision 2026-12-11 in Rhodes `docs/decisions.md`). Do not copy a theme table here; it went stale four times. In short: Raider = Scrappy Raider and T-45 = Super T45 (built); T-51 = engineer, plus the Cherry Bomb speed frame (test); T-60 = Atom Cats and more; X-01 = glowing, feral, bones, plus Pack Bear-Boar-Bird (test).
 
-## Suit themes and packaging (owner, 2026-11-27, in progress)
+Kept from the early notes (owner, 2026-11-27): skills go with any suit; hardware (claws, shields, launchers, overclock variants) belongs to a suit theme; hacking (Suit Intrusion) is a helmet module for the Automatron-related suits only; Overboss, Hellfire and X-02 get nothing (strong enough). All DLC is required from 1.0 (2026-12-11); Creation Club content is assumed owned.
 
-- Tie each option to the content it needs and to a suit that fits it.
-- Skills go with any suit. Hacking is not one: Suit Intrusion is a helmet module made only for the Automatron-related suits, T-60 and the sentry suit (X-01).
-- Hardware (claws, shields, launchers, overclock variants) belongs to a suit theme.
+## History of this file
 
-| Suit | Theme | Notes |
-|---|---|---|
-| T-45 | Kit-bashed, ad hoc, such as the shield | Lowest tier |
-| Raider | Machete (ritual) blades, Tessa's Fist | |
-| T-51 | Far Harbor and Nuka-World | Owner (not checked): two Vim! T-51 sets and heavy synth and Children of Atom things in Far Harbor; a T-51 in Nuka-World |
-| T-60 | Automatron: Tesla and robot things, Assaultron blades | Rust Devil boss wears the Tesla T-60 (records read). Start here |
-| X-01 | Sentry bot gear, backpack launcher; Nuka launchers | Owner (not checked): an X-01 set in Nuka-World |
-| Overboss, Hellfire, X-02 | None | Strong enough already |
-
-**Newer (owner, 2026-11-29), for T-45, T-51 and X-01:** T-45 is **Super T45**, stock armor capabilities ported on, with more armor bits; T-51 is the **engineer** set; X-01 is the **utility** set, "Batman" style (stealth, jumping). T-60 stays **robot and Tesla**, found near Fort Hagen. Details: [`attachments/notes.md`](attachments/notes.md). Where this differs, the table above is older.
-
-Open:
-- Assistant suggestion, not agreed: a core with no DLC plus one add-on each for Automatron, Far Harbor and Nuka-World. T-60 and X-01 without those would get only base game pieces.
-- For other suit-themed effects: which piece decides when suits are mixed (torso or helmet likely)?
-- The owner's last message on suit themes ended "In the base game"; the rest of that thought is not recorded.
-
-## Creation Club content and first suit (owner, 2026-11-27)
-- Creation Club requirements are not a concern: the owner believes the current Anniversary Edition includes them and many players have them (not checked).
-- First suit to work through in detail: **Raider**. Brief: [`attachments/notes.md`](attachments/notes.md), "Raider: first suit".
+The earlier "next session" notes (install the Creation Kit, the first Papyrus tests), the first suit-theme table and the 11-29 "newer" themes were removed on 2026-12-13: all done or superseded. They are in git history (`git log -p docs/common.md`).
