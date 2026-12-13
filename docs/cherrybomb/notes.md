@@ -6,7 +6,7 @@ Branch `feature/cherrybomb`. Nothing here is in the main PAX plugin yet.
 
 Speed, like the Cherry Bomb car: cherry red and chrome on the T-51. Order: lights, paint, mechanics, housekeeping.
 - **Mechanics (not built):** a worn enchantment per piece with vanilla-style mods: legs Overdrive Servos, arms Kinetic Servos, torso Kinetic Dynamo, helmet Optimized Servos. No Pain Train. Paint is our own cherry red, falling back to vanilla Atom Cats; the "atom cats paint benefit" is unchecked.
-- **Lights:** waist and heel brake lights built and played (2026-12-12, "looks good"); still to build: leg fender markers, shoulder hinge lights, helmet lamp pair (last; study the X-01 headlamp: AddOnNode + connect point + fx mesh).
+- **Lights:** waist and heel brake lights built and played (2026-12-12, "looks good"); leg running lights built and played ("good", 2026-12-13); still to build: shoulder hinge lights (white), helmet lamp pair (last; study the X-01 headlamp: AddOnNode + connect point + fx mesh).
 - **Brake light recipe:** car part 17/18 (the small tail-light dome, not 27/28, which is the exhaust bell) split at its collar (chrome, car shader) and a dome squashed to 55% depth, scaled 0.30 (about 3.6 across). The dome uses the training hat's unlit red effect shader (`glow_shader` in `writehat.py`): glows, shows at night. Failed routes: the X-01 headlamp fx shader recoloured (no red), a vanilla red bulb .bgsm (dark red). Waist: x 4.5, y -20.0, z 91.4 on `Tank_Armor`, over the plate bolts. Heels: x 18.4, y -17.6, z 13.5 on `LLeg_Foot`/`RLeg_Foot`, two new leg pieces (ids 0C-13).
 - **Pipeline:** mockup, then stand-in piece, then own model, one object per round, the owner judges in game.
 
@@ -30,3 +30,5 @@ Speed, like the Cherry Bomb car: cherry red and chrome on the T-51. Order: light
 - Forearm: bolts at y about 0.2..2.4 (front pair) and -11.9..-8.9 (back pair); the ridge is behind (−Y) the back bolt row; the plate edge at the elbow is near z 100-102; the cuff crease near the wrist.
 - Suit axes: X right, Y front, Z up. Viewed from outside the right arm the screen's right is the front.
 - Rhodes decisions 2026-11-24 and 2026-11-26: commit the script that makes an asset, never the asset.
+
+- **Leg running lights:** a look-alike of the car's fender marker (the car's is part of its body mesh): chrome oval pod (radii 1.3, 2.75, 1.5) with a white unlit lens on the underside, facing the road, on the outside of each leg at z 51 (flat plate below the knee), on `LLeg_Calf`/`RLeg_Calf`. `marker_shapes` in `writecherrybomb.py`. White = `GLOW` (1, 0.96, 0.85). A crash to desktop on 2026-12-13 was the mod setup (Address Library was off in the profile with Addictol on), not the meshes.

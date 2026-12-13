@@ -10,6 +10,7 @@ Tank_Armor bone, with the sentry launcher's own shader and textures (a paint swa
 derived from game files: keep it out of every repo.
 """
 import argparse
+import math
 import os
 import runpy
 import struct
@@ -32,6 +33,8 @@ ARMS = {"larm": ("actors/powerarmor/characterassets/mods/pa_t51_larm.nif", "LArm
         "rarm": ("actors/powerarmor/characterassets/mods/pa_t51_rarm.nif", "RArm_ForeArm1")}
 LEGS = {"lleg": ("actors/powerarmor/characterassets/mods/pa_t51_lleg.nif", "LLeg_Foot", -1),
         "rleg": ("actors/powerarmor/characterassets/mods/pa_t51_rleg.nif", "RLeg_Foot", 1)}
+MARKERS = True                                  # the leg running lights (played, no crash, 2026-12-13)
+MARKER_BONES = {-1: "LLeg_Calf", 1: "RLeg_Calf"}
 CAR = "vehicles/automotive/sportscar01.nif"
 KEEP = (1, 2, 3, 4)               # the red housing, the blue tube, the arm, the nub (the mockup's numbering)
 
@@ -168,6 +171,27 @@ def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-
     return (out["collar"][0], out["collar"][1], nif, shader_at), (out["dome"][0], out["dome"][1], nif, shader_at)
 
 
+def marker_shapes(bones, bone, side, uv, outer=23.4, y=3.0, z=51.0, lean=12.0):
+    """The leg's fender marker, a look-alike of the Cherry Bomb's (a chrome oval pod with a white lens underneath, which
+    is part of the car body and can't be lifted), on the outside of the leg below the knee, turned square to the leg
+    bone (it leans forward at the top by `lean` degrees). Returns (pod, lens), each (vertices, triangles)."""
+    cs, sn = math.cos(math.radians(lean)), math.sin(math.radians(lean))
+    pieces = ((side * (outer + 0.3), y, z), (1.3, 2.75, 1.5)), \
+             ((side * (outer + 0.5), y + 0.15 - 1.1 * sn, z - 1.1 * cs), (0.9, 2.0, 0.75))   # the lens on the underside, facing the road
+    out = []
+    for c, r in pieces:
+        shape, tris = mock["ellipsoid"](c, r, 0, 8, 16, lean)[1]
+        verts = []
+        for v in shape["verts"]:
+            nrm = unit(sub(v, c))
+            p0 = place["to_bone"](bones[bone], v)
+            dj = lambda d, v=v, p0=p0: unit(sub(place["to_bone"](bones[bone], tuple(v[a] + d[a] for a in range(3))), p0))
+            tan = unit((nrm[1], -nrm[0], 0.0)) if abs(nrm[2]) < 0.99 else (1.0, 0.0, 0.0)
+            verts.append((p0, uv, dj(nrm), dj(tan), (0.0, 0.0, 0.0)))
+        out.append((verts, tris))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("meshes")
@@ -260,6 +284,13 @@ def main():
         collars, domes = brake_shapes(meshes, bones, bone, x=side * 18.4, y=-17.6, z=13.5, sides=(side,))
         add_lit("PAXHeel:0", collars[0], collars[1], collars[2], collars[3])
         add_glow("PAXHeelLens:0", domes[0], domes[1])
+        if MARKERS:
+            pod, lens_ = marker_shapes(bones, MARKER_BONES[side], side, collars[0][0][1])
+            marker_node = next(i for i in range(kept) if names[i] in NODES and body.av_object(i)[0] == MARKER_BONES[side])
+            node = marker_node
+            add_lit("PAXMarker:0", pod[0], pod[1], collars[2], collars[3])
+            hat["glow_shader"].__globals__["GLOW"] = (1.0, 0.96, 0.85)
+            add_glow("PAXMarkerLens:0", lens_[0], lens_[1])
     if args.piece == "body":
         collars, domes = brake_shapes(meshes, bones)
         add_lit("PAXBrake:0", collars[0], collars[1], collars[2], collars[3])
