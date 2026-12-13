@@ -54,7 +54,11 @@ LOCKED = {"PAXCherryBombLegLeft": (0x0100091A, 0x1D024E),         # Overdrive Se
 NEXT = [0x01000930]
 # Round 3 of the lock: removing ma_PA_Misc alone left the slot (the Misc mods match on ma_PA_T51 and the part keyword).
 # Strip every "ma_" mod-association keyword, so no workbench mod matches the piece.
-MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if dict(r).get("EDID", b"").startswith(b"ma_")}
+# Round 3: paint stays. The paint (Material) mods need only ma_PA_T51 and ma_PA_Material; the Misc mods and the linings
+# both need a part keyword (Arm, Leg, Torso, Helmet), so keeping those two and dropping the rest hides Misc and lining.
+KEEP_KEYWORDS = {0x18DFC8, 0x18DFCB}                      # ma_PA_T51, ma_PA_Material
+MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"})
+                if dict(r).get("EDID", b"").startswith(b"ma_") and f not in KEEP_KEYWORDS}
 CLONED = set()
 # Round 2: the enchantment copies were not noticed in game, so the real vanilla mod goes in the Misc slot instead
 # (replacing the null placeholder, as Bear-Boar-Bird does). Left swappable for now: first see that it works. The arms
