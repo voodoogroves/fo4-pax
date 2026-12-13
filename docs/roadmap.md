@@ -13,7 +13,7 @@
 
 Start a session by naming one item below. Each has a first step and a done-when. Details are in the frame's section.
 
-**No set order; any item can go next.** Raider and T-45 are built. Pack Bear-Owl is a post-1.0 frame but can be worked on at any time. The spikes can run in any session and settle open risks cheaply.
+**No set order; any item can go next.** Raider and T-45 are built. Pack Bear-Boar-Bird (was Bear-Owl, on the X-01) is a post-1.0 frame, already built as a test, but can be worked on at any time. The spikes can run in any session and settle open risks cheaply.
 
 - **T-51 Railroad tool rig**
   - First step: render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`), pick the blade and the pincer, and confirm they separate from the body. Decision to confirm with the owner: Mr. Handy arms are the preferred crane arms (about 200 to 250 triangles a segment); the workbench arms are the fallback.
@@ -26,7 +26,7 @@ Start a session by naming one item below. Each has a first step and a done-when.
   - First step: choose the hot rod parts (exhausts, coolant vents) and find or build one exhaust model. No part list exists yet.
   - Done when: a T-60 variant with exhausts and vents shows in game. The perk is undecided.
 - **Pack Bear-Owl (post-1.0 release, can be started any time)**
-  - First step: spike 2 (feather cards on an arm), then the Raider chassis with the bird mask and necklace.
+  - First step: spike 2 (feather cards on an arm), then the X-01 with the bird mask and collar (done as a test: Bear-Boar-Bird).
   - Done when: a Raider-chassis suit with feathers on the chest, fur on the arms and claws shows in game.
 
 **Spikes (cheap tests, each settles one risk):**
@@ -106,12 +106,12 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 ### Post-1.0 frames
 - Warmonger Assaultron plates (dropped from the first release 12-03).
 - Hellfire, Ultracite, Excavator, Nuka-World T-51 (DLC each).
-- **Pack Bear-Owl** on the Raider chassis: see the next section (replaces the earlier Pack X-01 idea).
+- **Pack Bear-Boar-Bird** (was Bear-Owl) on the X-01 chassis: built as a test and merged 2026-12-12 (PR #26); see the next section (replaces the earlier Pack X-01 idea).
 - Second variants on a shared chassis are fine (owner, 2026-12-10: "we can reuse a chassis").
 - Overboss, Hellfire, X-02: judged "strong enough already" (11-27).
 - Own project: slim skin-tight Assaultron-style frame (needs a new frame model and skeleton).
 
-### Pack Bear-Owl (owner, 2026-12-10; second suit on the Raider chassis; working name; post-1.0)
+### Pack Bear-Owl, now Bear-Boar-Bird (owner, 2026-12-10; built on the X-01 chassis 2026-12-11, not the Raider; post-1.0)
 - Idea: a Nuka-World Pack suit, bright and silly, a bear-and-owl mix (a play on the D&D owlbear). The name "Owlbear" is D&D's, so a published mod should use its own name.
 - Layout (owner): **fur** on the forearms, top of the upper arms, back and legs; **feathers** on the chest and hanging off the bottom of the upper arms, "not a small amount"; **claws** on each arm; **bonus to punching damage**.
 - **Feather source (read and rendered 2026-12-10):** `DLC04_Armor_Pack_UltraLight_Torso_02` is the feather necklace: a collar of 324 triangles and 16 flat leaf-shaped feather cards of 15 to 16 triangles each (model `DLC04/Armor/Pack/DLC04_ZooGang_UltraLightChest_02_M.nif`). Cheap to copy, scale and re-skin; they share the Pack body atlas, so a bright look needs our own material and texture (untested).

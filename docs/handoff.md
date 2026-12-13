@@ -2,7 +2,7 @@
 
 Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Updated: 2026-12-12 (Bear-Boar-Bird; the rest is as of 2026-12-08, nothing new was played).
+Updated: 2026-12-13 (Cherry Bomb lights and fins; Bear-Boar-Bird merged; the rest is as of 2026-12-08, nothing new was played).
 
 ## Start here
 
@@ -15,7 +15,8 @@ Updated: 2026-12-12 (Bear-Boar-Bird; the rest is as of 2026-12-08, nothing new w
 - **In `main`, built by `build/build.sh`, played:** the Scrappy Raider set (six pieces, torso shotgun volley, arm effects) and the Super T45 set (six pieces, the shield, +1 Strength each, the full-set disguise). Recipes sit on their own **PAX** tab at the chemistry station (keyword `0x010008EF`).
 - **Proven in test mods, not in PAX yet:** the discovery mechanism (a picked-up tape sets a global that unlocks recipes; passed 2026-11-29) and the training helmet's model (`PAX Hat Test`, passed 2026-11-29).
 - **Built as a test, result not recorded:** the training menu tape (`build/test/training.sh`, MO2 mod `PAX Training Test`, 2026-12-03). Ask the owner whether it was played.
-- **Pack Bear-Boar-Bird (test mod, played 2026-12-12; was "Bear-Owl"):** six X-01 pieces with fur, feathers, blades, mask, collar, jetpack nozzles, and locked vanilla mods (a worn enchantment per piece; the jetpack flies); names in `bearowl/text.md`; `build/test/bearowl.sh`, branch `feature/bear-owl-forearm-test`, notes in [`bearowl/notes.md`](bearowl/notes.md). Frame rate held up in downtown Boston (2026-12-12). All locked bonuses played (Dynamo and Optimized by feel). Branch pushed with a PR; fold into main PAX later (needs the Nuka-World master).
+- **Pack Bear-Boar-Bird (X-01 chassis; test mod, played and merged by PR #26 on 2026-12-12; was "Bear-Owl"):** six X-01 pieces with fur, feathers, blades, mask, collar, jetpack nozzles, and locked vanilla mods (a worn enchantment per piece; the jetpack flies); names in `bearowl/text.md`; `build/test/bearowl.sh`, branch `feature/bear-owl-forearm-test`, notes in [`bearowl/notes.md`](bearowl/notes.md). Frame rate held up in downtown Boston (2026-12-12). All locked bonuses played (Dynamo and Optimized by feel). Branch pushed with a PR; fold into main PAX later (needs the Nuka-World master).
+- **Cherry Bomb T-51 frame (test mod `PAX CherryBomb Test`, branch `feature/cherrybomb`; played 2026-12-12 and 12-13):** sentry launchers on the torso, a car tail fin per forearm (left is the mirror twin of the right), and glowing red brake lights on the waist and both heels (checked at night). Running lights (white) were being added on 12-13; the helmet lamp pair is last. Then paint and enchantments (not built). Start with [`cherrybomb/notes.md`](cherrybomb/notes.md); for placing parts, read `fo4-placement-vocabulary` first.
 - **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
 
 ## 1.0 scope (owner, 2026-12-09, logged 2026-12-11)
@@ -40,6 +41,7 @@ Still to build from the older list (unchanged): the master PAX holotape, the tra
 
 | Area | Notes |
 |---|---|
+| Cherry Bomb frame | [`cherrybomb/notes.md`](cherrybomb/notes.md) |
 | Sets (built and later) | [`sets/notes.md`](sets/notes.md) |
 | Lore, holotapes, discovery, training hat | [`lore/notes.md`](lore/notes.md) |
 | Perks and training | [`perks/notes.md`](perks/notes.md), [`perks/power-armor-durability.md`](perks/power-armor-durability.md) |

@@ -18,7 +18,7 @@ import struct
 import sys
 import zlib
 
-SHAPES = ("BSTriShape", "BSSubIndexTriShape")
+SHAPES = ("BSTriShape", "BSSubIndexTriShape", "BSMeshLODTriShape")
 NODES = ("NiNode", "BSFadeNode")
 COLOURS = [("red", (220, 70, 60)), ("blue", (70, 120, 220)), ("green", (80, 170, 80)),
            ("orange", (235, 150, 40)), ("purple", (150, 90, 200)), ("teal", (40, 170, 175)),
