@@ -11,7 +11,7 @@ build/build.sh
 build/install-mo2.sh
 ```
 
-`build.sh` extracts what it needs, writes the eight models, `PAX.esp` and the script into `~/Games/pax-build/PAX`, outside git. `install-mo2.sh` copies that into the MO2 mod "PAX"; nothing is written to the game folder.
+`build.sh` extracts what it needs, writes the models (Scrappy, Super T45, Cherry Bomb), `PAX.esp` and the script into `~/Games/pax-build/PAX`, outside git. `install-mo2.sh` copies that into the MO2 mod "PAX"; nothing is written to the game folder.
 
 | Folder | Holds |
 |---|---|

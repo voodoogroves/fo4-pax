@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build PAX.esp, the plugin: the six Scrappy Raider pieces and what they do. Standard library.
+"""Build PAX.esp, the plugin: the six Scrappy Raider pieces, the Super T45 and the Cherry Bomb T-51 (build/cherrybomb.py). Standard library.
 
   python3 -I build/build_plugin.py OUT.esp
 
@@ -583,6 +583,13 @@ def build():
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs + super_armors),
               ("COBJ", leg_recipes + backups() + super_recipes), ("PERK", [tooth_perk, brick_perk, super_perk]),
               ("OMOD", leg_mods + super_mods), ("INNR", names)]
+    import cherrybomb                                           # the Cherry Bomb T-51 set (build/cherrybomb.py)
+    for tag, records in cherrybomb.groups():
+        found = next((g for g in groups if g[0] == tag), None)
+        if found:
+            found[1].extend(records)
+        else:
+            groups.append((tag, records))
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups
     # The next free ID is above every record here. IDs are never reused: saves hold them.
     header = record("TES4", 0, b"".join([

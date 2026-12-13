@@ -2,15 +2,16 @@
 
 Where things are, so a session reads the right twenty lines instead of the whole file. Update this when a script is added, retired or takes on a new job, and when the next free id moves. Every script's docstring has its usage line.
 
-**Next free record id: `0x010008F0`** (the highest literal in `build_plugin.py` is `0x010008EF`, the PAX tab; `backups()` counts up from `0x01000870`, so check a new range against it). Ids are never reused.
+**Next free record id: `0x01000922`** (Cherry Bomb holds `0x01000900` to `0x01000921` in `cherrybomb.py`, the PAX tab is `0x010008EF`; `backups()` counts up from `0x01000870`, so check a new range against it). Ids are never reused.
 
 ## The pipeline (`build/build.sh`, in order)
 
 1. Unpack vanilla meshes, materials and textures with `baunpack` into `~/Games/pax-build/extracted/` (base game, Far Harbor, Nuka-World, the handmade shotgun CC).
 2. **Scrappy Raider:** `models/writeleg.py --piece torso|helmet|left|right|bladed|brick` (plus `bladed1st`, `brick1st`), one at a time under a memory cap.
 3. **Super T45:** `models/makegreen.py` (palette and materials), `models/placeshield.py --write` (the left arm's shield), then `models/writesuper.py --piece …` for each piece and the `_1st` arms.
-4. `build/build_plugin.py`: `PAX.esp`.
-5. `build/compile.sh` for `PAX:TorsoVolley`, `PAX:SuperPiece`, `PAX:SuperDisguise`; the `.pex` files are copied into the mod.
+4. **Cherry Bomb:** extracts the car, launcher and Nuka glass meshes and the T-51 materials; `models/makecherry.py`, `makestraps.py`, `makechrome.py`; `writecherrybomb.py --piece body|larm|rarm|lleg|rleg`; `writebowl.py` (the helmet); first-person copies.
+5. `build/build_plugin.py`: `PAX.esp`; it imports `build/cherrybomb.py` for the six Cherry Bomb pieces (mods, Lining C, recipes, keyword lock; `CLONES`, `EXTRAS`, `KEEP_KEYWORDS`).
+6. `build/compile.sh` for `PAX:TorsoVolley`, `PAX:SuperPiece`, `PAX:SuperDisguise`; the `.pex` files are copied into the mod.
 
 Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into the MO2 mod "PAX".
 

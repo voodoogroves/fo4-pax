@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""The Cherry Bomb T-51 set's records, for build_plugin.py: six craftable pieces, their mods and recipes. Standard library.
+
+Each piece is a copy of a vanilla T-51 piece with our model (models/writecherrybomb.py, writebowl.py: PAX\\Armor\\CherryBomb*.nif),
+the matching name ("T-51" reads "Cherry Bomb") and a default combination of vanilla mods, made to be fixed:
+  - the Misc mod replaces the null placeholder: legs Overdrive Servos, torso Kinetic Dynamo, arms Kinetic Servos and
+    helmet Optimized Servos (those two are copies of the leg mods' records with the part's target keywords, `CLONES`);
+  - Lining C replaces Lining A (+40 DR and +40 ER a piece);
+  - every "ma_" keyword except T-51 and Material is removed from the piece, so the workbench offers no Misc, lining or
+    model swap and keeps paint (the paint cannot change the cherry red).
+Recipes sit on the PAX tab and use up the matching T-51 piece, the vanilla recipes of its mod and Lining C, and one car part.
+Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece". Ids are fixed and never reused (the test mod's, kept).
+"""
+import struct
+
+import esp
+from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, sub, text, u32
+
+# Per piece: the vanilla piece and its model mod, our four ids (model mod, piece, recipe, naming rules; our plugin
+# is the first after Fallout4.esm, so ids read 01xxxxxx), editor id, name, model, description, and for the helmet an addon.
+PIECES = ((0x00140C51, 0x001739BC, (0x01000900, 0x01000901, 0x01000902, 0x01000903), "PAXCherryBombTorso",
+           "Cherry Bomb torso", r"PAX\Armor\CherryBombTorso.nif",
+           "A T-51 torso with a pair of launcher tubes standing on the back tanks."),
+          (0x00140C4C, 0x001739BE, (0x01000904, 0x01000905, 0x01000906, 0x01000907), "PAXCherryBombArmLeft",
+           "Cherry Bomb left arm", r"PAX\Armor\CherryBombLeftArm.nif",
+           "A T-51 left arm with a fin along the outside of the forearm."),
+          (0x00140C4D, 0x001739C0, (0x01000908, 0x01000909, 0x0100090A, 0x0100090B), "PAXCherryBombArmRight",
+           "Cherry Bomb right arm", r"PAX\Armor\CherryBombRightArm.nif",
+           "A T-51 right arm with a fin along the outside of the forearm."),
+          (0x00140C4F, 0x001739BF, (0x0100090C, 0x0100090D, 0x0100090E, 0x0100090F), "PAXCherryBombLegLeft",
+           "Cherry Bomb left leg", r"PAX\Armor\CherryBombLeftLeg.nif",
+           "A T-51 left leg with a glowing brake light on the back of the heel."),
+          (0x00140C50, 0x001739C1, (0x01000910, 0x01000911, 0x01000912, 0x01000913), "PAXCherryBombLegRight",
+           "Cherry Bomb right leg", r"PAX\Armor\CherryBombRightLeg.nif",
+           "A T-51 right leg with a glowing brake light on the back of the heel."),
+          # The bowl helmet: the Nuka-Girl glass bowl and collar on the suit's head bone (models/writebowl.py), and an addon
+          # that leaves the hair and head slots free (46 headband, 50 and 52 only), so the player's head shows inside it.
+          (0x00140C4E, 0x001739BD, (0x01000914, 0x01000915, 0x01000916, 0x01000917), "PAXCherryBombHelmet",
+           "Cherry Bomb helmet", r"PAX\Armor\CherryBombHelmet.nif",
+           "A T-51 helmet that is a glass bowl: your head shows inside it.", 0x01000918))        # lamps=0x01000919 builds the two-lamp model mod: only one light spawned
+HELMET_SLOTS = 0x00510000     # biped slots 46, 50, 52: not 30, 31 (hair), 32 (head), 47 to 49 (eyes, beard, mouth)
+
+
+
+KEEP_KEYWORDS = {0x18DFC8, 0x18DFCB}                      # ma_PA_T51, ma_PA_Material: paint needs only these
+MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"})
+                if dict(r).get("EDID", b"").startswith(b"ma_") and f not in KEEP_KEYWORDS}
+MISC_NULL = 0x77D3A                                       # PA_Misc_Null: the "No Misc Mod" placeholder
+# Lining C in place of Lining A (vanilla ids): torso, leg, helmet, arm.
+LINING = {0x77D9D: 0x179D35, 0x77D9C: 0x179D3E, 0x77D45: 0x179D38, 0x77D44: 0x179D3B}
+# The Misc mod of each piece. The leg mods have no arm or helmet version, but every Misc mod shares one attach point
+# (0x17DAA7) and differs in the target keywords (MNAM): our id: (vanilla mod to copy, vanilla mod whose target keywords
+# it takes, name, description).
+CLONES = {0x01000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action Point refresh speed while moving."),
+          0x01000921: (0x17A5B8, 0x16B6E6, "Optimized Servos", "Reduces Action Point cost for sprinting.")}
+SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,        # Overdrive Servos
+        "PAXCherryBombArmLeft": 0x01000920, "PAXCherryBombArmRight": 0x01000920,    # Kinetic Servos, arm copy
+        "PAXCherryBombHelmet": 0x01000921,                                          # Optimized Servos, helmet copy
+        "PAXCherryBombTorso": 0x1D0331}                                             # Kinetic Dynamo
+LINING_C = set(LINING.values())
+
+# What a piece costs (owner, 2026-12-13): the T-51 piece, the vanilla recipes of its mod and of Lining C, and one
+# hard-to-find car part: torso coolant caps, helmet nuclear material, arms connecting rods, legs hubcaps. The craft screen
+# lists only two perks: the mod's Science perk and Armorer 1 (Lining C asks Science 1 and Armorer 1).
+COOLANT_CAP, CONNECTING_ROD, HUBCAP, NUCLEAR = 0x000E1FF0, 0x000E1FF7, 0x0007E941, 0x0001FAB3
+EXTRAS = {"PAXCherryBombTorso": ((COOLANT_CAP, 2),), "PAXCherryBombHelmet": ((NUCLEAR, 3),),
+          "PAXCherryBombArmLeft": ((CONNECTING_ROD, 2),), "PAXCherryBombArmRight": ((CONNECTING_ROD, 2),),
+          "PAXCherryBombLegLeft": ((HUBCAP, 1),), "PAXCherryBombLegRight": ((HUBCAP, 1),)}
+ARMORER_1 = 0x0004B254
+
+
+def vanilla(kind, wanted):
+    return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
+
+
+def includes(torso, model_mod):
+    """The default combination's mods: every number in it that names a vanilla mod, in order."""
+    omods = {formid for _, formid, _ in esp.records(str(GAME), {"OMOD"})}
+    data = next(d for t, d in vanilla("ARMO", torso) if t == "OBTS")
+    found, at = [struct.unpack_from("<I", data, 16)[0]], 20
+    while at + 4 <= len(data):
+        n = struct.unpack_from("<I", data, at)[0]
+        if n in omods:
+            found.append(n)
+            at += 4
+        else:
+            at += 1
+    if model_mod not in found:
+        raise SystemExit("FAIL: the model mod is not in the default combination: %s" % [hex(i) for i in found])
+    return found
+
+
+def mod_costs(mods):
+    """Summed components and the perk checks (raw CTDA by perk) of the vanilla recipes for these mods."""
+    total, perks = {}, {}
+    for _, formid, fields in esp.records(str(GAME), {"COBJ"}):
+        for tag, data in fields:
+            if tag == "CNAM" and len(data) == 4 and struct.unpack("<I", data)[0] in mods:
+                for tag2, d2 in fields:
+                    if tag2 == "FVPA":
+                        for item, n in struct.iter_unpack("<II", d2):
+                            total[item] = total.get(item, 0) + n
+                    elif tag2 == "CTDA":
+                        perks[struct.unpack_from("<I", d2, 12)[0]] = d2
+    return total, perks
+
+
+def piece(torso, model_mod, ids, edid, name, model, desc, addon=None):
+    OMOD_ID, ARMO_ID, COBJ_ID, INNR_ID = ids
+    mod = dict(vanilla("OMOD", model_mod))
+    mods = [record("OMOD", OMOD_ID, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
+                                              text("MODL", model), sub("DATA", mod["DATA"])]))]
+    misc = SLOT[edid]
+    if misc in CLONES:                          # our own copy of a leg mod for this piece (one record shared by both arms)
+        source, like, label, words = CLONES[misc]
+        if misc not in CLONED:
+            CLONED.add(misc)
+            mods.append(record("OMOD", misc, b"".join(
+                [text("EDID", "PAXCherryBombMod%X" % (misc & 0xFFF)), text("FULL", label), text("DESC", words),
+                 sub("DATA", dict(vanilla("OMOD", source))["DATA"]), sub("MNAM", dict(vanilla("OMOD", like))["MNAM"])])))
+    else:
+        source = misc
+    included = [OMOD_ID if m == model_mod else m for m in includes(torso, model_mod)]
+    if len([m for m in included if m in LINING]) != 1 or MISC_NULL not in included:
+        raise SystemExit("FAIL: %s needs one Lining_A and the Misc null in its default combination: %s"
+                         % (edid, [hex(i) for i in included]))
+    included = [misc if m == MISC_NULL else LINING.get(m, m) for m in included]
+    combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
+                   + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
+    body, named = [], False
+    for tag, data in vanilla("ARMO", torso):
+        if tag == "EDID":
+            body.append(text("EDID", edid))
+        elif tag == "FULL" and not named:
+            named = True
+            body.append(text("FULL", name))
+        elif tag == "DESC":
+            body.append(text("DESC", desc))
+        elif tag == "OBTE":
+            body += [u32("OBTE", 1), sub("OBTS", combination)]
+        elif tag == "INRD":
+            body.append(u32("INRD", INNR_ID))
+        elif addon and tag == "MODL":
+            body.append(u32("MODL", addon))
+        elif addon and tag == "BOD2":
+            body.append(sub("BOD2", struct.pack("<I", HELMET_SLOTS)))
+        elif tag == "KWDA":                     # no mod-association keywords but T-51 and Material: nothing to swap but paint
+            keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in MOD_KEYWORDS]
+            body.append(sub(tag, struct.pack("<%dI" % len(keys), *keys)))
+        elif tag not in ("OBTS", "OBTF", "FULL"):
+            body.append(sub(tag, data))
+    arma = None
+    if addon:                                   # our own addon (a copy of the vanilla one) with the head slots free
+        arma = record("ARMA", addon, b"".join(
+            text("EDID", edid + "Addon") if t == "EDID" else sub("BOD2", struct.pack("<I", HELMET_SLOTS)) if t == "BOD2"
+            else sub(t, d) for t, d in vanilla("ARMA", struct.unpack("<I", dict(vanilla("ARMO", torso))["MODL"])[0])))
+    armo = record("ARMO", ARMO_ID, b"".join(body))
+    lining = next(m for m in included if m in LINING_C)
+    total, perks = mod_costs({source, lining})
+    for item, n in EXTRAS[edid]:
+        total[item] = total.get(item, 0) + n
+    science = max((k for k in perks if k != ARMORER_1), default=None)
+    parts = [(torso, 1)] + sorted(total.items())
+    cobj = record("COBJ", COBJ_ID, b"".join([
+        text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),
+        text("DESC", "Uses up the matching T-51 piece, a servo mod, a Lining C and a car part."),
+        u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
+        + [sub("CTDA", perks[k]) for k in (science, ARMORER_1) if k in perks]))
+    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": "Cherry Bomb"}), arma
+
+
+CLONED = set()
+
+
+def groups():
+    """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
+    CLONED.clear()
+    made = [piece(*p) for p in PIECES]
+    return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+            ("OMOD", [o for m in made for o in m[0]]), ("ARMA", [m[4] for m in made if m[4]])]

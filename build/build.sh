@@ -31,6 +31,22 @@ done
 extract "DLCCoast - Main.ba2" dlc03/armor/erikson/erikson.nif
 extract "DLCNukaWorld - Main.ba2" actors/dlc04/overbosspowerarmor/overboss_lleg.nif
 extract "ccFRSFO4001-HandmadeShotgun - Main.ba2" weapons/handmadeshotgun/
+# Cherry Bomb: the sentry's shoulder launchers, the sports car (its tail fin, lights and chrome), the Nuka-Girl glass helmet,
+# and the T-51 materials, textures and palettes (paint, chrome and straps).
+extract "Fallout4 - Meshes.ba2" meshes/actors/robot/parts/sentryleftshoulderclustergrenadelauncher.nif \
+	meshes/actors/robot/parts/sentryrightshoulderclustergrenadelauncher.nif meshes/vehicles/automotive/sportscar01.nif
+extract "DLCNukaWorld - Main.ba2" meshes/dlc04/clothes/nukaspacesuit/nukaspacesuitf_helmetglass.nif \
+	meshes/dlc04/clothes/nukaspacesuit/nukaspacesuitf_body.nif
+extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t51arm01.bgsm materials/actors/powerarmor/t51armg01.bgsm \
+	materials/actors/powerarmor/t51body01.bgsm materials/actors/powerarmor/t51helmet01.bgsm materials/actors/powerarmor/t51leg01.bgsm \
+	materials/vehicles/automotive/sportscar02.bgsm
+for tex in "$FO4"/Data/Fallout4\ -\ Textures*.ba2; do
+	extract "$(basename "$tex")" textures/actors/powerarmor/pat51_palette_d.dds \
+		textures/actors/powerarmor/t51body01_d.dds textures/actors/powerarmor/t51body01_s.dds textures/actors/powerarmor/t51leg01_d.dds \
+		textures/actors/powerarmor/t51leg01_s.dds textures/actors/powerarmor/t51arm01_d.dds textures/actors/powerarmor/t51helmet01_d.dds \
+		textures/actors/sentrybot/shoulderlauncher_d.dds textures/actors/sentrybot/shoulderlauncher_s.dds || true
+done
+extract "DLCNukaWorld - Textures.ba2" textures/dlc04/clothes/nukaspacegirl/nukaspacegirl_helmet_d.dds
 
 # One model at a time, with a memory cap: together they can fill a Steam Deck. The cap stays in
 # the subshell, since reading the game's master file needs more address space.
@@ -60,6 +76,24 @@ python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT4
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45RightLeg.nif" --piece rleg
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45Torso.nif" --piece torso
 python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT45Helmet.nif" --piece helm
+
+# The Cherry Bomb T-51: the paint, straps and chrome (materials and textures), then the six models. First person is the plain T-51's.
+python3 -I "$REPO/models/makecherry.py" "$MESHES" "$MOD"
+python3 -I "$REPO/models/makestraps.py" "$MESHES" "$MOD"
+python3 -I "$REPO/models/makechrome.py" "$MESHES" "$MOD"
+CB="$MOD/Meshes/PAX/Armor"
+python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombTorso.nif"
+python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombLeftArm.nif" --piece larm
+python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombRightArm.nif" --piece rarm
+python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombLeftLeg.nif" --piece lleg
+python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombRightLeg.nif" --piece rleg
+python3 -I "$REPO/models/writebowl.py" "$MESHES" "$MESHES/meshes/dlc04/clothes/nukaspacesuit/nukaspacesuitf_helmetglass.nif" "$CB/CherryBombHelmet.nif" \
+	--cowl "$MESHES/meshes/dlc04/clothes/nukaspacesuit/nukaspacesuitf_body.nif" --chrome
+PA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
+for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg; do
+	cp "$PA/pa_t51_${pair%%:*}_1st.nif" "$CB/CherryBomb${pair##*:}_1st.nif" 2>/dev/null || true
+done
+cp "$PA/pa_t51_body_1st.nif" "$CB/CherryBombTorso_1st.nif" 2>/dev/null || true
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 "$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise
