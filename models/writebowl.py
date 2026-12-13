@@ -166,7 +166,7 @@ def main():
     ap.add_argument("--scale", type=float, default=1.25)
     ap.add_argument("--dz", type=float, default=0.0)
     ap.add_argument("--dy", type=float, default=0.0)
-    ap.add_argument("--lamp", default="0,11,134")      # the headlamp, in suit coordinates (with --lamps: the right one, x mirrored)
+    ap.add_argument("--lamp", default="0,11,131.5")      # the headlamp, in suit coordinates (with --lamps: the right one, x mirrored)
     ap.add_argument("--turn", type=float, default=0.0, help="test: turn the second lamp's light this many degrees")
     ap.add_argument("--lamps", help="also write the two-lamp model here (needs the vanilla lamp model beside the meshes)")
     args = ap.parse_args()
