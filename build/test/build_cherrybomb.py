@@ -5,7 +5,7 @@
 
 Craftable pieces (chem lab, Utility tab; each uses up the matching T-51 piece): the torso with the sentry shoulder
 launchers on the back canisters, and both arms with a fin on the outside of the forearm. Models: PAX\\Armor\\CherryBomb*.nif
-(models/writecherrybomb.py). Mods and
+(models/writecherrybomb.py); the legs carry a heel brake light. Mods and
 paint come later. Game-derived output: keep it out of git.
 """
 import struct
@@ -26,7 +26,13 @@ PIECES = ((0x00140C51, 0x001739BC, (0x01000900, 0x01000901, 0x01000902, 0x010009
            "A T-51 left arm with a fin along the outside of the forearm."),
           (0x00140C4D, 0x001739C0, (0x01000908, 0x01000909, 0x0100090A, 0x0100090B), "PAXCherryBombArmRight",
            "Cherry Bomb right arm", r"PAX\Armor\CherryBombRightArm.nif",
-           "A T-51 right arm with a fin along the outside of the forearm."))
+           "A T-51 right arm with a fin along the outside of the forearm."),
+          (0x00140C4F, 0x001739BF, (0x0100090C, 0x0100090D, 0x0100090E, 0x0100090F), "PAXCherryBombLegLeft",
+           "Cherry Bomb left leg", r"PAX\Armor\CherryBombLeftLeg.nif",
+           "A T-51 left leg with a glowing brake light on the back of the heel."),
+          (0x00140C50, 0x001739C1, (0x01000910, 0x01000911, 0x01000912, 0x01000913), "PAXCherryBombLegRight",
+           "Cherry Bomb right leg", r"PAX\Armor\CherryBombRightLeg.nif",
+           "A T-51 right leg with a glowing brake light on the back of the heel."))
 
 
 def vanilla(kind, wanted):

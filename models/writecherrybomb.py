@@ -30,6 +30,8 @@ BODY_BONE = "Tank_Armor"
 LAUNCHER = "actors/robot/parts/sentry%sshouldercluster" "grenadelauncher.nif"
 ARMS = {"larm": ("actors/powerarmor/characterassets/mods/pa_t51_larm.nif", "LArm_ForeArm1"),
         "rarm": ("actors/powerarmor/characterassets/mods/pa_t51_rarm.nif", "RArm_ForeArm1")}
+LEGS = {"lleg": ("actors/powerarmor/characterassets/mods/pa_t51_lleg.nif", "LLeg_Foot", -1),
+        "rleg": ("actors/powerarmor/characterassets/mods/pa_t51_rleg.nif", "RLeg_Foot", 1)}
 CAR = "vehicles/automotive/sportscar01.nif"
 KEEP = (1, 2, 3, 4)               # the red housing, the blue tube, the arm, the nub (the mockup's numbering)
 
@@ -115,7 +117,7 @@ def fin_shape(meshes, bones, piece):
 
 
 
-def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-20.0, z=91.4):
+def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-20.0, z=91.4, sides=(-1, 1)):
     """The two waist brake lights, one on each of the torso's lower plate bolts: the car's tail light (parts 17, 18) cut
     into a chrome collar and a dome flattened to `flat` of its depth, the dome facing back. Returns (collars, domes),
     each (vertices, triangles, source nif, shader block)."""
@@ -128,6 +130,8 @@ def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-
     out = {"collar": ([], []), "dome": ([], [])}
     shader_at = None
     for side, n in ((-1, 17), (1, 18)):
+        if side not in sides:
+            continue
         shape, ptris = car[n]
         name = next(q["name"] for q in nif.shapes() if len(q["verts"]) == len(shape["verts"])
                     and q["verts"][ptris[0][0]] == shape["verts"][ptris[0][0]])
@@ -139,7 +143,7 @@ def brake_shapes(meshes, bones, bone=BODY_BONE, size=0.30, flat=0.55, x=4.5, y=-
         cy = sum(shape["verts"][i][1] for i in ids) / len(ids)
         cz = sum(shape["verts"][i][2] for i in ids) / len(ids)
         base = (min(xs), cy, cz)
-        at = (side * x, y, z)
+        at = (x if len(sides) == 1 else side * x, y, z)
         for kind in ("collar", "dome"):
             tris_ = [t for t in ptris if (max(shape["verts"][i][0] for i in t) <= collar_x) == (kind == "collar")]
             where = {}
@@ -168,7 +172,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("meshes")
     ap.add_argument("out")
-    ap.add_argument("--piece", choices=("body", "larm", "rarm"), default="body")
+    ap.add_argument("--piece", choices=("body", "larm", "rarm", "lleg", "rleg"), default="body")
     args = ap.parse_args()
     meshes = args.meshes
     if os.path.isdir(os.path.join(meshes, "meshes")):
@@ -179,6 +183,9 @@ def main():
     if args.piece == "body":
         model, bone, label = BODY, BODY_BONE, "LAUNCHERS"
         verts, tris, source, shader_at = launcher_shape(meshes, bones)
+    elif args.piece in LEGS:
+        model, bone, side = LEGS[args.piece]
+        label, verts, tris, source, shader_at = "HEEL LIGHT", [], [], None, None
     else:
         model, bone = ARMS[args.piece]
         label = "FINS"
@@ -247,7 +254,12 @@ def main():
             blocks.append(b_)
         added.append(first)
 
-    add_lit("PAXCherryBomb:0", verts, tris, source, shader_at)
+    if verts:
+        add_lit("PAXCherryBomb:0", verts, tris, source, shader_at)
+    if args.piece in LEGS:
+        collars, domes = brake_shapes(meshes, bones, bone, x=side * 18.4, y=-17.6, z=13.5, sides=(side,))
+        add_lit("PAXHeel:0", collars[0], collars[1], collars[2], collars[3])
+        add_glow("PAXHeelLens:0", domes[0], domes[1])
     if args.piece == "body":
         collars, domes = brake_shapes(meshes, bones)
         add_lit("PAXBrake:0", collars[0], collars[1], collars[2], collars[3])

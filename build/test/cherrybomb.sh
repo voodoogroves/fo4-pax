@@ -24,8 +24,10 @@ python3 -I "$REPO/build/test/build_cherrybomb.py" "$MOD/PAXCherryBombTest.esp"
 python3 -I "$REPO/models/writecherrybomb.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/CherryBombTorso.nif"
 python3 -I "$REPO/models/writecherrybomb.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/CherryBombLeftArm.nif" --piece larm
 python3 -I "$REPO/models/writecherrybomb.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/CherryBombRightArm.nif" --piece rarm
+python3 -I "$REPO/models/writecherrybomb.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/CherryBombLeftLeg.nif" --piece lleg
+python3 -I "$REPO/models/writecherrybomb.py" "$EXTRACTED" "$MOD/Meshes/PAX/Armor/CherryBombRightLeg.nif" --piece rleg
 A="$EXTRACTED/meshes/actors/powerarmor/characterassets/mods"
-for pair in larm:LeftArm rarm:RightArm; do      # first person: unchanged
+for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg; do      # first person: unchanged
 	cp "$A/pa_t51_${pair%%:*}_1st.nif" "$MOD/Meshes/PAX/Armor/CherryBomb${pair##*:}_1st.nif" 2>/dev/null || true
 done
 cp "$EXTRACTED/meshes/actors/powerarmor/characterassets/mods/pa_t51_body_1st.nif" "$MOD/Meshes/PAX/Armor/CherryBombTorso_1st.nif" 2>/dev/null || true
