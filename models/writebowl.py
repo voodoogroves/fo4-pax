@@ -3,10 +3,11 @@
 in each shape) and the Nuka-Girl rocket suit's glass bowl and collar added, all weighted to the suit's HEAD bone.
 Standard library.
 
-  python3 -I writebowl.py MESHES GLASS.nif OUT.nif [--scale 1.08] [--dz 0] [--dy 0]
+  python3 -I writebowl.py MESHES GLASS.nif OUT.nif [--cowl SUIT_BODY.nif] [--scale 1.25] [--dz 0] [--dy 0]
 
 MESHES is the build's extracted folder (actors/powerarmor/characterassets); GLASS.nif is the game's
-`DLC04/Clothes/NukaSpaceSuit/NukaSpaceSuitF_HelmetGlass.nif` (or the male one). The source is in head-model
+`DLC04/Clothes/NukaSpaceSuit/NukaSpaceSuitF_HelmetGlass.nif` (or the male one); --cowl is the suit's body file, whose
+neck cup (the largest loose part of `NukaSpaceGirl_HelmetBase:2`) is added under the bowl. The source is in head-model
 coordinates (Z up, Y forward); the suit's head is the same head shifted by (0, -3.67, 139.25) (the training hat's
 measurement, `fo4-nif-models`), so each vertex is scaled about the bowl's centre, shifted, and written in the HEAD
 bone's frame. The vanilla blocks stay byte for byte, except the triangle lists. Derived from game files: keep the
@@ -34,6 +35,26 @@ BONE = "HEAD"
 SHIFT = (0.0, -3.67, 139.25)              # head-model coordinates -> suit coordinates
 VERTEX_COLOURS = hat["VERTEX_COLOURS"]
 SHAPES = ("NukaSpaceGirl_HelmetGlassBase:0", "NukaSpaceGirl_HelmetGlass:1")
+COWL_SHAPE = "NukaSpaceGirl_HelmetBase:2"
+
+
+def biggest(tris):
+    """The triangle indices of the largest loose part (triangles joined by shared vertices)."""
+    parent = {}
+
+    def find(a):
+        parent.setdefault(a, a)
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for t in tris:
+        for i in t[1:]:
+            parent[find(i)] = find(t[0])
+    groups = {}
+    for n, t in enumerate(tris):
+        groups.setdefault(find(t[0]), []).append(n)
+    return max(groups.values(), key=len)
 
 
 def smallest(shape):
@@ -48,7 +69,8 @@ def main():
     ap.add_argument("meshes")
     ap.add_argument("glass")
     ap.add_argument("out")
-    ap.add_argument("--scale", type=float, default=1.08)
+    ap.add_argument("--cowl")
+    ap.add_argument("--scale", type=float, default=1.25)
     ap.add_argument("--dz", type=float, default=0.0)
     ap.add_argument("--dy", type=float, default=0.0)
     args = ap.parse_args()
@@ -66,19 +88,25 @@ def main():
     world = lambda v: tuple(centre[k] + (v[k] - centre[k]) * s + shift[k] for k in range(3))
     val = lambda b_: tuple(x / 127.5 - 1 for x in b_)
 
-    def convert(name):
+    def convert(name, src=src, got=got, loose=False):
         data = shape_data(src, name)
         q = got[name]
         if data["local"][1] != (1, 0, 0, 0, 1, 0, 0, 0, 1) or len(data["vertices"][0]) != 32:
             raise SystemExit("FAIL: %s is not an unrotated 32-byte-vertex shape" % name)
+        tris = [tuple(t) for t in q["tris"]]
+        if loose:                                   # only the largest loose part, its vertices renumbered
+            tris = [tris[n] for n in biggest(tris)]
+        used = sorted({i for t in tris for i in t})
+        number = {old: new for new, old in enumerate(used)}
+        tris = [tuple(number[i] for i in t) for t in tris]
         verts = []
-        for raw, v in zip(data["vertices"], q["verts"]):
+        for old in used:
+            raw, v = data["vertices"][old], q["verts"][old]
             w = world(v)
             p0 = place["to_bone"](bones[BONE], w)
             dj = lambda d, w=w, p0=p0: unit(sub(place["to_bone"](bones[BONE], tuple(w[a] + d[a] for a in range(3))), p0))
             bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
             verts.append((p0, raw[8:12], dj(val(raw[12:15])), dj(val(raw[16:19])), bit))
-        tris = [tuple(t) for t in q["tris"]]
         for i in range(len(src.blocks)):
             if src.blocks[i][0].endswith("TriShape") and src.av_object(i)[0] == name:
                 _, _, p = src.av_object(i)
@@ -107,7 +135,7 @@ def main():
 
     added = []
 
-    def add(tag, verts, tris, shader_at, alpha_at):
+    def add(tag, verts, tris, shader_at, alpha_at, src=src):
         shader = bytearray(block_of(src, shader_at))
         kind = src.blocks[shader_at][0]
         if kind == "BSLightingShaderProperty":
@@ -156,6 +184,11 @@ def main():
     for tag, name in (("PAXBowlBase:0", SHAPES[0]), ("PAXBowlGlass:1", SHAPES[1])):
         verts, tris, shader_at, alpha_at = convert(name)
         add(tag, verts, tris, shader_at, alpha_at)
+    if args.cowl:
+        suit = Nif(args.cowl)
+        cowl_got = {q["name"]: q for q in suit.shapes()}
+        verts, tris, shader_at, alpha_at = convert(COWL_SHAPE, suit, cowl_got, True)
+        add("PAXBowlCowl:2", verts, tris, shader_at, alpha_at, suit)
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
