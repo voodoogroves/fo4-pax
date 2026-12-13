@@ -13,7 +13,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import esp  # noqa: E402
+from build_bearowl import locked_enchantment  # noqa: E402
 from build_plugin import (CHEMLAB, GAME, RECIPE_UTILITY, group, naming, record, sub, text, u32)  # noqa: E402
 
 # Per piece: the vanilla piece and its model mod, our four ids (model mod, piece, recipe, naming rules; our plugin
@@ -39,6 +41,17 @@ PIECES = ((0x00140C51, 0x001739BC, (0x01000900, 0x01000901, 0x01000902, 0x010009
            "Cherry Bomb helmet", r"PAX\Armor\CherryBombHelmet.nif",
            "A T-51 helmet that is a glass bowl: your head shows inside it.", 0x01000918))        # lamps=0x01000919 builds the two-lamp model mod: only one light spawned
 HELMET_SLOTS = 0x00510000     # biped slots 46, 50, 52: not 30, 31 (hair), 32 (head), 47 to 49 (eyes, beard, mouth)
+
+
+# The set's mechanics: each piece wears an enchantment (EITM) holding the effects of one vanilla T-51 mod, so the
+# player cannot swap or remove it. Our ids: the enchantment, then MGEF ids from NEXT for the mod's actor value.
+LOCKED = {"PAXCherryBombLegLeft": (0x0100091A, 0x1D024E),         # Overdrive Servos (SprintBoost)
+          "PAXCherryBombLegRight": (0x0100091B, 0x1D024E),
+          "PAXCherryBombArmLeft": (0x0100091C, 0x1D0240),         # Kinetic Servos (APRegen)
+          "PAXCherryBombArmRight": (0x0100091D, 0x1D0240),
+          "PAXCherryBombTorso": (0x0100091E, 0x1D0331),           # Kinetic Dynamo
+          "PAXCherryBombHelmet": (0x0100091F, 0x17A5B8)}          # Optimized Servos
+NEXT = [0x01000930]
 
 
 def vanilla(kind, wanted):
@@ -83,12 +96,14 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, lamps=None
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
+    locked, extra = LOCKED[EDID], []
     for tag, data in vanilla("ARMO", TORSO):
         if tag == "EDID":
             body.append(text("EDID", EDID))
         elif tag == "FULL" and not named:
             named = True
-            body.append(text("FULL", NAME))
+            body += [text("FULL", NAME), u32("EITM", locked[0])]
+            extra, NEXT[0] = locked_enchantment(locked[0], EDID, (locked[1],), NEXT[0])
         elif tag == "DESC":
             body.append(text("DESC", desc))
         elif tag == "OBTE":
@@ -111,13 +126,15 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, lamps=None
         text("EDID", EDID + "Recipe"), sub("FVPA", struct.pack("<2I", TORSO, 1)),
         text("DESC", "Uses up the matching T-51 piece."),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
-    return mods, armo, cobj, naming(INNR_ID, EDID + "Naming", {"T-51": "Cherry Bomb"}), arma
+    return mods, armo, cobj, naming(INNR_ID, EDID + "Naming", {"T-51": "Cherry Bomb"}), arma, extra
 
 
 def build():
     made = [piece(*p) for p in PIECES]
     groups = [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-              ("OMOD", [o for m in made for o in m[0]]), ("ARMA", [m[4] for m in made if m[4]])]
+              ("OMOD", [o for m in made for o in m[0]]), ("ARMA", [m[4] for m in made if m[4]]),
+              ("ENCH", [x for m in made for x in m[5] if x[:4] == b"ENCH"]),
+              ("MGEF", [x for m in made for x in m[5] if x[:4] == b"MGEF"])]
     count = sum(len(r) for _, r in groups) + len(groups)
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
