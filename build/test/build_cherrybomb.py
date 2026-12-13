@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Build PAXCherryBombTest.esp, a throwaway test of the Cherry Bomb T-51 pieces. Standard library.
+
+  python3 -I build/test/build_cherrybomb.py OUT.esp
+
+Craftable pieces (chem lab, Utility tab; each uses up the matching T-51 piece): the torso with the sentry shoulder
+launchers on the back canisters, and both arms with a fin on the outside of the forearm. Models: PAX\\Armor\\CherryBomb*.nif
+(models/writecherrybomb.py). Mods and
+paint come later. Game-derived output: keep it out of git.
+"""
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import esp  # noqa: E402
+from build_plugin import (CHEMLAB, GAME, RECIPE_UTILITY, group, naming, record, sub, text, u32)  # noqa: E402
+
+# Per piece: the vanilla piece and its model mod, our four ids (model mod, piece, recipe, naming rules; our plugin
+# is the first after Fallout4.esm, so ids read 01xxxxxx and are never reused), editor id, name, model, description.
+PIECES = ((0x00140C51, 0x001739BC, (0x01000900, 0x01000901, 0x01000902, 0x01000903), "PAXCherryBombTorso",
+           "Cherry Bomb torso", r"PAX\Armor\CherryBombTorso.nif",
+           "A T-51 torso with a pair of launcher tubes standing on the back tanks."),
+          (0x00140C4C, 0x001739BE, (0x01000904, 0x01000905, 0x01000906, 0x01000907), "PAXCherryBombArmLeft",
+           "Cherry Bomb left arm", r"PAX\Armor\CherryBombLeftArm.nif",
+           "A T-51 left arm with a fin along the outside of the forearm."),
+          (0x00140C4D, 0x001739C0, (0x01000908, 0x01000909, 0x0100090A, 0x0100090B), "PAXCherryBombArmRight",
+           "Cherry Bomb right arm", r"PAX\Armor\CherryBombRightArm.nif",
+           "A T-51 right arm with a fin along the outside of the forearm."))
+
+
+def vanilla(kind, wanted):
+    return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
+
+
+def includes(torso, model_mod):
+    """The default combination's mods: every number in it that names a vanilla mod, in order."""
+    omods = {formid for _, formid, _ in esp.records(str(GAME), {"OMOD"})}
+    data = next(d for t, d in vanilla("ARMO", torso) if t == "OBTS")
+    found, at = [struct.unpack_from("<I", data, 16)[0]], 20
+    while at + 4 <= len(data):
+        n = struct.unpack_from("<I", data, at)[0]
+        if n in omods:
+            found.append(n)
+            at += 4
+        else:
+            at += 1
+    if model_mod not in found:
+        raise SystemExit("FAIL: the model mod is not in the default combination: %s" % [hex(i) for i in found])
+    return found
+
+
+def piece(torso, model_mod, ids, edid, name, model, desc):
+    OMOD_ID, ARMO_ID, COBJ_ID, INNR_ID = ids
+    EDID, NAME, MODEL, TORSO, MODEL_MOD = edid, name, model, torso, model_mod
+    mod = dict(vanilla("OMOD", MODEL_MOD))
+    omod = record("OMOD", OMOD_ID, b"".join([text("EDID", EDID + "Model"), text("FULL", NAME), text("DESC", ""),
+                                             text("MODL", MODEL), sub("DATA", mod["DATA"])]))
+    included = [OMOD_ID if m == MODEL_MOD else m for m in includes(TORSO, MODEL_MOD)]
+    combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
+                   + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
+    body, named = [], False
+    for tag, data in vanilla("ARMO", TORSO):
+        if tag == "EDID":
+            body.append(text("EDID", EDID))
+        elif tag == "FULL" and not named:
+            named = True
+            body.append(text("FULL", NAME))
+        elif tag == "DESC":
+            body.append(text("DESC", desc))
+        elif tag == "OBTE":
+            body += [u32("OBTE", 1), sub("OBTS", combination)]
+        elif tag == "INRD":
+            body.append(u32("INRD", INNR_ID))
+        elif tag not in ("OBTS", "OBTF", "FULL"):
+            body.append(sub(tag, data))
+    armo = record("ARMO", ARMO_ID, b"".join(body))
+    cobj = record("COBJ", COBJ_ID, b"".join([
+        text("EDID", EDID + "Recipe"), sub("FVPA", struct.pack("<2I", TORSO, 1)),
+        text("DESC", "Uses up the matching T-51 piece."),
+        u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
+    return omod, armo, cobj, naming(INNR_ID, EDID + "Naming", {"T-51": "Cherry Bomb"})
+
+
+def build():
+    made = [piece(*p) for p in PIECES]
+    groups = [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+              ("OMOD", [m[0] for m in made])]
+    count = sum(len(r) for _, r in groups) + len(groups)
+    header = record("TES4", 0, b"".join([
+        sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
+        text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), flags=0x200)
+    return header + b"".join(group(tag, records) for tag, records in groups)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    with open(sys.argv[1], "xb") as f:
+        f.write(build())
+    print(sys.argv[1])
