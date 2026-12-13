@@ -130,10 +130,12 @@ def fit_axis(vs):
     return c, a, r[len(r) // 2]
 
 
-def shoulder_launchers(rise=17.0, forward=5.0, frames=None):
+def shoulder_launchers(rise=17.0, forward=5.0, spread=1.5, frames=None):
     """The sentry's shoulder launcher (whole piece, left and right), scaled so its blue tube is as wide as a
     T-51 canister, stood upright on the canister's axis. The red housing is sunk over the canister dome: the
-    housing's floor sits `rise` below the dome top. Parts: 1 red housing, 2 blue tube, 3 arm, 4 nub."""
+    housing's floor sits `rise` below the dome top. `spread` moves each launcher outward from the canister axis: from
+    behind, the housings looked pulled toward the middle (they sit forward of and above the domes). Parts: 1 red
+    housing, 2 blue tube, 3 arm, 4 nub."""
     out = []
     for side, word in ((-1, "left"), (1, "right")):
         parts = {n: p for n, p in enumerate(all_parts(Nif(LAUNCHER % word)), 1)}
@@ -155,10 +157,10 @@ def shoulder_launchers(rise=17.0, forward=5.0, frames=None):
         u2 = cross(a, u1)
         bx = (u1[0], u2[0], a[0]); by = (u1[1], u2[1], a[1]); bz = (u1[2], u2[2], a[2])
         for n, col in ((1, BODY), (2, CHROME), (3, FRAME), (4, LAMP)):
-            out.append(put(parts[n], col, bx, by, bz, (s,) * 3, (side * TANK_X, TANK_Y + forward, TANK_TOP - rise), anchor=base))
+            out.append(put(parts[n], col, bx, by, bz, (s,) * 3, (side * (TANK_X + spread), TANK_Y + forward, TANK_TOP - rise), anchor=base))
         if frames is not None:       # the placement, for the writer: part number -> source vertices and triangles
             frames.append({"side": side, "parts": parts, "b": (bx, by, bz), "s": s,
-                           "at": (side * TANK_X, TANK_Y + forward, TANK_TOP - rise), "base": base})
+                           "at": (side * (TANK_X + spread), TANK_Y + forward, TANK_TOP - rise), "base": base})
         print("launcher", word, "axis", tuple(round(x, 2) for x in a), "tube radius", round(rad, 1), "scale", round(s, 2))
     return out
 
