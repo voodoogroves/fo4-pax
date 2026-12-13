@@ -40,6 +40,7 @@ Farther (33 to 50 cells): Boston Public Library, Trinity Tower (Cowl Armor, Leg 
 #### Direction (owner, 2026-12-01)
 
 - **Paint the base armor a green**, not quite super mutant green: a "semi fake super mutant". (This also applies as new sets of this kind are generated.)
+- **The appearance is fixed (owner, 2026-12-13): whatever paint a player applies, the piece stays green.** The color is the set's identity; some PAX sets are fixed like this, not all. The models name our own `PA_T45_Super*.bgsm` materials, so a vanilla paint's material swap should find nothing to replace. Intended, but not yet tried in game: craft a piece, apply a paint at the station, check it stays green. If a paint does change it, the fix is to make the swap miss (or add our own paint mod that maps to green).
 - **Disguise:** fine, even wanted, that mutants fight back if attacked; it must not mean they never attack. On entering the suit, a timer or condition check (such as not in combat) before the faction is set or reset.
 - Leaning to a **melee, two-handed** spec, or another passive boost; asked whether it should be Strength or melee damage.
 
