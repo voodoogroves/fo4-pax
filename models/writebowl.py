@@ -38,8 +38,34 @@ SHAPES = ("NukaSpaceGirl_HelmetGlassBase:0", "NukaSpaceGirl_HelmetGlass:1")
 COWL_SHAPE = "NukaSpaceGirl_HelmetBase:2"
 
 
-def biggest(tris):
-    """The triangle indices of the largest loose part (triangles joined by shared vertices)."""
+def move_lamp(block, at):
+    """The helmet's connect points, with the headlamp one hung on BONE at `at` (bone coordinates)."""
+    out = [block[:8]]
+    count, pos = struct.unpack_from("<I", block, 4)[0], 8
+    for _ in range(count):
+        start = pos
+        n = struct.unpack_from("<I", block, pos)[0]
+        parent = block[pos + 4:pos + 4 + n]
+        pos += 4 + n
+        n = struct.unpack_from("<I", block, pos)[0]
+        name = block[pos + 4:pos + 4 + n]
+        pos += 4 + n
+        quat, move, scale = block[pos:pos + 16], block[pos + 16:pos + 28], block[pos + 28:pos + 32]
+        pos += 32
+        if name == b"p-Headlamp":
+            parent = BONE.encode()
+            move = struct.pack("<3f", *at)
+        out.append(struct.pack("<I", len(parent)) + parent + struct.pack("<I", len(name)) + name + quat + move + scale)
+    out.append(block[pos:])
+    return b"".join(out)
+
+
+def biggest(tris, verts):
+    """The triangle indices of the largest loose part. Vertices at the same spot count as one, so a texture
+    seam (which splits a vertex in two) does not cut a ring into halves."""
+    spot = {}
+    weld = [spot.setdefault(tuple(round(c, 3) for c in v), n) for n, v in enumerate(verts)]
+    tris = [tuple(weld[i] for i in t) for t in tris]
     parent = {}
 
     def find(a):
@@ -74,6 +100,7 @@ def main():
     ap.add_argument("--scale", type=float, default=1.25)
     ap.add_argument("--dz", type=float, default=0.0)
     ap.add_argument("--dy", type=float, default=0.0)
+    ap.add_argument("--lamp", default="17,-4,136.5")   # where the headlamp sits, in suit coordinates
     args = ap.parse_args()
     global BONE
     BONE = args.bone
@@ -98,7 +125,7 @@ def main():
             raise SystemExit("FAIL: %s is not an unrotated 32-byte-vertex shape" % name)
         tris = [tuple(t) for t in q["tris"]]
         if loose:                                   # only the largest loose part, its vertices renumbered
-            tris = [tris[n] for n in biggest(tris)]
+            tris = [tris[n] for n in biggest(tris, q["verts"])]
         used = sorted({i for t in tris for i in t})
         number = {old: new for new, old in enumerate(used)}
         tris = [tuple(number[i] for i in t) for t in tris]
@@ -118,6 +145,9 @@ def main():
 
     body = Nif(os.path.join(meshes, HELMET))
     blocks = [bytes(block_of(body, i)) for i in range(len(body.blocks))]
+    blocks[next(i for i, b in enumerate(body.blocks) if b[0] == "BSConnectPoint::Parents")] = move_lamp(
+        blocks[next(i for i, b in enumerate(body.blocks) if b[0] == "BSConnectPoint::Parents")],
+        place["to_bone"](bones[BONE], tuple(float(c) for c in args.lamp.split(","))))
     names = [b[0] for b in body.blocks]
     strings = list(body.strings)
     kept = len(blocks)
