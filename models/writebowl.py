@@ -70,10 +70,13 @@ def main():
     ap.add_argument("glass")
     ap.add_argument("out")
     ap.add_argument("--cowl")
+    ap.add_argument("--bone", default="Chest")     # HEAD turns with the head; Chest stays with the torso
     ap.add_argument("--scale", type=float, default=1.25)
     ap.add_argument("--dz", type=float, default=0.0)
     ap.add_argument("--dy", type=float, default=0.0)
     args = ap.parse_args()
+    global BONE
+    BONE = args.bone
     meshes = args.meshes
     if os.path.isdir(os.path.join(meshes, "meshes")):
         meshes = os.path.join(meshes, "meshes")
