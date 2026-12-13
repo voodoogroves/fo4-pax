@@ -52,7 +52,9 @@ LOCKED = {"PAXCherryBombLegLeft": (0x0100091A, 0x1D024E),         # Overdrive Se
           "PAXCherryBombTorso": (0x0100091E, 0x1D0331),           # Kinetic Dynamo
           "PAXCherryBombHelmet": (0x0100091F, 0x17A5B8)}          # Optimized Servos
 NEXT = [0x01000930]
-MISC_KEYWORD = 0x18DFC7        # ma_PA_Misc: every T-51 piece carries it; the Misc mods target it
+# Round 3 of the lock: removing ma_PA_Misc alone left the slot (the Misc mods match on ma_PA_T51 and the part keyword).
+# Strip every "ma_" mod-association keyword, so no workbench mod matches the piece.
+MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if dict(r).get("EDID", b"").startswith(b"ma_")}
 CLONED = set()
 # Round 2: the enchantment copies were not noticed in game, so the real vanilla mod goes in the Misc slot instead
 # (replacing the null placeholder, as Bear-Boar-Bird does). Left swappable for now: first see that it works. The arms
@@ -143,7 +145,7 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, lamps=None
         elif addon and tag == "BOD2":
             body.append(sub("BOD2", struct.pack("<I", HELMET_SLOTS)))
         elif tag == "KWDA" and EDID in SLOT:      # without ma_PA_Misc the workbench offers no Misc slot: the mod is locked
-            keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k != MISC_KEYWORD]
+            keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in MOD_KEYWORDS]
             body.append(sub(tag, struct.pack("<%dI" % len(keys), *keys)))
         elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
