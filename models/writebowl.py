@@ -162,6 +162,7 @@ def main():
     ap.add_argument("glass")
     ap.add_argument("out")
     ap.add_argument("--cowl")
+    ap.add_argument("--chrome", action="store_true", help="the base ring in the car's chrome")
     ap.add_argument("--bone", default="Chest")     # HEAD turns with the head; Chest stays with the torso
     ap.add_argument("--scale", type=float, default=1.25)
     ap.add_argument("--dz", type=float, default=0.0)
@@ -237,7 +238,7 @@ def main():
 
     added = []
 
-    def add(tag, verts, tris, shader_at, alpha_at, src=src):
+    def add(tag, verts, tris, shader_at, alpha_at, src=src, material=None):
         shader = bytearray(block_of(src, shader_at))
         kind = src.blocks[shader_at][0]
         if kind == "BSLightingShaderProperty":
@@ -254,7 +255,7 @@ def main():
             raise SystemExit("FAIL: a shader of kind " + kind)
         for at2 in names_at:
             old = struct.unpack_from("<i", shader, at2)[0]
-            struct.pack_into("<i", shader, at2, -1 if old < 0 else string(src.string(old)))
+            struct.pack_into("<i", shader, at2, -1 if old < 0 else string(material or src.string(old)))
         a, b_ = struct.unpack_from("<2I", shader, flags_at)
         struct.pack_into("<2I", shader, flags_at, a | SKINNED_FLAG, b_ & ~VERTEX_COLOURS)
         first = len(blocks)
@@ -285,6 +286,10 @@ def main():
 
     for tag, name in (("PAXBowlBase:0", SHAPES[0]), ("PAXBowlGlass:1", SHAPES[1])):
         verts, tris, shader_at, alpha_at = convert(name)
+        if name == SHAPES[0] and args.chrome:          # the ring: the car's chrome (its chassis shader, one flat glossy UV point), like a headlight bezel
+            car = Nif(os.path.join(meshes, "vehicles/automotive/sportscar01.nif"))
+            add(tag, verts, tris, shape_data(car, "SportsCar01:2")["shader"], -1, src=car, material="materials\\PAX\\CherryChromeRing.bgsm")
+            continue
         add(tag, verts, tris, shader_at, alpha_at)
     if args.cowl:
         suit = Nif(args.cowl)

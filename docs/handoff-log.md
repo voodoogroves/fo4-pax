@@ -2,6 +2,13 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-13: Cherry Bomb paint session
+
+Moved out of the handoff (paint, chrome, straps and pins are done and played):
+
+  - **Bowl helmet, one lamp:** (details in the log) two lamps tested and failed. Two lamp models with two `AddOnNode121` nodes (the second turned 90 degrees) gave ONE beam, forward: the game spawns one headlamp light per helmet. So the owner's fallback holds: one central lamp. Built (`--lamp 0,11,131.5` (was 134, owner: a bit high), front centre of the ring, Chest bone), not installed (game was running), not seen. The two-lamp code (`--lamps`, `--turn`, plugin `lamps=` option) stays but is off. Next: see where the central lamp sits; own cherry-red paint; enchantments; push and PR (ask first).
+  - **Next, Cherry Bomb:** (1) helmet lamp: DONE as one central lamp (the game gives one light per helmet, so the other lights cannot cast light that way; see above); (2) paint: own cherry red, fixed appearance (no player paint changes it, owner 2026-12-13, same as the Super T45 green; some sets only; untested in game for both); (3) mechanics: a worn enchantment per piece (legs Overdrive Servos, arms Kinetic Servos, torso Kinetic Dynamo, helmet Optimized Servos, no Pain Train); (4) housekeeping: push and open a PR (ask first), fold into the main PAX plugin, add the fin lesson to Alexandria, check the chrome look beside the paint. One unexplained crash to desktop on 2026-12-13 right after a leg install (not repeated; get a crash log first if it returns).
+
 ## 2026-12-13: bowl helmet rounds
 
 Moved out of the handoff (the helmet is done and merged, PR #30):
