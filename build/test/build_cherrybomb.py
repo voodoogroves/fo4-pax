@@ -78,10 +78,13 @@ CLONES = {0x01000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action P
           0x01000921: (0x17A5B8, 0x16B6E6, "Optimized Servos", "Reduces Action Point cost for sprinting.")}
 
 
-# What a piece costs (owner, 2026-12-13): the T-51 piece, the vanilla recipes of its mod and of Lining C, and a few
-# hard-to-find extras: (item, count). Hubcap (junk), Coolant (junk), Nuclear Material (a component). Perks: the craft screen
+# What a piece costs (owner, 2026-12-13): the T-51 piece, the vanilla recipes of its mod and of Lining C, and one
+# hard-to-find extra per piece: torso coolant caps, helmet nuclear material, arms connecting rods, legs hubcaps. Perks: the craft screen
 # lists only two, so the mod's Science perk and Armorer 1 (Lining C asks Science 1 and Armorer 1).
-EXTRAS = ((0x0007E941, 2), (0x000C437F, 2), (0x0001FAB3, 5))
+COOLANT_CAP, CONNECTING_ROD, HUBCAP, NUCLEAR = 0x000E1FF0, 0x000E1FF7, 0x0007E941, 0x0001FAB3
+EXTRAS = {"PAXCherryBombTorso": ((COOLANT_CAP, 4),), "PAXCherryBombHelmet": ((NUCLEAR, 6),),
+          "PAXCherryBombArmLeft": ((CONNECTING_ROD, 4),), "PAXCherryBombArmRight": ((CONNECTING_ROD, 4),),
+          "PAXCherryBombLegLeft": ((HUBCAP, 2),), "PAXCherryBombLegRight": ((HUBCAP, 2),)}
 ARMORER_1 = 0x0004B254
 LINING_OF = {0x179D35: 0, 0x179D3E: 0, 0x179D38: 0, 0x179D3B: 0}
 
@@ -177,13 +180,13 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, lamps=None
     source = CLONES[SLOT[EDID]][0] if SLOT[EDID] in CLONES else SLOT[EDID]
     lining = next(m for m in included if m in LINING_OF)
     total, perks = mod_costs({source, lining})
-    for item, n in EXTRAS:
+    for item, n in EXTRAS[EDID]:
         total[item] = total.get(item, 0) + n
     science = max((k for k in perks if k != ARMORER_1), key=lambda k: k, default=None)
     parts = [(TORSO, 1)] + sorted(total.items())
     cobj = record("COBJ", COBJ_ID, b"".join([
         text("EDID", EDID + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),
-        text("DESC", "Uses up the matching T-51 piece, a servo mod, a Lining C, hubcaps, coolant and nuclear material."),
+        text("DESC", "Uses up the matching T-51 piece, a servo mod, a Lining C and a car part."),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in (science, ARMORER_1) if k in perks]))
     return mods, armo, cobj, naming(INNR_ID, EDID + "Naming", {"T-51": "Cherry Bomb"}), arma, extra
