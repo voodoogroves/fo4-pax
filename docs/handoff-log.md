@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-13: Cherry Bomb lights session
+
+Moved out of the handoff: the Cherry Bomb line that said "Running lights (white) were being added on 12-13; the helmet lamp pair is last. Then paint and enchantments (not built); the center post behind the helmet is still on watch." All of that is now done except the helmet lamps, paint and enchantments. Played this session: waist and heel brake lights (car tail light, collar and dome; glow from the training hat's red effect shader), leg running lights (white), shoulder running lights (white), launchers without the center post and lowered 4 units. Failed glow routes and the numbers are in `cherrybomb/notes.md`.
+
 ## 2026-12-13: handoff cleanup after the Cherry Bomb and Bear-Boar-Bird sessions
 
 Moved out of the handoff (it read as the next step but was already done): "Next: tweaks to the back, then lights, paint and enchantments (not built)" for the Cherry Bomb, and the header "nothing new was played". Previous Cherry Bomb line, kept whole:
