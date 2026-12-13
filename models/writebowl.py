@@ -38,7 +38,67 @@ SHAPES = ("NukaSpaceGirl_HelmetGlassBase:0", "NukaSpaceGirl_HelmetGlass:1")
 COWL_SHAPE = "NukaSpaceGirl_HelmetBase:2"
 
 
-def move_lamp(block, at):
+def save(body, blocks, names, strings, path):
+    """Write a nif made of `blocks` with the header, string table and footer of `body`."""
+    (before, after), _ = header_parts(body.d)
+    types = list(dict.fromkeys(names))
+    out = bytearray(before + struct.pack("<I", len(blocks)) + after)
+    out += struct.pack("<H", len(types))
+    for t in types:
+        out += struct.pack("<I", len(t)) + t.encode()
+    out += struct.pack("<%dH" % len(names), *(types.index(t) for t in names))
+    out += struct.pack("<%dI" % len(blocks), *(len(b) for b in blocks))
+    out += struct.pack("<II", len(strings), max(len(t) for t in strings))
+    for t in strings:
+        out += struct.pack("<I", len(t)) + t.encode("latin1")
+    out += struct.pack("<I", 0)
+    for b in blocks:
+        out += b
+    end = body.blocks[-1][1] + body.blocks[-1][2]
+    out += body.d[end:]
+    with open(path, "xb") as fh:
+        fh.write(out)
+    return bytes(out)
+
+
+def two_lamps(meshes, bones, quat, side, spot, path):
+    """The vanilla headlamp model with a second lamp: one each side (+-side along suit X) of the connect point.
+    The light itself is the model's AddOnNode, so each lamp carries its own."""
+    lamp = Nif(os.path.join(meshes, "actors/powerarmor/characterassets/mods/pa_t51_headlamp.nif"))
+    blocks = [bytes(block_of(lamp, i)) for i in range(len(lamp.blocks))]
+    names = [b[0] for b in lamp.blocks]
+    if names != ["NiNode", "BSXFlags", "BSConnectPoint::Children", "NiNode", "BSValueNode", "BSSubIndexTriShape",
+                 "BSLightingShaderProperty", "BSShaderTextureSet"]:
+        raise SystemExit("FAIL: the headlamp model is not laid out as expected")
+    # the offset in the lamp's own axes: suit X -> bone axes -> the connect point's rotation
+    base, moved = place["to_bone"](bones[BONE], spot), place["to_bone"](bones[BONE], (spot[0] + side, spot[1], spot[2]))
+    d = [moved[k] - base[k] for k in range(3)]
+    w, x, y, z = quat
+    r = (1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w),
+         2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w),
+         2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y))
+    local = tuple(sum(r[3 * a + b] * d[a] for a in range(3)) for b in range(3))           # r transposed
+    print("lamp offset in the lamp's axes: %.2f %.2f %.2f" % local)
+
+    def moved_by(block, o):
+        b = bytearray(block)
+        struct.pack_into("<3f", b, 16, *o)
+        return bytes(b)
+    minus = tuple(-c for c in local)
+    helper2 = bytearray(moved_by(blocks[3], minus))
+    struct.pack_into("<I", helper2, len(helper2) - 4, 9)                       # its child: the second value node
+    blocks[3], blocks[5] = moved_by(blocks[3], local), moved_by(blocks[5], local)
+    blocks += [bytes(helper2), blocks[4], moved_by(blocks[5], minus)]
+    names += ["NiNode", "BSValueNode", "BSSubIndexTriShape"]
+    root = blocks[0]
+    if root[-12:] != struct.pack("<3I", 2, 3, 5):
+        raise SystemExit("FAIL: the lamp root is not laid out as expected")
+    blocks[0] = root[:-12] + struct.pack("<5I", 4, 3, 5, 8, 10)
+    save(lamp, blocks, names, list(lamp.strings), path)
+    print("wrote %s: two lamps, each with its own AddOnNode" % path)
+
+
+def move_lamp(block, at, rotation=None):
     """The helmet's connect points, with the headlamp one hung on BONE at `at` (bone coordinates)."""
     out = [block[:8]]
     count, pos = struct.unpack_from("<I", block, 4)[0], 8
@@ -53,6 +113,8 @@ def move_lamp(block, at):
         quat, move, scale = block[pos:pos + 16], block[pos + 16:pos + 28], block[pos + 28:pos + 32]
         pos += 32
         if name == b"p-Headlamp":
+            if rotation is not None:
+                rotation += struct.unpack("<4f", quat)
             parent = BONE.encode()
             move = struct.pack("<3f", *at)
         out.append(struct.pack("<I", len(parent)) + parent + struct.pack("<I", len(name)) + name + quat + move + scale)
@@ -100,7 +162,8 @@ def main():
     ap.add_argument("--scale", type=float, default=1.25)
     ap.add_argument("--dz", type=float, default=0.0)
     ap.add_argument("--dy", type=float, default=0.0)
-    ap.add_argument("--lamp", default="17,-4,136.5")   # where the headlamp sits, in suit coordinates
+    ap.add_argument("--lamp", default="13,8,133")      # the right headlamp, in suit coordinates (x is mirrored)
+    ap.add_argument("--lamps", help="also write the two-lamp model here (needs the vanilla lamp model beside the meshes)")
     args = ap.parse_args()
     global BONE
     BONE = args.bone
@@ -145,9 +208,10 @@ def main():
 
     body = Nif(os.path.join(meshes, HELMET))
     blocks = [bytes(block_of(body, i)) for i in range(len(body.blocks))]
-    blocks[next(i for i, b in enumerate(body.blocks) if b[0] == "BSConnectPoint::Parents")] = move_lamp(
-        blocks[next(i for i, b in enumerate(body.blocks) if b[0] == "BSConnectPoint::Parents")],
-        place["to_bone"](bones[BONE], tuple(float(c) for c in args.lamp.split(","))))
+    lamp = tuple(float(c) for c in args.lamp.split(","))
+    spot = (0.0, lamp[1], lamp[2]) if args.lamps else lamp          # two lamps hang either side of a centre point
+    point, quat = next(i for i, b in enumerate(body.blocks) if b[0] == "BSConnectPoint::Parents"), []
+    blocks[point] = move_lamp(blocks[point], place["to_bone"](bones[BONE], spot), quat)
     names = [b[0] for b in body.blocks]
     strings = list(body.strings)
     kept = len(blocks)
@@ -223,6 +287,8 @@ def main():
         verts, tris, shader_at, alpha_at = convert(COWL_SHAPE, suit, cowl_got, True)
         add("PAXBowlCowl:2", verts, tris, shader_at, alpha_at, suit)
 
+    if args.lamps:
+        two_lamps(meshes, bones, quat, lamp[0], spot, args.lamps)
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
     count = struct.unpack_from("<I", root, at)[0]
@@ -231,24 +297,7 @@ def main():
     children = struct.unpack_from("<%di" % count, root, at + 4) + tuple(added)
     blocks[0] = root[:at] + struct.pack("<I", len(children)) + ints(*children)
 
-    (before, after), _ = header_parts(body.d)
-    types = list(dict.fromkeys(names))
-    out = bytearray(before + struct.pack("<I", len(blocks)) + after)
-    out += struct.pack("<H", len(types))
-    for t in types:
-        out += struct.pack("<I", len(t)) + t.encode()
-    out += struct.pack("<%dH" % len(names), *(types.index(t) for t in names))
-    out += struct.pack("<%dI" % len(blocks), *(len(b) for b in blocks))
-    out += struct.pack("<II", len(strings), max(len(t) for t in strings))
-    for t in strings:
-        out += struct.pack("<I", len(t)) + t.encode("latin1")
-    out += struct.pack("<I", 0)
-    for b in blocks:
-        out += b
-    end = body.blocks[-1][1] + body.blocks[-1][2]
-    out += body.d[end:]
-    with open(args.out, "xb") as fh:
-        fh.write(out)
+    out = save(body, blocks, names, strings, args.out)
 
     check = Nif(args.out)
     shapes = place["posed"](args.out, bones)

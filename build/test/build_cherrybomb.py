@@ -37,7 +37,7 @@ PIECES = ((0x00140C51, 0x001739BC, (0x01000900, 0x01000901, 0x01000902, 0x010009
           # that leaves the hair and head slots free (46 headband, 50 and 52 only), so the player's head shows inside it.
           (0x00140C4E, 0x001739BD, (0x01000914, 0x01000915, 0x01000916, 0x01000917), "PAXCherryBombHelmet",
            "Cherry Bomb helmet", r"PAX\Armor\CherryBombHelmet.nif",
-           "A T-51 helmet that is a glass bowl: your head shows inside it.", 0x01000918))
+           "A T-51 helmet that is a glass bowl: your head shows inside it.", 0x01000918, 0x01000919))
 HELMET_SLOTS = 0x00510000     # biped slots 46, 50, 52: not 30, 31 (hair), 32 (head), 47 to 49 (eyes, beard, mouth)
 
 
@@ -62,13 +62,24 @@ def includes(torso, model_mod):
     return found
 
 
-def piece(torso, model_mod, ids, edid, name, model, desc, addon=None):
+HEADLAMP = 0x0016B6E6                    # PA_T51_Helmet_Headlamp: the lamp model mod in the helmet's default combination
+LAMPS_MODEL = r"PAX\Armor\CherryBombHeadlamps.nif"
+
+
+def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, lamps=None):
     OMOD_ID, ARMO_ID, COBJ_ID, INNR_ID = ids
     EDID, NAME, MODEL, TORSO, MODEL_MOD = edid, name, model, torso, model_mod
     mod = dict(vanilla("OMOD", MODEL_MOD))
     omod = record("OMOD", OMOD_ID, b"".join([text("EDID", EDID + "Model"), text("FULL", NAME), text("DESC", ""),
                                              text("MODL", MODEL), sub("DATA", mod["DATA"])]))
+    mods = [omod]
     included = [OMOD_ID if m == MODEL_MOD else m for m in includes(TORSO, MODEL_MOD)]
+    if lamps:                                   # our own headlamp model mod: a copy of the vanilla one, two lamps
+        old = dict(vanilla("OMOD", HEADLAMP))
+        mods.append(record("OMOD", lamps, b"".join(
+            [text("EDID", EDID + "Lamps"), text("FULL", "Cherry Bomb headlamps"), text("DESC", ""), text("MODL", LAMPS_MODEL)]
+            + [sub(t, d) for t, d in vanilla("OMOD", HEADLAMP) if t in ("DATA", "MNAM", "LNAM")])))
+        included = [lamps if m == HEADLAMP else m for m in included]
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
@@ -100,13 +111,13 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None):
         text("EDID", EDID + "Recipe"), sub("FVPA", struct.pack("<2I", TORSO, 1)),
         text("DESC", "Uses up the matching T-51 piece."),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
-    return omod, armo, cobj, naming(INNR_ID, EDID + "Naming", {"T-51": "Cherry Bomb"}), arma
+    return mods, armo, cobj, naming(INNR_ID, EDID + "Naming", {"T-51": "Cherry Bomb"}), arma
 
 
 def build():
     made = [piece(*p) for p in PIECES]
     groups = [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-              ("OMOD", [m[0] for m in made]), ("ARMA", [m[4] for m in made if m[4]])]
+              ("OMOD", [o for m in made for o in m[0]]), ("ARMA", [m[4] for m in made if m[4]])]
     count = sum(len(r) for _, r in groups) + len(groups)
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
