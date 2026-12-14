@@ -116,6 +116,19 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
         return v
 
     t = math.radians(yaw)
+    def xform(v):                                          # scale, half a turn, yaw, lean back, then to `at`
+        x, y, z = ((v[k] - pivot[k]) * scale for k in range(3))
+        if flip == "x":
+            y, z = -y, -z
+        else:
+            x, z = -x, -z
+        x, y = x * math.cos(t) - y * math.sin(t), x * math.sin(t) + y * math.cos(t)
+        k = math.radians(tilt)                             # lean the whole arm back from the base (top toward -Y)
+        y, z = y * math.cos(k) - z * math.sin(k), y * math.sin(k) + z * math.cos(k)
+        return (x + at[0], y + at[1], z + at[2])
+
+    top1 = [q["verts"][i] for c, q, g, b in parts if b == "LArm_1" for tr in g for i in tr if q["verts"][i][2] > -12.0]
+    jt = xform(pose((sum(v[0] for v in top1) / len(top1), 0.0, sum(v[2] for v in top1) / len(top1)), "LArm_1"))   # the joint between the mount and the first section
     objs = []
     for colour, q, g, bone in parts:
         vs = []
@@ -135,22 +148,14 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
                 f = math.radians(forward)                     # positive = toward the front (checked by the saw-centre printout)
                 dy, dz = v[1] - j2[1], v[2] - j2[2]
                 v = (v[0], j2[1] + dy * math.cos(f) - dz * math.sin(f), j2[2] + dy * math.sin(f) + dz * math.cos(f))
-            x, y, z = ((v[k] - pivot[k]) * scale for k in range(3))
-            if flip == "x":
-                y, z = -y, -z
-            else:
-                x, z = -x, -z
-            x, y = x * math.cos(t) - y * math.sin(t), x * math.sin(t) + y * math.cos(t)
-            k = math.radians(tilt)                     # lean the whole arm back from the base (top toward -Y)
-            y, z = y * math.cos(k) - z * math.sin(k), y * math.sin(k) + z * math.cos(k)
-            p_ = (x + at[0], y + at[1], z + at[2])
-            if bone in BASE and (base_yaw or base_pitch):      # the mount turns on its own, about the arm's base (suit axes)
+            p_ = xform(v)
+            if bone in BASE and (base_yaw or base_pitch):      # the mount turns on its own, about the joint it shares with the first section (suit axes)
                 r = math.radians(-base_yaw)                   # positive = clockwise seen from above
-                dx, dy = p_[0] - at[0], p_[1] - at[1]
-                p_ = (at[0] + dx * math.cos(r) - dy * math.sin(r), at[1] + dx * math.sin(r) + dy * math.cos(r), p_[2])
+                dx, dy = p_[0] - jt[0], p_[1] - jt[1]
+                p_ = (jt[0] + dx * math.cos(r) - dy * math.sin(r), jt[1] + dx * math.sin(r) + dy * math.cos(r), p_[2])
                 r = math.radians(-base_pitch)                 # positive = the top goes back
-                dy, dz = p_[1] - at[1], p_[2] - at[2]
-                p_ = (p_[0], at[1] + dy * math.cos(r) - dz * math.sin(r), at[2] + dy * math.sin(r) + dz * math.cos(r))
+                dy, dz = p_[1] - jt[1], p_[2] - jt[2]
+                p_ = (p_[0], jt[1] + dy * math.cos(r) - dz * math.sin(r), jt[2] + dy * math.sin(r) + dz * math.cos(r))
             vs.append(p_)
         shape = {"verts": vs, "tris": g, "weights": [], "bones": [], "name": q["name"]}
         objs.append((colour, (shape, g)))
