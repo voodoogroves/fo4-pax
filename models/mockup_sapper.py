@@ -129,6 +129,19 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
 
     top1 = [q["verts"][i] for c, q, g, b in parts if b == "LArm_1" for tr in g for i in tr if q["verts"][i][2] > -12.0]
     jt = xform(pose((sum(v[0] for v in top1) / len(top1), 0.0, sum(v[2] for v in top1) / len(top1)), "LArm_1"))   # the joint between the mount and the first section
+    def spin_base(p_):                                     # the mount turns on its own, about its own anchor `at` (suit axes)
+        if not (base_yaw or base_pitch):
+            return p_
+        r = math.radians(-base_yaw)                       # positive = clockwise seen from above
+        dx, dy = p_[0] - at[0], p_[1] - at[1]
+        p_ = (at[0] + dx * math.cos(r) - dy * math.sin(r), at[1] + dx * math.sin(r) + dy * math.cos(r), p_[2])
+        r = math.radians(-base_pitch)                     # positive = the top goes back
+        dy, dz = p_[1] - at[1], p_[2] - at[2]
+        return (p_[0], at[1] + dy * math.cos(r) - dz * math.sin(r), at[2] + dy * math.sin(r) + dz * math.cos(r))
+
+    jt0 = jt
+    jt1 = spin_base(jt0)
+    carry = tuple(jt1[k] - jt0[k] for k in range(3))
     objs = []
     for colour, q, g, bone in parts:
         vs = []
@@ -149,13 +162,10 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
                 dy, dz = v[1] - j2[1], v[2] - j2[2]
                 v = (v[0], j2[1] + dy * math.cos(f) - dz * math.sin(f), j2[2] + dy * math.sin(f) + dz * math.cos(f))
             p_ = xform(v)
-            if bone in BASE and (base_yaw or base_pitch):      # the mount turns on its own, about the joint it shares with the first section (suit axes)
-                r = math.radians(-base_yaw)                   # positive = clockwise seen from above
-                dx, dy = p_[0] - jt[0], p_[1] - jt[1]
-                p_ = (jt[0] + dx * math.cos(r) - dy * math.sin(r), jt[1] + dx * math.sin(r) + dy * math.cos(r), p_[2])
-                r = math.radians(-base_pitch)                 # positive = the top goes back
-                dy, dz = p_[1] - jt[1], p_[2] - jt[2]
-                p_ = (p_[0], jt[1] + dy * math.cos(r) - dz * math.sin(r), jt[2] + dy * math.sin(r) + dz * math.cos(r))
+            if bone in BASE:
+                p_ = spin_base(p_)
+            else:
+                p_ = tuple(p_[k] + carry[k] for k in range(3))     # the rest of the arm hangs from the mount's joint, wherever the mount turned it
             vs.append(p_)
         shape = {"verts": vs, "tris": g, "weights": [], "bones": [], "name": q["name"]}
         objs.append((colour, (shape, g)))
