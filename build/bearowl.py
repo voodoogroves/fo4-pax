@@ -164,7 +164,7 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
         text("DESC", "Uses up an X-01 %s and a Pack item." % part),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in perks if k in EXTRA[part][3]]))
-    made = [omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word})]
+    made = [omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word, "X-01 Mk. IV": word})]   # Lining D shows its own word, not the suit's
     extra = []
     if part in HIDDEN:
         extra, NEXT[0] = locked_enchantment(bundle_id, edid, HIDDEN[part], NEXT[0])
