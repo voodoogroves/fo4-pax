@@ -283,7 +283,6 @@ def main():
     mock["PA"] = pa + "/"
     model, bone, label = BODY, BODY_BONE, "ARM"
     shapes_, at_, hsrc = arm_shapes(meshes, bones)
-    shapes_.append(bracket_shape(meshes, bones, at_, hsrc, shapes_[0][4]))
     verts = [v for sh in shapes_ for v in sh[1]]
     tris = [t for sh in shapes_ for t in sh[2]]
     body = Nif(os.path.join(meshes, model))
