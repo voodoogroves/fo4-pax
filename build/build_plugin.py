@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build PAX.esp, the plugin: the six Scrappy Raider pieces, the Super T45, the Cherry Bomb T-51 (build/cherrybomb.py) and
-Pack Bear-Boar-Bird (build/bearowl.py). Standard library.
+Pack Pouncer (build/bearowl.py). Standard library.
 
   python3 -I build/build_plugin.py OUT.esp
 
@@ -584,7 +584,7 @@ def build():
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs + super_armors),
               ("COBJ", leg_recipes + backups() + super_recipes), ("PERK", [tooth_perk, brick_perk, super_perk]),
               ("OMOD", leg_mods + super_mods), ("INNR", names)]
-    import bearowl                                              # Pack Bear-Boar-Bird, X-01 (build/bearowl.py)
+    import bearowl                                              # Pack Pouncer, X-01 (build/bearowl.py)
     import cherrybomb                                           # the Cherry Bomb T-51 set (build/cherrybomb.py)
     for tag, records in cherrybomb.groups() + bearowl.groups():
         found = next((g for g in groups if g[0] == tag), None)

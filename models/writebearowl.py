@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the Pack Bear-Boar-Bird right arm: the X-01's right arm with the mockup's fur and flat feathers merged in. Standard library.
+"""Write the Pack Pouncer right arm: the X-01's right arm with the mockup's fur and flat feathers merged in. Standard library.
 
   python3 -I writebearowl.py MESHES OUT.nif [--density N] [--seed N]
 

@@ -2,7 +2,7 @@
 
 Where things are, so a session reads the right twenty lines instead of the whole file. Update this when a script is added, retired or takes on a new job, and when the next free id moves. Every script's docstring has its usage line.
 
-**Next free record id: `0x02000951`** (the plugin has two masters, Fallout4 and Nuka-World, so own ids read `02xxxxxx`; only the low three digits matter in game. Cherry Bomb holds `0x02000900` to `0x02000921` in `cherrybomb.py`, Bear-Boar-Bird `0x02000922` to `0x02000950` in `bearowl.py`, the PAX tab is `0x020008EF`; `backups()` counts up from `0x02000870`, so check a new range against it). Ids are never reused.
+**Next free record id: `0x02000951`** (the plugin has two masters, Fallout4 and Nuka-World, so own ids read `02xxxxxx`; only the low three digits matter in game. Cherry Bomb holds `0x02000900` to `0x02000921` in `cherrybomb.py`, Pack Pouncer `0x02000922` to `0x02000950` in `bearowl.py`, the PAX tab is `0x020008EF`; `backups()` counts up from `0x02000870`, so check a new range against it). Ids are never reused.
 
 ## The pipeline (`build/build.sh`, in order)
 
@@ -10,8 +10,8 @@ Where things are, so a session reads the right twenty lines instead of the whole
 2. **Scrappy Raider:** `models/writeleg.py --piece torso|helmet|left|right|bladed|brick` (plus `bladed1st`, `brick1st`), one at a time under a memory cap.
 3. **Super T45:** `models/makegreen.py` (palette and materials), `models/placeshield.py --write` (the left arm's shield), then `models/writesuper.py --piece …` for each piece and the `_1st` arms.
 4. **Cherry Bomb:** extracts the car, launcher and Nuka glass meshes and the T-51 materials; `models/makecherry.py`, `makestraps.py`, `makechrome.py`; `writecherrybomb.py --piece body|larm|rarm|lleg|rleg`; `writebowl.py` (the helmet); first-person copies.
-5. **Pack Bear-Boar-Bird:** extracts the Pack meshes from Nuka-World; `models/writebearowl.py --piece rarm|larm|lleg|rleg|body|helmet`; first-person copies of the plain X-01 arms and torso.
-6. `build/build_plugin.py`: `PAX.esp`; it imports `build/cherrybomb.py` for the six Cherry Bomb pieces (mods, Lining C, recipes, keyword lock; `CLONES`, `EXTRAS`, `KEEP_KEYWORDS`) and `build/bearowl.py` for the six Bear-Boar-Bird pieces (Misc mods, Lining D, the locked enchantments, recipes; `SLOT`, `HIDDEN`, `EXTRA`, `LINING`).
+5. **Pack Pouncer:** extracts the Pack meshes from Nuka-World; `models/writebearowl.py --piece rarm|larm|lleg|rleg|body|helmet`; first-person copies of the plain X-01 arms and torso.
+6. `build/build_plugin.py`: `PAX.esp`; it imports `build/cherrybomb.py` for the six Cherry Bomb pieces (mods, Lining C, recipes, keyword lock; `CLONES`, `EXTRAS`, `KEEP_KEYWORDS`) and `build/bearowl.py` for the six Pack Pouncer pieces (Misc mods, Lining D, the locked enchantments, recipes; `SLOT`, `HIDDEN`, `EXTRA`, `LINING`).
 7. `build/compile.sh` for `PAX:TorsoVolley`, `PAX:SuperPiece`, `PAX:SuperDisguise`; the `.pex` files are copied into the mod.
 
 Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into the MO2 mod "PAX".
@@ -38,7 +38,7 @@ Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into th
 |---|---|
 | `writeleg.py` | Every Scrappy Raider piece: the vanilla Raider piece with junk merged in. Loads (with `runpy`) `writeclaw.py`, `writeshield.py` and the `place*.py` scripts below. |
 | `writesuper.py` | Every Super T45 piece (about 1,090 lines): borrowed super mutant parts fitted bone to bone into the T-45 models. Loads `writeclaw.py`, `writeshield.py`, `writeleg.py`, `placeshield.py` and `mounts.py`. Fit knobs are constants at the top (`SINK`, `GRIND_AT`, `LINER_*`, `KNEE_*`, `PLATE_*`, `WAIST_*`, `COWL_*`, `HELM_CLEANUP`). |
-| `mockup_bearowl.py`, `writebearowl.py` | Pack Bear-Boar-Bird (was Bear-Owl) on the X-01: the flat-colour mockup, and the writer that merges fur, feathers, blades, the helmet mask, the chest collar and the jetpack nozzles into the X-01 models (`--piece rarm|larm|body|lleg|rleg|helmet`; `--density` sets the fur; loads the mockup and `writeleg.py`). |
+| `mockup_bearowl.py`, `writebearowl.py` | Pack Pouncer (was Bear-Owl) on the X-01: the flat-colour mockup, and the writer that merges fur, feathers, blades, the helmet mask, the chest collar and the jetpack nozzles into the X-01 models (`--piece rarm|larm|body|lleg|rleg|helmet`; `--density` sets the fur; loads the mockup and `writeleg.py`). |
 | `makegreen.py` | The Super T45 green palette and materials. |
 | `placeshield.py`, `writeshield.py`, `mounts.py` | The left arm's gauntlet shield: placed, cut into a skinned model, joined by mounting blocks. |
 | `placeharness.py`, `placerack.py`, `placeextras.py`, `placehelm.py`, `placeblade.py`, `placeram.py` | Scrappy placements, loaded by `writeleg.py`; run alone they render mockups. |
@@ -49,7 +49,7 @@ Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into th
 
 ## Test builds (`build/test/`)
 
-Bear-Boar-Bird's test (`bearowl`) was folded into the main build on 2026-12-13 and retired. Each `<name>.sh` builds a throwaway plugin with `build_<name>.py` and installs its own MO2 mod. Keep these mods unticked when PAX is ticked.
+Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and retired. Each `<name>.sh` builds a throwaway plugin with `build_<name>.py` and installs its own MO2 mod. Keep these mods unticked when PAX is ticked.
 
 | Test | MO2 mod | What |
 |---|---|---|

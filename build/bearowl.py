@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack Bear-Boar-Bird's records, for build_plugin.py: six craftable X-01 pieces, their locked mods and recipes. Standard library.
+"""Pack Pouncer's records, for build_plugin.py: six craftable X-01 pieces, their locked mods and recipes. Standard library.
 
 Each piece is a copy of a vanilla X-01 piece with our model (models/writebearowl.py: PAX\\Armor\\BearOwl*.nif), the matching name
 ("X-01" reads the word in docs/bearowl/text.md) and a default combination of vanilla mods, locked the Cherry Bomb way:
