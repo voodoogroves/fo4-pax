@@ -44,7 +44,7 @@ First release (owner, 2026-11-29): the training options include a recipe to craf
 
 ### First discovery test (passed in game, 2026-11-29)
 
-`PAXDiscovery.esp`, MO2 mod "PAX Discovery Test"; build and install with `fo4-pax` `build/test/discovery.sh`. Chemistry station, Utility, one steel each:
+`PAXDiscovery.esp`, MO2 mod "PAX Discovery Test" (deleted 2026-12-13, test passed; `build/test/discovery.sh` rebuilds it if needed). Chemistry station, Utility, one steel each:
 
 | Recipe | Condition | Console (`cgf "PAX:DiscoveryTest.<name>"`) |
 |---|---|---|
