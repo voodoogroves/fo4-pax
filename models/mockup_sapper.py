@@ -131,7 +131,7 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
             k = math.radians(tilt)                     # lean the whole arm back from the base (top toward -Y)
             y, z = y * math.cos(k) - z * math.sin(k), y * math.sin(k) + z * math.cos(k)
             vs.append((x + at[0], y + at[1], z + at[2]))
-        shape = {"verts": vs, "tris": g, "weights": [], "bones": []}
+        shape = {"verts": vs, "tris": g, "weights": [], "bones": [], "name": q["name"]}
         objs.append((colour, (shape, g)))
     return objs
 
@@ -179,35 +179,8 @@ def bracket(at, w=8.0, h=10.0):
     return parts
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/sapper"))
-    ap.add_argument("--tool", default="pincer", choices=("pincer", "saw"), help="the hand: the Handy's pincer (middle arm) or its saw hand (left arm)")
-    ap.add_argument("--flip", default="x", choices=("x", "y"))
-    ap.add_argument("--scale", type=float, default=1.0)
-    ap.add_argument("--at", default="0,-30.5,128", help="where the arm's base lands (suit space)")
-    ap.add_argument("--hand", type=float, default=1.0, help="scale the saw hand by this factor")
-    ap.add_argument("--roll", type=float, default=0.0, help="turn the tool end about the Handy's Y axis (degrees)")
-    ap.add_argument("--tilt", type=float, default=6.0, help="lean the arm back from the base (degrees)")
-    ap.add_argument("--lean", type=float, default=30.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
-    ap.add_argument("--elbow", type=float, default=55.0, help="extra bend at the elbow (degrees)")
-    ap.add_argument("--level", type=float, default=1.0, help="how much of the arm's posed turn to undo at the saw, so it hangs (1 = fully)")
-    ap.add_argument("--forward", type=float, default=70.0, help="swing the last links and the saw toward the front by this many degrees")
-    ap.add_argument("--cut", action="store_true", default=True, help="drop the last link (LArm_7) and join the pincer on the link before it")
-    ap.add_argument("--shaft", type=float, default=1.0, help="shorten the pincer's shaft to this fraction of its length (jaws move up with it)")
-    ap.add_argument("--yaw", type=float, default=0.0)
-    ap.add_argument("--name", default="arm")
-    ap.add_argument("--size", type=int, default=560)
-    ap.add_argument("--arm-only", action="store_true", help="draw the arm and bracket without the suit")
-    args = ap.parse_args()
-    os.makedirs(args.outdir, exist_ok=True)
-    COLOURS[:] = [("suit", (96, 112, 120)), ("frame", (70, 70, 72)), ("arm", (225, 160, 40)),
-                  ("saw", (205, 210, 216)), ("bracket", (150, 60, 50)), ("disc", (235, 235, 240)), ("z", (0, 0, 0))]
-    bones = place["skeleton"](PA + "skeleton.nif")
-    suit = []
-    for n in ("body", "helmet", "larm", "rarm", "lleg", "rleg"):
-        suit += [(SUIT, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_%s.nif" % n, bones)]
-    suit += [(FRAME, (q, q["tris"])) for q in place["posed"](PA + "frame.nif", bones)]
+def arm_parts(args):
+    """The posed arm as (colour, (shape, tris)) in suit space, and where its base sits."""
     if args.tool == "saw":
         parts = [p for p in handy_arm("L") if not p[3].endswith("Palm")]     # the left arm without its own torch hand
     else:
@@ -267,7 +240,40 @@ def main():
         wrist = tuple(sum(v[k] for v in palm) / len(palm) for k in range(3))   # the pincer's palm; the jaws open from here
     corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner)
-    print("arm parts", len(arm), "pivot", tuple(round(c, 1) for c in pivot))
+    return arm, at
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/sapper"))
+    ap.add_argument("--tool", default="pincer", choices=("pincer", "saw"), help="the hand: the Handy's pincer (middle arm) or its saw hand (left arm)")
+    ap.add_argument("--flip", default="x", choices=("x", "y"))
+    ap.add_argument("--scale", type=float, default=1.0)
+    ap.add_argument("--at", default="0,-30.5,128", help="where the arm's base lands (suit space)")
+    ap.add_argument("--hand", type=float, default=1.0, help="scale the saw hand by this factor")
+    ap.add_argument("--roll", type=float, default=0.0, help="turn the tool end about the Handy's Y axis (degrees)")
+    ap.add_argument("--tilt", type=float, default=6.0, help="lean the arm back from the base (degrees)")
+    ap.add_argument("--lean", type=float, default=30.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
+    ap.add_argument("--elbow", type=float, default=55.0, help="extra bend at the elbow (degrees)")
+    ap.add_argument("--level", type=float, default=1.0, help="how much of the arm's posed turn to undo at the saw, so it hangs (1 = fully)")
+    ap.add_argument("--forward", type=float, default=70.0, help="swing the last links and the saw toward the front by this many degrees")
+    ap.add_argument("--cut", action="store_true", default=True, help="drop the last link (LArm_7) and join the pincer on the link before it")
+    ap.add_argument("--shaft", type=float, default=1.0, help="shorten the pincer's shaft to this fraction of its length (jaws move up with it)")
+    ap.add_argument("--yaw", type=float, default=0.0)
+    ap.add_argument("--name", default="arm")
+    ap.add_argument("--size", type=int, default=560)
+    ap.add_argument("--arm-only", action="store_true", help="draw the arm and bracket without the suit")
+    args = ap.parse_args()
+    os.makedirs(args.outdir, exist_ok=True)
+    COLOURS[:] = [("suit", (96, 112, 120)), ("frame", (70, 70, 72)), ("arm", (225, 160, 40)),
+                  ("saw", (205, 210, 216)), ("bracket", (150, 60, 50)), ("disc", (235, 235, 240)), ("z", (0, 0, 0))]
+    bones = place["skeleton"](PA + "skeleton.nif")
+    suit = []
+    for n in ("body", "helmet", "larm", "rarm", "lleg", "rleg"):
+        suit += [(SUIT, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_%s.nif" % n, bones)]
+    suit += [(FRAME, (q, q["tris"])) for q in place["posed"](PA + "frame.nif", bones)]
+    arm, at = arm_parts(args)
+    print("arm parts", len(arm))
     disc = [v for c, (sh, g) in arm if c == DISC for t in g for v in (sh["verts"][i] for i in t)]
     if disc:
         print("saw centre (x, y, z):", tuple(round(sum(v[k] for v in disc) / len(disc), 1) for k in range(3)), "(y negative = behind the suit's middle)")
