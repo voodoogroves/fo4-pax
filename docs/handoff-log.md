@@ -2,6 +2,12 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-13: Bear-Boar-Bird before the slot lock
+
+Moved out of the handoff:
+
+- **Pack Bear-Boar-Bird (X-01 chassis; test mod, played and merged by PR #26 on 2026-12-12; was "Bear-Owl"):** six X-01 pieces with fur, feathers, blades, mask, collar, jetpack nozzles, and locked vanilla mods (a worn enchantment per piece; the jetpack flies); names in `bearowl/text.md`; `build/test/bearowl.sh`, branch `feature/bear-owl-forearm-test`, notes in [`bearowl/notes.md`](bearowl/notes.md). Frame rate held up in downtown Boston (2026-12-12). All locked bonuses played (Dynamo and Optimized by feel). Branch pushed with a PR; fold into main PAX later (needs the Nuka-World master).
+
 ## 2026-12-13: Cherry Bomb mechanics rounds
 
 Moved out of the handoff (the round-by-round record):
