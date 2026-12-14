@@ -2,7 +2,7 @@
 
 Where things are, so a session reads the right twenty lines instead of the whole file. Update this when a script is added, retired or takes on a new job, and when the next free id moves. Every script's docstring has its usage line.
 
-**Next free record id: `0x02000951`** (the plugin has two masters, Fallout4 and Nuka-World, so own ids read `02xxxxxx`; only the low three digits matter in game. Cherry Bomb holds `0x02000900` to `0x02000921` in `cherrybomb.py`, Pack Pouncer `0x02000922` to `0x02000950` in `bearowl.py`, the PAX tab is `0x020008EF`; `backups()` counts up from `0x02000870`, so check a new range against it). Ids are never reused.
+**Next free record id: `0x02000955`** (the plugin has two masters, Fallout4 and Nuka-World, so own ids read `02xxxxxx`; only the low three digits matter in game. Cherry Bomb holds `0x02000900` to `0x02000921` in `cherrybomb.py`, Pack Pouncer `0x02000922` to `0x02000950` in `bearowl.py`, the Scrappy locked bundles `0x02000951` to `0x02000954` in `build_plugin.py` (`BUNDLE`, built with `bearowl.locked_enchantment`), the retired Tooth Blade ids `0x02000880` to `0x02000883`, the PAX tab is `0x020008EF`; `backups()` counts up from `0x02000870`, so check a new range against it). Ids are never reused.
 
 ## The pipeline (`build/build.sh`, in order)
 
