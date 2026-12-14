@@ -142,6 +142,24 @@ DOG_BOWL, LUNCHBOX = 0x00059A7E, 0x001E55E5            # MISC, behind the brick 
 DOUBLE_BARREL = 0x00092217                  # WEAP DoubleBarrelShotgun, for the torso's guns
 BRICK_NAMING = 0x02000893
 BRICK_SWAPS = {"Raider Power": "Scrappy Raider Brick", "Raider Power II": "Scrappy Raider Brick"}
+# The locked mods (the Cherry Bomb and Pack Pouncer way, owner 2026-12-14): the real vanilla Raider Misc mod stands in the
+# Misc slot where there is one (it replaces the null placeholder LEG_PAINT), a mod that cannot sit in a slot rides on one
+# worn enchantment (BUNDLE, built in build()), and every ma_ keyword but the suit's is stripped, so the workbench offers
+# nothing to swap. Keyed by the piece's name.
+RAIDER_SUIT = 0x00078593                            # ma_PA_Raider, the only mod keyword the pieces keep
+HYDRAULIC, RUSTY, SHOCKS, OPTIMIZED = 0x0020374A, 0x00184191, 0x001D0272, 0x001D0325   # vanilla Raider Misc mods
+SLOT = {"Scrappy Raider Left Leg": SHOCKS, "Scrappy Raider Right Leg": SHOCKS,
+        "Scrappy Raider Bladed Right Arm": HYDRAULIC, "Scrappy Raider Brick Left Arm": HYDRAULIC}
+HIDDEN = {"Scrappy Raider Bladed Right Arm": (RUSTY,), "Scrappy Raider Helmet": (OPTIMIZED,)}
+BUNDLE = {"Scrappy Raider Bladed Right Arm": 0x02000951, "Scrappy Raider Helmet": 0x02000952}   # ids; the effects follow from 0x953
+LOCKED_TEXT = {
+    "Scrappy Raider Left Leg": "Calibrated Shocks are built in.",
+    "Scrappy Raider Right Leg": "Calibrated Shocks are built in.",
+    "Scrappy Raider Torso": "Two shotguns in the chest fire a spread when you block, one shell a time.",
+    "Scrappy Raider Bladed Right Arm": "Hydraulic Bracers and Rusty Knuckles are built in.",
+    "Scrappy Raider Brick Left Arm": "Hydraulic Bracers are built in, and punches ignore a little armor.",
+    "Scrappy Raider Helmet": "Optimized Bracers (cheaper power attacks) and the headlamp are built in."}
+MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if (esp.edid(r) or "").startswith("ma_")}
 LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our model, editor ids, name, junk
     ((OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE), RAIDER_LEFT_LEG, RAIDER_LEG_MOD, SPIKE_LEG_MODEL,
      ("PAXScrapLegModel", "PAXScrapLegLeft", "PAXScrapLegRecipe"), LEG_NAME,
@@ -181,7 +199,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
         text("EDID", edids[0]), text("FULL", "Scrap Leg Frame"), text("DESC", ""),
         text("MODL", model), sub("DATA", mod["DATA"])]))
     # One default combination: no keywords, the included mods (7 bytes each).
-    included = (own_mod, lining, LEG_PAINT) + kept_mods
+    included = (own_mod, lining, SLOT.get(name, LEG_PAINT)) + kept_mods
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, seen = [], set()
@@ -189,16 +207,21 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
         seen.add(tag)
         if tag == "EDID":
             body.append(text("EDID", edids[1]))
+        elif tag == "KSIZ":
+            pass                                    # rewritten with the keywords, just below
+        elif tag == "KWDA":                         # no mod slots: the locked mods cannot be swapped or removed
+            keys = [k for (k,) in struct.iter_unpack("<I", data) if k not in MOD_KEYWORDS or k == RAIDER_SUIT]
+            body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
         elif tag == "FULL":
             body.append(text("FULL", name))
-            if "Bladed" in name:                    # worn effect: poisoned punches
-                body.append(u32("EITM", OWN_TOOTH_ENCH))
+            if name in BUNDLE:                      # the mods that cannot sit in a slot
+                body.append(u32("EITM", BUNDLE[name]))
             if "Brick" in name:                     # harder punches that ignore some armor
                 body.append(u32("EITM", OWN_BRICK_ENCH))
             if name.endswith("Torso"):              # the guns' script
                 body.append(u32("EITM", OWN_VOLLEY_ENCH))
         elif tag == "DESC":
-            body.append(text("DESC", ""))
+            body.append(text("DESC", LOCKED_TEXT[name]))
         elif tag == "DATA":
             value, weight, health = struct.unpack("<IfI", data)
             body.append(sub(tag, struct.pack("<IfI", value, weight, health_)))
@@ -224,9 +247,12 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
     if weld is None:
         raise SystemExit("FAIL: the vanilla welding recipe was not found")
     # The matching Raider piece is used up too: the recipe is an upgrade, not armor from nothing.
-    parts = struct.pack("<2I", STEEL, steel) + b"".join(struct.pack("<2I", *item) for item in junk + ((piece, 1),))
+    from cherrybomb import mod_costs               # the locked mods cost what they do at the vanilla bench
+    cost = dict(struct.iter_unpack("<2I", weld))
+    for item, n in [(STEEL, steel), *junk, (piece, 1), *mod_costs({SLOT.get(name)} | set(HIDDEN.get(name, ())))[0].items()]:
+        cost[item] = cost.get(item, 0) + n
     recipe = record("COBJ", own_recipe, b"".join([
-        text("EDID", edids[2]), sub("FVPA", weld + parts),
+        text("EDID", edids[2]), sub("FVPA", b"".join(struct.pack("<2I", *c) for c in cost.items())),
         text("DESC", RECIPE_WARNING), u32("CNAM", own),
         u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
     return omod, armo, recipe
@@ -247,60 +273,13 @@ def backups():
         text("DESC", "A stand-in for one lost to the scrap pile."), u32("CNAM", item),
         u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
         for n, (edid, item, cost) in enumerate(BACKUPS)]
-OWN_TOOTH_SPELL, OWN_TOOTH_PERK, OWN_TOOTH_EFFECT, OWN_TOOTH_ENCH = 0x02000880, 0x02000881, 0x02000882, 0x02000883
-TOOTH_ENCHANTS = (0x00085700,)     # Kremvh's Tooth's legendary poison; its bleed was dropped as too strong
-KNUCKLE_SPELL = 0x0014615A                    # SpellPA_RustyKnuckles, a spell delivered by a hit
-APPLY_ON_HIT = (51, 10)                       # perk entry point and function, as Rusty Knuckles' perk
 
 
-def tooth_effects():
-    """What wearing the bladed arm does: a hidden perk whose punches carry the Tooth's poison,
-    granted by a constant enchantment on the piece. No script."""
-    wanted = {KNUCKLE_SPELL, ADD_PERK_EFFECT, ADD_PERK_ENCH, *TOOTH_ENCHANTS}
-    vanilla = {formid: fields for _, formid, fields in esp.records(str(GAME), {"MGEF", "ENCH", "SPEL"})
-               if formid in wanted}
-    if set(vanilla) != wanted:
-        raise SystemExit("FAIL: a vanilla record for the Tooth's effects was not found")
-    hit = dict(vanilla[KNUCKLE_SPELL])
-    # The weapon enchantments' own effect entries, unchanged: same effects, strength and duration.
-    effects = []
-    for ench in TOOTH_ENCHANTS:
-        copied = [sub(tag, data) for tag, data in vanilla[ench] if tag in ("EFID", "EFIT", "CTDA")]
-        if not copied:
-            raise SystemExit("FAIL: a Tooth enchantment holds no effect")
-        effects += copied
-    spell = record("SPEL", OWN_TOOTH_SPELL, b"".join([
-        text("EDID", "PAXToothHit"), sub("OBND", bytes(12)), text("FULL", "Tooth Blade"),
-        sub("ETYP", hit["ETYP"]), text("DESC", ""), sub("SPIT", hit["SPIT"])] + effects))
-    # Weapon tab (1 of 3): unarmed attacks only.
-    perk_ = record("PERK", OWN_TOOTH_PERK, b"".join([
-        text("EDID", "PAXToothPerk"), text("FULL", "Tooth Blade"),
-        text("DESC", "Punches hit a little harder and poison."), sub("DATA", bytes((0, 0, 1, 0, 1))),
-        sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((*APPLY_ON_HIT, 3))),
-        sub("PRKC", bytes((1,))), condition(HAS_KEYWORD, UNARMED),
-        sub("EPFT", b"\x05"), sub("EPFB", bytes(2)), u32("EPFD", OWN_TOOTH_SPELL), sub("PRKF", b""),
-        # and the same attack damage entry as the brick arm's.
-        sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((ATTACK_DAMAGE, 3, 3))),
-        sub("PRKC", bytes((1,))), condition(HAS_KEYWORD, UNARMED),
-        sub("EPFT", b"\x01"), sub("EPFB", struct.pack("<H", 1)),
-        sub("EPFD", struct.pack("<f", ARM_DAMAGE)), sub("PRKF", b"")]))
-    data = dict(vanilla[ADD_PERK_EFFECT])["DATA"]
-    if data.count(VANILLA_PERK) != 1:
-        raise SystemExit("FAIL: the vanilla add-perk effect is not as expected")
-    effect = record("MGEF", OWN_TOOTH_EFFECT, b"".join([
-        text("EDID", "PAXToothAddPerk"), text("FULL", "Tooth Blade"),
-        sub("DATA", data.replace(VANILLA_PERK, struct.pack("<I", OWN_TOOTH_PERK))),
-        sub("SNDD", b""), sub("DNAM", bytes(4))]))
-    ench = record("ENCH", OWN_TOOTH_ENCH, b"".join([
-        text("EDID", "PAXToothEnch"), sub("OBND", bytes(12)), text("FULL", "Tooth Blade"),
-        sub("ENIT", dict(vanilla[ADD_PERK_ENCH])["ENIT"]),
-        u32("EFID", OWN_TOOTH_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
-    return spell, perk_, effect, ench
 OWN_BRICK_PERK, OWN_BRICK_EFFECT, OWN_BRICK_ENCH = 0x02000894, 0x02000895, 0x02000896
 # Perk entries, both "multiply value" on unarmed attacks: attack damage up, and the target's damage
 # resistance down (entry 37, as the vanilla PlayerPerk's melee armor penetration).
 ARM_DAMAGE = 1.10                       # each arm, as a vanilla Brawling arm lining
-BRICK_ENTRIES = ((ATTACK_DAMAGE, ARM_DAMAGE), (37, 0.90))      # 10% of armor, as a Weighted lining
+BRICK_ENTRIES = ((37, 0.90),)      # 10% of armor, as a Weighted lining; the damage is the Hydraulic Bracers' now
 
 
 def brick_effects():
@@ -309,7 +288,7 @@ def brick_effects():
     vanilla = {formid: dict(fields) for _, formid, fields in esp.records(str(GAME), {"MGEF", "ENCH"})
                if formid in (ADD_PERK_EFFECT, ADD_PERK_ENCH)}
     body = [text("EDID", "PAXBrickPerk"), text("FULL", "Brick Ram"),
-            text("DESC", "Punches hit harder and ignore some armor."), sub("DATA", bytes((0, 0, 1, 0, 1)))]
+            text("DESC", "Punches ignore a little armor."), sub("DATA", bytes((0, 0, 1, 0, 1)))]
     for number, (entry, value) in enumerate(BRICK_ENTRIES):
         body += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((entry, 3, 3))),
                  sub("PRKC", bytes((1,))), condition(HAS_KEYWORD, UNARMED),
@@ -566,7 +545,6 @@ def super_arm(spec):
 
 def build():
     leg_mods, legs, leg_recipes = map(list, zip(*(crafted_leg(*spec) for spec in LEGS)))
-    tooth_spell, tooth_perk, tooth_effect, tooth_ench = tooth_effects()
     brick_perk, brick_effect, brick_ench = brick_effects()
     volley_aim, volley_weapon = volley_gun()
     torso_effect, torso_ench = torso_effects()
@@ -578,15 +556,20 @@ def build():
     names = [naming(), naming(BLADED_NAMING, "PAXBladedNaming", BLADED_SWAPS),
              naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS),
              naming(SUPER_NAMING, "PAXSuperNaming", SUPER_SWAPS)]
-    groups = [("KYWD", [category_keyword()]), ("MGEF", [tooth_effect, brick_effect, torso_effect, super_effect, disguise_effect, piece_effect]),
+    import bearowl                                              # Pack Pouncer, X-01 (build/bearowl.py); its locked_enchantment is ours too
+    next_id, bundles = 0x02000953, []
+    for name, mods in HIDDEN.items():
+        made, next_id = bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, next_id)
+        bundles += made
+    groups = [("KYWD", [category_keyword()]), ("MGEF", [brick_effect, torso_effect, super_effect, disguise_effect, piece_effect]),
               ("GLOB", [count]),
-              ("ENCH", [tooth_ench, brick_ench, torso_ench, left_ench] + plain_enchs), ("SPEL", [tooth_spell, disguise_spell]),
+              ("ENCH", [brick_ench, torso_ench, left_ench] + plain_enchs), ("SPEL", [disguise_spell]),
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs + super_armors),
-              ("COBJ", leg_recipes + backups() + super_recipes), ("PERK", [tooth_perk, brick_perk, super_perk]),
+              ("COBJ", leg_recipes + backups() + super_recipes), ("PERK", [brick_perk, super_perk]),
               ("OMOD", leg_mods + super_mods), ("INNR", names)]
-    import bearowl                                              # Pack Pouncer, X-01 (build/bearowl.py)
     import cherrybomb                                           # the Cherry Bomb T-51 set (build/cherrybomb.py)
-    for tag, records in cherrybomb.groups() + bearowl.groups():
+    for tag, records in cherrybomb.groups() + bearowl.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
+                                                                  ("MGEF", [r for r in bundles if r[:4] == b"MGEF"])]:
         found = next((g for g in groups if g[0] == tag), None)
         if found:
             found[1].extend(records)
