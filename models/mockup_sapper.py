@@ -94,7 +94,7 @@ def saw_hand(parts, scale=1.0):
     return out, tip
 
 
-def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None, lean2=0.0, fwd2=0.0, joint2=None, base_yaw=0.0, base_pitch=0.0, lean3=0.0, joint3=None, snap=None, roll5=0.0, axis5=None, up5=0.0, roll6=0.0, yaw6=0.0):
+def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None, lean2=0.0, fwd2=0.0, joint2=None, base_yaw=0.0, base_pitch=0.0, lean3=0.0, joint3=None, snap=None, roll5=0.0, axis5=None, up5=0.0, roll6=0.0, yaw6=0.0, j56=None):
     """Move the parts: scale about the pivot, half a turn about X or Y, yaw about Z, then to `at`."""
     def spin(p, c, deg):                                   # turn about the Y axis through c; the top moves toward -X
         r = math.radians(deg)
@@ -105,6 +105,16 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
         r = math.radians(deg)
         dy, dz = p[1] - c[1], p[2] - c[2]
         return (p[0], c[1] + dy * math.cos(r) - dz * math.sin(r), c[2] + dy * math.sin(r) + dz * math.cos(r))
+
+    rolled56 = None
+    if j56 is not None:                                     # where sections 5 and 6 meet, after section 5 has turned
+        (cx, cy, cz), (ax, ay, az) = axis5
+        r = math.radians(roll5); co, si = math.cos(r), math.sin(r)
+        dx, dy, dz = j56[0] - cx, j56[1] - cy, j56[2] - cz
+        k = ax * dx + ay * dy + az * dz
+        rolled56 = (cx + dx * co + (ay * dz - az * dy) * si + ax * k * (1 - co),
+                    cy + dy * co + (az * dx - ax * dz) * si + ay * k * (1 - co),
+                    cz + dz * co + (ax * dy - ay * dx) * si + az * k * (1 - co))
 
     def pose(v, bone):                                     # the chain in model space, before the turn: elbow, then the second section's lean, then the first's
         d0 = None
@@ -117,7 +127,8 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
                  cy + dy * co + (az * dx - ax * dz) * si + ay * k * (1 - co),
                  cz + dz * co + (ax * dy - ay * dx) * si + az * k * (1 - co))
         if roll6 and bone in ("LArm_6", "LArm_7", "LArm_Palm"):   # the last section and the claw swing round section 5's axis to the other side
-            (cx, cy, cz), (ax, ay, az) = axis5
+            (ax, ay, az) = axis5[1]
+            cx, cy, cz = rolled56
             r = math.radians(roll6); co, si = math.cos(r), math.sin(r)
             dx, dy, dz = v[0] - cx, v[1] - cy, v[2] - cz
             k = ax * dx + ay * dy + az * dz
@@ -195,7 +206,7 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
                 if bone in LAST:
                     p_ = (p_[0], p_[1], p_[2] + up5)
                 if yaw6 and bone in ("LArm_6", "LArm_7", "LArm_Palm"):   # swing the last section and claw about the upright through where section 5 ends
-                    jx = xform(pose(axis5[0], "LArm_5"))
+                    jx = xform(pose(j56, "LArm_5"))
                     jx = (jx[0] + carry[0], jx[1] + carry[1], jx[2] + carry[2] + up5)
                     r = math.radians(yaw6); dx, dy = p_[0] - jx[0], p_[1] - jx[1]
                     p_ = (jx[0] + dx * math.cos(r) - dy * math.sin(r), jx[1] + dx * math.sin(r) + dy * math.cos(r), p_[2])     # the rest of the arm hangs from the mount's joint, wherever the mount turned it
@@ -203,7 +214,9 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
             dbg.setdefault(bone, []).append(p_)
         shape = {"verts": vs, "tris": g, "weights": [], "bones": [], "name": q["name"]}
         objs.append((colour, (shape, g)))
-    if os.environ.get("SAPDBG"):                           # the sections' axes as the viewer sees them from behind: degrees below horizontal, going toward the wearer's left
+    if os.environ.get("SAPDBG"):
+        for a_, b_ in (("LArm_4", "LArm_5"), ("LArm_5", "LArm_6")):
+            print(a_, b_, "closest verts", round(min(math.dist(p, q) for p in dbg[a_] for q in dbg[b_]), 2))                           # the sections' axes as the viewer sees them from behind: degrees below horizontal, going toward the wearer's left
         for b in ("LArm_2", "LArm_3", "LArm_4", "LArm_5"):
             S = dbg[b]; n = len(S); cx = sum(v[0] for v in S) / n; cz = sum(v[2] for v in S) / n
             th = 0.5 * math.atan2(2 * sum((v[0] - cx) * (v[2] - cz) for v in S), sum((v[0] - cx) ** 2 for v in S) - sum((v[2] - cz) ** 2 for v in S))
@@ -374,10 +387,13 @@ def arm_parts(args):
                 n_[k] += d[k] * dot
         l_ = math.sqrt(sum(x * x for x in n_)); w = tuple(x / l_ for x in n_)
     axis5 = (c45, w)
+    a6 = verts_of("LArm_6")
+    t56 = near(a6, a5)
+    j56 = tuple(sum(v[k] for v in t56) / len(t56) for k in range(3))
     snap = (nrm, (c34[0], c34[2]), u) if args.snap else None
     corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner,
-                 getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0), args.lean3, joint3, snap, args.roll5, axis5, args.up5, args.roll6, args.yaw6)
+                 getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0), args.lean3, joint3, snap, args.roll5, axis5, args.up5, args.roll6, args.yaw6, j56)
     return arm, at
 
 
