@@ -40,6 +40,7 @@ def handy_arm(side="L"):
     """The Handy's `side` arm as a list of (colour, (shape, tris)) in the model's own space."""
     nif = Nif(HANDY)
     out = []
+    mapped = {}
     for q in nif.shapes():
         if not q["name"].startswith("Arms"):
             continue
@@ -47,6 +48,15 @@ def handy_arm(side="L"):
             v0 = g[0][0]
             bone = q["bones"][max(q["weights"][v0], key=lambda bw: bw[1])[0]]
             if not bone.startswith(side + "Arm"):
+                continue
+            if side == "M":
+                # The middle arm bends forward (Y) where the left arm bends outward (X): turn it a quarter so it reads
+                # like the left one, and name its bones like the left arm's so the posing code treats both alike.
+                if id(q) not in mapped:
+                    mapped[id(q)] = dict(q, verts=[(-v[1], v[0], v[2]) for v in q["verts"]])
+                name = "LArm_Palm" if "Palm" in bone else "LArm_" + bone[len("MArm_"):]
+                colour = (DISC if "Bone" in bone else SAW) if name == "LArm_Palm" else ARM        # the pincer jaws are the DISC colour
+                out.append((colour, mapped[id(q)], g, name))
                 continue
             colour = (DISC if len(g) == 256 else SAW) if bone.endswith("Palm") else ARM    # the 256-triangle part is the saw disc
             out.append((colour, q, g, bone))
@@ -143,6 +153,7 @@ def bracket(at, w=8.0, h=10.0, d=2.5):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/sapper"))
+    ap.add_argument("--tool", default="pincer", choices=("pincer", "saw"), help="the hand: the Handy's pincer (middle arm) or its saw hand (left arm)")
     ap.add_argument("--flip", default="x", choices=("x", "y"))
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--at", default="0,-30.5,128", help="where the arm's base lands (suit space)")
@@ -166,7 +177,10 @@ def main():
     for n in ("body", "helmet", "larm", "rarm", "lleg", "rleg"):
         suit += [(SUIT, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_%s.nif" % n, bones)]
     suit += [(FRAME, (q, q["tris"])) for q in place["posed"](PA + "frame.nif", bones)]
-    parts = [p for p in handy_arm("L") if not p[3].endswith("Palm")]     # the arm without its own torch hand
+    if args.tool == "saw":
+        parts = [p for p in handy_arm("L") if not p[3].endswith("Palm")]     # the left arm without its own torch hand
+    else:
+        parts = handy_arm("M")                                               # the middle arm with its pincer
     vs = [q["verts"][i] for _, q, g, _b in parts for t in g for i in t]
     top = max(vs, key=lambda v: v[2])                       # the shoulder end, before the turn
     pivot = (top[0], top[1], top[2])
@@ -175,8 +189,12 @@ def main():
         pts = [q["verts"][i] for c, q, g, bb in parts if bb == b for t in g for i in t]
         return tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
     elbow_at = tuple((cen("LArm_3")[k] + cen("LArm_4")[k]) / 2 for k in range(3))
-    hand_parts, wrist = saw_hand(parts, args.hand)         # wrist: where the hand sits on the last link
-    parts = parts + hand_parts
+    if args.tool == "saw":
+        hand_parts, wrist = saw_hand(parts, args.hand)     # wrist: where the hand sits on the last link
+        parts = parts + hand_parts
+    else:
+        palm = [q["verts"][i] for c, q, g, bb in parts if bb == "LArm_Palm" and c == SAW for t in g for i in t]
+        wrist = tuple(sum(v[k] for v in palm) / len(palm) for k in range(3))   # the pincer's palm; the jaws open from here
     corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner)
     print("arm parts", len(arm), "pivot", tuple(round(c, 1) for c in pivot))
