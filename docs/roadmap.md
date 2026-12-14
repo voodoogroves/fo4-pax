@@ -64,6 +64,16 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
   - Heavier than the workbench arm: `macrobotarm01` (7,500 triangles), `macrobotarm02` (16,700), `indmachinerobotarm01` (11,900), `indmachinerobotarm02` (17,100), `macmechtrackarma01` (26,100). `macrobotarmgantry01` has the same counts as `macrobotarm01`.
   - Also named, not opened: the boat crane (`setdressing/boats/crane_01`), the Institute synth-lab arm (`inssynthproduction`), a forklift.
 - Look ideas still open: signal lantern, dead-drop pouches, the Automatron Handy "construction" armor parts (`dlc01/robot/parts/handy/handyconstruction...`, not opened).
+- **Brainstorm 2026-12-13 (owner, chat; nothing built, nothing checked in the game files yet):**
+  - **Frame:** a second T-51 (Cherry Bomb has the first). Effects are tied to the single piece for now; if one proves too strong, tie it to the full set or add another limit.
+  - **Look, neck:** a gorget-style neck guard patterned on the heavy combat armor's neck protector, to read as bomb protection. Source mesh not yet found.
+  - **Look, arm (changes the "two arms" idea above):** ONE inverted Mr. Handy arm, swan neck, rising off the **left** back or shoulder. The owner thinks this came up in an earlier session; no record of it was found in past chats, so treat it as the owner's idea. Blade-or-pincer choice still open.
+  - **Look, belts and legs:** tools and pouches on the belt and legs like the heavy Operator armor (the notes above name the Operator light-armor legs; the heavy set is not yet checked).
+  - **Torso:** explosion damage reduction, dense and/or padded (the owner's words; whether these are real vanilla mods or something we write is unchecked). Either both on the torso, or one on the torso and one on an arm. Working lean: dense on the torso, padded on an arm (not confirmed).
+  - **Arms:** the usual unarmed bonus is replaced by a damage bonus for tool-type weapons (the tool list in "Idea" above). Same open mechanism question: matching specific weapons by perk condition. Melee tools are likelier to group cleanly than the nail gun, Railway Rifle and saw blade launcher.
+  - **Legs:** a **reduction** (not immunity) in incoming stagger. Another modder's work shows leg-plus-torso stagger effects are buildable, and the vanilla pneumatic torso mod reduces incoming stagger by 1; whether a power armor piece can use that effect is unchecked. Note in `compatibility.md` that stagger mods from others could overlap.
+  - **Head:** undecided; the owner wants to read the game files first. Candidates: a visor that boosts hacking and lockpicking (Pack Pouncer already has Detect Life, so this keeps the helmets distinct), or a mine and trap highlight (feasibility unknown).
+  - **Numbers:** none chosen (explosion reduction, damage bonus, stagger points).
 - Perk idea (open): quiet and tidy; Suit Lockpick fits here.
 - Caveat: the Railroad is a faction, though an off-center one. Alternative with no faction: a dockside rigger.
 - Motion: see "Animation" in section B (rigid arms; idle motion is a post-1.0 question).
@@ -91,6 +101,17 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
   - Far Harbor Children of Atom skull bowls (`dlc03/setdressing/childrenofatom/`, three variants).
 - **Vine sources:** `BlastedForestVines...` (base game; Nuka-World adds more clusters, corners and hanging vines), `Briar_Vines` (Nuka-World), roots and brambles (base game and Far Harbor). Not opened; whether they can be skinned to a suit is unknown.
 - **Glowing cracks:** the Assaultron suit proved emissive glow in game (Alexandria `fo4-palette-and-glow`): a surface glow set in the material, with a glow map to limit it to chosen parts (the cracks). A glow does not light its surroundings. A separate effect-shape halo is the fallback. Not tried on this suit.
+- **Brainstorm 2026-12-13 (owner, chat; nothing built, nothing checked in the game files yet):**
+  - **Role:** an ambusher built on terror and obscured vision, **not** invisibility (not a Stealth Boy or chameleon). Keeps it apart from the Super T45 (social disguise) and the Sapper (quiet, tool-based).
+  - **Mist, two layers:** (1) an **always-on mist** around the suit, cosmetic first; whether a looping effect can be attached to a suit is unchecked (Cherry Bomb's lights show attached effects work); (2) a **pulse**, like a Glowing One's radiation burst (the owner's reference, unchecked), fired **on block**, with the mist flaring. The glowing cracks dim while sneaking and flare on block or pulse.
+  - **Pulse build (idea):** a Hazard record (lifetime, radius, interval, a spell on every actor in range; the caster is never affected, so the wearer is safe but companions are not unless limited). Start from the Robobrain smoke claw: explosion `DLC01SmokeBombExplosionNoVatsBlock`, hazard spell `DLC01SmokeBombHazardSpell` (vanilla effect is poison damage; we would swap in our own effect and a mist look). A cooldown stops block-spamming.
+  - **Pulse effect (owner pick): Frenzy**, enemies attack each other. The effect type is unconfirmed in the game files; fear (flee) and calm were the alternatives. Whether the pulse also warps the wearer's screen as a cost is open. It must work in combat (owner).
+  - **Block trigger:** the blocking condition is proven (the Super T45 shield perk, function 569); the owner says Scrappy fires on block too.
+  - **Chest aura:** the owner liked a **radiation damage aura on the chest** (a robot's, in place of the Tesla aura; which robot is not yet identified) but prefers the hallucinogen. Whether it ships alongside or is dropped is open.
+  - **Dark, quiet:** a bonus in low light or darkness (a light-level condition is unchecked; study the vanilla Night Person perk), **darkvision on the helmet**, and **quiet** footsteps. The Sapper also has quiet legs, so differ in strength or kind.
+  - **Charisma (owner):** a boost to Intimidation and related Charisma perks (Intimidation, Wasteland Whisperer). Lean: **+1 Charisma per piece**, the Super T45's +1 Strength pattern; it also moves barter prices and dialogue checks. A narrower intimidation-only bonus is the alternative, feasibility unknown. Price it under the cost rules in `common.md`.
+  - **Name:** *Dark Whisperer* fits the Wasteland Whisperer perk; still not final.
+  - **Open spikes this adds:** find the mist visual in the game files; copy the smoke hazard and give it the frenzy effect; a light-level condition; whether a looping mist attaches to a suit.
 - Why X-01: the sleek frame gives the biggest contrast with the other four, and the glow is already proven.
 - Needs: Far Harbor (whale bones, skull bowls); Nuka-World if its vines are used.
 
