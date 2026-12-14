@@ -29,7 +29,7 @@ place = runpy.run_path(os.path.join(HERE, "placeshield.py"))
 PA = os.path.expanduser("~/Games/pax-build/extracted/meshes/actors/powerarmor/characterassets/")
 HANDY = os.path.join(REPO, "work/sapper/meshes/actors/robot/characterassets/mrhandy.nif")
 
-SUIT, FRAME, ARM, SAW, BRACKET = 1, 2, 3, 4, 5
+SUIT, FRAME, ARM, SAW, BRACKET, DISC = 1, 2, 3, 4, 5, 6
 
 
 def handy_arm(side="L"):
@@ -44,18 +44,24 @@ def handy_arm(side="L"):
             bone = q["bones"][max(q["weights"][v0], key=lambda bw: bw[1])[0]]
             if not bone.startswith(side + "Arm"):
                 continue
-            colour = SAW if bone.endswith("Palm") else ARM
+            colour = (DISC if len(g) == 256 else SAW) if bone.endswith("Palm") else ARM    # the 256-triangle part is the saw disc
             out.append((colour, q, g))
     return out
 
 
-def turned(parts, flip, scale, yaw, at, pivot):
+def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0):
     """Move the parts: scale about the pivot, half a turn about X or Y, yaw about Z, then to `at`."""
     t = math.radians(yaw)
     objs = []
     for colour, q, g in parts:
         vs = []
         for v in q["verts"]:
+            if hand != 1.0 and colour in (SAW, DISC):
+                v = tuple(wrist[k] + (v[k] - wrist[k]) * hand for k in range(3))
+                if roll:                                  # turn the tool about the Handy's Y axis, at the wrist
+                    r = math.radians(roll)
+                    dx, dz = v[0] - wrist[0], v[2] - wrist[2]
+                    v = (wrist[0] + dx * math.cos(r) + dz * math.sin(r), v[1], wrist[2] - dx * math.sin(r) + dz * math.cos(r))
             x, y, z = ((v[k] - pivot[k]) * scale for k in range(3))
             if flip == "x":
                 y, z = -y, -z
@@ -83,8 +89,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/sapper"))
     ap.add_argument("--flip", default="x", choices=("x", "y"))
-    ap.add_argument("--scale", type=float, default=0.9)
-    ap.add_argument("--at", default="-8,-26,112", help="where the arm's base lands (suit space)")
+    ap.add_argument("--scale", type=float, default=1.0)
+    ap.add_argument("--at", default="0,-24,116", help="where the arm's base lands (suit space)")
+    ap.add_argument("--hand", type=float, default=2.0, help="enlarge the tool end (the palm parts) by this factor")
+    ap.add_argument("--roll", type=float, default=0.0, help="turn the tool end about the Handy's Y axis (degrees)")
+    ap.add_argument("--saw-only", action="store_true", help="keep only the disc, not the torch parts")
     ap.add_argument("--yaw", type=float, default=0.0)
     ap.add_argument("--name", default="arm")
     ap.add_argument("--size", type=int, default=560)
@@ -92,18 +101,23 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     COLOURS[:] = [("suit", (96, 112, 120)), ("frame", (70, 70, 72)), ("arm", (225, 160, 40)),
-                  ("saw", (205, 210, 216)), ("bracket", (50, 50, 52)), ("z", (0, 0, 0))]
+                  ("saw", (205, 210, 216)), ("bracket", (50, 50, 52)), ("disc", (235, 235, 240)), ("z", (0, 0, 0))]
     bones = place["skeleton"](PA + "skeleton.nif")
     suit = []
     for n in ("body", "helmet", "larm", "rarm", "lleg", "rleg"):
         suit += [(SUIT, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_%s.nif" % n, bones)]
     suit += [(FRAME, (q, q["tris"])) for q in place["posed"](PA + "frame.nif", bones)]
     parts = handy_arm("L")
+    if args.saw_only:
+        parts = [p for p in parts if p[0] in (ARM, DISC)]
     vs = [q["verts"][i] for _, q, g in parts for t in g for i in t]
     top = max(vs, key=lambda v: v[2])                       # the shoulder end, before the turn
     pivot = (top[0], top[1], top[2])
     at = tuple(float(c) for c in args.at.split(","))
-    arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot)
+    palm = [v for c, q, g in parts if c in (SAW, DISC) for t in g for v in (q["verts"][i] for i in t)]
+    rest = [v for c, q, g in parts if c == ARM for t in g for v in (q["verts"][i] for i in t)]
+    wrist = min(palm, key=lambda p: min(sum((p[k] - r[k]) ** 2 for k in range(3)) for r in rest[::7]))    # the palm point nearest the forearm
+    arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll)
     print("arm parts", len(arm), "pivot", tuple(round(c, 1) for c in pivot))
     render(([] if args.arm_only else suit) + arm + [bracket(at)], args.size, os.path.join(args.outdir, "sapper_%s.png" % args.name))
 
