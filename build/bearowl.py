@@ -62,14 +62,16 @@ EXTRA = {"right arm": (0x0200093F, (0x1CCE17, 0x203747), PACK | 0x2740D, (0x264D
          "torso": (0x02000941, (0x18357C, 0x1D0332), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
          "left leg": (0x02000942, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
          "right leg": (0x02000943, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
-         "helmet": (None, (), PACK | 0x27709, ())}
+         "helmet": (None, (0x183518,), PACK | 0x27709, (0x264DB,))}
 
 
 # The real vanilla mods installed by default in the Misc slot (replacing the null placeholder 0x77D3A), which the
 # player may swap or remove; and the ones kept hidden on the piece's own enchantment, which cannot come off.
-SLOT = {"right arm": 0x203747, "left arm": 0x203747, "torso": 0x1D0332, "left leg": 0x1D0271, "right leg": 0x1D0271}
+SLOT = {"right arm": 0x203747, "left arm": 0x203747, "torso": 0x1D0332, "left leg": 0x1D0271, "right leg": 0x1D0271,
+        "helmet": 0x183518}          # the helmet: Detect Life (the Targeting HUD cloak)
 # Lining D in place of Lining A (vanilla ids) on the locked pieces, which lose the lining slot: +60 DR and +60 ER a piece.
-LINING = {0x77DA8: 0x1834EA, 0x77DA5: 0x1834DA, 0x77DA7: 0x1834DE}      # torso, arm, leg: Lining A: Lining D
+LINING = {0x77DA8: 0x1834EA, 0x77DA5: 0x1834DA, 0x77DA7: 0x1834DE,      # torso, arm, leg: Lining A: Lining D
+          0x77DA6: 0x1834D6}                                             # helmet (Lining D reads "Mk. IV" in game)
 HIDDEN = {"right arm": (0x1CCE17,), "left arm": (0x1CFE47,), "torso": (0x18357C,)}
 # Cherry Bomb's lock: strip every ma_ keyword but the suit type and Material (paint); removing ma_PA_Misc alone left the slot.
 KEEP_KEYWORDS = {0x18DFCA, 0x18DFCB}                      # ma_PA_X01, ma_PA_Material

@@ -28,4 +28,4 @@ description: Explosive Vent sits in the slot. Both legs together make the bigges
 
 ## helmet
 name: Bear-Boar-Bird Helmet
-description: Fur, feathers and a mask. Mod slots stay open.
+description: Fur, feathers and a mask. Detect Life and the Mk. IV lining are built in.
