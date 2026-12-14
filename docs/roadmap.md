@@ -1,6 +1,6 @@
 # PAX roadmap (draft, updated 2026-12-13)
 
-**Draft sort, not decisions.** Built from every note in `docs/`; the owner's calls are in `Rhodes/docs/decisions.md`. Current state is in [`handoff.md`](handoff.md).
+**Draft sort, not decisions.** Built from every note in `docs/`; the owner's calls are in [`decisions.md`](decisions.md). Current state is in [`handoff.md`](handoff.md).
 
 ## Targets (owner, 2026-12-09, conversation; not yet logged)
 
