@@ -76,7 +76,10 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
     return objs
 
 
-def bracket(at, w=9.0, h=12.0, d=2.0):
+PLATE_Y = -28.7          # the back plate between the tanks (T-51 body, z 123 to 133, x -4 to 4); the wheel valve below it tops out near z 114
+
+
+def bracket(at, w=8.0, h=10.0, d=2.5):
     """A flat plate on the upper back, centred at `at`, lying against the back (normal along Y)."""
     x0, x1, z0, z1, y0, y1 = at[0] - w / 2, at[0] + w / 2, at[2] - h / 2, at[2] + h / 2, at[1] - d, at[1]
     vs = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
@@ -92,7 +95,7 @@ def main():
     ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/sapper"))
     ap.add_argument("--flip", default="x", choices=("x", "y"))
     ap.add_argument("--scale", type=float, default=1.0)
-    ap.add_argument("--at", default="0,-31,116", help="where the arm's base lands (suit space)")
+    ap.add_argument("--at", default="0,-30.5,128", help="where the arm's base lands (suit space)")
     ap.add_argument("--hand", type=float, default=2.0, help="enlarge the tool end (the palm parts) by this factor")
     ap.add_argument("--roll", type=float, default=0.0, help="turn the tool end about the Handy's Y axis (degrees)")
     ap.add_argument("--saw-only", action="store_true", help="keep only the disc, not the torch parts")
@@ -122,7 +125,7 @@ def main():
     wrist = min(palm, key=lambda p: min(sum((p[k] - r[k]) ** 2 for k in range(3)) for r in rest[::7]))    # the palm point nearest the forearm
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt)
     print("arm parts", len(arm), "pivot", tuple(round(c, 1) for c in pivot))
-    render(([] if args.arm_only else suit) + arm + [bracket(at)], args.size, os.path.join(args.outdir, "sapper_%s.png" % args.name))
+    render(([] if args.arm_only else suit) + arm + [bracket((at[0], PLATE_Y, at[2]))], args.size, os.path.join(args.outdir, "sapper_%s.png" % args.name))
 
 
 if __name__ == "__main__":
