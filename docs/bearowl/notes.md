@@ -1,6 +1,6 @@
-# Pack Bear-Boar-Bird (X-01 chassis)
+# Pack Pouncer (X-01 chassis)
 
-Formerly "Bear-Owl" (renamed 2026-12-12, owner's call; ids, file names and editor ids keep "BearOwl"). **Folded into main PAX on 2026-12-13** (built, not yet played from the main plugin): `build/bearowl.py` holds the records and `build/build.sh` the model steps (`models/writebearowl.py --piece rarm|larm|body|lleg|rleg|helmet`, first-person copies of the plain X-01 arms and torso); the test mod "PAX BearOwl Test" and `build/test/bearowl.sh` are retired. Recipes sit on the PAX tab. Ids are the test mod's moved up by 0x1F (0x903 to 0x950 became 0x922 to 0x950 with 0x02 as the high byte; a test save's pieces do not carry over). The Pack meshes are extracted from Nuka-World by `build.sh`. `models/mockup_bearowl.py` is the flat-colour mockup.
+Formerly "Bear-Owl", then "Bear-Boar-Bird"; **Pack Pouncer** since 2026-12-13 (owner's call, logged); ids, file names and editor ids keep "BearOwl". **Folded into main PAX on 2026-12-13** (built, not yet played from the main plugin): `build/bearowl.py` holds the records and `build/build.sh` the model steps (`models/writebearowl.py --piece rarm|larm|body|lleg|rleg|helmet`, first-person copies of the plain X-01 arms and torso); the test mod "PAX BearOwl Test" and `build/test/bearowl.sh` are retired. Recipes sit on the PAX tab. Ids are the test mod's moved up by 0x1F (0x903 to 0x950 became 0x922 to 0x950 with 0x02 as the high byte; a test save's pieces do not carry over). The Pack meshes are extracted from Nuka-World by `build.sh`. `models/mockup_bearowl.py` is the flat-colour mockup.
 
 **Every name and description lives in [`text.md`](text.md)**; the build reads it. Edit there and rebuild.
 
@@ -41,3 +41,7 @@ The hidden effects: one own ENCH per piece (`locked_enchantment`) copies the eff
 - A set-contingent bonus (the owner dropped the plain jump-height bonus: a big jump triggers the power armor landing all the time).
 - Frame rate: the owner took the full set through downtown Boston on the Deck on 2026-12-12 and it "seems to hold up" (no overlay numbers; the set adds about 56k triangles).
 - The beak sticks out below the chin line in the mockup; not asked for in game. Dark fur patches: left, owner is fine with it.
+
+## Helmet lock (2026-12-13, played: Detect Life works)
+
+The helmet is locked like the other five: **Detect Life** (`PA_X01_Helmet_Misc_DetectLife` 0x183518, the Targeting HUD cloak enchantment) in the Misc slot, **Lining D** ("Mk. IV" in game) in place of Lining A, every `ma_` keyword but X-01 and Material stripped. Material stays, so paint is allowed; the look should not change with it (check). The recipe adds Detect Life and Lining D's costs and the Science perk 0x264DB. Why Detect Life: it makes "sees prey, then pounces" literal; fallback is Recon (`PA_X01_Helmet_Misc_Recon`, `ReconScopeEquipped`). There is no night vision helmet mod in the base game (keywords only). Played 2026-12-13: it works; living things (Codsworth, through a wall) glow red.

@@ -38,7 +38,7 @@ Draft sensor toggles and companion support are not in these.
 
 ## Frames and themes
 
-Which frame carries which theme, and what is built, lives in one place: [`roadmap.md`](roadmap.md) (decision 2026-12-11 in Rhodes `docs/decisions.md`). Do not copy a theme table here; it went stale four times. In short: Raider = Scrappy Raider and T-45 = Super T45 (built); T-51 = engineer, plus the Cherry Bomb speed frame (test); T-60 = Atom Cats and more; X-01 = glowing, feral, bones, plus Pack Bear-Boar-Bird (test).
+Which frame carries which theme, and what is built, lives in one place: [`roadmap.md`](roadmap.md) (decision 2026-12-11 in Rhodes `docs/decisions.md`). Do not copy a theme table here; it went stale four times. In short: Raider = Scrappy Raider and T-45 = Super T45 (built); T-51 = engineer, plus the Cherry Bomb speed frame (test); T-60 = Atom Cats and more; X-01 = glowing, feral, bones, plus Pack Pouncer (test).
 
 Kept from the early notes (owner, 2026-11-27): skills go with any suit; hardware (claws, shields, launchers, overclock variants) belongs to a suit theme; hacking (Suit Intrusion) is a helmet module for the Automatron-related suits only; Overboss, Hellfire and X-02 get nothing (strong enough). All DLC is required from 1.0 (2026-12-11); Creation Club content is assumed owned.
 
