@@ -281,7 +281,13 @@ def arm_parts(args):
     def cen(b):
         pts = [q["verts"][i] for c, q, g, bb in parts if bb == b for t in g for i in t]
         return tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
-    elbow_at = cen("LArm_4") if merged else tuple((cen("LArm_3")[k] + cen("LArm_4")[k]) / 2 for k in range(3))
+    if merged:
+        elbow_at = cen("LArm_4")
+    else:                                                   # the elbow turns about where sections 3 and 4 touch, not the middle of their centres
+        a3 = {v for c, q, g, bb in parts if bb == "LArm_3" for t in g for v in (q["verts"][i] for i in t)}
+        a4 = {v for c, q, g, bb in parts if bb == "LArm_4" for t in g for v in (q["verts"][i] for i in t)}
+        touch = [a for a in a3 if min(sum((a[k] - b[k]) ** 2 for k in range(3)) for b in a4) < 1.5 ** 2]
+        elbow_at = tuple(sum(v[k] for v in touch) / len(touch) for k in range(3))
     if args.tool == "saw":
         hand_parts, wrist = saw_hand(parts, args.hand)     # wrist: where the hand sits on the last link
         parts = parts + hand_parts
