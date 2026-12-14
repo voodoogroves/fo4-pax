@@ -163,7 +163,7 @@ def main():
     ap.add_argument("--lean", type=float, default=30.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
     ap.add_argument("--elbow", type=float, default=55.0, help="extra bend at the elbow (degrees)")
     ap.add_argument("--level", type=float, default=1.0, help="how much of the arm's posed turn to undo at the saw, so it hangs (1 = fully)")
-    ap.add_argument("--forward", type=float, default=30.0, help="swing the last links and the saw toward the front by this many degrees")
+    ap.add_argument("--forward", type=float, default=50.0, help="swing the last links and the saw toward the front by this many degrees")
     ap.add_argument("--yaw", type=float, default=0.0)
     ap.add_argument("--name", default="arm")
     ap.add_argument("--size", type=int, default=560)
