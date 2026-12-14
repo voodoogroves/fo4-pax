@@ -288,6 +288,9 @@ def arm_parts(args):
         a4 = {v for c, q, g, bb in parts if bb == "LArm_4" for t in g for v in (q["verts"][i] for i in t)}
         touch = [a for a in a3 if min(sum((a[k] - b[k]) ** 2 for k in range(3)) for b in a4) < 1.5 ** 2]
         elbow_at = tuple(sum(v[k] for v in touch) / len(touch) for k in range(3))
+        if args.edge:                                       # turn about the face's edge instead, so that side stays shut
+            e = max(touch, key=lambda v: args.edge * v[0])
+            elbow_at = tuple(sum(v[k] for v in touch if abs(v[0] - e[0]) < 0.1) / sum(1 for v in touch if abs(v[0] - e[0]) < 0.1) for k in range(3))
     if args.tool == "saw":
         hand_parts, wrist = saw_hand(parts, args.hand)     # wrist: where the hand sits on the last link
         parts = parts + hand_parts
@@ -314,6 +317,7 @@ def main():
     ap.add_argument("--roll", type=float, default=0.0, help="turn the tool end about the Handy's Y axis (degrees)")
     ap.add_argument("--tilt", type=float, default=6.0, help="lean the arm back from the base (degrees)")
     ap.add_argument("--lean", type=float, default=30.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
+    ap.add_argument("--edge", type=int, default=0, help="elbow pivots on the +1 / -1 (x) edge of the 3-4 contact face")
     ap.add_argument("--elbow", type=float, default=55.0, help="extra bend at the elbow (degrees)")
     ap.add_argument("--level", type=float, default=1.0, help="how much of the arm's posed turn to undo at the saw, so it hangs (1 = fully)")
     ap.add_argument("--forward", type=float, default=70.0, help="swing the last links and the saw toward the front by this many degrees")
