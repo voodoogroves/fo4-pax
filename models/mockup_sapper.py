@@ -260,6 +260,20 @@ def arm_parts(args):
                 q = dict(q, verts=vv)
             out.append((c, q, g, bb))
         parts = out
+    merged = getattr(args, "merge34", False)
+    if merged:                                             # sections 3 and 4 become one: drop 3 and draw 4 and what follows up to where 3 was
+        def mid2(b):
+            pts = [q["verts"][i] for c, q, g, bb in parts if bb == b for t in g for i in t]
+            return tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
+        d3 = tuple(mid2("LArm_4")[k] - mid2("LArm_3")[k] for k in range(3))
+        out = []
+        for c, q, g, bb in parts:
+            if bb == "LArm_3":
+                continue
+            if bb in ("LArm_4", "LArm_5", "LArm_6", "LArm_Palm"):
+                q = dict(q, verts=[tuple(v[k] - d3[k] for k in range(3)) for v in q["verts"]])
+            out.append((c, q, g, bb))
+        parts = out
     vs = [q["verts"][i] for _, q, g, _b in parts for t in g for i in t]
     top = max(vs, key=lambda v: v[2])                       # the shoulder end, before the turn
     pivot = (top[0], top[1], top[2])
@@ -267,7 +281,7 @@ def arm_parts(args):
     def cen(b):
         pts = [q["verts"][i] for c, q, g, bb in parts if bb == b for t in g for i in t]
         return tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
-    elbow_at = tuple((cen("LArm_3")[k] + cen("LArm_4")[k]) / 2 for k in range(3))
+    elbow_at = cen("LArm_4") if merged else tuple((cen("LArm_3")[k] + cen("LArm_4")[k]) / 2 for k in range(3))
     if args.tool == "saw":
         hand_parts, wrist = saw_hand(parts, args.hand)     # wrist: where the hand sits on the last link
         parts = parts + hand_parts
@@ -303,6 +317,7 @@ def main():
     ap.add_argument("--fwd2", type=float, default=0.0, help="lean the second section and what follows toward the front (degrees)")
     ap.add_argument("--base-yaw", dest="base_yaw", type=float, default=0.0, help="turn the mount clockwise seen from above (degrees)")
     ap.add_argument("--base-pitch", dest="base_pitch", type=float, default=0.0, help="turn the mount's top toward the back (degrees)")
+    ap.add_argument("--merge34", action="store_true", help="make sections 3 and 4 one piece")
     ap.add_argument("--yaw", type=float, default=0.0)
     ap.add_argument("--name", default="arm")
     ap.add_argument("--size", type=int, default=560)
