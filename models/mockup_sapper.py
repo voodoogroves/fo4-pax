@@ -77,7 +77,7 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
                     w2 = spin(spin(wrist, elbow_at, elbow), pivot, lean)
                     v = spin(v, w2, -(lean + elbow) * level)
                     if forward:                                # swing the tool end toward the front, about the posed wrist
-                        f = math.radians(forward)
+                        f = math.radians(-forward)                # positive = toward the front (checked by the saw-centre printout)
                         dy, dz = v[1] - w2[1], v[2] - w2[2]
                         v = (v[0], w2[1] + dy * math.cos(f) - dz * math.sin(f), w2[2] + dy * math.sin(f) + dz * math.cos(f))
             x, y, z = ((v[k] - pivot[k]) * scale for k in range(3))
@@ -151,6 +151,9 @@ def main():
     elbow_at = tuple((cen("LArm_3")[k] + cen("LArm_4")[k]) / 2 for k in range(3))
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward)
     print("arm parts", len(arm), "pivot", tuple(round(c, 1) for c in pivot))
+    disc = [v for c, (sh, g) in arm if c == DISC for t in g for v in (sh["verts"][i] for i in t)]
+    if disc:
+        print("saw centre (x, y, z):", tuple(round(sum(v[k] for v in disc) / len(disc), 1) for k in range(3)), "(y negative = behind the suit's middle)")
     render(([] if args.arm_only else suit) + arm + [bracket((at[0], PLATE_Y, at[2]))], args.size, os.path.join(args.outdir, "sapper_%s.png" % args.name))
 
 
