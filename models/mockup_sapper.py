@@ -94,7 +94,7 @@ def saw_hand(parts, scale=1.0):
     return out, tip
 
 
-def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None, lean2=0.0, fwd2=0.0, joint2=None, base_yaw=0.0, base_pitch=0.0, lean3=0.0, joint3=None, snap=None, roll5=0.0, axis5=None, up5=0.0, roll6=0.0, yaw6=0.0, j56=None, in6=0.0):
+def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None, lean2=0.0, fwd2=0.0, joint2=None, base_yaw=0.0, base_pitch=0.0, lean3=0.0, joint3=None, snap=None, roll5=0.0, axis5=None, up5=0.0, roll6=0.0, yaw6=0.0, j56=None, in6=0.0, down6=0.0):
     """Move the parts: scale about the pivot, half a turn about X or Y, yaw about Z, then to `at`."""
     def spin(p, c, deg):                                   # turn about the Y axis through c; the top moves toward -X
         r = math.radians(deg)
@@ -223,6 +223,10 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
         for shape, bone in shapes_b:
             if bone in ("LArm_6", "LArm_7", "LArm_Palm"):
                 shape["verts"] = [tuple(v[k] + d[k] for k in range(3)) for v in shape["verts"]]
+    if down6:                                               # drop the last section and the claw straight down
+        for shape, bone in shapes_b:
+            if bone in ("LArm_6", "LArm_7", "LArm_Palm"):
+                shape["verts"] = [(v[0], v[1], v[2] - down6) for v in shape["verts"]]
     if os.environ.get("SAPDBG"):
         for a_, b_ in (("LArm_4", "LArm_5"), ("LArm_5", "LArm_6")):
             print(a_, b_, "closest verts", round(min(math.dist(p, q) for p in dbg[a_] for q in dbg[b_]), 2))                           # the sections' axes as the viewer sees them from behind: degrees below horizontal, going toward the wearer's left
@@ -402,7 +406,7 @@ def arm_parts(args):
     snap = (nrm, (c34[0], c34[2]), u) if args.snap else None
     corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner,
-                 getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0), args.lean3, joint3, snap, args.roll5, axis5, args.up5, args.roll6, args.yaw6, j56, args.in6)
+                 getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0), args.lean3, joint3, snap, args.roll5, axis5, args.up5, args.roll6, args.yaw6, j56, args.in6, args.down6)
     return arm, at
 
 
@@ -422,6 +426,7 @@ def main():
     ap.add_argument("--roll6", type=float, default=0.0, help="swing the last section and the claw round section 5's axis")
     ap.add_argument("--yaw6", type=float, default=0.0, help="swing the last section and claw about the upright (degrees, + = counter-clockwise seen from above)")
     ap.add_argument("--in6", type=float, default=0.0, help="push the last section toward section 5 by this many units")
+    ap.add_argument("--down6", type=float, default=0.0, help="drop the last section and claw straight down by this many units")
     ap.add_argument("--up5", type=float, default=0.0, help="lift section 5 and after, in suit units")
     ap.add_argument("--snap", action="store_true", help="lay the butt end of section 4 flat on section 3")
     ap.add_argument("--edge", type=int, default=0, help="elbow pivots on the +1 / -1 (x) edge of the 3-4 contact face")
