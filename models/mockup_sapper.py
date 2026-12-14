@@ -51,7 +51,7 @@ def handy_arm(side="L"):
     return out
 
 
-def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None):
+def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0):
     """Move the parts: scale about the pivot, half a turn about X or Y, yaw about Z, then to `at`."""
     t = math.radians(yaw)
     objs = []
@@ -73,6 +73,8 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
                     v = spin(v, elbow_at, elbow)
                 if bone not in BASE:
                     v = spin(v, pivot, lean)
+                if level and colour in (SAW, DISC):           # keep the saw hanging: undo the posed turn about the wrist
+                    v = spin(v, spin(spin(wrist, elbow_at, elbow), pivot, lean), -(lean + elbow) * level)
             x, y, z = ((v[k] - pivot[k]) * scale for k in range(3))
             if flip == "x":
                 y, z = -y, -z
@@ -113,6 +115,7 @@ def main():
     ap.add_argument("--tilt", type=float, default=6.0, help="lean the arm back from the base (degrees)")
     ap.add_argument("--lean", type=float, default=45.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
     ap.add_argument("--elbow", type=float, default=0.0, help="extra bend at the elbow (degrees)")
+    ap.add_argument("--level", type=float, default=1.0, help="how much of the arm's posed turn to undo at the saw, so it hangs (1 = fully)")
     ap.add_argument("--yaw", type=float, default=0.0)
     ap.add_argument("--name", default="arm")
     ap.add_argument("--size", type=int, default=560)
@@ -140,7 +143,7 @@ def main():
         pts = [q["verts"][i] for c, q, g, bb in parts if bb == b for t in g for i in t]
         return tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
     elbow_at = tuple((cen("LArm_3")[k] + cen("LArm_4")[k]) / 2 for k in range(3))
-    arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at)
+    arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level)
     print("arm parts", len(arm), "pivot", tuple(round(c, 1) for c in pivot))
     render(([] if args.arm_only else suit) + arm + [bracket((at[0], PLATE_Y, at[2]))], args.size, os.path.join(args.outdir, "sapper_%s.png" % args.name))
 
