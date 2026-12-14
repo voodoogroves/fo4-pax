@@ -139,15 +139,44 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
 PLATE_Y = -28.7          # the back plate between the tanks (T-51 body, z 123 to 133, x -4 to 4); the wheel valve below it tops out near z 114
 
 
-def bracket(at, w=8.0, h=10.0, d=2.5):
-    """A flat plate on the upper back, centred at `at`, lying against the back (normal along Y)."""
-    x0, x1, z0, z1, y0, y1 = at[0] - w / 2, at[0] + w / 2, at[2] - h / 2, at[2] + h / 2, at[1] - d, at[1]
+def _box(x0, x1, y0, y1, z0, z1):
     vs = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
-    quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
     tris = []
-    for a, b, c, e in quads:
+    for a, b, c, e in [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]:
         tris += [(a, b, c), (a, c, e)]
-    return (BRACKET, ({"verts": vs, "tris": tris, "weights": [], "bones": []}, tris))
+    return vs, tris
+
+
+def _cyl(cx, cz, r, y0, y1, n=12):
+    """A cylinder whose axis runs along Y, from y0 to y1."""
+    vs = [(cx + r * math.cos(2 * math.pi * i / n), y, cz + r * math.sin(2 * math.pi * i / n)) for y in (y0, y1) for i in range(n)]
+    tris = []
+    for i in range(n):
+        j = (i + 1) % n
+        tris += [(i, j, n + j), (i, n + j, n + i)]
+    for i in range(1, n - 1):
+        tris += [(0, i + 1, i), (n, n + i, n + i + 1)]
+    return vs, tris
+
+
+def bracket(at, w=8.0, h=10.0):
+    """The arm's mount on the plate between the tanks, standing on the plate face (PLATE_Y) and reaching back from it:
+    a base plate, four bolt heads, and a round swivel housing the arm's first link comes out of (the Handy's own base, simplified)."""
+    x, y, z = at
+    parts = []
+    for vs, tris in (
+        _box(x - w / 2, x + w / 2, y - 1.0, y, z - h / 2, z + h / 2),                       # base plate against the armor
+        _box(x - w / 2 + 0.6, x + w / 2 - 0.6, y - 1.6, y - 1.0, z - h / 2 + 0.6, z + h / 2 - 0.6),  # raised inner panel
+        _cyl(x, z, 3.4, y - 3.4, y - 1.6),                                                   # swivel housing
+        _cyl(x, z, 2.2, y - 4.2, y - 3.4),                                                   # cap the arm plugs into
+        _box(x - 1.0, x + 1.0, y - 2.4, y - 1.0, z - h / 2 + 0.2, z - 3.0),                  # lower gusset under the housing
+    ):
+        parts.append((BRACKET, ({"verts": vs, "tris": tris, "weights": [], "bones": []}, tris)))
+    for dx in (-1, 1):
+        for dz in (-1, 1):
+            vs, tris = _cyl(x + dx * (w / 2 - 1.1), z + dz * (h / 2 - 1.1), 0.55, y - 1.6, y - 2.2, 6)
+            parts.append((BRACKET, ({"verts": vs, "tris": tris, "weights": [], "bones": []}, tris)))
+    return parts
 
 
 def main():
@@ -173,7 +202,7 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     COLOURS[:] = [("suit", (96, 112, 120)), ("frame", (70, 70, 72)), ("arm", (225, 160, 40)),
-                  ("saw", (205, 210, 216)), ("bracket", (50, 50, 52)), ("disc", (235, 235, 240)), ("z", (0, 0, 0))]
+                  ("saw", (205, 210, 216)), ("bracket", (150, 60, 50)), ("disc", (235, 235, 240)), ("z", (0, 0, 0))]
     bones = place["skeleton"](PA + "skeleton.nif")
     suit = []
     for n in ("body", "helmet", "larm", "rarm", "lleg", "rleg"):
@@ -242,7 +271,7 @@ def main():
     disc = [v for c, (sh, g) in arm if c == DISC for t in g for v in (sh["verts"][i] for i in t)]
     if disc:
         print("saw centre (x, y, z):", tuple(round(sum(v[k] for v in disc) / len(disc), 1) for k in range(3)), "(y negative = behind the suit's middle)")
-    render(([] if args.arm_only else suit) + arm + [bracket((at[0], PLATE_Y, at[2]))], args.size, os.path.join(args.outdir, "sapper_%s.png" % args.name))
+    render(([] if args.arm_only else suit) + arm + bracket((at[0], PLATE_Y, at[2])), args.size, os.path.join(args.outdir, "sapper_%s.png" % args.name))
 
 
 if __name__ == "__main__":
