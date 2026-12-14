@@ -208,8 +208,9 @@ def arm_shapes(meshes, bones, bone=BODY_BONE):
     """The posed arm and its bracket as lit shapes in the bone's frame: a list of (tag, vertices, triangles, source nif, shader block).
     One shape per Handy shape (each carries its own shader); the arm's normals and tangents are recomputed from the posed geometry."""
     import argparse as ap_
-    args = ap_.Namespace(tool="pincer", flip="x", scale=1.0, at="0,-30.5,128", hand=2.4, roll=0.0, tilt=6.0, lean=30.0,
-                         elbow=55.0, level=0.0, forward=70.0, shaft=0.6, cut=True, yaw=0.0)
+    args = ap_.Namespace(tool="pincer", flip="x", scale=1.0, at="0,-30.5,128", hand=2.4, roll=0.0, tilt=3.0, lean=0.0,
+                         elbow=55.0, level=0.0, forward=70.0, shaft=0.6, cut=True, yaw=0.0,
+                         lean2=30.0, fwd2=15.0, base_yaw=20.0, base_pitch=80.0)
     mock["HANDY"] = os.path.join(meshes, HANDY)
     arm, at = mock["arm_parts"](args)
     src = Nif(mock["HANDY"])

@@ -49,6 +49,8 @@ def handy_arm(side="L"):
             bone = q["bones"][max(q["weights"][v0], key=lambda bw: bw[1])[0]]
             if not bone.startswith(side + "Arm"):
                 continue
+            if bone.endswith("Hub1") and min(q["verts"][i][2] for t in g for i in t) > 0:
+                continue                                          # the cup on the Handy's base (owner: not needed)
             if side == "M":
                 # The middle arm bends forward (Y) where the left arm bends outward (X): turn it a quarter so it reads
                 # like the left one, and name its bones like the left arm's so the posing code treats both alike.
@@ -92,8 +94,27 @@ def saw_hand(parts, scale=1.0):
     return out, tip
 
 
-def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None):
+def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None, lean2=0.0, fwd2=0.0, joint2=None, base_yaw=0.0, base_pitch=0.0):
     """Move the parts: scale about the pivot, half a turn about X or Y, yaw about Z, then to `at`."""
+    def spin(p, c, deg):                                   # turn about the Y axis through c; the top moves toward -X
+        r = math.radians(deg)
+        dx, dz = p[0] - c[0], p[2] - c[2]
+        return (c[0] + dx * math.cos(r) + dz * math.sin(r), p[1], c[2] - dx * math.sin(r) + dz * math.cos(r))
+
+    def pitch(p, c, deg):                                  # turn about the X axis through c; the top moves toward +Y (the Handy's front)
+        r = math.radians(deg)
+        dy, dz = p[1] - c[1], p[2] - c[2]
+        return (p[0], c[1] + dy * math.cos(r) - dz * math.sin(r), c[2] + dy * math.sin(r) + dz * math.cos(r))
+
+    def pose(v, bone):                                     # the chain in model space, before the turn: elbow, then the second section's lean, then the first's
+        if bone in FOREARM:
+            v = spin(v, elbow_at, elbow)
+        if bone not in BASE and bone != "LArm_1" and (lean2 or fwd2):
+            v = pitch(spin(v, joint2, lean2), joint2, fwd2)
+        if bone not in BASE:
+            v = spin(v, pivot, lean)
+        return v
+
     t = math.radians(yaw)
     objs = []
     for colour, q, g, bone in parts:
@@ -105,20 +126,12 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
                     r = math.radians(roll)
                     dx, dz = v[0] - wrist[0], v[2] - wrist[2]
                     v = (wrist[0] + dx * math.cos(r) + dz * math.sin(r), v[1], wrist[2] - dx * math.sin(r) + dz * math.cos(r))
-            if lean or elbow:                                  # pose the chain (model space, before the turn)
-                def spin(p, c, deg):                           # turn about the Y axis through c; the top moves toward -X
-                    r = math.radians(deg)
-                    dx, dz = p[0] - c[0], p[2] - c[2]
-                    return (c[0] + dx * math.cos(r) + dz * math.sin(r), p[1], c[2] - dx * math.sin(r) + dz * math.cos(r))
-                if bone in FOREARM:
-                    v = spin(v, elbow_at, elbow)
-                if bone not in BASE:
-                    v = spin(v, pivot, lean)
-                if level and colour in (SAW, DISC):           # keep the saw hanging: undo the posed turn about the wrist
-                    w2 = spin(spin(wrist, elbow_at, elbow), pivot, lean)
-                    v = spin(v, w2, -(lean + elbow) * level)
+            v = pose(v, bone)
+            if level and colour in (SAW, DISC) and (lean or elbow):      # keep the saw hanging: undo the posed turn about the wrist
+                w2 = pose(wrist, "LArm_Palm")
+                v = spin(v, w2, -(lean + elbow) * level)
             if forward and bone in LAST:                       # swing the last links (and the saw on them) toward the front, about their corner
-                j2 = spin(spin(corner, elbow_at, elbow), pivot, lean)
+                j2 = pose(corner, "LArm_5")
                 f = math.radians(forward)                     # positive = toward the front (checked by the saw-centre printout)
                 dy, dz = v[1] - j2[1], v[2] - j2[2]
                 v = (v[0], j2[1] + dy * math.cos(f) - dz * math.sin(f), j2[2] + dy * math.sin(f) + dz * math.cos(f))
@@ -130,7 +143,15 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
             x, y = x * math.cos(t) - y * math.sin(t), x * math.sin(t) + y * math.cos(t)
             k = math.radians(tilt)                     # lean the whole arm back from the base (top toward -Y)
             y, z = y * math.cos(k) - z * math.sin(k), y * math.sin(k) + z * math.cos(k)
-            vs.append((x + at[0], y + at[1], z + at[2]))
+            p_ = (x + at[0], y + at[1], z + at[2])
+            if bone in BASE and (base_yaw or base_pitch):      # the mount turns on its own, about the arm's base (suit axes)
+                r = math.radians(-base_yaw)                   # positive = clockwise seen from above
+                dx, dy = p_[0] - at[0], p_[1] - at[1]
+                p_ = (at[0] + dx * math.cos(r) - dy * math.sin(r), at[1] + dx * math.sin(r) + dy * math.cos(r), p_[2])
+                r = math.radians(-base_pitch)                 # positive = the top goes back
+                dy, dz = p_[1] - at[1], p_[2] - at[2]
+                p_ = (p_[0], at[1] + dy * math.cos(r) - dz * math.sin(r), at[2] + dy * math.sin(r) + dz * math.cos(r))
+            vs.append(p_)
         shape = {"verts": vs, "tris": g, "weights": [], "bones": [], "name": q["name"]}
         objs.append((colour, (shape, g)))
     return objs
@@ -238,8 +259,11 @@ def arm_parts(args):
     else:
         palm = [q["verts"][i] for c, q, g, bb in parts if bb == "LArm_Palm" and c == SAW for t in g for i in t]
         wrist = tuple(sum(v[k] for v in palm) / len(palm) for k in range(3))   # the pincer's palm; the jaws open from here
+    low = min((v for c, q, g, bb in parts if bb == "LArm_1" for t in g for v in (q["verts"][i] for i in t)), key=lambda v: v[2])
+    joint2 = (0.0, 0.0, low[2])                             # where the first section ends and the second begins
     corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
-    arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner)
+    arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner,
+                 getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0))
     return arm, at
 
 
@@ -259,6 +283,10 @@ def main():
     ap.add_argument("--forward", type=float, default=70.0, help="swing the last links and the saw toward the front by this many degrees")
     ap.add_argument("--cut", action="store_true", default=True, help="drop the last link (LArm_7) and join the pincer on the link before it")
     ap.add_argument("--shaft", type=float, default=1.0, help="shorten the pincer's shaft to this fraction of its length (jaws move up with it)")
+    ap.add_argument("--lean2", type=float, default=0.0, help="lean the second section and what follows toward the left shoulder (degrees)")
+    ap.add_argument("--fwd2", type=float, default=0.0, help="lean the second section and what follows toward the front (degrees)")
+    ap.add_argument("--base-yaw", dest="base_yaw", type=float, default=0.0, help="turn the mount clockwise seen from above (degrees)")
+    ap.add_argument("--base-pitch", dest="base_pitch", type=float, default=0.0, help="turn the mount's top toward the back (degrees)")
     ap.add_argument("--yaw", type=float, default=0.0)
     ap.add_argument("--name", default="arm")
     ap.add_argument("--size", type=int, default=560)
