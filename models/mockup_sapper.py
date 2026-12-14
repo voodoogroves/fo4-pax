@@ -94,7 +94,7 @@ def saw_hand(parts, scale=1.0):
     return out, tip
 
 
-def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None, lean2=0.0, fwd2=0.0, joint2=None, base_yaw=0.0, base_pitch=0.0, lean3=0.0, joint3=None, snap=None, roll5=0.0, axis5=None, up5=0.0):
+def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None, lean2=0.0, fwd2=0.0, joint2=None, base_yaw=0.0, base_pitch=0.0, lean3=0.0, joint3=None, snap=None, roll5=0.0, axis5=None, up5=0.0, roll6=0.0):
     """Move the parts: scale about the pivot, half a turn about X or Y, yaw about Z, then to `at`."""
     def spin(p, c, deg):                                   # turn about the Y axis through c; the top moves toward -X
         r = math.radians(deg)
@@ -111,6 +111,14 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
         if roll5 and bone in LAST:                          # section 5 turns on its own long axis, from where it meets section 4; the links after it come along
             (cx, cy, cz), (ax, ay, az) = axis5
             r = math.radians(roll5); co, si = math.cos(r), math.sin(r)
+            dx, dy, dz = v[0] - cx, v[1] - cy, v[2] - cz
+            k = ax * dx + ay * dy + az * dz
+            v = (cx + dx * co + (ay * dz - az * dy) * si + ax * k * (1 - co),
+                 cy + dy * co + (az * dx - ax * dz) * si + ay * k * (1 - co),
+                 cz + dz * co + (ax * dy - ay * dx) * si + az * k * (1 - co))
+        if roll6 and bone in ("LArm_6", "LArm_7", "LArm_Palm"):   # the last section and the claw swing round section 5's axis to the other side
+            (cx, cy, cz), (ax, ay, az) = axis5
+            r = math.radians(roll6); co, si = math.cos(r), math.sin(r)
             dx, dy, dz = v[0] - cx, v[1] - cy, v[2] - cz
             k = ax * dx + ay * dy + az * dz
             v = (cx + dx * co + (ay * dz - az * dy) * si + ax * k * (1 - co),
@@ -364,7 +372,7 @@ def arm_parts(args):
     snap = (nrm, (c34[0], c34[2]), u) if args.snap else None
     corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner,
-                 getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0), args.lean3, joint3, snap, args.roll5, axis5, args.up5)
+                 getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0), args.lean3, joint3, snap, args.roll5, axis5, args.up5, args.roll6)
     return arm, at
 
 
@@ -381,6 +389,7 @@ def main():
     ap.add_argument("--lean", type=float, default=30.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
     ap.add_argument("--lean3", type=float, default=0.0, help="turn sections 3 and on about the 2-3 joint")
     ap.add_argument("--roll5", type=float, default=0.0, help="turn section 5 (and the links after it) on its long axis")
+    ap.add_argument("--roll6", type=float, default=0.0, help="swing the last section and the claw round section 5's axis")
     ap.add_argument("--up5", type=float, default=0.0, help="lift section 5 and after, in suit units")
     ap.add_argument("--snap", action="store_true", help="lay the butt end of section 4 flat on section 3")
     ap.add_argument("--edge", type=int, default=0, help="elbow pivots on the +1 / -1 (x) edge of the 3-4 contact face")
