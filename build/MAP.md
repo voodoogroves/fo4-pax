@@ -53,7 +53,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 
 | Test | MO2 mod | What |
 |---|---|---|
-| `discovery` | PAX Discovery Test | Hidden recipes, a tape unlocks one on pickup (passed) |
+| `discovery` | PAX Discovery Test (mod deleted 2026-12-13) | Hidden recipes, a tape unlocks one on pickup (passed) |
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
 | `training` | PAX Training Test | The training menu tape (result not recorded) |
