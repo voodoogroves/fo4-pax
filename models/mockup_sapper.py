@@ -94,7 +94,7 @@ def saw_hand(parts, scale=1.0):
     return out, tip
 
 
-def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None, lean2=0.0, fwd2=0.0, joint2=None, base_yaw=0.0, base_pitch=0.0):
+def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None, lean2=0.0, fwd2=0.0, joint2=None, base_yaw=0.0, base_pitch=0.0, lean3=0.0, joint3=None, snap=None):
     """Move the parts: scale about the pivot, half a turn about X or Y, yaw about Z, then to `at`."""
     def spin(p, c, deg):                                   # turn about the Y axis through c; the top moves toward -X
         r = math.radians(deg)
@@ -107,8 +107,17 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
         return (p[0], c[1] + dy * math.cos(r) - dz * math.sin(r), c[2] + dy * math.sin(r) + dz * math.cos(r))
 
     def pose(v, bone):                                     # the chain in model space, before the turn: elbow, then the second section's lean, then the first's
+        d0 = None
+        if snap and bone == "LArm_4":
+            d0 = snap[0][0] * (v[0] - snap[1][0]) + snap[0][1] * (v[2] - snap[1][1])
         if bone in FOREARM:
             v = spin(v, elbow_at, elbow)
+        if d0 is not None and abs(d0) < 0.6:                # the butt end of section 4 is laid flat on section 3's, wherever the elbow turned it
+            n, p0, u = snap
+            t = -(n[0] * (v[0] - p0[0]) + n[1] * (v[2] - p0[1])) / (n[0] * u[0] + n[1] * u[1])
+            v = (v[0] + t * u[0], v[1], v[2] + t * u[1])
+        if lean3 and bone not in BASE and bone not in ("LArm_1", "LArm_2"):
+            v = spin(v, joint3, lean3)
         if bone not in BASE and bone != "LArm_1" and (lean2 or fwd2):
             v = pitch(spin(v, joint2, lean2), joint2, fwd2)
         if bone not in BASE:
@@ -143,6 +152,7 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
     jt1 = spin_base(jt0)
     carry = tuple(jt1[k] - jt0[k] for k in range(3))
     objs = []
+    dbg = {}
     for colour, q, g, bone in parts:
         vs = []
         for v in q["verts"]:
@@ -167,8 +177,17 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
             else:
                 p_ = tuple(p_[k] + carry[k] for k in range(3))     # the rest of the arm hangs from the mount's joint, wherever the mount turned it
             vs.append(p_)
+            dbg.setdefault(bone, []).append(p_)
         shape = {"verts": vs, "tris": g, "weights": [], "bones": [], "name": q["name"]}
         objs.append((colour, (shape, g)))
+    if os.environ.get("SAPDBG"):                           # the sections' axes as the viewer sees them from behind: degrees below horizontal, going toward the wearer's left
+        for b in ("LArm_2", "LArm_3", "LArm_4", "LArm_5"):
+            S = dbg[b]; n = len(S); cx = sum(v[0] for v in S) / n; cz = sum(v[2] for v in S) / n
+            th = 0.5 * math.atan2(2 * sum((v[0] - cx) * (v[2] - cz) for v in S), sum((v[0] - cx) ** 2 for v in S) - sum((v[2] - cz) ** 2 for v in S))
+            d = math.degrees(th)
+            if d > 90: d -= 180
+            if d < -90: d += 180
+            print(b, "axis", round(d, 1), "centre", round(cx, 1), round(cz, 1), "(+ = rises toward +x)")
     return objs
 
 
@@ -300,9 +319,28 @@ def arm_parts(args):
     low = min((v for c, q, g, bb in parts if bb == "LArm_1" for t in g for v in (q["verts"][i] for i in t)), key=lambda v: v[2])
     foot = [v for c, q, g, bb in parts if bb == "LArm_1" for t in g for v in (q["verts"][i] for i in t) if v[2] < low[2] + 3.0]
     joint2 = (sum(v[0] for v in foot) / len(foot), 0.0, low[2] + 1.5)     # the bottom joint disc of the first section (the Handy's arm hangs at x -8, not 0)                             # where the first section ends and the second begins
+    def verts_of(b):
+        return {v for c, q, g, bb in parts if bb == b for t in g for v in (q["verts"][i] for i in t)}
+    a2, a3, a4 = verts_of("LArm_2"), verts_of("LArm_3"), verts_of("LArm_4")
+    near = lambda A, B: [a for a in A if min(sum((a[k] - b[k]) ** 2 for k in range(3)) for b in B) < 1.5 ** 2]
+    t23 = near(a3, a2)
+    joint3 = tuple(sum(v[k] for v in t23) / len(t23) for k in range(3))
+    t34 = near(a3, a4)
+    c34 = tuple(sum(v[k] for v in t34) / len(t34) for k in range(3))
+    xs, zs = [v[0] for v in t34], [v[2] for v in t34]
+    th = 0.5 * math.atan2(2 * sum((x - c34[0]) * (z - c34[2]) for x, z in zip(xs, zs)), sum((x - c34[0]) ** 2 for x in xs) - sum((z - c34[2]) ** 2 for z in zs))
+    nrm = (-math.sin(th), math.cos(th))                    # the face's normal in x-z
+    m3 = [sum(v[k] for v in a3) / len(a3) for k in range(3)]
+    m4 = [sum(v[k] for v in a4) / len(a4) for k in range(3)]
+    sx = sum((v[0] - m3[0]) ** 2 for v in a3); sz = sum((v[2] - m3[2]) ** 2 for v in a3); sxz = sum((v[0] - m3[0]) * (v[2] - m3[2]) for v in a3)
+    ta = 0.5 * math.atan2(2 * sxz, sx - sz)
+    u = (math.cos(ta), math.sin(ta))
+    if u[0] * (m4[0] - m3[0]) + u[1] * (m4[2] - m3[2]) < 0:
+        u = (-u[0], -u[1])
+    snap = (nrm, (c34[0], c34[2]), u) if args.snap else None
     corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner,
-                 getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0))
+                 getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0), args.lean3, joint3, snap)
     return arm, at
 
 
@@ -317,6 +355,8 @@ def main():
     ap.add_argument("--roll", type=float, default=0.0, help="turn the tool end about the Handy's Y axis (degrees)")
     ap.add_argument("--tilt", type=float, default=6.0, help="lean the arm back from the base (degrees)")
     ap.add_argument("--lean", type=float, default=30.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
+    ap.add_argument("--lean3", type=float, default=0.0, help="turn sections 3 and on about the 2-3 joint")
+    ap.add_argument("--snap", action="store_true", help="lay the butt end of section 4 flat on section 3")
     ap.add_argument("--edge", type=int, default=0, help="elbow pivots on the +1 / -1 (x) edge of the 3-4 contact face")
     ap.add_argument("--elbow", type=float, default=55.0, help="extra bend at the elbow (degrees)")
     ap.add_argument("--level", type=float, default=1.0, help="how much of the arm's posed turn to undo at the saw, so it hangs (1 = fully)")
