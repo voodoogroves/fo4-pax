@@ -31,6 +31,7 @@ HANDY = os.path.join(REPO, "work/sapper/meshes/actors/robot/characterassets/mrha
 
 SUIT, FRAME, ARM, SAW, BRACKET, DISC = 1, 2, 3, 4, 5, 6
 BASE = ("LArm_Hub1", "LArm_Hub2")                                  # the shoulder hub stays on the bracket
+LAST = ("LArm_5", "LArm_6", "LArm_7", "LArm_Palm")                   # the links after the corner, where the arm turns back down
 FOREARM = ("LArm_4", "LArm_5", "LArm_6", "LArm_7", "LArm_Palm")     # past the elbow; the upper arm is LArm_1 to LArm_3
 
 
@@ -51,7 +52,7 @@ def handy_arm(side="L"):
     return out
 
 
-def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0):
+def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None):
     """Move the parts: scale about the pivot, half a turn about X or Y, yaw about Z, then to `at`."""
     t = math.radians(yaw)
     objs = []
@@ -76,10 +77,11 @@ def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, t
                 if level and colour in (SAW, DISC):           # keep the saw hanging: undo the posed turn about the wrist
                     w2 = spin(spin(wrist, elbow_at, elbow), pivot, lean)
                     v = spin(v, w2, -(lean + elbow) * level)
-                    if forward:                                # swing the tool end toward the front, about the posed wrist
-                        f = math.radians(-forward)                # positive = toward the front (checked by the saw-centre printout)
-                        dy, dz = v[1] - w2[1], v[2] - w2[2]
-                        v = (v[0], w2[1] + dy * math.cos(f) - dz * math.sin(f), w2[2] + dy * math.sin(f) + dz * math.cos(f))
+            if forward and bone in LAST:                       # swing the last links (and the saw on them) toward the front, about their corner
+                j2 = spin(spin(corner, elbow_at, elbow), pivot, lean)
+                f = math.radians(forward)                     # positive = toward the front (checked by the saw-centre printout)
+                dy, dz = v[1] - j2[1], v[2] - j2[2]
+                v = (v[0], j2[1] + dy * math.cos(f) - dz * math.sin(f), j2[2] + dy * math.sin(f) + dz * math.cos(f))
             x, y, z = ((v[k] - pivot[k]) * scale for k in range(3))
             if flip == "x":
                 y, z = -y, -z
@@ -121,7 +123,7 @@ def main():
     ap.add_argument("--lean", type=float, default=30.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
     ap.add_argument("--elbow", type=float, default=55.0, help="extra bend at the elbow (degrees)")
     ap.add_argument("--level", type=float, default=1.0, help="how much of the arm's posed turn to undo at the saw, so it hangs (1 = fully)")
-    ap.add_argument("--forward", type=float, default=25.0, help="swing the saw end toward the front by this many degrees")
+    ap.add_argument("--forward", type=float, default=30.0, help="swing the last links and the saw toward the front by this many degrees")
     ap.add_argument("--yaw", type=float, default=0.0)
     ap.add_argument("--name", default="arm")
     ap.add_argument("--size", type=int, default=560)
@@ -149,7 +151,8 @@ def main():
         pts = [q["verts"][i] for c, q, g, bb in parts if bb == b for t in g for i in t]
         return tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
     elbow_at = tuple((cen("LArm_3")[k] + cen("LArm_4")[k]) / 2 for k in range(3))
-    arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward)
+    corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
+    arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner)
     print("arm parts", len(arm), "pivot", tuple(round(c, 1) for c in pivot))
     disc = [v for c, (sh, g) in arm if c == DISC for t in g for v in (sh["verts"][i] for i in t)]
     if disc:
