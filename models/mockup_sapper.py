@@ -28,6 +28,7 @@ place = runpy.run_path(os.path.join(HERE, "placeshield.py"))
 
 PA = os.path.expanduser("~/Games/pax-build/extracted/meshes/actors/powerarmor/characterassets/")
 HANDY = os.path.join(REPO, "work/sapper/meshes/actors/robot/characterassets/mrhandy.nif")
+SAWHAND = os.path.join(REPO, "work/sapper/meshes/actors/robot/parts/sawhand.nif")      # the Handy's saw hand (Fallout4 - Meshes.ba2)
 
 SUIT, FRAME, ARM, SAW, BRACKET, DISC = 1, 2, 3, 4, 5, 6
 BASE = ("LArm_Hub1", "LArm_Hub2")                                  # the shoulder hub stays on the bracket
@@ -50,6 +51,35 @@ def handy_arm(side="L"):
             colour = (DISC if len(g) == 256 else SAW) if bone.endswith("Palm") else ARM    # the 256-triangle part is the saw disc
             out.append((colour, q, g, bone))
     return out
+
+
+def saw_hand(parts, scale=1.0):
+    """The Handy's saw hand (blade, guard, bracket, wrist stub) as parts, set on the tip of the arm's last link and
+    pointing along it. The blade's flat face looks along the Handy's X axis, which is outward once the arm is turned."""
+    def cen(b):
+        pts = [q["verts"][i] for c, q, g, bb in parts if bb == b for t in g for i in t]
+        return tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
+    c6, c7 = cen("LArm_6"), cen("LArm_7")
+    d = tuple(c7[k] - c6[k] for k in range(3))
+    n = math.sqrt(sum(c * c for c in d))
+    d = tuple(c / n for c in d)
+    tip = max((q["verts"][i] for c, q, g, bb in parts if bb == "LArm_7" for t in g for i in t),
+              key=lambda v: sum((v[k] - c6[k]) * d[k] for k in range(3)))
+    side = (1.0, 0.0, 0.0)                                              # the blade's flat face looks along this
+    ds = sum(side[k] * d[k] for k in range(3))
+    nx = tuple(side[k] - ds * d[k] for k in range(3))
+    m = math.sqrt(sum(c * c for c in nx))
+    nx = tuple(c / m for c in nx)
+    tz = (d[1] * nx[2] - d[2] * nx[1], d[2] * nx[0] - d[0] * nx[2], d[0] * nx[1] - d[1] * nx[0])
+    out = []
+    for q in Nif(SAWHAND).shapes():
+        verts = [tuple(tip[k] + scale * (sx * nx[k] + (sy + 1.3) * d[k] + sz * tz[k]) for k in range(3))
+                 for sx, sy, sz in q["verts"]]
+        shape = {"verts": verts}
+        for g in loose_parts(q):
+            bone = q["bones"][max(q["weights"][g[0][0]], key=lambda bw: bw[1])[0]]
+            out.append((DISC if "SawBlade" in bone else SAW, shape, g, "LArm_Palm"))
+    return out, tip
 
 
 def turned(parts, flip, scale, yaw, at, pivot, hand=1.0, wrist=None, roll=0.0, tilt=0.0, lean=0.0, elbow=0.0, elbow_at=None, level=1.0, forward=0.0, corner=None):
@@ -116,9 +146,8 @@ def main():
     ap.add_argument("--flip", default="x", choices=("x", "y"))
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--at", default="0,-30.5,128", help="where the arm's base lands (suit space)")
-    ap.add_argument("--hand", type=float, default=2.0, help="enlarge the tool end (the palm parts) by this factor")
+    ap.add_argument("--hand", type=float, default=1.0, help="scale the saw hand by this factor")
     ap.add_argument("--roll", type=float, default=0.0, help="turn the tool end about the Handy's Y axis (degrees)")
-    ap.add_argument("--saw-only", action="store_true", help="keep only the disc, not the torch parts")
     ap.add_argument("--tilt", type=float, default=6.0, help="lean the arm back from the base (degrees)")
     ap.add_argument("--lean", type=float, default=30.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
     ap.add_argument("--elbow", type=float, default=55.0, help="extra bend at the elbow (degrees)")
@@ -137,20 +166,17 @@ def main():
     for n in ("body", "helmet", "larm", "rarm", "lleg", "rleg"):
         suit += [(SUIT, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_%s.nif" % n, bones)]
     suit += [(FRAME, (q, q["tris"])) for q in place["posed"](PA + "frame.nif", bones)]
-    parts = handy_arm("L")
-    if args.saw_only:
-        parts = [p for p in parts if p[0] in (ARM, DISC)]
+    parts = [p for p in handy_arm("L") if not p[3].endswith("Palm")]     # the arm without its own torch hand
     vs = [q["verts"][i] for _, q, g, _b in parts for t in g for i in t]
     top = max(vs, key=lambda v: v[2])                       # the shoulder end, before the turn
     pivot = (top[0], top[1], top[2])
     at = tuple(float(c) for c in args.at.split(","))
-    palm = [v for c, q, g, _ in parts if c in (SAW, DISC) for t in g for v in (q["verts"][i] for i in t)]
-    rest = [v for c, q, g, _ in parts if c == ARM for t in g for v in (q["verts"][i] for i in t)]
-    wrist = min(palm, key=lambda p: min(sum((p[k] - r[k]) ** 2 for k in range(3)) for r in rest[::7]))    # the palm point nearest the forearm
     def cen(b):
         pts = [q["verts"][i] for c, q, g, bb in parts if bb == b for t in g for i in t]
         return tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
     elbow_at = tuple((cen("LArm_3")[k] + cen("LArm_4")[k]) / 2 for k in range(3))
+    hand_parts, wrist = saw_hand(parts, args.hand)         # wrist: where the hand sits on the last link
+    parts = parts + hand_parts
     corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner)
     print("arm parts", len(arm), "pivot", tuple(round(c, 1) for c in pivot))
