@@ -163,7 +163,8 @@ def main():
     ap.add_argument("--lean", type=float, default=30.0, help="lean the upper arm outward (toward the left shoulder) by this many degrees")
     ap.add_argument("--elbow", type=float, default=55.0, help="extra bend at the elbow (degrees)")
     ap.add_argument("--level", type=float, default=1.0, help="how much of the arm's posed turn to undo at the saw, so it hangs (1 = fully)")
-    ap.add_argument("--forward", type=float, default=50.0, help="swing the last links and the saw toward the front by this many degrees")
+    ap.add_argument("--forward", type=float, default=70.0, help="swing the last links and the saw toward the front by this many degrees")
+    ap.add_argument("--cut", action="store_true", help="drop the last link (LArm_7) and join the pincer on the link before it")
     ap.add_argument("--yaw", type=float, default=0.0)
     ap.add_argument("--name", default="arm")
     ap.add_argument("--size", type=int, default=560)
@@ -181,6 +182,19 @@ def main():
         parts = [p for p in handy_arm("L") if not p[3].endswith("Palm")]     # the left arm without its own torch hand
     else:
         parts = handy_arm("M")                                               # the middle arm with its pincer
+    if args.cut:
+        def mid(b):
+            pts = [q["verts"][i] for c, q, g, bb in parts if bb == b for t in g for i in t]
+            return tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
+        d = tuple(mid("LArm_7")[k] - mid("LArm_6")[k] for k in range(3))     # one link's pitch
+        out = []
+        for c, q, g, bb in parts:
+            if bb == "LArm_7":
+                continue
+            if bb == "LArm_Palm":
+                q = dict(q, verts=[tuple(v[k] - d[k] for k in range(3)) for v in q["verts"]])
+            out.append((c, q, g, bb))
+        parts = out
     vs = [q["verts"][i] for _, q, g, _b in parts for t in g for i in t]
     top = max(vs, key=lambda v: v[2])                       # the shoulder end, before the turn
     pivot = (top[0], top[1], top[2])
