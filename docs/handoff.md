@@ -33,7 +33,7 @@ Still to build from the older list (unchanged): the master PAX holotape, the tra
 
 ## Next (owner, 2026-12-13; the order is the owner's pick, see `roadmap.md`, "1.0 in five parts")
 
-1. Two themed sets: **Railroad Engineer / Sapper** and **Bone / Horror / Glowing** (chassis for each still to settle; the T-60 is free).
+1. Two themed sets: **Railroad Engineer / Sapper** and **Bone / Horror / Glowing** (Railroad on a second T-51; Bone / Horror maybe on the T-60).
 2. Holotapes and the master tape, to learn the recipes (the 12-03 training tape's result first).
 3. The training concept: Stability Compensators, then Crushing Blows and Servo Control, then armor wear after its own test perk; the hat into PAX.
 4. Tweaks on the Super T45: the disguise voice lines and the test messages.

@@ -16,7 +16,7 @@ Start a session by naming one part. Details are in the sections below and the ar
 1. **Built and played sets (done):** Scrappy Raider (Raider), Super T45 (T-45), **Cherry Bomb (T-51; the Atom Cats / hot rod set, moved off the T-60 because the T-51's shoulders and look suit it better)** and **Pack Pouncer (X-01; Nuka-World Pack)**.
 2. **Two themed sets still to build:**
    - **Railroad Engineer / Sapper** (the old T-51 tool-rig idea): strapped tools like the Operator legs, swan-neck crane or Mr. Handy arms, the Railroad paint. First step: pick the chassis (see "To settle"), then render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`) for a blade and a pincer. The tool bonus waits for spike 1.
-   - **Bone / Horror / Glowing** (the old X-01 horror theme: bone, glowing cracks, vines, Children of Atom): first step: one Far Harbor whale tusk fitted to a shoulder with a bone material, then one glowing crack (spike 4).
+   - **Bone / Horror / Glowing** (the old X-01 horror theme: bone, glowing cracks, vines, Children of Atom; chassis: maybe the T-60): first step: one Far Harbor whale tusk fitted to a shoulder with a bone material, then one glowing crack (spike 4).
 3. **Holotapes and the master tape, to learn the recipes:** the master PAX tape (design in `lore/notes.md`), the discovery mechanism (proven in a test mod) and one tape per set. The training menu tape from 12-03 has no recorded result: ask whether it was played.
 4. **The training concept:** the advanced training and its helmet (Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2; design in `perks/notes.md`; the wear method is untested; the helmet model is done and not in PAX).
 5. **Tweaks on the Super T45:** the disguise voice lines (plan in `sets/notes.md`), the "PAX disguise" test messages to trim, and the unchecked items on the handoff's Open list.
@@ -44,7 +44,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Left out: wolf hood, bear arm.
 - Needs: Far Harbor textures (cowl); Scorched Sierra CC only if its arm is used.
 
-### Railroad Engineer / Sapper (owner, 2026-12-10; chassis open since 2026-12-13, the T-51 went to Cherry Bomb)
+### Railroad Engineer / Sapper (owner, 2026-12-10; on a second T-51 since 2026-12-13, Cherry Bomb has the first)
 - Why: the game gives only the T-51 a Railroad paint (`PA_T51_Material_Railroad`, `Fallout4.esm`). The Railroad is the Commonwealth's hiding network and Paxton is in hiding, so this is the suit he kept ready to run in. The Railway Rifle is the Railroad's own spike gun.
 - **Idea (owner):** a bonus to certain equipment only: tools. Nail guns, Railway Rifles, saw blade launchers, hammers, wrenches, tire irons.
 - **Look (owner):** tools mounted on the armor in a usable way, **not haphazard like Scrappy**: strapped, looped and pouched like the Nuka-World **Operator** leg armor. Plus **two gantry/crane arms** like the ones on the Automatron robot workbench.
@@ -70,7 +70,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Also on file: the Nuka-World T-51 ideas (Nuka radiation helmet mod, "Liquid Diet", Mr. Frosty propellers, Nuka boost); see Post-1.0.
 - Needs: Automatron (arms), Nuka-World (Operator parts), the grenade CC (nail gun, saw blade launcher).
 
-### Atom Cats / hot rod: now Cherry Bomb on the T-51 (owner, 2026-12-13; the T-60 is free)
+### Atom Cats / hot rod: now Cherry Bomb on the T-51 (owner, 2026-12-13; the T-60 is free for the horror set)
 - **Built and played as Cherry Bomb** (`cherrybomb/notes.md`): the owner moved the Atom Cats set to the T-51 for its better shoulders and look. The notes below are the original T-60 plan; whatever Cherry Bomb has not used (a mascot head, more chrome, the rev perk) is still open.
 - Why: the game gives only the T-60 an Atom Cats paint (`PA_T60_Material_AtomCat`). The Atom Cats are the greaser hot-rod gang.
 - Direction: lean into the hot rod, not just fins: **extra exhausts and coolant vents**, chrome, flames, bottle caps.
@@ -80,7 +80,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - The robot and Tesla ideas stay on file for later: Tesla shield (block and reflect shock), arcing Assaultron blades, back Tesla array or lobber, Tessa's Fist swap at the station, Suit Intrusion helmet (Automatron).
 - Needs: base game for the hot rod look.
 
-### Bone / Horror / Glowing (owner, 2026-12-10 as the X-01 theme; chassis open since the X-01 went to Pack Pouncer, chassis reuse is fine)
+### Bone / Horror / Glowing (owner, 2026-12-10 as the X-01 theme; on the T-60 now, "maybe" 2026-12-13, since the X-01 went to Pack Pouncer)
 - One suit that folds the Dunwich and Pickman horror idea and the Children of Atom into a **glowing, feral, bone-covered** look: **glowing cracks** (if we can work it out), **vines**, bones.
 - **Name (owner, 2026-12-10): leaning to *Dark Whisperer* or *Wandering Star*; not final.** Earlier candidates dropped for now: *Starry Wisdom*, *The Whateley*, *Pickman's Model*.
 - **Bone sources (read from record names and model paths, 2026-12-10; no model opened, sizes unchecked):**
@@ -114,7 +114,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Study meshes and renders: `work/pack-study/` (the build now extracts the three Pack meshes it uses itself), `work/renders/pack-study/` (git-ignored).
 
 ### To settle
-- **Chassis for the two themed sets:** the frames now taken are Raider (Scrappy), T-45 (Super), T-51 (Cherry Bomb) and X-01 (Pack Pouncer); the T-60 is free, and a second set on a shared chassis is fine (owner, 2026-12-10).
+- **Chassis for the two themed sets (owner, 2026-12-13):** Railroad Engineer / Sapper goes on **another T-51** (the Railroad paint is the T-51's own); Bone / Horror / Glowing on **maybe the T-60**. Raider, T-45, T-51 and X-01 each already carry a set, and a second set on a shared chassis is fine (owner, 2026-12-10).
 - The X-01 name: Dark Whisperer or Wandering Star.
 - T-51: the perk, and whether to avoid the faction (Railroad vs dockside rigger).
 - T-60: the hot rod perk; the Tesla ideas wait.
