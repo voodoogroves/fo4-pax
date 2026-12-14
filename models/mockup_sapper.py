@@ -164,7 +164,8 @@ def main():
     ap.add_argument("--elbow", type=float, default=55.0, help="extra bend at the elbow (degrees)")
     ap.add_argument("--level", type=float, default=1.0, help="how much of the arm's posed turn to undo at the saw, so it hangs (1 = fully)")
     ap.add_argument("--forward", type=float, default=70.0, help="swing the last links and the saw toward the front by this many degrees")
-    ap.add_argument("--cut", action="store_true", help="drop the last link (LArm_7) and join the pincer on the link before it")
+    ap.add_argument("--cut", action="store_true", default=True, help="drop the last link (LArm_7) and join the pincer on the link before it")
+    ap.add_argument("--shaft", type=float, default=1.0, help="shorten the pincer's shaft to this fraction of its length (jaws move up with it)")
     ap.add_argument("--yaw", type=float, default=0.0)
     ap.add_argument("--name", default="arm")
     ap.add_argument("--size", type=int, default=560)
@@ -193,6 +194,32 @@ def main():
                 continue
             if bb == "LArm_Palm":
                 q = dict(q, verts=[tuple(v[k] - d[k] for k in range(3)) for v in q["verts"]])
+            out.append((c, q, g, bb))
+        parts = out
+    if args.tool == "pincer" and args.shaft != 1.0:
+        def pts(sel):
+            return [q["verts"][i] for c, q, g, bb in parts if bb == "LArm_Palm" and sel(c) for t in g for i in t]
+        sh, jw = pts(lambda c: c == SAW), pts(lambda c: c == DISC)
+        cs = tuple(sum(v[k] for v in sh) / len(sh) for k in range(3))
+        cj = tuple(sum(v[k] for v in jw) / len(jw) for k in range(3))
+        ax = tuple(cj[k] - cs[k] for k in range(3))
+        n = math.sqrt(sum(a * a for a in ax)); ax = tuple(a / n for a in ax)
+        pr = [sum(v[k] * ax[k] for k in range(3)) for v in sh]
+        lo, hi = min(pr), max(pr)                                  # the shaft runs from lo (wrist) to hi
+        cut = (hi - lo) * (1 - args.shaft)
+        out = []
+        for c, q, g, bb in parts:
+            if bb == "LArm_Palm":
+                if c == SAW:
+                    vv = []
+                    for v in q["verts"]:
+                        t = sum(v[k] * ax[k] for k in range(3)) - lo
+                        f = args.shaft if t > 0 else 1.0
+                        sh_ = t * (1 - f) if t > 0 else 0.0
+                        vv.append(tuple(v[k] - ax[k] * sh_ for k in range(3)))
+                else:
+                    vv = [tuple(v[k] - ax[k] * cut for k in range(3)) for v in q["verts"]]
+                q = dict(q, verts=vv)
             out.append((c, q, g, bb))
         parts = out
     vs = [q["verts"][i] for _, q, g, _b in parts for t in g for i in t]
