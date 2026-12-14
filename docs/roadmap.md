@@ -1,4 +1,4 @@
-# PAX roadmap (draft, updated 2026-12-11)
+# PAX roadmap (draft, updated 2026-12-13)
 
 **Draft sort, not decisions.** Built from every note in `docs/`; the owner's calls are in `Rhodes/docs/decisions.md`. Current state is in [`handoff.md`](handoff.md).
 
@@ -9,34 +9,24 @@
 - **Post-1.0:** other frames and the future ideas.
 - Builds in between are **internal** (0.x), never published.
 
-## Pick-up guide (2026-12-11; no set order, the owner picks)
+## 1.0 in five parts (owner, 2026-12-13; no set order, the owner picks)
 
-Start a session by naming one item below. Each has a first step and a done-when. Details are in the frame's section.
+Start a session by naming one part. Details are in the sections below and the area notes.
 
-**No set order; any item can go next.** Raider and T-45 are built. Pack Pouncer (was Bear-Owl, on the X-01) is a post-1.0 frame, already built as a test, but can be worked on at any time. The spikes can run in any session and settle open risks cheaply.
-
-- **T-51 Railroad tool rig**
-  - First step: render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`), pick the blade and the pincer, and confirm they separate from the body. Decision to confirm with the owner: Mr. Handy arms are the preferred crane arms (about 200 to 250 triangles a segment); the workbench arms are the fallback.
-  - Then: lift one Operator strapped tool (sledgehammer on thigh) and fit it to the leg.
-  - Done when: a T-51 variant with two swan-neck arms and strapped tools shows in game on the Railroad paint. The tool bonus waits for spike 1.
-- **X-01 glowing, feral, horror, bones**
-  - First step: lift one Far Harbor whale tusk, fit it to a shoulder, and give it a bone material. Then add one glowing crack with a glow map (spike 4).
-  - Done when: a shoulder piece with a bone tusk and glowing cracks shows in game. Vines and the name come after.
-- **T-60 Atom Cats and more**
-  - First step: choose the hot rod parts (exhausts, coolant vents) and find or build one exhaust model. No part list exists yet.
-  - Done when: a T-60 variant with exhausts and vents shows in game. The perk is undecided.
-- **Pack Bear-Owl (post-1.0 release, can be started any time)**
-  - First step: spike 2 (feather cards on an arm), then the X-01 with the bird mask and collar (done as a test: Pack Pouncer).
-  - Done when: a Raider-chassis suit with feathers on the chest, fur on the arms and claws shows in game.
+1. **Built and played sets (done):** Scrappy Raider (Raider), Super T45 (T-45), **Cherry Bomb (T-51; the Atom Cats / hot rod set, moved off the T-60 because the T-51's shoulders and look suit it better)** and **Pack Pouncer (X-01; Nuka-World Pack)**.
+2. **Two themed sets still to build:**
+   - **Railroad Engineer / Sapper** (the old T-51 tool-rig idea): strapped tools like the Operator legs, swan-neck crane or Mr. Handy arms, the Railroad paint. First step: pick the chassis (see "To settle"), then render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`) for a blade and a pincer. The tool bonus waits for spike 1.
+   - **Bone / Horror / Glowing** (the old X-01 horror theme: bone, glowing cracks, vines, Children of Atom): first step: one Far Harbor whale tusk fitted to a shoulder with a bone material, then one glowing crack (spike 4).
+3. **Holotapes and the master tape, to learn the recipes:** the master PAX tape (design in `lore/notes.md`), the discovery mechanism (proven in a test mod) and one tape per set. The training menu tape from 12-03 has no recorded result: ask whether it was played.
+4. **The training concept:** the advanced training and its helmet (Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2; design in `perks/notes.md`; the wear method is untested; the helmet model is done and not in PAX).
+5. **Tweaks on the Super T45:** the disguise voice lines (plan in `sets/notes.md`), the "PAX disguise" test messages to trim, and the unchecked items on the handoff's Open list.
 
 **Spikes (cheap tests, each settles one risk):**
-1. Tool-only perk matching: check the offline Creation Kit wiki, then a throwaway perk with a weapon-tab condition. Blocks the T-51 bonus.
-2. Feather cards (cutout) on a power armor mesh. Blocks Pack Bear-Owl.
-3. A looping animation inside a model running on armor (a spinning fan or bobbing arm). Informs the T-51 arms and the Animation notes.
-4. A glow map giving cracks on a suit. Blocks the X-01 look.
-5. Vines skinned to a suit: check one vine model for skinning. Blocks the X-01 vines.
-
-**Not frames, still needed for 1.0:** the training tapes and holotapes (section B), the training helmet, and the wear method test.
+1. Tool-only perk matching: check the offline Creation Kit wiki, then a throwaway perk with a weapon-tab condition. Blocks the Railroad tool bonus.
+2. ~~Feather cards on a power armor mesh~~ done (Pack Pouncer).
+3. A looping animation inside a model running on armor (a spinning fan or bobbing arm). Informs the crane arms.
+4. A glow map giving cracks on a suit. Blocks the Bone / Horror look. (Cherry Bomb's lights glow but cast no light; cracks are untried.)
+5. Vines skinned to a suit: check one vine model for skinning. Blocks the vines.
 
 ## A. Frames and frame-specific ideas
 
@@ -54,7 +44,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Left out: wolf hood, bear arm.
 - Needs: Far Harbor textures (cowl); Scorched Sierra CC only if its arm is used.
 
-### T-51: Railroad, engineer's tool rig (owner, 2026-12-10)
+### Railroad Engineer / Sapper (owner, 2026-12-10; chassis open since 2026-12-13, the T-51 went to Cherry Bomb)
 - Why: the game gives only the T-51 a Railroad paint (`PA_T51_Material_Railroad`, `Fallout4.esm`). The Railroad is the Commonwealth's hiding network and Paxton is in hiding, so this is the suit he kept ready to run in. The Railway Rifle is the Railroad's own spike gun.
 - **Idea (owner):** a bonus to certain equipment only: tools. Nail guns, Railway Rifles, saw blade launchers, hammers, wrenches, tire irons.
 - **Look (owner):** tools mounted on the armor in a usable way, **not haphazard like Scrappy**: strapped, looped and pouched like the Nuka-World **Operator** leg armor. Plus **two gantry/crane arms** like the ones on the Automatron robot workbench.
@@ -80,7 +70,8 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Also on file: the Nuka-World T-51 ideas (Nuka radiation helmet mod, "Liquid Diet", Mr. Frosty propellers, Nuka boost); see Post-1.0.
 - Needs: Automatron (arms), Nuka-World (Operator parts), the grenade CC (nail gun, saw blade launcher).
 
-### T-60: Atom Cats and more (owner, 2026-12-10: "hold that")
+### Atom Cats / hot rod: now Cherry Bomb on the T-51 (owner, 2026-12-13; the T-60 is free)
+- **Built and played as Cherry Bomb** (`cherrybomb/notes.md`): the owner moved the Atom Cats set to the T-51 for its better shoulders and look. The notes below are the original T-60 plan; whatever Cherry Bomb has not used (a mascot head, more chrome, the rev perk) is still open.
 - Why: the game gives only the T-60 an Atom Cats paint (`PA_T60_Material_AtomCat`). The Atom Cats are the greaser hot-rod gang.
 - Direction: lean into the hot rod, not just fins: **extra exhausts and coolant vents**, chrome, flames, bottle caps.
 - Perk idea: something that suits a loud hot rod (engine rev on sprint, a small speed boost out of combat). Not decided.
@@ -89,7 +80,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - The robot and Tesla ideas stay on file for later: Tesla shield (block and reflect shock), arcing Assaultron blades, back Tesla array or lobber, Tessa's Fist swap at the station, Suit Intrusion helmet (Automatron).
 - Needs: base game for the hot rod look.
 
-### X-01: glowing, feral, horror, bones (owner, 2026-12-10: locked as the X-01 theme)
+### Bone / Horror / Glowing (owner, 2026-12-10 as the X-01 theme; chassis open since the X-01 went to Pack Pouncer, chassis reuse is fine)
 - One suit that folds the Dunwich and Pickman horror idea and the Children of Atom into a **glowing, feral, bone-covered** look: **glowing cracks** (if we can work it out), **vines**, bones.
 - **Name (owner, 2026-12-10): leaning to *Dark Whisperer* or *Wandering Star*; not final.** Earlier candidates dropped for now: *Starry Wisdom*, *The Whateley*, *Pickman's Model*.
 - **Bone sources (read from record names and model paths, 2026-12-10; no model opened, sizes unchecked):**
@@ -106,12 +97,11 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 ### Post-1.0 frames
 - Warmonger Assaultron plates (dropped from the first release 12-03).
 - Hellfire, Ultracite, Excavator, Nuka-World T-51 (DLC each).
-- **Pack Pouncer** (was Bear-Owl) on the X-01 chassis: built as a test and merged 2026-12-12 (PR #26); see the next section (replaces the earlier Pack X-01 idea).
 - Second variants on a shared chassis are fine (owner, 2026-12-10: "we can reuse a chassis").
 - Overboss, Hellfire, X-02: judged "strong enough already" (11-27).
 - Own project: slim skin-tight Assaultron-style frame (needs a new frame model and skeleton).
 
-### Pack Bear-Owl, now Pack Pouncer (owner, 2026-12-10; built on the X-01 chassis 2026-12-11, not the Raider; post-1.0)
+### Pack Pouncer (was Bear-Owl, then Bear-Boar-Bird; owner, 2026-12-10; built on the X-01 chassis, folded into main PAX 2026-12-13, played; notes in `bearowl/notes.md`)
 - Idea: a Nuka-World Pack suit, bright and silly, a bear-and-owl mix (a play on the D&D owlbear). The name "Owlbear" is D&D's, so a published mod should use its own name.
 - Layout (owner): **fur** on the forearms, top of the upper arms, back and legs; **feathers** on the chest and hanging off the bottom of the upper arms, "not a small amount"; **claws** on each arm; **bonus to punching damage**.
 - **Feather source (read and rendered 2026-12-10):** `DLC04_Armor_Pack_UltraLight_Torso_02` is the feather necklace: a collar of 324 triangles and 16 flat leaf-shaped feather cards of 15 to 16 triangles each (model `DLC04/Armor/Pack/DLC04_ZooGang_UltraLightChest_02_M.nif`). Cheap to copy, scale and re-skin; they share the Pack body atlas, so a bright look needs our own material and texture (untested).
@@ -124,11 +114,12 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Study meshes and renders: `work/pack-study/` (the build now extracts the three Pack meshes it uses itself), `work/renders/pack-study/` (git-ignored).
 
 ### To settle
+- **Chassis for the two themed sets:** the frames now taken are Raider (Scrappy), T-45 (Super), T-51 (Cherry Bomb) and X-01 (Pack Pouncer); the T-60 is free, and a second set on a shared chassis is fine (owner, 2026-12-10).
 - The X-01 name: Dark Whisperer or Wandering Star.
 - T-51: the perk, and whether to avoid the faction (Railroad vs dockside rigger).
 - T-60: the hot rod perk; the Tesla ideas wait.
 - Children of Atom is folded into the X-01 (owner, 2026-12-10), so the T-60 does not carry it.
-- Post-1.0 list: the Pack X-01 variant and the second variants on shared chassis.
+- Post-1.0 list: second variants on shared chassis.
 
 ## B. Mechanics and non-frame things
 
