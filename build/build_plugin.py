@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build PAX.esp, the plugin: the six Scrappy Raider pieces, the Super T45 and the Cherry Bomb T-51 (build/cherrybomb.py). Standard library.
+"""Build PAX.esp, the plugin: the six Scrappy Raider pieces, the Super T45, the Cherry Bomb T-51 (build/cherrybomb.py) and
+Pack Bear-Boar-Bird (build/bearowl.py). Standard library.
 
   python3 -I build/build_plugin.py OUT.esp
 
-A light plugin with Fallout4.esm as its only master. It copies the vanilla records it changes from
+A light plugin with two masters, Fallout4.esm and DLCNukaWorld.esm (so its own ids read 02xxxxxx and Nuka-World's 01xxxxxx). It copies the vanilla records it changes from
 the game at build time, so the output is game-derived: keep it out of git.
 
 Pieces (health / armor / energy, with the Welded Plate they are crafted with): torso 500/220/100,
@@ -27,7 +28,7 @@ GAME = Path.home() / ".local/share/Steam/steamapps/common/Fallout 4/Data/Fallout
 FORM_VERSION = 131
 GAUNTLET, STEEL = 0x00248FD3, 0x0001FABD            # SupermutantArmor0_Arms_Playable, c_Steel
 CHEMLAB, RECIPE_UTILITY = 0x00102158, 0x0006980C    # workbench keyword, and the vanilla Utility tab (the test plugins use it)
-PAX_CATEGORY = 0x010008EF                           # our recipe category keyword: the "PAX" tab (never reuse the ID)
+PAX_CATEGORY = 0x020008EF                           # our recipe category keyword: the "PAX" tab (never reuse the ID)
 ENERGY = 0x00060A81                                 # damage type
 
 
@@ -72,10 +73,10 @@ LEG_STEEL = 3                                       # test amount, beside the we
 TEDDY_BEAR = 0x00059B14                             # MISC TeddyBear, the junk this leg wears
 # Our model: build it with scripts/nif/writeleg.py and put it at this path under Meshes in the mod.
 SPIKE_LEG_MODEL = r"PAX\Armor\ScrappyLeftLeg.nif"
-OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE = 0x01000860, 0x01000861, 0x01000862
+OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE = 0x02000860, 0x02000861, 0x02000862
 LEG_HEALTH, LEG_ARMOR, LEG_ENERGY = 200, 50, 25    # as crafted, before the lining
 LEG_NAME = "Scrappy Raider Left Leg"
-PA_NAMING, OWN_NAMING = 0x00188160, 0x01000863     # INNR dn_PowerArmor and our copy of it
+PA_NAMING, OWN_NAMING = 0x00188160, 0x02000863     # INNR dn_PowerArmor and our copy of it
 NAME_SWAPS = {"Raider Power": "Scrappy Raider", "Raider Power II": "Scrappy Raider"}
 INTERFACE = GAME.with_name("Fallout4 - Interface.ba2")
 
@@ -133,34 +134,34 @@ ARM = (LEG_HEALTH, LEG_ARMOR, LEG_ENERGY, 0x0018418A, "co_PA_Raider_Arm_Lining_B
 # 250 / 120 / 50.
 HELM = (200, 100, 50, 0x00184189, "co_PA_Raider_Helmet_Lining_B", 6)
 HEADLAMP = 0x001CFE4B                       # OMOD PA_Raider_Helmet_Headlamp, in the vanilla helmet
-BLADED_NAMING = 0x0100086D                  # its names read "Scrappy Raider Bladed"
+BLADED_NAMING = 0x0200086D                  # its names read "Scrappy Raider Bladed"
 BLADED_SWAPS = {"Raider Power": "Scrappy Raider Bladed", "Raider Power II": "Scrappy Raider Bladed"}
 SLEDGEHAMMER = 0x000E7AB9                   # WEAP Sledgehammer
 ALARM_CLOCK, BASEBALL_GLOVE = 0x00059B27, 0x00059A77   # MISC, worn behind the bladed arm's shoulder
 DOG_BOWL, LUNCHBOX = 0x00059A7E, 0x001E55E5            # MISC, behind the brick arm's shoulder
 DOUBLE_BARREL = 0x00092217                  # WEAP DoubleBarrelShotgun, for the torso's guns
-BRICK_NAMING = 0x01000893
+BRICK_NAMING = 0x02000893
 BRICK_SWAPS = {"Raider Power": "Scrappy Raider Brick", "Raider Power II": "Scrappy Raider Brick"}
 LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our model, editor ids, name, junk
     ((OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE), RAIDER_LEFT_LEG, RAIDER_LEG_MOD, SPIKE_LEG_MODEL,
      ("PAXScrapLegModel", "PAXScrapLegLeft", "PAXScrapLegRecipe"), LEG_NAME,
      ((TEDDY_BEAR, 1),), LIMB),
-    ((0x01000864, 0x01000865, 0x01000866), 0x00140C56, 0x00137B80, RIGHT_LEG_MODEL,
+    ((0x02000864, 0x02000865, 0x02000866), 0x00140C56, 0x00137B80, RIGHT_LEG_MODEL,
      ("PAXScrapLegModelRight", "PAXScrapLegRight", "PAXScrapLegRecipeRight"),
      "Scrappy Raider Right Leg", ((COOKING_POT, 1), (HUBCAP, 1)), LIMB),
     # The torso wears a road sign and a lawn flamingo, which are no inventory items: metal for the
     # sign and plastic for the bird. One shotgun stands for the guns built into it.
-    ((0x01000867, 0x01000868, 0x01000869), 0x00140C57, 0x00137B7C, r"PAX\Armor\ScrappyTorso.nif",
+    ((0x02000867, 0x02000868, 0x02000869), 0x00140C57, 0x00137B7C, r"PAX\Armor\ScrappyTorso.nif",
      ("PAXScrapTorsoModel", "PAXScrapTorso", "PAXScrapTorsoRecipe"),
      "Scrappy Raider Torso", ((PLASTIC, 6), (DOUBLE_BARREL, 1)), TORSO),
-    ((0x0100086A, 0x0100086B, 0x0100086C), 0x00140C53, 0x00137B7F, r"PAX\Armor\ScrappyBladedArm.nif",
+    ((0x0200086A, 0x0200086B, 0x0200086C), 0x00140C53, 0x00137B7F, r"PAX\Armor\ScrappyBladedArm.nif",
      ("PAXScrapBladedModel", "PAXScrapBladedArm", "PAXScrapBladedRecipe"),
      "Scrappy Raider Bladed Right Arm", ((MACHETE, 1), (ALARM_CLOCK, 1), (BASEBALL_GLOVE, 1)), ARM),
-    ((0x01000890, 0x01000891, 0x01000892), 0x00140C52, 0x00137B7D, r"PAX\Armor\ScrappyBrickArm.nif",
+    ((0x02000890, 0x02000891, 0x02000892), 0x00140C52, 0x00137B7D, r"PAX\Armor\ScrappyBrickArm.nif",
      ("PAXScrapBrickModel", "PAXScrapBrickArm", "PAXScrapBrickRecipe"),
      "Scrappy Raider Brick Left Arm", ((SLEDGEHAMMER, 1), (DOG_BOWL, 1), (LUNCHBOX, 1)), ARM),
     # The helmet wears a road sign, no inventory item: the extra steel in HELM pays for it.
-    ((0x010008A0, 0x010008A1, 0x010008A2), 0x00140C54, 0x00137B7B, r"PAX\Armor\ScrappyHelmet.nif",
+    ((0x020008A0, 0x020008A1, 0x020008A2), 0x00140C54, 0x00137B7B, r"PAX\Armor\ScrappyHelmet.nif",
      ("PAXScrapHelmetModel", "PAXScrapHelmet", "PAXScrapHelmetRecipe"),
      "Scrappy Raider Helmet", (), HELM, (HEADLAMP,)),
 ]
@@ -241,12 +242,12 @@ BACKUPS = [  # editor id, vanilla item made, cost; append only (form IDs from 0x
 
 
 def backups():
-    return [record("COBJ", 0x01000870 + n, b"".join([
+    return [record("COBJ", 0x02000870 + n, b"".join([
         text("EDID", edid), sub("FVPA", b"".join(struct.pack("<2I", *part) for part in cost)),
         text("DESC", "A stand-in for one lost to the scrap pile."), u32("CNAM", item),
         u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
         for n, (edid, item, cost) in enumerate(BACKUPS)]
-OWN_TOOTH_SPELL, OWN_TOOTH_PERK, OWN_TOOTH_EFFECT, OWN_TOOTH_ENCH = 0x01000880, 0x01000881, 0x01000882, 0x01000883
+OWN_TOOTH_SPELL, OWN_TOOTH_PERK, OWN_TOOTH_EFFECT, OWN_TOOTH_ENCH = 0x02000880, 0x02000881, 0x02000882, 0x02000883
 TOOTH_ENCHANTS = (0x00085700,)     # Kremvh's Tooth's legendary poison; its bleed was dropped as too strong
 KNUCKLE_SPELL = 0x0014615A                    # SpellPA_RustyKnuckles, a spell delivered by a hit
 APPLY_ON_HIT = (51, 10)                       # perk entry point and function, as Rusty Knuckles' perk
@@ -295,7 +296,7 @@ def tooth_effects():
         sub("ENIT", dict(vanilla[ADD_PERK_ENCH])["ENIT"]),
         u32("EFID", OWN_TOOTH_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
     return spell, perk_, effect, ench
-OWN_BRICK_PERK, OWN_BRICK_EFFECT, OWN_BRICK_ENCH = 0x01000894, 0x01000895, 0x01000896
+OWN_BRICK_PERK, OWN_BRICK_EFFECT, OWN_BRICK_ENCH = 0x02000894, 0x02000895, 0x02000896
 # Perk entries, both "multiply value" on unarmed attacks: attack damage up, and the target's damage
 # resistance down (entry 37, as the vanilla PlayerPerk's melee armor penetration).
 ARM_DAMAGE = 1.10                       # each arm, as a vanilla Brawling arm lining
@@ -328,7 +329,7 @@ def brick_effects():
         u32("EFID", OWN_BRICK_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
     return perk_, effect, ench
 # The torso's blast: our own copy of the double barrel, one weak pellet a shot.
-VOLLEY_GUN, VOLLEY_AIM = 0x010008B2, 0x010008B1    # 8B0 was a short-lived sound record
+VOLLEY_GUN, VOLLEY_AIM = 0x020008B2, 0x020008B1    # 8B0 was a short-lived sound record
 DOUBLE_BARREL_AIM = 0x0001F63E              # AMDL DoubleBarrelShotgun_AM, cone 12 degrees
 DAMAGE_AT, VANILLA_DAMAGE, VOLLEY_DAMAGE = 67, 45, 5       # offset of the damage in a weapon's DNAM
 # A script's shot does not spread, so the script fires one pellet from each of several points.
@@ -377,7 +378,7 @@ def volley_gun():
     return record("AMDL", VOLLEY_AIM, b"".join(aim)), record("WEAP", VOLLEY_GUN, b"".join(body))
 # The torso guns as a worn effect: a constant enchantment on the Scrappy torso whose magic effect
 # runs our script (fo4-pax PAX:TorsoVolley), the way the Medic Pump torso mod runs its own.
-OWN_VOLLEY_EFFECT, OWN_VOLLEY_ENCH = 0x010008C0, 0x010008C1
+OWN_VOLLEY_EFFECT, OWN_VOLLEY_ENCH = 0x020008C0, 0x020008C1
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716   # PA_MedicPumpEffect, EnchPA_MedicPump
 VOLLEY_SCRIPT = "PAX:TorsoVolley"
 
@@ -409,7 +410,7 @@ def torso_effects():
 # The Super T45 left arm: a T-45 arm with the super mutant gauntlet shield. The same stats as the
 # T-45 arm, +1 Strength, and while blocking the shield cuts damage (the values the test mod proved).
 (SUPER_ARM_MOD, SUPER_ARM, SUPER_ARM_RECIPE, SUPER_SHIELD_PERK, SUPER_SHIELD_EFFECT, SUPER_ARM_ENCH,
- SUPER_NAMING) = range(0x010008D0, 0x010008D7)
+ SUPER_NAMING) = range(0x020008D0, 0x020008D7)
 BLADED_HELMET = 0x00248FDD                          # ARMO SupermutantHat2_Playable, Super Mutant Bladed Helmet
 CAGE_HELMET, CHAINS = 0x00248FDF, 0x00248FE4        # ARMO SupermutantHat4_Playable, SuperMutantSuicideChains_Playable
 SM_HELMET, YAO_GUAI_HIDE = 0x00248FDC, 0x0022B62A     # ARMO SupermutantHat1_Playable, MISC YaoGuaiHide (base game)
@@ -422,30 +423,30 @@ SUPER_PIECES = [
      r"PAX\Armor\SuperT45LeftArm.nif", "PAXSuperArmLeft", "Super T-45 Left Arm", GAUNTLET,
      "A T-45 left arm with a super mutant's Heavy Gauntlet as a shield. +1 Strength. While blocking, "
      "hits and explosions hurt less.", "a super mutant's Heavy Gauntlets", "left arm"),
-    ((0x010008D7, 0x010008D8, 0x010008D9, 0x010008DA), 0x00154ABE, 0x00182D02,
+    ((0x020008D7, 0x020008D8, 0x020008D9, 0x020008DA), 0x00154ABE, 0x00182D02,
      r"PAX\Armor\SuperT45RightArm.nif", "PAXSuperArmRight", "Super T-45 Right Arm", BLADED_HELMET,
      "A T-45 right arm with a super mutant's Bladed Helmet worn on the shoulder, and a cloth wrap. "
      "+1 Strength.", "a super mutant's Bladed Helmet", "right arm"),
-    ((0x010008DB, 0x010008DC, 0x010008DD, 0x010008DE), 0x00154AC0, 0x00182D01,
+    ((0x020008DB, 0x020008DC, 0x020008DD, 0x020008DE), 0x00154AC0, 0x00182D01,
      r"PAX\Armor\SuperT45LeftLeg.nif", "PAXSuperLegLeft", "Super T-45 Left Leg", CAGE_HELMET,
      "A T-45 left leg with a super mutant's Cage Helmet as a knee guard, and cloth wraps. +1 Strength.",
      "a super mutant's Cage Helmet", "left leg"),
-    ((0x010008DF, 0x010008E0, 0x010008E1, 0x010008E2), 0x00154AC1, 0x00182D03,
+    ((0x020008DF, 0x020008E0, 0x020008E1, 0x020008E2), 0x00154AC1, 0x00182D03,
      r"PAX\Armor\SuperT45RightLeg.nif", "PAXSuperLegRight", "Super T-45 Right Leg", CHAINS,
      "A T-45 right leg with super mutant chains round the shin, and a cloth wrap. +1 Strength.",
      "super mutant chains", "right leg"),
-    ((0x010008E3, 0x010008E4, 0x010008E5, 0x010008E6), 0x00154AC2, 0x00182D04,
+    ((0x020008E3, 0x020008E4, 0x020008E5, 0x020008E6), 0x00154AC2, 0x00182D04,
      r"PAX\Armor\SuperT45Torso.nif", "PAXSuperTorso", "Super T-45 Torso", HEAVY_ARMOR,
      "A T-45 torso with a super mutant's Heavy Armor plate on the chest and a waistcloth hanging from it. "
      "+1 Strength.", "a super mutant's Heavy Armor", "torso"),
-    ((0x010008E7, 0x010008E8, 0x010008E9, 0x010008EA), 0x00154ABF, 0x00182CFF,
+    ((0x020008E7, 0x020008E8, 0x020008E9, 0x020008EA), 0x00154ABF, 0x00182CFF,
      r"PAX\Armor\SuperT45Helmet.nif", "PAXSuperHelmet", "Super T-45 Helmet", (SM_HELMET, YAO_GUAI_HIDE),
      "A T-45 helmet under a bearskin cowl, from a super mutant's helmet and a yao guai hide. +1 Strength.",
      "a super mutant's Helmet and a Yao Guai Hide", "helmet"),
 ]
 # The full-set disguise: an ability (script PAX:SuperDisguise), the effect that counts worn pieces (PAX:SuperPiece) and
 # the global it counts in. PAX:SuperPiece finds them by these numbers.
-SUPER_DISGUISE_EFFECT, SUPER_DISGUISE, SUPER_PIECE_EFFECT, SUPER_COUNT = 0x010008EB, 0x010008EC, 0x010008ED, 0x010008EE
+SUPER_DISGUISE_EFFECT, SUPER_DISGUISE, SUPER_PIECE_EFFECT, SUPER_COUNT = 0x020008EB, 0x020008EC, 0x020008ED, 0x020008EE
 MEDIC_ABILITY = 0x0004C93A                          # SPEL AbPerkNightPerson, whose settings an ability copies
 SUPER_SWAPS = {w: "Super " + w for w in ("T-45", "T-45b", "T-45c", "T-45d", "T-45e", "T-45f")}
 FORTIFY_STRENGTH = 0x0004D885                       # MGEF AbFortifyStrength, as EnchPA_Strength uses
@@ -583,8 +584,9 @@ def build():
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs + super_armors),
               ("COBJ", leg_recipes + backups() + super_recipes), ("PERK", [tooth_perk, brick_perk, super_perk]),
               ("OMOD", leg_mods + super_mods), ("INNR", names)]
+    import bearowl                                              # Pack Bear-Boar-Bird, X-01 (build/bearowl.py)
     import cherrybomb                                           # the Cherry Bomb T-51 set (build/cherrybomb.py)
-    for tag, records in cherrybomb.groups():
+    for tag, records in cherrybomb.groups() + bearowl.groups():
         found = next((g for g in groups if g[0] == tag), None)
         if found:
             found[1].extend(records)
@@ -594,7 +596,8 @@ def build():
     # The next free ID is above every record here. IDs are never reused: saves hold them.
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
-        text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), flags=0x200)
+        text("MAST", "Fallout4.esm"), sub("DATA", bytes(8)),
+        text("MAST", "DLCNukaWorld.esm"), sub("DATA", bytes(8))]), flags=0x200)
     return header + b"".join(group(tag, records) for tag, records in groups)
 
 

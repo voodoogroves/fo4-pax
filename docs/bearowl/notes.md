@@ -1,6 +1,6 @@
 # Pack Bear-Boar-Bird (X-01 chassis)
 
-Formerly "Bear-Owl" (renamed 2026-12-12, owner's call; test names, ids and the MO2 mod "PAX BearOwl Test" keep the old name until it folds into PAX). Built as a test mod: `build/test/bearowl.sh` → `build/test/build_bearowl.py` (plugin) and `models/writebearowl.py --piece rarm|larm|body|lleg|rleg|helmet` (models); `models/mockup_bearowl.py` is the flat-colour mockup.
+Formerly "Bear-Owl" (renamed 2026-12-12, owner's call; ids, file names and editor ids keep "BearOwl"). **Folded into main PAX on 2026-12-13** (built, not yet played from the main plugin): `build/bearowl.py` holds the records and `build/build.sh` the model steps (`models/writebearowl.py --piece rarm|larm|body|lleg|rleg|helmet`, first-person copies of the plain X-01 arms and torso); the test mod "PAX BearOwl Test" and `build/test/bearowl.sh` are retired. Recipes sit on the PAX tab. Ids are the test mod's moved up by 0x1F (0x903 to 0x950 became 0x922 to 0x950 with 0x02 as the high byte; a test save's pieces do not carry over). The Pack meshes are extracted from Nuka-World by `build.sh`. `models/mockup_bearowl.py` is the flat-colour mockup.
 
 **Every name and description lives in [`text.md`](text.md)**; the build reads it. Edit there and rebuild.
 

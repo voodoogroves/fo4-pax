@@ -4,7 +4,7 @@
   python3 -I writebearowl.py MESHES OUT.nif [--density N] [--seed N]
 
 MESHES is the build's extracted folder (it holds actors/powerarmor/characterassets, from
-"Fallout4 - Meshes.ba2"); the Pack meshes come from work/pack-study/meshes (DLC04 armor/pack).
+"Fallout4 - Meshes.ba2"); the Pack meshes come from MESHES/meshes/dlc04/armor/pack (Nuka-World; build.sh extracts them).
 The vanilla arm's blocks are kept byte for byte and new ones added after them, as writeleg.py does:
 the cards the mockup (mockup_bearowl.py) lays on the red forearm, the blue dome and the purple
 elbow piece become fur shapes, and the cards it hangs over the orange band and the green piece
@@ -21,7 +21,7 @@ import struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-PACK = os.path.join(REPO, "work/pack-study/meshes/dlc04/armor/pack/")
+PACK = os.path.expanduser("~/Games/pax-build/extracted/meshes/dlc04/armor/pack/")     # build.sh extracts it from Nuka-World
 claw = runpy.run_path(os.path.join(HERE, "writeclaw.py"))
 leg = runpy.run_path(os.path.join(HERE, "writeleg.py"))
 shield = runpy.run_path(os.path.join(HERE, "writeshield.py"))
@@ -94,6 +94,8 @@ def main():
     if os.path.isdir(os.path.join(meshes, "meshes")):
         meshes = os.path.join(meshes, "meshes")
     pa = os.path.join(meshes, "actors/powerarmor/characterassets")
+    global PACK
+    PACK = os.path.join(meshes, "dlc04/armor/pack/")
     bones = place["skeleton"](os.path.join(pa, "skeleton.nif"))
     mock["PA"] = pa + "/"
     pieces = mock["suit_pieces"](bones)

@@ -2,6 +2,15 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-13: Bear-Boar-Bird fold plan
+
+Moved out of the handoff (the plan before the fold was done):
+
+- **Pack Bear-Boar-Bird (X-01 chassis; test mod "PAX BearOwl Test", PRs #26 and #35 merged 2026-12-13; was "Bear-Owl"):** six X-01 pieces with fur, feathers, blades, mask, collar, jetpack nozzles. Locked the Cherry Bomb way: the real vanilla mod replaces the Misc null in each default combination (vents in the legs, Hydraulic Bracers in the arms, Kinetic Dynamo in the torso), jetpack / Rusty Knuckles / Optimized Bracers on a worn enchantment, and on the five non-helmet pieces every `ma_` keyword but `ma_PA_X01` and `ma_PA_Material` is stripped (no Misc, lining or model slot; the helmet keeps its slots). Lining D replaces Lining A there (+60 DR and ER; torso +180 health, limbs +45); played: torso 380/270/300, 740 health, arms 230/170/150, 185, names Dynamo/Hydraulic/Vented. Recipes sum all mods and Lining D plus the X-01 piece and a Pack item, on the vanilla Utility tab. Text in `bearowl/text.md`; `build/test/bearowl.sh`; notes in [`bearowl/notes.md`](bearowl/notes.md). Not re-tested with the slots hidden: landing, Hydraulic, Dynamo effects.
+  - **Next, the fold (owner, 2026-12-13):** (1) fold Bear-Boar-Bird into main PAX: renumber ids `0x0200xxxx` to the main plugin's range, add the `DLCNukaWorld.esm` master to the main plugin (Pack items are `0x01xxxxxx`), move `build/test/build_bearowl.py` to `build/` with its steps in `build.sh` (as `build/cherrybomb.py`), retire the "PAX BearOwl Test" mod and `bearowl.sh`; ids, file names and EDIDs keep "BearOwl"; (2) move the recipes of Bear-Boar-Bird **and Cherry Bomb** from the vanilla Utility tab (`RECIPE_UTILITY`) to the PAX tab (`PAX_CATEGORY` `0x010008EF`). Ask the owner first: when to fold, and one branch (`feature/fold-bear-boar-bird`) with a PR at the end. Update notes, map and this file after.
+
+Found on the way: the Cherry Bomb recipes were already on the PAX tab (`cherrybomb.py` uses `PAX_CATEGORY`), so only Bear-Boar-Bird's moved.
+
 ## 2026-12-13: Bear-Boar-Bird before the slot lock
 
 Moved out of the handoff:

@@ -9,7 +9,7 @@ the matching name ("T-51" reads "Cherry Bomb") and a default combination of vani
   - every "ma_" keyword except T-51 and Material is removed from the piece, so the workbench offers no Misc, lining or
     model swap and keeps paint (the paint cannot change the cherry red).
 Recipes sit on the PAX tab and use up the matching T-51 piece, the vanilla recipes of its mod and Lining C, and one car part.
-Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece". Ids are fixed and never reused (the test mod's, kept).
+Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece". Ids are fixed and never reused (the test mod's low digits, kept; the file's high byte moved from 01 to 02 when the Nuka-World master was added).
 """
 import struct
 
@@ -17,27 +17,27 @@ import esp
 from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, sub, text, u32
 
 # Per piece: the vanilla piece and its model mod, our four ids (model mod, piece, recipe, naming rules; our plugin
-# is the first after Fallout4.esm, so ids read 01xxxxxx), editor id, name, model, description, and for the helmet an addon.
-PIECES = ((0x00140C51, 0x001739BC, (0x01000900, 0x01000901, 0x01000902, 0x01000903), "PAXCherryBombTorso",
+# has two masters, Fallout4.esm and DLCNukaWorld.esm, so ids read 02xxxxxx), editor id, name, model, description, and for the helmet an addon.
+PIECES = ((0x00140C51, 0x001739BC, (0x02000900, 0x02000901, 0x02000902, 0x02000903), "PAXCherryBombTorso",
            "Cherry Bomb torso", r"PAX\Armor\CherryBombTorso.nif",
            "A T-51 torso with a pair of launcher tubes standing on the back tanks."),
-          (0x00140C4C, 0x001739BE, (0x01000904, 0x01000905, 0x01000906, 0x01000907), "PAXCherryBombArmLeft",
+          (0x00140C4C, 0x001739BE, (0x02000904, 0x02000905, 0x02000906, 0x02000907), "PAXCherryBombArmLeft",
            "Cherry Bomb left arm", r"PAX\Armor\CherryBombLeftArm.nif",
            "A T-51 left arm with a fin along the outside of the forearm."),
-          (0x00140C4D, 0x001739C0, (0x01000908, 0x01000909, 0x0100090A, 0x0100090B), "PAXCherryBombArmRight",
+          (0x00140C4D, 0x001739C0, (0x02000908, 0x02000909, 0x0200090A, 0x0200090B), "PAXCherryBombArmRight",
            "Cherry Bomb right arm", r"PAX\Armor\CherryBombRightArm.nif",
            "A T-51 right arm with a fin along the outside of the forearm."),
-          (0x00140C4F, 0x001739BF, (0x0100090C, 0x0100090D, 0x0100090E, 0x0100090F), "PAXCherryBombLegLeft",
+          (0x00140C4F, 0x001739BF, (0x0200090C, 0x0200090D, 0x0200090E, 0x0200090F), "PAXCherryBombLegLeft",
            "Cherry Bomb left leg", r"PAX\Armor\CherryBombLeftLeg.nif",
            "A T-51 left leg with a glowing brake light on the back of the heel."),
-          (0x00140C50, 0x001739C1, (0x01000910, 0x01000911, 0x01000912, 0x01000913), "PAXCherryBombLegRight",
+          (0x00140C50, 0x001739C1, (0x02000910, 0x02000911, 0x02000912, 0x02000913), "PAXCherryBombLegRight",
            "Cherry Bomb right leg", r"PAX\Armor\CherryBombRightLeg.nif",
            "A T-51 right leg with a glowing brake light on the back of the heel."),
           # The bowl helmet: the Nuka-Girl glass bowl and collar on the suit's head bone (models/writebowl.py), and an addon
           # that leaves the hair and head slots free (46 headband, 50 and 52 only), so the player's head shows inside it.
-          (0x00140C4E, 0x001739BD, (0x01000914, 0x01000915, 0x01000916, 0x01000917), "PAXCherryBombHelmet",
+          (0x00140C4E, 0x001739BD, (0x02000914, 0x02000915, 0x02000916, 0x02000917), "PAXCherryBombHelmet",
            "Cherry Bomb helmet", r"PAX\Armor\CherryBombHelmet.nif",
-           "A T-51 helmet that is a glass bowl: your head shows inside it.", 0x01000918))        # lamps=0x01000919 builds the two-lamp model mod: only one light spawned
+           "A T-51 helmet that is a glass bowl: your head shows inside it.", 0x02000918))        # lamps=0x02000919 builds the two-lamp model mod: only one light spawned
 HELMET_SLOTS = 0x00510000     # biped slots 46, 50, 52: not 30, 31 (hair), 32 (head), 47 to 49 (eyes, beard, mouth)
 
 
@@ -51,11 +51,11 @@ LINING = {0x77D9D: 0x179D35, 0x77D9C: 0x179D3E, 0x77D45: 0x179D38, 0x77D44: 0x17
 # The Misc mod of each piece. The leg mods have no arm or helmet version, but every Misc mod shares one attach point
 # (0x17DAA7) and differs in the target keywords (MNAM): our id: (vanilla mod to copy, vanilla mod whose target keywords
 # it takes, name, description).
-CLONES = {0x01000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action Point refresh speed while moving."),
-          0x01000921: (0x17A5B8, 0x16B6E6, "Optimized Servos", "Reduces Action Point cost for sprinting.")}
+CLONES = {0x02000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action Point refresh speed while moving."),
+          0x02000921: (0x17A5B8, 0x16B6E6, "Optimized Servos", "Reduces Action Point cost for sprinting.")}
 SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,        # Overdrive Servos
-        "PAXCherryBombArmLeft": 0x01000920, "PAXCherryBombArmRight": 0x01000920,    # Kinetic Servos, arm copy
-        "PAXCherryBombHelmet": 0x01000921,                                          # Optimized Servos, helmet copy
+        "PAXCherryBombArmLeft": 0x02000920, "PAXCherryBombArmRight": 0x02000920,    # Kinetic Servos, arm copy
+        "PAXCherryBombHelmet": 0x02000921,                                          # Optimized Servos, helmet copy
         "PAXCherryBombTorso": 0x1D0331}                                             # Kinetic Dynamo
 LINING_C = set(LINING.values())
 
