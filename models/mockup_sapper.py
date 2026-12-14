@@ -275,7 +275,8 @@ def arm_parts(args):
         palm = [q["verts"][i] for c, q, g, bb in parts if bb == "LArm_Palm" and c == SAW for t in g for i in t]
         wrist = tuple(sum(v[k] for v in palm) / len(palm) for k in range(3))   # the pincer's palm; the jaws open from here
     low = min((v for c, q, g, bb in parts if bb == "LArm_1" for t in g for v in (q["verts"][i] for i in t)), key=lambda v: v[2])
-    joint2 = (0.0, 0.0, low[2])                             # where the first section ends and the second begins
+    foot = [v for c, q, g, bb in parts if bb == "LArm_1" for t in g for v in (q["verts"][i] for i in t) if v[2] < low[2] + 3.0]
+    joint2 = (sum(v[0] for v in foot) / len(foot), 0.0, low[2] + 1.5)     # the bottom joint disc of the first section (the Handy's arm hangs at x -8, not 0)                             # where the first section ends and the second begins
     corner = tuple((cen("LArm_4")[k] + cen("LArm_5")[k]) / 2 for k in range(3))
     arm = turned(parts, args.flip, args.scale, args.yaw, at, pivot, args.hand, wrist, args.roll, args.tilt, args.lean, args.elbow, elbow_at, args.level, args.forward, corner,
                  getattr(args, "lean2", 0.0), getattr(args, "fwd2", 0.0), joint2, getattr(args, "base_yaw", 0.0), getattr(args, "base_pitch", 0.0))
