@@ -210,7 +210,7 @@ def arm_shapes(meshes, bones, bone=BODY_BONE):
     import argparse as ap_
     args = ap_.Namespace(tool="pincer", flip="x", scale=1.0, at="-2.0,-28.5,122", hand=2.4, roll=0.0, tilt=3.0, lean=0.0,
                          elbow=55.0, level=0.0, forward=70.0, shaft=0.6, cut=True, yaw=0.0,
-                         lean2=30.0, fwd2=15.0, base_yaw=90.0, base_pitch=245.0)
+                         lean2=30.0, fwd2=15.0, base_yaw=90.0, base_pitch=265.0)
     mock["HANDY"] = os.path.join(meshes, HANDY)
     arm, at = mock["arm_parts"](args)
     src = Nif(mock["HANDY"])
