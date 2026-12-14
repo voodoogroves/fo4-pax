@@ -2,7 +2,7 @@
 
 Where things are, so a session reads the right twenty lines instead of the whole file. Update this when a script is added, retired or takes on a new job, and when the next free id moves. Every script's docstring has its usage line.
 
-**Next free record id: `0x02000955`** (the plugin has two masters, Fallout4 and Nuka-World, so own ids read `02xxxxxx`; only the low three digits matter in game. Cherry Bomb holds `0x02000900` to `0x02000921` in `cherrybomb.py`, Pack Pouncer `0x02000922` to `0x02000950` in `bearowl.py`, the Scrappy locked bundles `0x02000951` to `0x02000954` in `build_plugin.py` (`BUNDLE`, built with `bearowl.locked_enchantment`), the retired Tooth Blade ids `0x02000880` to `0x02000883`, the PAX tab is `0x020008EF`; `backups()` counts up from `0x02000870`, so check a new range against it). Ids are never reused.
+**Next free record id: `0x02000959`** (the plugin has two masters, Fallout4 and Nuka-World, so own ids read `02xxxxxx`; only the low three digits matter in game. Cherry Bomb holds `0x02000900` to `0x02000921` in `cherrybomb.py`, Pack Pouncer `0x02000922` to `0x02000950` in `bearowl.py`, the Scrappy locked bundles `0x02000951` to `0x02000954` in `build_plugin.py`, the Sapper torso `0x02000955` to `0x02000958` in `sapper.py` (`BUNDLE`, built with `bearowl.locked_enchantment`), the retired Tooth Blade ids `0x02000880` to `0x02000883`, the PAX tab is `0x020008EF`; `backups()` counts up from `0x02000870`, so check a new range against it). Ids are never reused.
 
 ## The pipeline (`build/build.sh`, in order)
 
@@ -38,6 +38,7 @@ Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into th
 |---|---|
 | `writeleg.py` | Every Scrappy Raider piece: the vanilla Raider piece with junk merged in. Loads (with `runpy`) `writeclaw.py`, `writeshield.py` and the `place*.py` scripts below. |
 | `writesuper.py` | Every Super T45 piece (about 1,090 lines): borrowed super mutant parts fitted bone to bone into the T-45 models. Loads `writeclaw.py`, `writeshield.py`, `writeleg.py`, `placeshield.py` and `mounts.py`. Fit knobs are constants at the top (`SINK`, `GRIND_AT`, `LINER_*`, `KNEE_*`, `PLATE_*`, `WAIST_*`, `COWL_*`, `HELM_CLEANUP`). |
+| `mockup_sapper.py`, `writesapper.py`, `build/sapper.py` | Railroad Engineer / Sapper torso on a second T-51: the Handy's middle arm (base hub, sections 1 to 6, pincer) on the back plate. `mockup_sapper.py` poses the arm (one knob per joint: `--base-yaw/pitch`, `--lean2/fwd2`, `--lean3`, `--elbow`, `--snap`, `--roll5/up5`, `--roll6/yaw6/in6/down6`) and renders `work/renders/sapper/`; `writesapper.py` carries the played values in its `Namespace` and writes `SapperTorso.nif`; `sapper.py` is the record group (Cherry Bomb pattern, `brand="Sapper"`). |
 | `mockup_bearowl.py`, `writebearowl.py` | Pack Pouncer (was Bear-Owl) on the X-01: the flat-colour mockup, and the writer that merges fur, feathers, blades, the helmet mask, the chest collar and the jetpack nozzles into the X-01 models (`--piece rarm|larm|body|lleg|rleg|helmet`; `--density` sets the fur; loads the mockup and `writeleg.py`). |
 | `makegreen.py` | The Super T45 green palette and materials. |
 | `placeshield.py`, `writeshield.py`, `mounts.py` | The left arm's gauntlet shield: placed, cut into a skinned model, joined by mounting blocks. |
