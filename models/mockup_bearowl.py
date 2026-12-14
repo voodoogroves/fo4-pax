@@ -4,7 +4,7 @@
   python3 -I mockup_bearowl.py [OUTDIR] [--only NAME]
 
 Reads the X-01 pieces from the build's extracted folder (~/Games/pax-build/extracted, made by
-build/build.sh) and the Pack study meshes from work/pack-study/meshes (DLC04 armor/pack: the
+build/build.sh) and the Pack meshes from the build's extracted folder (DLC04 armor/pack: the
 underarmor 04 fur cards, the ultralight chest 02 feather necklace, the mask 02 bird mask).
 Draws bearowl_<name>.png (six views). Coordinates: X to the wearer's right, Y forward, Z up.
 
@@ -29,7 +29,7 @@ COLOURS = nifpreview["COLOURS"]
 place = runpy.run_path(os.path.join(HERE, "placeshield.py"))
 
 PA = os.path.expanduser("~/Games/pax-build/extracted/meshes/actors/powerarmor/characterassets/")
-PACK = os.path.join(REPO, "work/pack-study/meshes/dlc04/armor/pack/")
+PACK = os.path.expanduser("~/Games/pax-build/extracted/meshes/dlc04/armor/pack/")     # build.sh extracts it from Nuka-World
 
 # Preview colours (nifpreview part numbers; the palette is set in main).
 SUIT, FUR, FRAME, MASK, BEAK = 1, 2, 3, 4, 5

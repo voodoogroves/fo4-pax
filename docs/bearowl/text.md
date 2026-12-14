@@ -1,6 +1,6 @@
 # Bear-Boar-Bird: every name and description
 
-The build reads this file (build/test/build_bearowl.py). Edit freely; keep the `key: value` lines, one per line.
+The build reads this file (build/bearowl.py). Edit freely; keep the `key: value` lines, one per line.
 The `word` is what "X-01" reads as in the piece names the naming rules build up.
 
 ## general

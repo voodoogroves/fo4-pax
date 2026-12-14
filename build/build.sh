@@ -31,6 +31,9 @@ done
 extract "DLCCoast - Main.ba2" dlc03/armor/erikson/erikson.nif
 extract "DLCNukaWorld - Main.ba2" actors/dlc04/overbosspowerarmor/overboss_lleg.nif
 extract "ccFRSFO4001-HandmadeShotgun - Main.ba2" weapons/handmadeshotgun/
+# Pack Bear-Boar-Bird: the Pack's fur, feather and mask meshes (the models also use weapons/knuckles and the X-01 jetpack above).
+extract "DLCNukaWorld - Main.ba2" meshes/dlc04/armor/pack/pack_underarmor_04_m.nif \
+	meshes/dlc04/armor/pack/dlc04_zoogang_ultralightchest_02_m.nif meshes/dlc04/armor/pack/dlc04_zoogang_mask02_m.nif
 # Cherry Bomb: the sentry's shoulder launchers, the sports car (its tail fin, lights and chrome), the Nuka-Girl glass helmet,
 # and the T-51 materials, textures and palettes (paint, chrome and straps).
 extract "Fallout4 - Meshes.ba2" meshes/actors/robot/parts/sentryleftshoulderclustergrenadelauncher.nif \
@@ -94,6 +97,17 @@ for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg; do
 	cp "$PA/pa_t51_${pair%%:*}_1st.nif" "$CB/CherryBomb${pair##*:}_1st.nif" 2>/dev/null || true
 done
 cp "$PA/pa_t51_body_1st.nif" "$CB/CherryBombTorso_1st.nif" 2>/dev/null || true
+
+# Pack Bear-Boar-Bird on the X-01: fur, feathers, blades, mask, collar and jetpack nozzles. First person is the plain X-01's.
+BB="$MOD/Meshes/PAX/Armor"
+for pair in rarm:RightArm larm:LeftArm lleg:LeftLeg rleg:RightLeg body:Torso helmet:Helmet; do
+	python3 -I "$REPO/models/writebearowl.py" "$MESHES" "$BB/BearOwl${pair##*:}.nif" --piece "${pair%%:*}"
+done
+XA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
+for pair in rarm:RightArm larm:LeftArm; do
+	cp "$XA/pa_x1_${pair%%:*}_1st.nif" "$BB/BearOwl${pair##*:}_1st.nif"
+done
+cp "$XA/pa_x1_body_1st.nif" "$BB/BearOwlTorso_1st.nif" 2>/dev/null || true
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 "$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise

@@ -121,7 +121,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - **Furry pants:** the Nuka-World Wildman outfit (`DLC04_Unqiue_Clothes_WildmanOutfit`) is the lead, plus the Pack light-armor legs; neither opened.
 - Claws: our own claw work (`placeclaw.py`, `writeclaw.py`) and the claw perk pattern.
 - Risks: the feather cards on a power armor arm are untested; fur is panels and cowls, not true fur; our own owl face is not needed if the bird mask works.
-- Study meshes and renders: `work/pack-study/`, `work/renders/pack-study/` (git-ignored).
+- Study meshes and renders: `work/pack-study/` (the build now extracts the three Pack meshes it uses itself), `work/renders/pack-study/` (git-ignored).
 
 ### To settle
 - The X-01 name: Dark Whisperer or Wandering Star.

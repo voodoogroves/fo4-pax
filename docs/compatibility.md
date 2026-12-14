@@ -2,12 +2,12 @@
 
 Rule (owner, 2026-12-05): **touch only what we need.** Every change to something that is not ours is listed here with why, so a player can read their mod list against it. Update this note whenever the list changes.
 
-Read from the built `PAX.esp` on 2026-12-05 (first release content: the Scrappy Raider and Super T45 sets). Nothing here was tested against other mods.
+Read from the built `PAX.esp` on 2026-12-05 (first release content: the Scrappy Raider and Super T45 sets). The counts below are from then: Cherry Bomb and Bear-Boar-Bird (12 more armor pieces and their mods, recipes and enchantments) are in the plugin now and the counts are due a re-read. Nothing here was tested against other mods.
 
 ## The plugin
-- A light plugin (ESL flagged) with **Fallout4.esm as its only master**: no DLC or Creation Club master.
+- A light plugin (ESL flagged) with **two masters, Fallout4.esm and DLCNukaWorld.esm** (since 2026-12-13: Pack Bear-Boar-Bird's recipes use up Pack items from Nuka-World). No Creation Club master. All DLC is required for PAX 1.0 (decisions, 2026-12-11).
 - **It overrides no vanilla record.** The only non-new record is the file header. So no other mod can win a record conflict against PAX, and PAX wins none against them.
-- New records only (ID range `0x010008xx`): 1 keyword (the "PAX" recipe tab), 6 magic effects, 1 global, 9 enchantments, 2 spells, 3 perks, 12 armor pieces, 12 object mods, 15 recipes, 1 weapon with its aim model (the torso's volley), 4 naming rules.
+- New records only (own ID range `0x020008xx` to `0x020009xx`, the high byte 02 because Nuka-World is the second master): 1 keyword (the "PAX" recipe tab), 6 magic effects, 1 global, 9 enchantments, 2 spells, 3 perks, 12 armor pieces, 12 object mods, 15 recipes, 1 weapon with its aim model (the torso's volley), 4 naming rules.
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 
 ## Files
