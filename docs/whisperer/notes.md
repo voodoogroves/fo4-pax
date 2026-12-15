@@ -1,6 +1,6 @@
 # Dark Whisperer (Bone / Horror / Glowing, X-01 chassis): notes
 
-Mockups only; nothing is built, installed or played. Script: `models/mockup_whisperer.py` (renders go to `work/renders/whisperer/`, git-ignored). Branch `feature/dark-whisperer`, nothing committed (2026-12-14).
+The vines, horns and drapes are built and played in the test mod `PAX Whisperer Test` (see the 12-15 update at the end); the sections above are the mockup history. Scripts: `models/mockup_whisperer.py`, `models/mockup_vines.py` (renders go to `work/renders/`, git-ignored), `models/writewhisperer.py` (the game model).
 
 ## Helmet: settled (owner: "looking real good")
 
@@ -56,3 +56,10 @@ Owner's call: fewer, smaller bones; the big whale ribs are out. The head gets re
 - **Horns:** Brahmiluff pair at original size (`--horn-len 23.2`), weighted to `L_Pauldron`/`R_Pauldron` (upper-arm bone made them move apart from the pad). Right root (25.8, -2, 138) sits above the crease line on the plate and between its two humps; grows along (0.55, 0.45, 0.75) (about 28 degrees forward), tip rolled by `--horn-curl -0.45,0.17,0.9` (about 10 degrees of forward twist). Left mirrors. Last build seen from the front only; side view of the lean and the twist not yet judged.
 - **Gotchas:** code zone label "front" is the wheel/back side and "back" is the chest front. Screenshots may be from any side; derive the screen-to-world mapping per picture. `runpy.run_path` returns a copy of globals, so the writer patches via `__globals__`. Shoulder drape sweep starts at 268 to keep strands off the pauldron top.
 - **Next:** side-view verdict on the horns, then limb wraps, small bones and accents, paint, finer cuts and fold into the main PAX build.
+
+### Update (2026-12-15, later): thigh bones tried and dropped; plants next
+
+- **Owner's call:** bones as hung trophies were dropped after five rounds ("a ton of time on a little thing"). Do not resume unless asked. Small bone or horn spikes scattered on plates were discussed (fixed seed, like the Bear-Owl fur) but not started.
+- **What worked and is reusable** (code in `work/whisperer/dropped/whisperer_bones.py`, git-ignored): vanilla skeleton bones are `setdressing/skeletons/` (hand, forearm with 3 loose bones, femur, snapped femurs, skull fragments; all one Skeleton material; the writer skinned them as solid shapes like the horns). A **front height map** of the suit (largest y at each x, z from every triangle; +Y is the front) gave the surface to lay things on; the rope came from `setdressing/habitat/raidercampropeknot*.nif` (a ClothRope ball, 204 tris) plus a generated tube with its own UVs.
+- **Fit facts:** the outer hips are hidden behind the hanging arms. The thigh's front is a rounded cylinder centred at about x +-12, about 12 wide, y 9 to 11, clean from z 60 to 85; above z 88 the leg pieces are open (the hip joint) and belt plates mix in. Leg nifs carry `LLeg_Thigh` / `RLeg_Thigh` nodes, so a piece skinned to them moves with the leg (that needs leg pieces in the test plugin: vanilla X-01 legs `0x00154AC6` / `0x00154AC7`, model mods `0x001681EC` / `0x001681EE`).
+- **Plants, next session:** sources and caps from the 12-14 update: brain fungus `landscape/plants/fungusbrain01..03` (max 3 clusters), blight `dlc03/landscape/plants/blight01.nif` (max 2), brambles `bramble01..04`. Lessons to apply: a few big hand-placed cards read as spikes; scatter broad cards on real surface triangles, like the fur; a cluster may be one plant; winding matters (one-sided shader). Keep a small number of clusters on the plates (shoulders, hips, back), nothing that folds. Ask the owner where they want them before placing.
