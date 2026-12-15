@@ -96,7 +96,7 @@ def strands(path, min_tris=9, min_height=100.0, max_aspect=0.5, min_aspect=0.16)
     return out
 
 
-def hang(strand, env, cum, ax, z_top, length, tone, mirror=1.0, margin=1.2, depth=0.6, cap=None):
+def hang(strand, env, cum, ax, z_top, length, tone, mirror=1.0, margin=1.2, depth=0.6, cap=None, tuck=0.0, tuck_len=6.0, pull=None):
     """One strand scaled to `length`, its top at (ax, z_top), draped outside the suit's surface."""
     verts, tris = strand
     top = max(v[2] for v in verts)
@@ -115,12 +115,15 @@ def hang(strand, env, cum, ax, z_top, length, tone, mirror=1.0, margin=1.2, dept
         y = base + env.sign * margin + (ly - cy) * s * depth
         if env.sign * (y - base) < margin:
             y = base + env.sign * margin
+        y -= env.sign * tuck * max(0.0, min(1.0, (z - (z_top - tuck_len)) / tuck_len))    # the flat top sinks into the body
+        if pull:                                       # the sides bend in toward the body: (x where it starts, depth at |x|=15)
+            y -= env.sign * pull[1] * max(0.0, min(1.0, (abs(x) - pull[0]) / (15.0 - pull[0]))) ** 1.5
         out.append((x, y, z))
     shape = {"verts": out, "tris": tris, "weights": [], "bones": []}
     return (tone, (shape, tris))
 
 
-def zone(env, files, xs, z_top, length, tones, seed, jitter=0.25, margin=1.2, cap=None):
+def zone(env, files, xs, z_top, length, tones, seed, jitter=0.25, margin=1.2, cap=None, tuck=0.0, pull=None):
     """A row of strands across the suit: one per x, cycling through the source files, lengths varied."""
     import random
     rnd = random.Random(seed)
@@ -131,7 +134,7 @@ def zone(env, files, xs, z_top, length, tones, seed, jitter=0.25, margin=1.2, ca
         f, st = pool[rnd.randrange(len(pool))]
         L = (length(x) if callable(length) else length) * (1 + rnd.uniform(-jitter, jitter))
         items.append(hang(st, env, cum, x, (z_top(x) if callable(z_top) else z_top) + rnd.uniform(-1.0, 1.0), L, tones[n % len(tones)], rnd.choice((-1.0, 1.0)),
-                          margin=margin, cap=cap))
+                          margin=margin, cap=cap, tuck=tuck, pull=pull))
     return items
 
 
@@ -230,13 +233,13 @@ def polar_strand(sh, st, theta, top_z, length, mir, r_ref, margin, tuck, flip, d
         z = top_z - (top - lz) * s
         base = sh.at(th, z)
         r = max(base + margin + (ly - cy) * s * depth, base + margin)
-        r -= tuck * max(0.0, min(1.0, (z - (top_z - 5.0)) / 5.0))          # the top goes up under what is above
+        r -= tuck * max(0.0, min(1.0, (z - (top_z - 8.0)) / 8.0))          # the top goes up under what is above
         x = sh.c[0] + r * math.cos(math.radians(th))
         out.append((-x if flip else x, sh.c[1] + r * math.sin(math.radians(th)), z))
     return {"verts": out, "tris": tris, "weights": [], "bones": []}
 
 
-def shoulder_drape(sh, pool, tones, seed, flip, elbow=ELBOW_Z, step=11.0, sweep=(300.0, 80.0), tuck=2.5, margin=1.0, front_frac=0.5):
+def shoulder_drape(sh, pool, tones, seed, flip, elbow=ELBOW_Z, step=11.0, sweep=(268.0, 80.0), tuck=5.0, margin=0.2, front_frac=0.5, lift=3.5):
     """Strands hung from the pauldron's lower rim, tucked a little up under it, longest (to the elbow) on the outer side
     and back and shorter at the front. `flip` mirrors the result for the right shoulder."""
     import random
@@ -256,9 +259,9 @@ def shoulder_drape(sh, pool, tones, seed, flip, elbow=ELBOW_Z, step=11.0, sweep=
         reach = 0.0 if theta >= 270 else min(1.0, (270.0 - theta) / 50.0)
         if theta < 105.0:                                  # the inner back, toward the neck: tapering shorter
             reach *= 0.6 + 0.4 * max(0.0, (theta - sweep[1]) / (105.0 - sweep[1]))
-        length = (rim_z + 2.0 - elbow) * (front_frac + (1.0 - front_frac) * reach) * (1 + rnd.uniform(-0.18, 0.18))
+        length = (rim_z + lift - elbow) * (front_frac + (1.0 - front_frac) * reach) * (1 + rnd.uniform(-0.18, 0.18))
         r_ref = max(14.0, sh.at(theta, rim_z))       # a floor on the radius: close to the joint an arc would fan out
-        shape = polar_strand(sh, st, theta, rim_z + 2.0, length, rnd.choice((-1.0, 1.0)), r_ref, 1.0, tuck, flip)
+        shape = polar_strand(sh, st, theta, rim_z + lift, length, rnd.choice((-1.0, 1.0)), r_ref, margin, tuck, flip)
         items.append((tones[len(items) % len(tones)], (shape, shape["tris"])))
         theta -= step * rnd.uniform(0.85, 1.15)
     return items
@@ -267,7 +270,7 @@ def shoulder_drape(sh, pool, tones, seed, flip, elbow=ELBOW_Z, step=11.0, sweep=
 HEAD_C = (0.0, -1.5)       # the helmet's centre seen from above (its front, the mask, is -y)
 
 
-def hood_drape(helmet, pool, tones, seed, layers=(152.0, 149.0, 146.0, 143.0, 140.0, 137.0), bottom=124.0, open_front=55.0, step=7.0, face=90.0):
+def hood_drape(helmet, pool, tones, seed, layers=(147.0, 144.0, 141.0, 138.0), bottom=124.0, open_front=55.0, step=7.0, face=90.0):
     """A hood of shingled strands round the helmet: each layer hangs from a lower ring than the one above, from the crown
     to the neck, and the face (the mask side, 270 degrees) is left open `open_front` degrees each way."""
     import random
@@ -279,8 +282,8 @@ def hood_drape(helmet, pool, tones, seed, layers=(152.0, 149.0, 146.0, 143.0, 14
         while theta < face + 360.0 - open_front:
             st = pool[rnd.randrange(len(pool))]
             r_ref = max(6.0, sh.at(theta, z_top))
-            length = (z_top + 1.0 - bottom) * (1 + rnd.uniform(-0.2, 0.15))
-            shape = polar_strand(sh, st, theta, z_top + 1.0, length, rnd.choice((-1.0, 1.0)), r_ref, 0.8, 1.2, False, max_deg=step * 0.9)
+            length = (z_top + 2.5 - bottom) * (1 + rnd.uniform(-0.2, 0.15))
+            shape = polar_strand(sh, st, theta, z_top + 2.5, length, rnd.choice((-1.0, 1.0)), r_ref, 0.4, 2.5, False, max_deg=step * 0.9)
             items.append((tones[len(items) % len(tones)], (shape, shape["tris"])))
             theta += step * rnd.uniform(0.8, 1.2)
     return items
@@ -312,7 +315,197 @@ def hood_crown(pool, tones, seed, centre=HEAD_C, face=90.0, gap=40.0, z0=155.0, 
     return items
 
 
-def horns_on_shoulders(wh, at, out, curl, length, thick, sink=0.5):
+def hood_sweep(pool, tones, seed, front=(5.0, 151.0), half_width=8.0, count=17, side_count=5, back=-1.5):
+    """Hair, not a starburst: strands start along a line across the top of the forehead and are pushed back over the crown
+    (fanning slightly), then a few from each side of the crown run out and down over the sides of the head."""
+    import random, math as m
+    rnd = random.Random(seed)
+    items = []
+
+    def lay(start, heading_deg, length, drop, tone_i, lift=0.0):
+        verts, tris = pool[rnd.randrange(len(pool))]
+        top = max(v[2] for v in verts); bot = min(v[2] for v in verts)
+        cx = (max(v[0] for v in verts) + min(v[0] for v in verts)) / 2
+        s_ = length * rnd.uniform(0.85, 1.2) / (top - bot)
+        wmax = max(abs(v[0] - cx) for v in verts) * s_
+        ws = min(1.0, 2.0 / wmax) if wmax else 1.0
+        c, sn = m.cos(m.radians(heading_deg)), m.sin(m.radians(heading_deg))
+        out = []
+        for lx, ly, lz in verts:
+            t = (top - lz) * s_
+            w = (lx - cx) * s_ * ws
+            out.append((start[0] + t * c - w * sn, start[1] + t * sn + w * c, start[2] + lift * t - drop * t + 0.03 * ly * s_))
+        shape = {"verts": out, "tris": tris, "weights": [], "bones": []}
+        items.append((tones[tone_i % len(tones)], (shape, tris)))
+
+    for i in range(count):                       # the forehead line, pushed back (heading 270 = toward the back, -y)
+        x = -half_width + 2 * half_width * (i + rnd.uniform(-0.25, 0.25)) / (count - 1)
+        lay((x, front[0] - 0.015 * x * x, front[1] + rnd.uniform(-0.4, 0.4)), 270.0 + 2.6 * x + rnd.uniform(-6, 6),
+            rnd.uniform(11.0, 15.0), 0.10, i)
+    for side in (1.0, -1.0):                      # over the sides: out and down, a little to the back
+        for i in range(side_count):
+            y = 2.0 - 10.0 * (i + rnd.uniform(-0.2, 0.2)) / max(1, side_count - 1)
+            heading = (0.0 if side > 0 else 180.0) + side * -1.0 * (20.0 + 6.0 * i) * (1 if side > 0 else -1) * -1
+            lay((side * 8.2, y, 150.6), (-25.0 - 6.0 * i) if side > 0 else (205.0 + 6.0 * i),
+                rnd.uniform(7.0, 10.0), 0.75, i + 2)
+    return items
+
+
+def hood_fur(helmet, pool, tones, seed, density=30.0, size=(5.0, 8.0), lift=0.5, tilt=18.0, centre=(0.0, -2.0, 141.0),
+             heading=(0.0, -0.6, -1.0)):
+    """The head covered the way the Pack Pouncer's fur covers its arms (mockup_bearowl.scatter): many small vine and moss cards
+    sampled over the helmet's own triangles (random points, weighted by area), each lying on the surface a little above it,
+    its top at the point and its length running down the surface (back over the crown, down the sides), tilted off it.
+    `density` is cards per 100 square units. The face (the front, below the brow) stays bare."""
+    import random, math as m
+    rnd = random.Random(seed)
+
+    def sub(a, b): return tuple(x - y for x, y in zip(a, b))
+    def add(a, b): return tuple(x + y for x, y in zip(a, b))
+    def mul(a, k): return tuple(x * k for x in a)
+    def dot(a, b): return sum(x * y for x, y in zip(a, b))
+    def cross(a, b): return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+    def norm(a):
+        n = m.sqrt(dot(a, a)) or 1.0
+        return tuple(x / n for x in a)
+
+    tris_, areas, normals = [], [], []
+    for q in helmet:
+        v = q["verts"]
+        for a, b, c in q["tris"]:
+            pa, pb, pc = v[a], v[b], v[c]
+            mid = tuple((pa[k] + pb[k] + pc[k]) / 3 for k in range(3))
+            cr = cross(sub(pb, pa), sub(pc, pa))
+            n = norm(cr)
+            if dot(n, sub(mid, centre)) < 0:
+                n = mul(n, -1.0)
+            if mid[2] < 134.0 or (mid[1] > 2.0 and mid[2] < 147.0):          # below the rim, or the face: bare
+                continue
+            tris_.append((pa, pb, pc)); areas.append(m.sqrt(dot(cr, cr)) / 2); normals.append(n)
+    total = sum(areas)
+    items = []
+    for _ in range(int(total * density / 100.0)):
+        r, acc = rnd.uniform(0, total), 0.0
+        for i, ar in enumerate(areas):
+            acc += ar
+            if acc >= r:
+                break
+        pa, pb, pc = tris_[i]
+        u, w_ = rnd.random(), rnd.random()
+        if u + w_ > 1:
+            u, w_ = 1 - u, 1 - w_
+        pt = add(pa, add(mul(sub(pb, pa), u), mul(sub(pc, pa), w_)))
+        N = normals[i]
+        down = sub(heading, mul(N, dot(N, heading)))
+        if dot(down, down) < 0.05:
+            down = (m.cos(rnd.uniform(0, 6.3)), m.sin(rnd.uniform(0, 6.3)), 0.0)
+        A = norm(down)
+        tl = m.radians(tilt)
+        A = norm(add(mul(A, m.cos(tl)), mul(N, m.sin(tl))))
+        side = norm(cross(A, N))
+        verts, tris = pool[rnd.randrange(len(pool))]
+        tp = max(v_[2] for v_ in verts); bt = min(v_[2] for v_ in verts)
+        cx = (max(v_[0] for v_ in verts) + min(v_[0] for v_ in verts)) / 2
+        cy = sum(v_[1] for v_ in verts) / len(verts)
+        s_ = rnd.uniform(*size) / (tp - bt)
+        wmax = max(abs(v_[0] - cx) for v_ in verts) * s_
+        ws = min(1.0, 3.5 / wmax) if wmax else 1.0
+        flip = rnd.choice((-1.0, 1.0))
+        base = add(pt, mul(N, lift))
+        out = []
+        for lx, ly, lz in verts:
+            t = (tp - lz) * s_
+            p = add(add(base, mul(A, t)), add(mul(side, (lx - cx) * s_ * ws * flip), mul(N, (ly - cy) * s_ * 0.5)))
+            out.append(p)
+        shape = {"verts": out, "tris": tris, "weights": [], "bones": []}
+        items.append((tones[len(items) % len(tones)], (shape, tris)))
+    return items
+
+
+def hood_shell(helmet, offset=1.8, centre=(0.0, -2.0, 141.0), hem=-64.0, open_phi=52.0, open_lo=-38.0, open_hi=30.0):
+    """A hood draped over the helmet: a smooth cloth dome, not the helmet's own lumps. The helmet's outer reach along each
+    direction from `centre` (azimuth phi from the front, +y; elevation theta) is read into a grid, filled and blurred smooth,
+    pushed out by `offset`, and let fall below the helmet's rim in a flared cowl down to elevation `hem`. The face is open:
+    the front within `open_phi` degrees across and between `open_lo` and `open_hi` degrees up, with a rolled edge."""
+    import math as m
+    NP, NT = 48, 24                      # azimuth bins (7.5 degrees), elevation rings
+    th0, th1 = hem, 90.0
+    pts = []
+    for q in helmet:
+        v = q["verts"]
+        pts += v + [tuple((v[a][k] + v[b][k] + v[c][k]) / 3 for k in range(3)) for a, b, c in q["tris"]]
+    reach = [[None] * (NT + 1) for _ in range(NP)]
+    for x, y, z in pts:
+        dx, dy, dz = x - centre[0], y - centre[1], z - centre[2]
+        r = m.sqrt(dx * dx + dy * dy + dz * dz)
+        phi = m.degrees(m.atan2(dx, dy)) % 360.0
+        th = m.degrees(m.asin(dz / r))
+        if th < th0:
+            continue
+        i, j = int(phi / 360.0 * NP) % NP, int(round((th - th0) / (th1 - th0) * NT))
+        if reach[i][j] is None or r > reach[i][j]:
+            reach[i][j] = r
+    for j in range(NT + 1):              # the pole: one value
+        col = [reach[i][j] for i in range(NP) if reach[i][j] is not None]
+        if j == NT:
+            for i in range(NP):
+                reach[i][j] = max(col) if col else 12.0
+    for _ in range(60):                  # fill the gaps from their neighbours
+        changed = False
+        for i in range(NP):
+            for j in range(NT + 1):
+                if reach[i][j] is None:
+                    nb = [reach[(i + di) % NP][j + dj] for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                          if 0 <= j + dj <= NT and reach[(i + di) % NP][j + dj] is not None]
+                    if nb:
+                        reach[i][j] = sum(nb) / len(nb)
+                        changed = True
+        if not changed:
+            break
+    for i in range(NP):
+        for j in range(NT + 1):
+            if reach[i][j] is None:
+                reach[i][j] = 12.0
+    reach = [[max(reach[(i + di) % NP][min(NT, max(0, j + dj))] for di in (-1, 0, 1) for dj in (-1, 0, 1)) for j in range(NT + 1)]
+             for i in range(NP)]         # swell by one cell so the blur does not cut into the helmet
+    for _ in range(4):                   # blur: cloth, not a cast
+        reach = [[(reach[i][j] * 2 + reach[(i + 1) % NP][j] + reach[(i - 1) % NP][j]
+                   + reach[i][max(0, j - 1)] + reach[i][min(NT, j + 1)]) / 6.0 for j in range(NT + 1)] for i in range(NP)]
+    verts, ring = [], []
+    for j in range(NT + 1):
+        th = th0 + (th1 - th0) * j / NT
+        row = []
+        for i in range(NP):
+            phi = 360.0 * i / NP
+            r = reach[i][j] + offset
+            if th < -20.0:               # below the helmet's rim the cloth flares out to the shoulders, more at the back
+                back = 0.5 - 0.5 * m.cos(m.radians(phi))
+                r += (-20.0 - th) * (0.10 + 0.14 * back)
+            r += 0.35 * m.sin(m.radians(phi * 5.0 + th * 2.0))      # a little drape
+            t, p_ = m.radians(th), m.radians(phi)
+            row.append(len(verts))
+            verts.append((centre[0] + r * m.cos(t) * m.sin(p_), centre[1] + r * m.cos(t) * m.cos(p_), centre[2] + r * m.sin(t)))
+        ring.append(row)
+    tris = []
+    for j in range(NT):
+        for i in range(NP):
+            i2 = (i + 1) % NP
+            a, b, c, d = ring[j][i], ring[j][i2], ring[j + 1][i2], ring[j + 1][i]
+            ph = (360.0 * (i + 0.5) / NP + 180.0) % 360.0 - 180.0
+            th = th0 + (th1 - th0) * (j + 0.5) / NT
+            if abs(ph) < open_phi and open_lo < th < open_hi and ((ph / open_phi) ** 2 + ((th - (open_lo + open_hi) / 2) / ((open_hi - open_lo) / 2)) ** 2) < 1.0:
+                continue
+            tris += [(a, c, b), (a, d, c)]      # wound so the outside faces out (the cloth is one-sided in game)
+    used = sorted({i for t in tris for i in t})
+    remap = {o: n for n, o in enumerate(used)}
+    shape = {"verts": [verts[i] for i in used], "tris": [tuple(remap[i] for i in t) for t in tris], "weights": [], "bones": []}
+    return [(GREEN, (shape, shape["tris"]))]
+
+
+HORN_SRC = {}        # id(tris) -> (model path, which horn): the writer reads each horn's own vertices back from its source
+
+
+def horns_on_shoulders(wh, at, out, curl, length, thick, sink=1.0):
     """The Brahmiluff horn pair, each rooted flush on the round spot on the front of the pauldron (`at`, the right side's
     point; the left mirrors it). `out` is the spot's outward direction (x outward): the horn grows along it, then curls
     toward `curl` (up and back). `sink` pushes the root a little into the plate so it sits flush."""
@@ -322,43 +515,28 @@ def horns_on_shoulders(wh, at, out, curl, length, thick, sink=0.5):
         base = (side * at[0] - n[0] * sink, at[1] - n[1] * sink, at[2] - n[2] * sink)
         v, t = wh["horn_on"](wh["BRAHMILUFF"], "horn%d" % (0 if side > 0 else 1), base, n,
                              wh["norm"]((side * curl[0], curl[1], curl[2])), length, thick)
+        HORN_SRC[id(t)] = (wh["BRAHMILUFF"], "horn%d" % (0 if side > 0 else 1))
         items.append((BONE, ({"verts": v, "tris": t, "weights": [], "bones": []}, t)))
     return items
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--suit-only", action="store_true")
-    ap.add_argument("--tag", default="")
-    ap.add_argument("--size", type=int, default=420)
-    ap.add_argument("--head", action="store_true", help="draw the head and shoulders only, close up")
-    ap.add_argument("--only", default="", help="draw only these views, by name (comma separated)")
-    ap.add_argument("--no-tails", action="store_true")
-    ap.add_argument("--mark", default="", help="debug: x,y,z points (right side; mirrored) to mark with small octahedra")
-    ap.add_argument("--probe", default="", help="debug: view,px,py;... prints the world point under each pixel")
-    ap.add_argument("--no-hood", action="store_true")
-    ap.add_argument("--no-horns", action="store_true")
-    ap.add_argument("--horn-at", default="18.3,12.7,130.9", help="x,y,z of the round spot on the right pauldron (the left mirrors it)")
-    ap.add_argument("--horn-out", default="0.54,0.72,0.42", help="the spot's outward direction (x outward): the horn's root runs along it")
-    ap.add_argument("--horn-len", type=float, default=12.0)
-    ap.add_argument("--horn-thick", type=float, default=1.0)
-    ap.add_argument("--horn-curl", default="0.2,-0.6,0.8", help="where the tip ends up (x outward,y,z): up and back toward the shoulder")
-    ap.add_argument("--close", action="store_true", help="draw the torso and thighs only, close up")
-    ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--elbow", type=float, default=ELBOW_Z, help="z where the side and back shoulder drapes end")
-    ap.add_argument("--front-top", type=float, default=103.0, help="z of the chest plates' bottom edge: the front waistcloth hangs from here, tucked under")
-    ap.add_argument("--vtip", type=float, default=75.5, help="z of the front waistcloth's V tip (the groin)")
-    ap.add_argument("--hip-end", type=float, default=88.5, help="z where the front waistcloth ends at the hips")
-    ap.add_argument("--back-cap", type=float, default=112.0, help="highest z the back waistcloth starts at (beside the ring)")
-    ap.add_argument("--back-end", type=float, default=73.0, help="z where the back waistcloth ends")
-    args = ap.parse_args()
-    COLOURS[:] = TONES
-    bones = place["skeleton"](PA + "skeleton.nif")
-    pieces = {n: place["posed"](PA + "mods/pa_x1_%s.nif" % n, bones) for n in ("body", "helmet", "larm", "rarm", "lleg", "rleg")}
-    suit = [(SUIT, (q, q["tris"])) for n in pieces for q in pieces[n]]
-    frame = place["posed"](PA + "frame.nif", bones)
-    suit += [(FRAME, (q, q["tris"])) for q in frame]
-    drape = []
+class Tagged(list):
+    """A list of drape items that remembers which group (front, back, tails, L, R, helmet, horns) each was added under."""
+    tag = ""
+
+    def __init__(self):
+        super().__init__()
+        self.labels = []
+
+    def __iadd__(self, items):
+        self.extend(items)
+        self.labels += [self.tag] * len(items)
+        return self
+
+
+def layout(args, pieces, frame):
+    """All the drape items (colour, (shape, tris)), with `.labels` naming each one's group."""
+    drape = Tagged()
     if not args.suit_only:
         core = [q for n in ("body", "lleg", "rleg") for q in pieces[n]] + frame
         front, back = Envelope(core, -1), Envelope(core, +1)
@@ -371,12 +549,12 @@ def main():
         half = 16.0
         # front waistcloth: a V hung from the bottom of the chest plates (tucked under them), its tip at the groin (mid thigh at most)
         v_end = lambda x: args.vtip + (args.hip_end - args.vtip) * min(1.0, abs(x) / half)
-        drape += zone(front_t, hangers + moss, row(13, 2.5), args.front_top, lambda x: args.front_top - v_end(x),
-                      [BLACK, GREEN, BROWN, MOSS], args.seed + 3, margin=0.7, cap=2.5)
+        drape.tag = 'front'; drape += zone(front_t, hangers + moss, row(13, 2.5), args.front_top, lambda x: args.front_top - v_end(x),
+                      [BLACK, GREEN, BROWN, MOSS], args.seed + 3, margin=0.2, cap=2.5, tuck=5.0, pull=(args.pull_from, args.pull))
         # back waistcloth: hung along the ring's lower arc (the ring is centred at z 121, radius 12.8), ending at the hips
-        ring = lambda x: min(args.back_cap, 121.0 - math.sqrt(max(0.0, 12.8 ** 2 - x * x))) + 1.5
-        drape += zone(back_t, moss + dead, row(13, 2.5), ring, lambda x: ring(x) - args.back_end,
-                      [MOSS, BROWN, BLACK, TAN], args.seed + 5, margin=0.7, cap=2.5)
+        ring = lambda x: min(args.back_cap, 121.0 - math.sqrt(max(0.0, 12.8 ** 2 - x * x))) + 5.0
+        drape.tag = 'back'; drape += zone(back_t, moss + dead, row(13, 2.5), ring, lambda x: ring(x) - args.back_end,
+                      [MOSS, BROWN, BLACK, TAN], args.seed + 5, margin=0.7, cap=2.5, tuck=3.0)
         # shoulders: drapes under the pauldron rim, a different mix on each side
         mixes = {"L": hangers + moss + dead, "R": dead + moss + hangers[:3]}
         pools = {k: [x for f in v for x in strands(f)] for k, v in mixes.items()}
@@ -385,20 +563,73 @@ def main():
             arm_l = arm if side == "L" else mirrored(arm)
             core_l = core if side == "L" else mirrored(core)
             sh = Shoulder(arm_l, core_l, (-22.5, -4.0))
-            drape += shoulder_drape(sh, pools[side], [GREEN, BROWN, BLACK, MOSS, TAN], seed, flip=(side == "R"), elbow=args.elbow)
-    if not args.suit_only and not args.no_hood:
+            drape.tag = side; drape += shoulder_drape(sh, pools[side], [GREEN, BROWN, BLACK, MOSS, TAN], seed, flip=(side == "R"), elbow=args.elbow)
+    if args.head_vines and not args.suit_only and not args.no_hood:
         pool = [x for f in hangers + moss for x in strands(f, max_aspect=0.4)] + [x for f in dead for x in strands(f, max_aspect=0.3)]
         allp = [q for n in pieces for q in pieces[n]] + frame      # hood tails over the back: draped over everything below
         env_all = Envelope(allp, -1)
+        drape.tag = 'tails'
         if not args.no_tails: drape += zone(env_all, hangers + dead, row(7, 3.2), 141.0, lambda x: 33.0 - 1.5 * abs(x),
                       [BLACK, GREEN, BROWN, MOSS], args.seed + 31, margin=0.8)
         if 0: print('tails', [(round(min(v[1] for v in it[1][0]['verts']),1),round(max(v[1] for v in it[1][0]['verts']),1),round(min(v[2] for v in it[1][0]['verts'])),round(max(v[2] for v in it[1][0]['verts']))) for it in drape[-7:]], file=sys.stderr)
-        drape += hood_crown(pool, [BLACK, GREEN, BROWN, MOSS], args.seed + 22)
+        drape.tag = 'helmet'
+        if args.green_hood: drape += hood_shell(pieces["helmet"], args.hood_offset)
+        # the head's cover: the leafy vine creeper sprigs (broad cards, not the hanging strips), like the Pack's fur cards
+        leaf = [x for n in ("vinecreepersmall01", "vinecreepersmall02", "vinecreepersmall03", "vinecreeperxsmall01", "vinecreeperxsmall02",
+                            "vinecreepermed01", "vinecreepermed02") for x in strands(PLANTS + n + ".nif", min_tris=3, min_height=60.0, max_aspect=1.6, min_aspect=0.45)]
+        if not args.no_hair: drape += hood_fur(pieces["helmet"], leaf, [BLACK, GREEN, BROWN, MOSS], args.seed + 22, density=args.fur_density)
         drape += hood_drape(pieces["helmet"], pool, [BLACK, GREEN, BROWN, MOSS], args.seed + 21)
     if not args.suit_only and not args.no_horns:
         wh = runpy.run_path(os.path.join(HERE, "mockup_whisperer.py"))
         f3 = lambda t: tuple(float(n) for n in t.split(","))
-        drape += horns_on_shoulders(wh, f3(args.horn_at), f3(args.horn_out), f3(args.horn_curl), args.horn_len, args.horn_thick)
+        drape.tag = 'horns'; drape += horns_on_shoulders(wh, f3(args.horn_at), f3(args.horn_out), f3(args.horn_curl), args.horn_len, args.horn_thick)
+    return drape
+
+
+def parser():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--suit-only", action="store_true")
+    ap.add_argument("--tag", default="")
+    ap.add_argument("--size", type=int, default=420)
+    ap.add_argument("--head", action="store_true", help="draw the head and shoulders only, close up")
+    ap.add_argument("--only", default="", help="draw only these views, by name (comma separated)")
+    ap.add_argument("--no-tails", action="store_true")
+    ap.add_argument("--mark", default="", help="debug: x,y,z points (right side; mirrored) to mark with small octahedra")
+    ap.add_argument("--probe", default="", help="debug: view,px,py;... prints the world point under each pixel")
+    ap.add_argument("--no-hair", action="store_true", help="leave the head bare")
+    ap.add_argument("--fur-density", type=float, default=30.0, help="small vine cards on the head, per 100 square units of helmet")
+    ap.add_argument("--green-hood", action="store_true", help="a green hood over the whole helmet (its own shell pushed out, face cut away)")
+    ap.add_argument("--hood-offset", type=float, default=1.1, help="how far the green hood stands off the helmet")
+    ap.add_argument("--head-vines", action="store_true", help="the head and its tails (parked 2026-12-15: nothing worked yet; the mockup draws them with this)")
+    ap.add_argument("--no-hood", action="store_true")
+    ap.add_argument("--no-horns", action="store_true")
+    ap.add_argument("--horn-at", default="25.8,-2.0,138.0", help="x,y,z of the horn root on the right pauldron's outer face (the left mirrors it)")
+    ap.add_argument("--horn-out", default="0.55,0.45,0.75", help="the direction the horn grows from its root (x outward, y forward, z up): up and out first, tilted forward 15 degrees")
+    ap.add_argument("--horn-len", type=float, default=23.2, help="the horn's reach; 23.2 is the original Brahmiluff horn's own size")
+    ap.add_argument("--horn-thick", type=float, default=1.0)
+    ap.add_argument("--horn-curl", default="-0.45,0.17,0.9", help="where the tip ends up (x outward,y,z): the curve rolls over the top, only a little inward")
+    ap.add_argument("--close", action="store_true", help="draw the torso and thighs only, close up")
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--elbow", type=float, default=ELBOW_Z, help="z where the side and back shoulder drapes end")
+    ap.add_argument("--front-top", type=float, default=110.0, help="z of the chest plates' bottom edge: the front waistcloth hangs from here, tucked under")
+    ap.add_argument("--pull", type=float, default=4.0, help="how far the wheel cloth's outer edges bend in toward the body")
+    ap.add_argument("--pull-from", type=float, default=5.0, help="|x| where that bend starts")
+    ap.add_argument("--vtip", type=float, default=75.5, help="z of the front waistcloth's V tip (the groin)")
+    ap.add_argument("--hip-end", type=float, default=88.5, help="z where the front waistcloth ends at the hips")
+    ap.add_argument("--back-cap", type=float, default=112.0, help="highest z the back waistcloth starts at (beside the ring)")
+    ap.add_argument("--back-end", type=float, default=73.0, help="z where the back waistcloth ends")
+    return ap
+
+
+def main():
+    args = parser().parse_args()
+    COLOURS[:] = TONES
+    bones = place["skeleton"](PA + "skeleton.nif")
+    pieces = {n: place["posed"](PA + "mods/pa_x1_%s.nif" % n, bones) for n in ("body", "helmet", "larm", "rarm", "lleg", "rleg")}
+    suit = [(SUIT, (q, q["tris"])) for n in pieces for q in pieces[n]]
+    frame = place["posed"](PA + "frame.nif", bones)
+    suit += [(FRAME, (q, q["tris"])) for q in frame]
+    drape = layout(args, pieces, frame)
     for tok in (args.mark.split(";") if args.mark else []):
         mx, my, mz = (float(n) for n in tok.split(","))
         for sx in (1.0, -1.0):
