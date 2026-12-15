@@ -1,0 +1,50 @@
+# Dark Whisperer (Bone / Horror / Glowing, X-01 chassis): notes
+
+Mockups only; nothing is built, installed or played. Script: `models/mockup_whisperer.py` (renders go to `work/renders/whisperer/`, git-ignored). Branch `feature/dark-whisperer`, nothing committed (2026-12-14).
+
+## Helmet: settled (owner: "looking real good")
+
+- **Brahmiluff horns** (Nuka-World horn pair, `horn_on`): the cut root flat against the side of each gas-mask canister, sweeping out and slightly down, curl rolled 60 degrees so the tips go forward and up. Knobs (defaults are the approved ones): ear-x 10.7, ear-y 1.8, ear-z 138.5, ear-slope 0.25, ear-roll 60, **ear-len 14**.
+- **3 brahmin spikes** on the helmet centre line.
+- **One radstag antler on the helmet's left** (the X-01 helmet is asymmetric; the left has the flatter space): the ragged one (taxidermy head part 1, `antler_on`), root at about x 2.5, y -4, sunk 2 into the dome, 18 long.
+- Dropped or on hold: the brahmin skull; the whale tusks; the small brahmin horns (to go on the shoulders later).
+- Not done: the build. The horns and antler must be HEAD-weighted skinned models so they turn with the head.
+
+## Sources worth knowing
+
+- Radstag antlers are fused to the head in every mesh. The only workable source is `meshes/setdressing/taxidermy/taxidermyradstag01.nif` (two heads as loose parts; cut above z 38, split by x). Radstag.nif's 303-vert shapes are ears.
+- Whale ribs: the 9102-vert shape of `dlc03whalebonesvertebrae01.nif`; the ribs are the loose parts longer than 80. The tusk pair (`dlc03whalebonestuskl/r.nif`) gives the "straight" flat blades used as fins/studs.
+- Crest of the neck collar (from a height map of body plus arms): z about 143 to 146, circular from above (centre x 0, y -6.5, radius about 15 by 14.5, open about 38 degrees at the front).
+
+## Parked: the whale-rib "skirt" on the shoulders (2026-12-14)
+
+Idea: a ring of whale ribs, vertebra end on the collar crest, hanging over the shoulders and back. **The 6 back ribs work** (hang on the back plate, full size). **The side ribs never did.** What we learned:
+
+- A rigid whale rib has a strong arch. With one end anchored on the crest, the middle of the arch meets the pauldron top first, so the free end hangs past the pauldron edge in the air. Lowering the end sinks the middle.
+- Shrinking the ribs to fit makes them tiny wisps (owner: not tiny). Lifting vertices one by one tears the rib (streaks). Yawing each rib to the local plate slope was noisy (neighbours crossed).
+- Worked: roll the rib about its root (**negative tilt lifts the free end**, positive folds it inward and down; this sign cost two rounds); a fixed mirrored yaw of -20 degrees (tips toward the back) with extra yaw at the front (-15 more from about y -4 to +1); flattening the arch (`skirt-flat` 0.5) so the ribs lie closer to the plate and can curl down. Left half uses a mirrored tangent so left and right match.
+- Next try if resumed: a flatter, shorter rib source (not the whale spine), or ribs only on the back plate; or accept the flat 0.5 version where a few tips overhang the edge. The arm-owned ribs (roots on the arm) must be weighted to the arm.
+- Code kept in the script behind `--cage 1` (off by default); fins behind `--fins 1`.
+
+## Parked: tusk fins on the back of the neck
+
+Four flat tusk blades on the back arc (x +-1.9 and +-5.4, 14 long, flare 25 inner and 45 outer, sunk 1.5), standing up and out; seen in a render, not judged. `--fins 1`.
+
+## New direction (2026-12-14): vines and moss, small bones
+
+Owner's call: fewer, smaller bones; the big whale ribs are out. The head gets reworked too (the gas-mask horns do not clear the shoulders). Vines and moss are the main look: dark brown, black and green; armor painted to contrast (dark green or bone); small bones, cloth and rope wraps on the limbs come later.
+
+- **Sources** (all static alpha-card meshes, no skin; none tried in game): `landscape/plants/vinehanging01..11`, `vinehanginglarge01..03`, `smarshmoss01..04`, `smarshmosswall01..02`, `blastedforestvineshanging01..02`; Nuka-World `dlc04/landscape/plants/blastedforestvineshanging03`, `briar_vines*`. Material `Vine.BGSM` (vines), `TreeSMarsh` (moss), `BlastedForestVines`. Extracted to `work/whisperer/vines/meshes/` (git-ignored); candidate renders in `work/renders/vines/`.
+- **Mockup:** `models/mockup_vines.py` (`--close` for the torso close-up). Each loose strand is scaled to a length, hung from a row of anchors and draped outside the suit: a height map of the body, frame and legs, with a running outermost value going down so cloth never hangs inside what is above it. Front is -Y (the mockup doc's "Y forward" was wrong), the belt is at z about 98, the collar at about 137.
+- **Layout (v8, owner's direction 2026-12-14; not judged yet):** chest clear. Drapes hang UNDER the pauldron line, all the way round: strands from the pauldron's lower rim (arm parts wholly above z 120), tucked up under it by 2.5, a different source mix on each shoulder, ending at the upper-arm plate's bottom (z 102) on the outer side and back and at half length at the front (the arm may come up). The sweep runs from the front inner rim (300 degrees about the shoulder centre, owner's red marks) round the outside to the back inner rim (80); inside 280 and 100 only narrow strands are used (wide cards came out as flaps across the neck). Sweeping further in (335 to 40) was tried and was wrong. Front waistcloth: a V from the belt's lower edge (z 94.5), 19 long at the middle (groin, mid thigh at most), 6 at the hips. Back waistcloth: from the ring's lower edge (z 106; the ring bulge is z 104 to 132), 33 long, ending at z 73 as before. Both hug the body (window 1, margin 0.7, standing off at most 2.5). Knobs: `--waist --vtip --back-top --back-len --elbow --seed`.
+- Dropped from the first try: the chest tabard (owner: keep the chest clear for now) and the hairline strands.
+- **Next:** owner's call on the look (density, lengths), then the helmet rework; fit for the build is still open (strands must be cut finer and weighted to the chest and hip bones).
+
+### Update (2026-12-14, later): layout v9 to v12, hood, horns
+
+- **Waistcloths:** front starts at the chest plates' bottom (`--front-top 103`) so it hangs under them; back follows the ring's lower arc (`ring` in `main()`).
+- **Hood** (`hood_drape`, `hood_crown`, back tails in `main()`): the helmet is an open-top shell. Six rings of strands hang from the crown to z 124, each strand's sideways fan capped (`max_deg`; uncapped, a wide card wrapped 100+ degrees across the face), the face sector left open (`face=90`), a crown of strands lying outward from the middle of the open top, and 7 long tails draped over the back (an `Envelope` over every piece). Owner wanted: from the front you see the whole face and hair above it; from the top a green mass. Approved on renders.
+- **Coordinate warning:** in the posed model the mask side and the pauldron discs are at **+Y** (disc at y 12.7), and the renderer's "front" view shows them, so this file's earlier "front is -Y" is doubtful. The hood's polar angle for the face is 90, and the back tails needed `Envelope(sign -1)`. Check the sign before reusing an `Envelope`; the waistcloths have used the signs they were tuned with.
+- **Horns:** Brahmiluff pair rooted on the round spot on each pauldron's front face (right side about (18.3, 12.7, 130.9), left mirrored), root sunk 0.5 into the plate so it sits flush, 12 long (the head horns were 14), growing along the plate's outward direction (0.54, 0.72, 0.42), then curling up and back (tip aimed 0.2, -0.6, 0.8). Knobs `--horn-at --horn-out --horn-len --horn-thick --horn-curl`. The far side's root was not checked against its own spot.
+- **Debug flags** in `mockup_vines.py`: `--probe view,px,py;...` prints the world point under a pixel of the big render (pixels are twice the PNG's), `--mark x,y,z` drops markers (hidden inside plates), `--only`, `--no-hood`, `--no-tails`, `--no-horns`, `--head`.
+- **Plants still to add:** brain fungus `landscape/plants/fungusbrain01..03` (max 3 clusters), blight `dlc03/landscape/plants/blight01.nif` (max 2 clusters), a cluster may be one plant; brambles `bramble01..04` for limb wraps. Whale-bone V banner waits.
