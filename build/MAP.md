@@ -58,6 +58,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
 | `training` | PAX Training Test | The training menu tape (result not recorded) |
+| `whisperer` | PAX Whisperer Test | Dark Whisperer in game: `whisperer.sh` runs `models/writewhisperer.py` (mockup layout to skinned cards on the X-01 torso/arms; helmet plain unless `HEAD=1`), `build_whisperer.py` makes the ESP (ids `0x01000810`-`0x0100081B`). `--build-only` skips install; it refuses while the game runs |
 
 ## Papyrus (`papyrus/PAX/`)
 

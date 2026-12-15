@@ -2,6 +2,18 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-15: Dark Whisperer in game
+
+Moved out of the handoff (the mockup-only state): "mockup only, nothing built or played"; layout of front V waistcloth, back waistcloth along the ring, shoulder drapes, a hair-like hood with 7 tails, and horns rooted on the round spots on the pauldron fronts (12 long). The hood and tails were dropped in game (head parked); horns moved to the plate side at original size. Record in [`whisperer/notes.md`](whisperer/notes.md).
+
+## 2026-12-14 (night): Dark Whisperer pivot to vines
+
+Moved out of the handoff (the bone-first state): helmet look settled with Brahmiluff horns on the gas-mask canisters, 3 brahmin spikes on the centre line and a ragged radstag antler on the left; the whale-rib skirt and neck fins parked. All superseded by the vines direction (owner: the bones thing was not working out). The old helmet script `models/mockup_whisperer.py` stays; the vines mockup borrows its horn helper.
+
+## 2026-12-14: Dark Whisperer mockup session
+
+Helmet settled; shoulder whale-rib skirt and neck fins parked. Full record and lessons in [`whisperer/notes.md`](whisperer/notes.md). No state moved out of the handoff.
+
 ## 2026-12-14: Sapper torso, how it got posed
 
 The mount (Handy base hub) turns on its own (yaw 90, pitch 270 about its anchor on the plate); section 1 straight up; section 2 pivots on its own disc (lean2 50, fwd2 15); section 3 has its own joint (lean3 60) and section 4's butt end is laid flat on 3's (`--snap`, elbow -28 makes them one line); section 5 rolls 45 on its long axis and lifts 3; section 6 and the claw swing 180 round 5's axis, 30 yaw, in 3 to 5.5 units, down 5.5. Tried and dropped: merging 3 and 4 by deleting 3 (folded the arm back), a custom bracket (the Handy's own base is used). The sign of every angle was found by trying; the mockup's printout of the claw centre is only a rough check.
