@@ -2,6 +2,12 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-15 (later): Dark Whisperer thigh bones, tried and dropped
+
+Moved out of the handoff: "Next: that side verdict (horns), then limb wraps (brambles), small bones and accents, paint, finer cuts, fold into main PAX." The horns were approved; the owner redirected "accents" to horns, bones and accoutrements (not vine wraps), then dropped the thigh bones after five rounds and moved on to plants.
+
+What was built (none of it committed): a module with named slots (free ones kept for skulls and plants), three vanilla bones from `setdressing/skeletons` (hand `boneshandright`, forearm `bonesrightarm` part 1, `femur`), rope knots from `raidercampropeknotsm` (ClothRope material), first hung from the belt (the outer hips are hidden behind the hanging arms), then laid flat on the thigh's front surface and skinned to `LLeg_Thigh` / `RLeg_Thigh` in two new test pieces (ids `0x0100081C` to `0x01000821`), then a rope wound three turns round each thigh, tilted up on the outside. Owner's verdict on the in-game result: the bones and knots looked good, but the stub cords left them "not tied to anything"; the wrap, even tilted, "doesn't look right". Code and wiring diff are in `work/whisperer/dropped/` (git-ignored).
+
 ## 2026-12-15: Dark Whisperer in game
 
 Moved out of the handoff (the mockup-only state): "mockup only, nothing built or played"; layout of front V waistcloth, back waistcloth along the ring, shoulder drapes, a hair-like hood with 7 tails, and horns rooted on the round spots on the pauldron fronts (12 long). The hood and tails were dropped in game (head parked); horns moved to the plate side at original size. Record in [`whisperer/notes.md`](whisperer/notes.md).
