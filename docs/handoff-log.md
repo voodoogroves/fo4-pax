@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-15: Dark Whisperer in game
+
+Moved out of the handoff (the mockup-only state): "mockup only, nothing built or played"; layout of front V waistcloth, back waistcloth along the ring, shoulder drapes, a hair-like hood with 7 tails, and horns rooted on the round spots on the pauldron fronts (12 long). The hood and tails were dropped in game (head parked); horns moved to the plate side at original size. Record in [`whisperer/notes.md`](whisperer/notes.md).
+
 ## 2026-12-14 (night): Dark Whisperer pivot to vines
 
 Moved out of the handoff (the bone-first state): helmet look settled with Brahmiluff horns on the gas-mask canisters, 3 brahmin spikes on the centre line and a ragged radstag antler on the left; the whale-rib skirt and neck fins parked. All superseded by the vines direction (owner: the bones thing was not working out). The old helmet script `models/mockup_whisperer.py` stays; the vines mockup borrows its horn helper.
