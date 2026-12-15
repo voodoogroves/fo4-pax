@@ -21,6 +21,11 @@ BRAIN = [SRC + "landscape/plants/fungusbrain0%d.nif" % n for n in (1, 2, 3)]
 BLIGHT = [SRC + "dlc03/landscape/plants/blight01.nif"]
 GLOW = [SRC + "landscape/plants/wastelandfungusstalk0%d.nif" % n for n in (1, 2)]
 
+FEVER = SRC + "dlc04/landscape/plants/feverblossomplant01.nif"
+FLOWER = SRC + "dlc04/landscape/plants/ingredients/feverblossom_ingredient.nif"
+VINE_AT = (37.0, 12.0, 99.0)      # in FEVER's own space: the flower at the end of the stem (parts 5, 6, 18, 19)
+VINE_REACH = 32.0                 # how much of the stem back from that flower the vine piece keeps
+
 _np = runpy.run_path(os.path.join(HERE, "nifpreview.py"))
 Nif, loose_parts = _np["Nif"], _np["loose_parts"]
 
@@ -64,6 +69,57 @@ def parts_of(paths, pods=False):
                             "tris": [tuple(at[i] for i in t) for t in part], "base": (cx, cy, edge), "height": z1 - z0,
                             "width": max(max(v[0] for v in verts) - min(v[0] for v in verts),
                                          max(v[1] for v in verts) - min(v[1] for v in verts)), "pod": pods})
+    return out
+
+
+def whole_flower():
+    """The ingredient model as one plant part: every triangle of its shape (petals and leaves), attached at the bottom centre."""
+    q = next(iter(Nif(FLOWER).shapes()))
+    ids = sorted({i for t in q["tris"] for i in t})
+    at = {v: n for n, v in enumerate(ids)}
+    verts = [q["verts"][i] for i in ids]
+    z0 = min(v[2] for v in verts)
+    low = [v for v in verts if v[2] < z0 + 2.0]
+    return {"path": FLOWER, "shape": q["name"], "ids": ids, "verts": verts, "tris": [tuple(at[i] for i in t) for t in q["tris"]],
+            "base": (sum(v[0] for v in low) / len(low), sum(v[1] for v in low) / len(low), z0), "height": max(v[2] for v in verts) - z0,
+            "width": 11.0, "pod": False}
+
+
+def vine_piece():
+    """A short length of the Fever Blossom's stem with the flower at its end: the stem's triangles within VINE_REACH of the flower, plus the
+    flower's own parts. `base` is the cut end (the farthest stem vertices), `axis` runs from there to the flower."""
+    nif = Nif(FEVER)
+    q = next(x for x in nif.shapes() if "_1:" not in x["name"])
+    parts = sorted(loose_parts(q), key=len, reverse=True)
+    near = lambda v: math.dist(v, VINE_AT) < VINE_REACH
+    stem = [t for t in parts[0] if all(near(q["verts"][i]) for i in t)]
+    flower = [t for pt in parts[1:] if 15 < len(pt) <= 30 and near(q["verts"][next(iter(pt[0]))]) for t in pt]
+    tris = stem + flower
+    ids = sorted({i for t in tris for i in t})
+    at = {v: n for n, v in enumerate(ids)}
+    verts = [q["verts"][i] for i in ids]
+    far = sorted(verts, key=lambda v: -math.dist(v, VINE_AT))[:8]
+    base = tuple(sum(v[k] for v in far) / len(far) for k in range(3))
+    return {"path": FEVER, "shape": q["name"], "ids": ids, "verts": verts, "tris": [tuple(at[i] for i in t) for t in tris],
+            "base": base, "axis": unit(sub(VINE_AT, base)), "height": 0, "width": 0, "pod": False}
+
+
+def stand_vine(part, anchor, n, along, scale, lift):
+    """The vine piece laid along the wall: its cut end at `anchor` (sunk a little), its axis running along `along` (flattened onto the wall)
+    and rising `lift` (0 to 1) away from it, so the flower stands off the armor."""
+    a = sub(along, tuple(dot(along, n) * x for x in n))
+    f1 = unit(tuple(a[k] / (math.sqrt(dot(a, a)) or 1.0) * (1.0 - lift) + n[k] * lift for k in range(3)))
+    f2 = unit(cross(n, f1))
+    f3 = cross(f1, f2)
+    e1 = part["axis"]
+    e2 = unit(cross((0.0, 0.0, 1.0), e1) if abs(e1[2]) < 0.9 else cross((1.0, 0.0, 0.0), e1))
+    e3 = cross(e1, e2)
+    bx = part["base"]
+    out = []
+    for v in part["verts"]:
+        d = sub(v, bx)
+        x, y, z = dot(d, e1), dot(d, e2), dot(d, e3)
+        out.append(tuple(anchor[k] - 0.6 * n[k] + scale * (x * f1[k] + y * f2[k] + z * f3[k]) for k in range(3)))
     return out
 
 
@@ -161,9 +217,10 @@ def stand_side(part, point, nrm, scale, yaw, bury, tilt):
 
 def layout(pieces, specs):
     """Place every cluster in `specs`. `pieces` is {piece name: posed shapes}. Each spec is a dict:
-    name, piece, bone, kind ('brain', 'blight', 'glow'), at (x, y, z) a point near the surface, out (direction the surface faces,
+    name, piece, bone, kind ('brain', 'blight', 'glow', 'flower', 'vine'), at (x, y, z) a point near the surface, out (direction the surface faces,
     the ray comes from there), count, spread (cluster radius), scale, seed, sink, bury and tilt (blight: how much of a pod is sunk in the wall, how far its tip leans out), turn (degrees counterclockwise seen from above along `out`; offsets and yaws)."""
-    sources = {"brain": parts_of(BRAIN), "blight": parts_of(BLIGHT, pods=True), "glow": parts_of(GLOW)}
+    sources = {"brain": parts_of(BRAIN), "blight": parts_of(BLIGHT, pods=True), "glow": parts_of(GLOW),
+               "flower": [whole_flower()], "vine": [vine_piece()]}
     if not sources["glow"]:
         raise SystemExit("FAIL: no glowing fungus parts")
     surfaces = {}
@@ -209,12 +266,18 @@ def layout(pieces, specs):
                     if best is None or err < best[0]:
                         best = (err, deg)
                 yaw = best[1]
-            if part["pod"]:
+            centre = None
+            if sp["kind"] == "vine":
+                verts = stand_vine(part, point, nrm, unit(sp["along"]), size, sp.get("lift", 0.4))
+            elif sp["kind"] == "flower":
+                verts = stand(part, point, nrm, size, yaw, sp.get("sink", 1.0), sp.get("flat", 1.0))
+                centre = tuple(point[i] - 6.0 * nrm[i] for i in range(3))      # petals face away from the armor
+            elif part["pod"]:
                 verts = stand_side(part, point, nrm, size, yaw, sp.get("bury", 0.45), sp.get("tilt", 12.0))
             else:
                 verts = stand(part, point, nrm, size, yaw, sp.get("sink", 1.0), sp.get("flat", 1.0))
             placed.append({"name": sp["name"], "piece": sp["piece"], "bone": sp["bone"], "path": part["path"], "shape": part["shape"],
-                           "ids": part["ids"], "verts": verts, "tris": part["tris"], "kind": sp["kind"]})
+                           "ids": part["ids"], "verts": verts, "tris": part["tris"], "kind": sp["kind"], "centre": centre})
     return placed
 
 
@@ -234,4 +297,12 @@ SPECS = [
      "count": 3, "spread": 5.0, "scale": 0.35, "seed": 13, "bury": 0.45, "tilt": 12.0},
     {"name": "glow neck", "piece": "body", "bone": "Chest", "kind": "glow", "at": (11.5, -10.5, 135.0), "out": (0.2, 0.0, 1.0),
      "count": 3, "spread": 1.4, "scale": 0.8, "seed": 32, "sink": 0.5, "turn": -190.0, "leans": [-90.0, 90.0, 90.0]},
+    # Fever Blossom (2026-12-15): two flowers and a length of vine with a third on it. `along` is the vine's run along the wall, `lift` how
+    # far it rises off it.
+    {"name": "flower pauldron", "piece": "rarm", "bone": "R_Pauldron", "kind": "flower", "at": (23.5, -8.0, 140.0), "out": (0.25, 0.0, 1.0),
+     "count": 1, "spread": 0.0, "scale": 1.3, "seed": 31, "sink": 0.8},
+    {"name": "flower chest", "piece": "body", "bone": "Chest", "kind": "flower", "at": (-8.0, 18.0, 122.0), "out": (-0.05, 1.0, 0.3),
+     "count": 1, "spread": 0.0, "scale": 0.95, "seed": 37, "sink": 0.8, "flat": 0.6},
+    {"name": "vine calf", "piece": "lleg", "bone": "LLeg_Calf", "kind": "vine", "at": (-24.0, -1.0, 26.0), "out": (-1.0, 0.0, 0.0),
+     "along": (0.0, 0.0, 1.0), "lift": 0.25, "count": 1, "spread": 0.0, "scale": 0.85, "seed": 41},
 ]

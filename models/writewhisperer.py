@@ -155,7 +155,7 @@ def main():
     if not args.no_plants:
         for p in plants["layout"](pieces, plants["SPECS"]):
             if p["piece"] == args.piece:
-                mine.setdefault((p["bone"], p["path"], p["shape"]), []).append((p["verts"], p["tris"], p["ids"], None))
+                mine.setdefault((p["bone"], p["path"], p["shape"]), []).append((p["verts"], p["tris"], p["ids"], p.get("centre")))
 
     if args.piece == "helmet" and args.hood and os.path.exists(HOOD):
         # the green hood over the whole helmet: the helmet's own shell pushed out (mockup_vines.hood_shell), UVs wrapped round the head

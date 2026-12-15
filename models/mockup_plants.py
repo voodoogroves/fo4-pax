@@ -15,8 +15,8 @@ REPO = os.path.dirname(HERE)
 mv = runpy.run_path(os.path.join(HERE, "mockup_vines.py"))
 pl = runpy.run_path(os.path.join(HERE, "plants.py"))
 np_ = mv["nifpreview"]
-np_["COLOURS"][:] = [("suit", (120, 124, 130)), ("frame", (70, 70, 72)), ("brain", (214, 120, 140)), ("blight", (220, 130, 40)), ("glow", (40, 230, 220))]
-KIND = {"brain": 3, "blight": 4, "glow": 5}
+np_["COLOURS"][:] = [("suit", (120, 124, 130)), ("frame", (70, 70, 72)), ("brain", (214, 120, 140)), ("blight", (220, 130, 40)), ("glow", (40, 230, 220)), ("flower", (240, 60, 200))]
+KIND = {"brain": 3, "blight": 4, "glow": 5, "flower": 6, "vine": 6}
 
 
 def main():
