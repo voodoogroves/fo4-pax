@@ -105,7 +105,7 @@ def mod_costs(mods):
     return total, perks
 
 
-def piece(torso, model_mod, ids, edid, name, model, desc, addon=None):
+def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, brand="Cherry Bomb"):
     OMOD_ID, ARMO_ID, COBJ_ID, INNR_ID = ids
     mod = dict(vanilla("OMOD", model_mod))
     mods = [record("OMOD", OMOD_ID, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
@@ -166,7 +166,7 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None):
         text("DESC", "Uses up the matching T-51 piece, a servo mod, a Lining C and a car part."),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in (science, ARMORER_1) if k in perks]))
-    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": "Cherry Bomb"}), arma
+    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": brand}), arma
 
 
 CLONED = set()

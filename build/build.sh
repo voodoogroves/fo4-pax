@@ -36,6 +36,7 @@ extract "DLCNukaWorld - Main.ba2" meshes/dlc04/armor/pack/pack_underarmor_04_m.n
 	meshes/dlc04/armor/pack/dlc04_zoogang_ultralightchest_02_m.nif meshes/dlc04/armor/pack/dlc04_zoogang_mask02_m.nif
 # Cherry Bomb: the sentry's shoulder launchers, the sports car (its tail fin, lights and chrome), the Nuka-Girl glass helmet,
 # and the T-51 materials, textures and palettes (paint, chrome and straps).
+extract "Fallout4 - Meshes.ba2" meshes/actors/robot/characterassets/mrhandy.nif
 extract "Fallout4 - Meshes.ba2" meshes/actors/robot/parts/sentryleftshoulderclustergrenadelauncher.nif \
 	meshes/actors/robot/parts/sentryrightshoulderclustergrenadelauncher.nif meshes/vehicles/automotive/sportscar01.nif
 extract "DLCNukaWorld - Main.ba2" meshes/dlc04/clothes/nukaspacesuit/nukaspacesuitf_helmetglass.nif \
@@ -97,6 +98,9 @@ for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg; do
 	cp "$PA/pa_t51_${pair%%:*}_1st.nif" "$CB/CherryBomb${pair##*:}_1st.nif" 2>/dev/null || true
 done
 cp "$PA/pa_t51_body_1st.nif" "$CB/CherryBombTorso_1st.nif" 2>/dev/null || true
+
+# The Sapper T-51 torso: the Handy's pincer arm on the back plate. First person is the plain T-51's.
+python3 -I "$REPO/models/writesapper.py" "$MESHES" "$CB/SapperTorso.nif"
 
 # Pack Pouncer on the X-01: fur, feathers, blades, mask, collar and jetpack nozzles. First person is the plain X-01's.
 BB="$MOD/Meshes/PAX/Armor"

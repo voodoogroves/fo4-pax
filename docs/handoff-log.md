@@ -14,6 +14,10 @@ Moved out of the handoff (the bone-first state): helmet look settled with Brahmi
 
 Helmet settled; shoulder whale-rib skirt and neck fins parked. Full record and lessons in [`whisperer/notes.md`](whisperer/notes.md). No state moved out of the handoff.
 
+## 2026-12-14: Sapper torso, how it got posed
+
+The mount (Handy base hub) turns on its own (yaw 90, pitch 270 about its anchor on the plate); section 1 straight up; section 2 pivots on its own disc (lean2 50, fwd2 15); section 3 has its own joint (lean3 60) and section 4's butt end is laid flat on 3's (`--snap`, elbow -28 makes them one line); section 5 rolls 45 on its long axis and lifts 3; section 6 and the claw swing 180 round 5's axis, 30 yaw, in 3 to 5.5 units, down 5.5. Tried and dropped: merging 3 and 4 by deleting 3 (folded the arm back), a custom bracket (the Handy's own base is used). The sign of every angle was found by trying; the mockup's printout of the claw centre is only a rough check.
+
 ## 2026-12-13: Bear-Boar-Bird fold plan
 
 Moved out of the handoff (the plan before the fold was done):
