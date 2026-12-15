@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write a Dark Whisperer piece: a vanilla X-01 model with the mockup's vines and moss added as skinned alpha cards. Standard library.
 
-  python3 -I writewhisperer.py MESHES OUT.nif --piece body|larm|rarm|helmet [--seed N]
+  python3 -I writewhisperer.py MESHES OUT.nif --piece body|larm|rarm|helmet|lleg|rleg [--seed N] [--no-plants]
 
 MESHES is the build's extracted folder (build.sh / build/test/whisperer.sh). The vine and moss models come from
 work/whisperer/vines/meshes (baunpack of landscape/plants and dlc04/landscape/plants).
@@ -24,6 +24,7 @@ claw = runpy.run_path(os.path.join(HERE, "writeclaw.py"))
 leg = runpy.run_path(os.path.join(HERE, "writeleg.py"))
 shield = runpy.run_path(os.path.join(HERE, "writeshield.py"))
 mv = runpy.run_path(os.path.join(HERE, "mockup_vines.py"))
+plants = runpy.run_path(os.path.join(HERE, "plants.py"))
 Nif, NODES, ints, block_of, sphere = (claw[n] for n in ("Nif", "NODES", "ints", "block_of", "sphere"))
 shape_data, SKINNED_FLAG, ROOT_MATERIAL, NODE_HEAD = (
     claw["shape_data"], claw["SKINNED_FLAG"], claw["ROOT_MATERIAL"], claw["NODE_HEAD"])
@@ -39,7 +40,9 @@ PIECES = {
              {"front": ("Pelvis", (0.0, -2.0)), "back": ("Pelvis", (0.0, -2.0)), "tails": ("Chest", (0.0, -2.0))}),
     "larm": ("actors/powerarmor/characterassets/mods/pa_x1_larm.nif", {"L": ("LArm_UpperArm", (-22.5, -4.0))}),
     "rarm": ("actors/powerarmor/characterassets/mods/pa_x1_rarm.nif", {"R": ("RArm_UpperArm", (22.5, -4.0))}),
-    "helmet": ("actors/powerarmor/characterassets/mods/pa_x1_helmet.nif", {"helmet": ("HEAD", (0.0, -2.0, 141.0))})}
+    "helmet": ("actors/powerarmor/characterassets/mods/pa_x1_helmet.nif", {"helmet": ("HEAD", (0.0, -2.0, 141.0))}),
+    "lleg": ("actors/powerarmor/characterassets/mods/pa_x1_lleg.nif", {}),
+    "rleg": ("actors/powerarmor/characterassets/mods/pa_x1_rleg.nif", {})}
 
 REGISTRY = {}        # id(tris list) -> (tris, source path, shape name, source vertex ids)
 
@@ -106,6 +109,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--piece", choices=sorted(PIECES), required=True)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--no-plants", action="store_true", help="leave out the plants (models/plants.py)")
     ap.add_argument("--tails", action="store_true", help="body only: the hood tails over the back (parked with the head)")
     ap.add_argument("--hood", action="store_true", help="helmet only: the green hood shell (set aside 2026-12-15: it did not read as cloth)")
     args = ap.parse_args()
@@ -123,7 +127,7 @@ def main():
     pieces = {n: place["posed"](pa + "mods/pa_x1_%s.nif" % n, bones) for n in names_}
     frame = place["posed"](pa + "frame.nif", bones)
     cli = mv["parser"]().parse_args(["--seed", str(args.seed), "--head-vines"] if args.piece == "helmet" or args.tails else ["--seed", str(args.seed)])
-    drape = mv["layout"](cli, pieces, frame)
+    drape = mv["layout"](cli, pieces, frame) if args.piece not in ("lleg", "rleg") else mv["Tagged"]()
 
     # strands of this piece: bone -> source (path, shape) -> [(verts, tris, ids, centre)]
     mine = {}
@@ -146,6 +150,12 @@ def main():
         parts = sorted(loose_parts(hq), key=len, reverse=True)
         ids = sorted({i for t in parts[int(kind[4:])] for i in t})
         mine.setdefault((horn_bone, hpath, hq["name"]), []).append((shape["verts"], tris, ids, None))
+
+    # the plants (brain fungus, blight, glowing fungus): whole solid parts of their own models, each on the bone of its spec
+    if not args.no_plants:
+        for p in plants["layout"](pieces, plants["SPECS"]):
+            if p["piece"] == args.piece:
+                mine.setdefault((p["bone"], p["path"], p["shape"]), []).append((p["verts"], p["tris"], p["ids"], None))
 
     if args.piece == "helmet" and args.hood and os.path.exists(HOOD):
         # the green hood over the whole helmet: the helmet's own shell pushed out (mockup_vines.hood_shell), UVs wrapped round the head

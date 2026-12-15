@@ -13,7 +13,7 @@ rm -rf "$MOD"
 mkdir -p "$MOD/Meshes/PAX/Whisperer"
 W="$MOD/Meshes/PAX/Whisperer"
 # The head is parked (2026-12-15): the helmet is the plain X-01 one. HEAD=1 builds the head vines (models/writewhisperer.py --piece helmet).
-for pair in body:Torso larm:LeftArm rarm:RightArm helmet:Helmet; do
+for pair in body:Torso larm:LeftArm rarm:RightArm helmet:Helmet lleg:LeftLeg rleg:RightLeg; do
 	if [ "${pair%%:*}" = helmet ] && [ -z "${HEAD:-}" ]; then
 		cp "$MESHES/meshes/actors/powerarmor/characterassets/mods/pa_x1_helmet.nif" "$W/Helmet.nif"
 		continue

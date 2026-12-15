@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build PAXWhispererTest.esp, a throwaway look test of the Dark Whisperer: four X-01 pieces (torso, both arms, helmet)
+"""Build PAXWhispererTest.esp, a throwaway look test of the Dark Whisperer: six X-01 pieces (torso, both arms, helmet, both legs)
 wearing models/writewhisperer.py's output, each a one-steel recipe on the chemistry station's Utility tab. Standard library.
 
   python3 -I build/test/build_whisperer.py OUT.esp
@@ -19,7 +19,9 @@ from cherrybomb import includes, vanilla  # noqa: E402
 PIECES = ((0x00154AC8, 0x001681E9, 0x01000810, 0x01000811, 0x01000812, "PAXWhispTorso", "Whisperer X-01 Torso (test)", r"PAX\Whisperer\Torso.nif"),
           (0x00154AC3, 0x001681EB, 0x01000813, 0x01000814, 0x01000815, "PAXWhispLArm", "Whisperer X-01 Left Arm (test)", r"PAX\Whisperer\LeftArm.nif"),
           (0x00154AC4, 0x001681ED, 0x01000816, 0x01000817, 0x01000818, "PAXWhispRArm", "Whisperer X-01 Right Arm (test)", r"PAX\Whisperer\RightArm.nif"),
-          (0x00154AC5, 0x001681EA, 0x01000819, 0x0100081A, 0x0100081B, "PAXWhispHelmet", "Whisperer X-01 Helmet (test)", r"PAX\Whisperer\Helmet.nif"))
+          (0x00154AC5, 0x001681EA, 0x01000819, 0x0100081A, 0x0100081B, "PAXWhispHelmet", "Whisperer X-01 Helmet (test)", r"PAX\Whisperer\Helmet.nif"),
+          (0x00154AC6, 0x001681EC, 0x0100081C, 0x0100081D, 0x0100081E, "PAXWhispLLeg", "Whisperer X-01 Left Leg (test)", r"PAX\Whisperer\LeftLeg.nif"),
+          (0x00154AC7, 0x001681EE, 0x0100081F, 0x01000820, 0x01000821, "PAXWhispRLeg", "Whisperer X-01 Right Leg (test)", r"PAX\Whisperer\RightLeg.nif"))
 
 
 def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
@@ -52,7 +54,7 @@ def build():
     made = [piece(*p) for p in PIECES]
     groups = [("OMOD", [m[0] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made])]
     header = record("TES4", 0, b"".join([
-        sub("HEDR", struct.pack("<fiI", 1.0, 6, 0x810)), text("CNAM", "voodoogroves"),
+        sub("HEDR", struct.pack("<fiI", 1.0, 6, 0x822)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), flags=0x200)
     return header + b"".join(group(tag, records) for tag, records in groups)
 
