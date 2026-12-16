@@ -95,13 +95,14 @@ def vine_piece():
     stem = [t for t in parts[0] if all(near(q["verts"][i]) for i in t)]
     flower = [t for pt in parts[1:] if 15 < len(pt) <= 30 and near(q["verts"][next(iter(pt[0]))]) for t in pt]
     tris = stem + flower
+    head_ids = {i for t in flower for i in t}
     ids = sorted({i for t in tris for i in t})
     at = {v: n for n, v in enumerate(ids)}
     verts = [q["verts"][i] for i in ids]
     far = sorted(verts, key=lambda v: -math.dist(v, VINE_AT))[:8]
     base = tuple(sum(v[k] for v in far) / len(far) for k in range(3))
     return {"path": FEVER, "shape": q["name"], "ids": ids, "verts": verts, "tris": [tuple(at[i] for i in t) for t in tris],
-            "base": base, "axis": unit(sub(VINE_AT, base)), "height": 0, "width": 0, "pod": False}
+            "head": [i in head_ids for i in ids], "base": base, "axis": unit(sub(VINE_AT, base)), "height": 0, "width": 0, "pod": False}
 
 
 def stand_vine(part, anchor, n, along, scale, lift):
@@ -115,12 +116,30 @@ def stand_vine(part, anchor, n, along, scale, lift):
     e2 = unit(cross((0.0, 0.0, 1.0), e1) if abs(e1[2]) < 0.9 else cross((1.0, 0.0, 0.0), e1))
     e3 = cross(e1, e2)
     bx = part["base"]
-    out = []
+    local = []
     for v in part["verts"]:
         d = sub(v, bx)
-        x, y, z = dot(d, e1), dot(d, e2), dot(d, e3)
-        out.append(tuple(anchor[k] - 0.6 * n[k] + scale * (x * f1[k] + y * f2[k] + z * f3[k]) for k in range(3)))
-    return out
+        local.append((dot(d, e1), dot(d, e2), dot(d, e3)))
+    best = None
+    for roll in range(0, 360, 15):                     # turn the vine about its own axis so it lies flattest on the wall
+        c, sn = math.cos(math.radians(roll)), math.sin(math.radians(roll))
+        out = []
+        for x, y, z in local:
+            y, z = c * y - sn * z, sn * y + c * z
+            out.append(tuple(anchor[k] - 0.6 * n[k] + scale * (x * f1[k] + y * f2[k] + z * f3[k]) for k in range(3)))
+        hi = [i for i, h in enumerate(part["head"]) if h]
+        cen = tuple(sum(out[i][k] for i in hi) / len(hi) for k in range(3))
+        # the head is a disc facing along the vine; turn it about its own centre to face away from the wall
+        ax = unit(cross(f1, n)) if math.sqrt(dot(cross(f1, n), cross(f1, n))) > 1e-6 else f2
+        cs, sg = dot(f1, n), math.sqrt(max(0.0, 1.0 - dot(f1, n) ** 2))
+        for i in hi:
+            d = sub(out[i], cen)
+            kd, kv = dot(ax, d), cross(ax, d)
+            out[i] = tuple(cen[k] + d[k] * cs + kv[k] * sg + ax[k] * kd * (1 - cs) for k in range(3))
+        height = max(dot(sub(v, anchor), n) for v in out)
+        if best is None or height < best[0]:
+            best = (height, out)
+    return best[1]
 
 
 class Surface:
@@ -299,10 +318,8 @@ SPECS = [
      "count": 3, "spread": 1.4, "scale": 0.8, "seed": 32, "sink": 0.5, "turn": -190.0, "leans": [-90.0, 90.0, 90.0]},
     # Fever Blossom (2026-12-15): two flowers and a length of vine with a third on it. `along` is the vine's run along the wall, `lift` how
     # far it rises off it.
-    {"name": "flower pauldron", "piece": "rarm", "bone": "R_Pauldron", "kind": "flower", "at": (23.5, -8.0, 140.0), "out": (0.25, 0.0, 1.0),
-     "count": 1, "spread": 0.0, "scale": 1.3, "seed": 31, "sink": 0.8},
-    {"name": "flower chest", "piece": "body", "bone": "Chest", "kind": "flower", "at": (-8.0, 18.0, 122.0), "out": (-0.05, 1.0, 0.3),
+    {"name": "flower arm", "piece": "larm", "bone": "LArm_UpperArm", "kind": "flower", "at": (-24.0, 6.0, 114.0), "out": (0.0, 1.0, 0.05),
      "count": 1, "spread": 0.0, "scale": 0.95, "seed": 37, "sink": 0.8, "flat": 0.6},
-    {"name": "vine calf", "piece": "lleg", "bone": "LLeg_Calf", "kind": "vine", "at": (-24.0, -1.0, 26.0), "out": (-1.0, 0.0, 0.0),
-     "along": (0.0, 0.0, 1.0), "lift": 0.25, "count": 1, "spread": 0.0, "scale": 0.85, "seed": 41},
+    {"name": "flower torso", "piece": "body", "bone": "Chest", "kind": "flower", "at": (12.0, 11.0, 110.0), "out": (0.8, 0.6, 0.0),
+     "count": 1, "spread": 0.0, "scale": 0.8, "seed": 41, "sink": 0.8, "flat": 0.6},
 ]
