@@ -5,7 +5,7 @@ wearing models/writewhisperer.py's output, each a one-steel recipe on the chemis
   python3 -I build/test/build_whisperer.py OUT.esp
 
 Each armor is a copy of the vanilla X-01 piece; its default combination swaps the vanilla model mod for our own mod
-(vanilla OMOD data, our model path). No locks, no stats changed. Game-derived output: keep it out of git.
+(vanilla OMOD data, our model path) and Lining A for Lining B; the mod keywords are stripped (no mod slots). Paint is fixed by the models. Game-derived output: keep it out of git.
 """
 import struct
 import sys
@@ -14,6 +14,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from build_plugin import CHEMLAB, RECIPE_UTILITY, STEEL, group, record, sub, text, u32  # noqa: E402
 from cherrybomb import includes, vanilla  # noqa: E402
+import esp  # noqa: E402
+from build_plugin import GAME, attached_script  # noqa: E402
 
 # (vanilla armor, its model mod, own mod id, own armor id, own recipe id, edid, name, model)
 PIECES = ((0x00154AC8, 0x001681E9, 0x01000810, 0x01000811, 0x01000812, "PAXWhispTorso", "Whisperer X-01 Torso (test)", r"PAX\Whisperer\Torso.nif"),
@@ -24,11 +26,21 @@ PIECES = ((0x00154AC8, 0x001681E9, 0x01000810, 0x01000811, 0x01000812, "PAXWhisp
           (0x00154AC7, 0x001681EE, 0x0100081F, 0x01000820, 0x01000821, "PAXWhispRLeg", "Whisperer X-01 Right Leg (test)", r"PAX\Whisperer\RightLeg.nif"))
 
 
+# The lock (as Pack Pouncer, build/bearowl.py): Lining B ("Mk. II") in place of Lining A, and every "ma_" keyword but X-01 and Material
+# stripped, so the workbench offers no mod swap; the paint cannot change the look (the models name our own dark materials).
+LINING_B = {0x77DA8: 0x1834D4, 0x77DA5: 0x1834D0, 0x77DA7: 0x1834D1, 0x77DA6: 0x1834CF}      # torso, arm, leg, helmet: Lining A -> Lining B
+KEEP_KEYWORDS = {0x18DFCA, 0x18DFCB}                                                          # ma_PA_X01, ma_PA_Material
+MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if (esp.edid(r) or "").startswith("ma_") and f not in KEEP_KEYWORDS}
+
+
 def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
     mod = dict(vanilla("OMOD", vmod))
     omod = record("OMOD", own_mod, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
                                              text("MODL", model), sub("DATA", mod["DATA"])]))
     included = [own_mod if m == vmod else m for m in includes(armor, vmod)]
+    if not any(m in LINING_B for m in included):
+        raise SystemExit("FAIL: the default combination has no Lining A to replace")
+    included = [LINING_B.get(m, m) for m in included]
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
@@ -42,11 +54,20 @@ def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
             body.append(text("FULL", name))
         elif tag == "EITM":
             pass
+        elif tag == "KSIZ":
+            pass                                         # rewritten with the keywords, just below
+        elif tag == "KWDA":
+            keys = [k for (k,) in struct.iter_unpack("<I", data) if k not in MOD_KEYWORDS]
+            body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
         elif tag == "OBTE":
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
-    if own in WEARS:
+    if SCRIPT_AURA and own != LARM:
+        pass                                             # the left arm's script plays the aura (papyrus/PAX/WhispererPulse.psc)
+    elif own == LARM:
+        body.append(u32("EITM", PULSE_ENCH))             # the aura and the block pulse in one enchantment (an armor has one EITM)
+    elif own in WEARS:
         body.append(u32("EITM", AURAS[WEARS[own]] + 2))
     cobj = record("COBJ", recipe, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", ""),
@@ -115,6 +136,25 @@ def aura(letter):
 
 
 SPELL_A = 0x0100082E
+SCRIPT_AURA = True      # False: the old constant aura on every piece (an enchantment effect; it ends after its 900 s)
+LARM, PULSE_EFFECT, PULSE_ENCH = 0x01000814, 0x01000838, 0x01000839
+MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716      # PA_MedicPumpEffect, EnchPA_MedicPump: a constant effect that can carry a script
+
+
+def pulse():
+    """The left arm's block pulse: a copy of the Medic Pump effect running PAX:WhispererPulse, and the arm's enchantment holding it beside the aura."""
+    medic = dict(vanilla("MGEF", MEDIC_EFFECT))
+    ench = dict(vanilla("ENCH", MEDIC_ENCH))
+    effect = record("MGEF", PULSE_EFFECT, b"".join([
+        text("EDID", "PAXWhispPulseEffect"), attached_script("PAX:WhispererPulse"), text("FULL", "Incite Pulse"),
+        sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    aura_ench = dict(vanilla("ENCH", 0x00245BDE))
+    worn = record("ENCH", PULSE_ENCH, b"".join([
+        text("EDID", "PAXWhispPulseEnch"), sub("OBND", bytes(12)), text("FULL", "Shadow Pulse"),
+        sub("ENIT", aura_ench["ENIT"]),
+        b"" if SCRIPT_AURA else u32("EFID", AURAS["H"] + 1) + sub("EFIT", struct.pack("<fII", 1.0, 0, 900)),
+        u32("EFID", PULSE_EFFECT), sub("EFIT", ench["EFIT"])]))
+    return effect, worn
 
 
 def ability():
@@ -129,8 +169,9 @@ def ability():
 def build():
     made = [piece(*p) for p in PIECES]
     auras = [aura(letter) for letter in LIVE]
+    pulse_effect, pulse_ench = pulse()
     groups = [("OMOD", [m[0] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-              ("EFSH", [a[0] for a in auras]), ("MGEF", [a[1] for a in auras]), ("ENCH", [a[2] for a in auras])]
+              ("EFSH", [a[0] for a in auras]), ("MGEF", [a[1] for a in auras] + [pulse_effect]), ("ENCH", [a[2] for a in auras] + [pulse_ench])]
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, 34, 0x838)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), flags=0x200)

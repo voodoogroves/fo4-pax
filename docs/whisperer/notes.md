@@ -106,3 +106,60 @@ Kept for later ideas, whether or not the Whisperer uses any of it. Test code: `b
 
 - The torso mesh is weighted to Chest (front, z 103-136), Pelvis (front below), Tank_Armor (the whole back plate, y -35 to -10, z 96-146) and Pelvis_Armor (rear low). The back plate is Tank_Armor, which moves when the wearer enters the suit: the back blight on Chest hung in mid air. Now: front waistcloth on Chest, back waistcloth and back blight on Tank_Armor (`PIECES` in `writewhisperer.py`, `SPECS` in `plants.py`). Replaces the 12-15 to-do.
 - Motes: 1.5x vanilla looked right standing still but showed far too many when moving (particles spawned inside the big suit appear once it moves). `MOTES = 0.75` in `writeaura.py`. Test aura looks while moving, not only stationary.
+
+## Function plan (2026-12-16, brainstorm with the owner; nothing built yet)
+
+Role: an ambusher built on dread and utility (Frenzy, pacify, stealth), not a damage dealer. Decision line in `docs/decisions.md`, 2026-12-16.
+
+| Piece | Module | Source / status |
+|---|---|---|
+| Torso | Stealth Boy | vanilla `PA_X01_Torso_Misc_StealthBoy` `0x00183567` (the four frames each have one) |
+| **Left arm (blocking arm)** | Block fires the **Frenzy pulse** | copy of the Nuka-World Frenzy effect; hazard or explosion on block, cooldown; block condition proven (function 569, Super T45 shield) |
+| **Right arm (aiming arm, the pointer)** | Pacify and incite range, flat +10 pacify chance, Stealth Boy duration | see below |
+| Helmet | open | darkvision is the fallback |
+| Left / right leg | **Sleek** (faster while sneaking), **Muffled** (reduced detection), each boosted | clones of `mod_armor_Leather_Lining_LimbLeg_StealthMove` `0x00245BE5` ("Increased Movement Speed while sneaking") and `mod_armor_Leather_Lining_Limb_ReducedDetection` `0x0018E569`; values not read yet; the audio change (footsteps) is a separate, harder test |
+| All six | Lining B, fixed very dark purple or green paint | see below |
+
+### How pacify and incite work (read from the game files 2026-12-16)
+
+- **Perks:** Wasteland Whisperer (creatures, Cha 9) and Intimidation (humans, Cha 10), three ranks each. Each rank is a perk entry point (activate) with conditions: aiming down sights (`GetInIronSights`), target below the player's level (`LevelMinusPCLevel < 0`, rank 1), distance to the player below a global, keywords and actor values on the target (`HoldupAV`, `HoldupImmuneAV`, `HoldupCommandAV`). The fragment script (`PRKF_Intimidation01_001D02B5`) casts `HoldupPacifySpell` `0x000E1A53` and sets actor values.
+- **Range globals:** `holdupDistanceGlobal` `0x000F4A4F` = **1600** (pacify, ranks 1 and 3); `holdupInciteDistanceGlobal` `0x001C5051` = **600** (rank 2, incite, uses `HoldupFrenzyAV` `0x001C5050`); `holdupBreakDistanceGlobal_Ext` `0x00247251` = **3000** (the pacify breaks past it, so a longer range needs a longer break distance too).
+- **The chance** is in the effect script `holdupEffectScript` (MGEF `holdupPacifyEffect` `0x000E1A52`): properties `IntimidateBase` -50, `IntimidateMult` 1.0, `MinChance` 10, `MaxChance` 75, the global `holdupPacifyChanceGlobal` `0x00249AD9` = 40, and a `getperkBonus` that checks Black Widow 2/3 and Lady Killer 2/3 (+5 / +10 via globals `0x001E3A5C/5D`; `getSex` is in the script, so probably opposite sex only). How Charisma enters the formula is **not decoded**; the owner doubts it does, so no Charisma bonus. Entry point 43 `Mod Player Intimidation` exists, no vanilla perk uses it, and nothing shows the script reads it. Not tested.
+- **Not in the game files:** "Mod Pacify" (the Gemini Regalia draft's claim) is not among the entry points in xEdit's definitions.
+
+### Right arm: the build plan
+
+- Vanilla records are never edited. The arm carries a **hidden perk copy** (granted by a constant add-perk enchantment, as the Scrappy arms did) with a copy of the fragment script and the effect script, our own globals (for example pacify 2400, incite 900, break distance above both), and **+10 on the roll** added in the script copy.
+- It is conditioned on `HasPerk` for the vanilla rank (so it grants nothing) and fires only beyond the vanilla range (so nothing double-fires). Vanilla `.pex` files are in `Fallout4 - Misc.ba2` (extracted with `baunpack`); whether the Papyrus sources ship is unchecked (see `fo4-papyrus`), otherwise decompile.
+- **Stealth Boy duration:** Cloak & Dagger (`CompDeaconPerk` `0x0008530E`, Deacon's perk) is two plain entry points: +40% Stealth Boy duration (entry 0x1e, 1.4) and +20% sneak attack damage (entry 0x12, 1.2). Copy the duration entry only, bigger than 1.4; leave out the sneak damage.
+- Open risks: attaching or copying the fragment script on a new perk; whether the copy's prompt clashes with the vanilla one; the level gate (rank 1) is a further dial.
+
+### The Frenzy pulse (left arm)
+
+- Vanilla template: `DLC04DisciplesFrenzyGrenadeExplosion` `0x0102618D` -> `DLC04DisciplesFrenzyGrenadeEffect` `0x0102618F` (a Frenzy effect with a few conditions on who it hits). The Intimidation grenade (`DLC04IntimidationGrenadeEffect` `0x01023E5E`) is a Raid-quest tracking script: do not borrow it. Calmex is a Luck chem, not a pacify.
+- Build: our own explosion or hazard with the copied effect, fired by the block condition, with a cooldown; a caster is never affected, so the wearer is safe, companions are not unless limited. Needs a mist or glow flare (the aura is cosmetic only today: the legendary-radiation perk at MGEF `DATA` offset 136 is zeroed).
+
+### Lock and paint
+
+- **Lining B** (in game "Mk. II"; to confirm) in place of Lining A on all six pieces, every `ma_` keyword but X-01 and Material stripped, no mod slots, the vanilla mod in the Misc slot (as Pouncer, `build/bearowl.py`). The torso Misc mod is Stealth Boy.
+- **Fixed paint, very dark:** our own palette and material so any paint leaves the look unchanged (the Super T45 / Cherry Bomb mechanism, `docs/sets/notes.md`). Not Onyx, not the current purple or green (too light). First round: a `PAINT=` switch on `build/test/whisperer.sh` with a dark green (about `#0b1a12`) and a dark purple (about `#1a0d26`), judged in game one build each. Lean: dark green (contrast with the purple aura; plants already glow green).
+
+### Order of work
+
+1. Lock and paint on the six pieces (visual, same plugin as the test mod).
+2. Spike: the Frenzy pulse on block (left arm).
+3. Spike: the pacify perk copy (range, break distance, +10), then the Stealth Boy duration entry.
+4. Sleek and Muffled clones, values read and boosted; the footstep audio last.
+5. Helmet decision; fold into main PAX; recipes (price the on-top abilities under `common.md`).
+
+### Lock and paint round 1 (2026-12-16, built and installed, not seen in game)
+
+- `build/test/build_whisperer.py`: Lining B in place of Lining A in each piece's default combination (torso `0x1834D4`, arms `0x1834D0`, legs `0x1834D1`, helmet `0x1834CF`), every `ma_` keyword but X-01 and Material stripped (7 keywords left per piece). The Misc slot is still the vanilla null placeholder; the Stealth Boy and the other Misc mods come with the function work.
+- `models/makedark.py`: palette `PAX/Whisperer/PA_palette_dark.dds` (every vanilla palette entry squeezed into a near-black range at one hue, relative brightness kept) and `PA_X01_Dark{Arm,Leg,Body,Helmet}.bgsm`; `writewhisperer.py` and the first-person arms name them, so a vanilla paint should find nothing to swap (to check in game, as for Cherry Bomb).
+- `PAINT=green` (default, hue 145, palette middle about `#06120b`) and `PAINT=purple` (hue 275): one build each. Round 1 installed: **green**. Check: the colour, whether it is too black to read the detail, that a vanilla paint at the station changes nothing, and that the recipes (one steel, Utility tab) still craft; stats should now be Lining B's.
+- **Locked 2026-12-16 (owner, after seeing it in game): the dark green.** `PAINT` stays default `green`; `purple` is kept in `makedark.py` but not used. Lining B and the keyword lock came with it. Still unchecked: that a vanilla paint changes nothing, the recipes, Lining B's stats.
+
+## Spike 1: Frenzy pulse on block (2026-12-16) - works in game
+Left arm: `papyrus/PAX/WhispererPulse.psc` (timer poll of `IsBlocking`, new block while in power armor, 4 s cooldown) runs from a copy of the Medic Pump effect; the arm's one enchantment holds the aura effect and the pulse effect (`build/test/build_whisperer.py` `pulse()`). The pulse is the vanilla `DLC04DisciplesFrenzyGrenadeExplosion` (0x0002618D in `DLCNukaWorld.esm`, looked up by `GetFormFromFile`, so no extra master). Owner played it: it fires, and feral ghouls turn on each other. Not yet checked: companions, the wearer being hit, radius (vanilla 200), our own explosion copy.
+
+Update (2026-12-16, played): the pulse has a 30 s cooldown (`Cooldown` in the script). The left arm's script also owns the aura: it plays the torso-look shader (`0x01000832`, motes and cloud) on the wearer for `AuraSeconds` (300; was 60 for testing) when the arm goes on, and each pulse restarts it; the constant per-piece aura is off (`SCRIPT_AURA` in `build_whisperer.py`). Owner confirmed the glow and motes reset on the pulse. Radius stays vanilla 200 (works when surrounded in melee); companions hit is fine. Still unchecked: the aura after a cell change or fast travel. Role: at range from stealth, pacify and intimidate easier; the pulse is the escape when rushed.
