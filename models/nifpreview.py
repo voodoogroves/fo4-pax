@@ -42,6 +42,7 @@ class Nif:
             self._short()
         types = [self._sized() for _ in range(self._u("H"))]
         index = [self._u("H") & 0x7FFF for _ in range(count)]
+        self.sizes_at = self.p
         sizes = [self._u("I") for _ in range(count)]
         strings = self._u("I")
         self._u("I")

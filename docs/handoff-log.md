@@ -2,6 +2,19 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-16: handoff trimmed, Dark Whisperer aura
+
+Moved out of the handoff (older Pack Pouncer and Cherry Bomb detail), as it stood:
+
+  - **Helmet locked (2026-12-13, branch `feature/pouncer-helmet-lock`, built, installed, names and Detect Life seen in game):** Detect Life in the Misc slot, Lining D ("Mk. IV"), no mod slots, paint allowed. Detect Life works (owner, 2026-12-13: Codsworth glows red through the scenery). Still to check: no slots left, paint does not change the look, the recipe lists. Untested still: landing, Hydraulic and Dynamo effects with the slots hidden.
+  - **Renamed Pack Pouncer (2026-12-13, owner's call, logged in `decisions.md`):** names in `bearowl/text.md`; ids, files and EDIDs keep BearOwl. Played: all six pieces read "... Pack Pouncer ..." (Lining D's own name word "X-01 Mk. IV" is swapped too; the suit word alone never showed). Helmet DMG 280/200/150 in the screenshot.
+  - **Bowl helmet DONE and played (2026-12-13): "looks good".** Glass dome and the Nuka neck cup (whole, 520 tris) on the torso's Chest bone, so it stays put when the head turns; the head and hair show inside; scale 1.25; one headlamp at the front centre of the ring (`--lamp 0,11,131.5`). Details below.
+  - **Paint, chrome, straps and pins (2026-12-13, played, approved):** the car's red (`models/makecherry.py`; a vanilla paint does not change it), chrome launcher tubes and bowl ring that keep their detail (`models/makechrome.py`), leg lights sunk into the legs, black leather collar and straps with chrome pins and buckles (`models/makestraps.py`, runs after `makecherry.py`). The back wheel valve, hose and the pistons and rods are the frame's (`frame.nif`, shared by all power armor), so they stay as they are (owner's call). Details in `cherrybomb/notes.md`.
+
+  - **Mechanics (2026-12-13, played: mods, lock and Lining C; recipes played and working; branch `feature/cherrybomb-mechanics`):** the real vanilla mod is the Misc mod of each piece (legs Overdrive Servos, torso Kinetic Dynamo; arms Kinetic Servos and helmet Optimized Servos are clones of the leg mods with the part's `MNAM`, `CLONES` in `build/cherrybomb.py`), Lining C replaces Lining A (+40 DR and ER a piece), and every `ma_` keyword except T-51 and Material is stripped, so no Misc or lining swap (paint stays). Played: `getav` reads Overdrive 50, Kinetic 3, Optimized 20. Recipes: T-51 piece, the mod's and Lining C's vanilla costs, one car part (`EXTRAS`: torso 2 coolant caps, helmet 3 nuclear material, each arm 2 connecting rods, each leg 1 hubcap), perks the mod's Science and Armorer 1. Detail and the history of the rounds: [`handoff-log.md`](handoff-log.md); lessons in Alexandria `fo4-modular-armor-mods`.
+
+Also replaced: the Dark Whisperer bullet that said "Next: plants" (plants, flowers, horn ridge, spurs and the purple aura are now done). Aura record: `models/writeaura.py`, `build/test/build_whisperer.py`, notes in `whisperer/notes.md`.
+
 ## 2026-12-15 (later): Dark Whisperer thigh bones, tried and dropped
 
 Moved out of the handoff: "Next: that side verdict (horns), then limb wraps (brambles), small bones and accents, paint, finer cuts, fold into main PAX." The horns were approved; the owner redirected "accents" to horns, bones and accoutrements (not vine wraps), then dropped the thigh bones after five rounds and moved on to plants.

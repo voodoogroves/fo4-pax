@@ -70,3 +70,27 @@ Owner's call: fewer, smaller bones; the big whale ribs are out. The head gets re
 - **Sources:** `fungusbrain01..03` (domes), `dlc03/.../blight01` (pods, attach at the top, tip out and a little down: `sag`), `wastelandfungusstalk01..02` (the Glowing Fungus plant: its material has a glow map). Extracted by baunpack to `work/whisperer/plants/meshes/`.
 - **Writer:** `writewhisperer.py` adds the plants as solid skinned shapes (like the horns), and now writes `lleg` and `rleg` pieces (calf bones `LLeg_Calf`, `RLeg_Calf`); the test plugin has the vanilla X-01 legs (`0x00154AC6/7`, mods `0x001681EC/EE`), ids `0x0100081C` to `0x01000821`.
 - **Not judged in game:** colour and shading of the fungus and blight textures, the stalks' glow, scale.
+
+## To do (2026-12-15)
+
+- **Vines follow the wrong bone.** The front chest vines move with the groin; the back waistcloth ones move with the butt. They should be weighted to the chest and the back (spine) bones. Not started (the vine specs are parked in `models/plants.py`).
+- **Shadow aura** (test in `build/test/build_whisperer.py`, particles in `models/writeaura.py`): near-black smoke works, but stops after about 30 s as an armor enchantment even with the shader in both hit and enchant slots. Trying it as an ability next.
+
+## Aura effects: what the tests taught (2026-12-15/16)
+
+Kept for later ideas, whether or not the Whisperer uses any of it. Test code: `build/test/build_whisperer.py` (EFSH/MGEF/ENCH/SPEL), `models/writeaura.py` (particle nifs, colour ramp dds).
+
+- **Chain:** armor `EITM` -> ENCH (constant effect, `ENIT` copied from a vanilla armor enchantment) -> MGEF (copy of `LegendaryRadioactiveEffect` 001FE6AF) -> EFSH (shader record, particle nif in `MODL`). Light plugin (flag 0x200): ids read `FE0A8xxx` in the console.
+- **Lasting:** the ENCH `EFIT` duration must be long (900, as the vanilla legendary spell); at 0 the smoke stopped after about 30 s. Put the shader in both MGEF `DATA` slots, offset 32 (hit) and 36 (enchant).
+- **MGEF copy traps:** `DATA` offset 136 is a perk (`LegendaryRadioactivePerk`, radiation to those nearby): zero it. A SPEL ability (player.addspell) did nothing visible, even at magnitude 1: the shader plays on armor through the enchantment, not on the body through a spell.
+- **EFSH `DNAM`** (157 bytes, unaligned in places): fill colour at 12, edge colour at 52, three colour keys at 108, 112, 116 (RGB bytes). Writing at 120 corrupts a float. The record's `NAM8` is the colour ramp texture (vanilla poison is yellow-green).
+- **Particle nif** (vanilla `Effects\ShaderParticles\*.nif`), found by block type: `NiPSysMeshEmitter` (speed at +13, variation +17, life span +61, variation +65), `NiPSysGravityModifier` (strength at +33; positive is up; the poison smoke had 180 and 12.6, which is why it shot up), `BSPSysSimpleColorModifier` (RGB of the first two colours at +37 and +53; vanilla poison is yellow-grey), and the nif's own `BSEffectShaderProperty` texture paths (flame atlas is yellow-orange, ramp `FireFlameBasic03Grad` is orange). Same-length path swaps are safe; others need the block size fixed (`swap_path`).
+- **Looks seen in game:** poison smoke recoloured near-black works (slow, low, dense; hanging or sinking by gravity sign). The yellow "haze" was mostly the scene: against a solid grey wall (owner's test walls), leg-only shots with no effect at all show the same olive tint, so judge colour on a neutral wall, not in the wasteland. The shader's first colour key (108) was green in the poison shader and is now near-black. Vanilla fire shader on the torso: large and fast. Black fire: my near-black ramp has no alpha fade, so particles became solid black sheets (do not reuse it as is: give the ramp a see-through edge). Vanilla `LegendaryRadiationFXS01` (green) on the torso: a green glow cloud on the wall plus small moving green motes; the owner likes the motes (fits the fungus theme).
+- **Not an aura:** the Glowing One's green is in the creature's skin material, not an effect shader. Fire shaders: `FireFXS01` 000303B0, `CritFireFXS` 0014237D, `CritFireCharFXS` 00145365. Dark ones: `DLC01RoboBrainShadowFXS` (opaque cloud, rejected).
+
+### Aura: final state (2026-12-16, played, owner: "looks good")
+
+- Purple (#aa55ff) legendary-radiation aura. Torso uses variant G (motes + dark grey/black cloud), arms, helmet and legs variant H (motes only: cloud emitter life set to 0.01). Motes are 1.5x vanilla (birth rate and particle limit; 2.5x was too much). `WEARS` in `build_whisperer.py` maps piece to variant; every piece carries an `EITM`.
+- Colour: EFSH copy of vanilla `0x0022579E`, DNAM edge colour (52:55) set to AA55FF, fill and colour keys (12, 112, 116) scaled by (0.667, 0.333, 1.0); the particle nif is recoloured in `writeaura.py` with the same factors. Tinting the cloud purple made it read dark grey/black, which the owner liked.
+- Ids `0x01000822` to `0x01000837` (aura EFSH/MGEF/ENCH per letter, spare SPEL `0x0100082E`). `AURA_LAB=1` on `whisperer.sh` also builds the smoke (A-D) and fire (F) tests.
+- Open: whether the 900 s duration ever runs out in long play (a re-apply trigger may be needed); the unexplained yellow haze on the smoke tests was never resolved (radiation is unaffected).
