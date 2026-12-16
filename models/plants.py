@@ -385,11 +385,11 @@ SPECS = [
      "count": 1, "spread": 0.0, "scale": 0.8, "seed": 41, "sink": 0.8, "flat": 0.6},
     # Horn ridge, forearm spurs and a flower at the left hip (2026-12-15, owner's list). Ridge: front is +y; every curl points forward. Spurs sit on the
     # forearm plate's own axis (centre and direction read off its vertices) and curl toward the elbow.
-    *[{"name": "ridge %d" % k, "piece": "helmet", "bone": "HEAD", "kind": "horn", "at": (x, y, 152.0), "out": (0.0, 0.0, 1.0), "tip": (0.0, tp, 0.0),
-       "curl": (0.0, 1.0, 0.0), "horn": 2 if k == 1 else 1, "length": ln, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 50 + k, "sink": sk}
-      for k, (x, y, ln, tp, sk) in enumerate(((0.0, -12.0, 6.0, 0.15, 1.5), (0.0, -7.0, 8.0, 0.15, 1.5), (0.0, -2.0, 10.0, 0.15, 1.5),
-                                                (-0.8, 3.0, 8.0, 0.15, 1.5), (0.0, 8.0, 6.0, 0.4, 2.5))) if k > 0],
-    *[{"name": "spur %s%d" % (sd, k), "piece": pc, "bone": bn, "kind": "horn", "at": at, "out": (sx, 0.0, 0.0),
+    *[{"name": "ridge %d" % k, "piece": "helmet", "bone": "HEAD", "kind": "horn", "at": (-0.3, y, 152.0), "out": (0.0, 0.0, 1.0), "fixed": True,
+       "tip": (0.0, tp, 0.0), "curl": (0.0, 1.0, 0.0), "horn": 1, "length": ln, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 50 + k, "sink": sk}
+      for k, (y, ln, tp, sk) in enumerate(((-12.0, 6.0, 0.15, 1.5), (-7.0, 8.0, 0.15, 1.5), (-2.0, 10.0, 0.15, 1.5),
+                                           (3.0, 8.0, 0.15, 1.5), (8.0, 6.0, 0.4, 2.5))) if k > 0],
+    *[{"name": "spur %s%d" % (sd, k), "piece": pc, "bone": bn, "kind": "horn", "at": at, "out": unit((sx, 0.0, 0.3)),
        "curl": (-sx * 0.261, -0.427, 0.866), "tangent": True, "fixed": True, "horn": 0, "length": ln, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 60 + k, "sink": 2.5}
       for sd, pc, bn, sx in (("L", "larm", "LArm_ForeArm_Armor", -1.0), ("R", "rarm", "RArm_ForeArm_Armor", 1.0))
       for k, (at, ln) in enumerate((((sx * 32.15, -7.7, 101.1), 8.0), ((sx * 34.3, -4.2, 93.9), 10.0), ((sx * 36.5, -0.7, 86.7), 8.0)))],
