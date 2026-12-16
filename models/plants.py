@@ -72,7 +72,7 @@ def parts_of(paths, pods=False):
     return out
 
 
-SMALL = os.path.join(REPO, "work/whisperer/meshes/actors/brahmin/characterassets/brahminhorns01l.nif")      # three loose brahmin horns (163, 107, 71 tris)
+SMALL = os.path.expanduser("~/Games/pax-build/extracted/meshes/setdressing/brahminskull/brahmincranium.nif")      # the brahmin skull: part 0 is the skull, parts 1 to 3 its horns (100, 84, 79 tris)
 
 
 def horn_parts(path):
@@ -272,7 +272,7 @@ def layout(pieces, specs):
     name, piece, bone, kind ('brain', 'blight', 'glow', 'flower', 'vine'), at (x, y, z) a point near the surface, out (direction the surface faces,
     the ray comes from there), count, spread (cluster radius), scale, seed, sink, bury and tilt (blight: how much of a pod is sunk in the wall, how far its tip leans out), turn (degrees counterclockwise seen from above along `out`; offsets and yaws)."""
     sources = {"brain": parts_of(BRAIN), "blight": parts_of(BLIGHT, pods=True), "glow": parts_of(GLOW),
-               "flower": [whole_flower()], "vine": [vine_piece()], "horn": horn_parts(SMALL)}
+               "flower": [whole_flower()], "vine": [vine_piece()], "horn": horn_parts(SMALL)[1:]}
     if not sources["glow"]:
         raise SystemExit("FAIL: no glowing fungus parts")
     surfaces = {}
