@@ -40,7 +40,7 @@ HOOD = os.path.join(HERE, "..", "work/whisperer/hood/meshes/armor/raider03/hoodg
 # piece: (model, groups it takes: label -> bone, radial centre (x, y) the cards face away from)
 PIECES = {
     "body": ("actors/powerarmor/characterassets/mods/pa_x1_body.nif",
-             {"front": ("Pelvis", (0.0, -2.0)), "back": ("Pelvis", (0.0, -2.0)), "tails": ("Chest", (0.0, -2.0))}),
+             {"front": ("Chest", (0.0, -2.0)), "back": ("Tank_Armor", (0.0, -2.0)), "tails": ("Chest", (0.0, -2.0))}),
     "larm": ("actors/powerarmor/characterassets/mods/pa_x1_larm.nif", {"L": ("LArm_UpperArm", (-22.5, -4.0))}),
     "rarm": ("actors/powerarmor/characterassets/mods/pa_x1_rarm.nif", {"R": ("RArm_UpperArm", (22.5, -4.0))}),
     "helmet": ("actors/powerarmor/characterassets/mods/pa_x1_helmet.nif", {"helmet": ("HEAD", (0.0, -2.0, 141.0))}),

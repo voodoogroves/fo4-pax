@@ -64,7 +64,7 @@ def fire(meshes, out):
 PURPLE = (0.667, 0.333, 1.0)  # #aa55ff: the aura colour; every colour keeps its own brightness (its largest channel)
 
 
-MOTES = 1.5                    # how many times the vanilla number of motes
+MOTES = 0.75                    # how many times the vanilla number of motes
 
 
 def tint(rgb, colour=PURPLE):

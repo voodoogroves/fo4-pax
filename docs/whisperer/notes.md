@@ -101,3 +101,8 @@ Kept for later ideas, whether or not the Whisperer uses any of it. Test code: `b
 - `models/writeglow.py` writes `Materials/PAX/Whisperer/Glow<Name>.bgsm` with the emittance multiple times `GLOW` (default 3; `GLOW=5 build/test/whisperer.sh`). The nif's shader *name* (offset 4) is the material path, so `writewhisperer.py` swaps that string; offset 60 is the template, left alone. Layout found by diffing the three: after the six -1.0 wetness floats, the template string, anisotropic u8, emit u8, colour 3f, multiple f.
 - Vanilla BGSMs extracted to `work/whisperer/plants/materials` with `baunpack` (`Fallout4 - Materials.ba2`; Fever Blossom is in the Nuka-World archives).
 - Not done: per-plant multiples, colour tint.
+
+### Bones and motes (2026-12-16, played, owner: "move as expected")
+
+- The torso mesh is weighted to Chest (front, z 103-136), Pelvis (front below), Tank_Armor (the whole back plate, y -35 to -10, z 96-146) and Pelvis_Armor (rear low). The back plate is Tank_Armor, which moves when the wearer enters the suit: the back blight on Chest hung in mid air. Now: front waistcloth on Chest, back waistcloth and back blight on Tank_Armor (`PIECES` in `writewhisperer.py`, `SPECS` in `plants.py`). Replaces the 12-15 to-do.
+- Motes: 1.5x vanilla looked right standing still but showed far too many when moving (particles spawned inside the big suit appear once it moves). `MOTES = 0.75` in `writeaura.py`. Test aura looks while moving, not only stationary.
