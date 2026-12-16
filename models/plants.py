@@ -310,12 +310,19 @@ def layout(pieces, specs):
                 if sp.get("curl"):              # turn the horn about its own axis until its tip bends toward the world direction `curl`
                     want = unit(sp["curl"])
                     best = None
+                    h = part["height"]
+                    tip_i = [i for i, v in enumerate(part["verts"]) if v[2] > 0.8 * h]
+                    mid_i = [i for i, v in enumerate(part["verts"]) if 0.5 * h < v[2] < 0.7 * h]
                     for deg in range(0, 360, 5):
                         vs = stand(part, point, nrm, size, deg, sp.get("sink", 1.0), 1.0)
                         zs = sorted(vs, key=lambda v: dot(sub(v, point), nrm))
                         lo, hi = zs[:3], zs[-3:]
-                        disp = sub(tuple(sum(v[k] for v in hi) / 3 for k in range(3)), tuple(sum(v[k] for v in lo) / 3 for k in range(3)))
-                        disp = sub(disp, tuple(dot(disp, nrm) * x for x in nrm))
+                        if sp.get("tangent") and tip_i and mid_i:      # the way the point faces: the last fifth against the middle, not the chord to the tip
+                            lo = [vs[i] for i in mid_i]
+                            hi = [vs[i] for i in tip_i]
+                        disp = sub(tuple(sum(v[k] for v in hi) / len(hi) for k in range(3)), tuple(sum(v[k] for v in lo) / len(lo) for k in range(3)))
+                        if not sp.get("tangent"):
+                            disp = sub(disp, tuple(dot(disp, nrm) * x for x in nrm))
                         err = 1.0 - dot(disp, want) / (math.sqrt(dot(disp, disp)) or 1.0)
                         if best is None or err < best[0]:
                             best = (err, deg)
@@ -381,9 +388,9 @@ SPECS = [
       for k, (x, y, ln, tp, sk) in enumerate(((0.0, -12.0, 6.0, 0.15, 1.5), (0.0, -7.0, 8.0, 0.15, 1.5), (0.0, -2.0, 10.0, 0.15, 1.5),
                                                 (-0.8, 3.0, 8.0, 0.15, 1.5), (0.0, 8.0, 6.0, 0.4, 2.5))) if k > 0],
     *[{"name": "spur %s%d" % (sd, k), "piece": pc, "bone": bn, "kind": "horn", "at": at, "out": (sx, 0.0, 0.0),
-       "curl": (-sx * 0.261, -0.427, 0.866), "horn": 0, "length": ln, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 60 + k, "sink": 1.5}
+       "curl": (-sx * 0.261, -0.427, 0.866), "tangent": True, "horn": 0, "length": ln, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 60 + k, "sink": 1.5}
       for sd, pc, bn, sx in (("L", "larm", "LArm_ForeArm_Armor", -1.0), ("R", "rarm", "RArm_ForeArm_Armor", 1.0))
-      for k, (at, ln) in enumerate(((( sx * 32.15, -11.3, 98.1), 8.0), ((sx * 34.3, -7.8, 90.9), 10.0), ((sx * 36.5, -4.3, 83.7), 8.0)))],
+      for k, (at, ln) in enumerate((((sx * 32.15, -6.3, 98.1), 8.0), ((sx * 34.3, -2.8, 90.9), 10.0), ((sx * 36.5, 0.7, 83.7), 8.0)))],
     {"name": "flower hip", "piece": "body", "bone": "Pelvis", "kind": "flower", "at": (-8.5, 12.0, 89.0), "out": (-0.5, 0.85, -0.1),
      "count": 1, "spread": 0.0, "scale": 0.8, "seed": 43, "sink": 0.8, "flat": 0.6},
 ]
