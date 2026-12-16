@@ -58,7 +58,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
 | `training` | PAX Training Test | The training menu tape (result not recorded) |
-| `whisperer` | PAX Whisperer Test | Dark Whisperer in game: `whisperer.sh` runs `models/writewhisperer.py` (mockup layout to skinned cards on the X-01 torso/arms; helmet plain unless `HEAD=1`), `build_whisperer.py` makes the ESP (ids `0x01000810`-`0x01000837`; includes the aura EFSH/MGEF/ENCH chain, purple radiation, `models/writeaura.py` makes `AuraParticlesG/H.nif`; `AURA_LAB=1` also builds the old smoke/fire tests). Plants: `models/plants.py`, `models/mockup_plants.py`. `--build-only` skips install; it refuses while the game runs |
+| `whisperer` | PAX Whisperer Test | Dark Whisperer in game: `whisperer.sh` runs `models/writewhisperer.py` (mockup layout to skinned cards on the X-01 torso/arms; helmet plain unless `HEAD=1`), `build_whisperer.py` makes the ESP (ids `0x01000810`-`0x01000837`; includes the aura EFSH/MGEF/ENCH chain, purple radiation, `models/writeaura.py` makes `AuraParticlesG/H.nif`; `AURA_LAB=1` also builds the old smoke/fire tests). Glow: `models/writeglow.py` (brighter plant materials). Plants: `models/plants.py`, `models/mockup_plants.py`. `--build-only` skips install; it refuses while the game runs |
 
 ## Papyrus (`papyrus/PAX/`)
 

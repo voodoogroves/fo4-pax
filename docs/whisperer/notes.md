@@ -94,3 +94,10 @@ Kept for later ideas, whether or not the Whisperer uses any of it. Test code: `b
 - Colour: EFSH copy of vanilla `0x0022579E`, DNAM edge colour (52:55) set to AA55FF, fill and colour keys (12, 112, 116) scaled by (0.667, 0.333, 1.0); the particle nif is recoloured in `writeaura.py` with the same factors. Tinting the cloud purple made it read dark grey/black, which the owner liked.
 - Ids `0x01000822` to `0x01000837` (aura EFSH/MGEF/ENCH per letter, spare SPEL `0x0100082E`). `AURA_LAB=1` on `whisperer.sh` also builds the smoke (A-D) and fire (F) tests.
 - Open: whether the 900 s duration ever runs out in long play (a re-apply trigger may be needed); the unexplained yellow haze on the smoke tests was never resolved (radiation is unaffected).
+
+### Plant glow (2026-12-16, played, owner: "looks good", plants clearly glow through the aura)
+
+- Glowing plants: wasteland fungus stalk (emittance 0.5 in vanilla), brain fungus (1.0, green colour), Fever Blossom (0.55). Blight has no glow map. All three BGSM files are v2 with a glow map and emit on.
+- `models/writeglow.py` writes `Materials/PAX/Whisperer/Glow<Name>.bgsm` with the emittance multiple times `GLOW` (default 3; `GLOW=5 build/test/whisperer.sh`). The nif's shader *name* (offset 4) is the material path, so `writewhisperer.py` swaps that string; offset 60 is the template, left alone. Layout found by diffing the three: after the six -1.0 wetness floats, the template string, anisotropic u8, emit u8, colour 3f, multiple f.
+- Vanilla BGSMs extracted to `work/whisperer/plants/materials` with `baunpack` (`Fallout4 - Materials.ba2`; Fever Blossom is in the Nuka-World archives).
+- Not done: per-plant multiples, colour tint.

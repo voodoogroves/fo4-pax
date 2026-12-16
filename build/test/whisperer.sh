@@ -30,6 +30,9 @@ if [ -n "${AURA_LAB:-}" ]; then
 	python3 -I "$REPO/models/writeaura.py" --gradient "$MOD/Textures/PAX/Whisperer/AuraGrad.dds"
 	for v in A B C D F; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$W/AuraParticles$v.nif" $v; done
 fi
+# The plants' glow: brighter copies of their materials (GLOW is the emittance multiple, default 3; 1 is vanilla). Needs the extracted
+# materials in work/whisperer/plants/materials (see docs/whisperer/notes.md).
+python3 -I "$REPO/models/writeglow.py" "$REPO/work/whisperer/plants" "$MOD" "${GLOW:-3}"
 python3 -I "$REPO/build/test/build_whisperer.py" "$MOD/PAXWhispererTest.esp"
 [ "${1:-}" = "--build-only" ] && { echo "built $MOD"; exit 0; }
 HOST=()
@@ -39,7 +42,7 @@ if "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /dev/null; then
 	exit 1
 fi
 mkdir -p "$DEST"
-rm -rf "$DEST/Meshes/PAX/Whisperer" "$DEST/Textures/PAX/Whisperer"      # our own files only: a piece dropped from the build must not linger in the installed mod
+rm -rf "$DEST/Meshes/PAX/Whisperer" "$DEST/Textures/PAX/Whisperer" "$DEST/Materials/PAX/Whisperer"      # our own files only: a piece dropped from the build must not linger in the installed mod
 cp -r "$MOD/." "$DEST/"
 diff -r -x meta.ini "$MOD" "$DEST"
 echo "installed $DEST"

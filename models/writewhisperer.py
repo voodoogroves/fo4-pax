@@ -18,8 +18,11 @@ import math
 import os
 import runpy
 import struct
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import writeglow as glow
 claw = runpy.run_path(os.path.join(HERE, "writeclaw.py"))
 leg = runpy.run_path(os.path.join(HERE, "writeleg.py"))
 shield = runpy.run_path(os.path.join(HERE, "writeshield.py"))
@@ -209,6 +212,8 @@ def main():
         for at in (4, ROOT_MATERIAL):
             old = struct.unpack_from("<i", shader, at)[0]
             text = source.string(old) if old >= 0 else None
+            if at == 4 and text is not None:
+                text = glow.swap(text)      # the glowing plants get our brighter copy of their material
             struct.pack_into("<i", shader, at, -1 if text is None else string(text))
             refs.append(text)
         expected.append(tuple(refs))
