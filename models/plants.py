@@ -305,6 +305,8 @@ def layout(pieces, specs):
                 part = sources["horn"][sp.get("horn", 1)]
                 size = sp["length"] / part["height"]
                 yaw = sp.get("yaw", 0.0)
+                if sp.get("fixed"):             # grow straight out along the spec's own direction, whatever the surface tilt where the ray landed
+                    nrm = out
                 if sp.get("tip"):
                     nrm = unit(tuple(nrm[i] + sp["tip"][i] for i in range(3)))
                 if sp.get("curl"):              # turn the horn about its own axis until its tip bends toward the world direction `curl`
@@ -388,9 +390,9 @@ SPECS = [
       for k, (x, y, ln, tp, sk) in enumerate(((0.0, -12.0, 6.0, 0.15, 1.5), (0.0, -7.0, 8.0, 0.15, 1.5), (0.0, -2.0, 10.0, 0.15, 1.5),
                                                 (-0.8, 3.0, 8.0, 0.15, 1.5), (0.0, 8.0, 6.0, 0.4, 2.5))) if k > 0],
     *[{"name": "spur %s%d" % (sd, k), "piece": pc, "bone": bn, "kind": "horn", "at": at, "out": (sx, 0.0, 0.0),
-       "curl": (-sx * 0.261, -0.427, 0.866), "tangent": True, "horn": 0, "length": ln, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 60 + k, "sink": 1.5}
+       "curl": (-sx * 0.261, -0.427, 0.866), "tangent": True, "fixed": True, "horn": 0, "length": ln, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 60 + k, "sink": 2.5}
       for sd, pc, bn, sx in (("L", "larm", "LArm_ForeArm_Armor", -1.0), ("R", "rarm", "RArm_ForeArm_Armor", 1.0))
-      for k, (at, ln) in enumerate((((sx * 32.15, -6.3, 98.1), 8.0), ((sx * 34.3, -2.8, 90.9), 10.0), ((sx * 36.5, 0.7, 83.7), 8.0)))],
+      for k, (at, ln) in enumerate((((sx * 32.15, -7.7, 101.1), 8.0), ((sx * 34.3, -4.2, 93.9), 10.0), ((sx * 36.5, -0.7, 86.7), 8.0)))],
     {"name": "flower hip", "piece": "body", "bone": "Pelvis", "kind": "flower", "at": (-8.5, 12.0, 89.0), "out": (-0.5, 0.85, -0.1),
      "count": 1, "spread": 0.0, "scale": 0.8, "seed": 43, "sink": 0.8, "flat": 0.6},
 ]
