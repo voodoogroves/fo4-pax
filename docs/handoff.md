@@ -47,7 +47,7 @@ Still to build from the older list (unchanged): the master PAX holotape, the tra
 | Area | Notes |
 |---|---|
 | Cherry Bomb frame | [`cherrybomb/notes.md`](cherrybomb/notes.md) |
-| Dark Whisperer (test build, plants next) | [`whisperer/notes.md`](whisperer/notes.md) |
+| Dark Whisperer (test build, visuals done) | [`whisperer/notes.md`](whisperer/notes.md) |
 | Sets (built and later) | [`sets/notes.md`](sets/notes.md) |
 | Lore, holotapes, discovery, training hat | [`lore/notes.md`](lore/notes.md) |
 | Perks and training | [`perks/notes.md`](perks/notes.md), [`perks/power-armor-durability.md`](perks/power-armor-durability.md) |
