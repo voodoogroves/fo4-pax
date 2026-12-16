@@ -125,6 +125,10 @@ Two defense-first sets on the T-60, a pair of the same idea from two sentry sour
 - **Star Sentry / Vault Sentry / Cavalier** (name not final; three candidates):
   - Direction: the same concept, but based on the **Nuka-World sentry** instead of the Wasteland one. Which Nuka-World model and records is not yet identified.
   - Open: what separates it from the Wasteland Sentry beyond the look (a different bonus, or a different feel: shiny and park-themed against scrap), and its shield, if any.
+- **Name ideas (2026-12-15, chat; owner undecided, look again later).** Story: Paxton, the creator, came up with the first suit after looking at the Brotherhood knights; the second is her Nuka-World upgrade. Avoid Brotherhood words (Knight, Paladin, Sentinel, Squire, Star Paladin).
+  - Pairs (Wasteland, then Nuka-World): **Bulwark / Star Bulwark**; **Man-at-Arms / Cavalier**; **Wasteland Warden / Park Warden or Vault Warden**; **Paxton's Sentry / Paxton's Sentry Deluxe** (plus the owner's own: Wasteland Sentry; Star Sentry, Vault Sentry or Cavalier).
+  - Leaning (assistant, not a decision): Bulwark then Cavalier, or Man-at-Arms then Cavalier. Cavalier reads as the upgrade; Bulwark names the defense idea.
+  - A joke fit for tape and item text: the first suit is Paxton's imitation of the Brotherhood.
 - Needs: Nuka-World for the second; the first is base game unless a DLC part is used.
 - First step for either: render the sentry bot parts (and the Nuka-World sentry's) flat-colored, as was done for the Pack study, and pick which pieces fit the T-60's shoulders, chest and legs.
 
@@ -152,7 +156,7 @@ Two defense-first sets on the T-60, a pair of the same idea from two sentry sour
 - The X-01 name: Dark Whisperer or Wandering Star.
 - T-51: the perk, and whether to avoid the faction (Railroad vs dockside rigger).
 - T-60: the hot rod perk; the Tesla ideas wait. The T-60 now carries the two sentry suits (owner, 2026-12-15).
-- Sentry names: Wasteland Sentry, and Star Sentry, Vault Sentry or Cavalier (owner, 2026-12-15; not final).
+- Sentry names: undecided; the candidate pairs are under "T-60 sentry suits" (2026-12-15).
 - Children of Atom is folded into the X-01 (owner, 2026-12-10), so the T-60 does not carry it. The horror set is on the X-01 again (2026-12-15).
 - Post-1.0 list: second variants on shared chassis.
 
