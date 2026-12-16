@@ -23,6 +23,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import writeglow as glow
+import makedark as dark
 claw = runpy.run_path(os.path.join(HERE, "writeclaw.py"))
 leg = runpy.run_path(os.path.join(HERE, "writeleg.py"))
 shield = runpy.run_path(os.path.join(HERE, "writeshield.py"))
@@ -191,6 +192,10 @@ def main():
     blocks = [bytes(block_of(arm, i)) for i in range(len(arm.blocks))]
     names = [b[0] for b in arm.blocks]
     strings = list(arm.strings)
+    for i, s in enumerate(strings):                 # the fixed dark paint: our own material names (models/makedark.py), so no paint changes them
+        if s.lower() in dark.SWAP:
+            strings[i] = dark.SWAP[s.lower()]
+    painted = list(strings)
     kept = len(blocks)
     shape_flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
     added, expected = [], []
@@ -301,7 +306,7 @@ def main():
     for i in range(1, kept):
         if bytes(block_of(check, i)) != bytes(block_of(arm, i)):
             raise SystemExit("FAIL: vanilla block %d changed" % i)
-    if check.strings[:len(arm.strings)] != arm.strings:
+    if check.strings[:len(arm.strings)] != painted[:len(arm.strings)]:
         raise SystemExit("FAIL: vanilla strings moved")
     found = []
     for i, (kind, offset, _) in enumerate(check.blocks):

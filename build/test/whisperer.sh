@@ -13,13 +13,17 @@ rm -rf "$MOD"
 mkdir -p "$MOD/Meshes/PAX/Whisperer"
 W="$MOD/Meshes/PAX/Whisperer"
 # The head vines are parked (2026-12-15): the helmet is the X-01 one with only the horn ridge from models/plants.py.
+# The fixed dark paint: PAINT=green (default) or purple; a palette and four materials (models/makedark.py), named in every model below.
+X01="$OUT/x01mat"
+[ -f "$X01/materials/actors/powerarmor/x1arm01.bgsm" ] || (mkdir -p "$X01" && cd "$X01" && baunpack "$HOME/.local/share/Steam/steamapps/common/Fallout 4/Data/Fallout4 - Materials.ba2" -- actors/powerarmor/x1 > /dev/null)
+python3 -I "$REPO/models/makedark.py" "$X01" "$MESHES/textures/actors/powerarmor/pa_palette_d.dds" "$MOD" "${PAINT:-green}"
 for pair in body:Torso larm:LeftArm rarm:RightArm helmet:Helmet lleg:LeftLeg rleg:RightLeg; do
 	python3 -I "$REPO/models/writewhisperer.py" "$MESHES" "$W/${pair##*:}.nif" --piece "${pair%%:*}"
 done
 XA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
-cp "$XA/pa_x1_larm_1st.nif" "$W/LeftArm_1st.nif"
-cp "$XA/pa_x1_rarm_1st.nif" "$W/RightArm_1st.nif"
-cp "$XA/pa_x1_body_1st.nif" "$W/Torso_1st.nif" 2>/dev/null || true
+python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_larm_1st.nif" "$W/LeftArm_1st.nif"
+python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_rarm_1st.nif" "$W/RightArm_1st.nif"
+[ -f "$XA/pa_x1_body_1st.nif" ] && python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_body_1st.nif" "$W/Torso_1st.nif"
 AURA="$OUT/aura"
 [ -f "$AURA/meshes/effects/shaderparticles/legendaryradiationfxsp.nif" ] || (mkdir -p "$AURA" && cd "$AURA" && baunpack "$HOME/.local/share/Steam/steamapps/common/Fallout 4/Data/Fallout4 - Meshes.ba2" -- legendaryradiationfxsp.nif > /dev/null)
 for v in G H; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$W/AuraParticles$v.nif" $v; done
@@ -33,6 +37,10 @@ fi
 # The plants' glow: brighter copies of their materials (GLOW is the emittance multiple, default 3; 1 is vanilla). Needs the extracted
 # materials in work/whisperer/plants/materials (see docs/whisperer/notes.md).
 python3 -I "$REPO/models/writeglow.py" "$REPO/work/whisperer/plants" "$MOD" "${GLOW:-3}"
+# The left arm's block pulse script (papyrus/PAX/WhispererPulse.psc; compile first: build/compile.sh PAX:WhispererPulse).
+PEX="$HOME/Games/papyrus/out/PAX/WhispererPulse.pex"
+[ -f "$PEX" ] || { echo "compile PAX:WhispererPulse first" >&2; exit 1; }
+mkdir -p "$MOD/Scripts/PAX" && cp "$PEX" "$MOD/Scripts/PAX/"
 python3 -I "$REPO/build/test/build_whisperer.py" "$MOD/PAXWhispererTest.esp"
 [ "${1:-}" = "--build-only" ] && { echo "built $MOD"; exit 0; }
 HOST=()
@@ -42,7 +50,7 @@ if "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /dev/null; then
 	exit 1
 fi
 mkdir -p "$DEST"
-rm -rf "$DEST/Meshes/PAX/Whisperer" "$DEST/Textures/PAX/Whisperer" "$DEST/Materials/PAX/Whisperer"      # our own files only: a piece dropped from the build must not linger in the installed mod
+rm -rf "$DEST/Meshes/PAX/Whisperer" "$DEST/Textures/PAX/Whisperer" "$DEST/Materials/PAX/Whisperer" "$DEST/Scripts/PAX/WhispererPulse.pex"      # our own files only: a piece dropped from the build must not linger in the installed mod
 cp -r "$MOD/." "$DEST/"
 diff -r -x meta.ini "$MOD" "$DEST"
 echo "installed $DEST"
