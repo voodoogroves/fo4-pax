@@ -1,4 +1,4 @@
-# PAX roadmap (draft, updated 2026-12-13)
+# PAX roadmap (draft, updated 2026-12-15)
 
 **Draft sort, not decisions.** Built from every note in `docs/`; the owner's calls are in [`decisions.md`](decisions.md). Current state is in [`handoff.md`](handoff.md).
 
@@ -16,6 +16,7 @@ Start a session by naming one part. Details are in the sections below and the ar
 1. **Built and played sets (done):** Scrappy Raider (Raider), Super T45 (T-45), **Cherry Bomb (T-51; the Atom Cats / hot rod set, moved off the T-60 because the T-51's shoulders and look suit it better)** and **Pack Pouncer (X-01; Nuka-World Pack)**.
 2. **Two themed sets still to build:**
    - **Railroad Engineer / Sapper** (the old T-51 tool-rig idea): strapped tools like the Operator legs, swan-neck crane or Mr. Handy arms, the Railroad paint. First step: pick the chassis (see "To settle"), then render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`) for a blade and a pincer. The tool bonus waits for spike 1.
+   - **Two T-60 sentry suits** (owner, 2026-12-15; ideas only, nothing built): **Wasteland Sentry** (defense-first, sentry bot armor layered on the T-60, a sewer cover shield) and **Star Sentry / Vault Sentry / Cavalier** (the same idea from the Nuka-World sentry). See "T-60 sentry suits" in section A.
    - **Bone / Horror / Glowing** (the old X-01 horror theme: bone, glowing cracks, vines, Children of Atom; chassis: maybe the T-60): first step: one Far Harbor whale tusk fitted to a shoulder with a bone material, then one glowing crack (spike 4).
 3. **Holotapes and the master tape, to learn the recipes:** the master PAX tape (design in `lore/notes.md`), the discovery mechanism (proven in a test mod) and one tape per set. The training menu tape from 12-03 has no recorded result: ask whether it was played.
 4. **The training concept:** the advanced training and its helmet (Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2; design in `perks/notes.md`; the wear method is untested; the helmet model is done and not in PAX).
@@ -115,6 +116,18 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Why X-01: the sleek frame gives the biggest contrast with the other four, and the glow is already proven.
 - Needs: Far Harbor (whale bones, skull bowls); Nuka-World if its vines are used.
 
+### T-60 sentry suits (owner, 2026-12-15; two ideas, nothing built, nothing checked in the game files)
+Two defense-first sets on the T-60, a pair of the same idea from two sentry sources. The T-60 is shared with the maybe-horror set (see "To settle"); a second set on a shared chassis is fine (owner, 2026-12-10).
+- **Wasteland Sentry** (name: "or something similar"):
+  - Direction: prioritize **defense** by layering **sentry bot armor** onto the T-60, so the suit reads as a walking sentry bot.
+  - Shield: maybe a **sewer cover** as a shield. The Super T45 already has a shield (block perk, `sets/notes.md`), so start from how it was built.
+  - Open: which sentry bot parts (plates, shoulders, the launcher housings Cherry Bomb already borrowed); the defense numbers (check `fo4-survival-dr-er-benchmarks`; Hydraulic Hands is the baseline); the sewer cover model (name and path unchecked).
+- **Star Sentry / Vault Sentry / Cavalier** (name not final; three candidates):
+  - Direction: the same concept, but based on the **Nuka-World sentry** instead of the Wasteland one. Which Nuka-World model and records is not yet identified.
+  - Open: what separates it from the Wasteland Sentry beyond the look (a different bonus, or a different feel: shiny and park-themed against scrap), and its shield, if any.
+- Needs: Nuka-World for the second; the first is base game unless a DLC part is used.
+- First step for either: render the sentry bot parts (and the Nuka-World sentry's) flat-colored, as was done for the Pack study, and pick which pieces fit the T-60's shoulders, chest and legs.
+
 ### Post-1.0 frames
 - Warmonger Assaultron plates (dropped from the first release 12-03).
 - Hellfire, Ultracite, Excavator, Nuka-World T-51 (DLC each).
@@ -138,7 +151,8 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - **Chassis for the two themed sets (owner, 2026-12-13):** Railroad Engineer / Sapper goes on **another T-51** (the Railroad paint is the T-51's own); Bone / Horror / Glowing on **maybe the T-60**. Raider, T-45, T-51 and X-01 each already carry a set, and a second set on a shared chassis is fine (owner, 2026-12-10).
 - The X-01 name: Dark Whisperer or Wandering Star.
 - T-51: the perk, and whether to avoid the faction (Railroad vs dockside rigger).
-- T-60: the hot rod perk; the Tesla ideas wait.
+- T-60: the hot rod perk; the Tesla ideas wait. **The T-60 now has three candidates** (maybe the horror set, the Wasteland Sentry, the Star / Vault Sentry / Cavalier); the owner picks which go on it, and a second chassis may be needed.
+- Sentry names: Wasteland Sentry, and Star Sentry, Vault Sentry or Cavalier (owner, 2026-12-15; not final).
 - Children of Atom is folded into the X-01 (owner, 2026-12-10), so the T-60 does not carry it.
 - Post-1.0 list: second variants on shared chassis.
 
