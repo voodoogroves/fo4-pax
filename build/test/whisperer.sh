@@ -12,18 +12,27 @@ DEST="$MO2/mods/PAX Whisperer Test"
 rm -rf "$MOD"
 mkdir -p "$MOD/Meshes/PAX/Whisperer"
 W="$MOD/Meshes/PAX/Whisperer"
-# The head is parked (2026-12-15): the helmet is the plain X-01 one. HEAD=1 builds the head vines (models/writewhisperer.py --piece helmet).
-for pair in body:Torso larm:LeftArm rarm:RightArm helmet:Helmet; do
-	if [ "${pair%%:*}" = helmet ] && [ -z "${HEAD:-}" ]; then
-		cp "$MESHES/meshes/actors/powerarmor/characterassets/mods/pa_x1_helmet.nif" "$W/Helmet.nif"
-		continue
-	fi
+# The head vines are parked (2026-12-15): the helmet is the X-01 one with only the horn ridge from models/plants.py.
+for pair in body:Torso larm:LeftArm rarm:RightArm helmet:Helmet lleg:LeftLeg rleg:RightLeg; do
 	python3 -I "$REPO/models/writewhisperer.py" "$MESHES" "$W/${pair##*:}.nif" --piece "${pair%%:*}"
 done
 XA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
 cp "$XA/pa_x1_larm_1st.nif" "$W/LeftArm_1st.nif"
 cp "$XA/pa_x1_rarm_1st.nif" "$W/RightArm_1st.nif"
 cp "$XA/pa_x1_body_1st.nif" "$W/Torso_1st.nif" 2>/dev/null || true
+AURA="$OUT/aura"
+[ -f "$AURA/meshes/effects/shaderparticles/legendaryradiationfxsp.nif" ] || (mkdir -p "$AURA" && cd "$AURA" && baunpack "$HOME/.local/share/Steam/steamapps/common/Fallout 4/Data/Fallout4 - Meshes.ba2" -- legendaryradiationfxsp.nif > /dev/null)
+for v in G H; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$W/AuraParticles$v.nif" $v; done
+# The aura is the vanilla green radiation shader (no files of ours). The smoke and fire tests (models/writeaura.py, variants A to F in
+# build_whisperer.py, see docs/whisperer/notes.md) are not built: set AURA_LAB=1 and LIVE there to bring them back.
+if [ -n "${AURA_LAB:-}" ]; then
+	mkdir -p "$MOD/Textures/PAX/Whisperer"
+	python3 -I "$REPO/models/writeaura.py" --gradient "$MOD/Textures/PAX/Whisperer/AuraGrad.dds"
+	for v in A B C D F; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$W/AuraParticles$v.nif" $v; done
+fi
+# The plants' glow: brighter copies of their materials (GLOW is the emittance multiple, default 3; 1 is vanilla). Needs the extracted
+# materials in work/whisperer/plants/materials (see docs/whisperer/notes.md).
+python3 -I "$REPO/models/writeglow.py" "$REPO/work/whisperer/plants" "$MOD" "${GLOW:-3}"
 python3 -I "$REPO/build/test/build_whisperer.py" "$MOD/PAXWhispererTest.esp"
 [ "${1:-}" = "--build-only" ] && { echo "built $MOD"; exit 0; }
 HOST=()
@@ -33,7 +42,7 @@ if "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /dev/null; then
 	exit 1
 fi
 mkdir -p "$DEST"
-rm -rf "$DEST/Meshes/PAX/Whisperer"      # our own files only: a piece dropped from the build must not linger in the installed mod
+rm -rf "$DEST/Meshes/PAX/Whisperer" "$DEST/Textures/PAX/Whisperer" "$DEST/Materials/PAX/Whisperer"      # our own files only: a piece dropped from the build must not linger in the installed mod
 cp -r "$MOD/." "$DEST/"
 diff -r -x meta.ini "$MOD" "$DEST"
 echo "installed $DEST"

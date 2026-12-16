@@ -63,3 +63,46 @@ Owner's call: fewer, smaller bones; the big whale ribs are out. The head gets re
 - **What worked and is reusable** (code in `work/whisperer/dropped/whisperer_bones.py`, git-ignored): vanilla skeleton bones are `setdressing/skeletons/` (hand, forearm with 3 loose bones, femur, snapped femurs, skull fragments; all one Skeleton material; the writer skinned them as solid shapes like the horns). A **front height map** of the suit (largest y at each x, z from every triangle; +Y is the front) gave the surface to lay things on; the rope came from `setdressing/habitat/raidercampropeknot*.nif` (a ClothRope ball, 204 tris) plus a generated tube with its own UVs.
 - **Fit facts:** the outer hips are hidden behind the hanging arms. The thigh's front is a rounded cylinder centred at about x +-12, about 12 wide, y 9 to 11, clean from z 60 to 85; above z 88 the leg pieces are open (the hip joint) and belt plates mix in. Leg nifs carry `LLeg_Thigh` / `RLeg_Thigh` nodes, so a piece skinned to them moves with the leg (that needs leg pieces in the test plugin: vanilla X-01 legs `0x00154AC6` / `0x00154AC7`, model mods `0x001681EC` / `0x001681EE`).
 - **Plants, next session:** sources and caps from the 12-14 update: brain fungus `landscape/plants/fungusbrain01..03` (max 3 clusters), blight `dlc03/landscape/plants/blight01.nif` (max 2), brambles `bramble01..04`. Lessons to apply: a few big hand-placed cards read as spikes; scatter broad cards on real surface triangles, like the fur; a cluster may be one plant; winding matters (one-sided shader). Keep a small number of clusters on the plates (shoulders, hips, back), nothing that folds. Ask the owner where they want them before placing.
+
+### Update (2026-12-15, plants built, not yet seen in game)
+
+- **Owner's list** (no brambles): a brain fungus cluster (5) on the left pauldron beside the horn, a single brain fungus on the right chest front, a cluster (4) high on the back of the left calf (moved up so it is not level with the blight), a blight (3 pods) outside the right calf, a blight (3 pods) on the back, 3 glowing stalks on the right of the collar between helmet and pauldron. All of it is in `SPECS` in `models/plants.py` (anchor point, facing, count, spread, scale, seed); a ray onto the named piece finds the surface, each whole plant part stands on it. Mockup: `models/mockup_plants.py [--focus "brain calf"]`, renders in `work/renders/plants/`.
+- **Sources:** `fungusbrain01..03` (domes), `dlc03/.../blight01` (pods, attach at the top, tip out and a little down: `sag`), `wastelandfungusstalk01..02` (the Glowing Fungus plant: its material has a glow map). Extracted by baunpack to `work/whisperer/plants/meshes/`.
+- **Writer:** `writewhisperer.py` adds the plants as solid skinned shapes (like the horns), and now writes `lleg` and `rleg` pieces (calf bones `LLeg_Calf`, `RLeg_Calf`); the test plugin has the vanilla X-01 legs (`0x00154AC6/7`, mods `0x001681EC/EE`), ids `0x0100081C` to `0x01000821`.
+- **Not judged in game:** colour and shading of the fungus and blight textures, the stalks' glow, scale.
+
+## To do (2026-12-15)
+
+- **Vines follow the wrong bone.** The front chest vines move with the groin; the back waistcloth ones move with the butt. They should be weighted to the chest and the back (spine) bones. Not started (the vine specs are parked in `models/plants.py`).
+- **Shadow aura** (test in `build/test/build_whisperer.py`, particles in `models/writeaura.py`): near-black smoke works, but stops after about 30 s as an armor enchantment even with the shader in both hit and enchant slots. Trying it as an ability next.
+
+## Aura effects: what the tests taught (2026-12-15/16)
+
+Kept for later ideas, whether or not the Whisperer uses any of it. Test code: `build/test/build_whisperer.py` (EFSH/MGEF/ENCH/SPEL), `models/writeaura.py` (particle nifs, colour ramp dds).
+
+- **Chain:** armor `EITM` -> ENCH (constant effect, `ENIT` copied from a vanilla armor enchantment) -> MGEF (copy of `LegendaryRadioactiveEffect` 001FE6AF) -> EFSH (shader record, particle nif in `MODL`). Light plugin (flag 0x200): ids read `FE0A8xxx` in the console.
+- **Lasting:** the ENCH `EFIT` duration must be long (900, as the vanilla legendary spell); at 0 the smoke stopped after about 30 s. Put the shader in both MGEF `DATA` slots, offset 32 (hit) and 36 (enchant).
+- **MGEF copy traps:** `DATA` offset 136 is a perk (`LegendaryRadioactivePerk`, radiation to those nearby): zero it. A SPEL ability (player.addspell) did nothing visible, even at magnitude 1: the shader plays on armor through the enchantment, not on the body through a spell.
+- **EFSH `DNAM`** (157 bytes, unaligned in places): fill colour at 12, edge colour at 52, three colour keys at 108, 112, 116 (RGB bytes). Writing at 120 corrupts a float. The record's `NAM8` is the colour ramp texture (vanilla poison is yellow-green).
+- **Particle nif** (vanilla `Effects\ShaderParticles\*.nif`), found by block type: `NiPSysMeshEmitter` (speed at +13, variation +17, life span +61, variation +65), `NiPSysGravityModifier` (strength at +33; positive is up; the poison smoke had 180 and 12.6, which is why it shot up), `BSPSysSimpleColorModifier` (RGB of the first two colours at +37 and +53; vanilla poison is yellow-grey), and the nif's own `BSEffectShaderProperty` texture paths (flame atlas is yellow-orange, ramp `FireFlameBasic03Grad` is orange). Same-length path swaps are safe; others need the block size fixed (`swap_path`).
+- **Looks seen in game:** poison smoke recoloured near-black works (slow, low, dense; hanging or sinking by gravity sign). The yellow "haze" was mostly the scene: against a solid grey wall (owner's test walls), leg-only shots with no effect at all show the same olive tint, so judge colour on a neutral wall, not in the wasteland. The shader's first colour key (108) was green in the poison shader and is now near-black. Vanilla fire shader on the torso: large and fast. Black fire: my near-black ramp has no alpha fade, so particles became solid black sheets (do not reuse it as is: give the ramp a see-through edge). Vanilla `LegendaryRadiationFXS01` (green) on the torso: a green glow cloud on the wall plus small moving green motes; the owner likes the motes (fits the fungus theme).
+- **Not an aura:** the Glowing One's green is in the creature's skin material, not an effect shader. Fire shaders: `FireFXS01` 000303B0, `CritFireFXS` 0014237D, `CritFireCharFXS` 00145365. Dark ones: `DLC01RoboBrainShadowFXS` (opaque cloud, rejected).
+
+### Aura: final state (2026-12-16, played, owner: "looks good")
+
+- Purple (#aa55ff) legendary-radiation aura. Torso uses variant G (motes + dark grey/black cloud), arms, helmet and legs variant H (motes only: cloud emitter life set to 0.01). Motes are 1.5x vanilla (birth rate and particle limit; 2.5x was too much). `WEARS` in `build_whisperer.py` maps piece to variant; every piece carries an `EITM`.
+- Colour: EFSH copy of vanilla `0x0022579E`, DNAM edge colour (52:55) set to AA55FF, fill and colour keys (12, 112, 116) scaled by (0.667, 0.333, 1.0); the particle nif is recoloured in `writeaura.py` with the same factors. Tinting the cloud purple made it read dark grey/black, which the owner liked.
+- Ids `0x01000822` to `0x01000837` (aura EFSH/MGEF/ENCH per letter, spare SPEL `0x0100082E`). `AURA_LAB=1` on `whisperer.sh` also builds the smoke (A-D) and fire (F) tests.
+- Open: whether the 900 s duration ever runs out in long play (a re-apply trigger may be needed); the unexplained yellow haze on the smoke tests was never resolved (radiation is unaffected).
+
+### Plant glow (2026-12-16, played, owner: "looks good", plants clearly glow through the aura)
+
+- Glowing plants: wasteland fungus stalk (emittance 0.5 in vanilla), brain fungus (1.0, green colour), Fever Blossom (0.55). Blight has no glow map. All three BGSM files are v2 with a glow map and emit on.
+- `models/writeglow.py` writes `Materials/PAX/Whisperer/Glow<Name>.bgsm` with the emittance multiple times `GLOW` (default 3; `GLOW=5 build/test/whisperer.sh`). The nif's shader *name* (offset 4) is the material path, so `writewhisperer.py` swaps that string; offset 60 is the template, left alone. Layout found by diffing the three: after the six -1.0 wetness floats, the template string, anisotropic u8, emit u8, colour 3f, multiple f.
+- Vanilla BGSMs extracted to `work/whisperer/plants/materials` with `baunpack` (`Fallout4 - Materials.ba2`; Fever Blossom is in the Nuka-World archives).
+- Not done: per-plant multiples, colour tint.
+
+### Bones and motes (2026-12-16, played, owner: "move as expected")
+
+- The torso mesh is weighted to Chest (front, z 103-136), Pelvis (front below), Tank_Armor (the whole back plate, y -35 to -10, z 96-146) and Pelvis_Armor (rear low). The back plate is Tank_Armor, which moves when the wearer enters the suit: the back blight on Chest hung in mid air. Now: front waistcloth on Chest, back waistcloth and back blight on Tank_Armor (`PIECES` in `writewhisperer.py`, `SPECS` in `plants.py`). Replaces the 12-15 to-do.
+- Motes: 1.5x vanilla looked right standing still but showed far too many when moving (particles spawned inside the big suit appear once it moves). `MOTES = 0.75` in `writeaura.py`. Test aura looks while moving, not only stationary.
