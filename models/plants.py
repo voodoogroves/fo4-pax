@@ -373,7 +373,7 @@ SPECS = [
      "count": 4, "spread": 3.2, "scale": 0.36, "seed": 7, "sink": 1.0},
     {"name": "blight calf", "piece": "rleg", "bone": "RLeg_Calf", "kind": "blight", "at": (24.0, 0.0, 38.0), "out": (1.0, 0.0, 0.0),
      "count": 3, "spread": 4.0, "scale": 0.36, "seed": 11, "bury": 0.45, "tilt": 12.0},
-    {"name": "blight back", "piece": "body", "bone": "Chest", "kind": "blight", "at": (9.0, -32.0, 128.0), "out": (0.0, -1.0, 0.0),
+    {"name": "blight back", "piece": "body", "bone": "Chest", "kind": "blight", "at": (9.0, -32.0, 131.0), "out": (0.0, -1.0, 0.0),
      "count": 3, "spread": 5.0, "scale": 0.35, "seed": 13, "bury": 0.45, "tilt": 12.0},
     {"name": "glow neck", "piece": "body", "bone": "Chest", "kind": "glow", "at": (11.5, -10.5, 135.0), "out": (0.2, 0.0, 1.0),
      "count": 3, "spread": 1.4, "scale": 0.8, "seed": 32, "sink": 0.5, "turn": -190.0, "leans": [-90.0, 90.0, 90.0]},
