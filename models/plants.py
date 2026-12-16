@@ -307,6 +307,19 @@ def layout(pieces, specs):
                 yaw = sp.get("yaw", 0.0)
                 if sp.get("tip"):
                     nrm = unit(tuple(nrm[i] + sp["tip"][i] for i in range(3)))
+                if sp.get("curl"):              # turn the horn about its own axis until its tip bends toward the world direction `curl`
+                    want = unit(sp["curl"])
+                    best = None
+                    for deg in range(0, 360, 5):
+                        vs = stand(part, point, nrm, size, deg, sp.get("sink", 1.0), 1.0)
+                        zs = sorted(vs, key=lambda v: dot(sub(v, point), nrm))
+                        lo, hi = zs[:3], zs[-3:]
+                        disp = sub(tuple(sum(v[k] for v in hi) / 3 for k in range(3)), tuple(sum(v[k] for v in lo) / 3 for k in range(3)))
+                        disp = sub(disp, tuple(dot(disp, nrm) * x for x in nrm))
+                        err = 1.0 - dot(disp, want) / (math.sqrt(dot(disp, disp)) or 1.0)
+                        if best is None or err < best[0]:
+                            best = (err, deg)
+                    yaw = best[1]
             if sp.get("leans"):                 # each part's lean aimed at a world direction (degrees: 90 toward the chest, -90 toward the back)
                 target = math.radians(sp["leans"][k % len(sp["leans"])])
                 dirn = (math.cos(target), math.sin(target), 0.0)
@@ -361,17 +374,16 @@ SPECS = [
      "count": 1, "spread": 0.0, "scale": 0.95, "seed": 37, "sink": 0.8, "flat": 0.6},
     {"name": "flower torso", "piece": "body", "bone": "Chest", "kind": "flower", "at": (12.0, 11.0, 110.0), "out": (0.8, 0.6, 0.0),
      "count": 1, "spread": 0.0, "scale": 0.8, "seed": 41, "sink": 0.8, "flat": 0.6},
-    # Horn ridge and spurs, a flower at the hip, knee horns (2026-12-15, owner's list)
-    *[{"name": "ridge %d" % k, "piece": "helmet", "bone": "HEAD", "kind": "horn", "at": (0.0, y, 152.0), "out": (0.0, 0.0, 1.0), "tip": (0.0, -0.25, 0.0),
-       "horn": 2 if k in (0, 4) else 1, "length": ln, "yaw": 0.0, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 50 + k, "sink": 1.5}
-      for k, (y, ln) in enumerate(((-12.0, 6.0), (-7.0, 8.0), (-2.0, 10.0), (3.0, 8.0), (8.0, 6.0)))],
-    *[{"name": "spur %s%d" % (sd, k), "piece": pc, "bone": bn, "kind": "horn", "at": (sx * 40.0, -2.0, z), "out": (sx, 0.0, 0.0), "tip": (0.0, -0.15, -0.35),
-       "horn": 0, "length": ln, "yaw": 0.0, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 60 + k, "sink": 1.5}
+    # Horn ridge, forearm spurs and a flower at the left hip (2026-12-15, owner's list). Ridge: front is +y; every curl points forward. Spurs sit on the
+    # forearm plate's own axis (centre and direction read off its vertices) and curl toward the elbow.
+    *[{"name": "ridge %d" % k, "piece": "helmet", "bone": "HEAD", "kind": "horn", "at": (x, y, 152.0), "out": (0.0, 0.0, 1.0), "tip": (0.0, tp, 0.0),
+       "curl": (0.0, 1.0, 0.0), "horn": 2 if k == 1 else 1, "length": ln, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 50 + k, "sink": sk}
+      for k, (x, y, ln, tp, sk) in enumerate(((0.0, -12.0, 6.0, 0.15, 1.5), (0.0, -7.0, 8.0, 0.15, 1.5), (0.0, -2.0, 10.0, 0.15, 1.5),
+                                                (-0.8, 3.0, 8.0, 0.15, 1.5), (0.0, 8.0, 6.0, 0.4, 2.5))) if k > 0],
+    *[{"name": "spur %s%d" % (sd, k), "piece": pc, "bone": bn, "kind": "horn", "at": at, "out": (sx, 0.0, 0.0),
+       "curl": (-sx * 0.261, -0.427, 0.866), "horn": 0, "length": ln, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 60 + k, "sink": 1.5}
       for sd, pc, bn, sx in (("L", "larm", "LArm_ForeArm1", -1.0), ("R", "rarm", "RArm_ForeArm1", 1.0))
-      for k, (z, ln) in enumerate(((98.0, 8.0), (91.0, 10.0), (84.0, 8.0)))],
-    *[{"name": "knee " + sd, "piece": pc, "bone": bn, "kind": "horn", "at": (sx * 14.0, 12.0, 58.0), "out": (0.0, 1.0, 0.15), "tip": (sx * 0.1, 0.0, 0.35),
-       "horn": 0, "length": 11.0, "yaw": 0.0, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 70, "sink": 1.5}
-      for sd, pc, bn, sx in (("L", "lleg", "LLeg_Calf", -1.0), ("R", "rleg", "RLeg_Calf", 1.0))],
-    {"name": "flower hip", "piece": "body", "bone": "Pelvis", "kind": "flower", "at": (10.0, 12.0, 89.0), "out": (0.5, 0.85, -0.1),
+      for k, (at, ln) in enumerate(((( sx * 32.15, -11.3, 98.1), 8.0), ((sx * 34.3, -7.8, 90.9), 10.0), ((sx * 36.5, -4.3, 83.7), 8.0)))],
+    {"name": "flower hip", "piece": "body", "bone": "Pelvis", "kind": "flower", "at": (-8.5, 12.0, 89.0), "out": (-0.5, 0.85, -0.1),
      "count": 1, "spread": 0.0, "scale": 0.8, "seed": 43, "sink": 0.8, "flat": 0.6},
 ]
