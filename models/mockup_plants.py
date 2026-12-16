@@ -15,8 +15,8 @@ REPO = os.path.dirname(HERE)
 mv = runpy.run_path(os.path.join(HERE, "mockup_vines.py"))
 pl = runpy.run_path(os.path.join(HERE, "plants.py"))
 np_ = mv["nifpreview"]
-np_["COLOURS"][:] = [("suit", (120, 124, 130)), ("frame", (70, 70, 72)), ("brain", (214, 120, 140)), ("blight", (220, 130, 40)), ("glow", (40, 230, 220)), ("flower", (240, 60, 200))]
-KIND = {"brain": 3, "blight": 4, "glow": 5, "flower": 6, "vine": 6}
+np_["COLOURS"][:] = [("suit", (120, 124, 130)), ("frame", (70, 70, 72)), ("brain", (214, 120, 140)), ("blight", (220, 130, 40)), ("glow", (40, 230, 220)), ("flower", (240, 60, 200)), ("horn", (240, 230, 90))]
+KIND = {"brain": 3, "blight": 4, "glow": 5, "flower": 6, "vine": 6, "horn": 7}
 
 
 def main():
@@ -45,7 +45,7 @@ def main():
         side = pl["cross"](o, (0, 0, 1)) if abs(o[2]) < 0.9 else (1, 0, 0)
         VIEWS[:] = [("face on", tuple(-x for x in o), (0, 0, 1) if abs(o[2]) < 0.9 else (0, 1, 0)),
                     ("from the side", side, (0, 0, 1)), ("from the other side", tuple(-x for x in side), (0, 0, 1)),
-                    ("from above", (0, 0, -1), (0, 1, 0)), ("from below-ish", (o[0], o[1], 0.6), (0, 0, 1)),
+                    ("from above", (0, 0, -1), (0, 1, 0)), ("from below-ish", (o[0], o[1], 0.6) if abs(o[2]) < 0.9 else (0.7, 0.7, 0.6), (0, 0, 1)),
                     ("oblique", tuple(-x - y for x, y in zip(o, side)), (0, 0, 1))]
     else:
         VIEWS[:] = [("front", (0, -1, 0), (0, 0, 1)), ("back", (0, 1, 0), (0, 0, 1)), ("left side", (1, 0, 0), (0, 0, 1)),

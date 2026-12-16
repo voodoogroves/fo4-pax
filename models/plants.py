@@ -72,6 +72,39 @@ def parts_of(paths, pods=False):
     return out
 
 
+SMALL = os.path.join(REPO, "work/whisperer/meshes/actors/brahmin/characterassets/brahminhorns01l.nif")      # three loose brahmin horns (163, 107, 71 tris)
+
+
+def horn_parts(path):
+    """Each loose part of a horn model as a plant part: the root (the thicker end) at the origin, the long axis turned to +z,
+    the part's own curl kept (it bends toward +x). `height` is its length root to tip."""
+    q = next(iter(Nif(path).shapes()))
+    out = []
+    for tris in sorted(loose_parts(q), key=len, reverse=True):
+        ids = sorted({i for t in tris for i in t})
+        at = {v: n for n, v in enumerate(ids)}
+        pts = [q["verts"][i] for i in ids]
+        cen = tuple(sum(v[k] for v in pts) / len(pts) for k in range(3))
+        a = max(pts, key=lambda v: math.dist(v, cen))
+        b = max(pts, key=lambda v: math.dist(v, a))
+        axis = unit(sub(b, a))
+        length = math.dist(a, b)
+
+        def girth(end):
+            near = [v for v in pts if math.dist(v, end) < 0.25 * length]
+            return sum(math.sqrt(max(0.0, dot(sub(v, end), sub(v, end)) - dot(sub(v, end), axis) ** 2)) for v in near) / len(near)
+        root, tip = (a, b) if girth(a) >= girth(b) else (b, a)
+        z = unit(sub(tip, root))
+        x = unit(sub(sub(cen, root), tuple(dot(sub(cen, root), z) * c for c in z))) if length > 0 else (1.0, 0.0, 0.0)
+        y = cross(z, x)
+        near = [v for v in pts if math.dist(v, root) < 0.1 * length]
+        base = tuple(sum(v[k] for v in near) / len(near) for k in range(3))
+        verts = [(dot(sub(v, base), x), dot(sub(v, base), y), dot(sub(v, base), z)) for v in pts]
+        out.append({"path": path, "shape": q["name"], "ids": ids, "verts": verts, "tris": [tuple(at[i] for i in t) for t in tris],
+                    "base": (0.0, 0.0, 0.0), "height": length, "width": 0.0, "pod": False})
+    return out
+
+
 def whole_flower():
     """The ingredient model as one plant part: every triangle of its shape (petals and leaves), attached at the bottom centre."""
     q = next(iter(Nif(FLOWER).shapes()))
@@ -239,7 +272,7 @@ def layout(pieces, specs):
     name, piece, bone, kind ('brain', 'blight', 'glow', 'flower', 'vine'), at (x, y, z) a point near the surface, out (direction the surface faces,
     the ray comes from there), count, spread (cluster radius), scale, seed, sink, bury and tilt (blight: how much of a pod is sunk in the wall, how far its tip leans out), turn (degrees counterclockwise seen from above along `out`; offsets and yaws)."""
     sources = {"brain": parts_of(BRAIN), "blight": parts_of(BLIGHT, pods=True), "glow": parts_of(GLOW),
-               "flower": [whole_flower()], "vine": [vine_piece()]}
+               "flower": [whole_flower()], "vine": [vine_piece()], "horn": horn_parts(SMALL)}
     if not sources["glow"]:
         raise SystemExit("FAIL: no glowing fungus parts")
     surfaces = {}
@@ -253,7 +286,7 @@ def layout(pieces, specs):
         pool = [p for p in sources[sp["kind"]] if sp["kind"] != "glow" or 12 < p["height"] < 24]
         if sp["kind"] == "brain":
             pool = [p for p in pool if p["width"] > 5]
-        pool = rng.sample(pool, len(pool))
+        pool = rng.sample(pool, len(pool)) if pool else pool
         t1, t2 = frame(out, sp.get("yaw0", 0.0))
         for k in range(sp["count"]):
             r = sp["spread"] * math.sqrt(k / max(1, sp["count"] - 0.5)) if k else 0.0
@@ -268,6 +301,12 @@ def layout(pieces, specs):
             part = pool[k % len(pool)]
             size = sp["scale"] * (1.0 if k == 0 else 0.7 + 0.35 * rng.random()) * (1.0 if sp["kind"] != "glow" else 0.8 + 0.4 * rng.random())
             yaw = rng.uniform(0, 360) + sp.get("turn", 0.0)
+            if sp["kind"] == "horn":            # one chosen horn, `length` long, its curl turned to `yaw`, grown along the wall's normal plus `tip`
+                part = sources["horn"][sp.get("horn", 1)]
+                size = sp["length"] / part["height"]
+                yaw = sp.get("yaw", 0.0)
+                if sp.get("tip"):
+                    nrm = unit(tuple(nrm[i] + sp["tip"][i] for i in range(3)))
             if sp.get("leans"):                 # each part's lean aimed at a world direction (degrees: 90 toward the chest, -90 toward the back)
                 target = math.radians(sp["leans"][k % len(sp["leans"])])
                 dirn = (math.cos(target), math.sin(target), 0.0)
@@ -322,4 +361,17 @@ SPECS = [
      "count": 1, "spread": 0.0, "scale": 0.95, "seed": 37, "sink": 0.8, "flat": 0.6},
     {"name": "flower torso", "piece": "body", "bone": "Chest", "kind": "flower", "at": (12.0, 11.0, 110.0), "out": (0.8, 0.6, 0.0),
      "count": 1, "spread": 0.0, "scale": 0.8, "seed": 41, "sink": 0.8, "flat": 0.6},
+    # Horn ridge and spurs, a flower at the hip, knee horns (2026-12-15, owner's list)
+    *[{"name": "ridge %d" % k, "piece": "helmet", "bone": "HEAD", "kind": "horn", "at": (0.0, y, 152.0), "out": (0.0, 0.0, 1.0), "tip": (0.0, -0.25, 0.0),
+       "horn": 2 if k in (0, 4) else 1, "length": ln, "yaw": 0.0, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 50 + k, "sink": 1.5}
+      for k, (y, ln) in enumerate(((-12.0, 6.0), (-7.0, 8.0), (-2.0, 10.0), (3.0, 8.0), (8.0, 6.0)))],
+    *[{"name": "spur %s%d" % (sd, k), "piece": pc, "bone": bn, "kind": "horn", "at": (sx * 40.0, -2.0, z), "out": (sx, 0.0, 0.0), "tip": (0.0, -0.15, -0.35),
+       "horn": 0, "length": ln, "yaw": 0.0, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 60 + k, "sink": 1.5}
+      for sd, pc, bn, sx in (("L", "larm", "LArm_ForeArm1", -1.0), ("R", "rarm", "RArm_ForeArm1", 1.0))
+      for k, (z, ln) in enumerate(((98.0, 8.0), (91.0, 10.0), (84.0, 8.0)))],
+    *[{"name": "knee " + sd, "piece": pc, "bone": bn, "kind": "horn", "at": (sx * 14.0, 12.0, 58.0), "out": (0.0, 1.0, 0.15), "tip": (sx * 0.1, 0.0, 0.35),
+       "horn": 0, "length": 11.0, "yaw": 0.0, "count": 1, "spread": 0.0, "scale": 1.0, "seed": 70, "sink": 1.5}
+      for sd, pc, bn, sx in (("L", "lleg", "LLeg_Calf", -1.0), ("R", "rleg", "RLeg_Calf", 1.0))],
+    {"name": "flower hip", "piece": "body", "bone": "Pelvis", "kind": "flower", "at": (10.0, 12.0, 89.0), "out": (0.5, 0.85, -0.1),
+     "count": 1, "spread": 0.0, "scale": 0.8, "seed": 43, "sink": 0.8, "flat": 0.6},
 ]

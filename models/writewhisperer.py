@@ -127,7 +127,8 @@ def main():
     pieces = {n: place["posed"](pa + "mods/pa_x1_%s.nif" % n, bones) for n in names_}
     frame = place["posed"](pa + "frame.nif", bones)
     cli = mv["parser"]().parse_args(["--seed", str(args.seed), "--head-vines"] if args.piece == "helmet" or args.tails else ["--seed", str(args.seed)])
-    drape = mv["layout"](cli, pieces, frame) if args.piece not in ("lleg", "rleg") else mv["Tagged"]()
+    # the head vines stay parked (2026-12-15): the helmet gets only its horns and ridge from plants.py, unless --hood
+    drape = mv["layout"](cli, pieces, frame) if args.piece not in ("lleg", "rleg") and (args.piece != "helmet" or args.hood) else mv["Tagged"]()
 
     # strands of this piece: bone -> source (path, shape) -> [(verts, tris, ids, centre)]
     mine = {}

@@ -12,12 +12,8 @@ DEST="$MO2/mods/PAX Whisperer Test"
 rm -rf "$MOD"
 mkdir -p "$MOD/Meshes/PAX/Whisperer"
 W="$MOD/Meshes/PAX/Whisperer"
-# The head is parked (2026-12-15): the helmet is the plain X-01 one. HEAD=1 builds the head vines (models/writewhisperer.py --piece helmet).
+# The head vines are parked (2026-12-15): the helmet is the X-01 one with only the horn ridge from models/plants.py.
 for pair in body:Torso larm:LeftArm rarm:RightArm helmet:Helmet lleg:LeftLeg rleg:RightLeg; do
-	if [ "${pair%%:*}" = helmet ] && [ -z "${HEAD:-}" ]; then
-		cp "$MESHES/meshes/actors/powerarmor/characterassets/mods/pa_x1_helmet.nif" "$W/Helmet.nif"
-		continue
-	fi
 	python3 -I "$REPO/models/writewhisperer.py" "$MESHES" "$W/${pair##*:}.nif" --piece "${pair%%:*}"
 done
 XA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
