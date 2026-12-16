@@ -37,10 +37,13 @@ fi
 # The plants' glow: brighter copies of their materials (GLOW is the emittance multiple, default 3; 1 is vanilla). Needs the extracted
 # materials in work/whisperer/plants/materials (see docs/whisperer/notes.md).
 python3 -I "$REPO/models/writeglow.py" "$REPO/work/whisperer/plants" "$MOD" "${GLOW:-3}"
-# The left arm's block pulse script (papyrus/PAX/WhispererPulse.psc; compile first: build/compile.sh PAX:WhispererPulse).
-PEX="$HOME/Games/papyrus/out/PAX/WhispererPulse.pex"
-[ -f "$PEX" ] || { echo "compile PAX:WhispererPulse first" >&2; exit 1; }
-mkdir -p "$MOD/Scripts/PAX" && cp "$PEX" "$MOD/Scripts/PAX/"
+# The arms' scripts: the left arm's block pulse and the right arm's reach (compile first: build/compile.sh PAX:WhispererPulse PAX:WhispererReach).
+mkdir -p "$MOD/Scripts/PAX"
+for name in WhispererPulse WhispererReach; do
+	PEX="$HOME/Games/papyrus/out/PAX/$name.pex"
+	[ -f "$PEX" ] || { echo "compile PAX:$name first" >&2; exit 1; }
+	cp "$PEX" "$MOD/Scripts/PAX/"
+done
 python3 -I "$REPO/build/test/build_whisperer.py" "$MOD/PAXWhispererTest.esp"
 [ "${1:-}" = "--build-only" ] && { echo "built $MOD"; exit 0; }
 HOST=()
@@ -50,7 +53,7 @@ if "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /dev/null; then
 	exit 1
 fi
 mkdir -p "$DEST"
-rm -rf "$DEST/Meshes/PAX/Whisperer" "$DEST/Textures/PAX/Whisperer" "$DEST/Materials/PAX/Whisperer" "$DEST/Scripts/PAX/WhispererPulse.pex"      # our own files only: a piece dropped from the build must not linger in the installed mod
+rm -rf "$DEST/Meshes/PAX/Whisperer" "$DEST/Textures/PAX/Whisperer" "$DEST/Materials/PAX/Whisperer" "$DEST/Scripts/PAX/WhispererPulse.pex" "$DEST/Scripts/PAX/WhispererReach.pex"      # our own files only: a piece dropped from the build must not linger in the installed mod
 cp -r "$MOD/." "$DEST/"
 diff -r -x meta.ini "$MOD" "$DEST"
 echo "installed $DEST"

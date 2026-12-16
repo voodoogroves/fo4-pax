@@ -63,7 +63,9 @@ def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
-    if SCRIPT_AURA and own != LARM:
+    if own == RARM:
+        body.append(u32("EITM", REACH_ENCH))             # the right arm's reach script (papyrus/PAX/WhispererReach.psc)
+    elif SCRIPT_AURA and own != LARM:
         pass                                             # the left arm's script plays the aura (papyrus/PAX/WhispererPulse.psc)
     elif own == LARM:
         body.append(u32("EITM", PULSE_ENCH))             # the aura and the block pulse in one enchantment (an armor has one EITM)
@@ -138,6 +140,7 @@ def aura(letter):
 SPELL_A = 0x0100082E
 SCRIPT_AURA = True      # False: the old constant aura on every piece (an enchantment effect; it ends after its 900 s)
 LARM, PULSE_EFFECT, PULSE_ENCH = 0x01000814, 0x01000838, 0x01000839
+RARM, REACH_EFFECT, REACH_ENCH = 0x01000817, 0x0100083A, 0x0100083B
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716      # PA_MedicPumpEffect, EnchPA_MedicPump: a constant effect that can carry a script
 
 
@@ -157,6 +160,19 @@ def pulse():
     return effect, worn
 
 
+def reach():
+    """The right arm's reach: the same kind of record pair as the pulse (a copy of the Medic Pump effect running PAX:WhispererReach, a constant enchantment holding it)."""
+    medic = dict(vanilla("MGEF", MEDIC_EFFECT))
+    ench = dict(vanilla("ENCH", MEDIC_ENCH))
+    effect = record("MGEF", REACH_EFFECT, b"".join([
+        text("EDID", "PAXWhispReachEffect"), attached_script("PAX:WhispererReach"), text("FULL", "Whisperer's Reach"),
+        sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    worn = record("ENCH", REACH_ENCH, b"".join([
+        text("EDID", "PAXWhispReachEnch"), sub("OBND", bytes(12)), text("FULL", "Whisperer's Reach"),
+        sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", REACH_EFFECT), sub("EFIT", ench["EFIT"])]))
+    return effect, worn
+
+
 def ability():
     """The A shader as an ability, to test whether the effect lasts: a copy of the legendary radioactive spell with only
     the shader effect (duration 900 as vanilla). Add it from the console: player.addspell <id>."""
@@ -170,8 +186,9 @@ def build():
     made = [piece(*p) for p in PIECES]
     auras = [aura(letter) for letter in LIVE]
     pulse_effect, pulse_ench = pulse()
+    reach_effect, reach_ench = reach()
     groups = [("OMOD", [m[0] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-              ("EFSH", [a[0] for a in auras]), ("MGEF", [a[1] for a in auras] + [pulse_effect]), ("ENCH", [a[2] for a in auras] + [pulse_ench])]
+              ("EFSH", [a[0] for a in auras]), ("MGEF", [a[1] for a in auras] + [pulse_effect, reach_effect]), ("ENCH", [a[2] for a in auras] + [pulse_ench, reach_ench])]
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, 34, 0x838)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), flags=0x200)
