@@ -64,6 +64,7 @@ def fire(meshes, out):
 PURPLE = (0.667, 0.333, 1.0)  # #aa55ff: the aura colour; every colour keeps its own brightness (its largest channel)
 
 
+DEATH = PURPLE                 # the roar's death cloud: the aura's purple (grey and near-black came out invisible: the shader adds light)
 MOTES = 0.75                    # how many times the vanilla number of motes
 
 
@@ -80,16 +81,19 @@ def recolour(nif, d):
                 struct.pack_into("<3f", d, at + colour, *tint(struct.unpack_from("<3f", d, at + colour)))
 
 
-def radiation(meshes, out, cloud):
+def radiation(meshes, out, cloud, colour=PURPLE, motes=MOTES):
     """The vanilla legendary radiation particles (LegendaryRadiationFXSP.nif) in purple; cloud=False also switches off the cloud."""
     nif = Nif(str(Path(meshes) / "meshes/effects/shaderparticles/legendaryradiationfxsp.nif"))
     d = bytearray(nif.d)
-    recolour(nif, d)
+    for kind, at, size in nif.blocks:
+        if kind == "BSPSysSimpleColorModifier":
+            for off in (37, 53, 69):
+                struct.pack_into("<3f", d, at + off, *tint(struct.unpack_from("<3f", d, at + off), colour))
     # more motes: the first system's birth rate (the first NiFloatInterpolator, 45 a second in the vanilla file) and its particle limit (the first NiPSysData, 57)
     rate = next(at for kind, at, size in nif.blocks if kind == "NiFloatInterpolator")
-    struct.pack_into("<f", d, rate, struct.unpack_from("<f", d, rate)[0] * MOTES)
+    struct.pack_into("<f", d, rate, struct.unpack_from("<f", d, rate)[0] * motes)
     limit = next(at for kind, at, size in nif.blocks if kind == "NiPSysData") + 4
-    struct.pack_into("<H", d, limit, round(struct.unpack_from("<H", d, limit)[0] * MOTES))
+    struct.pack_into("<H", d, limit, round(struct.unpack_from("<H", d, limit)[0] * motes))
     if not cloud:
         emitters = [at for kind, at, size in nif.blocks if kind == "NiPSysMeshEmitter"]
         assert len(emitters) == 2
@@ -113,6 +117,8 @@ def motes(meshes, out):
 
 
 def main(meshes, out, variant="A"):
+    if variant == "K":                 # K: the death cloud on a kill's corpse: dark grey, the aura's purple, more motes
+        return radiation(meshes, out, cloud=True, colour=DEATH, motes=2.0)
     if variant in ("G", "H"):          # G: purple radiation, motes and cloud (torso); H: motes only (the other pieces)
         return radiation(meshes, out, cloud=variant == "G")
     if variant == "F":

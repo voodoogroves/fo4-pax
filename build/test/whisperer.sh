@@ -26,7 +26,7 @@ python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_rarm_1st.nif" "$W/RightAr
 [ -f "$XA/pa_x1_body_1st.nif" ] && python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_body_1st.nif" "$W/Torso_1st.nif"
 AURA="$OUT/aura"
 [ -f "$AURA/meshes/effects/shaderparticles/legendaryradiationfxsp.nif" ] || (mkdir -p "$AURA" && cd "$AURA" && baunpack "$HOME/.local/share/Steam/steamapps/common/Fallout 4/Data/Fallout4 - Meshes.ba2" -- legendaryradiationfxsp.nif > /dev/null)
-for v in G H; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$W/AuraParticles$v.nif" $v; done
+for v in G H K; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$W/AuraParticles$v.nif" $v; done
 # The aura is the vanilla green radiation shader (no files of ours). The smoke and fire tests (models/writeaura.py, variants A to F in
 # build_whisperer.py, see docs/whisperer/notes.md) are not built: set AURA_LAB=1 and LIVE there to bring them back.
 if [ -n "${AURA_LAB:-}" ]; then
@@ -37,9 +37,9 @@ fi
 # The plants' glow: brighter copies of their materials (GLOW is the emittance multiple, default 3; 1 is vanilla). Needs the extracted
 # materials in work/whisperer/plants/materials (see docs/whisperer/notes.md).
 python3 -I "$REPO/models/writeglow.py" "$REPO/work/whisperer/plants" "$MOD" "${GLOW:-3}"
-# The arms' scripts: the left arm's block pulse and the right arm's reach (compile first: build/compile.sh PAX:WhispererPulse PAX:WhispererReach).
+# The arms' scripts: the left arm's block pulse and the right arm's reach (compile first: build/compile.sh PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar).
 mkdir -p "$MOD/Scripts/PAX"
-for name in WhispererPulse WhispererReach; do
+for name in WhispererPulse WhispererReach WhispererRoar; do
 	PEX="$HOME/Games/papyrus/out/PAX/$name.pex"
 	[ -f "$PEX" ] || { echo "compile PAX:$name first" >&2; exit 1; }
 	cp "$PEX" "$MOD/Scripts/PAX/"
