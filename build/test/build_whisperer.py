@@ -87,6 +87,28 @@ WEARS = {piece[3]: ("G" if piece[3] == 0x01000811 else "H") for piece in PIECES}
 LIVE = ("G", "H")
 
 
+DEATH_SHADER = 0x01000845
+
+
+def death_shader():
+    """The roar's cloud on a kill's corpse: the radiation shader in the aura's purple (our particle file AuraParticlesK.nif, models/writeaura.py variant K)."""
+    body = []
+    for tag, data in vanilla("EFSH", 0x0022579E):
+        if tag == "EDID":
+            data = b"PAXWhispDeathShader\0"
+        elif tag == "MODL":
+            data = b"PAX\\Whisperer\\AuraParticlesK.nif\0"
+        elif tag == "DNAM":
+            d = bytearray(data)
+            d[52:55] = bytes((0xAA, 0x55, 0xFF))
+            for off in (12, 112, 116):
+                top = max(d[off:off + 3])
+                d[off:off + 3] = bytes(round(top * c) for c in (0.667, 0.333, 1.0))
+            data = bytes(d)
+        body.append(sub(tag, data))
+    return record("EFSH", DEATH_SHADER, b"".join(body))
+
+
 def aura(letter):
     """A near-black wisp: a copy of the legendary poison shader recoloured and pointed at the particle file for this variant
     (models/writeaura.py), a copy of the legendary radioactive effect that plays it, and a constant-effect armor enchantment.
@@ -201,6 +223,31 @@ def shared_ench(piece_id, sleek):
         sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), shared(sleek)]))
 
 
+EP_ENCH, SLOW_ENCH = 0x00084279, 0x001F2D3E      # vanilla: EnchPA_EmergencyProtocols (speed +25 and half damage under 20% health), and the legendary "time slows under 20% health"
+
+
+def vanilla_effects(ench_id):
+    """The (EFID, EFIT, [CTDA, ...]) groups of a vanilla enchantment, bytes as they are: we reuse its effects with their conditions."""
+    groups = []
+    for tag, d in vanilla("ENCH", ench_id):
+        if tag == "EFID":
+            groups.append([d, None, []])
+        elif tag == "EFIT":
+            groups[-1][1] = d
+        elif tag == "CTDA":
+            groups[-1][2].append(d)
+    return groups
+
+
+def torso_ench():
+    """The torso's enchantment: the shared quiet set, then Emergency Protocols' two effects and the legendary slow time effect, as vanilla has them (passive, under 20% health)."""
+    extra = b"".join(u32("EFID", struct.unpack("<I", i)[0]) + sub("EFIT", t) + b"".join(sub("CTDA", c) for c in cs)
+                     for e in (EP_ENCH, SLOW_ENCH) for i, t, cs in vanilla_effects(e))
+    return record("ENCH", SHARED_ENCH[TORSO], b"".join([
+        text("EDID", "PAXWhispQuiet%X" % TORSO), sub("OBND", bytes(12)), text("FULL", "Whisperer's Last Breath"),
+        sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), shared(False), extra]))
+
+
 def pulse():
     """The left arm's block pulse: a copy of the Medic Pump effect running PAX:WhispererPulse, and the arm's enchantment holding it beside the aura."""
     medic = dict(vanilla("MGEF", MEDIC_EFFECT))
@@ -280,8 +327,8 @@ def build():
     reach_effect, reach_ench = reach()
     roar_expl, roar_fear, roar_effect, roar_ench = roar()
     groups = [("OMOD", [m[0] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-              ("EFSH", [a[0] for a in auras]), ("MGEF", [a[1] for a in auras] + [pulse_effect, reach_effect, roar_effect] + stat_effects()),
-              ("ENCH", [a[2] for a in auras] + [pulse_ench, reach_ench, roar_fear, roar_ench] + [shared_ench(TORSO, False), shared_ench(LLEG, True), shared_ench(RLEG, True)]), ("EXPL", [roar_expl])]
+              ("EFSH", [a[0] for a in auras] + [death_shader()]), ("MGEF", [a[1] for a in auras] + [pulse_effect, reach_effect, roar_effect] + stat_effects()),
+              ("ENCH", [a[2] for a in auras] + [pulse_ench, reach_ench, roar_fear, roar_ench] + [torso_ench(), shared_ench(LLEG, True), shared_ench(RLEG, True)]), ("EXPL", [roar_expl])]
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, 34, 0x838)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), flags=0x200)

@@ -2,6 +2,12 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-17: Dark Whisperer redesigned as a quiet set, torso and roar built
+
+Moved out of the handoff, as it stood:
+
+- **Dark Whisperer (Bone / Horror / Glowing, X-01 chassis; in-game test build, branch `feature/whisperer-reach`, merged to `main` 2026-12-16):** test mod `PAX Whisperer Test` (`build/test/whisperer.sh`, close the game first; compile the scripts first: `build/compile.sh PAX:WhispererPulse PAX:WhispererReach`). **Visuals done and played** (drapes, horns, plants and their glow, purple radiation aura, bone weights; notes in [`whisperer/notes.md`](whisperer/notes.md)). **Locked and painted:** Lining B, no mod keywords, fixed very dark green. **Function so far:** left arm, block fires the Frenzy pulse and the arm plays the aura (spike 1, played, `PAX:WhispererPulse`); right arm, `PAX:WhispererReach` adds 10 to the vanilla pacify chance global while worn, restoring the old value on unequip (spike 2, played 2026-12-16: 40 to 50 and back; range dropped; a perk cannot add to the roll; breaks with Pacify Overhaul, fine with Perfect Pacify). Test messages and the `Heal` console helper in the reach script come out before release. Ids `0x01000810` to `0x0100083B`. **Next (the torso session):** the torso's Stealth Boy Misc mod (vanilla `PA_X01_Torso_Misc_StealthBoy` `0x00183567`), then the Stealth Boy duration entry (a hidden perk copying Cloak & Dagger's duration entry only, `0x0008530E`, entry `0x1e`, bigger than 1.4), then the Sleek and Muffled leg mods, the helmet decision, and folding into main PAX with recipes (see "Function plan" in the notes). Unverified: the aura after fast travel, and whether its 900 s ever runs out in long play.
+
 ## 2026-12-16 (later): Dark Whisperer spike 2 done, handoff for the torso session
 
 Moved out of the handoff, as it stood before spike 2 was finished:
