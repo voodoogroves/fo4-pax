@@ -37,9 +37,9 @@ fi
 # The plants' glow: brighter copies of their materials (GLOW is the emittance multiple, default 3; 1 is vanilla). Needs the extracted
 # materials in work/whisperer/plants/materials (see docs/whisperer/notes.md).
 python3 -I "$REPO/models/writeglow.py" "$REPO/work/whisperer/plants" "$MOD" "${GLOW:-3}"
-# The arms' scripts: the left arm's block pulse and the right arm's reach (compile first: build/compile.sh PAX:WhispererPulse PAX:WhispererReach).
+# The arms' scripts: the left arm's block pulse and the right arm's reach (compile first: build/compile.sh PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar).
 mkdir -p "$MOD/Scripts/PAX"
-for name in WhispererPulse WhispererReach; do
+for name in WhispererPulse WhispererReach WhispererRoar; do
 	PEX="$HOME/Games/papyrus/out/PAX/$name.pex"
 	[ -f "$PEX" ] || { echo "compile PAX:$name first" >&2; exit 1; }
 	cp "$PEX" "$MOD/Scripts/PAX/"
