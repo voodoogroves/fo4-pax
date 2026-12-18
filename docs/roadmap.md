@@ -16,7 +16,7 @@ Start a session by naming one part. Details are in the sections below and the ar
 1. **Built and played sets (done):** Scrappy Raider (Raider), Super T45 (T-45), **Cherry Bomb (T-51; the Atom Cats / hot rod set, moved off the T-60 because the T-51's shoulders and look suit it better)** and **Pack Pouncer (X-01; Nuka-World Pack)**.
 2. **Two themed sets still to build:**
    - **Railroad Engineer / Sapper** (the old T-51 tool-rig idea): strapped tools like the Operator legs, swan-neck crane or Mr. Handy arms, the Railroad paint. First step: pick the chassis (see "To settle"), then render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`) for a blade and a pincer. The tool bonus waits for spike 1.
-   - **Two T-60 sentry suits** (owner, 2026-12-15; ideas only, nothing built): **Wasteland Sentry** (defense-first, sentry bot armor layered on the T-60, a sewer cover shield) and **Star Sentry / Vault Sentry / Cavalier** (the same idea from the Nuka-World sentry). See "T-60 sentry suits" in section A.
+   - **Two T-60 sentry suits** (owner, 2026-12-15; ideas only, nothing built): **Sentry** (defense-first, sentry bot armor layered on the T-60, a sewer cover shield) and **Star Sentry / Vault Sentry / Cavalier** (the same idea from the Nuka-World sentry). See "T-60 sentry suits" in section A.
    - **Bone / Horror / Glowing** (the old X-01 horror theme: bone, glowing cracks, vines, Children of Atom; chassis: the X-01 again, pivoted back from the T-60 on 2026-12-15; the test build `Dark Whisperer` is in progress, see the handoff): first step: one Far Harbor whale tusk fitted to a shoulder with a bone material, then one glowing crack (spike 4).
 3. **Holotapes and the master tape, to learn the recipes:** the master PAX tape (design in `lore/notes.md`), the discovery mechanism (proven in a test mod) and one tape per set. The training menu tape from 12-03 has no recorded result: ask whether it was played.
 4. **The training concept:** the advanced training and its helmet (Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2; design in `perks/notes.md`; the wear method is untested; the helmet model is done and not in PAX).
@@ -119,15 +119,15 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 
 ### T-60 sentry suits (owner, 2026-12-15; two ideas, nothing built, nothing checked in the game files)
 Two defense-first sets on the T-60, a pair of the same idea from two sentry sources. The horror set left the T-60 on 2026-12-15 (it is on the X-01), so the T-60 carries these two; a second set on a shared chassis is fine (owner, 2026-12-10).
-- **Wasteland Sentry** (name: "or something similar"):
+- **Sentry** (name: "or something similar"):
   - Direction: prioritize **defense** by layering **sentry bot armor** onto the T-60, so the suit reads as a walking sentry bot.
   - Shield: maybe a **sewer cover** as a shield. The Super T45 already has a shield (block perk, `sets/notes.md`), so start from how it was built.
   - Open: which sentry bot parts (plates, shoulders, the launcher housings Cherry Bomb already borrowed); the defense numbers (check `fo4-survival-dr-er-benchmarks`; Hydraulic Hands is the baseline); the sewer cover model (name and path unchecked).
 - **Star Sentry / Vault Sentry / Cavalier** (name not final; three candidates):
   - Direction: the same concept, but based on the **Nuka-World sentry** instead of the Wasteland one. Which Nuka-World model and records is not yet identified.
-  - Open: what separates it from the Wasteland Sentry beyond the look (a different bonus, or a different feel: shiny and park-themed against scrap), and its shield, if any.
+  - Open: what separates it from the Sentry beyond the look (a different bonus, or a different feel: shiny and park-themed against scrap), and its shield, if any.
 - **Name ideas (2026-12-15, chat; owner undecided, look again later).** Story: Paxton, the creator, came up with the first suit after looking at the Brotherhood knights; the second is her Nuka-World upgrade. Avoid Brotherhood words (Knight, Paladin, Sentinel, Squire, Star Paladin).
-  - Pairs (Wasteland, then Nuka-World): **Bulwark / Star Bulwark**; **Man-at-Arms / Cavalier**; **Wasteland Warden / Park Warden or Vault Warden**; **Paxton's Sentry / Paxton's Sentry Deluxe** (plus the owner's own: Wasteland Sentry; Star Sentry, Vault Sentry or Cavalier).
+  - Pairs (Wasteland, then Nuka-World): **Bulwark / Star Bulwark**; **Man-at-Arms / Cavalier**; **Wasteland Warden / Park Warden or Vault Warden**; **Paxton's Sentry / Paxton's Sentry Deluxe** (plus the owner's own: Sentry; Star Sentry, Vault Sentry or Cavalier).
   - Leaning (assistant, not a decision): Bulwark then Cavalier, or Man-at-Arms then Cavalier. Cavalier reads as the upgrade; Bulwark names the defense idea.
   - A joke fit for tape and item text: the first suit is Paxton's imitation of the Brotherhood.
 - Needs: Nuka-World for the second; the first is base game unless a DLC part is used.
