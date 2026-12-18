@@ -102,6 +102,7 @@ def moved(path, scale, yaw, pitch, roll, at, mirror=False, colour=SENTRY_COLOUR,
         x, z = x * cr + z * sr, -x * sr + z * cr                # then roll about Y
         return (at[0] + x * scale, at[1] + y * scale, at[2] + z * scale)
 
+    moved.last_move = move                                      # the placement as a function, for the model writers
     out = []
     for s in shapes:
         tris = [(t[0], t[2], t[1]) for t in s["tris"]] if mirror else s["tris"]
