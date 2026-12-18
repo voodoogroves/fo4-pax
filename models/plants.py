@@ -395,4 +395,16 @@ SPECS = [
       for k, (at, ln) in enumerate((((sx * 32.15, -7.7, 101.1), 8.0), ((sx * 34.3, -4.2, 93.9), 10.0), ((sx * 36.5, -0.7, 86.7), 8.0)))],
     {"name": "flower hip", "piece": "body", "bone": "Pelvis", "kind": "flower", "at": (-8.5, 12.0, 89.0), "out": (-0.5, 0.85, -0.1),
      "count": 1, "spread": 0.0, "scale": 0.8, "seed": 43, "sink": 0.8, "flat": 0.6},
+    # More Fever Blossoms and short glowing fungus (2026-12-17, owner's list): right arm above the elbow, back left above the valve, back of the
+    # left thigh; a glow cluster on the right pauldron and one at the top of the right foot.
+    {"name": "flower rarm", "piece": "rarm", "bone": "RArm_UpperArm", "kind": "flower", "at": (34.0, -9.0, 120.0), "out": (1.0, 0.0, 0.0),
+     "count": 1, "spread": 0.0, "scale": 0.9, "seed": 71, "sink": 0.8, "flat": 0.6},
+    {"name": "flower back", "piece": "body", "bone": "Tank_Armor", "kind": "flower", "at": (-9.0, -32.0, 119.0), "out": (0.0, -1.0, 0.0),
+     "count": 1, "spread": 0.0, "scale": 0.8, "seed": 73, "sink": 0.8, "flat": 0.6},
+    {"name": "flower thigh", "piece": "lleg", "bone": "LLeg_Thigh", "kind": "flower", "at": (-10.0, -14.0, 69.0), "out": (0.0, -1.0, 0.0),
+     "count": 1, "spread": 0.0, "scale": 0.8, "seed": 75, "sink": 0.8, "flat": 0.6},
+    {"name": "glow pauldron", "piece": "rarm", "bone": "R_Pauldron", "kind": "glow", "at": (21.0, -8.0, 141.0), "out": (0.25, 0.0, 1.0),
+     "count": 3, "spread": 1.6, "scale": 0.6, "seed": 77, "sink": 0.5, "turn": 40.0, "leans": [-90.0, 90.0, 90.0]},
+    {"name": "glow foot", "piece": "rleg", "bone": "RLeg_Calf_Armor1", "kind": "glow", "at": (19.0, 6.0, 22.0), "out": (0.0, 0.5, 0.85),
+     "count": 3, "spread": 1.6, "scale": 0.6, "seed": 79, "sink": 0.5, "turn": 10.0, "leans": [-90.0, 90.0, 90.0]},
 ]

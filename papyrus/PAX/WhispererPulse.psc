@@ -26,7 +26,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Debug.Notification("PAX pulse: the Nuka-World explosion is missing")
 		Return
 	EndIf
-	aura = Game.GetFormFromFile(0x00000832, "PAXWhispererTest.esp") as EffectShader      ; the torso look: motes and cloud
+	aura = Game.GetFormFromFile(0x0000097B, "PAX.esp") as EffectShader      ; the torso look: motes and cloud
 	active = true
 	lastPulse = -100.0
 	PlayAura()

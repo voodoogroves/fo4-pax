@@ -114,6 +114,8 @@ def main():
     ap.add_argument("--piece", choices=sorted(PIECES), required=True)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--no-plants", action="store_true", help="leave out the plants (models/plants.py)")
+    ap.add_argument("--no-limbs", action="store_true", help="leave out the forearm and calf growth (models/mockup_limbs.py)")
+    ap.add_argument("--no-curtain", action="store_true", help="leave out the collar curtain (models/mockup_curtain.py) and keep the older shoulder drapes")
     ap.add_argument("--tails", action="store_true", help="body only: the hood tails over the back (parked with the head)")
     ap.add_argument("--hood", action="store_true", help="helmet only: the green hood shell (set aside 2026-12-15: it did not read as cloth)")
     args = ap.parse_args()
@@ -139,9 +141,67 @@ def main():
     for (_, (shape, tris)), label in zip(drape, drape.labels):
         if label not in groups or id(tris) not in REGISTRY:
             continue
+        if label in ("L", "R") and not args.no_curtain:      # the curtain replaces the shoulder drapes under the pauldron rim
+            continue
         bone, centre = groups[label]
         _, path, name, ids = REGISTRY[id(tris)]
         mine.setdefault((bone, path, name), []).append((shape["verts"], tris, ids, centre))
+
+    # the collar curtain (2026-12-17): strands from the collar crest over the pauldrons and the back. The back sector rides the back
+    # plate (Tank_Armor, on the body), the sides ride each pauldron (on the arm pieces)
+    if not args.no_curtain and args.piece in ("body", "larm", "rarm"):
+        cur = runpy.run_path(os.path.join(HERE, "mockup_curtain.py"))
+        got, _, stats = cur["generate"](pieces, recording_strands)
+        print("curtain: %d strands, %d parted around horns and plants" % (stats["kept"], stats["dropped"]))
+        for _, (shape, tris), th in got:
+            if abs(((th - 270.0 + 180.0) % 360.0) - 180.0) < 50.0:
+                where, bone = "body", "Tank_Armor"
+            elif 55.0 < th <= 100.0:                         # down the right front of the chest
+                where, bone = "body", "Chest"
+            elif 90.0 < th < 270.0:
+                where, bone = "larm", "L_Pauldron"
+            else:
+                where, bone = "rarm", "R_Pauldron"
+            if where != args.piece:
+                continue
+            _, path, name, ids = REGISTRY[id(tris)]
+            mine.setdefault((bone, path, name), []).append((shape["verts"], tris, ids, (0.0, -6.5, 115.0)))
+
+    # forearm and calf growth (2026-12-17): a short fringe, one thorned vine and small leaf tufts, all on the limb's own bone
+    limb_keys = {"larm": "arm", "rarm": "rarm", "lleg": "leg", "rleg": "rleg"}
+    if not args.no_limbs and args.piece in limb_keys:
+        lm = runpy.run_path(os.path.join(HERE, "mockup_limbs.py"))
+        spec = lm["LIMBS"][limb_keys[args.piece]]
+        calf = lm["BONE_FOR"][args.piece]
+        # above the knee (the calf bone sits at z 60) the armor is skinned to the thigh, so strands there ride the thigh bone
+        thigh = calf.replace("Calf", "Thigh")
+        zbone = lambda vs: thigh if "Calf" in calf and sum(v[2] for v in vs) / len(vs) > 62.0 else calf
+        got = lm["decorate"](spec, pieces[args.piece], recording_strands, args.seed + {"larm": 0, "rarm": 7, "lleg": 3, "rleg": 11}[args.piece])
+        limb = got["limb"]
+        axis = lambda z: limb.centre(z)
+        for _, (shape, tris) in got["fringe"]:
+            _, path, name, ids = REGISTRY[id(tris)]
+            cx, cy = axis(sum(v[2] for v in shape["verts"]) / len(shape["verts"]))
+            mine.setdefault((zbone(shape["verts"]), path, name), []).append((shape["verts"], tris, ids, (cx, cy)))
+        for _, (shape, tris) in got["tufts"]:
+            _, path, name, ids = REGISTRY[id(tris)]
+            mine.setdefault((zbone(shape["verts"]), path, name), []).append((shape["verts"], tris, ids, shape["face"]))
+        for _, (shape, tris) in got["sprouts"]:
+            _, path, name, ids = REGISTRY[id(tris)]
+            mine.setdefault((zbone(shape["verts"]), path, name), []).append((shape["verts"], tris, ids, shape["face"]))
+        # the vine borrows a vine strand's shader and a narrow band of its texture; its own uvs: u round the tube, v along it (reflected)
+        _, vpath, vname, vids = REGISTRY[id(got["vine_src"][1])]
+        vraw = shape_data(Nif(vpath), vname)["vertices"]
+        us = [half(vraw[i], 8) for i in vids]
+        vs = [half(vraw[i], 10) for i in vids]
+        u0, du, v0, dv = min(us) + 0.35 * (max(us) - min(us)), 0.3 * (max(us) - min(us)), min(vs), max(vs) - min(vs)
+        tri_wave = lambda t: abs(((t % 2.0) + 2.0) % 2.0 - 1.0)
+        for _, (shape, tris) in got["vine"]:
+            raws = [bytes(8) + struct.pack("<ee", u0 + du * q, v0 + dv * (0.1 + 0.8 * tri_wave(a / 14.0))) + bytes(12)
+                    for q, a in shape["uvp"]]
+            cx, cy = axis(sum(v[2] for v in shape["verts"]) / len(shape["verts"]))
+            mine.setdefault((zbone(shape["verts"]), vpath, vname), []).append((shape["verts"], tris, raws, (cx, cy)))
+        print("limb %s: %d vine runs, %d fringe strands, %d tuft leaves, %d sprout cards" % (args.piece, len(got["vine"]), len(got["fringe"]), len(got["tufts"]), len(got["sprouts"])))
 
     # the Brahmiluff horns on the pauldrons: each a solid skinned shape on its upper arm, from the horn model's own vertices
     horn_bone = {"larm": "L_Pauldron", "rarm": "R_Pauldron"}.get(args.piece)

@@ -16,12 +16,12 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	wearer = akTarget
-	roar = Game.GetFormFromFile(0x0000083C, "PAXWhispererTest.esp") as Explosion
+	roar = Game.GetFormFromFile(0x00000985, "PAX.esp") as Explosion
 	If !roar
 		Debug.Notification("PAX roar: the explosion is missing")
 		Return
 	EndIf
-	burst = Game.GetFormFromFile(0x00000845, "PAXWhispererTest.esp") as EffectShader      ; the death cloud: dark grey cloud and motes
+	burst = Game.GetFormFromFile(0x0000098E, "PAX.esp") as EffectShader      ; the death cloud: dark grey cloud and motes
 	lastRoar = -100.0
 	RegisterForRemoteEvent(wearer, "OnKill")
 EndEvent
@@ -43,6 +43,5 @@ Event Actor.OnKill(Actor akSender, Actor akVictim)
 		If burst
 			burst.Play(akVictim, BurstSeconds)
 		EndIf
-		Debug.Notification("PAX roar: fired")
 	EndIf
 EndEvent

@@ -567,8 +567,8 @@ def build():
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs + super_armors),
               ("COBJ", leg_recipes + backups() + super_recipes), ("PERK", [brick_perk, super_perk]),
               ("OMOD", leg_mods + super_mods), ("INNR", names)]
-    import cherrybomb, sapper                                   # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
-    for tag, records in cherrybomb.groups() + bearowl.groups() + sapper.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
+    import cherrybomb, sapper, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
+    for tag, records in cherrybomb.groups() + bearowl.groups() + sapper.groups() + whisperer.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
                                                                   ("MGEF", [r for r in bundles if r[:4] == b"MGEF"])]:
         found = next((g for g in groups if g[0] == tag), None)
         if found:
@@ -578,7 +578,7 @@ def build():
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups
     # The next free ID is above every record here. IDs are never reused: saves hold them.
     header = record("TES4", 0, b"".join([
-        sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
+        sub("HEDR", struct.pack("<fiI", 1.0, count, 0x990)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8)),
         text("MAST", "DLCNukaWorld.esm"), sub("DATA", bytes(8))]), flags=0x200)
     return header + b"".join(group(tag, records) for tag, records in groups)
