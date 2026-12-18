@@ -1,36 +1,72 @@
 #!/usr/bin/env python3
-"""Build PAXWhispererTest.esp, a throwaway look test of the Dark Whisperer: six X-01 pieces (torso, both arms, helmet, both legs)
-wearing models/writewhisperer.py's output, each a one-steel recipe on the chemistry station's Utility tab. Standard library.
+"""The Dark Whisperer (Bone / Horror / Glowing), six X-01 pieces: records for build_plugin.build() to merge, as build/bearowl.py.
 
-  python3 -I build/test/build_whisperer.py OUT.esp
-
-Each armor is a copy of the vanilla X-01 piece; its default combination swaps the vanilla model mod for our own mod
-(vanilla OMOD data, our model path) and Lining A for Lining B; the mod keywords are stripped (no mod slots). Paint is fixed by the models. Game-derived output: keep it out of git.
-"""
+Each armor is a copy of the vanilla X-01 piece; its default combination swaps the vanilla model mod for our own mod (vanilla OMOD data,
+our model path) and Lining A for Lining C; the mod keywords are stripped (no mod slots). Recipes (PAX tab) use up the matching X-01 piece.
+Names and descriptions come from docs/whisperer/text.md. Ids 0x02000959-0x0200098F. Standard library; game-derived output: keep it out of git."""
 import struct
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build_plugin import CHEMLAB, RECIPE_UTILITY, STEEL, group, record, sub, text, u32  # noqa: E402
-from cherrybomb import includes, vanilla  # noqa: E402
-import esp  # noqa: E402
-from build_plugin import GAME, attached_script  # noqa: E402
+import esp
+from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, naming, record, sub, text, u32
+from cherrybomb import includes, mod_costs, vanilla
 
 # (vanilla armor, its model mod, own mod id, own armor id, own recipe id, edid, name, model)
-PIECES = ((0x00154AC8, 0x001681E9, 0x01000810, 0x01000811, 0x01000812, "PAXWhispTorso", "Whisperer X-01 Torso (test)", r"PAX\Whisperer\Torso.nif"),
-          (0x00154AC3, 0x001681EB, 0x01000813, 0x01000814, 0x01000815, "PAXWhispLArm", "Whisperer X-01 Left Arm (test)", r"PAX\Whisperer\LeftArm.nif"),
-          (0x00154AC4, 0x001681ED, 0x01000816, 0x01000817, 0x01000818, "PAXWhispRArm", "Whisperer X-01 Right Arm (test)", r"PAX\Whisperer\RightArm.nif"),
-          (0x00154AC5, 0x001681EA, 0x01000819, 0x0100081A, 0x0100081B, "PAXWhispHelmet", "Whisperer X-01 Helmet (test)", r"PAX\Whisperer\Helmet.nif"),
-          (0x00154AC6, 0x001681EC, 0x0100081C, 0x0100081D, 0x0100081E, "PAXWhispLLeg", "Whisperer X-01 Left Leg (test)", r"PAX\Whisperer\LeftLeg.nif"),
-          (0x00154AC7, 0x001681EE, 0x0100081F, 0x01000820, 0x01000821, "PAXWhispRLeg", "Whisperer X-01 Right Leg (test)", r"PAX\Whisperer\RightLeg.nif"))
+def read_text():
+    """docs/whisperer/text.md: {section: {key: value}}, the owner's words for every name and description."""
+    out, here = {}, None
+    for line in (Path(__file__).resolve().parents[1] / "docs/whisperer/text.md").read_text().splitlines():
+        if line.startswith("## "):
+            here = out.setdefault(line[3:].strip(), {})
+        elif here is not None and ": " in line:
+            key, value = line.split(": ", 1)
+            here[key.strip()] = value.strip()
+    return out
 
 
-# The lock (as Pack Pouncer, build/bearowl.py): Lining B ("Mk. II") in place of Lining A, and every "ma_" keyword but X-01 and Material
+TEXT = read_text()
+PIECES = ((0x00154AC8, 0x001681E9, 0x02000959, 0x0200095A, 0x0200095B, "PAXWhispTorso", TEXT["torso"]["name"], r"PAX\Whisperer\Torso.nif"),
+          (0x00154AC3, 0x001681EB, 0x0200095C, 0x0200095D, 0x0200095E, "PAXWhispLArm", TEXT["left arm"]["name"], r"PAX\Whisperer\LeftArm.nif"),
+          (0x00154AC4, 0x001681ED, 0x0200095F, 0x02000960, 0x02000961, "PAXWhispRArm", TEXT["right arm"]["name"], r"PAX\Whisperer\RightArm.nif"),
+          (0x00154AC5, 0x001681EA, 0x02000962, 0x02000963, 0x02000964, "PAXWhispHelmet", TEXT["helmet"]["name"], r"PAX\Whisperer\Helmet.nif"),
+          (0x00154AC6, 0x001681EC, 0x02000965, 0x02000966, 0x02000967, "PAXWhispLLeg", TEXT["left leg"]["name"], r"PAX\Whisperer\LeftLeg.nif"),
+          (0x00154AC7, 0x001681EE, 0x02000968, 0x02000969, 0x0200096A, "PAXWhispRLeg", TEXT["right leg"]["name"], r"PAX\Whisperer\RightLeg.nif"))
+
+
+# The lock (as Pack Pouncer, build/bearowl.py): Lining C in place of Lining A (was B until 2026-12-17), and every "ma_" keyword but X-01 and Material
 # stripped, so the workbench offers no mod swap; the paint cannot change the look (the models name our own dark materials).
-LINING_B = {0x77DA8: 0x1834D4, 0x77DA5: 0x1834D0, 0x77DA7: 0x1834D1, 0x77DA6: 0x1834CF}      # torso, arm, leg, helmet: Lining A -> Lining B
+LINING_C = {0x77DA8: 0x1834E9, 0x77DA5: 0x1834D9, 0x77DA7: 0x1834DD, 0x77DA6: 0x1834D5}      # torso, arm, leg, helmet: Lining A -> Lining C (name kept; was B until 2026-12-17)
 KEEP_KEYWORDS = {0x18DFCA, 0x18DFCB}                                                          # ma_PA_X01, ma_PA_Material
+HEADLAMP_PURPLE = {0x16B6E5: 0x1EC0EE}                                                         # helmet: the default headlamp -> PA_X01_Helmet_Headlamp_Purple (the eye lights, fixed purple, 2026-12-17)
 MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if (esp.edid(r) or "").startswith("ma_") and f not in KEEP_KEYWORDS}
+
+
+# Recipes (owner, 2026-12-17; docs/whisperer/notes.md, "Crafting recipes"): the vanilla X-01 piece, Lining C, metal Shadowed, Muffled, Sleek on the legs,
+# and the Frenzy and Intimidate grenade ingredients split across the pieces. Nuka-World is the second master, so its fever blossom reads 01xxxxxx.
+# (dirty water was dropped from the right arm 2026-12-17: owner, it only exists in survival mode)
+FEVER, SPRINGS, ANTIFREEZE, DIRTY_WATER, ADHESIVE_, ALUMINUM_ = 0x0101CD24, 0x0001FABC, 0x00060E73, 0x000366BF, 0x0001FAA5, 0x0001FA91
+SHADOWED_MOD = {"torso": 0x184006, "arm": 0x18401F, "leg": 0x184016, "helmet": 0x2267E6}      # metal 2B (the helmet's: Metal_Helmet_Material_2B)
+MUFFLED_MOD, SLEEK_MOD = 0x18E569, 0x245BE5
+SHARE = {0x00154AC8: ("torso", {ADHESIVE_: 2, ALUMINUM_: 1, FEVER: 1}), 0x00154AC5: ("helmet", {ADHESIVE_: 1, SPRINGS: 1, FEVER: 2}),
+         0x00154AC3: ("arm", {ADHESIVE_: 1, ALUMINUM_: 1, FEVER: 1, ANTIFREEZE: 1}), 0x00154AC4: ("arm", {ADHESIVE_: 1, ALUMINUM_: 1, FEVER: 1}),
+         0x00154AC6: ("leg", {ADHESIVE_: 1, SPRINGS: 1, FEVER: 1}), 0x00154AC7: ("leg", {ALUMINUM_: 1, FEVER: 1})}
+LINING_OF = {"torso": 0x1834E9, "arm": 0x1834D9, "leg": 0x1834DD, "helmet": 0x1834D5}
+
+
+def recipe_parts(armor):
+    """(components, perk checks) for one piece: the X-01 piece used up, then every mod's vanilla cost and the grenade share."""
+    kind, share = SHARE[armor]
+    total, perks = mod_costs({LINING_OF[kind], SHADOWED_MOD[kind], MUFFLED_MOD} | ({SLEEK_MOD} if kind == "leg" else set()))
+    for item, n in share.items():
+        total[item] = total.get(item, 0) + n
+    want = {0x264D9, 0x1797EA if kind != "helmet" else 0x4B255}                    # Science 1; Armorer 4 (helmet: Armorer 2, from Muffled)
+    return [(armor, 1)] + sorted(total.items()), [perks[k] for k in perks if k in want]
+
+
+WORDS = TEXT["general"]["word"]
+NAMING = 0x0200098F                      # the naming rules: "X-01" and Lining C's "X-01 Mk. III" both read as the set's name
+DESCS = {0x00154AC8: TEXT["torso"]["description"], 0x00154AC5: TEXT["helmet"]["description"], 0x00154AC3: TEXT["left arm"]["description"],
+         0x00154AC4: TEXT["right arm"]["description"], 0x00154AC6: TEXT["left leg"]["description"], 0x00154AC7: TEXT["right leg"]["description"]}
 
 
 def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
@@ -38,20 +74,22 @@ def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
     omod = record("OMOD", own_mod, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
                                              text("MODL", model), sub("DATA", mod["DATA"])]))
     included = [own_mod if m == vmod else m for m in includes(armor, vmod)]
-    if not any(m in LINING_B for m in included):
+    if not any(m in LINING_C for m in included):
         raise SystemExit("FAIL: the default combination has no Lining A to replace")
-    included = [LINING_B.get(m, m) for m in included]
+    included = [HEADLAMP_PURPLE.get(LINING_C.get(m, m), LINING_C.get(m, m)) for m in included]
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
     for tag, data in vanilla("ARMO", armor):
         if tag == "DESC":
-            body.append(text("DESC", "Look test."))
+            body.append(text("DESC", DESCS[armor]))
         elif tag == "EDID":
             body.append(text("EDID", edid))
         elif tag == "FULL" and not named:
             named = True
             body.append(text("FULL", name))
+        elif tag == "INRD":
+            body.append(u32("INRD", NAMING))
         elif tag == "EITM":
             pass
         elif tag == "KSIZ":
@@ -76,18 +114,19 @@ def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
     elif own in WEARS:
         body.append(u32("EITM", AURAS[WEARS[own]] + 2))
     cobj = record("COBJ", recipe, b"".join([
-        text("EDID", edid + "Recipe"), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", ""),
-        u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), u32("INTV", 1)]))
+        text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in recipe_parts(armor)[0])),
+        text("DESC", "Uses up the matching X-01 piece."),
+        u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)] + [sub("CTDA", c) for c in recipe_parts(armor)[1]]))
     return omod, record("ARMO", own, b"".join(body)), cobj
 
 
 NEAR_BLACK = (10, 10, 12)
-AURAS = {"A": 0x01000822, "B": 0x01000825, "C": 0x01000828, "D": 0x0100082B, "F": 0x0100082F, "G": 0x01000832, "H": 0x01000835}      # first id of each (shader, effect, enchantment)
-WEARS = {piece[3]: ("G" if piece[3] == 0x01000811 else "H") for piece in PIECES}      # the vanilla green radiation shader on the torso (G: motes and cloud), a motes-only copy on the other pieces (H) (the smoke, fire and ability tests are kept below, unused: LIVE)
+AURAS = {"A": 0x0200096B, "B": 0x0200096E, "C": 0x02000971, "D": 0x02000974, "F": 0x02000978, "G": 0x0200097B, "H": 0x0200097E}      # first id of each (shader, effect, enchantment)
+WEARS = {piece[3]: ("G" if piece[3] == 0x0200095A else "H") for piece in PIECES}      # the vanilla green radiation shader on the torso (G: motes and cloud), a motes-only copy on the other pieces (H) (the smoke, fire and ability tests are kept below, unused: LIVE)
 LIVE = ("G", "H")
 
 
-DEATH_SHADER = 0x01000845
+DEATH_SHADER = 0x0200098E
 
 
 def death_shader():
@@ -163,24 +202,24 @@ def aura(letter):
     return (record("EFSH", first, b"".join(efsh)) if efsh else b""), record("MGEF", first + 1, b"".join(mgef)), record("ENCH", first + 2, ench)
 
 
-SPELL_A = 0x0100082E
+SPELL_A = 0x02000977
 SCRIPT_AURA = True      # False: the old constant aura on every piece (an enchantment effect; it ends after its 900 s)
-LARM, PULSE_EFFECT, PULSE_ENCH = 0x01000814, 0x01000838, 0x01000839
-RARM, REACH_EFFECT, REACH_ENCH = 0x01000817, 0x0100083A, 0x0100083B
-HELMET = 0x0100081A
-TORSO, LLEG, RLEG = 0x01000811, 0x0100081D, 0x01000820
-SHARED_ENCH = {TORSO: 0x01000840, LLEG: 0x01000841, RLEG: 0x01000842}      # the torso's and the legs' own enchantments (the other three pieces carry the shared effects in their script enchantments)
+LARM, PULSE_EFFECT, PULSE_ENCH = 0x0200095D, 0x02000981, 0x02000982
+RARM, REACH_EFFECT, REACH_ENCH = 0x02000960, 0x02000983, 0x02000984
+HELMET = 0x02000963
+TORSO, LLEG, RLEG = 0x0200095A, 0x02000966, 0x02000969
+SHARED_ENCH = {TORSO: 0x02000989, LLEG: 0x0200098A, RLEG: 0x0200098B}      # the torso's and the legs' own enchantments (the other three pieces carry the shared effects in their script enchantments)
 # The shared quiet set (owner, 2026-12-17): every piece Shadowed and Muffled, both legs Sleek, all vanilla effects at the vanilla leather magnitudes (15, 10, 5; owner's call, they stack on every piece).
 # Probe in game, one piece at a time: player.getav 00183312 (Shadowed), player.getav 00183316 (Muffled); Sleek is a speed bonus: player.getav speedmult while sneaking.
 # Shadowed and Muffled are stats the engine reads (ArmorShadowHide, ArmorQuietMod). Copying vanilla's effects onto a worn enchantment read 0 in game (2026-12-17), while one vanilla
 # piece of each reads 5. So, as Pack Pouncer's locked mods (build/bearowl.py), each is our own plain peak value effect on the stat, at the 5 seen in game.
 # Sleek is vanilla's own speed effect, and works as it is (crouched speedmult 100 -> 110 with two legs).
 SHADOW_AV, QUIET_AV = 0x00183312, 0x00183316
-SHADOW_EFFECT, QUIET_EFFECT = 0x01000843, 0x01000844
+SHADOW_EFFECT, QUIET_EFFECT = 0x0200098C, 0x0200098D
 FORTIFY_UNARMED = 0x001D6CCB                                           # a plain peak value mod, the template
 SHADOWED, MUFFLED, SLEEK = (SHADOW_EFFECT, 5.0), (QUIET_EFFECT, 5.0), (0x00084278, 5.0)      # (effect, magnitude); Sleek: AbFortifyActorSpeedMult (+percent)
 SNEAKING = 286
-ROAR_EXPL, ROAR_FEAR, ROAR_EFFECT, ROAR_ENCH = 0x0100083C, 0x0100083D, 0x0100083E, 0x0100083F
+ROAR_EXPL, ROAR_FEAR, ROAR_EFFECT, ROAR_ENCH = 0x02000985, 0x02000986, 0x02000987, 0x02000988
 ROAR_RADIUS = 600.0     # game units (the Frenzy grenade's is 200, the Yao Guai roar's spell area is 40, about 850 units if feet); tune in game
 ROAR_MAGNITUDE, ROAR_SECONDS = 25.0, 10      # as the Yao Guai roar (EFIT 25, duration 10)
 YAO_EFFECT, YAO_EXPL, FRENZY_EXPL, FRENZY_ENCH = 0x00106FBA, 0x001073CC, 0x00216214, 0x000E98E1
@@ -320,21 +359,16 @@ def ability():
                                              sub("EFIT", struct.pack("<fII", 1.0, 0, 900))]))
 
 
-def build():
+def groups():
+    """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     made = [piece(*p) for p in PIECES]
     auras = [aura(letter) for letter in LIVE]
     pulse_effect, pulse_ench = pulse()
     reach_effect, reach_ench = reach()
     roar_expl, roar_fear, roar_effect, roar_ench = roar()
-    groups = [("OMOD", [m[0] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-              ("EFSH", [a[0] for a in auras] + [death_shader()]), ("MGEF", [a[1] for a in auras] + [pulse_effect, reach_effect, roar_effect] + stat_effects()),
-              ("ENCH", [a[2] for a in auras] + [pulse_ench, reach_ench, roar_fear, roar_ench] + [torso_ench(), shared_ench(LLEG, True), shared_ench(RLEG, True)]), ("EXPL", [roar_expl])]
-    header = record("TES4", 0, b"".join([
-        sub("HEDR", struct.pack("<fiI", 1.0, 34, 0x838)), text("CNAM", "voodoogroves"),
-        text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), flags=0x200)
-    return header + b"".join(group(tag, records) for tag, records in groups)
-
-
-if __name__ == "__main__":
-    Path(sys.argv[1]).write_bytes(build())
-    print("wrote", sys.argv[1])
+    return [("OMOD", [m[0] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+            ("EFSH", [a[0] for a in auras] + [death_shader()]),
+            ("MGEF", [a[1] for a in auras] + [pulse_effect, reach_effect, roar_effect] + stat_effects()),
+            ("ENCH", [a[2] for a in auras] + [pulse_ench, reach_ench, roar_fear, roar_ench]
+             + [torso_ench(), shared_ench(LLEG, True), shared_ench(RLEG, True)]),
+            ("EXPL", [roar_expl]), ("INNR", [naming(NAMING, "PAXWhispNaming", {"X-01": WORDS, "X-01 Mk. III": WORDS})])]

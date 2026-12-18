@@ -113,7 +113,44 @@ for pair in rarm:RightArm larm:LeftArm; do
 done
 cp "$XA/pa_x1_body_1st.nif" "$BB/BearOwlTorso_1st.nif" 2>/dev/null || true
 
+# The Dark Whisperer on the X-01: bone, horror and glowing growth. Its plant, vine and sprout sources are the base game's (and Far Harbor's and
+# Nuka-World's) landscape plants, extracted once into the git-ignored work/whisperer/ (the writers read them from there).
+W="$REPO/work/whisperer"
+extract_work() {  # folder under work/whisperer, archive, then name patterns
+	local dir="$W/$1" archive="$FO4/Data/$2"
+	shift 2
+	mkdir -p "$dir"
+	(cd "$dir" && "$BAUNPACK" "$archive" -- "$@" > /dev/null)
+}
+if [ ! -f "$W/.sources" ]; then
+	for dir in vines plants sprouts; do
+		extract_work "$dir" "Fallout4 - Meshes.ba2" meshes/landscape/plants/
+		extract_work "$dir" "DLCNukaWorld - Main.ba2" meshes/dlc04/landscape/plants/
+	done
+	extract_work plants "DLCCoast - Main.ba2" meshes/dlc03/landscape/plants/blight01.nif
+	extract_work plants "Fallout4 - Materials.ba2" materials/landscape/plants/
+	extract_work plants "DLCNukaWorld - Main.ba2" materials/dlc04/landscape/plants/
+	extract_work hood "Fallout4 - Meshes.ba2" meshes/armor/raider03/hoodgo.nif
+	touch "$W/.sources"
+fi
+X01="$OUT/x01mat"
+AURA="$OUT/aura"
+mkdir -p "$X01" "$AURA"
+(cd "$X01" && "$BAUNPACK" "$FO4/Data/Fallout4 - Materials.ba2" -- materials/actors/powerarmor/x1 > /dev/null)
+(cd "$AURA" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- meshes/effects/shaderparticles/legendaryradiationfxsp.nif > /dev/null)
+WH="$MOD/Meshes/PAX/Whisperer"
+mkdir -p "$WH"
+python3 -I "$REPO/models/makedark.py" "$X01" "$MESHES/textures/actors/powerarmor/pa_palette_d.dds" "$MOD" green
+for pair in body:Torso larm:LeftArm rarm:RightArm helmet:Helmet lleg:LeftLeg rleg:RightLeg; do
+	python3 -I "$REPO/models/writewhisperer.py" "$MESHES" "$WH/${pair##*:}.nif" --piece "${pair%%:*}"
+done
+python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_larm_1st.nif" "$WH/LeftArm_1st.nif"
+python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_rarm_1st.nif" "$WH/RightArm_1st.nif"
+[ -f "$XA/pa_x1_body_1st.nif" ] && python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_body_1st.nif" "$WH/Torso_1st.nif"
+for v in G H K; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$WH/AuraParticles$v.nif" $v; done
+python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
+
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
-"$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{TorsoVolley,SuperPiece,SuperDisguise}.pex "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{TorsoVolley,SuperPiece,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar}.pex "$MOD/Scripts/PAX/"
 echo "built $MOD"
