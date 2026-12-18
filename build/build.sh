@@ -37,6 +37,11 @@ extract "DLCNukaWorld - Main.ba2" meshes/dlc04/armor/pack/pack_underarmor_04_m.n
 # Cherry Bomb: the sentry's shoulder launchers, the sports car (its tail fin, lights and chrome), the Nuka-Girl glass helmet,
 # and the T-51 materials, textures and palettes (paint, chrome and straps).
 extract "Fallout4 - Meshes.ba2" meshes/actors/robot/characterassets/mrhandy.nif
+# Sentry: the sentry bot's armor shells (mockups only so far, models/mockup_sentry.py).
+extract "Fallout4 - Meshes.ba2" meshes/actors/robot/parts/
+extract "DLCRobot - Main.ba2" meshes/actors/dlc01/robot/parts/sentrybot/sentryhead
+extract "DLCRobot - Main.ba2" meshes/dlc01/armor/roboarmor/
+extract "Fallout4 - Meshes.ba2" meshes/setdressing/sidewalkclutter/roadmanholefree01.nif
 extract "Fallout4 - Meshes.ba2" meshes/actors/robot/parts/sentryleftshoulderclustergrenadelauncher.nif \
 	meshes/actors/robot/parts/sentryrightshoulderclustergrenadelauncher.nif meshes/vehicles/automotive/sportscar01.nif
 extract "DLCNukaWorld - Main.ba2" meshes/dlc04/clothes/nukaspacesuit/nukaspacesuitf_helmetglass.nif \
