@@ -8,7 +8,7 @@ OUT="${PAX_BUILD:-$HOME/Games/pax-build}"
 MESHES="$OUT/extracted"
 MOD="$OUT/PAX"
 SN="$MOD/Meshes/PAX/Armor"
-for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg helm:Helmet; do
+for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg helm:Helmet body:Torso; do
 	rm -f "$SN/Sentry${pair##*:}.nif"
 	python3 -I "$REPO/models/writesentry.py" "$MESHES" "$SN/Sentry${pair##*:}.nif" --piece "${pair%%:*}" | tail -1
 done

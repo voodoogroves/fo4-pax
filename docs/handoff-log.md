@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-19: Sentry torso solved
+
+**2026-12-19, moved from the handoff (Sentry next steps as they stood on 12-18):** - **Next, Sentry:** (1) torso: fake it (owner, 2026-12-18): keep the plain T-60 chest and give its front plate a Sentry-like texture, with the handles and rails removed, to read as sentry bulk; no new geometry (the robot bib could not be made to fit the square T-60 front, see `sentry/notes.md`); (2) helmet: done enough; (3) recipes (COBJ ids reserved); (4) first-person pieces; (5) the other two T-60 sets.
+
 ## 2026-12-18: Sentry torso bib shelved
 
 Moved out of the handoff: the torso was the robot-bib work (see `sentry/notes.md`, "Torso"); the owner reverted to the plain T-60 chest and will fake the look with a texture next session. Handoff lines then: torso bib built and installed, in-game check pending (fit, neckline, stomach push, lip trim).

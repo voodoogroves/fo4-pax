@@ -2,7 +2,7 @@
 
 Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Updated: 2026-12-18 (Sentry set in main PAX; torso reverted to the plain T-60 chest, texture fake next; the rest as before).
+Updated: 2026-12-19 (Sentry torso done: front plate on the sentry texture, played and approved; the rest as before).
 
 ## Start here
 
@@ -16,8 +16,8 @@ Updated: 2026-12-18 (Sentry set in main PAX; torso reverted to the plain T-60 ch
 - **Proven in test mods, not in PAX yet:** the discovery mechanism (a picked-up tape sets a global that unlocks recipes; passed 2026-11-29) and the training helmet's model (`PAX Hat Test`, passed 2026-11-29).
 - **Built as a test, result not recorded:** the training menu tape (`build/test/training.sh`, MO2 mod `PAX Training Test`, 2026-12-03). Ask the owner whether it was played.
 - **Scrappy lock pass, Sapper torso, Pack Pouncer, Cherry Bomb, Dark Whisperer:** all built, played and in main PAX (Sapper torso only; its other five pieces not built). Full text of each entry: [`handoff-log.md`](handoff-log.md), 2026-12-18. Notes: `cherrybomb/`, `bearowl/`, `whisperer/`, `sets/`. Unchecked from the Scrappy lock pass: no slots on any piece, Hydraulic and Calibrated felt, Rusty Knuckles bleed, helmet AP cost, recipes craft. Whisperer to check: recipes craft, leg frame rate, text reads well. Sapper to do: arms, legs, helmet, neck guard, effects, final recipe.
-- **Sentry (T-60 in sentry bot armor; branch `feature/sentry-model`, 2026-12-18, in main PAX, built and installed, six pieces, recipes on hold):** arms (with the manhole-cover shield), legs and helmet cap approved in game; torso is the plain T-60 body (the robot-bib attempts are shelved, see below). Defaults per piece (Lining F plus Dense / Braced / Pneumatic / Padded, Medic Pump, Optimized Bracers, VATS Matrix Overlay), +50% HP. Ids `0x02000990` to `0x020009AE`. Quick build: `build/sentry-quick.sh` (8 s; the full `build.sh` takes 8 minutes). Names in `docs/sentry/text.md`. Everything is in [`sentry/notes.md`](sentry/notes.md), "In the game".
-  - **Next, Sentry:** (1) torso: fake it (owner, 2026-12-18): keep the plain T-60 chest and give its front plate a Sentry-like texture, with the handles and rails removed, to read as sentry bulk; no new geometry (the robot bib could not be made to fit the square T-60 front, see `sentry/notes.md`); (2) helmet: done enough; (3) recipes (COBJ ids reserved); (4) first-person pieces; (5) the other two T-60 sets.
+- **Sentry (T-60 in sentry bot armor; branch `feature/sentry-model`, 2026-12-18, in main PAX, built and installed, six pieces, recipes on hold):** arms (with the manhole-cover shield), legs and helmet cap approved in game; torso is the T-60 body with only its front plate on the sentry texture (2026-12-19, approved; `retex_plate` in `writesentry.py`). Defaults per piece (Lining F plus Dense / Braced / Pneumatic / Padded, Medic Pump, Optimized Bracers, VATS Matrix Overlay), +50% HP. Ids `0x02000990` to `0x020009AE`. Quick build: `build/sentry-quick.sh` (8 s; the full `build.sh` takes 8 minutes). Names in `docs/sentry/text.md`. Everything is in [`sentry/notes.md`](sentry/notes.md), "In the game".
+  - **Next, Sentry:** (1) recipes (COBJ ids reserved); (2) first-person pieces; (3) check the cap-sliver fix in game; (4) the other two T-60 sets. Torso and helmet are done.
 - **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
 
 ## 1.0 scope (owner, 2026-12-09, logged 2026-12-11)

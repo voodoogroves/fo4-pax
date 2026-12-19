@@ -110,12 +110,11 @@ python3 -I "$REPO/models/writesapper.py" "$MESHES" "$CB/SapperTorso.nif"
 
 # Sentry on the T-60: sentry-bot arms, legs and chest plate, a manhole-cover shield. The helmet stays the T-60's. First person is the plain T-60's.
 SN="$MOD/Meshes/PAX/Armor"
-for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg helm:Helmet; do
+for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg helm:Helmet body:Torso; do
 	python3 -I "$REPO/models/writesentry.py" "$MESHES" "$SN/Sentry${pair##*:}.nif" --piece "${pair%%:*}"
 done
 TA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
-# The torso is the plain T-60 body for now (chest plate attempts failed, owner 2026-12-18; writesentry.py --piece body still builds the bowl).
-cp "$TA/pa_t60_body.nif" "$SN/SentryTorso.nif"
+# The torso (made above by writesentry.py --piece body) is the T-60 body with only its front chest plate on the sentry texture.
 for pair in larm:LeftArm rarm:RightArm body:Torso; do
 	cp "$TA/pa_t60_${pair%%:*}_1st.nif" "$SN/Sentry${pair##*:}_1st.nif" 2>/dev/null || true
 done
