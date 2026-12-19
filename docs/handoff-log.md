@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-18: Sentry torso bib shelved
+
+Moved out of the handoff: the torso was the robot-bib work (see `sentry/notes.md`, "Torso"); the owner reverted to the plain T-60 chest and will fake the look with a texture next session. Handoff lines then: torso bib built and installed, in-game check pending (fit, neckline, stomach push, lip trim).
+
 ## 2026-12-18: Sentry added; older state entries condensed
 
 Moved out of the handoff, as they stood:
