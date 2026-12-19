@@ -199,7 +199,7 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
         text("DESC", "Uses up the matching T-60 piece, its servo mod, a Lining F and the light metal armor mod that lining borrows."),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", d) for d in perk_checks(perks, edid)]))
-    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": TEXT["general"]["word"]})
+    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": TEXT["general"]["word"], "T-60f": TEXT["general"]["word"]})   # Lining F reads "T-60f"
 
 
 def groups():
