@@ -67,6 +67,7 @@ LINING_PLUS = {"PAXSentryTorso": (0x020009AA, 0x245B14, 2, "Lining F, Dense"),
                "PAXSentryLegLeft": (0x020009AC, 0x245AEB, 2, "Lining F, Pneumatic"),
                "PAXSentryLegRight": (0x020009AD, 0x245AEB, 2, "Lining F, Pneumatic"),
                "PAXSentryHelm": (0x020009A9, 0x245AB0, 2, "Lining F, Padded")}
+HEADLAMP = 0x1507B4                                       # PA_T60_Helmet_Headlamp: the lamp model on the helmet
 MISC_NULL = 0x77D3A                                       # PA_Misc_Null
 SLOT = {"PAXSentryTorso": 0x18103F,                       # PA_T60_Torso_Misc_MedicPump
         "PAXSentryArmLeft": MISC_NULL, "PAXSentryLegLeft": MISC_NULL, "PAXSentryLegRight": MISC_NULL,
@@ -163,7 +164,7 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
             mods.append(record("OMOD", lining, b"".join(fields)))
     misc = SLOT[edid]
     cost = misc
-    included = [OMOD_ID, lining, misc, MATERIAL_NULL]
+    included = [OMOD_ID, lining, misc, MATERIAL_NULL] + ([HEADLAMP] if edid == "PAXSentryHelm" else [])   # the lamp is its own mod: without it the light works and nothing shows
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
