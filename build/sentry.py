@@ -95,10 +95,10 @@ def taunt():
     medic = dict(vanilla("MGEF", MEDIC_EFFECT))
     ench = dict(vanilla("ENCH", MEDIC_ENCH))
     effect = record("MGEF", TAUNT_EFFECT, b"".join([
-        text("EDID", "PAXSentryTauntEffect"), attached_script("PAX:SentryTaunt"), text("FULL", "Sentry's Challenge"),
+        text("EDID", "PAXSentryTauntEffect"), attached_script("PAX:SentryTaunt"), text("FULL", "Bulwark"),
         sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
     worn = record("ENCH", TAUNT_ENCH, b"".join([
-        text("EDID", "PAXSentryTauntEnch"), sub("OBND", bytes(12)), text("FULL", "Sentry's Challenge"),
+        text("EDID", "PAXSentryTauntEnch"), sub("OBND", bytes(12)), text("FULL", "Bulwark"),
         sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", TAUNT_EFFECT), sub("EFIT", ench["EFIT"])]))
     spell = record("SPEL", BULWARK, b"".join([
         text("EDID", "PAXSentryBulwark"), sub("OBND", bytes(12)), text("FULL", "Bulwark"),
