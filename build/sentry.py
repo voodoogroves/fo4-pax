@@ -67,7 +67,7 @@ LINING_PLUS = {"PAXSentryTorso": (0x020009AA, 0x245B14, 2, "Lining F, Dense"),
                "PAXSentryLegLeft": (0x020009AC, 0x245AEB, 2, "Lining F, Pneumatic"),
                "PAXSentryLegRight": (0x020009AD, 0x245AEB, 2, "Lining F, Pneumatic"),
                "PAXSentryHelm": (0x020009A9, 0x245AB0, 2, "Lining F, Padded")}
-HEADLAMP = 0x1507B4                                       # PA_T60_Helmet_Headlamp: the lamp model on the helmet
+HEADLAMP = 0x19B652                                       # PA_T60_Helmet_Headlamp_Bright: the bright lamp (owner, 2026-12-19); plain is 0x1507B4
 MISC_NULL = 0x77D3A                                       # PA_Misc_Null
 SLOT = {"PAXSentryTorso": 0x18103F,                       # PA_T60_Torso_Misc_MedicPump
         "PAXSentryArmLeft": MISC_NULL, "PAXSentryLegLeft": MISC_NULL, "PAXSentryLegRight": MISC_NULL,
