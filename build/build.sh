@@ -24,6 +24,7 @@ extract() {  # archive, then name patterns
 extract "Fallout4 - Meshes.ba2" actors/powerarmor/characterassets/ actors/character/characterassets/ \
 	setdressing/ weapons/ props/ armor/raiderheavy02/ vehicles/automotive/automotivehub
 extract "Fallout4 - Meshes.ba2" actors/supermutant/characterassets/
+extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t60arm01.bgsm materials/actors/powerarmor/t60leg01.bgsm materials/actors/powerarmor/t60body01.bgsm materials/actors/powerarmor/t60helmet01.bgsm
 extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t45arm01.bgsm materials/actors/powerarmor/t45leg01.bgsm materials/actors/powerarmor/t45body01.bgsm materials/actors/powerarmor/t45helmet01.bgsm
 for n in 1 2 3 4 5 6 7 8 9; do
 	extract "Fallout4 - Textures$n.ba2" textures/actors/powerarmor/pa_palette_d
@@ -118,6 +119,7 @@ TA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
 for pair in larm:LeftArm rarm:RightArm body:Torso; do
 	cp "$TA/pa_t60_${pair%%:*}_1st.nif" "$SN/Sentry${pair##*:}_1st.nif" 2>/dev/null || true
 done
+"$REPO/build/sentry-paint.sh"
 
 # Pack Pouncer on the X-01: fur, feathers, blades, mask, collar and jetpack nozzles. First person is the plain X-01's.
 BB="$MOD/Meshes/PAX/Armor"

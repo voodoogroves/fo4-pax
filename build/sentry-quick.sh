@@ -12,6 +12,12 @@ for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg helm:Helmet bo
 	rm -f "$SN/Sentry${pair##*:}.nif"
 	python3 -I "$REPO/models/writesentry.py" "$MESHES" "$SN/Sentry${pair##*:}.nif" --piece "${pair%%:*}" | tail -1
 done
+TA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
+for pair in larm:LeftArm rarm:RightArm body:Torso; do
+	cp -f "$TA/pa_t60_${pair%%:*}_1st.nif" "$SN/Sentry${pair##*:}_1st.nif" 2>/dev/null || true
+done
+(cd "$MESHES" && "${BAUNPACK:-$HOME/.local/bin/baunpack}" "${FO4:-$HOME/.local/share/Steam/steamapps/common/Fallout 4}/Data/Fallout4 - Materials.ba2" -- materials/actors/powerarmor/t60arm01.bgsm materials/actors/powerarmor/t60leg01.bgsm materials/actors/powerarmor/t60body01.bgsm materials/actors/powerarmor/t60helmet01.bgsm >/dev/null)
+"$REPO/build/sentry-paint.sh"
 "$REPO/build/compile.sh" PAX:SentryTaunt
 cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/SentryTaunt.pex" "$MOD/Scripts/PAX/"
 rm -f "$MOD/PAX.esp"
