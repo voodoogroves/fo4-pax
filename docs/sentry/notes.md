@@ -55,3 +55,9 @@ Replaces the earlier tilted placement. T-60 helmet on, front wire handles (loose
 
 ### Chest plate detail (2026-12-19, played: "much better")
 The plate's front band (T-60 texture v < 0.3) is laid on the sentry's own breastplate island of `SentryArms_d` (rivet collar, stitched pocket, vent slats, centre port; u .03-.30, v .755-.99) by where each point stands (x across, z down; `BAND_UV` in `writesentry.py`), not by the T-60 unwrap, which is lopsided between the two halves (first try was wonky on the suit's right). The rest of the plate keeps the flat panel. Next detail step if wanted: a few raised pieces (round hatch discs from the belly guard's side lobes, or cylinders from `torsosentrybot.nif`'s internals), mocked up first.
+
+## Paint (2026-12-19)
+
+- **Fixed hazard orange on the T-60 parts** (not on the sentry-bot gunmetal): `models/makesentrypaint.py` writes our own palette `PA_palette_hazard.dds` (only palette bands 13 to 15, the plate paint, recoloured to hue 24 at lightness 0.2 + 0.7 x original; hoses, rust and dark metal keep vanilla colour) and four materials `PA_T60_Hazard{Arm,Leg,Body,Helmet}.bgsm`, and swaps the T-60 material names in every Sentry nif (first-person arms too). A vanilla paint swap finds nothing to replace (decision 2026-12-13). `build/sentry-paint.sh`, run by `build.sh` and `sentry-quick.sh`.
+- First try recoloured the whole palette (too bright, rust and hoses lost); band-only version built and installed, not yet played by the owner. Band choice came from mapping the T-60 body texture to the palette; the arms, legs and helmet textures were not checked separately.
+- Open: owner may rename the arm's effect to plain "Bulwark" and merge "Sentry's Challenge" into it; the next Sentry piece gets its own trigger (melee kill pull, armor-HP recovery).

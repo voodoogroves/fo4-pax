@@ -5,8 +5,7 @@
   python3 -I makesentrypaint.py --nif IN.nif OUT.nif                               swap the T-60 material names in a plain nif (first-person arms)
 
 T60MATERIALS holds materials/actors/powerarmor/t60{arm,leg,body,helmet}01.bgsm (baunpack from Fallout4 - Materials.ba2); PALETTE.dds is
-the vanilla textures/actors/powerarmor/pa_palette_d.dds. Writes OUTDIR/Textures/PAX/Sentry/PA_palette_hazard.dds (every palette
-entry kept at its own relative brightness, recoloured to one bold orange hue) and OUTDIR/Materials/PAX/Sentry/PA_T60_Hazard*.bgsm
+the vanilla textures/actors/powerarmor/pa_palette_d.dds. Writes OUTDIR/Textures/PAX/Sentry/PA_palette_hazard.dds (the plate-paint bands recoloured to one bold orange, brightness kept relative; every other band as vanilla) and OUTDIR/Materials/PAX/Sentry/PA_T60_Hazard*.bgsm
 (the vanilla materials with our palette). The models name these materials (`SWAP`, used by build.sh and sentry-quick.sh), so a vanilla paint's
 material swap finds nothing to replace and the suit keeps its colour (the Super T45 and Cherry Bomb way).
 The output is derived from game files: keep it out of every repo.
@@ -19,7 +18,8 @@ import sys
 
 # hue in degrees; the HLS lightness runs from `lo` (palette black) to `hi` (palette white) along `gamma`; saturation `sat`
 VARIANTS = {
-    "hazard": dict(hue=24, lo=0.10, hi=0.78, gamma=0.6, sat=1.0),         # a bold hazard orange; the palette's own light and dark bands keep their relative brightness
+    # a bold hazard orange on the paint bands only (the 16 palette bands, 13 to 15 are the T-60's plate paint); hoses, rust and dark metal keep vanilla colour
+    "hazard": dict(hue=24, lo=0.20, hi=0.90, gamma=1.0, sat=0.95, bands=(13, 14, 15)),
 }
 DEFAULT = "hazard"
 MATERIALS = (("t60arm01", "PA_T60_HazardArm"), ("t60leg01", "PA_T60_HazardLeg"), ("t60body01", "PA_T60_HazardBody"),
@@ -47,8 +47,15 @@ def write_materials(materials, palette, out, name):
     if struct.unpack_from("<I", dds, 128)[0] != DXGI_B8G8R8A8:
         raise SystemExit("FAIL: the palette is not uncompressed B8G8R8A8")
     body = bytearray(dds[HEADER:])
-    for i in range(0, len(body), 4):               # every mip level, pixel by pixel (alpha untouched)
-        body[i:i + 3] = bytes(tint(*body[i:i + 3], v))
+    pos, size = 0, 128
+    while pos < len(body):                         # every mip level, pixel by pixel (alpha untouched); the band is the column's eighth
+        for y in range(size):
+            for x in range(size):
+                if x * 128 // size // 8 in v["bands"]:
+                    i = pos + (y * size + x) * 4
+                    body[i:i + 3] = bytes(tint(*body[i:i + 3], v))
+        pos += size * size * 4
+        size //= 2
     os.makedirs(os.path.join(out, "Textures/PAX/Sentry"), exist_ok=True)
     open(os.path.join(out, "Textures/PAX/Sentry/PA_palette_hazard.dds"), "wb").write(dds[:HEADER] + bytes(body))
     old = struct.pack("<I", len(OLD) + 1) + OLD + b"\0"
