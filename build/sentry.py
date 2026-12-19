@@ -8,8 +8,8 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.
     Overlay), else the null one (`SLOT`);
   - Lining F replaces the lining (`LINING_F`): the strongest, owner 2026-12-18: start here, raise a little later a piece; the material is the plain null one;
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint.
-Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, and one extra part
-(`EXTRAS`: placeholders, as the Sapper's, until the owner picks).
+Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, the light metal armor mod its lining borrows,
+and (left arm) steel and a Blood Pack (`EXTRAS`).
 Ids `0x02000990` to `0x020009AE`, never reused.
 """
 import struct
@@ -72,10 +72,12 @@ SLOT = {"PAXSentryTorso": 0x18103F,                       # PA_T60_Torso_Misc_Me
         "PAXSentryArmLeft": MISC_NULL, "PAXSentryLegLeft": MISC_NULL, "PAXSentryLegRight": MISC_NULL,
         "PAXSentryArmRight": 0x1CFE4A,                    # PA_T60_Arm_Misc_Optimized: Optimized Bracers (cheaper power attacks)
         "PAXSentryHelm": 0x20374C}                        # PA_T60_Helmet_Misc_VATSChance, VATS Matrix Overlay
-# Placeholders (owner picks later): arms connecting rods, legs hubcaps, torso coolant caps, as Cherry Bomb.
-EXTRAS = {"PAXSentryTorso": ((cherrybomb.COOLANT_CAP, 2),), "PAXSentryArmLeft": ((cherrybomb.CONNECTING_ROD, 2),),
-          "PAXSentryArmRight": ((cherrybomb.CONNECTING_ROD, 2),), "PAXSentryLegLeft": ((cherrybomb.HUBCAP, 1),),
-          "PAXSentryLegRight": ((cherrybomb.HUBCAP, 1),), "PAXSentryHelm": ((cherrybomb.HUBCAP, 1),)}
+# Recipe (owner, 2026-12-19): the T-60 piece, the vanilla recipes of its Misc mod and Lining F, the vanilla light-metal-armor recipe of the mod
+# the lining borrows (`METAL_LINING`: Dense, Braced, Pneumatic, Padded), extra steel on the shield arm, and one Blood Pack on that arm for the pull.
+METAL_LINING = {"PAXSentryTorso": 0x245B10, "PAXSentryArmLeft": 0x194093, "PAXSentryLegLeft": 0x245AE7, "PAXSentryLegRight": 0x245AE7,
+                "PAXSentryHelm": 0x245AAC}       # Metal_Lining_Torso_Explosion2, _LimbArm_BetterBlocking, _Torso_LessStagger, _Torso_Explosion1
+STEEL, BLOOD_PACK = 0x0001FABD, 0x00052409        # c_Steel, Bloodpack
+EXTRAS = {"PAXSentryArmLeft": ((STEEL, 10), (BLOOD_PACK, 1))}
 # Extra plating is HP only (owner 2026-12-18): +50% of base + Lining F health, nothing on DR or ER. Torso 440+300, limbs 110+75.
 EXTRA_HP = {"PAXSentryTorso": 370, "PAXSentryArmLeft": 93, "PAXSentryArmRight": 93, "PAXSentryLegLeft": 93, "PAXSentryLegRight": 93, "PAXSentryHelm": 93}
 MADE = set()
@@ -108,6 +110,32 @@ def taunt():
 
 def keyword(edid):
     return next(f for _, f, r in esp.records(str(GAME), {"KYWD"}) if dict(r).get("EDID", b"").rstrip(b"\0").decode() == edid)
+
+
+INTIMIDATION_1 = 0x001D02B5
+PERK_SWAP = {"PAXSentryArmLeft": INTIMIDATION_1}      # a perk the piece asks for beyond its mods' own (owner, 2026-12-19): the shield arm wants Intimidation 1
+
+
+NO_SCIENCE = {"PAXSentryArmLeft", "PAXSentryArmRight"}     # the station lists two perks at most (owner, 2026-12-19): the arms drop Lining F's Science 1
+
+
+def perk_checks(perks, edid):
+    """One check per perk family, at the highest rank any of the piece's mods asks for (a perk's ranks are separate forms, ids rising with rank),
+    and the shield arm's Intimidation 1 in place of the Armorer 1 its borrowed mod asked for."""
+    names = {k: dict(f).get("EDID", b"").rstrip(b"\0").decode() for _, k, f in esp.records(str(GAME), {"PERK"}) if k in perks}
+    best = {}
+    for k, name in names.items():
+        family = name.rstrip("0123456789")
+        if family not in best or k > best[family]:
+            best[family] = k
+    if edid in NO_SCIENCE:
+        best.pop("Science", None)
+    checks = {k: perks[k] for k in best.values()}
+    template = next(iter(checks.values()))
+    if edid in PERK_SWAP:
+        checks.pop(next((k for k in checks if names[k] == "Armorer01"), None), None)
+        checks[PERK_SWAP[edid]] = template[:12] + struct.pack("<I", PERK_SWAP[edid]) + template[16:]
+    return [checks[k] for k in sorted(checks)]
 
 
 def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
@@ -162,16 +190,15 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
     if edid == "PAXSentryArmLeft":
         body.append(u32("EITM", TAUNT_ENCH))              # the block taunt (papyrus/PAX/SentryTaunt.psc)
     armo = record("ARMO", ARMO_ID, b"".join(body))
-    total, perks = mod_costs({cost, LINING_F[edid]})
-    for item, n in EXTRAS[edid]:
+    total, perks = mod_costs({cost, LINING_F[edid]} | ({METAL_LINING[edid]} if edid in METAL_LINING else set()))
+    for item, n in EXTRAS.get(edid, ()):
         total[item] = total.get(item, 0) + n
-    science = max((k for k in perks if k != cherrybomb.ARMORER_1), default=None)
     parts = [(vanilla_piece, 1)] + sorted(total.items())
     cobj = record("COBJ", COBJ_ID, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),
-        text("DESC", "Uses up the matching T-60 piece, a servo mod, a Lining F and a spare part."),
+        text("DESC", "Uses up the matching T-60 piece, its servo mod, a Lining F and the light metal armor mod that lining borrows."),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
-        + [sub("CTDA", perks[k]) for k in (science, cherrybomb.ARMORER_1) if k in perks]))
+        + [sub("CTDA", d) for d in perk_checks(perks, edid)]))
     return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": TEXT["general"]["word"]})
 
 
@@ -181,6 +208,5 @@ def groups():
     made = [piece(*p) for p in PIECES]
     t_effect, t_ench, t_spell = taunt()
     return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]),
-            ("MGEF", [t_effect]), ("ENCH", [t_ench]), ("SPEL", [t_spell]),   # no recipes yet (owner, 2026-12-18): the COBJ ids stay reserved
-           
+            ("MGEF", [t_effect]), ("ENCH", [t_ench]), ("SPEL", [t_spell]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [o for m in made for o in m[0]])]
