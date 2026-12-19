@@ -548,7 +548,11 @@ def oval_region(h, side):
 
 
 PLATE_PART = 1                             # loose part 1 of the body shape: the front chest plate (the slab across the chest, owner outline 2026-12-19)
-PLATE_UV = dict(u0=0.53, v0=0.40, k=0.22)  # the plate's T-60 texture coordinates (0..1) are squeezed into a flat armor panel of SentryArms_d (u .53-.75, v .40-.58)
+PLATE_UV = dict(u0=0.53, v0=0.40, k=0.22)
+# The plate's front band (v < 0.3 in the T-60 texture) is laid over the sentry's own breastplate island of SentryArms_d (lower left: rivet collar, stitched
+# pocket, vent slats, centre port; u .02-.31, v .74-.995) so it carries that detail (owner, 2026-12-19). The rest of the plate keeps the flat panel above.
+BAND_V = 0.3
+BAND_UV = dict(u0=0.03, ku=0.27, v0=0.755, kv=0.235)   # island span across the plate (x) and down it (z)  # the plate's T-60 texture coordinates (0..1) are squeezed into a flat armor panel of SentryArms_d (u .53-.75, v .40-.58)
 
 
 def retex_plate(meshes, body_path, posed_shape, parts, to_b):
@@ -562,6 +566,12 @@ def retex_plate(meshes, body_path, posed_shape, parts, to_b):
     shader_at = shape_data(src, sh["name"])["shader"]
     tris = [tuple(t) for t in parts[PLATE_PART]]
     where, verts = {}, []
+    # the front band is laid on the breastplate island by where it stands (x across, z up), not by the T-60 unwrap, which is not
+    # the same on the two halves (owner, 2026-12-19: wonky on the suit's right); the rest of the plate keeps the flat panel
+    band = {i for t in tris for i in t if struct.unpack_from("<2e", data["vertices"][i], 8)[1] < BAND_V}
+    xs = [posed_shape["verts"][i][0] for i in band]
+    zs = [posed_shape["verts"][i][2] for i in band]
+    x0, x1, z0, z1 = min(xs), max(xs), min(zs), max(zs)
     for t in tris:
         for i in t:
             if i in where:
@@ -569,9 +579,14 @@ def retex_plate(meshes, body_path, posed_shape, parts, to_b):
             where[i] = len(verts)
             raw = data["vertices"][i]
             u, v = struct.unpack_from("<2e", raw, 8)
-            uv = struct.pack("<2e", PLATE_UV["u0"] + u * PLATE_UV["k"], PLATE_UV["v0"] + v * PLATE_UV["k"])
+            p = posed_shape["verts"][i]
+            if i in band:
+                uv = struct.pack("<2e", BAND_UV["u0"] + (p[0] - x0) / (x1 - x0) * BAND_UV["ku"],
+                                 BAND_UV["v0"] + (z1 - p[2]) / (z1 - z0) * BAND_UV["kv"])
+            else:
+                uv = struct.pack("<2e", PLATE_UV["u0"] + u * PLATE_UV["k"], PLATE_UV["v0"] + v * PLATE_UV["k"])
             bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
-            verts.append((to_b(posed_shape["verts"][i]), uv, val(raw[12:15]), val(raw[16:19]), bit))
+            verts.append((to_b(p), uv, val(raw[12:15]), val(raw[16:19]), bit))
     return verts, [tuple(where[i] for i in t) for t in tris], shader_at, src, tris
 
 

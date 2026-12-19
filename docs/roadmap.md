@@ -35,7 +35,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 
 ### Raider (Scrappy Raider)
 - State: built and played. Six pieces, torso shotgun volley, arm effects.
-- Ideas on file: claws (Kremvh's Tooth, Tessa's Fist arm swap), brick ram arm, "durability over protection" balance.
+- Ideas on file: claws (Kremvh's Tooth, Tessa's Fist arm swap), brick ram arm, "durability over protection" balance. **Arm blades as unarmed-type fist weapons so the suit keeps the unarmed block animation (owner, 2026-12-19): see `attachments/notes.md`, last section.**
 - Open: the Raider list in the log.
 - Needs: handmade shotgun CC (build); Nuka-World (the Overboss link, weakest entry).
 
