@@ -17,7 +17,7 @@ from pathlib import Path
 
 import cherrybomb
 import esp
-from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, sub, text, u32
+from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, naming, record, sub, text, u32
 from cherrybomb import mod_costs, vanilla
 
 def read_text():
@@ -79,6 +79,31 @@ EXTRAS = {"PAXSentryTorso": ((cherrybomb.COOLANT_CAP, 2),), "PAXSentryArmLeft": 
 # Extra plating is HP only (owner 2026-12-18): +50% of base + Lining F health, nothing on DR or ER. Torso 440+300, limbs 110+75.
 EXTRA_HP = {"PAXSentryTorso": 370, "PAXSentryArmLeft": 93, "PAXSentryArmRight": 93, "PAXSentryLegLeft": 93, "PAXSentryLegRight": 93, "PAXSentryHelm": 93}
 MADE = set()
+# The left arm's block taunt (owner, 2026-12-19): blocking in the suit pulls every hostile within 14 m (980 units) onto the wearer and raises
+# damage and energy resistance for BULWARK_SECONDS. Script papyrus/PAX/SentryTaunt.psc runs from our copy of the Medic Pump effect in a worn
+# enchantment on the left arm; the boost is our own spell (fire and forget) holding vanilla's timed Fortify effects.
+TAUNT_EFFECT, TAUNT_ENCH, BULWARK = 0x020009AF, 0x020009B0, 0x020009B1
+BULWARK_DR, BULWARK_ER, BULWARK_SECONDS = 100.0, 100.0, 15      # tune in game; the Hydraulic Hands baseline is 50 each
+FORTIFY_DR, FORTIFY_ER = 0x00036940, 0x0022699F                 # FortifyDamageResist, FortifyResistEnergyFood: timed value effects
+MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716              # PA_MedicPumpEffect, EnchPA_MedicPump: a constant effect that can carry a script
+
+
+def taunt():
+    """The arm's records: the script effect, its worn enchantment, and the Bulwark spell."""
+    medic = dict(vanilla("MGEF", MEDIC_EFFECT))
+    ench = dict(vanilla("ENCH", MEDIC_ENCH))
+    effect = record("MGEF", TAUNT_EFFECT, b"".join([
+        text("EDID", "PAXSentryTauntEffect"), attached_script("PAX:SentryTaunt"), text("FULL", "Sentry's Challenge"),
+        sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    worn = record("ENCH", TAUNT_ENCH, b"".join([
+        text("EDID", "PAXSentryTauntEnch"), sub("OBND", bytes(12)), text("FULL", "Sentry's Challenge"),
+        sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", TAUNT_EFFECT), sub("EFIT", ench["EFIT"])]))
+    spell = record("SPEL", BULWARK, b"".join([
+        text("EDID", "PAXSentryBulwark"), sub("OBND", bytes(12)), text("FULL", "Bulwark"),
+        sub("SPIT", dict(vanilla("SPEL", 0x001FE6AE))["SPIT"]),
+        u32("EFID", FORTIFY_DR), sub("EFIT", struct.pack("<fII", BULWARK_DR, 0, BULWARK_SECONDS)),
+        u32("EFID", FORTIFY_ER), sub("EFIT", struct.pack("<fII", BULWARK_ER, 0, BULWARK_SECONDS))]))
+    return effect, worn, spell
 
 
 def keyword(edid):
@@ -134,6 +159,8 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
             body.append(sub(tag, struct.pack("<ifI", value, weight, health + EXTRA_HP[edid]) + data[12:]))
         elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
+    if edid == "PAXSentryArmLeft":
+        body.append(u32("EITM", TAUNT_ENCH))              # the block taunt (papyrus/PAX/SentryTaunt.psc)
     armo = record("ARMO", ARMO_ID, b"".join(body))
     total, perks = mod_costs({cost, LINING_F[edid]})
     for item, n in EXTRAS[edid]:
@@ -152,6 +179,8 @@ def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     MADE.clear()
     made = [piece(*p) for p in PIECES]
-    return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]),   # no recipes yet (owner, 2026-12-18): the COBJ ids stay reserved
+    t_effect, t_ench, t_spell = taunt()
+    return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]),
+            ("MGEF", [t_effect]), ("ENCH", [t_ench]), ("SPEL", [t_spell]),   # no recipes yet (owner, 2026-12-18): the COBJ ids stay reserved
            
             ("OMOD", [o for m in made for o in m[0]])]
