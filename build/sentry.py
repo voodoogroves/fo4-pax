@@ -10,7 +10,7 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint.
 Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, the light metal armor mod its lining borrows,
 and (left arm) steel and a Blood Pack (`EXTRAS`).
-Ids `0x02000990` to `0x020009AE`, never reused.
+Ids `0x02000990` to `0x020009B2`, never reused.
 """
 import struct
 from pathlib import Path
@@ -67,7 +67,9 @@ LINING_PLUS = {"PAXSentryTorso": (0x020009AA, 0x245B14, 2, "Lining F, Dense"),
                "PAXSentryLegLeft": (0x020009AC, 0x245AEB, 2, "Lining F, Pneumatic"),
                "PAXSentryLegRight": (0x020009AD, 0x245AEB, 2, "Lining F, Pneumatic"),
                "PAXSentryHelm": (0x020009A9, 0x245AB0, 2, "Lining F, Padded")}
-HEADLAMP = 0x19B652                                       # PA_T60_Helmet_Headlamp_Bright: the bright lamp (owner, 2026-12-19); plain is 0x1507B4
+HEADLAMP_VANILLA = 0x19B652                                       # PA_T60_Helmet_Headlamp_Bright: the bright lamp (owner, 2026-12-19); plain is 0x1507B4
+HEADLAMP = 0x020009B2        # our copy of that mod with the T-60 bright lamp's own model (vanilla points the T-60 mod at the T-45 lamp, which lit 90 degrees off in third person)
+HEADLAMP_MODEL = "Actors\\PowerArmor\\CharacterAssets\\Mods\\PA_T60_HeadLampBright.nif"
 MISC_NULL = 0x77D3A                                       # PA_Misc_Null
 SLOT = {"PAXSentryTorso": 0x18103F,                       # PA_T60_Torso_Misc_MedicPump
         "PAXSentryArmLeft": MISC_NULL, "PAXSentryLegLeft": MISC_NULL, "PAXSentryLegRight": MISC_NULL,
@@ -149,6 +151,13 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
     else:
         mods.append(record("OMOD", OMOD_ID, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
                                                       text("MODL", model), sub("DATA", dict(vanilla("OMOD", model_mod))["DATA"])])))
+    if edid == "PAXSentryHelm":
+        fields = []
+        for t, d in vanilla("OMOD", HEADLAMP_VANILLA):
+            if t == "MODT":
+                continue                                  # the T-45 model's texture list
+            fields.append(text("EDID", "PAXSentryHeadlampBright") if t == "EDID" else text("MODL", HEADLAMP_MODEL) if t == "MODL" else sub(t, d))
+        mods.append(record("OMOD", HEADLAMP, b"".join(fields)))
     lining = LINING_F[edid]
     if edid in LINING_PLUS:                           # ours: the vanilla Lining F with the borrowed mod's effect entries added
         lining, source, k, _ = LINING_PLUS[edid]
