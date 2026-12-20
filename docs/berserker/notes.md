@@ -26,3 +26,13 @@ All from the Sentry Bot Butcher's Wasteland plates (extract with `baunpack "<FO4
   (`--flat` squashes the whole plate, spikes too; the owner rejected it.)
 - Other head plates seen (proofs in `work/renders/berserker/heads/`): 11 ram-horn skull, 08 bull skull, 10 spiked skull, 05 skull cap, 01/02 face masks, jangles dome, teddy.
 - Not started: waist, rear plate, real model, records, the melee-kill taunt, the in-combat power armor health effect.
+
+## Spikes borrowed from other plates (mockup only, 2026-12-20)
+
+Plates from one family share a file space, so loose parts of one can be copied onto another and land in place (`--borrow`, `--rf-borrow`, `--leg-borrow`). Single cones can be placed by hand (`--extra spike:FILE:PART,scale,dx,dy,dz,x,y,z`, tip along (dx,dy,dz), middle at x,y,z). Plate 10's spikes are its loose parts 19-29 (32-tri cones 19-26, 20-tri 27-28, 10-tri 29 and studs 30-37, thin barbs 38-46).
+
+- **Chest:** the four outer cones of front plate 10 (parts 23-26) onto plate 06: add `--borrow sentrywastelandfrontarmor_10.nif:23-26` to the chest command. The rest of plate 10 (rib bands, centre plate) is not used; its front barbs dangle on 06.
+- **Forearms:** plate 09's barbs (parts 3-7, 9-11, 18-27, 29-30) onto the right forearm drum: add `--rf-borrow sentryleftlegwastelandarmor_09.nif:3-7,9-11,18-27,29-30` to the arms command (the left forearm is plate 09 with its shin part cut, `--lf-barrel`).
+- **Legs:** grafting 09's barbs onto plates 05/06 did not work (the plates are not built on the same drum; spikes bury or poke past the feet). Instead six cones (plate 10 part 23) placed by hand on the shins, asymmetric, scale 0.4 to 0.55:
+  `--extra spike:sentrywastelandfrontarmor_10.nif:23,0.55,-0.85,0.25,0.45,-29,10,48` `...:23,0.45,-0.8,0.4,-0.4,-28,16,30` `...:23,0.4,-0.4,0.8,0.45,-24,23,54` `...:23,0.55,0.9,-0.1,0.4,30,6,40` `...:23,0.4,0.5,0.75,0.4,26,23,46` `...:23,0.45,0.85,0.3,-0.4,28,12,24` (each prefixed `--extra spike:sentrywastelandfrontarmor_10.nif:` on the legs command).
+- **Other blade and spike plates seen** (proofs in `work/renders/berserker/blades/`): front 10 (rib cage, studded centre plate), front 08 (plain ribs), arm 08 (stacked plates with two big blade cones), arm 09 and 10 (studded bands), waist 03 (spiked half-rings), top 10 (arch with two skulls and a spike). Not placed yet.

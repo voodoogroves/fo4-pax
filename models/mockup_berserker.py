@@ -45,7 +45,41 @@ def sized(w, h, d, inner=None):
     return prep
 
 
-def leg(side, n, scale, spin, roll, pitch, at, blade=1.0, file_side=None, whd=None):
+def grafted_only(part):
+    """Prep hook: keep only loose part number `part` (compacting the vertices)."""
+    def prep(shapes):
+        sh = shapes[0]
+        tris = [tuple(t) for t in M["loose_parts"](sh)[part]]
+        used = sorted({i for t in tris for i in t}); idx = {o: n for n, o in enumerate(used)}
+        return [dict(sh, verts=[sh["verts"][i] for i in used], tris=[tuple(idx[i] for i in t) for t in tris])]
+    return prep
+
+
+def grafted(spec, inner=None):
+    """Prep hook: `spec` is FILE:1,2,5-9 (FILE under work/berserker/src unless it is a path). Copies those loose parts of FILE into the plate being placed (the same file space), to carry a plate's spikes onto another. `inner` runs first."""
+    def prep(shapes):
+        if inner:
+            shapes = inner(shapes)
+        if not spec:
+            return shapes
+        bf, _, picks = spec.partition(":")
+        want = set()
+        for r in picks.split(","):
+            lo, _, hi = r.partition("-"); want |= set(range(int(lo), int(hi or lo) + 1))
+        src = list(M["Nif"](bf if os.path.exists(bf) else SRC + bf).shapes())[0]
+        sp = M["loose_parts"](src)
+        tris = [tuple(t) for i in sorted(want) for t in sp[i]]
+        used = sorted({i for t in tris for i in t}); idx = {o: n for n, o in enumerate(used)}
+        base = shapes[0]
+        n = dict(base)
+        n["verts"] = list(base["verts"]) + [src["verts"][i] for i in used]
+        off = len(base["verts"])
+        n["tris"] = [tuple(t) for t in base["tris"]] + [tuple(off + idx[i] for i in t) for t in tris]
+        return [n] + list(shapes[1:])
+    return prep
+
+
+def leg(side, n, scale, spin, roll, pitch, at, blade=1.0, file_side=None, whd=None, borrow=""):
     left = side == "left"
     shin = max(M["t60"](("lleg" if left else "rleg",), frame=False), key=lambda p: len(p[1][1]))[1][0]
     calf = M["loose_parts"](shin)[0]
@@ -53,7 +87,7 @@ def leg(side, n, scale, spin, roll, pitch, at, blade=1.0, file_side=None, whd=No
     mine = list(M["Nif"](path).shapes())
     a = M["axis_of"]([v for sh in mine for v in sh["verts"]])
     c = M["axis_of"]([shin["verts"][i] for t in calf for i in t]) if left else (-0.15, 0.31, 0.94)
-    return M["moved"](path, scale, 0, pitch, roll, at, align=M["turning"](a, c, spin), prep=sized(*whd, inner=narrow(1, blade)) if whd else narrow(1, blade))
+    return M["moved"](path, scale, 0, pitch, roll, at, align=M["turning"](a, c, spin), prep=sized(*whd, inner=grafted(borrow.replace("{side}", file_side or side), narrow(1, blade))) if whd else grafted(borrow.replace("{side}", file_side or side), narrow(1, blade)))
 
 
 def trimmed_legs():
@@ -138,6 +172,10 @@ def main():
     ap.add_argument("--rf", default="", help="arms: X,Y,Z to put a half-barrel leg plate on the right forearm (mirrored)")
     ap.add_argument("--rf-spin", type=float, default=0.0); ap.add_argument("--rf-file", default="sentryleftlegwastelandarmor_02.nif")
     ap.add_argument("--lf-barrel", action="store_true", help="arms: drop the shin part (above z 40) of plate 09, keep barrel and barbs")
+    ap.add_argument("--extra", action="append", default=[], help="file,scale,yaw,pitch,roll,x,y,z: one more plate placed on the suit (repeatable; chest, arms and head modes)")
+    ap.add_argument("--borrow", default="", help="chest: FILE:parts, loose parts of another plate to graft onto this one (spikes), e.g. sentrywastelandfrontarmor_10.nif:19-29")
+    ap.add_argument("--leg-borrow", default="", help="legs: FILE:parts to graft onto each leg plate; {side} becomes the side of the plate file, e.g. sentry{side}legwastelandarmor_09.nif:3-7")
+    ap.add_argument("--rf-borrow", default="", help="arms: FILE:parts to graft onto the right forearm plate")
     ap.add_argument("--flat", type=float, default=1.0, help="head: squash the plate depth to this fraction (flatter curve)")
     ap.add_argument("--dropjaw", action="store_true", help="head: drop the biggest loose part (the jaw)")
     ap.add_argument("--lf-file", default="sentryleftlegwastelandarmor_02.nif")
@@ -153,6 +191,26 @@ def main():
     ap.add_argument("--swap", action="store_true", help="left leg wears the right plate file and the other way round")
     ap.add_argument("--name", default="legs"); ap.add_argument("--size", type=int, default=520)
     a = ap.parse_args()
+
+    def extras():
+        out = []
+        for e in a.extra:
+            f, *n = e.split(",")
+            if f.startswith("spike:"):                            # spike:FILE:PART,scale,dx,dy,dz,x,y,z : one cone, pointing (dx,dy,dz), its middle at x,y,z
+                _, fn, part = f.split(":")
+                sc_, dx, dy, dz, x_, y_, z_ = (float(v) for v in n)
+                src = list(M["Nif"](fn if os.path.exists(fn) else SRC + fn).shapes())[0]
+                pv = M["loose_parts"](src)[int(part)]
+                vs = [src["verts"][j] for t in pv for j in t]
+                c = [sum(q[k] for q in vs) / len(vs) for k in range(3)]
+                tip = max(vs, key=lambda q: sum((q[k] - c[k]) ** 2 for k in range(3)))
+                ax = [tip[k] - c[k] for k in range(3)]; ln = sum(v * v for v in ax) ** 0.5; ax = tuple(v / ln for v in ax)
+                dn = (dx * dx + dy * dy + dz * dz) ** 0.5
+                out += M["moved"](fn if os.path.exists(fn) else SRC + fn, sc_, 0, 0, 0, (x_, y_, z_), align=M["turning"](ax, (dx / dn, dy / dn, dz / dn), 0.0), prep=grafted_only(int(part)))
+                continue
+            sc_, yw, pt, rl, x_, y_, z_ = (float(v) for v in n)
+            out += M["moved"](f if os.path.exists(f) else SRC + f, sc_, yw, pt, rl, (x_, y_, z_))
+        return out
     M["COLOURS"][:] = [("suit", (110, 120, 128)), ("frame", (60, 60, 64)), ("plate", (232, 140, 40)), ("other", (170, 175, 180))]
     if a.what == "arms":
         M["COLOURS"][:] = [("suit", (110, 120, 128)), ("frame", (60, 60, 64)), ("plate", (232, 140, 40)), ("other", (170, 175, 180))]
@@ -183,8 +241,8 @@ def main():
         if a.lf:
             F += drum(SRC + a.lf_file, xyz(a.lf), a.lf_spin, False, keep_barrel if a.lf_barrel else None)
         if a.rf:
-            F += drum(SRC + a.rf_file, xyz(a.rf), a.rf_spin, True)
-        M["render"](M["t60"](("body",), frame=False) + peeled_arms() + L + R + S + F, a.size, os.path.join(out, a.name + ".png"))
+            F += drum(SRC + a.rf_file, xyz(a.rf), a.rf_spin, True, grafted(a.rf_borrow) if a.rf_borrow else None)
+        M["render"](M["t60"](("body",), frame=False) + peeled_arms() + L + R + S + F + extras(), a.size, os.path.join(out, a.name + ".png"))
         print("rendered", a.name); return
     if a.what == "head":
         M["COLOURS"][:] = [("suit", (110, 120, 128)), ("frame", (60, 60, 64)), ("plate", (232, 140, 40)), ("other", (170, 175, 180))]
@@ -204,23 +262,23 @@ def main():
             return out
         parts = M["moved"](path, a.scale, a.yaw, a.pitch, a.roll, tuple(float(x) for x in a.at.split(",")), sx=a.sx, prep=nojaw)
         out = os.path.join(REPO, "work/renders/berserker"); os.makedirs(out, exist_ok=True)
-        M["render"](M["t60"](("helmet",), frame=False) + parts, a.size, os.path.join(out, a.name + ".png"))
+        M["render"](M["t60"](("helmet",), frame=False) + parts + extras(), a.size, os.path.join(out, a.name + ".png"))
         print("rendered", a.name); return
     if a.what == "chest":
         M["COLOURS"][:] = [("suit", (110, 120, 128)), ("frame", (60, 60, 64)), ("plate", (232, 140, 40)), ("other", (170, 175, 180))]
         path = a.file if os.path.exists(a.file) else SRC + a.file
-        parts = M["moved"](path, a.scale, a.yaw, a.pitch, a.roll, tuple(float(x) for x in a.at.split(",")), sx=a.sx)
+        parts = M["moved"](path, a.scale, a.yaw, a.pitch, a.roll, tuple(float(x) for x in a.at.split(",")), sx=a.sx, prep=grafted(a.borrow))
         out = os.path.join(REPO, "work/renders/berserker"); os.makedirs(out, exist_ok=True)
-        M["render"](M["t60"](("body",), frame=False) + parts, a.size, os.path.join(out, a.name + ".png"))
+        M["render"](M["t60"](("body",), frame=False) + parts + extras(), a.size, os.path.join(out, a.name + ".png"))
         print("rendered", a.name); return
     wh = [float(x) for x in a.wh.split(",")] if a.wh else None
     whd = (wh[0], wh[1], wh[2] if len(wh) > 2 else 0.75) if wh else None
     if whd:
         a.scale = 1.0
     xyz = lambda s: tuple(float(x) for x in s.split(","))
-    parts = leg("left", a.left, a.scale, a.spin_l, a.roll_l, a.pitch, xyz(a.at_l), a.blade, "right" if a.swap else None, whd) + leg("right", a.right, a.scale, a.spin_r, a.roll_r, a.pitch, xyz(a.at_r), a.blade, "left" if a.swap else None, whd)
+    parts = leg("left", a.left, a.scale, a.spin_l, a.roll_l, a.pitch, xyz(a.at_l), a.blade, "right" if a.swap else None, whd, a.leg_borrow) + leg("right", a.right, a.scale, a.spin_r, a.roll_r, a.pitch, xyz(a.at_r), a.blade, "left" if a.swap else None, whd, a.leg_borrow)
     out = os.path.join(REPO, "work/renders/berserker"); os.makedirs(out, exist_ok=True)
-    M["render"](trimmed_legs() + parts, a.size, os.path.join(out, a.name + ".png"))
+    M["render"](trimmed_legs() + parts + extras(), a.size, os.path.join(out, a.name + ".png"))
     print("rendered", a.name)
 
 
