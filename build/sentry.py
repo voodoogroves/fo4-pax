@@ -8,9 +8,9 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.
     Overlay), else the null one (`SLOT`);
   - Lining F replaces the lining (`LINING_F`): the strongest, owner 2026-12-18: start here, raise a little later a piece; the material is the plain null one;
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint.
-Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, and one extra part
-(`EXTRAS`: placeholders, as the Sapper's, until the owner picks).
-Ids `0x02000990` to `0x020009AE`, never reused.
+Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, the light metal armor mod its lining borrows,
+and (left arm) steel and a Blood Pack (`EXTRAS`).
+Ids `0x02000990` to `0x020009B2`, never reused.
 """
 import struct
 from pathlib import Path
@@ -67,15 +67,20 @@ LINING_PLUS = {"PAXSentryTorso": (0x020009AA, 0x245B14, 2, "Lining F, Dense"),
                "PAXSentryLegLeft": (0x020009AC, 0x245AEB, 2, "Lining F, Pneumatic"),
                "PAXSentryLegRight": (0x020009AD, 0x245AEB, 2, "Lining F, Pneumatic"),
                "PAXSentryHelm": (0x020009A9, 0x245AB0, 2, "Lining F, Padded")}
+HEADLAMP_VANILLA = 0x19B652                                       # PA_T60_Helmet_Headlamp_Bright: the bright lamp (owner, 2026-12-19); plain is 0x1507B4
+HEADLAMP = 0x020009B2        # our copy of that mod with the T-60 bright lamp's own model (vanilla points the T-60 mod at the T-45 lamp, which lit 90 degrees off in third person)
+HEADLAMP_MODEL = "Actors\\PowerArmor\\CharacterAssets\\Mods\\PA_T60_HeadLampBright.nif"
 MISC_NULL = 0x77D3A                                       # PA_Misc_Null
 SLOT = {"PAXSentryTorso": 0x18103F,                       # PA_T60_Torso_Misc_MedicPump
         "PAXSentryArmLeft": MISC_NULL, "PAXSentryLegLeft": MISC_NULL, "PAXSentryLegRight": MISC_NULL,
         "PAXSentryArmRight": 0x1CFE4A,                    # PA_T60_Arm_Misc_Optimized: Optimized Bracers (cheaper power attacks)
         "PAXSentryHelm": 0x20374C}                        # PA_T60_Helmet_Misc_VATSChance, VATS Matrix Overlay
-# Placeholders (owner picks later): arms connecting rods, legs hubcaps, torso coolant caps, as Cherry Bomb.
-EXTRAS = {"PAXSentryTorso": ((cherrybomb.COOLANT_CAP, 2),), "PAXSentryArmLeft": ((cherrybomb.CONNECTING_ROD, 2),),
-          "PAXSentryArmRight": ((cherrybomb.CONNECTING_ROD, 2),), "PAXSentryLegLeft": ((cherrybomb.HUBCAP, 1),),
-          "PAXSentryLegRight": ((cherrybomb.HUBCAP, 1),), "PAXSentryHelm": ((cherrybomb.HUBCAP, 1),)}
+# Recipe (owner, 2026-12-19): the T-60 piece, the vanilla recipes of its Misc mod and Lining F, the vanilla light-metal-armor recipe of the mod
+# the lining borrows (`METAL_LINING`: Dense, Braced, Pneumatic, Padded), extra steel on the shield arm, and one Blood Pack on that arm for the pull.
+METAL_LINING = {"PAXSentryTorso": 0x245B10, "PAXSentryArmLeft": 0x194093, "PAXSentryLegLeft": 0x245AE7, "PAXSentryLegRight": 0x245AE7,
+                "PAXSentryHelm": 0x245AAC}       # Metal_Lining_Torso_Explosion2, _LimbArm_BetterBlocking, _Torso_LessStagger, _Torso_Explosion1
+STEEL, BLOOD_PACK = 0x0001FABD, 0x00052409        # c_Steel, Bloodpack
+EXTRAS = {"PAXSentryArmLeft": ((STEEL, 10), (BLOOD_PACK, 1))}
 # Extra plating is HP only (owner 2026-12-18): +50% of base + Lining F health, nothing on DR or ER. Torso 440+300, limbs 110+75.
 EXTRA_HP = {"PAXSentryTorso": 370, "PAXSentryArmLeft": 93, "PAXSentryArmRight": 93, "PAXSentryLegLeft": 93, "PAXSentryLegRight": 93, "PAXSentryHelm": 93}
 MADE = set()
@@ -93,10 +98,10 @@ def taunt():
     medic = dict(vanilla("MGEF", MEDIC_EFFECT))
     ench = dict(vanilla("ENCH", MEDIC_ENCH))
     effect = record("MGEF", TAUNT_EFFECT, b"".join([
-        text("EDID", "PAXSentryTauntEffect"), attached_script("PAX:SentryTaunt"), text("FULL", "Sentry's Challenge"),
+        text("EDID", "PAXSentryTauntEffect"), attached_script("PAX:SentryTaunt"), text("FULL", "Bulwark"),
         sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
     worn = record("ENCH", TAUNT_ENCH, b"".join([
-        text("EDID", "PAXSentryTauntEnch"), sub("OBND", bytes(12)), text("FULL", "Sentry's Challenge"),
+        text("EDID", "PAXSentryTauntEnch"), sub("OBND", bytes(12)), text("FULL", "Bulwark"),
         sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", TAUNT_EFFECT), sub("EFIT", ench["EFIT"])]))
     spell = record("SPEL", BULWARK, b"".join([
         text("EDID", "PAXSentryBulwark"), sub("OBND", bytes(12)), text("FULL", "Bulwark"),
@@ -110,6 +115,32 @@ def keyword(edid):
     return next(f for _, f, r in esp.records(str(GAME), {"KYWD"}) if dict(r).get("EDID", b"").rstrip(b"\0").decode() == edid)
 
 
+INTIMIDATION_1 = 0x001D02B5
+PERK_SWAP = {"PAXSentryArmLeft": INTIMIDATION_1}      # a perk the piece asks for beyond its mods' own (owner, 2026-12-19): the shield arm wants Intimidation 1
+
+
+NO_SCIENCE = {"PAXSentryArmLeft", "PAXSentryArmRight"}     # the station lists two perks at most (owner, 2026-12-19): the arms drop Lining F's Science 1
+
+
+def perk_checks(perks, edid):
+    """One check per perk family, at the highest rank any of the piece's mods asks for (a perk's ranks are separate forms, ids rising with rank),
+    and the shield arm's Intimidation 1 in place of the Armorer 1 its borrowed mod asked for."""
+    names = {k: dict(f).get("EDID", b"").rstrip(b"\0").decode() for _, k, f in esp.records(str(GAME), {"PERK"}) if k in perks}
+    best = {}
+    for k, name in names.items():
+        family = name.rstrip("0123456789")
+        if family not in best or k > best[family]:
+            best[family] = k
+    if edid in NO_SCIENCE:
+        best.pop("Science", None)
+    checks = {k: perks[k] for k in best.values()}
+    template = next(iter(checks.values()))
+    if edid in PERK_SWAP:
+        checks.pop(next((k for k in checks if names[k] == "Armorer01"), None), None)
+        checks[PERK_SWAP[edid]] = template[:12] + struct.pack("<I", PERK_SWAP[edid]) + template[16:]
+    return [checks[k] for k in sorted(checks)]
+
+
 def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
     words = TEXT[SECTION[edid]]
     name, desc = words["name"], words["description"]
@@ -120,6 +151,13 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
     else:
         mods.append(record("OMOD", OMOD_ID, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
                                                       text("MODL", model), sub("DATA", dict(vanilla("OMOD", model_mod))["DATA"])])))
+    if edid == "PAXSentryHelm":
+        fields = []
+        for t, d in vanilla("OMOD", HEADLAMP_VANILLA):
+            if t == "MODT":
+                continue                                  # the T-45 model's texture list
+            fields.append(text("EDID", "PAXSentryHeadlampBright") if t == "EDID" else text("MODL", HEADLAMP_MODEL) if t == "MODL" else sub(t, d))
+        mods.append(record("OMOD", HEADLAMP, b"".join(fields)))
     lining = LINING_F[edid]
     if edid in LINING_PLUS:                           # ours: the vanilla Lining F with the borrowed mod's effect entries added
         lining, source, k, _ = LINING_PLUS[edid]
@@ -135,7 +173,7 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
             mods.append(record("OMOD", lining, b"".join(fields)))
     misc = SLOT[edid]
     cost = misc
-    included = [OMOD_ID, lining, misc, MATERIAL_NULL]
+    included = [OMOD_ID, lining, misc, MATERIAL_NULL] + ([HEADLAMP] if edid == "PAXSentryHelm" else [])   # the lamp is its own mod: without it the light works and nothing shows
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
@@ -162,17 +200,16 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
     if edid == "PAXSentryArmLeft":
         body.append(u32("EITM", TAUNT_ENCH))              # the block taunt (papyrus/PAX/SentryTaunt.psc)
     armo = record("ARMO", ARMO_ID, b"".join(body))
-    total, perks = mod_costs({cost, LINING_F[edid]})
-    for item, n in EXTRAS[edid]:
+    total, perks = mod_costs({cost, LINING_F[edid]} | ({METAL_LINING[edid]} if edid in METAL_LINING else set()))
+    for item, n in EXTRAS.get(edid, ()):
         total[item] = total.get(item, 0) + n
-    science = max((k for k in perks if k != cherrybomb.ARMORER_1), default=None)
     parts = [(vanilla_piece, 1)] + sorted(total.items())
     cobj = record("COBJ", COBJ_ID, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),
-        text("DESC", "Uses up the matching T-60 piece, a servo mod, a Lining F and a spare part."),
+        text("DESC", "Uses up the matching T-60 piece, its servo mod, a Lining F and the light metal armor mod that lining borrows."),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
-        + [sub("CTDA", perks[k]) for k in (science, cherrybomb.ARMORER_1) if k in perks]))
-    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": TEXT["general"]["word"]})
+        + [sub("CTDA", d) for d in perk_checks(perks, edid)]))
+    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": TEXT["general"]["word"], "T-60f": TEXT["general"]["word"]})   # Lining F reads "T-60f"
 
 
 def groups():
@@ -181,6 +218,5 @@ def groups():
     made = [piece(*p) for p in PIECES]
     t_effect, t_ench, t_spell = taunt()
     return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]),
-            ("MGEF", [t_effect]), ("ENCH", [t_ench]), ("SPEL", [t_spell]),   # no recipes yet (owner, 2026-12-18): the COBJ ids stay reserved
-           
+            ("MGEF", [t_effect]), ("ENCH", [t_ench]), ("SPEL", [t_spell]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [o for m in made for o in m[0]])]
