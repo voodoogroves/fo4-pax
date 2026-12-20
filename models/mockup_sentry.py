@@ -75,10 +75,12 @@ def turning(a, b, spin=0.0):
     return lambda v: rodrigues(rodrigues(v, k1, dot, sin), b, c2, s2)
 
 
-def moved(path, scale, yaw, pitch, roll, at, mirror=False, colour=SENTRY_COLOUR, align=None, sx=1.0, horn=1.0):
+def moved(path, scale, yaw, pitch, roll, at, mirror=False, colour=SENTRY_COLOUR, align=None, sx=1.0, horn=1.0, prep=None):
     """A sentry model's shapes moved rigidly; `mirror` flips x first (a left part from a right one)."""
     nif = Nif(path)
     shapes = list(nif.shapes())
+    if prep:
+        shapes = prep(shapes)                                   # a hook that edits the shapes first (e.g. narrow one loose part)
     pts = [v for s in shapes for v in s["verts"]]
     centre = [(min(p[a] for p in pts) + max(p[a] for p in pts)) / 2 for a in range(3)]
     cy, sy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
