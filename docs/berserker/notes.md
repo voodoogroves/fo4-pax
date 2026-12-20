@@ -36,3 +36,9 @@ Plates from one family share a file space, so loose parts of one can be copied o
 - **Legs:** grafting 09's barbs onto plates 05/06 did not work (the plates are not built on the same drum; spikes bury or poke past the feet). Instead six cones (plate 10 part 23) placed by hand on the shins, asymmetric, scale 0.4 to 0.55:
   `--extra spike:sentrywastelandfrontarmor_10.nif:23,0.55,-0.85,0.25,0.45,-29,10,48` `...:23,0.45,-0.8,0.4,-0.4,-28,16,30` `...:23,0.4,-0.4,0.8,0.45,-24,23,54` `...:23,0.55,0.9,-0.1,0.4,30,6,40` `...:23,0.4,0.5,0.75,0.4,26,23,46` `...:23,0.45,0.85,0.3,-0.4,28,12,24` (each prefixed `--extra spike:sentrywastelandfrontarmor_10.nif:` on the legs command).
 - **Other blade and spike plates seen** (proofs in `work/renders/berserker/blades/`): front 10 (rib cage, studded centre plate), front 08 (plain ribs), arm 08 (stacked plates with two big blade cones), arm 09 and 10 (studded bands), waist 03 (spiked half-rings), top 10 (arch with two skulls and a spike). Not placed yet.
+
+## Shoulder spikes (mockup only, 2026-12-20)
+
+Five hand-placed cones (plate 10 part 23, scale 0.4 to 0.6) seated on the shoulder caps, asymmetric: two on the left cap (a tall one by the neck ring, a long one angled out over the edge), three on the right (tall by the ring, a long outer one, a short one pointing back). Add these `--extra`s to the arms command (each `--extra spike:sentrywastelandfrontarmor_10.nif:23,...`):
+`0.6,-0.3,0,1,-30,-6,144` `0.5,-0.8,0,0.6,-41,-8,136` `0.5,0.2,0.1,1,24,-8,144` `0.6,0.8,-0.1,0.5,38,-6,136` `0.4,0,-0.6,0.8,16,-4,141`.
+The caps span x 10 to 46 (mirrored for the left), z 122 to 148; a first try 6 units higher floated off the caps.
