@@ -2,6 +2,12 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-19: Sentry finished (named Bulwark T60)
+
+**Moved from the handoff:** - **Sentry (T-60 in sentry bot armor; branch `feature/sentry-model`, 2026-12-18, in main PAX, built and installed, six pieces, recipes on hold):** arms (with the manhole-cover shield), legs and helmet cap approved in game; torso is the T-60 body with only its front plate on the sentry texture (2026-12-19, approved; `retex_plate` in `writesentry.py`). Defaults per piece (Lining F plus Dense / Braced / Pneumatic / Padded, Medic Pump, Optimized Bracers, VATS Matrix Overlay), +50% HP. Ids `0x02000990` to `0x020009AE`. Quick build: `build/sentry-quick.sh` (8 s; the full `build.sh` takes 8 minutes). Names in `docs/sentry/text.md`. Everything is in [`sentry/notes.md`](sentry/notes.md), "In the game".
+  - **Sentry block taunt (left arm, 2026-12-19, played: pulled ghouls off a companion):** see `sentry/notes.md`. Boost numbers untuned.
+  - **Next, Sentry:** (0) recipes (COBJ ids reserved); (1) pa
+
 ## 2026-12-19: Sentry torso solved
 
 **2026-12-19, moved from the handoff (Sentry next steps as they stood on 12-18):** - **Next, Sentry:** (1) torso: fake it (owner, 2026-12-18): keep the plain T-60 chest and give its front plate a Sentry-like texture, with the handles and rails removed, to read as sentry bulk; no new geometry (the robot bib could not be made to fit the square T-60 front, see `sentry/notes.md`); (2) helmet: done enough; (3) recipes (COBJ ids reserved); (4) first-person pieces; (5) the other two T-60 sets.

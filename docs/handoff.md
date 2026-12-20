@@ -2,7 +2,7 @@
 
 Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Updated: 2026-12-19 (Sentry torso done: front plate on the sentry texture, played and approved; the rest as before).
+Updated: 2026-12-19 (Bulwark T60 / Sentry finished: recipes, names, paint, headlamp; Cherry Bomb names fixed).
 
 ## Start here
 
@@ -16,9 +16,9 @@ Updated: 2026-12-19 (Sentry torso done: front plate on the sentry texture, playe
 - **Proven in test mods, not in PAX yet:** the discovery mechanism (a picked-up tape sets a global that unlocks recipes; passed 2026-11-29) and the training helmet's model (`PAX Hat Test`, passed 2026-11-29).
 - **Built as a test, result not recorded:** the training menu tape (`build/test/training.sh`, MO2 mod `PAX Training Test`, 2026-12-03). Ask the owner whether it was played.
 - **Scrappy lock pass, Sapper torso, Pack Pouncer, Cherry Bomb, Dark Whisperer:** all built, played and in main PAX (Sapper torso only; its other five pieces not built). Full text of each entry: [`handoff-log.md`](handoff-log.md), 2026-12-18. Notes: `cherrybomb/`, `bearowl/`, `whisperer/`, `sets/`. Unchecked from the Scrappy lock pass: no slots on any piece, Hydraulic and Calibrated felt, Rusty Knuckles bleed, helmet AP cost, recipes craft. Whisperer to check: recipes craft, leg frame rate, text reads well. Sapper to do: arms, legs, helmet, neck guard, effects, final recipe.
-- **Sentry (T-60 in sentry bot armor; branch `feature/sentry-model`, 2026-12-18, in main PAX, built and installed, six pieces, recipes on hold):** arms (with the manhole-cover shield), legs and helmet cap approved in game; torso is the T-60 body with only its front plate on the sentry texture (2026-12-19, approved; `retex_plate` in `writesentry.py`). Defaults per piece (Lining F plus Dense / Braced / Pneumatic / Padded, Medic Pump, Optimized Bracers, VATS Matrix Overlay), +50% HP. Ids `0x02000990` to `0x020009AE`. Quick build: `build/sentry-quick.sh` (8 s; the full `build.sh` takes 8 minutes). Names in `docs/sentry/text.md`. Everything is in [`sentry/notes.md`](sentry/notes.md), "In the game".
-  - **Sentry block taunt (left arm, 2026-12-19, played: pulled ghouls off a companion):** see `sentry/notes.md`. Boost numbers untuned.
-  - **Next, Sentry:** (0) recipes (COBJ ids reserved); (1) paint played and approved? (fixed hazard orange, plate bands only, built 2026-12-19, `docs/sentry/notes.md` "Paint"); (2) maybe rename the arm effect to "Bulwark" and tune the numbers after a fight; (3) first-person pieces; (4) check the cap-sliver fix; (5) more chest detail; (6) the other two T-60 sets.
+- **Bulwark T60 (the Sentry: T-60 in sentry bot armor; in main PAX, built, installed, played 2026-12-19):** six pieces named "Bulwark T60 ..." (editor ids `PAXSentry*`), recipes on the PAX tab (Lining F, Misc mod, light-metal lining mod, steel and a Blood Pack on the shield arm; two perk checks each, the left arm Armorer 4 and Intimidation 1), Bulwark block taunt on the left arm (14 m pull plus 100 DR / ER for 15 s; numbers untuned), fixed hazard-orange paint on the plate bands, bright T-60 headlamp. Notes: `sentry/notes.md`.
+  - **Next, Bulwark:** tune the Bulwark numbers in a real fight; first-person pieces; check the cap-sliver fix; more chest detail; the other two T-60 sets (next Sentry-style piece: aggro pull on a melee kill plus armor-HP recovery); arm blades as fist weapons (roadmap).
+- **Cherry Bomb and Sapper naming rules** now swap Lining C's word too (2026-12-19, played).
 - **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
 
 ## 1.0 scope (owner, 2026-12-09, logged 2026-12-11)
