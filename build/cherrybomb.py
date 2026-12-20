@@ -166,7 +166,7 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, brand="Che
         text("DESC", "Uses up the matching T-51 piece, a servo mod, a Lining C and a car part."),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in (science, ARMORER_1) if k in perks]))
-    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": brand}), arma
+    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": brand, "T-51c": brand}), arma
 
 
 CLONED = set()
