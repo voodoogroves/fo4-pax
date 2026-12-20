@@ -42,3 +42,13 @@ Plates from one family share a file space, so loose parts of one can be copied o
 Five hand-placed cones (plate 10 part 23, scale 0.4 to 0.6) seated on the shoulder caps, asymmetric: two on the left cap (a tall one by the neck ring, a long one angled out over the edge), three on the right (tall by the ring, a long outer one, a short one pointing back). Add these `--extra`s to the arms command (each `--extra spike:sentrywastelandfrontarmor_10.nif:23,...`):
 `0.6,-0.3,0,1,-30,-6,144` `0.5,-0.8,0,0.6,-41,-8,136` `0.5,0.2,0.1,1,24,-8,144` `0.6,0.8,-0.1,0.5,38,-6,136` `0.4,0,-0.6,0.8,16,-4,141`.
 The caps span x 10 to 46 (mirrored for the left), z 122 to 148; a first try 6 units higher floated off the caps.
+
+## Chest centre plate spikes (mockup only, 2026-12-20)
+
+Four hand-placed cones (plate 10 part 23, scale 0.3 to 0.4) on the front face of plate 06's centre plate (its loose part 12: x -6 to 6, z 113 to 134, front face normal about (0, 0.97, 0.24)), staggered up the plate and fanned. Add to the chest command (each `--extra spike:sentrywastelandfrontarmor_10.nif:23,...`):
+`0.35,-0.3,0.9,0.3,-2,32.7,119` `0.4,0.35,0.9,0.2,3,29.8,125` `0.3,-0.2,0.8,0.55,-3,27.4,130` `0.3,0.5,0.8,0.3,5,31.5,121.5`.
+They are short (studs or barbs); longer or more of them is an easy bump.
+
+## Where to pick up (end of the mockup stage, 2026-12-20)
+
+Every piece is placed in the mockups above (legs, chest and chest spikes, shoulders and spikes, both forearm drums, head plate). Owner: finish the tuning in game. Next: build the real model with a `writeberserker.py` in the style of `writesentry.py` (the `moved()` placement function in `mockup_sentry.py` is exposed as `moved.last_move` for the writers), the records and ids in `build/MAP.md` and `build/berserker.py` (next free id `0x020009B3`), the melee-kill taunt script, the in-combat power armor health effect, names and recipes.
