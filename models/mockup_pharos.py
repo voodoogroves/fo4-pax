@@ -164,12 +164,12 @@ def arm_gauges(cuff, scale, dial_scale, valve_scale, out_dir, surface=None):
         r = (max(h) if h else 0.0) * scale + lift
         return tuple(c[k] + axis[k] * t0 + side[k] * s + n[k] * r for k in range(3))
     out = []
-    for n_dial, t, s in ((6, -0.75, -2.0), (2, -0.45, 2.5), (4, -0.15, -2.0)):
+    for n_dial, t, s in ((6, -0.85, -2.0), (2, -0.62, 2.5), (4, -0.4, -2.0)):
         part = all_parts(Nif(SRC + DIALS[0] % n_dial))[0]
         out.append(put(part, CHROME, axis, side, n, (dial_scale,) * 3, at(t, s), anchor=(0.0, 0.0, 0.0)))
     valve = all_parts(Nif(SRC + DIALS[1]))
     for part in valve:
-        out.append(put(part, VANE, axis, side, n, (valve_scale,) * 3, at(0.25, 0.0), anchor=(0.0, 0.0, 0.0)))
+        out.append(put(part, VANE, axis, side, n, (valve_scale,) * 3, at(-0.22, 0.0), anchor=(0.0, 0.0, 0.0)))
     return out, at, axis, n
 
 
@@ -218,7 +218,7 @@ def main():
         big = scaled(cuff, BRONZE, args.cuff)
         surface = [v for q in arm for v in q[1][0]["verts"]]
         gauges, at, axis, n = arm_gauges(big[1], 1.0, args.dial, args.valve, face, surface)
-        pipe = tube([at(0.25, 0.0, 1.2), at(-0.05, 4.5, 1.2), at(-0.3, -4.5, 1.2), at(-0.8, 0.0, 1.0)], 0.7, BRONZE)
+        pipe = tube([at(-0.22, 0.0, 1.2), at(-0.3, 4.5, 1.2), at(-0.5, -4.5, 1.2), at(-0.9, 0.0, 1.0)], 0.7, BRONZE)
         render(arm + gauges + [pipe], args.size, os.path.join(args.outdir, "pharos_arm.png"))
         return
     tubes = cb["shoulder_launchers"](rise=args.rise)
@@ -228,10 +228,16 @@ def main():
         lamp = (lamps(-1, (dx, dy, dz), args.lamp_scale, bones) + lamps(1, (-dx, dy, dz), args.lamp_scale, bones))
     if args.tank:
         v = [float(x) for x in args.tank.split(",")]
-        for b, n, q in outfit(bones):
-            if (b == "Chest_Rear_Skin" and n in (158, 96)):
-                pts, c = span(q)
-                lamp.append(put(q, BRONZE if n == 158 else VANE, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (v[3] if len(v) > 3 else 1.0,) * 3, tuple(v[:3]), anchor=span(next(qq for bb, nn, qq in outfit(bones) if nn == 158 and bb == "Chest_Rear_Skin"))[1]))
+        k = v[3] if len(v) > 3 else 1.0
+        body = next(q for b, n, q in outfit(bones) if b == "Chest_Rear_Skin" and n == 158)
+        pts, _ = span(body)
+        trim = lambda a: (sorted(p[a] for p in pts)[len(pts) // 20], sorted(p[a] for p in pts)[-len(pts) // 20])
+        mid = tuple(sum(trim(a)) / 2 for a in range(3))       # the cylinder's own centre, not the valve's pull on the average
+        lamp.append(put(body, BRONZE, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (k,) * 3, tuple(v[:3]), anchor=mid))
+        half = (trim(2)[1] - trim(2)[0]) / 2 * k
+        top = v[2] + half
+        # the hose leaves the tank's top at the wearer's left and runs up and in, into the armour
+        lamp.append(tube([(v[0] - 8.0, v[1], top - 1.0), (v[0] - 8.0, v[1], top + 6.0), (v[0] - 6.0, v[1] + 3.0, top + 10.0), (v[0] - 4.0, v[1] + 7.0, top + 14.0)], 1.1, VANE))
     y = TANK_Y + 5.0          # the launchers' own forward shift
     for s in [float(x) for x in args.scales.split(",")]:
         if args.diver and args.fit:
