@@ -328,8 +328,7 @@ def leg_fittings(lv):
 
     # ends: (z, front-back offset from the calf's middle); the left calf's follows the owner's yellow line
     return [lay(4, "L", -1.0, ((22.0, -1.0), (40.0, 2.0)), BRONZE),
-            lay(2, "R", 1.0, ((17.0, -4.0), (29.0, -4.0)), VANE),
-            lay(3, "R", 1.0, ((34.0, 4.0), (45.0, 4.0)), BRONZE)]
+            lay(4, "R", 1.0, ((22.0, -1.0), (40.0, 2.0)), BRONZE)]
 
 
 def main():
