@@ -106,6 +106,73 @@ def diver_fittings(c, scale, y_pole, foot, lamp_at, hose_r):
     return out
 
 
+OUTFIT = os.path.join(REPO, "work/pharos/diver/meshes/dlc03/armor/divingsuit/moutfit.nif")
+SRC = os.path.join(REPO, "work/pharos/src/meshes/")
+DIALS = ("setdressing/machinekit/machineparts/macconpaneldial%02d.nif", "setdressing/valves/valve01.nif")
+
+
+def outfit(bones):
+    """The diver outfit's loose parts on the PA skeleton, as (dominant bone, vertex count, (shape, tris)); the
+    human skeleton's two rib helper bones stand in on the chest."""
+    bones = dict(bones, L_RibHelper=bones["Chest"], R_RibHelper=bones["Chest"])
+    out = []
+    for shape in place["posed"](OUTFIT, bones):
+        if shape["name"] != "MOutfit:0":
+            continue
+        for tris in loose_parts(shape, False):
+            first = next(iter({i for t in tris for i in t}))
+            bone = shape["bones"][max(shape["weights"][first], key=lambda bw: bw[1])[0]]
+            out.append((bone, len(tris), (shape, tris)))
+    return out
+
+
+def span(part):
+    shape, tris = part
+    pts = [shape["verts"][i] for t in tris for i in t]
+    return pts, tuple(sum(p[k] for p in pts) / len(pts) for k in range(3))
+
+
+def scaled(part, colour, scale, shift=(0.0, 0.0, 0.0)):
+    pts, c = span(part)
+    shape, tris = part
+    v = [tuple(c[k] + (p[k] - c[k]) * scale + shift[k] for k in range(3)) for p in shape["verts"]]
+    return (colour, ({"verts": v, "tris": tris, "weights": [], "bones": []}, tris))
+
+
+def arm_gauges(cuff, scale, dial_scale, valve_scale, out_dir, surface=None):
+    """Gauges and a valve on the back of the left forearm cuff (the side you see when you look at the arm).
+    out_dir: horizontal direction the gauges face (suit space)."""
+    pts, c = span(cuff)
+    zs = sorted(p[2] for p in pts)
+    lo = [p for p in pts if p[2] < zs[len(zs) // 5]]
+    hi = [p for p in pts if p[2] > zs[-len(zs) // 5]]
+    axis = cb["norm"](tuple(sum(p[k] for p in hi) / len(hi) - sum(p[k] for p in lo) / len(lo) for k in range(3)))   # wrist to elbow, up
+    d = sum(out_dir[k] * axis[k] for k in range(3))
+    n = cb["norm"](tuple(out_dir[k] - d * axis[k] for k in range(3)))
+    side = cb["cross"](n, axis)
+    length = (max(sum((p[k] - c[k]) * axis[k] for k in range(3)) for p in pts) - min(sum((p[k] - c[k]) * axis[k] for k in range(3)) for p in pts)) * 0.5
+    def dot(p, v):
+        return sum((p[k] - c[k]) * v[k] for k in range(3))
+    ref = surface if surface is not None else pts
+    local = [(dot(p, axis), dot(p, side), dot(p, n)) for p in ref]
+
+    def at(t, s=0.0, lift=0.0):
+        """Point on the arm's own surface at t (along the arm, -1 wrist to +1 elbow, in half-cuff lengths) and s
+        sideways, lifted off it by `lift`: the highest surface point within 3.5 of that spot."""
+        t0 = t * length
+        h = [z for a, b, z in local if (a - t0) ** 2 + (b - s) ** 2 < 3.5 ** 2]
+        r = (max(h) if h else 0.0) * scale + lift
+        return tuple(c[k] + axis[k] * t0 + side[k] * s + n[k] * r for k in range(3))
+    out = []
+    for n_dial, t, s in ((6, -0.75, -2.0), (2, -0.45, 2.5), (4, -0.15, -2.0)):
+        part = all_parts(Nif(SRC + DIALS[0] % n_dial))[0]
+        out.append(put(part, CHROME, axis, side, n, (dial_scale,) * 3, at(t, s), anchor=(0.0, 0.0, 0.0)))
+    valve = all_parts(Nif(SRC + DIALS[1]))
+    for part in valve:
+        out.append(put(part, VANE, axis, side, n, (valve_scale,) * 3, at(0.25, 0.0), anchor=(0.0, 0.0, 0.0)))
+    return out, at, axis, n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/pharos"))
@@ -118,6 +185,12 @@ def main():
     ap.add_argument("--fit", action="store_true", help="with --diver: add the side lamp and the back hose")
     ap.add_argument("--lamp-at", default="8.5,3.0,152.5", help="helmet lamp centre in suit space")
     ap.add_argument("--hose", type=float, default=1.1, help="hose radius")
+    ap.add_argument("--arm", action="store_true", help="draw only the left arm: the diver forearm cuff, gauges, valve and pipe")
+    ap.add_argument("--cuff", type=float, default=1.3, help="diver cuff scale about its own centre")
+    ap.add_argument("--dial", type=float, default=1.0)
+    ap.add_argument("--valve", type=float, default=0.14)
+    ap.add_argument("--face", default="-0.35,0.9,0.0", help="direction the gauges face (suit space, horizontal)")
+    ap.add_argument("--tank", default="", help="mount the diver back tank low: x,y,z[,scale] centre in suit space")
     ap.add_argument("--lamp-scale", type=float, default=1.0)
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
@@ -137,11 +210,28 @@ def main():
             v = [tuple(c[k] + (p[k] - c[k]) * args.diver for k in range(3)) for p in q["verts"]]
             suit.append((BRONZE, (dict(q, verts=v), q["tris"])))
         helm_c = c
+    if args.arm:
+        parts = outfit(bones)
+        cuff = next(q for b, n, q in parts if b.startswith("LArm_ForeArm") and n == 704)
+        arm = [(BODY, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_larm.nif", bones)]
+        face = tuple(float(x) for x in args.face.split(","))
+        big = scaled(cuff, BRONZE, args.cuff)
+        surface = [v for q in arm for v in q[1][0]["verts"]]
+        gauges, at, axis, n = arm_gauges(big[1], 1.0, args.dial, args.valve, face, surface)
+        pipe = tube([at(0.25, 0.0, 1.2), at(-0.05, 4.5, 1.2), at(-0.3, -4.5, 1.2), at(-0.8, 0.0, 1.0)], 0.7, BRONZE)
+        render(arm + gauges + [pipe], args.size, os.path.join(args.outdir, "pharos_arm.png"))
+        return
     tubes = cb["shoulder_launchers"](rise=args.rise)
     lamp = []
     if args.lamps != "off":
         dx, dy, dz = (float(x) for x in args.lamps.split(","))
         lamp = (lamps(-1, (dx, dy, dz), args.lamp_scale, bones) + lamps(1, (-dx, dy, dz), args.lamp_scale, bones))
+    if args.tank:
+        v = [float(x) for x in args.tank.split(",")]
+        for b, n, q in outfit(bones):
+            if (b == "Chest_Rear_Skin" and n in (158, 96)):
+                pts, c = span(q)
+                lamp.append(put(q, BRONZE if n == 158 else VANE, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (v[3] if len(v) > 3 else 1.0,) * 3, tuple(v[:3]), anchor=span(next(qq for bb, nn, qq in outfit(bones) if nn == 158 and bb == "Chest_Rear_Skin"))[1]))
     y = TANK_Y + 5.0          # the launchers' own forward shift
     for s in [float(x) for x in args.scales.split(",")]:
         if args.diver and args.fit:
