@@ -11,6 +11,7 @@ The pictures are derived from game files: keep them out of every repo.
 """
 import argparse
 import os
+import math
 import runpy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,6 +68,44 @@ def lamps(side, offset=(0.0, 0.0, 0.0), scale=1.0, bones=None):
     return out
 
 
+def tube(pts, radius, colour, sides=8, steps=24):
+    """A hose: a cubic Bezier through the four control points `pts`, swept as a round tube."""
+    def at(t):
+        u = 1 - t
+        return tuple(u**3 * pts[0][k] + 3 * u * u * t * pts[1][k] + 3 * u * t * t * pts[2][k] + t**3 * pts[3][k] for k in range(3))
+    path = [at(i / steps) for i in range(steps + 1)]
+    verts, tris = [], []
+    for i, p in enumerate(path):
+        a, b = path[max(i - 1, 0)], path[min(i + 1, steps)]
+        d = cb["norm"](tuple(b[k] - a[k] for k in range(3)))
+        side = cb["norm"](cb["cross"](d, (0.0, 0.0, 1.0) if abs(d[2]) < 0.9 else (1.0, 0.0, 0.0)))
+        up = cb["cross"](side, d)
+        for j in range(sides):
+            ang = 2 * math.pi * j / sides
+            verts.append(tuple(p[k] + radius * (math.cos(ang) * side[k] + math.sin(ang) * up[k]) for k in range(3)))
+    for i in range(steps):
+        for j in range(sides):
+            a, b = i * sides + j, i * sides + (j + 1) % sides
+            tris += [(a, b, b + sides), (a, b + sides, a + sides)]
+    return (colour, ({"verts": verts, "tris": tris, "weights": [], "bones": []}, tris))
+
+
+def diver_fittings(c, scale, y_pole, foot, lamp_at, hose_r):
+    """The side lamp and the hose for the diver helmet scaled `scale` about its centre c: the lamp up on the
+    right as on the T-51 (the T-51's headlamp housing is at x 3..9, z 148..156); the hose from the helmet's back
+    port (local 0, -15, 138.6) down to the beacon pole's foot."""
+    def sc(p):
+        return tuple(c[k] + (p[k] - c[k]) * scale for k in range(3))
+    out = []
+    lx, ly, lz = lamp_at
+    out.append(cb["ellipsoid"]((lx, ly, lz), (2.8, 3.4, 2.8), BRONZE))
+    out.append(cb["ellipsoid"]((lx, ly + 2.4, lz), (2.0, 1.4, 2.0), FLAME))
+    port = sc((0.05, -14.95, 138.6))
+    end = (0.0, y_pole - 1.0, foot + 42.0)
+    out.append(tube([port, (port[0], port[1] - 14.0, port[2] - 4.0), (end[0], end[1] - 14.0, end[2] - 4.0), end], hose_r, VANE))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/pharos"))
@@ -76,6 +115,9 @@ def main():
     ap.add_argument("--size", type=int, default=560)
     ap.add_argument("--lamps", default="0,0,0", help="shift of the left lamp cluster in suit space (x is mirrored for the right); 'off' to leave them out")
     ap.add_argument("--diver", type=float, default=0.0, help="wear the Far Harbor diver helmet at this scale instead of the T-51 helmet (0 = off)")
+    ap.add_argument("--fit", action="store_true", help="with --diver: add the side lamp and the back hose")
+    ap.add_argument("--lamp-at", default="8.5,3.0,152.5", help="helmet lamp centre in suit space")
+    ap.add_argument("--hose", type=float, default=1.1, help="hose radius")
     ap.add_argument("--lamp-scale", type=float, default=1.0)
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
@@ -94,6 +136,7 @@ def main():
         for q in head:
             v = [tuple(c[k] + (p[k] - c[k]) * args.diver for k in range(3)) for p in q["verts"]]
             suit.append((BRONZE, (dict(q, verts=v), q["tris"])))
+        helm_c = c
     tubes = cb["shoulder_launchers"](rise=args.rise)
     lamp = []
     if args.lamps != "off":
@@ -101,6 +144,8 @@ def main():
         lamp = (lamps(-1, (dx, dy, dz), args.lamp_scale, bones) + lamps(1, (-dx, dy, dz), args.lamp_scale, bones))
     y = TANK_Y + 5.0          # the launchers' own forward shift
     for s in [float(x) for x in args.scales.split(",")]:
+        if args.diver and args.fit:
+            lamp = lamp + diver_fittings(helm_c, args.diver, y, args.foot, tuple(float(x) for x in args.lamp_at.split(",")), args.hose)
         head = args.foot + 290.0 * s
         render(suit + tubes + lamp + pole(s, args.foot, y), args.size, os.path.join(args.outdir, "pharos_%s_%s.png" % ("diver" if args.diver else "back", s)))
         print("scale", s, "flame top at z %.0f (helmet top 156.8)" % head, flush=True)
