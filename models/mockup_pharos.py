@@ -255,12 +255,16 @@ def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False, moun
         else:                                            # a long rib: shorten it
             new = [(v[0], f(v[1]), v[2]) for v in old]
             colour = BRONZE if name == "BroadsiderReceiver" else VANE
-        kk = (radius + 0.8) / 11.0                       # snug round the shell
-        new = [(v[0] * kk, v[1], -13.9 + (v[2] + 13.9) * kk) for v in new]
+        # snug round the shell, with every bar keeping its full thickness: a part's middle moves in, its bars do not shrink
+        kk = (radius + 1.6) / 11.4
+        rr = [((v[0]) ** 2 + (v[2] + 13.9) ** 2) ** 0.5 for v in new]
+        r_mid = sorted(rr)[len(rr) // 2]
+        new = [(v[0] * (r_mid * (kk - 1) + r) / r if r > 1e-6 else v[0], v[1], -13.9 + (v[2] + 13.9) * (r_mid * (kk - 1) + r) / r if r > 1e-6 else v[2])
+               for v, r in zip(new, rr)]
         remap = {i: n for n, i in enumerate(used)}
         t2 = [tuple(remap[i] for i in t) for t in tris]
         part = ({"verts": new, "tris": t2, "weights": [], "bones": []}, t2)
-        at = tuple(c[j] + up[j] * elbow for j in range(3))      # the frame's rear end sits at the elbow end of the shell
+        at = tuple(c[j] + up[j] * (elbow + 2.0) for j in range(3))      # the frame's rear end sits at the elbow end of the shell
         out.append(put(part, colour, side, hand, outward, (1.0, 1.0, 1.0), at, anchor=(0.0, 0.0, -13.9)))
     return out
 
