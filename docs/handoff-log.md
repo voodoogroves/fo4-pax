@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-21: Nuka-World sentry paused
+
+Session work, all flat-colour mockups (no game model): found the Nuka-World sentry parts, tried T-51 and Hellfire frames (no better; Hellfire needs a CC master), stripped the T-60 torso and arms, and placed the sentry kit on the bare frame. Everything found is in `roadmap.md`, "T-60 sentry suits". The owner paused it to think; the next session is likely Sapper. No handoff lines were removed.
+
 ## 2026-12-20: Berserker built
 
 **Moved from the handoff:** - **Berserker (second PAX sentry, Wasteland plates on the T-60; mockups finished 2026-12-20, nothing built yet, in main):** legs, chest (plus spikes), shoulders (plus spikes), both forearm drums, head plate, all placed in flat-colour mockups; every command and setting is in `berserker/notes.md`. **Next:** the real model (a `writeberserker.py` like `writesentry.py`), records and ids (`build/MAP.md`, next free `0x020009B3`), the melee-kill taunt, the in-combat power armor health effect, names and recipes; then tune in game.
