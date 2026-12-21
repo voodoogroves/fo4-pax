@@ -19,7 +19,9 @@ cb = runpy.run_path(os.path.join(HERE, "mockup_cherrybomb.py"))
 Nif, render, all_parts, COLOURS, place, PA, put = (cb[k] for k in ("Nif", "render", "all_parts", "COLOURS", "place", "PA", "put"))
 BODY, CHROME, FRAME, LAMP = cb["BODY"], cb["CHROME"], cb["FRAME"], cb["LAMP"]
 TANK_Y, TANK_TOP = cb["TANK_Y"], cb["TANK_TOP"]
-BRONZE, FLAME, VANE = 7, 8, 9
+BRONZE, FLAME, VANE, PORT, STARBOARD = 7, 8, 9, 10, 11
+loose_parts = cb["nifpreview"]["loose_parts"]
+TESLA = os.path.join(REPO, "work/pharos/tesla/meshes/actors/dlc01/powerarmor/characterassets/mods/pa_t60_tesla_%sarm.nif")
 
 POLE = os.path.join(REPO, "work/pharos/src/meshes/dlc03/setdressing/quest/fogcondensor/fogcondensor01.nif")
 SKIP = {21, 27}          # the water and glow decals at the foot
@@ -40,6 +42,30 @@ def pole(scale, base_z, y):
     return out
 
 
+def lamps(side, offset=(0.0, 0.0, 0.0), scale=1.0, bones=None):
+    """The Tesla T-60 shoulder lamp cluster (the loose pieces skinned wholly to the pauldron bone, bulbs, stalks
+    and cables, with their glow twins), posed on the T-51 skeleton. side -1 left (port, red), +1 right (starboard,
+    green). offset: suit-space shift after posing; scale: about the cluster's centre."""
+    word, bone = ("l", "L_Pauldron") if side < 0 else ("r", "R_Pauldron")
+    pieces = []
+    for shape in place["posed"](TESLA % word, bones):
+        if not shape["name"].startswith("Telsa_"):
+            continue
+        for tris in loose_parts(shape, False):
+            used = {i for t in tris for i in t}
+            if all(max(shape["weights"][i], key=lambda bw: bw[1])[0] < len(shape["bones"])
+                   and shape["bones"][max(shape["weights"][i], key=lambda bw: bw[1])[0]] == bone for i in used):
+                pieces.append((shape, tris))
+    pts = [shape["verts"][i] for shape, tris in pieces for t in tris for i in t]
+    c = tuple(sum(v[k] for v in pts) / len(pts) for k in range(3))
+    out = []
+    for shape, tris in pieces:
+        v = [tuple(c[k] + (p[k] - c[k]) * scale + offset[k] for k in range(3)) for p in shape["verts"]]
+        out.append((PORT if side < 0 else STARBOARD, ({"verts": v, "tris": tris, "weights": [], "bones": []}, tris)))
+    print("lamps", word, len(pieces), "pieces, centre", tuple(round(x, 1) for x in c))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/pharos"))
@@ -47,21 +73,27 @@ def main():
     ap.add_argument("--rise", type=float, default=21.0, help="launcher rise, as Cherry Bomb")
     ap.add_argument("--foot", type=float, default=112.0, help="height of the pole's foot")
     ap.add_argument("--size", type=int, default=560)
+    ap.add_argument("--lamps", default="0,0,0", help="shift of the left lamp cluster in suit space (x is mirrored for the right); 'off' to leave them out")
+    ap.add_argument("--lamp-scale", type=float, default=1.0)
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     COLOURS[:] = [("body", (170, 24, 34)), ("chrome", (205, 210, 216)), ("frame", (70, 70, 72)),
                   ("lamp", (250, 190, 60)), ("lens", (255, 80, 80)), ("brake", (255, 30, 30)),
-                  ("bronze", (150, 112, 62)), ("flame", (255, 225, 90)), ("vane", (70, 170, 150)), ("z", (0, 0, 0))]
+                  ("bronze", (150, 112, 62)), ("flame", (255, 225, 90)), ("vane", (70, 170, 150)), ("port", (235, 30, 30)), ("starboard", (30, 215, 60)), ("z", (0, 0, 0))]
     bones = place["skeleton"](PA + "skeleton.nif")
     suit = []
     for n in ("body", "helmet", "larm", "rarm"):
         suit += [(BODY, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_%s.nif" % n, bones)]
     suit += [(FRAME, (q, q["tris"])) for q in place["posed"](PA + "frame.nif", bones)]
     tubes = cb["shoulder_launchers"](rise=args.rise)
+    lamp = []
+    if args.lamps != "off":
+        dx, dy, dz = (float(x) for x in args.lamps.split(","))
+        lamp = (lamps(-1, (dx, dy, dz), args.lamp_scale, bones) + lamps(1, (-dx, dy, dz), args.lamp_scale, bones))
     y = TANK_Y + 5.0          # the launchers' own forward shift
     for s in [float(x) for x in args.scales.split(",")]:
         head = args.foot + 290.0 * s
-        render(suit + tubes + pole(s, args.foot, y), args.size, os.path.join(args.outdir, "pharos_back_%s.png" % s))
+        render(suit + tubes + lamp + pole(s, args.foot, y), args.size, os.path.join(args.outdir, "pharos_back_%s.png" % s))
         print("scale", s, "flame top at z %.0f (helmet top 156.8)" % head, flush=True)
 
 
