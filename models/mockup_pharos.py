@@ -191,6 +191,34 @@ def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False, moun
     lo = [p for p in pts if p[2] < zs[len(zs) // 5]]
     hi = [p for p in pts if p[2] > zs[-len(zs) // 5]]
     up = cb["norm"](tuple(sum(p[k] for p in hi) / len(hi) - sum(p[k] for p in lo) / len(lo) for k in range(3)))   # wrist to elbow
+    # find the forearm shell's own centre line (the diver cuff only gives a first guess): the middle of the shell's
+    # cross-section in its lower and upper half, and the shell's radius about that line
+    dot = lambda a, b: sum(x * y for x, y in zip(a, b))
+    sub = lambda a, b: tuple(x - y for x, y in zip(a, b))
+    e1 = cb["norm"](cb["cross"](up, (0.0, 1.0, 0.0)))
+    e2 = cb["cross"](up, e1)
+    shell = [p for p in surface if wrist <= dot(sub(p, c), up) <= elbow]
+    mid = (wrist + elbow) / 2
+    ends = []
+    for half in ([p for p in shell if dot(sub(p, c), up) < mid], [p for p in shell if dot(sub(p, c), up) >= mid]):
+        mids = []
+        for e in (e1, e2):
+            v = sorted(dot(sub(p, c), e) for p in half)
+            mids.append((v[len(v) // 20] + v[-1 - len(v) // 20]) / 2)
+        sm = sum(dot(sub(p, c), up) for p in half) / len(half)
+        ends.append(tuple(c[j] + up[j] * sm + e1[j] * mids[0] + e2[j] * mids[1] for j in range(3)) + (sm,))
+    (lo_p, lo_s), (hi_p, hi_s) = (ends[0][:3], ends[0][3]), (ends[1][:3], ends[1][3])
+    up = cb["norm"](sub(hi_p, lo_p))
+    axis_at = lambda sv: tuple(lo_p[j] + (hi_p[j] - lo_p[j]) * (sv - lo_s) / (hi_s - lo_s) for j in range(3))
+    c_old = c
+    c = axis_at(0.0)                                      # the centre line, where the cuff centre would be
+    def off_axis(p):
+        d = sub(p, c)
+        t = dot(d, up)
+        return sum((d[j] - t * up[j]) ** 2 for j in range(3)) ** 0.5
+    rs = sorted(off_axis(p) for p in shell)
+    radius = rs[int(len(rs) * 0.9)]
+    print("forearm centre line moved %.1f from the cuff's; shell radius %.1f (frame hoops are 11 out)" % (sum((a - b) ** 2 for a, b in zip(c, c_old)) ** 0.5, radius))
     hand = tuple(-x for x in up)
     out_dir = (1.0, 0.3, 0.0)
     d = sum(out_dir[k] * up[k] for k in range(3))
@@ -227,6 +255,8 @@ def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False, moun
         else:                                            # a long rib: shorten it
             new = [(v[0], f(v[1]), v[2]) for v in old]
             colour = BRONZE if name == "BroadsiderReceiver" else VANE
+        kk = (radius + 0.8) / 11.0                       # snug round the shell
+        new = [(v[0] * kk, v[1], -13.9 + (v[2] + 13.9) * kk) for v in new]
         remap = {i: n for n, i in enumerate(used)}
         t2 = [tuple(remap[i] for i in t) for t in tris]
         part = ({"verts": new, "tris": t2, "weights": [], "bones": []}, t2)
