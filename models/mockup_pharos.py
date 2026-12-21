@@ -269,6 +269,43 @@ def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False, moun
     return out
 
 
+def leg_fittings(lv):
+    """Left calf: three round pipes down the outside between two bronze straps (the sentry's hoop pipes were flat
+    strips, so these are swept tubes of the same length and spacing); right calf: a rope coil of five turns."""
+    out = []
+
+    def slice_(v, z):
+        q = [p for p in v if abs(p[2] - z) < 1.5]
+        xs, ys = [p[0] for p in q], [p[1] for p in q]
+        return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2, min(xs), max(xs)
+
+    ztop, zbot = 46.0, 14.0
+    v = lv["L"]
+    for off in (-4.0, 0.0, 4.0):
+        pts = []
+        for z in (ztop, ztop - (ztop - zbot) / 3, zbot + (ztop - zbot) / 3, zbot):
+            xc, yc, rx, ry, xmin, xmax = slice_(v, z)
+            pts.append((xmin - 1.3, yc + off, z))
+        out.append(tube(pts, 0.9, BRONZE))
+    for z in (ztop - 3.0, zbot + 3.0):
+        xc, yc, rx, ry, xmin, xmax = slice_(v, z)
+        x = xmin - 1.3
+        out.append(tube([(x, yc - 7.0, z), (x, yc - 2.3, z), (x, yc + 2.3, z), (x, yc + 7.0, z)], 1.6, BRONZE, steps=2))
+    v = lv["R"]
+    turns, steps_per = 5, 16
+    n = turns * steps_per
+    path = []
+    for i in range(n + 1):
+        t = i / n
+        z = zbot + 2.0 + t * (ztop - zbot - 6.0)
+        xc, yc, rx, ry, xmin, xmax = slice_(v, z)
+        a = 2 * math.pi * turns * t
+        path.append((xc + (rx + 1.4) * math.cos(a), yc + (ry + 1.4) * math.sin(a), z))
+    for p0, p1 in zip(path, path[1:]):
+        out.append(tube([p0, tuple(p0[k] + (p1[k] - p0[k]) / 3 for k in range(3)), tuple(p0[k] + (p1[k] - p0[k]) * 2 / 3 for k in range(3)), p1], 1.0, FLAME, sides=6, steps=1))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/pharos"))
@@ -283,6 +320,7 @@ def main():
     ap.add_argument("--hose", type=float, default=1.1, help="hose radius")
     ap.add_argument("--arm", action="store_true", help="draw only the left arm: the diver forearm cuff, gauges, valve and pipe")
     ap.add_argument("--rarm", action="store_true", help="draw only the right arm with the Broadsider frame and pistons wrapped round the forearm")
+    ap.add_argument("--legs", action="store_true", help="draw only the T-51 legs: Berserker-style pipes down the left calf, a rope coil on the right")
     ap.add_argument("--pistons", action="store_true", help="with --rarm: swing the front pistons back along the forearm")
     ap.add_argument("--mount", default="top", choices=["top", "low"], help="with --pistons: where the piston ends meet the elbow-end hoop")
     ap.add_argument("--cuff", type=float, default=1.3, help="diver cuff scale about its own centre")
@@ -322,6 +360,14 @@ def main():
                     vv = [q["verts"][i] for t in g_ for i in t]
                     print(len(g_), [round(sum(v[k] for v in vv) / len(vv), 1) for k in range(3)])
         render(arm + broadsider_frame(cuff, surface, pistons=args.pistons, mount=args.mount), args.size, os.path.join(args.outdir, "pharos_rarm_%s.png" % args.mount))
+        return
+    if args.legs:
+        legs = {}
+        for side_, n_ in (("L", "lleg"), ("R", "rleg")):
+            legs[side_] = [(BODY, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_%s.nif" % n_, bones)]
+        lv = {k: [v for _, (q, _t) in parts_ for v in q["verts"]] for k, parts_ in legs.items()}
+        out = legs["L"] + legs["R"] + leg_fittings(lv)
+        render(out, args.size, os.path.join(args.outdir, "pharos_legs.png"))
         return
     if args.arm:
         parts = outfit(bones)
