@@ -121,6 +121,14 @@ for pair in larm:LeftArm rarm:RightArm body:Torso; do
 done
 "$REPO/build/sentry-paint.sh"
 
+# Berserker on the T-60: Wasteland sentry plates and spikes (models/writeberserker.py reads the plates from the git-ignored work/berserker/src).
+mkdir -p "$REPO/work/berserker/src"
+(cd "$REPO/work/berserker/src" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- meshes/actors/dlc01/robot/parts/sentrybot/ > /dev/null)
+python3 -I "$REPO/models/writeberserker.py" "$MESHES" "$SN"
+for pair in larm:LeftArm rarm:RightArm body:Torso; do
+	cp "$TA/pa_t60_${pair%%:*}_1st.nif" "$SN/Berserker${pair##*:}_1st.nif" 2>/dev/null || true
+done
+
 # Pack Pouncer on the X-01: fur, feathers, blades, mask, collar and jetpack nozzles. First person is the plain X-01's.
 BB="$MOD/Meshes/PAX/Armor"
 for pair in rarm:RightArm larm:LeftArm lleg:LeftLeg rleg:RightLeg body:Torso helmet:Helmet; do
@@ -172,6 +180,6 @@ for v in G H K; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$WH/AuraParti
 python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
-"$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{TorsoVolley,SuperPiece,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt}.pex "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:BerserkerRoar
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{TorsoVolley,SuperPiece,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,BerserkerRoar}.pex "$MOD/Scripts/PAX/"
 echo "built $MOD"
