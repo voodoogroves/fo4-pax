@@ -177,7 +177,7 @@ BROADSIDER = os.path.join(REPO, "work/pharos/broad/meshes/weapons/broadsider/bro
 FRAME_SHAPES = ("BroadsiderReceiver", "BroadsiderFrontStrutA", "BroadsiderFrontStrutB", "BroadsiderGuideA", "BroadsiderGuideB", "BroadsiderRearStrutB")
 
 
-def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False):
+def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False, mount="top"):
     """The Broadsider's frame (its Receiver: the hoops and the long ribs) and the rear linkage wrapped round a
     forearm, with no barrel, cannonball, hammer, grip or flint and no front pistons. The three hoops keep their
     size and thickness; only the spacing between them and the long ribs are shortened so the whole frame (rear
@@ -203,6 +203,8 @@ def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False):
     out = []
     for shape, tris in all_parts(Nif(BROADSIDER)):
         name = shape["name"].split(":")[0]
+        if name == "BroadsiderReceiver" and max(abs(v[0]) for v in (shape["verts"][i] for i in {i for t in tris for i in t})) < 1.6:
+            continue                                      # the back trigger's bits, at the rear end of the frame
         if name not in FRAME_SHAPES or (name == "BroadsiderFrontStrutA" and not pistons) or name in ("BroadsiderGuideA", "BroadsiderGuideB", "BroadsiderFrontStrutB"):
             continue
         used = sorted({i for t in tris for i in t})
@@ -210,7 +212,13 @@ def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False):
         ylo, yhi = min(v[1] for v in old), max(v[1] for v in old)
         if name == "BroadsiderFrontStrutA":
             # both the big pistons (y 42-61) and their knuckles (y 40-44): swing back about the wrist-end hoop
-            new = [(v[0], f(H3) - (v[1] - H3), v[2]) for v in old]
+            # the free end then reaches the elbow-end hoop: its side rail ("top") or the hoop's lower corner ("low")
+            tz = {"top": -9.4, "low": -22.0}[mount]
+            new = []
+            for v in old:
+                s_ = min(1.0, max(0.0, (v[1] - 43.1) / 16.5))   # 0 at the wrist knuckle, 1 at the piston's far end
+                sx = 1.0 if v[0] > 0 else -1.0
+                new.append((v[0] + s_ * (sx * 12.0 - sx * 10.5), f(H3) - (v[1] - H3) + s_ * (f(5.8) - 4.9), v[2] + s_ * (tz + 18.0)))
             colour = VANE
         elif yhi - ylo < 3.6:                            # a hoop (or a small fitting): keep its size, move it
             shift = f((ylo + yhi) / 2) - (ylo + yhi) / 2
@@ -242,6 +250,7 @@ def main():
     ap.add_argument("--arm", action="store_true", help="draw only the left arm: the diver forearm cuff, gauges, valve and pipe")
     ap.add_argument("--rarm", action="store_true", help="draw only the right arm with the Broadsider frame and pistons wrapped round the forearm")
     ap.add_argument("--pistons", action="store_true", help="with --rarm: swing the front pistons back along the forearm")
+    ap.add_argument("--mount", default="top", choices=["top", "low"], help="with --pistons: where the piston ends meet the elbow-end hoop")
     ap.add_argument("--cuff", type=float, default=1.3, help="diver cuff scale about its own centre")
     ap.add_argument("--dial", type=float, default=1.0)
     ap.add_argument("--valve", type=float, default=0.14)
@@ -270,8 +279,15 @@ def main():
         parts = outfit(bones)
         cuff = next(q for b, n, q in parts if b.startswith("RArm_ForeArm") and n == 704)
         arm = [(BODY, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_rarm.nif", bones)]
+        arm = [(BODY, (q, [t for g_ in loose_parts(q) if not (len(g_) == 28 and len(q["verts"]) > 28) for t in g_])) for _, (q, _t) in arm]   # drop the 28-triangle nub on the forearm
         surface = [v for q in arm for v in q[1][0]["verts"]]
-        render(arm + broadsider_frame(cuff, surface, pistons=args.pistons), args.size, os.path.join(args.outdir, "pharos_rarm.png"))
+        if os.environ.get("ARMDBG"):
+            print("cuff centre", span(cuff)[1])
+            for _, (q, _t) in arm:
+                for g_ in loose_parts(q):
+                    vv = [q["verts"][i] for t in g_ for i in t]
+                    print(len(g_), [round(sum(v[k] for v in vv) / len(vv), 1) for k in range(3)])
+        render(arm + broadsider_frame(cuff, surface, pistons=args.pistons, mount=args.mount), args.size, os.path.join(args.outdir, "pharos_rarm_%s.png" % args.mount))
         return
     if args.arm:
         parts = outfit(bones)
