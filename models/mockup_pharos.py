@@ -289,17 +289,18 @@ def leg_fittings(lv):
         band = [p[0] for p in q if abs(p[1] - yc) < 6.0] or [p[0] for p in q]
         return (max(band) if sgn > 0 else min(band), yc, z)
 
-    def lay(idx, key, sgn, ends, colour):
+    def lay(idx, key, sgn, ends, colour, depth=1.0):
         (z0, dy0), (z1, dy1) = ends
         A, B = surface(lv[key], z0, dy0, sgn), surface(lv[key], z1, dy1, sgn)
         used = sorted({i for t in groups[idx - 1] for i in t})
         old = [shape["verts"][i] for i in used]
         ext = [max(v[a] for v in old) - min(v[a] for v in old) for a in range(3)]
         ax = ext.index(max(ext))
-        lo = sorted(old, key=lambda v: v[ax])
-        m = max(3, len(lo) // 12)
-        P0 = tuple(sum(v[k] for v in lo[:m]) / m for k in range(3))
-        P1 = tuple(sum(v[k] for v in lo[-m:]) / m for k in range(3))
+        if True:
+            lo = sorted(old, key=lambda v: v[ax])
+            m = max(3, len(lo) // 12)
+            P0 = tuple(sum(v[k] for v in lo[:m]) / m for k in range(3))
+            P1 = tuple(sum(v[k] for v in lo[-m:]) / m for k in range(3))
         a = nrm(sub(P1, P0))
         cen = tuple(sum(v[k] for v in old) / len(old) for k in range(3))
         mid = tuple((P0[k] + P1[k]) / 2 for k in range(3))
@@ -321,13 +322,13 @@ def leg_fittings(lv):
         for v in old:
             r = sub(v, P0)
             u, w, t = dot(r, a), dot(r, b), dot(r, c)
-            new.append(tuple(A[j] + k * (u * a2[j] + w * n2[j] + t * c2[j]) + 0.5 * n2[j] for j in range(3)))
+            new.append(tuple(A[j] + k * (u * a2[j] + w * depth * n2[j] + t * c2[j]) + 0.5 * n2[j] for j in range(3)))
         remap = {i: n for n, i in enumerate(used)}
         t2 = [tuple(remap[i] for i in t) for t in groups[idx - 1]]
         return (colour, ({"verts": new, "tris": t2, "weights": [], "bones": []}, t2))
 
     # ends: (z, front-back offset from the calf's middle); the left calf's follows the owner's yellow line
-    colour, (part, tris) = lay(4, "L", -1.0, ((22.0, -1.0), (40.0, 2.0)), BRONZE)
+    colour, (part, tris) = lay(4, "L", -1.0, ((22.0, -1.0), (40.0, 2.0)), BRONZE, depth=2.6)
     mirrored = ({"verts": [(-v[0], v[1], v[2]) for v in part["verts"]], "tris": [(a, c, b) for a, b, c in tris], "weights": [], "bones": []})
     return [(colour, (part, tris)), (colour, (mirrored, mirrored["tris"]))]      # the right is the left's exact mirror
 
