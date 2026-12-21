@@ -2,7 +2,7 @@
 
 Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Updated: 2026-12-20 (Berserker T-60 finished and played).
+Updated: 2026-12-21 (Nuka-World sentry paused; next suit is likely Sapper).
 
 ## Start here
 
@@ -19,6 +19,7 @@ Updated: 2026-12-20 (Berserker T-60 finished and played).
 - **Bulwark T60 (the Sentry: T-60 in sentry bot armor; in main PAX, built, installed, played 2026-12-19):** six pieces named "Bulwark T60 ..." (editor ids `PAXSentry*`), recipes on the PAX tab (Lining F, Misc mod, light-metal lining mod, steel and a Blood Pack on the shield arm; two perk checks each, the left arm Armorer 4 and Intimidation 1), Bulwark block taunt on the left arm (14 m pull plus 100 DR / ER for 15 s; numbers untuned), fixed hazard-orange paint on the plate bands, bright T-60 headlamp. Notes: `sentry/notes.md`.
   - **Next, Bulwark:** tune the Bulwark numbers in a real fight; first-person pieces; check the cap-sliver fix; more chest detail; the other two T-60 sets (next Sentry-style piece: aggro pull on a melee kill plus armor-HP recovery); arm blades as fist weapons (roadmap).
 - **Berserker T-60 (second PAX sentry, Wasteland plates and spikes on the T-60; in game, built, installed, played 2026-12-20; branch `feature/berserker-legs`):** six pieces (`PAXBerserker*`), default null paint, locked mods (Welded Rebar chest, Optimized Servos both arms, Dense and Padded legs, red lamp helmet), melee-kill war cry plus a 10 s spell (+100 DR, +10% melee damage; `papyrus/PAX/BerserkerRoar.psc`), helmet perks Armorer + Intimidation, recipes (Lining F, mods, sentry plate costs, a Psycho in the helmet). Bulwark block dropped to 50/50. Notes: [`berserker/notes.md`](berserker/notes.md). **Open:** `Test = true` on-screen messages still on in the roar script (turn off for release); numbers are first guesses; own paint; first-person arms plain T-60; recipes not crafted in game; real armor-HP repair needs F4SE (ruled out).
+- **Nuka-World sentry (third T-60 sentry): PAUSED 2026-12-21, mockups only, nothing built.** Owner is thinking and it may not work on the T-60 (the bot's head sits well forward of its shoulders; the frame has no such head). Best look so far: bare T-60 frame, Nuka head and front armor at 1.2x, yoke at 1.0x. Findings, sources and the resume list: `roadmap.md`, "T-60 sentry suits". Scratch is in git-ignored `work/nukasentry/`.
 - **Cherry Bomb and Sapper naming rules** now swap Lining C's word too (2026-12-19, played).
 - **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
 
@@ -30,7 +31,7 @@ Still to build from the older list (unchanged): the master PAX holotape, the tra
 
 ## Next (owner, 2026-12-13; the order is the owner's pick, see `roadmap.md`, "1.0 in five parts")
 
-1. Two themed sets: **Railroad Engineer / Sapper** (torso done; the other five pieces next) and **Bone / Horror / Glowing** (Railroad on a second T-51; Bone / Horror maybe on the T-60).
+1. Two themed sets: **Railroad Engineer / Sapper** (torso done; the other five pieces next; **the likely next session**, owner 2026-12-21) and **Bone / Horror / Glowing** (Railroad on a second T-51; Bone / Horror maybe on the T-60).
 2. Holotapes and the master tape, to learn the recipes (the 12-03 training tape's result first).
 3. The training concept: Stability Compensators, then Crushing Blows and Servo Control, then armor wear after its own test perk; the hat into PAX.
 4. Tweaks on the Super T45: the disguise voice lines and the test messages.
