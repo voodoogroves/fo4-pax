@@ -23,6 +23,7 @@ BRONZE, FLAME, VANE, PORT, STARBOARD = 7, 8, 9, 10, 11
 loose_parts = cb["nifpreview"]["loose_parts"]
 TESLA = os.path.join(REPO, "work/pharos/tesla/meshes/actors/dlc01/powerarmor/characterassets/mods/pa_t60_tesla_%sarm.nif")
 
+DIVER = os.path.join(REPO, "work/pharos/diver/meshes/dlc03/armor/divingsuit/mhelmet.nif")
 POLE = os.path.join(REPO, "work/pharos/src/meshes/dlc03/setdressing/quest/fogcondensor/fogcondensor01.nif")
 SKIP = {21, 27}          # the water and glow decals at the foot
 
@@ -74,6 +75,7 @@ def main():
     ap.add_argument("--foot", type=float, default=112.0, help="height of the pole's foot")
     ap.add_argument("--size", type=int, default=560)
     ap.add_argument("--lamps", default="0,0,0", help="shift of the left lamp cluster in suit space (x is mirrored for the right); 'off' to leave them out")
+    ap.add_argument("--diver", type=float, default=0.0, help="wear the Far Harbor diver helmet at this scale instead of the T-51 helmet (0 = off)")
     ap.add_argument("--lamp-scale", type=float, default=1.0)
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
@@ -82,9 +84,16 @@ def main():
                   ("bronze", (150, 112, 62)), ("flame", (255, 225, 90)), ("vane", (70, 170, 150)), ("port", (235, 30, 30)), ("starboard", (30, 215, 60)), ("z", (0, 0, 0))]
     bones = place["skeleton"](PA + "skeleton.nif")
     suit = []
-    for n in ("body", "helmet", "larm", "rarm"):
+    for n in (("body", "larm", "rarm") if args.diver else ("body", "helmet", "larm", "rarm")):
         suit += [(BODY, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_%s.nif" % n, bones)]
     suit += [(FRAME, (q, q["tris"])) for q in place["posed"](PA + "frame.nif", bones)]
+    if args.diver:
+        head = [q for q in place["posed"](DIVER, bones)]
+        pts = [v for q in head for v in q["verts"]]
+        c = tuple(sum(v[k] for v in pts) / len(pts) for k in range(3))
+        for q in head:
+            v = [tuple(c[k] + (p[k] - c[k]) * args.diver for k in range(3)) for p in q["verts"]]
+            suit.append((BRONZE, (dict(q, verts=v), q["tris"])))
     tubes = cb["shoulder_launchers"](rise=args.rise)
     lamp = []
     if args.lamps != "off":
@@ -93,7 +102,7 @@ def main():
     y = TANK_Y + 5.0          # the launchers' own forward shift
     for s in [float(x) for x in args.scales.split(",")]:
         head = args.foot + 290.0 * s
-        render(suit + tubes + lamp + pole(s, args.foot, y), args.size, os.path.join(args.outdir, "pharos_back_%s.png" % s))
+        render(suit + tubes + lamp + pole(s, args.foot, y), args.size, os.path.join(args.outdir, "pharos_%s_%s.png" % ("diver" if args.diver else "back", s)))
         print("scale", s, "flame top at z %.0f (helmet top 156.8)" % head, flush=True)
 
 
