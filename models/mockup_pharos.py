@@ -269,41 +269,40 @@ def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False, moun
     return out
 
 
-def leg_fittings(lv):
-    """Left calf: three round pipes down the outside between two bronze straps (the sentry's hoop pipes were flat
-    strips, so these are swept tubes of the same length and spacing); right calf: a rope coil of five turns."""
-    out = []
+SENTRY_LEG3 = os.path.join(REPO, "work/berserker/src/meshes/actors/dlc01/robot/parts/sentrybot/sentryrightlegwastelandarmor_03.nif")
+
+
+def leg_fittings(lv, zc=30.0, shrink=1.0):
+    """The three pipes of the sentry's right-leg plate 03 (loose parts 4 = the orange U-loop, 2 = the blue bent pipe,
+    3 = the green straight one; part 1 is the shell they hang on), scaled to the T-51 calf and set on its outside:
+    one on the left leg (mirrored), two on the right."""
+    shape = next(sh for sh, _ in all_parts(Nif(SENTRY_LEG3)))
+    groups = loose_parts(shape)
+    shell = [shape["verts"][i] for t in groups[0] for i in t]
+    sc = tuple((min(v[k] for v in shell) + max(v[k] for v in shell)) / 2 for k in range(3))
+    sr = (max(v[0] for v in shell) - min(v[0] for v in shell)) / 2           # the plate's shell half-width
 
     def slice_(v, z):
         q = [p for p in v if abs(p[2] - z) < 1.5]
         xs, ys = [p[0] for p in q], [p[1] for p in q]
-        return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2, min(xs), max(xs)
+        return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (max(xs) - min(xs)) / 2
 
-    ztop, zbot = 46.0, 14.0
-    v = lv["L"]
-    for off in (-4.0, 0.0, 4.0):
-        pts = []
-        for z in (ztop, ztop - (ztop - zbot) / 3, zbot + (ztop - zbot) / 3, zbot):
-            xc, yc, rx, ry, xmin, xmax = slice_(v, z)
-            pts.append((xmin - 1.3, yc + off, z))
-        out.append(tube(pts, 0.9, BRONZE))
-    for z in (ztop - 3.0, zbot + 3.0):
-        xc, yc, rx, ry, xmin, xmax = slice_(v, z)
-        x = xmin - 1.3
-        out.append(tube([(x, yc - 7.0, z), (x, yc - 2.3, z), (x, yc + 2.3, z), (x, yc + 7.0, z)], 1.6, BRONZE, steps=2))
-    v = lv["R"]
-    turns, steps_per = 5, 16
-    n = turns * steps_per
-    path = []
-    for i in range(n + 1):
-        t = i / n
-        z = zbot + 2.0 + t * (ztop - zbot - 6.0)
-        xc, yc, rx, ry, xmin, xmax = slice_(v, z)
-        a = 2 * math.pi * turns * t
-        path.append((xc + (rx + 1.4) * math.cos(a), yc + (ry + 1.4) * math.sin(a), z))
-    for p0, p1 in zip(path, path[1:]):
-        out.append(tube([p0, tuple(p0[k] + (p1[k] - p0[k]) / 3 for k in range(3)), tuple(p0[k] + (p1[k] - p0[k]) * 2 / 3 for k in range(3)), p1], 1.0, FLAME, sides=6, steps=1))
-    return out
+    def place_pipe(idx, key, colour, mirror):
+        xc, yc, rx = slice_(lv[key], zc)
+        k = 0.8 * shrink                                  # the sentry's pipes scaled to the T-51 calf
+        used = sorted({i for t in groups[idx - 1] for i in t})
+        sgn = -1.0 if mirror else 1.0
+        old = [shape["verts"][i] for i in used]
+        x0 = min(v[0] for v in old)                       # the pipe's inner edge sits just inside the calf's outer surface
+        pc = tuple((min(v[a] for v in old) + max(v[a] for v in old)) / 2 for a in (1, 2))
+        new = [(xc + sgn * (rx - 1.0 + (v[0] - x0) * k), yc + (pc[0] - sc[1]) * 0.35 + (v[1] - pc[0]) * k, zc + (pc[1] - sc[2]) * 0.35 + (v[2] - pc[1]) * k) for v in old]
+        remap = {i: n for n, i in enumerate(used)}
+        t2 = [tuple(remap[i] for i in t) for t in groups[idx - 1]]
+        if mirror:
+            t2 = [(a, c, b) for a, b, c in t2]
+        return (colour, ({"verts": new, "tris": t2, "weights": [], "bones": []}, t2))
+
+    return [place_pipe(4, "L", BRONZE, True), place_pipe(2, "R", VANE, False), place_pipe(3, "R", BRONZE, False)]
 
 
 def main():
