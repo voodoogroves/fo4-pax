@@ -173,6 +173,45 @@ def arm_gauges(cuff, scale, dial_scale, valve_scale, out_dir, surface=None):
     return out, at, axis, n
 
 
+BROADSIDER = os.path.join(REPO, "work/pharos/broad/meshes/weapons/broadsider/broadsider.nif")
+FRAME_SHAPES = ("BroadsiderReceiver", "BroadsiderFrontStrutA", "BroadsiderFrontStrutB", "BroadsiderGuideA", "BroadsiderGuideB", "BroadsiderRearStrutB")
+
+
+def broadsider_frame(cuff, surface, slack=1.6, stretch=1.0, raw=False):
+    """The Broadsider's frame and pistons (no barrel, cannonball, hammer, grip or flint) wrapped around a forearm.
+    cuff: the diver cuff part on that forearm, used only for the arm's axis and length; surface: the arm's vertices.
+    The weapon's Y (muzzle) points at the hand; its barrel axis (x 0, z -13.9) lies on the forearm's axis."""
+    pts, c = span(cuff)
+    zs = sorted(p[2] for p in pts)
+    lo = [p for p in pts if p[2] < zs[len(zs) // 5]]
+    hi = [p for p in pts if p[2] > zs[-len(zs) // 5]]
+    up = cb["norm"](tuple(sum(p[k] for p in hi) / len(hi) - sum(p[k] for p in lo) / len(lo) for k in range(3)))   # wrist to elbow
+    hand = tuple(-x for x in up)
+    out_dir = (1.0, 0.3, 0.0)
+    d = sum(out_dir[k] * up[k] for k in range(3))
+    outward = cb["norm"](tuple(out_dir[k] - d * up[k] for k in range(3)))
+    side = cb["cross"](hand, outward)
+    def dot(p, v):
+        return sum((p[k] - c[k]) * v[k] for k in range(3))
+    length = max(dot(p, up) for p in pts) - min(dot(p, up) for p in pts)
+    band = sorted(((dot(p, side) ** 2 + dot(p, outward) ** 2) ** 0.5) for p in surface if -length / 2 < dot(p, up) < -length * 0.1)
+    radius = band[int(len(band) * 0.5)]
+    shapes = [part for part in all_parts(Nif(BROADSIDER)) if part[0]["name"].split(":")[0] in FRAME_SHAPES]
+    ys = [shape["verts"][i][1] for shape, tris in shapes for t in tris for i in t]
+    y0, y1 = min(ys), max(ys)
+    sr = (radius + slack) / 12.0
+    sy = length * stretch / (y1 - y0)
+    if raw:
+        sr = sy = 1.0
+    print("forearm length %.1f radius %.1f -> frame scale across %.2f, along %.2f" % (length, radius, sr, sy))
+    out = []
+    for part in shapes:
+        name = part[0]["name"]
+        colour = BRONZE if "Receiver" in name else VANE
+        out.append(put(part, colour, side, hand, outward, (sr, sy, sr), c, anchor=(0.0, (y0 + y1) / 2, -13.9)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("outdir", nargs="?", default=os.path.join(REPO, "work/renders/pharos"))
@@ -186,6 +225,9 @@ def main():
     ap.add_argument("--lamp-at", default="8.5,3.0,152.5", help="helmet lamp centre in suit space")
     ap.add_argument("--hose", type=float, default=1.1, help="hose radius")
     ap.add_argument("--arm", action="store_true", help="draw only the left arm: the diver forearm cuff, gauges, valve and pipe")
+    ap.add_argument("--rarm", action="store_true", help="draw only the right arm with the Broadsider frame and pistons wrapped round the forearm")
+    ap.add_argument("--raw", action="store_true", help="with --rarm: the frame at its own size, centred on the forearm")
+    ap.add_argument("--stretch", type=float, default=1.0, help="frame length as a multiple of the forearm length")
     ap.add_argument("--cuff", type=float, default=1.3, help="diver cuff scale about its own centre")
     ap.add_argument("--dial", type=float, default=1.0)
     ap.add_argument("--valve", type=float, default=0.14)
@@ -210,6 +252,13 @@ def main():
             v = [tuple(c[k] + (p[k] - c[k]) * args.diver for k in range(3)) for p in q["verts"]]
             suit.append((BRONZE, (dict(q, verts=v), q["tris"])))
         helm_c = c
+    if args.rarm:
+        parts = outfit(bones)
+        cuff = next(q for b, n, q in parts if b.startswith("RArm_ForeArm") and n == 704)
+        arm = [(BODY, (q, q["tris"])) for q in place["posed"](PA + "mods/pa_t51_rarm.nif", bones)]
+        surface = [v for q in arm for v in q[1][0]["verts"]]
+        render(arm + broadsider_frame(cuff, surface, stretch=args.stretch, raw=args.raw), args.size, os.path.join(args.outdir, "pharos_rarm.png"))
+        return
     if args.arm:
         parts = outfit(bones)
         cuff = next(q for b, n, q in parts if b.startswith("LArm_ForeArm") and n == 704)
