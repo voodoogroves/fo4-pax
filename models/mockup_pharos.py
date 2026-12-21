@@ -189,7 +189,7 @@ def main():
     ap.add_argument("--cuff", type=float, default=1.3, help="diver cuff scale about its own centre")
     ap.add_argument("--dial", type=float, default=1.0)
     ap.add_argument("--valve", type=float, default=0.14)
-    ap.add_argument("--face", default="-0.35,0.9,0.0", help="direction the gauges face (suit space, horizontal)")
+    ap.add_argument("--face", default="-0.8,0.5,0.0", help="direction the gauges face (suit space, horizontal)")
     ap.add_argument("--tank", default="", help="mount the diver back tank low: x,y,z[,scale] centre in suit space")
     ap.add_argument("--lamp-scale", type=float, default=1.0)
     args = ap.parse_args()
@@ -233,9 +233,10 @@ def main():
         pts, _ = span(body)
         trim = lambda a: (sorted(p[a] for p in pts)[len(pts) // 20], sorted(p[a] for p in pts)[-len(pts) // 20])
         mid = tuple(sum(trim(a)) / 2 for a in range(3))       # the cylinder's own centre, not the valve's pull on the average
-        lamp.append(put(body, BRONZE, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (k,) * 3, tuple(v[:3]), anchor=mid))
         half = (trim(2)[1] - trim(2)[0]) / 2 * k
-        top = v[2] + half
+        top = v[2]                      # the third number is the tank's top
+        v[2] = top - half
+        lamp.append(put(body, BRONZE, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (k,) * 3, tuple(v[:3]), anchor=mid))
         # the hose leaves the tank's top at the wearer's left and runs up and in, into the armour
         lamp.append(tube([(v[0] - 8.0, v[1], top - 1.0), (v[0] - 8.0, v[1], top + 6.0), (v[0] - 6.0, v[1] + 3.0, top + 10.0), (v[0] - 4.0, v[1] + 7.0, top + 14.0)], 1.1, VANE))
     y = TANK_Y + 5.0          # the launchers' own forward shift
