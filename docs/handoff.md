@@ -2,7 +2,7 @@
 
 Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Updated: 2026-12-19 (Bulwark T60 / Sentry finished: recipes, names, paint, headlamp; Cherry Bomb names fixed).
+Updated: 2026-12-20 (Berserker T-60 finished and played).
 
 ## Start here
 
@@ -18,7 +18,7 @@ Updated: 2026-12-19 (Bulwark T60 / Sentry finished: recipes, names, paint, headl
 - **Scrappy lock pass, Sapper torso, Pack Pouncer, Cherry Bomb, Dark Whisperer:** all built, played and in main PAX (Sapper torso only; its other five pieces not built). Full text of each entry: [`handoff-log.md`](handoff-log.md), 2026-12-18. Notes: `cherrybomb/`, `bearowl/`, `whisperer/`, `sets/`. Unchecked from the Scrappy lock pass: no slots on any piece, Hydraulic and Calibrated felt, Rusty Knuckles bleed, helmet AP cost, recipes craft. Whisperer to check: recipes craft, leg frame rate, text reads well. Sapper to do: arms, legs, helmet, neck guard, effects, final recipe.
 - **Bulwark T60 (the Sentry: T-60 in sentry bot armor; in main PAX, built, installed, played 2026-12-19):** six pieces named "Bulwark T60 ..." (editor ids `PAXSentry*`), recipes on the PAX tab (Lining F, Misc mod, light-metal lining mod, steel and a Blood Pack on the shield arm; two perk checks each, the left arm Armorer 4 and Intimidation 1), Bulwark block taunt on the left arm (14 m pull plus 100 DR / ER for 15 s; numbers untuned), fixed hazard-orange paint on the plate bands, bright T-60 headlamp. Notes: `sentry/notes.md`.
   - **Next, Bulwark:** tune the Bulwark numbers in a real fight; first-person pieces; check the cap-sliver fix; more chest detail; the other two T-60 sets (next Sentry-style piece: aggro pull on a melee kill plus armor-HP recovery); arm blades as fist weapons (roadmap).
-- **Berserker (second PAX sentry, Wasteland plates on the T-60; mockups finished 2026-12-20, nothing built yet, in main):** legs, chest (plus spikes), shoulders (plus spikes), both forearm drums, head plate, all placed in flat-colour mockups; every command and setting is in `berserker/notes.md`. **Next:** the real model (a `writeberserker.py` like `writesentry.py`), records and ids (`build/MAP.md`, next free `0x020009B3`), the melee-kill taunt, the in-combat power armor health effect, names and recipes; then tune in game.
+- **Berserker T-60 (second PAX sentry, Wasteland plates and spikes on the T-60; in game, built, installed, played 2026-12-20; branch `feature/berserker-legs`):** six pieces (`PAXBerserker*`), default null paint, locked mods (Welded Rebar chest, Optimized Servos both arms, Dense and Padded legs, red lamp helmet), melee-kill war cry plus a 10 s spell (+100 DR, +10% melee damage; `papyrus/PAX/BerserkerRoar.psc`), helmet perks Armorer + Intimidation, recipes (Lining F, mods, sentry plate costs, a Psycho in the helmet). Bulwark block dropped to 50/50. Notes: [`berserker/notes.md`](berserker/notes.md). **Open:** `Test = true` on-screen messages still on in the roar script (turn off for release); numbers are first guesses; own paint; first-person arms plain T-60; recipes not crafted in game; real armor-HP repair needs F4SE (ruled out).
 - **Cherry Bomb and Sapper naming rules** now swap Lining C's word too (2026-12-19, played).
 - **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
 
@@ -47,6 +47,7 @@ Still to build from the older list (unchanged): the master PAX holotape, the tra
 |---|---|
 | Cherry Bomb frame | [`cherrybomb/notes.md`](cherrybomb/notes.md) |
 | Dark Whisperer (test build, visuals done) | [`whisperer/notes.md`](whisperer/notes.md) |
+| Berserker (T-60, Wasteland plates) | [`berserker/notes.md`](berserker/notes.md) |
 | Sentry (T-60 in sentry bot armor) | [`sentry/notes.md`](sentry/notes.md) |
 | Sets (built and later) | [`sets/notes.md`](sets/notes.md) |
 | Lore, holotapes, discovery, training hat | [`lore/notes.md`](lore/notes.md) |

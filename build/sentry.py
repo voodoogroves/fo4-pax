@@ -20,10 +20,10 @@ import esp
 from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, naming, record, sub, text, u32
 from cherrybomb import mod_costs, vanilla
 
-def read_text():
-    """docs/sentry/text.md: {section: {key: value}}, the owner's words for every name and description."""
+def read_text(area="sentry"):
+    """docs/<area>/text.md: {section: {key: value}}, the owner's words for every name and description."""
     out, here = {}, None
-    for line in (Path(__file__).resolve().parents[1] / "docs/sentry/text.md").read_text().splitlines():
+    for line in (Path(__file__).resolve().parents[1] / ("docs/%s/text.md" % area)).read_text().splitlines():
         if line.startswith("## "):
             here = out.setdefault(line[3:].strip(), {})
         elif here is not None and ": " in line:
@@ -88,7 +88,7 @@ MADE = set()
 # damage and energy resistance for BULWARK_SECONDS. Script papyrus/PAX/SentryTaunt.psc runs from our copy of the Medic Pump effect in a worn
 # enchantment on the left arm; the boost is our own spell (fire and forget) holding vanilla's timed Fortify effects.
 TAUNT_EFFECT, TAUNT_ENCH, BULWARK = 0x020009AF, 0x020009B0, 0x020009B1
-BULWARK_DR, BULWARK_ER, BULWARK_SECONDS = 100.0, 100.0, 15      # tune in game; the Hydraulic Hands baseline is 50 each
+BULWARK_DR, BULWARK_ER, BULWARK_SECONDS = 50.0, 50.0, 15      # owner, 2026-12-20: 50 and 50 (was 100 and 100); tune in game, the Hydraulic Hands baseline is 50 each
 FORTIFY_DR, FORTIFY_ER = 0x00036940, 0x0022699F                 # FortifyDamageResist, FortifyResistEnergyFood: timed value effects
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716              # PA_MedicPumpEffect, EnchPA_MedicPump: a constant effect that can carry a script
 
@@ -119,7 +119,10 @@ INTIMIDATION_1 = 0x001D02B5
 PERK_SWAP = {"PAXSentryArmLeft": INTIMIDATION_1}      # a perk the piece asks for beyond its mods' own (owner, 2026-12-19): the shield arm wants Intimidation 1
 
 
-NO_SCIENCE = {"PAXSentryArmLeft", "PAXSentryArmRight"}     # the station lists two perks at most (owner, 2026-12-19): the arms drop Lining F's Science 1
+NO_SCIENCE = {"PAXSentryArmLeft", "PAXSentryArmRight", "PAXBerserkerArmRight", "PAXBerserkerArmLeft", "PAXBerserkerHelm"}     # the station lists two perks at most (owner, 2026-12-19): the arms drop Lining F's Science 1
+
+
+ADD_PERK = {"PAXBerserkerHelm": INTIMIDATION_1}      # a perk asked for besides the mods' own (owner, 2026-12-20): the Berserker helmet wants Armorer and Intimidation 1
 
 
 def perk_checks(perks, edid):
@@ -135,6 +138,8 @@ def perk_checks(perks, edid):
         best.pop("Science", None)
     checks = {k: perks[k] for k in best.values()}
     template = next(iter(checks.values()))
+    if edid in ADD_PERK:
+        checks[ADD_PERK[edid]] = template[:12] + struct.pack("<I", ADD_PERK[edid]) + template[16:]
     if edid in PERK_SWAP:
         checks.pop(next((k for k in checks if names[k] == "Armorer01"), None), None)
         checks[PERK_SWAP[edid]] = template[:12] + struct.pack("<I", PERK_SWAP[edid]) + template[16:]

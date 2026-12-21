@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-20: Berserker built
+
+**Moved from the handoff:** - **Berserker (second PAX sentry, Wasteland plates on the T-60; mockups finished 2026-12-20, nothing built yet, in main):** legs, chest (plus spikes), shoulders (plus spikes), both forearm drums, head plate, all placed in flat-colour mockups; every command and setting is in `berserker/notes.md`. **Next:** the real model (a `writeberserker.py` like `writesentry.py`), records and ids (`build/MAP.md`, next free `0x020009B3`), the melee-kill taunt, the in-combat power armor health effect, names and recipes; then tune in game.
+
 ## 2026-12-19: Sentry finished (named Bulwark T60)
 
 **Moved from the handoff:** - **Sentry (T-60 in sentry bot armor; branch `feature/sentry-model`, 2026-12-18, in main PAX, built and installed, six pieces, recipes on hold):** arms (with the manhole-cover shield), legs and helmet cap approved in game; torso is the T-60 body with only its front plate on the sentry texture (2026-12-19, approved; `retex_plate` in `writesentry.py`). Defaults per piece (Lining F plus Dense / Braced / Pneumatic / Padded, Medic Pump, Optimized Bracers, VATS Matrix Overlay), +50% HP. Ids `0x02000990` to `0x020009AE`. Quick build: `build/sentry-quick.sh` (8 s; the full `build.sh` takes 8 minutes). Names in `docs/sentry/text.md`. Everything is in [`sentry/notes.md`](sentry/notes.md), "In the game".

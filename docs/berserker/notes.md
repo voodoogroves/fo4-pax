@@ -52,3 +52,64 @@ They are short (studs or barbs); longer or more of them is an easy bump.
 ## Where to pick up (end of the mockup stage, 2026-12-20)
 
 Every piece is placed in the mockups above (legs, chest and chest spikes, shoulders and spikes, both forearm drums, head plate). Owner: finish the tuning in game. Next: build the real model with a `writeberserker.py` in the style of `writesentry.py` (the `moved()` placement function in `mockup_sentry.py` is exposed as `moved.last_move` for the writers), the records and ids in `build/MAP.md` and `build/berserker.py` (next free id `0x020009B3`), the melee-kill taunt script, the in-combat power armor health effect, names and recipes.
+
+## Real model, first pass (2026-12-20; `models/writeberserker.py`, output in `work/berserkermodel/`, not in the build or the plugin yet)
+
+- `python3 -I models/writeberserker.py ~/Games/pax-build/extracted work/berserkermodel [--piece lleg|rleg|larm|rarm|body|helm|all] [--view NAME]` writes `Berserker{LLeg,RLeg,LArm,RArm,Body,Helm}.nif` (overwrites) and, with `--view`, renders the six written pieces posed on the T-60 skeleton to `work/renders/berserker/real_NAME.png`.
+- It calls the mockup's own `moved()` and reads the placement back (`moved.last_move`), so the placements are exactly the approved ones above; the plate selections are checked against the mockup's hooks (a different triangle count stops the build). Shapes are merged per (plate file, bone): legs on `LLeg_Calf`/`RLeg_Calf`, shoulder caps and their spikes on `L_Pauldron`/`R_Pauldron` (the bone the T-60 cap rides), forearm drums on `*Arm_ForeArm1`, chest plate and spikes on `Chest`, head plate on `HEAD`.
+- T-60 cuts: ankle loop (legs, as Bulwark) and the shoulder cap with the hole (arms, 837 triangles, collapsed to points). Body and helmet are untouched.
+- Checked: every file reads back, vanilla blocks unchanged, each added shape reads back on its bone; the plate bounds match the mockup's to 0.1. **Not checked: in game** (no records yet), first-person arms, the right forearm's mirrored shading, clipping of caps against the helmet and torso when the arms move.
+- **Records (2026-12-20, installed, not yet played):** `build/berserker.py`, ids `0x020009B3` to `0x020009CA` (model mod, armor, recipe, naming rules per piece; `0x020009CB` to `0x020009D0` held for the effects). Six pieces named "Berserker T60 ..." (draft words in `text.md`, the owner rewrites), each a T-60 copy locked to Lining F with null Misc and material (the free Misc slot is for the taunt and health effects), recipes on the PAX tab (the T-60 piece, Lining F's recipe, 10 steel as a placeholder), first-person arms and torso are the plain T-60's, the helmet uses Bulwark's bright-headlamp mod. Built by `build.sh` (extracts the plates itself) and `build/berserker-quick.sh`. No paint of our own yet: the T-60 default paint shows.
+- Not done: the melee-kill taunt, the in-combat power armor health effect, DR/ER and health numbers, paint, a check that the recipes craft.
+
+## Spike tweaks (2026-12-20, owner; the real model only, `writeberserker.py`; the mockup commands above are the earlier numbers)
+
+- **Chest centre plate:** the lower three cones moved back 0.5 along the plate's face normal (0, 0.97, 0.24) so they sink in: `0.35,-0.3,0.9,0.3,-2,32.2,118.9` `0.4,0.35,0.9,0.2,3,29.3,124.9` `0.3,0.5,0.8,0.3,5,31.0,121.4`; the top one (`0.3,-0.2,0.8,0.55,-3,27.4,130`) is unchanged.
+- **Shoulder spikes:** the cap has a central ridge at y -6 (about 6 units above the cap beside it) and the cones straddled it. Each is now 4 units fore (+y) or rear (-y) of it, with its base 1 under the cap's surface there (measured against the placed cap): left `0.6,-0.3,0,1,-30,-2,135.8` (fore) and `0.5,-0.8,0,0.6,-41,-10,131.1` (rear); right `0.5,0.2,0.1,1,24,-2,138.4` (fore), `0.6,0.8,-0.1,0.5,38,-10,131.4` and `0.4,0,-0.6,0.8,16,-10,140.1` (rear). Directions unchanged. Built, not yet seen in game.
+
+## Spike tweaks, round two
+- Lowest two chest spikes moved back a further 0.5 along the plate normal (y -0.485, z -0.12 each).
+- Hoop pipes at the hand end removed from both forearm drums (left: plate 09 parts 6,7; right: plate 02 part 3 and borrowed 09 parts 6,7). The placement centre still counts them.
+- Left rear shoulder end spike moved to x -32.2, y -10 (rear half of the cap), seated on the surface.
+- Leg plates and leg spikes sheared toward the shin (-y): `LEG_IN` 1 at z 14.5 rising to 4 at z 61 (3 in the first pass). First guess, tune in game.
+
+## Names and default mods (2026-12-20, built, not installed)
+- Name word is now "Berserker T-60" (pieces read "Berserker T-60 ...").
+- Default paint locked: the null Material (no paint mod). Vanilla has no rusty power-armor paint.
+- Chest: Welded Rebar. Vanilla has it only on the Raider torso (`PA_Raider_Torso_Misc_DMGShield` 0x18419B), so it is our own copy, id 0x020009D1, with the T-60 torso's target keywords.
+- Right arm: the vanilla T-60 Optimized Servos (`PA_T60_Arm_Misc_Optimized` 0x1CFE4A). The recipe drops Lining F's Science 1 (station lists two perks; same rule as the Sentry arms).
+- This fills the Misc slot on those two pieces, so the taunt and health effects go in a worn enchantment (EITM) rather than a Misc mod.
+
+## Trial defaults (2026-12-20, built, not installed)
+- Paint: stock Titanium Plating (`PA_T60_Material_Titanium` 0x1E2152) on all six, to see the look. Replaces the null Material until the owner decides.
+- Left arm: Optimized Servos like the right (arm recipes drop Science 1). Helmet: Blood Cleanser (own copy 0x020009D2 with helmet keywords, as torso Cleanser has none for helmets) and the red tactical lamp (own copy 0x020009D3 pointing at `PA_T60_HeadLampRed.nif`, since the vanilla mod points at the T-45 lamp).
+- Legs: Lining F plus Dense on the left (0x020009D4, borrows 0x245B14) and Padded on the right (0x020009D5, borrows 0x245AB0), as the Sentry's linings; recipes add the metal armor mods.
+
+- Titanium tried in game and dropped: too close to the Sentry plates. Paint is the null Material again.
+
+## Melee-kill roar (2026-12-20, built, not installed, not played)
+- Blood Cleanser is off the helmet (its Misc slot is the null again; the own Cleanser copy 0x020009D2 is gone, id unused).
+- `papyrus/PAX/BerserkerRoar.psc`, from `PAXBerserkerRoarEffect` (0x020009CB, a Medic Pump effect copy) in the worn enchantment `PAXBerserkerRoarEnch` (0x020009CC) on the helmet's `EITM`. `ActiveMagicEffect.OnKill` fires when the wearer kills; in power armor with fists or a melee weapon (`GetEquippedItemType(0)` 0 to 6) every hostile actor already in combat within 14 m gets `StartCombat(wearer, true)`, the Bulwark's yell. 3 s cooldown. Whether OnKill fires for a melee kill by a power-armored player is the thing to test.
+- **Armor HP repair (5% of max) is blocked:** vanilla Papyrus can only read a piece's condition (`ObjectReference.GetItemHealthPercent`); no setter for a worn piece. F4SE's `InstanceData.SetArmorHealth` might, but PAX does not need F4SE today. Open: owner's choice.
+
+## Armor HP repair research (2026-12-20)
+- **Vanilla Papyrus:** `ObjectReference.GetItemHealthPercent` reads only (its comment says "smithed health"); no setter. `Actor.ResetHealthAndLimbs` is the actor's limbs, not armor pieces. The `RestoreCondition*` effects (0x5C529 to 0x5C52E) are the same limb conditions. The Nexus threads found say a power armor piece's condition cannot be read or set with Papyrus alone; a search turned up no Papyrus-only workaround.
+- **F4SE 0.7.9** (on this machine in the MO2 downloads cache) adds `Actor.GetWornItem(slot)` and `InstanceData.GetArmorHealth/SetArmorHealth(owner, int)` ("armor instances only"). Unverified: whether that int is the piece's maximum or its current health. If it is the maximum, raising it may or may not heal (the game likely keeps wear as a fraction of max).
+- Not F4SE: the duration of a repair needs the workbench (Nexus repair-kit mods), and a script swap of the worn piece for a fresh copy would heal it fully, not 5%.
+
+## No wear after a melee kill (2026-12-20, installed, not played)
+- Owner's find: vanilla has `PowerArmorPreventArmorDamageKeyword` (0x1EDF43; BoSKickOutScript puts it on Danse's actor and removes it later). `BerserkerRoar.psc` now adds it to the wearer on a melee kill and removes it 5 s later (`GuardSeconds`; each kill restarts the count; also removed if the helmet comes off). This replaces the resist-spell idea; no extra records.
+- To check in game: take a hit-heavy fight, kill something in melee, and see whether the pieces' condition holds for those 5 s (compare before and after in the Pip-Boy). Whether the keyword works on the player (vanilla only uses it on an NPC) is the open question. `PADamageMult` is the wearer's 5%-per-piece damage taken multiplier, not wear.
+
+- Test build: GuardSeconds raised to 60 (was 5) so a long fight can be compared by eye with and without the guard; set back to 5 after the test. Owner 2026-12-20: the war cry works; the no-wear guard "feels" like it helps but is hard to tell.
+
+## Melee-kill resistance (2026-12-20, installed, not played)
+- Keyword guard dropped: it did not stop wear (owner, played), and the other routes need F4SE (owner: avoid F4SE). `BerserkerRoar.psc` now also casts `PAXBerserkerHide` (0x020009CD, vanilla Fortify Damage Resist, no ER) on a melee kill: +75 DR for 5 s (`HIDE_DR`, `HIDE_SECONDS` in `build/berserker.py`, first guess; the script keeps its own `HideSeconds` for the test message). Test messages still on (`Test` property).
+- Owner 2026-12-20: Bulwark block boost lowered to 50 DR / 50 ER for 15 s (was 100/100); Berserker melee-kill boost raised to 100 DR for 5 s.
+- Owner 2026-12-20: the melee-kill spell also gives +10% melee damage (`HIDE_MELEE` 0.10 on vanilla `FortifyMeleeDamage` 0x4696E, actor value 0x2DE; same timer, restarts on each kill). Check with `player.getav meleedamage`.
+- Owner 2026-12-20: the boost lasts 10 s (was 5), played: the 10% melee shows on the dummy and the DR shows in the Pip-Boy. `HIDE_SECONDS` 10 in `build/berserker.py` and `HideSeconds` in the script.
+
+## Recipes (2026-12-20, built)
+- Each piece costs: the T-60 piece, Lining F, the installed mods (Welded Rebar, Optimized Servos, Dense, Padded, via their vanilla recipes), and the **robot workbench price of the sentry plates it wears** (`PLATES` and `plate_cost()` in `build/berserker.py`; components only, no extra perk checks): torso front satchel armor 10; left arm 03 left plus leg 09; right arm 04 right plus leg 02 and 09; legs 05 and 06; helmet head 07 plus the red lamp. The 10-steel placeholder is gone. Perk checks stay at Armorer, Science (arms: Armorer, Blacksmith).
+- Helmet recipe also takes one Psycho (ALCH 0x3377D, `EXTRAS` in `build/berserker.py`). Owner: the right/left leg plate costs stay as they are, a pile of materials is fine.
+- Helmet recipe perks (owner, 2026-12-20): Armorer (Lining F's rank) and Intimidation 1; Science dropped. `NO_SCIENCE` and the new `ADD_PERK` in `build/sentry.py`. Read back from the built plugin: perks 0x1797EA and 0x1D02B5.
