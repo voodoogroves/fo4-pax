@@ -272,37 +272,64 @@ def broadsider_frame(cuff, surface, wrist=-25.0, elbow=-1.0, pistons=False, moun
 SENTRY_LEG3 = os.path.join(REPO, "work/berserker/src/meshes/actors/dlc01/robot/parts/sentrybot/sentryrightlegwastelandarmor_03.nif")
 
 
-def leg_fittings(lv, zc=30.0, shrink=1.0):
-    """The three pipes of the sentry's right-leg plate 03 (loose parts 4 = the orange U-loop, 2 = the blue bent pipe,
-    3 = the green straight one; part 1 is the shell they hang on), scaled to the T-51 calf and set on its outside:
-    one on the left leg (mirrored), two on the right."""
+def leg_fittings(lv):
+    """The sentry's plate-03 pipes (loose parts 4 = the orange U-loop, 2 = the blue bent pipe, 3 = the green straight
+    one; part 1 is the shell they hang on), each laid on the outside of a T-51 calf with BOTH ends touching it:
+    the pipe's two ends are mapped onto two points on the calf's outer surface (z, front-back offset from the
+    calf's middle) and its bend bulges outward. One on the left calf, two on the right."""
     shape = next(sh for sh, _ in all_parts(Nif(SENTRY_LEG3)))
     groups = loose_parts(shape)
-    shell = [shape["verts"][i] for t in groups[0] for i in t]
-    sc = tuple((min(v[k] for v in shell) + max(v[k] for v in shell)) / 2 for k in range(3))
-    sr = (max(v[0] for v in shell) - min(v[0] for v in shell)) / 2           # the plate's shell half-width
+    dot = lambda a, b: sum(x * y for x, y in zip(a, b))
+    sub = lambda a, b: tuple(x - y for x, y in zip(a, b))
+    nrm = cb["norm"]
 
-    def slice_(v, z):
+    def surface(v, z, dy, sgn):
         q = [p for p in v if abs(p[2] - z) < 1.5]
-        xs, ys = [p[0] for p in q], [p[1] for p in q]
-        return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (max(xs) - min(xs)) / 2
+        yc = (min(p[1] for p in q) + max(p[1] for p in q)) / 2 + dy
+        band = [p[0] for p in q if abs(p[1] - yc) < 6.0] or [p[0] for p in q]
+        return (max(band) if sgn > 0 else min(band), yc, z)
 
-    def place_pipe(idx, key, colour, mirror):
-        xc, yc, rx = slice_(lv[key], zc)
-        k = 0.8 * shrink                                  # the sentry's pipes scaled to the T-51 calf
+    def lay(idx, key, sgn, ends, colour):
+        (z0, dy0), (z1, dy1) = ends
+        A, B = surface(lv[key], z0, dy0, sgn), surface(lv[key], z1, dy1, sgn)
         used = sorted({i for t in groups[idx - 1] for i in t})
-        sgn = -1.0 if mirror else 1.0
         old = [shape["verts"][i] for i in used]
-        x0 = min(v[0] for v in old)                       # the pipe's inner edge sits just inside the calf's outer surface
-        pc = tuple((min(v[a] for v in old) + max(v[a] for v in old)) / 2 for a in (1, 2))
-        new = [(xc + sgn * (rx - 1.0 + (v[0] - x0) * k), yc + (pc[0] - sc[1]) * 0.35 + (v[1] - pc[0]) * k, zc + (pc[1] - sc[2]) * 0.35 + (v[2] - pc[1]) * k) for v in old]
+        ext = [max(v[a] for v in old) - min(v[a] for v in old) for a in range(3)]
+        ax = ext.index(max(ext))
+        lo = sorted(old, key=lambda v: v[ax])
+        m = max(3, len(lo) // 12)
+        P0 = tuple(sum(v[k] for v in lo[:m]) / m for k in range(3))
+        P1 = tuple(sum(v[k] for v in lo[-m:]) / m for k in range(3))
+        a = nrm(sub(P1, P0))
+        cen = tuple(sum(v[k] for v in old) / len(old) for k in range(3))
+        mid = tuple((P0[k] + P1[k]) / 2 for k in range(3))
+        shell = [shape["verts"][i] for t in groups[0] for i in t]
+        sc = tuple((min(v[q] for v in shell) + max(v[q] for v in shell)) / 2 for q in range(3))
+        d = sub(cen, sc)                                  # outward in the plate: from its shell's middle to the pipe
+        b = tuple(d[k] - dot(d, a) * a[k] for k in range(3))
+        if sum(x * x for x in b) < 1e-6:
+            b = cb["cross"](a, (0.0, 0.0, 1.0) if abs(a[2]) < 0.9 else (1.0, 0.0, 0.0))
+        b = nrm(b)
+        c = cb["cross"](a, b)
+        a2 = nrm(sub(B, A))
+        out_ = (sgn, 0.0, 0.0)
+        n2 = nrm(tuple(out_[k] - dot(out_, a2) * a2[k] for k in range(3)))
+        c2 = cb["cross"](a2, n2)
+        k = (sum(x * x for x in sub(B, A)) ** 0.5) / (sum(x * x for x in sub(P1, P0)) ** 0.5)
+        print("pipe", idx, "ends apart %.1f -> %.1f, scale %.2f" % (sum(x * x for x in sub(P1, P0)) ** 0.5, sum(x * x for x in sub(B, A)) ** 0.5, k))
+        new = []
+        for v in old:
+            r = sub(v, P0)
+            u, w, t = dot(r, a), dot(r, b), dot(r, c)
+            new.append(tuple(A[j] + k * (u * a2[j] + w * n2[j] + t * c2[j]) + 0.5 * n2[j] for j in range(3)))
         remap = {i: n for n, i in enumerate(used)}
         t2 = [tuple(remap[i] for i in t) for t in groups[idx - 1]]
-        if mirror:
-            t2 = [(a, c, b) for a, b, c in t2]
         return (colour, ({"verts": new, "tris": t2, "weights": [], "bones": []}, t2))
 
-    return [place_pipe(4, "L", BRONZE, True), place_pipe(2, "R", VANE, False), place_pipe(3, "R", BRONZE, False)]
+    # ends: (z, front-back offset from the calf's middle); the left calf's follows the owner's yellow line
+    return [lay(4, "L", -1.0, ((22.0, -1.0), (40.0, 2.0)), BRONZE),
+            lay(2, "R", 1.0, ((17.0, -4.0), (29.0, -4.0)), VANE),
+            lay(3, "R", 1.0, ((34.0, 4.0), (45.0, 4.0)), BRONZE)]
 
 
 def main():
