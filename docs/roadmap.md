@@ -16,7 +16,8 @@ Start a session by naming one part. Details are in the sections below and the ar
 1. **Built and played sets (done):** Scrappy Raider (Raider), Super T45 (T-45), **Cherry Bomb (T-51; the Atom Cats / hot rod set, moved off the T-60 because the T-51's shoulders and look suit it better)** and **Pack Pouncer (X-01; Nuka-World Pack)**.
 2. **Two themed sets still to build:**
    - **Railroad Engineer / Sapper** (the old T-51 tool-rig idea): strapped tools like the Operator legs, swan-neck crane or Mr. Handy arms, the Railroad paint. First step: pick the chassis (see "To settle"), then render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`) for a blade and a pincer. The tool bonus waits for spike 1.
-   - **Two T-60 sentry suits** (owner, 2026-12-15; ideas only, nothing built): **Wasteland Sentry** (defense-first, sentry bot armor layered on the T-60, a sewer cover shield) and **Star Sentry / Vault Sentry / Cavalier** (the same idea from the Nuka-World sentry). See "T-60 sentry suits" in section A.
+   - **Two T-60 sentry suits** (owner, 2026-12-15): **the Berserker T-60 (Wasteland plates and spikes, melee-kill war cry and resistance) is built, installed and played 2026-12-20 (`berserker/notes.md`)**; **Sentry is built and played, in game as "Bulwark T60" (2026-12-19; recipes, locked mods, Bulwark block taunt, fixed hazard-orange paint, bright headlamp; `sentry/notes.md`)**. The second suit: **Sentry** (defense-first, sentry bot armor layered on the T-60, a sewer cover shield) and **Star Sentry / Vault Sentry / Cavalier** (the same idea from the Nuka-World sentry). See "T-60 sentry suits" in section A.
+  - **Before release:** set `Test = false` in `papyrus/PAX/BerserkerRoar.psc` (the on-screen test messages), then rebuild.
    - **Bone / Horror / Glowing** (the old X-01 horror theme: bone, glowing cracks, vines, Children of Atom; chassis: the X-01 again, pivoted back from the T-60 on 2026-12-15; the test build `Dark Whisperer` is in progress, see the handoff): first step: one Far Harbor whale tusk fitted to a shoulder with a bone material, then one glowing crack (spike 4).
 3. **Holotapes and the master tape, to learn the recipes:** the master PAX tape (design in `lore/notes.md`), the discovery mechanism (proven in a test mod) and one tape per set. The training menu tape from 12-03 has no recorded result: ask whether it was played.
 4. **The training concept:** the advanced training and its helmet (Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2; design in `perks/notes.md`; the wear method is untested; the helmet model is done and not in PAX).
@@ -35,7 +36,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 
 ### Raider (Scrappy Raider)
 - State: built and played. Six pieces, torso shotgun volley, arm effects.
-- Ideas on file: claws (Kremvh's Tooth, Tessa's Fist arm swap), brick ram arm, "durability over protection" balance.
+- Ideas on file: claws (Kremvh's Tooth, Tessa's Fist arm swap), brick ram arm, "durability over protection" balance. **Arm blades as unarmed-type fist weapons so the suit keeps the unarmed block animation (owner, 2026-12-19): see `attachments/notes.md`, last section.**
 - Open: the Raider list in the log.
 - Needs: handmade shotgun CC (build); Nuka-World (the Overboss link, weakest entry).
 
@@ -117,19 +118,26 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Why X-01: the sleek frame gives the biggest contrast with the other four, and the glow is already proven.
 - Needs: Far Harbor (whale bones, skull bowls); Nuka-World if its vines are used.
 
-### T-60 sentry suits (owner, 2026-12-15; two ideas, nothing built, nothing checked in the game files)
+### T-60 sentry suits (owner, 2026-12-15; "Bulwark T60" built and played 2026-12-19; "Berserker T-60" built and played 2026-12-20; the Nuka-World one is PAUSED 2026-12-21, mockups only)
 Two defense-first sets on the T-60, a pair of the same idea from two sentry sources. The horror set left the T-60 on 2026-12-15 (it is on the X-01), so the T-60 carries these two; a second set on a shared chassis is fine (owner, 2026-12-10).
-- **Wasteland Sentry** (name: "or something similar"):
+- **Sentry** (name: "or something similar"):
   - Direction: prioritize **defense** by layering **sentry bot armor** onto the T-60, so the suit reads as a walking sentry bot.
   - Shield: maybe a **sewer cover** as a shield. The Super T45 already has a shield (block perk, `sets/notes.md`), so start from how it was built.
   - Open: which sentry bot parts (plates, shoulders, the launcher housings Cherry Bomb already borrowed); the defense numbers (check `fo4-survival-dr-er-benchmarks`; Hydraulic Hands is the baseline); the sewer cover model (name and path unchecked).
 - **Star Sentry / Vault Sentry / Cavalier** (name not final; three candidates):
   - Direction: the same concept, but based on the **Nuka-World sentry** instead of the Wasteland one. Which Nuka-World model and records is not yet identified.
-  - Open: what separates it from the Wasteland Sentry beyond the look (a different bonus, or a different feel: shiny and park-themed against scrap), and its shield, if any.
+  - Open: what separates it from the Sentry beyond the look (a different bonus, or a different feel: shiny and park-themed against scrap), and its shield, if any.
 - **Name ideas (2026-12-15, chat; owner undecided, look again later).** Story: Paxton, the creator, came up with the first suit after looking at the Brotherhood knights; the second is her Nuka-World upgrade. Avoid Brotherhood words (Knight, Paladin, Sentinel, Squire, Star Paladin).
-  - Pairs (Wasteland, then Nuka-World): **Bulwark / Star Bulwark**; **Man-at-Arms / Cavalier**; **Wasteland Warden / Park Warden or Vault Warden**; **Paxton's Sentry / Paxton's Sentry Deluxe** (plus the owner's own: Wasteland Sentry; Star Sentry, Vault Sentry or Cavalier).
+  - Pairs (Wasteland, then Nuka-World): **Bulwark / Star Bulwark**; **Man-at-Arms / Cavalier**; **Wasteland Warden / Park Warden or Vault Warden**; **Paxton's Sentry / Paxton's Sentry Deluxe** (plus the owner's own: Sentry; Star Sentry, Vault Sentry or Cavalier).
   - Leaning (assistant, not a decision): Bulwark then Cavalier, or Man-at-Arms then Cavalier. Cavalier reads as the upgrade; Bulwark names the defense idea.
   - A joke fit for tape and item text: the first suit is Paxton's imitation of the Brotherhood.
+- **Nuka-World sentry: PAUSED 2026-12-21 (owner is thinking; may not work well). Flat-colour mockups only; no model, records or plugin built.** Branch `feature/nuka-sentry` (no commits). Scratch scripts and renders are in git-ignored `work/nukasentry/` and `work/renders/nukasentry/`.
+  - **Intent (owner):** capture the saved "combo A" look (see `sentry/notes.md`), keep the sentry pieces whole, change the base armor to fit them, and make it look weirder than Bulwark. Do not mirror, cut or narrow the sentry pieces.
+  - **Sources found:** the Nuka-World sentry is the Galactic Zone "spacebot" (`DLCNukaWorld - Main.ba2`, `meshes/actors/dlc04/spacebots/`): `headsentrytype2` (hood shell 384 tris + head parts), `sentrytoparmor` (two pauldron wings 388 tris each, two neck bars 232 each), `sentryleftlegarmor` / `sentryrightlegarmor` (406 each), `legssentrybot`. Torso, arms, rear leg armor and the **front armor (the belly, 816 tris, `actors/robot/parts/sentryfrontarmor.nif`)** are base game, shown with the DLC04 paint materials. The Automatron (DLC01) front-armor variants reuse the same 816-tri plate; no second chest model was found. The owner sees the "space sentry" and the "breaker" with slightly different belly and bib shapes; not found in the files (may be paint).
+  - **Tried on the T-60 and judged:** legs fitted Bulwark-style (owner: "look good"); the T-60 shoulder shell (arm part 1) and collar (arm part 4, 170 tris) removed; T-60 chest cut down went hollow (flat plates). Frames: T-51 and Hellfire (Creation Club, would add a CC master, which PAX avoids) were no better; T-45 skipped. Decision direction: **bare T-60 frame, strip the whole torso (all 23 body loose parts), no T-60 helmet**, sentry pieces as the armor.
+  - **Best look so far (`work/renders/nukasentry/mix_a.png`):** bare frame, no T-60 helmet, head hood + front armor ("bib" and "belly") at 1.2x and the yoke (pauldrons + neck bars) at 1.0x, all anchored on the head's middle (`work/nukasentry/allscale.py` / `mix.py`; head placed about (0,3,129) in suit space). The head-to-belly V joins as on the bot. The DLC1 `roboarmorsentryhelmet` also fits as a small alternative head.
+  - **Why paused:** on the bot the head sits well **forward of the shoulders** and the yoke runs behind it to the arm joints; the T-60 frame has no such forward head, its chest is narrower and further back (the belly hangs with a gap behind it), and its shoulder joints are lower and wider (the yoke floats above them). Also still unsolved: the frame's dark shoulder straps and the two back-pack tubes poke through the yoke, and the back is open frame.
+  - **If resumed:** (1) lower the yoke onto the T-60 shoulder joints (about 8 to 10 down) and keep head plus belly as one unit; (2) cut the frame straps and pack tubes; (3) nudge the belly back 2 to 3 units; (4) decide the head (Nuka head or DLC1 helmet); (5) then the real model, records and first-person arms. Or drop the T-60 for this suit and rethink the idea.
 - Needs: Nuka-World for the second; the first is base game unless a DLC part is used.
 - First step for either: render the sentry bot parts (and the Nuka-World sentry's) flat-colored, as was done for the Pack study, and pick which pieces fit the T-60's shoulders, chest and legs.
 

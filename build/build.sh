@@ -24,6 +24,7 @@ extract() {  # archive, then name patterns
 extract "Fallout4 - Meshes.ba2" actors/powerarmor/characterassets/ actors/character/characterassets/ \
 	setdressing/ weapons/ props/ armor/raiderheavy02/ vehicles/automotive/automotivehub
 extract "Fallout4 - Meshes.ba2" actors/supermutant/characterassets/
+extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t60arm01.bgsm materials/actors/powerarmor/t60leg01.bgsm materials/actors/powerarmor/t60body01.bgsm materials/actors/powerarmor/t60helmet01.bgsm
 extract "Fallout4 - Materials.ba2" materials/actors/powerarmor/t45arm01.bgsm materials/actors/powerarmor/t45leg01.bgsm materials/actors/powerarmor/t45body01.bgsm materials/actors/powerarmor/t45helmet01.bgsm
 for n in 1 2 3 4 5 6 7 8 9; do
 	extract "Fallout4 - Textures$n.ba2" textures/actors/powerarmor/pa_palette_d
@@ -39,6 +40,7 @@ extract "DLCNukaWorld - Main.ba2" meshes/dlc04/armor/pack/pack_underarmor_04_m.n
 extract "Fallout4 - Meshes.ba2" meshes/actors/robot/characterassets/mrhandy.nif
 # Sentry: the sentry bot's armor shells (mockups only so far, models/mockup_sentry.py).
 extract "Fallout4 - Meshes.ba2" meshes/actors/robot/parts/
+extract "Fallout4 - Meshes.ba2" meshes/actors/robot/characterassets/skeletonsentrybodypart.nif
 extract "DLCRobot - Main.ba2" meshes/actors/dlc01/robot/parts/sentrybot/sentryhead
 extract "DLCRobot - Main.ba2" meshes/dlc01/armor/roboarmor/
 extract "Fallout4 - Meshes.ba2" meshes/setdressing/sidewalkclutter/roadmanholefree01.nif
@@ -107,6 +109,26 @@ cp "$PA/pa_t51_body_1st.nif" "$CB/CherryBombTorso_1st.nif" 2>/dev/null || true
 # The Sapper T-51 torso: the Handy's pincer arm on the back plate. First person is the plain T-51's.
 python3 -I "$REPO/models/writesapper.py" "$MESHES" "$CB/SapperTorso.nif"
 
+# Sentry on the T-60: sentry-bot arms, legs and chest plate, a manhole-cover shield. The helmet stays the T-60's. First person is the plain T-60's.
+SN="$MOD/Meshes/PAX/Armor"
+for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg helm:Helmet body:Torso; do
+	python3 -I "$REPO/models/writesentry.py" "$MESHES" "$SN/Sentry${pair##*:}.nif" --piece "${pair%%:*}"
+done
+TA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
+# The torso (made above by writesentry.py --piece body) is the T-60 body with only its front chest plate on the sentry texture.
+for pair in larm:LeftArm rarm:RightArm body:Torso; do
+	cp "$TA/pa_t60_${pair%%:*}_1st.nif" "$SN/Sentry${pair##*:}_1st.nif" 2>/dev/null || true
+done
+"$REPO/build/sentry-paint.sh"
+
+# Berserker on the T-60: Wasteland sentry plates and spikes (models/writeberserker.py reads the plates from the git-ignored work/berserker/src).
+mkdir -p "$REPO/work/berserker/src"
+(cd "$REPO/work/berserker/src" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- meshes/actors/dlc01/robot/parts/sentrybot/ > /dev/null)
+python3 -I "$REPO/models/writeberserker.py" "$MESHES" "$SN"
+for pair in larm:LeftArm rarm:RightArm body:Torso; do
+	cp "$TA/pa_t60_${pair%%:*}_1st.nif" "$SN/Berserker${pair##*:}_1st.nif" 2>/dev/null || true
+done
+
 # Pack Pouncer on the X-01: fur, feathers, blades, mask, collar and jetpack nozzles. First person is the plain X-01's.
 BB="$MOD/Meshes/PAX/Armor"
 for pair in rarm:RightArm larm:LeftArm lleg:LeftLeg rleg:RightLeg body:Torso helmet:Helmet; do
@@ -136,6 +158,8 @@ if [ ! -f "$W/.sources" ]; then
 	extract_work plants "Fallout4 - Materials.ba2" materials/landscape/plants/
 	extract_work plants "DLCNukaWorld - Main.ba2" materials/dlc04/landscape/plants/
 	extract_work hood "Fallout4 - Meshes.ba2" meshes/armor/raider03/hoodgo.nif
+	extract_work . "DLCNukaWorld - Main.ba2" meshes/actors/dlc04/brahmiluff/lbrahmiluffhorns01.nif
+	extract_work . "Fallout4 - Meshes.ba2" meshes/actors/brahmin/characterassets/brahminhorns01l.nif
 	touch "$W/.sources"
 fi
 X01="$OUT/x01mat"
@@ -156,6 +180,6 @@ for v in G H K; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$WH/AuraParti
 python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
-"$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{TorsoVolley,SuperPiece,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar}.pex "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:BerserkerRoar
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{TorsoVolley,SuperPiece,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,BerserkerRoar}.pex "$MOD/Scripts/PAX/"
 echo "built $MOD"
