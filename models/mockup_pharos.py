@@ -296,11 +296,22 @@ def leg_fittings(lv):
         old = [shape["verts"][i] for i in used]
         ext = [max(v[a] for v in old) - min(v[a] for v in old) for a in range(3)]
         ax = ext.index(max(ext))
-        if True:
-            lo = sorted(old, key=lambda v: v[ax])
-            m = max(3, len(lo) // 12)
-            P0 = tuple(sum(v[k] for v in lo[:m]) / m for k in range(3))
-            P1 = tuple(sum(v[k] for v in lo[-m:]) / m for k in range(3))
+        # the pipe's own long axis: the principal axis of its vertices (the bar of the U dominates it; the bbox axis
+        # is skewed by the arms), found by power iteration on the covariance
+        cm = tuple(sum(v[k] for v in old) / len(old) for k in range(3))
+        ax_v = (1.0, 0.7, 0.3)
+        for _ in range(30):
+            nxt = [0.0, 0.0, 0.0]
+            for v in old:
+                r = sub(v, cm)
+                d_ = dot(r, ax_v)
+                for k in range(3):
+                    nxt[k] += d_ * r[k]
+            ax_v = nrm(tuple(nxt))
+        lo = sorted(old, key=lambda v: dot(sub(v, cm), ax_v))
+        m = max(3, len(lo) // 12)
+        P0 = tuple(sum(v[k] for v in lo[:m]) / m for k in range(3))
+        P1 = tuple(sum(v[k] for v in lo[-m:]) / m for k in range(3))
         a = nrm(sub(P1, P0))
         cen = tuple(sum(v[k] for v in old) / len(old) for k in range(3))
         mid = tuple((P0[k] + P1[k]) / 2 for k in range(3))
