@@ -287,7 +287,9 @@ def leg_fittings(lv):
         q = [p for p in v if abs(p[2] - z) < 1.5]
         yc = (min(p[1] for p in q) + max(p[1] for p in q)) / 2 + dy
         band = [p[0] for p in q if abs(p[1] - yc) < 6.0] or [p[0] for p in q]
-        return (max(band) if sgn > 0 else min(band), yc, z)
+        band.sort()
+        cut = band[len(band) // 50] if sgn < 0 else band[-1 - len(band) // 50]      # the outer skin, ignoring a thin flange
+        return (cut, yc, z)
 
     def lay(idx, key, sgn, ends, colour, depth=1.0):
         (z0, dy0), (z1, dy1) = ends
@@ -330,16 +332,33 @@ def leg_fittings(lv):
         k = (sum(x * x for x in sub(B, A)) ** 0.5) / (sum(x * x for x in sub(P1, P0)) ** 0.5)
         print("pipe", idx, "ends apart %.1f -> %.1f, scale %.2f" % (sum(x * x for x in sub(P1, P0)) ** 0.5, sum(x * x for x in sub(B, A)) ** 0.5, k))
         new = []
+        ws = [dot(sub(v, P0), b) for v in old]
+        wmin, wmax = min(ws), max(ws)
+        tb = 1.4                                          # the bar's own thickness: only the arms get longer, not the bar
         for v in old:
             r = sub(v, P0)
             u, w, t = dot(r, a), dot(r, b), dot(r, c)
-            new.append(tuple(A[j] + k * (u * a2[j] + w * depth * n2[j] + t * c2[j]) + 0.5 * n2[j] for j in range(3)))
+            if depth != 1.0:
+                ln = wmax - wmin
+                w = wmin + (w - wmin) * (depth * ln - tb) / (ln - tb) if w <= wmax - tb else w + (depth - 1.0) * ln
+            w -= wmin                                     # the arm tips (smallest w) land on the calf
+            new.append(tuple(A[j] + k * (u * a2[j] + w * n2[j] + t * c2[j]) + 0.5 * n2[j] for j in range(3)))
+        # balance: measure how far each arm tip sits outside the calf's skin, then tilt the pipe in or out along
+        # its bar so both tips sit 0.5 outside it
+        gaps = []
+        for half in (0, 1):
+            q = sorted((v for v in new if (dot(sub(v, A), a2) > 0.5 * dot(sub(B, A), a2)) == bool(half)), key=lambda v: dot(sub(v, A), n2))[:6]
+            tip = tuple(sum(v[j] for v in q) / len(q) for j in range(3))
+            gaps.append((tip[2], dot(sub(tip, surface(lv[key], tip[2], 0.0, sgn)), n2)))
+        (zg0, g0), (zg1, g1) = gaps
+        span_ = dot(sub(B, A), a2)
+        new = [tuple(v[j] - n2[j] * (g0 - 0.5 + (g1 - g0) * dot(sub(v, A), a2) / span_) for j in range(3)) for v in new]
         remap = {i: n for n, i in enumerate(used)}
         t2 = [tuple(remap[i] for i in t) for t in groups[idx - 1]]
         return (colour, ({"verts": new, "tris": t2, "weights": [], "bones": []}, t2))
 
     # ends: (z, front-back offset from the calf's middle); the left calf's follows the owner's yellow line
-    colour, (part, tris) = lay(4, "L", -1.0, ((22.0, -1.0), (40.0, 2.0)), BRONZE, depth=2.6)
+    colour, (part, tris) = lay(4, "L", -1.0, ((26.0, -1.0), (42.0, 2.0)), BRONZE, depth=2.0)
     mirrored = ({"verts": [(-v[0], v[1], v[2]) for v in part["verts"]], "tris": [(a, c, b) for a, b, c in tris], "weights": [], "bones": []})
     return [(colour, (part, tris)), (colour, (mirrored, mirrored["tris"]))]      # the right is the left's exact mirror
 
