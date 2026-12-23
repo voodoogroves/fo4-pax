@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-23: a text file for every set
+
+Scrappy, Super T-45, Cherry Bomb and Sapper had their words in the code; now all nine sets have a `text.md` with an `abilities` line per piece, read by `build/settext.py`. The plugin before and after was compared: the same, except five hidden Super T-45 effect names that had used the wrong word. Built and installed 2026-12-23; not looked at in game.
+
 ## 2026-12-23: the reset
 
 The handoff and roadmap were rewritten, and the production spec and a sheet per set were written fresh. Set detail from the roadmap went to each set's `notes.md`. The unverified concept spec and five replaced decisions went to Alexandria `historical/pax/`. Sapper's stretched leg pipe was scrapped, so its task note `sapper/pipe-fix.md` was deleted. Links below may point at files that are gone.
