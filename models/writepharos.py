@@ -199,7 +199,9 @@ def main():
                ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
                ("BSEffectShaderProperty", bytes(eff))]
         if alpha_ref >= 0:
-            new.append(("NiAlphaProperty", bytes(block_of(pole_nif, alpha_ref))))
+            alpha = bytearray(block_of(pole_nif, alpha_ref))
+            struct.pack_into("<i", alpha, 0, -1)                               # its name is a string number in the pole's table: none here
+            new.append(("NiAlphaProperty", bytes(alpha)))
         for kind, b_ in new:
             names.append(kind)
             blocks.append(b_)
