@@ -2,6 +2,236 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-23: the reset
+
+The handoff and roadmap were rewritten, and the production spec and a sheet per set were written fresh. Set detail from the roadmap went to each set's `notes.md`. The unverified concept spec and five replaced decisions went to Alexandria `historical/pax/`. Sapper's stretched leg pipe was scrapped, so its task note `sapper/pipe-fix.md` was deleted. Links below may point at files that are gone.
+
+Below, as they stood: the whole old handoff, then the rest of the old roadmap.
+
+### Old handoff
+
+### Handoff: pax
+
+Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
+
+Updated: 2026-12-23 (Pharos beacon built and played as a test).
+
+#### Start here
+
+**Do first (2026-12-23):** [`split-handoffs.md`](split-handoffs.md), then [`sapper/pipe-fix.md`](sapper/pipe-fix.md) in a fresh session.
+
+1. Context prep: `python3 ~/Repos/Rhodes/scripts/memory/memindex.py ~/Repos/fo4-pax`, read the "Read now" docs.
+2. This file, then the area notes for the task (table below).
+3. **Before reading code, read [`build/MAP.md`](../build/MAP.md)**: which script makes what, where the records are, the next free id.
+
+#### State
+
+- **In `main`, built by `build/build.sh`, played:** the Scrappy Raider set (six pieces) and the Super T45 set (six pieces, the shield, +1 Strength each, the full-set disguise). Recipes sit on their own **PAX** tab at the chemistry station (keyword `0x010008EF`).
+- **Proven in test mods, not in PAX yet:** the discovery mechanism (a picked-up tape sets a global that unlocks recipes; passed 2026-11-29) and the training helmet's model (`PAX Hat Test`, passed 2026-11-29).
+- **Scrappy lock pass, Sapper torso, Pack Pouncer, Cherry Bomb, Dark Whisperer:** all built, played and in main PAX (Sapper torso only; its other five pieces not built). Full text of each entry: [`handoff-log.md`](handoff-log.md), 2026-12-18. Notes: `cherrybomb/`, `bearowl/`, `whisperer/`, `sets/`. Unchecked from the Scrappy lock pass: no slots on any piece, Hydraulic and Calibrated felt, Rusty Knuckles bleed, helmet AP cost, recipes craft. Whisperer to check: recipes craft, leg frame rate, text reads well. Sapper to do: arms, legs, helmet, neck guard, effects, final recipe.
+- **Bulwark T60 (the Sentry: T-60 in sentry bot armor; in main PAX, built, installed, played 2026-12-19):** six pieces named "Bulwark T60 ..." (editor ids `PAXSentry*`), recipes on the PAX tab (Lining F, Misc mod, light-metal lining mod, steel and a Blood Pack on the shield arm; two perk checks each, the left arm Armorer 4 and Intimidation 1), Bulwark block taunt on the left arm (14 m pull plus 100 DR / ER for 15 s; numbers untuned), fixed hazard-orange paint on the plate bands, bright T-60 headlamp. Notes: `sentry/notes.md`.
+  - **Next, Bulwark:** tune the Bulwark numbers in a real fight; first-person pieces; check the cap-sliver fix; more chest detail; the other two T-60 sets (next Sentry-style piece: aggro pull on a melee kill plus armor-HP recovery); arm blades as fist weapons (roadmap).
+- **Berserker T-60 (second PAX sentry, Wasteland plates and spikes on the T-60; in game, built, installed, played 2026-12-20; branch `feature/berserker-legs`):** six pieces (`PAXBerserker*`), default null paint, locked mods (Welded Rebar chest, Optimized Servos both arms, Dense and Padded legs, red lamp helmet), melee-kill war cry plus a 10 s spell (+100 DR, +10% melee damage; `papyrus/PAX/BerserkerRoar.psc`), helmet perks Armorer + Intimidation, recipes (Lining F, mods, sentry plate costs, a Psycho in the helmet). Bulwark block dropped to 50/50. Notes: [`berserker/notes.md`](berserker/notes.md). **Open:** `Test = true` on-screen messages still on in the roar script (turn off for release); numbers are first guesses; own paint; first-person arms plain T-60; recipes not crafted in game; real armor-HP repair needs F4SE (ruled out).
+- **Pharos (T-51 lighthouse and diver support suit): the beacon is built and played as a test, no real armor yet; branch `feature/pharos-seed`, PR #60 open, not merged.** Test mod **"PAX Wide Lamp Test"** (tick only this; `build/test/widelamp.sh`; overrides the vanilla T-51 helmet, headlamp, chest, and every headlamp light): a wide amber area light from the helmet lamp, moved up to a Fog Condenser pole with a lighthouse lantern-room housing and a flame, all skinned to the helmet's HEAD bone behind the head; the torso has the sentry tubes. **Played 2026-12-23: no crash, pole and housing behind the head.** Not yet reported: whether the light stays in the housing as the head turns, the lamp-off glow, first person. Findings and crashes to avoid (no unskinned shapes in the headlamp model; alpha string index): `roadmap.md`, "Pharos", "The beacon". Other decided looks: red and green T-60 lamps on the shoulders, diver helmet (about 1.35x) with a bronze lamp, diver tank low on the back, Pip-Boy forearm gauges, right forearm in the Broadsider frame, a U-handle pipe on each outside calf, bronze and verdigris by recolour. Lamp toggle cannot be read, so the suit is always the beacon. **Next:** check the unreported items; colour (bronze, verdigris); flicker; the real Pharos helmet and torso as their own pieces; then the rope or boot idea, U roundness, grenade stagger. Scripts: `models/mockup_pharos.py`, `writepharos.py`, `writebeacon.py`.
+- **Nuka-World sentry (third T-60 sentry): PAUSED 2026-12-21, mockups only, nothing built.** Owner is thinking and it may not work on the T-60 (the bot's head sits well forward of its shoulders; the frame has no such head). Best look so far: bare T-60 frame, Nuka head and front armor at 1.2x, yoke at 1.0x. Findings, sources and the resume list: `roadmap.md`, "T-60 sentry suits". Scratch is in git-ignored `work/nukasentry/`.
+- **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
+
+#### Balance pass (owner, 2026-12-22): planned, nothing built (all in `roadmap.md`)
+
+Where: [`roadmap.md`](roadmap.md), "Balance pass: the tether rule" (rule, how it is built, audit table, settled items) and each set's "Balance pass" bullet. The rule is logged in `decisions.md`. **Where this section and the Bulwark / Berserker lines above disagree, this section wins** (the dropped buffs below; those lines are not yet edited).
+- **Tether rule:** a set's torso is its root; everything that is not a native vanilla power armor mod on its own frame and slot works only while that torso is worn (conditioned worn-enchantment effects). **Untried: a condition on our own worn effects. First job: probe one piece.** Then a build check that fails on an untethered moved effect.
+- **Per set:** Super T45 lock all six, Lining C, Braced left arm, shield perk and +1 STR on the torso (limb and helmet STR tethered), disguise on the helmet (counter on all six), back off the blocking after measuring Braced. Bulwark: taunt stays on the left arm, **resist buff dropped**. Berserker: **+100 DR dropped**, +10% melee kept. Both T-60 sets stay Lining F; Whisperer unchanged (C); Scrappy and Whisperer only get the rule; Pouncer: second arm mods tethered, may need a boost (D). Cherry Bomb: servos tethered, **Nuka cherry launcher** on the torso (one cherry per block, both tubes forward, 12.5 HP and 5 AP, replaces the Kinetic Dynamo; first probe: can the player fire the cluster shell `010213A7`, and friendly fire).
+- **Text:** externalize all of it (`docs/<set>/text.md`, the build reads it); Super T45 has none yet.
+- **Branches and PRs:** these notes were merged by docs-only PRs. Pharos work is on `feature/pharos-seed` (PR #60), and it also edits this file and the log: **merge order is whoever is second rebases; this section sits apart from its edits on purpose.**
+
+#### 1.0 scope (owner, 2026-12-09, logged 2026-12-11)
+
+Frames and options, the advanced training and the tapes, **all DLC required**. Later frames and the future ideas come after 1.0. Builds in between (0.x) are internal. The frames, themes, sources and a pick-up guide with a first step per item are in [`roadmap.md`](roadmap.md); pick any item from it.
+
+Still to build from the older list (unchanged): the master PAX holotape, the training options (design in `docs/perks/notes.md`; the wear method is untested), the training helmet in PAX, and the set tapes on the proven pickup mechanism (all in Sanctuary for testing). Release trims: the "PAX disguise: ..." test messages (owner's call).
+
+#### Next (owner, 2026-12-13; the order is the owner's pick, see `roadmap.md`, "1.0 in five parts")
+
+1. Two themed sets: **Railroad Engineer / Sapper** (torso done; the other five pieces next; **the likely next session**, owner 2026-12-21) and **Bone / Horror / Glowing** (Railroad on a second T-51; Bone / Horror maybe on the T-60).
+2. Holotapes and the master tape, to learn the recipes (the 12-03 training tape's result first).
+3. The training concept: Stability Compensators, then Crushing Blows and Servo Control, then armor wear after its own test perk; the hat into PAX.
+4. Tweaks on the Super T45: the disguise voice lines and the test messages.
+
+#### Open (owner's calls)
+
+- Servo Control rank 2's prerequisite; the wear option's name, stat and prerequisite.
+- Final places for the tapes and the found helmet; whether the hat is still needed after training.
+- Not yet checked in game: companion hits on the disguise, save and reload with all six Super T45 pieces, and the Raider list in the log ("Open", "Raider set").
+
+#### Areas
+
+| Area | Notes |
+|---|---|
+| Cherry Bomb frame | [`cherrybomb/notes.md`](cherrybomb/notes.md) |
+| Dark Whisperer (test build, visuals done) | [`whisperer/notes.md`](whisperer/notes.md) |
+| Berserker (T-60, Wasteland plates) | [`berserker/notes.md`](berserker/notes.md) |
+| Sentry (T-60 in sentry bot armor) | [`sentry/notes.md`](sentry/notes.md) |
+| **Sapper legs: fix the stretched U pipe** | [`sapper/pipe-fix.md`](sapper/pipe-fix.md) |
+| Sets (built and later) | [`sets/notes.md`](sets/notes.md) |
+| Lore, holotapes, discovery, training hat | [`lore/notes.md`](lore/notes.md) |
+| Perks and training | [`perks/notes.md`](perks/notes.md), [`perks/power-armor-durability.md`](perks/power-armor-durability.md) |
+| Engineer (Paxton), note hunt, places | [`collection/notes.md`](collection/notes.md) |
+| Attachments (a dated log) | [`attachments/notes.md`](attachments/notes.md) |
+| Later: overclocks, secondary weapons, repair bot, future | [`overclocks/`](overclocks/notes.md), [`secondary-weapons/`](secondary-weapons/notes.md), [`repair-bot/`](repair-bot/notes.md), [`future/`](future/notes.md) |
+| What PAX touches in the game | [`compatibility.md`](compatibility.md) |
+
+#### Rules that bite
+
+- Record ids are never reused; check `build/MAP.md` for the next free one. Game assets and audio are never committed (`work/` is git-ignored).
+- Close the browser before testing (SteamOS's low-memory guard kills the game). Keep Addictol and the test mods unticked with PAX.
+- One change per round; say what was played and what was not. Typed branch, PR, merge when the owner asks.
+
+### Old roadmap (what did not go to a set's notes)
+
+### PAX roadmap (draft, updated 2026-12-15)
+
+**Draft sort, not decisions.** Built from every note in `docs/`; the owner's calls are in [`decisions.md`](decisions.md). Current state is in [`handoff.md`](handoff.md).
+
+#### Targets (owner, 2026-12-09, conversation; not yet logged)
+
+- **1.0:** some number of frames and options, the training and the tapes, **with all DLC required**. Room for grace on the exact count.
+- The base-game frames are Raider, T-45, T-51, T-60 and X-01 (read from `Fallout4.esm`, 2026-12-09).
+- **Post-1.0:** other frames and the future ideas.
+- Builds in between are **internal** (0.x), never published.
+
+#### 1.0 in five parts (owner, 2026-12-13; no set order, the owner picks)
+
+Start a session by naming one part. Details are in the sections below and the area notes.
+
+1. **Built and played sets (done):** Scrappy Raider (Raider), Super T45 (T-45), **Cherry Bomb (T-51; the Atom Cats / hot rod set, moved off the T-60 because the T-51's shoulders and look suit it better)** and **Pack Pouncer (X-01; Nuka-World Pack)**.
+2. **Two themed sets still to build:**
+   - **Railroad Engineer / Sapper** (the old T-51 tool-rig idea): strapped tools like the Operator legs, swan-neck crane or Mr. Handy arms, the Railroad paint. First step: pick the chassis (see "To settle"), then render the Mr. Handy hand pieces (`mrhandy.nif`, `Arms:0` and `Arms:1`) for a blade and a pincer. The tool bonus waits for spike 1.
+   - **Two T-60 sentry suits** (owner, 2026-12-15): **the Berserker T-60 (Wasteland plates and spikes, melee-kill war cry and resistance) is built, installed and played 2026-12-20 (`berserker/notes.md`)**; **Sentry is built and played, in game as "Bulwark T60" (2026-12-19; recipes, locked mods, Bulwark block taunt, fixed hazard-orange paint, bright headlamp; `sentry/notes.md`)**. The second suit: **Sentry** (defense-first, sentry bot armor layered on the T-60, a sewer cover shield) and **Star Sentry / Vault Sentry / Cavalier** (the same idea from the Nuka-World sentry). See "T-60 sentry suits" in section A.
+  - **Before release:** set `Test = false` in `papyrus/PAX/BerserkerRoar.psc` (the on-screen test messages), then rebuild.
+   - **Bone / Horror / Glowing** (the old X-01 horror theme: bone, glowing cracks, vines, Children of Atom; chassis: the X-01 again, pivoted back from the T-60 on 2026-12-15; the test build `Dark Whisperer` is in progress, see the handoff): first step: one Far Harbor whale tusk fitted to a shoulder with a bone material, then one glowing crack (spike 4).
+3. **Holotapes and the master tape, to learn the recipes:** the master PAX tape (design in `lore/notes.md`), the discovery mechanism (proven in a test mod) and one tape per set. The training menu tape from 12-03 has no recorded result: ask whether it was played.
+4. **The training concept:** the advanced training and its helmet (Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2; design in `perks/notes.md`; the wear method is untested; the helmet model is done and not in PAX).
+5. **Tweaks on the Super T45:** the disguise voice lines (plan in `sets/notes.md`), the "PAX disguise" test messages to trim, and the unchecked items on the handoff's Open list.
+
+**Spikes (cheap tests, each settles one risk):**
+1. Tool-only perk matching: check the offline Creation Kit wiki, then a throwaway perk with a weapon-tab condition. Blocks the Railroad tool bonus.
+2. ~~Feather cards on a power armor mesh~~ done (Pack Pouncer).
+3. A looping animation inside a model running on armor (a spinning fan or bobbing arm). Informs the crane arms.
+4. A glow map giving cracks on a suit. Blocks the Bone / Horror look. (Cherry Bomb's lights glow but cast no light; cracks are untried.)
+5. Vines skinned to a suit: check one vine model for skinning. Blocks the vines.
+
+#### Balance pass: the tether rule (owner, 2026-12-22; planning only, nothing built; logged in `decisions.md`)
+
+**Rule.** Every set's torso is its root. An effect is **native** if it is a vanilla power armor mod on a frame and slot it can already go on. Native effects run free, so mixing them across sets is allowed and fun. Everything else is **tethered**: it works only while its own set's torso is worn. That covers a mod cloned or moved onto another slot, a non-power-armor effect on armor (Shadowed, Muffled, Sleek, Braced, Dense, Padded, Pneumatic, Emergency Protocols off its torso), a mod from another frame, and every custom effect (scripts, perks, our own enchantments), on a limb or the helmet. What the torso itself hosts is never tethered. Optional on top: the very best effect of a set (the Super T45 disguise) can also need all six pieces.
+
+**Why (owner's reasoning).** Moving and stacking abilities is part of the fun, and weird combinations are welcome. What we avoid is the Frankenstein build: crafting every set and wearing the best leg, the best right arm, the best left arm, the best helmet of each, so that no set's identity means anything. Tying non-native effects to the set's torso means a borrowed or custom effect is useful in its own set and dead weight in another, with no per-piece rules to remember. Signature effects sit on the torso and helmet for the same reason, and the helmet's depends on its torso, so a "torso A plus helmet B" pair gets only A's signature.
+
+**How it is built (to prove, not yet tried).**
+- Each set's torso gets a marker keyword. A tethered effect carries one condition: `WornHasKeyword` for that marker (the condition is verified in game on perk entries, `fo4-perks-and-damage`; on enchantment effects the notes say it works, `fo4-armor-and-clothing`; we have not used it on a worn effect of ours).
+- A mod's own properties cannot carry a condition, so a tethered effect has to be an effect on a worn enchantment, not a property of a mod in a slot. Pouncer's hidden bundle (`locked_enchantment` in `build/bearowl.py`) is the pattern. Risk: copied effects read 0 in game before (Cherry Bomb round 1, the Whisperer's shared effects, 2026-12-17), so probe one piece first.
+- The build finds "moved" by comparing a mod's target keywords (`MNAM`) with the piece it sits on. Sensor: the build prints every moved or custom effect with its condition and fails when one has none.
+- A dead effect should say why: add "Needs the <set> torso." to the descriptions.
+- Saves keep old effects on pieces already crafted; test on a clean save.
+
+**Per-set audit (from the build scripts, 2026-12-22; "check" means I did not confirm which frame a vanilla mod belongs to).**
+
+| Set | Tethered under the rule | Free |
+|---|---|---|
+| Super T45 | left arm Braced; +1 STR on the five non-torso pieces (decide: tether or exception); disguise on the helmet (also needs all six) | torso shield perk (root) |
+| Scrappy | Brick Ram (armor ignore on punches); helmet Optimized Bracers | torso volley (root); Hydraulic and Rusty Knuckles on Raider arms, Calibrated Shocks on Raider legs, headlamp (native; check) |
+| Cherry Bomb | arm Kinetic Servos and helmet Optimized Servos (non-standard slots; tethered even as standard mods); an OMOD rework | Overdrive Servos on legs; the new torso launcher (root); Kinetic Dynamo if kept |
+| Pack Pouncer (owner 2026-12-22, option B) | the second arm mods in the hidden bundle (Rusty Knuckles right, Optimized Bracers left) | Hydraulic Bracers, Kinetic Dynamo, jetpack, Explosive Vent, Detect Life (all native X-01) |
+| Dark Whisperer (unchanged, owner 2026-12-22) | Shadowed and Muffled on the five non-torso pieces; Sleek on the legs; pulse (left arm); pacify (right arm); roar (helmet) | Emergency Protocols, slow time, aura (torso, root) |
+| Bulwark | Braced (left arm), Pneumatic (legs), Padded (helmet); taunt (helmet) | Medic Pump, Dense (torso); Optimized Bracers on the T-60 arm (native) |
+| Berserker | Dense and Padded (legs); war cry (helmet) | Welded Rebar (torso); Optimized Servos on T-60 arms (native); red lamp |
+| Sapper, Pharos, Nuka sentry | not built: design every limb and helmet effect under the rule from the start | |
+
+Open: lining tiers on shared frames still let a player pick the best lining (X-01: Pouncer D against Whisperer C; T-60: Bulwark and Berserker are both F). A vanilla lining cannot be tethered; either match the tier per frame or leave it.
+
+##### Balance pass: open items settled (owner, 2026-12-22, planning only)
+- **Super T45 +1 STR on the arms, legs and helmet: tethered** to the Super torso (it is a custom effect on a limb). The torso's own +1 STR is free.
+- **Lining tiers on shared frames: differ by role, not matched.** Both T-60 sets are strong combat sets and stay at Lining F. The Dark Whisperer stays at C (fine as a utility set). **The Pack Pouncer may need a boost** (it is on D); to look at when we tune numbers.
+- **Scrappy:** Brick Ram and the helmet Optimized Bracers are tethered to the Scrappy torso. Its numbers: about 1750 HP (torso 500, helmet 250, four limbs 250, all seen in game; health is 4x vanilla, an ablative layer of scrap) but only 620 DR and 250 ER (vanilla Raider). That is the lowest protection of any set, and the owner expects it: it is still raider armor and the weakest set. No change.
+- **Super T45 blocking:** measure Braced first, then back off the shield perk. The set's identity is the +1 STR (a super mutant analog), so the blocking can be weaker.
+- **Disguise test values** (20 s quiet, on-screen messages): settle before release.
+- **Cherry Bomb launcher probe:** needs testing; the shells can hurt the player, so the player will have to be careful (friendly fire stays).
+- **Tether proof and the build check:** agreed (probe a condition on a worn enchantment effect, then the sensor that fails on an untethered moved effect).
+- **Text: externalize all of it.** Every set's names and descriptions live in `docs/<set>/text.md` and the build reads them; Super T45 has none yet, so it needs one. Tethered effects say "Needs the <set> torso."
+
+#### A. Frames and frame-specific ideas
+
+A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines come from the notes and are not audited.
+
+##### Raider (Scrappy Raider)
+- State: built and played. Six pieces, torso shotgun volley, arm effects.
+- Ideas on file: claws (Kremvh's Tooth, Tessa's Fist arm swap), brick ram arm, "durability over protection" balance. **Arm blades as unarmed-type fist weapons so the suit keeps the unarmed block animation (owner, 2026-12-19): see `attachments/notes.md`, last section.**
+- Open: the Raider list in the log.
+- Needs: handmade shotgun CC (build); Nuka-World (the Overboss link, weakest entry).
+
+
+
+
+
+
+
+##### Post-1.0 frames
+- Warmonger Assaultron plates (dropped from the first release 12-03).
+- Hellfire, Ultracite, Excavator, Nuka-World T-51 (DLC each).
+- Second variants on a shared chassis are fine (owner, 2026-12-10: "we can reuse a chassis").
+- Overboss, Hellfire, X-02: judged "strong enough already" (11-27).
+- Own project: slim skin-tight Assaultron-style frame (needs a new frame model and skeleton).
+
+
+##### To settle
+- **Chassis for the two themed sets (owner, 2026-12-13):** Railroad Engineer / Sapper goes on **another T-51** (the Railroad paint is the T-51's own); Bone / Horror / Glowing went to **maybe the T-60** and then back to the **X-01** (owner, 2026-12-15; the X-01 carries Pack Pouncer too). Raider, T-45, T-51 and X-01 each already carry a set, and a second set on a shared chassis is fine (owner, 2026-12-10).
+- The X-01 name: Dark Whisperer or Wandering Star.
+- T-51: the perk, and whether to avoid the faction (Railroad vs dockside rigger).
+- T-60: the hot rod perk; the Tesla ideas wait. The T-60 now carries the two sentry suits (owner, 2026-12-15).
+- Sentry names: undecided; the candidate pairs are under "T-60 sentry suits" (2026-12-15).
+- Children of Atom is folded into the X-01 (owner, 2026-12-10), so the T-60 does not carry it. The horror set is on the X-01 again (2026-12-15).
+- Post-1.0 list: second variants on shared chassis.
+
+#### B. Mechanics and non-frame things
+
+##### In 1.0 as scoped (2026-12-03)
+- Master PAX holotape (terminal menu): design only; test tape built, result not recorded.
+- Tapes and the discovery mechanism: mechanism proven in a test mod; set tapes not built.
+- PAX recipe tab at the chemistry station: in `main`, played.
+- Training: Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2. Designed; wear method untested.
+- Training helmet: model done, not in PAX.
+- SPECIAL-cost mechanism: designed; perk-point test done 11-25.
+- Paxton lore and the "About this mod" entry: locked, in the notes.
+
+##### Designed or sketched, not in 1.0
+- Guard stance (Roll with the Punches): waits for a later phase (12-03).
+- Suit Lockpick and Locksmith, Suit Intrusion, Fire Suppression: cut from release one. Intrusion is a helmet module for T-60 and X-01 only.
+- Actuator Overclock (+1 STR per rank, up to 4): locked design, cut from release one.
+- Overclocks and failsafes (Gemini draft: Mr. Handy thrusters, Overdrive Surge, Cryo dump, and others): unverified, mostly needs script.
+- Sensor toggles (Low-Light Optics, Deep-Scan): unverified.
+- Secondary weapons (shoulder launchers, grenade-slot launcher in the jetpack slot): read, nothing built; leans on X-01 and CC 40mm ammo.
+- Companion support (Squad Ballistic Sync, Point-Defense Tesla): unconfirmed.
+- Repair bot BARB1E: design and samples read, not built.
+- Station-slot arm swap (keep tier on upgrade): spike built, result in game 11-27.
+
+##### Future options (12-02, not core)
+- Turret mine.
+- Auto-firing device.
+- Mounted guns.
+- Animations in power armor.
+- Slim frame (above).
+
+##### Animation (owner question, 2026-12-10; read from notes, mostly untested)
+- Animation stored in the model (scrolling texture, flicker, glow) copies with the shape and runs on armor: proven in game on the Assaultron suit.
+- Parts skinned to the suit's bones swing with them but are rigid (crane arms on the forearm).
+- Looping motion inside the model (a spinning fan or bobbing arm) might run on armor: untested, worth one cheap test.
+- Reactive motion (a crane that extends on an action) needs animations for the power armor skeleton: post-1.0 at the earliest.
+
+#### Working notes
+
+- Where a mechanic feeds a frame it is named in both places: Suit Intrusion (T-60, X-01), launcher (X-01), Liquid Diet (T-51).
+- Older notes disagree on suit themes; `common.md` "Suit themes" is the oldest table, "Newer (2026-11-29)" replaces it.
+- **Simpler is better; stay standard (owner, 2026-12-12, from the Pack Pouncer suit).** Prefer the game's own parts over clever locking: put the real vanilla mods in their real slots (installed by default, by replacing the slot's null placeholder mod in the default combination, e.g. `PA_Misc_Null` 0x77D3A for Misc), and keep only what must be unremovable as a worn enchantment on the piece (EITM). Do not strip slots, invent slot keywords or label mods, or bundle mod properties: pre-installing a Misc mod next to the null mod does nothing, and the rest bought complexity and broke compatibility for the sake of locking. If a player removes a mod, that is fine; do not sweat the locking. A piece with a mod pre-installed keeps the full summed recipe cost. Details and the tests behind this: `bearowl/notes.md`.
+
 ## 2026-12-23: Pharos beacon (test)
 
 Built and played in the one test mod "PAX Wide Lamp Test": wide helmet light, lamp node moved up, Fog Condenser pole with lighthouse housing and a flame, first on the torso (the light never spawned there), then on the helmet's HEAD bone. Two crashes (alpha string index; unskinned shapes in the headlamp model) found by bisecting. Full findings: `roadmap.md`, "Pharos", "The beacon". Older test mods "PAX Beacon Test", "PAX Light Test", "PAX Lamp Test" are superseded and stay unticked.

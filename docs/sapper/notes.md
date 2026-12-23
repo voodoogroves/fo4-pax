@@ -1,0 +1,41 @@
+# Sapper: notes
+
+# From the roadmap (moved here word for word, 2026-12-23)
+
+History and findings. Where it disagrees with [`sheet.md`](sheet.md), the sheet is right.
+
+### Railroad Engineer / Sapper (owner, 2026-12-10; on a second T-51 since 2026-12-13, Cherry Bomb has the first)
+- Why: the game gives only the T-51 a Railroad paint (`PA_T51_Material_Railroad`, `Fallout4.esm`). The Railroad is the Commonwealth's hiding network and Paxton is in hiding, so this is the suit he kept ready to run in. The Railway Rifle is the Railroad's own spike gun.
+- **Idea (owner):** a bonus to certain equipment only: tools. Nail guns, Railway Rifles, saw blade launchers, hammers, wrenches, tire irons.
+- **Look (owner):** tools mounted on the armor in a usable way, **not haphazard like Scrappy**: strapped, looped and pouched like the Nuka-World **Operator** leg armor. Plus **two gantry/crane arms** like the ones on the Automatron robot workbench.
+- **Tool weapons in the game:**
+  - Base game player weapons: Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Ripper, Railway Rifle, the pipe guns.
+  - Creation Club `ccsbjfo4003-grenade.esl` (the grenade pack; the owner's "makeshift weapon pack", name not confirmed): **Nailgun**, **Saw Blade Launcher**, Pipe Grenade Launcher, Baseball Launcher, Piggy Bank Bomb and Mine, Chinese Grenade Launcher.
+  - Robot-arm weapons only (nail guns and saws on Protectron, Handy and Gutsy bots): not player weapons.
+  - Not the CC "Scavenger" pack (`ccrpsfo4001-scavenger.esl`): that is armor, a 12.7mm rifle and batons.
+- **Bonus mechanism (open):** a perk entry with a weapon-tab condition. Keyword conditions are proven (`fo4-perks-and-damage`), but there is no "tool" keyword; the known keywords are broad (one-handed melee, two-handed melee, unarmed) and would include swords and bats. How to match specific weapons is unconfirmed; check the offline Creation Kit wiki, then test with a throwaway perk. Editing vanilla weapons to add a keyword is ruled out.
+- **Strapped tools (rendered 2026-12-10):** the Operator light-armor legs (`meshes/dlc04/armor/operators/dlc04_clean_cut_set_lightarmor01_leg...`) carry a **sledgehammer strapped to a thigh plate** and a **wrench through a loop with a pouch**; the tool, straps and pouch look like separate shapes. Needs Nuka-World. Plan: lift tool, strap and pouch and fit each where it would hang (thigh, hip, back, forearm); the fitting method is in `fo4-fitting-to-the-player`. The strapped tools would be the weapons that get the bonus.
+- **Crane arms (read and rendered 2026-12-10):** `BotStationArm_01` and `_02` in `dlc01/furniture/workstations/workbenchrobot/workbenchrobot.nif` (Automatron). The station is a round platform about 235 units wide with two jointed arms (a base plus links A to E, tool tips) and a hoist. Each arm is about 61 parts and 7,900 triangles, so trim or decimate; scale to about a third for a power armor torso. Rigid, mounted over the shoulders or back, holding the larger tools.
+- **Pose (owner, 2026-12-10):** swan neck style: the arms come up from the back or shoulder, arch over, and the tool end hangs down a little (not held straight out).
+- **Mr. Handy arms (owner idea, checked 2026-12-10):** two Handy arms on a back mount, one with a **blade** (saw hand) and one with a **pincer**, posed swan neck (the reverse of the Handy's hang-down-then-up curve). Source: `actors/robot/characterassets/mrhandy.nif`, shapes `Arms:0` and `Arms:1`. Segments are about 200 to 250 triangles each (workbench arms are about 7,900), each skinned 100% to one bone (`LArm_1`, `RArm_1`, `MArm_1`, `LArm_Palm`), so rebinding to power armor bones gives rigid parts. Saw records: `MrHandy_Hand_*_Saw`, `DLC01MrHandyBuzzBlade`. Pose is set at build time by re-seating the segments as a fixed chain.
+  - Still to check: render the hand pieces to pick blade and pincer; confirm the arm shapes separate cleanly from the body (the mesh is posed oddly in bone space). Preferred over the workbench arms because of the triangle count.
+- **Simpler arm options:**
+  - `macmechtrackarmb01` (Automatron `mechanisttrackarm/`): 13 parts, 880 triangles; a pincer hand, not a whole arm. Best candidate for a hand on an arm we generate ourselves (cylinders for the links).
+  - Heavier than the workbench arm: `macrobotarm01` (7,500 triangles), `macrobotarm02` (16,700), `indmachinerobotarm01` (11,900), `indmachinerobotarm02` (17,100), `macmechtrackarma01` (26,100). `macrobotarmgantry01` has the same counts as `macrobotarm01`.
+  - Also named, not opened: the boat crane (`setdressing/boats/crane_01`), the Institute synth-lab arm (`inssynthproduction`), a forklift.
+- Look ideas still open: signal lantern, dead-drop pouches, the Automatron Handy "construction" armor parts (`dlc01/robot/parts/handy/handyconstruction...`, not opened).
+- **Brainstorm 2026-12-13 (owner, chat; nothing built, nothing checked in the game files yet):**
+  - **Frame:** a second T-51 (Cherry Bomb has the first). Effects are tied to the single piece for now; if one proves too strong, tie it to the full set or add another limit.
+  - **Look, neck:** a gorget-style neck guard patterned on the heavy combat armor's neck protector, to read as bomb protection. Source mesh not yet found.
+  - **Look, arm (changes the "two arms" idea above):** ONE inverted Mr. Handy arm, swan neck, rising off the **left** back or shoulder. The owner thinks this came up in an earlier session; no record of it was found in past chats, so treat it as the owner's idea. Blade-or-pincer choice still open.
+  - **Look, belts and legs:** tools and pouches on the belt and legs like the heavy Operator armor (the notes above name the Operator light-armor legs; the heavy set is not yet checked).
+  - **Torso:** explosion damage reduction, dense and/or padded (the owner's words; whether these are real vanilla mods or something we write is unchecked). Either both on the torso, or one on the torso and one on an arm. Working lean: dense on the torso, padded on an arm (not confirmed).
+  - **Arms:** the usual unarmed bonus is replaced by a damage bonus for tool-type weapons (the tool list in "Idea" above). Same open mechanism question: matching specific weapons by perk condition. Melee tools are likelier to group cleanly than the nail gun, Railway Rifle and saw blade launcher.
+  - **Legs:** a **reduction** (not immunity) in incoming stagger. Another modder's work shows leg-plus-torso stagger effects are buildable, and the vanilla pneumatic torso mod reduces incoming stagger by 1; whether a power armor piece can use that effect is unchecked. Note in `compatibility.md` that stagger mods from others could overlap.
+  - **Head:** undecided; the owner wants to read the game files first. Candidates: a visor that boosts hacking and lockpicking (Pack Pouncer already has Detect Life, so this keeps the helmets distinct), or a mine and trap highlight (feasibility unknown).
+  - **Numbers:** none chosen (explosion reduction, damage bonus, stagger points).
+- Perk idea (open): quiet and tidy; Suit Lockpick fits here.
+- Caveat: the Railroad is a faction, though an off-center one. Alternative with no faction: a dockside rigger.
+- Motion: see "Animation" in section B (rigid arms; idle motion is a post-1.0 question).
+- Also on file: the Nuka-World T-51 ideas (Nuka radiation helmet mod, "Liquid Diet", Mr. Frosty propellers, Nuka boost); see Post-1.0.
+- Needs: Automatron (arms), Nuka-World (Operator parts), the grenade CC (nail gun, saw blade launcher).

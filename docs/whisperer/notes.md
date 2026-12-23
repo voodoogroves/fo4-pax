@@ -1,5 +1,7 @@
 # Dark Whisperer (Bone / Horror / Glowing, X-01 chassis): notes
 
+**Current design: [`sheet.md`](sheet.md).** This file is findings and history; where they disagree, the sheet is right.
+
 The vines, horns and drapes are built and played in the test mod `PAX Whisperer Test` (see the 12-15 update at the end); the sections above are the mockup history. Scripts: `models/mockup_whisperer.py`, `models/mockup_vines.py` (renders go to `work/renders/`, git-ignored), `models/writewhisperer.py` (the game model).
 
 ## Helmet: settled (owner: "looking real good")
@@ -107,7 +109,9 @@ Kept for later ideas, whether or not the Whisperer uses any of it. Test code: `b
 - The torso mesh is weighted to Chest (front, z 103-136), Pelvis (front below), Tank_Armor (the whole back plate, y -35 to -10, z 96-146) and Pelvis_Armor (rear low). The back plate is Tank_Armor, which moves when the wearer enters the suit: the back blight on Chest hung in mid air. Now: front waistcloth on Chest, back waistcloth and back blight on Tank_Armor (`PIECES` in `writewhisperer.py`, `SPECS` in `plants.py`). Replaces the 12-15 to-do.
 - Motes: 1.5x vanilla looked right standing still but showed far too many when moving (particles spawned inside the big suit appear once it moves). `MOTES = 0.75` in `writeaura.py`. Test aura looks while moving, not only stationary.
 
-## Function plan (2026-12-16, brainstorm with the owner; nothing built yet)
+## Function plan (2026-12-16; replaced 2026-12-17)
+
+**History.** The set was redesigned as a quiet one: no Stealth Boy, no longer pacify range, Lining C instead of B. What was built is in the sheet.
 
 Role: an ambusher built on dread and utility (Frenzy, pacify, stealth), not a damage dealer. Decision line in `docs/decisions.md`, 2026-12-16.
 
@@ -191,3 +195,34 @@ Each recipe uses up the matching vanilla X-01 piece, then adds (all on the PAX t
 Totals per piece (X-01 piece plus): torso 29 rubber, 22 adhesive, 21 steel, 17 cloth, 9 aluminum, 6 ceramic, 4 circuitry, 4 nuclear material, 1 fever blossom; helmet 14 adhesive, 11 rubber, 6 aluminum, 6 cloth, 5 ceramic, 3 circuitry, 2 steel, 2 fever blossom, 1 springs; each arm 16 rubber, 16 adhesive, 11 cloth, 7 aluminum, 6 steel, 5 ceramic, 3 circuitry, 1 fever blossom and, on the left arm only, 1 antifreeze; each leg about 26 rubber, 23 to 24 adhesive, 11 cloth, 6 to 7 aluminum, 6 steel, 5 ceramic, 5 fiberglass, 4 oil, 3 circuitry, 1 fever blossom (left also 1 springs). Whole set: 124 rubber, 115 adhesive, 67 cloth, 47 steel, 42 aluminum, 31 ceramic, 19 circuitry, 10 fiberglass, 8 oil, 7 fever blossom, 4 nuclear material, 2 springs, 1 antifreeze. Owner: "pricey but ok; it does some fun things you can't easily do otherwise."
 
 Names (2026-12-17): the pieces are "Dark Whisperer Torso / Helmet / Left Arm / Right Arm / Left Leg / Right Leg" (no "(test)"); `PAXWhispNaming` (`0x02000846`) makes "X-01" and Lining C's "X-01 Mk. III" read as "Dark Whisperer". Test-plugin ids moved from `0x01…` to `0x02…` when Nuka-World became the second master.
+
+# From the roadmap (moved here word for word, 2026-12-23)
+
+History and findings. Where it disagrees with [`sheet.md`](sheet.md), the sheet is right.
+
+### Bone / Horror / Glowing (owner, 2026-12-10 as the X-01 theme; back on the X-01 since 2026-12-15; it was "maybe the T-60" on 2026-12-13, when the X-01 went to Pack Pouncer)
+- One suit that folds the Dunwich and Pickman horror idea and the Children of Atom into a **glowing, feral, bone-covered** look: **glowing cracks** (if we can work it out), **vines**, bones.
+- **Name (owner, 2026-12-10): leaning to *Dark Whisperer* or *Wandering Star*; not final.** Earlier candidates dropped for now: *Starry Wisdom*, *The Whateley*, *Pickman's Model*.
+- **Bone sources (read from record names and model paths, 2026-12-10; no model opened, sizes unchecked):**
+  - Base game junk items (`Fallout4.esm` `MISC`): skull, upper skull, skull fragments x6, rib cage (x2) and rib cage with pelvis, spine, pelvis, femur (plus snapped x2), tibia, arms, legs, hands and feet (left and right), Brahmin skull.
+  - Base game statics, same parts as `Bones...Static` (`setdressing/skeletons/`), plus `armyskeleton01`.
+  - Beached whale carcass (`setdressing/whale/whalebeached01`, `02`).
+  - Far Harbor whale bones (`DLCCoast.esm`, `dlc03/setdressing/whalebones/`): skull, left and right **tusks** (shoulder or back spikes), left and right fins, four vertebrae, a collapsed rib pile.
+  - Far Harbor Children of Atom skull bowls (`dlc03/setdressing/childrenofatom/`, three variants).
+- **Vine sources:** `BlastedForestVines...` (base game; Nuka-World adds more clusters, corners and hanging vines), `Briar_Vines` (Nuka-World), roots and brambles (base game and Far Harbor). Not opened; whether they can be skinned to a suit is unknown.
+- **Glowing cracks:** the Assaultron suit proved emissive glow in game (Alexandria `fo4-palette-and-glow`): a surface glow set in the material, with a glow map to limit it to chosen parts (the cracks). A glow does not light its surroundings. A separate effect-shape halo is the fallback. Not tried on this suit.
+- **Balance pass decision (owner, 2026-12-22, planning only): the Dark Whisperer stays exactly as built; the only change is the tether rule** (see "Balance pass: the tether rule"). Nothing moves: the pulse stays on the left arm, Emergency Protocols and slow time stay on the torso, the roar on the helmet, pacify on the right arm, Sleek on the legs. Why: the rule already stops anyone wearing a Whisperer arm, helmet or leg on another set, and the set's one-job-per-piece spread keeps the torso from piling up. To do when built: a marker keyword on the torso, a condition on the quiet set (arms, helmet, legs), Sleek, the pulse, the roar and pacify; "Needs the Dark Whisperer torso." added to those descriptions in `docs/whisperer/text.md`. Still open, none urgent: tune the pulse (vanilla grenade radius about 200 units, 30 s) against the roar (600 units, 20 s); the torso's +60 health quirk (Lining C); whether Lining C is the right tier.
+- **Brainstorm 2026-12-13 (owner, chat; nothing built, nothing checked in the game files yet):**
+  - **Role:** an ambusher built on terror and obscured vision, **not** invisibility (not a Stealth Boy or chameleon). Keeps it apart from the Super T45 (social disguise) and the Sapper (quiet, tool-based).
+  - **Mist, two layers:** (1) an **always-on mist** around the suit, cosmetic first; whether a looping effect can be attached to a suit is unchecked (Cherry Bomb's lights show attached effects work); (2) a **pulse**, like a Glowing One's radiation burst (the owner's reference, unchecked), fired **on block**, with the mist flaring. The glowing cracks dim while sneaking and flare on block or pulse.
+  - **Pulse build (idea):** a Hazard record (lifetime, radius, interval, a spell on every actor in range; the caster is never affected, so the wearer is safe but companions are not unless limited). Start from the Robobrain smoke claw: explosion `DLC01SmokeBombExplosionNoVatsBlock`, hazard spell `DLC01SmokeBombHazardSpell` (vanilla effect is poison damage; we would swap in our own effect and a mist look). A cooldown stops block-spamming.
+  - **Pulse effect (owner pick): Frenzy**, enemies attack each other. The effect type is unconfirmed in the game files; fear (flee) and calm were the alternatives. Whether the pulse also warps the wearer's screen as a cost is open. It must work in combat (owner).
+  - **Block trigger:** the blocking condition is proven (the Super T45 shield perk, function 569); the owner says Scrappy fires on block too.
+  - **Chest aura:** the owner liked a **radiation damage aura on the chest** (a robot's, in place of the Tesla aura; which robot is not yet identified) but prefers the hallucinogen. Whether it ships alongside or is dropped is open.
+  - **Dark, quiet:** a bonus in low light or darkness (a light-level condition is unchecked; study the vanilla Night Person perk), **darkvision on the helmet**, and **quiet** footsteps. The Sapper also has quiet legs, so differ in strength or kind.
+  - **Charisma (owner):** a boost to Intimidation and related Charisma perks (Intimidation, Wasteland Whisperer). Lean: **+1 Charisma per piece**, the Super T45's +1 Strength pattern; it also moves barter prices and dialogue checks. A narrower intimidation-only bonus is the alternative, feasibility unknown. Price it under the cost rules in `common.md`.
+  - **Function plan (owner, 2026-12-16): supersedes the Charisma and darkvision leanings above.** Left arm (blocking): Frenzy pulse on block. Right arm (aiming): longer pacify and incite range, +10 pacify chance, Stealth Boy duration. Torso: vanilla Stealth Boy. Legs: Sleek and Muffled, boosted. No Charisma. Lining B, fixed very dark paint. Detail: `whisperer/notes.md`, "Function plan".
+  - **Name:** *Dark Whisperer* fits the Wasteland Whisperer perk; still not final.
+  - **Open spikes this adds:** find the mist visual in the game files; copy the smoke hazard and give it the frenzy effect; a light-level condition; whether a looping mist attaches to a suit.
+- Why X-01: the sleek frame gives the biggest contrast with the other four, and the glow is already proven.
+- Needs: Far Harbor (whale bones, skull bowls); Nuka-World if its vines are used.

@@ -1,6 +1,6 @@
 # PAX: goal and rules shared by every piece
 
-Edit freely: **Keep?** (yes / no / maybe) and **My notes**, or change any cell. Everything in the effect and cost columns is from the Gemini draft and **unverified**. The draft itself is in `concept-spec.md`.
+Edit freely: **Keep?** (yes / no / maybe) and **My notes**, or change any cell. Everything in the effect and cost columns is from the Gemini draft and **unverified**. The draft itself is in Alexandria `historical/pax/concept-spec.md`.
 
 ## Goal (owner, 2026-11-25)
 
@@ -38,7 +38,7 @@ Draft sensor toggles and companion support are not in these.
 
 ## Frames and themes
 
-Which frame carries which theme, and what is built, lives in one place: [`roadmap.md`](roadmap.md) (decision 2026-12-11 in `docs/decisions.md`). Do not copy a theme table here; it went stale four times. In short: Raider = Scrappy Raider and T-45 = Super T45 (built); T-51 = engineer, plus the Cherry Bomb speed frame (test); T-60 = Atom Cats and more; X-01 = glowing, feral, bones, plus Pack Pouncer (test).
+Which set is on which frame lives in one place: [`production-spec.md`](production-spec.md), "The sets". Do not copy that table here; it went stale four times.
 
 Kept from the early notes (owner, 2026-11-27): skills go with any suit; hardware (claws, shields, launchers, overclock variants) belongs to a suit theme; hacking (Suit Intrusion) is a helmet module for the Automatron-related suits only; Overboss, Hellfire and X-02 get nothing (strong enough). All DLC is required from 1.0 (2026-12-11); Creation Club content is assumed owned.
 

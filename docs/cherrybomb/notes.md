@@ -1,6 +1,8 @@
 # Cherry Bomb (T-51 speed frame): notes
 
-Branch `feature/cherrybomb`. Nothing here is in the main PAX plugin yet.
+**Current design: [`sheet.md`](sheet.md).** This file is findings and history; where they disagree, the sheet is right.
+
+In the main PAX plugin since 2026-12-13.
 
 ## Theme and agreed plan
 
@@ -59,5 +61,25 @@ Design (owner): this suit is special, so its mods are fixed and may sit on piece
 - **Mods:** the real vanilla mod replaces `PA_Misc_Null` in each default combination: both legs Overdrive Servos, torso Kinetic Dynamo, both arms Kinetic Servos and helmet Optimized Servos (those two are clones of the leg mods' records with the part's `MNAM`, `CLONES`, ids 0x01000920 and 0x01000921). No Pain Train. Played: `player.getav PA_OverdriveServos_AV` 50, `PA_KineticServos_AV` 3, `PA_OptimizedServos_AV` 20 with the full set (copies stack).
 - **Lining C** (`LINING`): +40 DR and +40 ER a piece, +240 each for six. Why C: a lining adds the same number to DR and ER (B 20 to F 100), so F would put the set at the top of the power armor band; C keeps it clearly below a T-51F.
 - **Lock:** `ma_` keywords other than `ma_PA_T51` and `ma_PA_Material` are stripped (`KEEP_KEYWORDS`): the workbench offers no Misc, lining or model swap and keeps paint (which cannot change the cherry red). Dead ends: a worn enchantment copy (no effect noticed), removing `ma_PA_Misc` alone (slot stayed).
-- **Recipes** (`EXTRAS`, `mod_costs`): the T-51 piece, the vanilla recipes of its mod and Lining C, and one car part (torso 2 coolant caps, helmet 3 nuclear material, each arm 2 connecting rods, each leg 1 hubcap, halved from the first guess); perks: the mod's Science and Armorer 1 (the screen shows two). Not yet tested in game. They sit on the vanilla Utility tab (not the PAX tab).
+- **Recipes** (`EXTRAS`, `mod_costs`): the T-51 piece, the vanilla recipes of its mod and Lining C, and one car part (torso 2 coolant caps, helmet 3 nuclear material, each arm 2 connecting rods, each leg 1 hubcap, halved from the first guess); perks: the mod's Science and Armorer 1 (the screen shows two). Not yet tested in game. They sit on the PAX tab, and were played and work.
 - **Open:** whether the owner wants other part counts; the helmet's nuclear material is the only extra of that kind.
+
+# From the roadmap (moved here word for word, 2026-12-23)
+
+History and findings. Where it disagrees with [`sheet.md`](sheet.md), the sheet is right.
+
+### Atom Cats / hot rod: now Cherry Bomb on the T-51 (owner, 2026-12-13; the T-60 is free for the sentry suits)
+- **Built and played as Cherry Bomb** (`cherrybomb/notes.md`): the owner moved the Atom Cats set to the T-51 for its better shoulders and look. The notes below are the original T-60 plan; whatever Cherry Bomb has not used (a mascot head, more chrome, the rev perk) is still open.
+- Why: the game gives only the T-60 an Atom Cats paint (`PA_T60_Material_AtomCat`). The Atom Cats are the greaser hot-rod gang.
+- Direction: lean into the hot rod, not just fins: **extra exhausts and coolant vents**, chrome, flames, bottle caps.
+- Perk idea: something that suits a loud hot rod (engine rev on sprint, a small speed boost out of combat). Not decided.
+- No cat head or mascot head in FO4 as far as we know (the owner remembers one in Fallout 76); a custom one would be our own model.
+- Hot Rod paints (`PA_Material_HotRod01` to `03`) work on every frame.
+- The robot and Tesla ideas stay on file for later: Tesla shield (block and reflect shock), arcing Assaultron blades, back Tesla array or lobber, Tessa's Fist swap at the station, Suit Intrusion helmet (Automatron).
+- Needs: base game for the hot rod look.
+
+- **Later (owner, 2026-12-21): the Nuka-World cherry explosion.** `DLC04SentryShoulderCherryExplosion` `0x010505EA` (`DLCNukaWorld.esm`), found while reading the sentry shoulder launcher for Pharos; the Nuka-World sentry's cluster launcher has a cherry-themed explosion. Idea: look at it as a visual or a mechanic for Cherry Bomb's launcher tubes. Not read yet: what it looks like or does, and which weapon uses it.
+- **Balance pass plan, Cherry Bomb (owner, 2026-12-22, planning only; see "Balance pass: the tether rule").** The arm and helmet servos **stay and get tethered to the Cherry Bomb torso, even if the mod is a standard one, because it sits in a non-standard slot** (owner: the non-typical things on the arms and helmet are wanted). So they become conditioned worn effects, not mods in a slot (the OMOD rework, with the probe risk in the rule's section). The legs' Overdrive Servos are native and stay free.
+  - **Torso: the Nuka cherry launcher (owner, 2026-12-22; the root, untethered; also the AP source, so the Kinetic Dynamo is dropped).** On the block key (key-driven, not hit-driven; rate is as fast as the player presses it), if the player holds a Nuka Cherry: remove one, fire **both** tubes **forward**, and restore **12.5 HP and 5 AP** (exactly what drinking one gives, `NukaColaCherry` `00048360`: 5 + 7.5 HP, 5 AP over 5 s, 5 rads not given; cold `00178B24` gives 17.5 HP and 7 AP; both items count, spend the room-temperature one first). No cherry, no launcher (a short message). No cooldown, only a half-second debounce against key-mashing. Weight is the limit: the armor has no carry boost.
+  - **Projectile (read from `DLCNukaWorld.esm` and `Fallout4.esm`, nothing run):** the sentry's own cluster shell `DLC04SentryShoulderCluster` `010213A7` (arcs; bursts into 5 child missiles `010213A8` in a 30 degree spread via `010213A9`; the children explode as `DLC04SentryShoulderCherryExplosion` `010505EA`, about 20 damage each as decoded, so about 100 per tube and 200 per volley). The scatter is in the shell's explosion, so firing the shell gives the sentry pattern. The weapon records are Automatron dummies; likely build our own weapon and ammo pointing at the shell (the `TorsoVolley.psc` pattern). **First probe: can the player fire this shell, and does it hurt the player or allies?** The real `DLC04_NukaCherryGrenade` `01040CDD` (about 200 damage) has no crafting recipe in the DLC, so it is loot only and not the ammo.
+  - Nuka Cherry numbers are decoded from the records, not played.
