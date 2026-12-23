@@ -2,6 +2,12 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-23: Pharos beacon (test)
+
+Built and played in the one test mod "PAX Wide Lamp Test": wide helmet light, lamp node moved up, Fog Condenser pole with lighthouse housing and a flame, first on the torso (the light never spawned there), then on the helmet's HEAD bone. Two crashes (alpha string index; unskinned shapes in the headlamp model) found by bisecting. Full findings: `roadmap.md`, "Pharos", "The beacon". Older test mods "PAX Beacon Test", "PAX Light Test", "PAX Lamp Test" are superseded and stay unticked.
+
+**Moved from the handoff (2026-12-23):** the old Pharos line: "design and mockups only, nothing built, nothing tested in game". Its decided looks and next steps now sit in the current Pharos line.
+
 ## 2026-12-22: Pharos mockups (right arm, legs)
 
 Mockup work on `feature/pharos-seed`, flat colours only: the Broadsider frame fitted round the right forearm, then a sentry U-handle pipe on each outside calf (several rounds on placement, thickness and roundness). Full text in `roadmap.md`, "Pharos".
