@@ -34,6 +34,22 @@ HOUSING_PARTS = (0, 1, 5)      # lighthouse01.nif: lantern room, roof, inner col
 ALPHA = {}                     # shape tag -> (source nif, alpha block): copied with the shader
 
 
+def static_block(name, flags, vertices, tris, shader, alpha):
+    """A BSTriShape in the lamp model's own frame (no skin), same layout as writeclaw.shape_block's but with the static vertex."""
+    pk = lambda v: bytes(max(0, min(255, round((x + 1) * 127.5))) for x in v)
+    body = bytearray()
+    for point, uv, normal, tangent, bit in vertices:
+        body += struct.pack("<4e", *point, bit[0]) + uv + pk(normal) + pk(bit[1:2]) + pk(tangent) + pk(bit[2:3])
+    faces = b"".join(struct.pack("<3H", *t) for t in tris)
+    n = len(tris)
+    segments = struct.pack("<3I", n, 3, 3)
+    for k in range(3):
+        segments += struct.pack("<IIiI", 0, n if k == 2 else 0, -1, 0)
+    head = struct.pack("<iIiI13fi", name, 0, -1, flags, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1)
+    return (head + struct.pack("<4f3iQIHI", *sphere([v[0] for v in vertices]), -1, shader, alpha,
+                               0x0001B00000430205, n, len(vertices), len(body) + len(faces)) + body + faces + segments)
+
+
 def pole_shapes(pole, bones, scale, foot, y, names=LIT, only=None, tag_as=None):
     """The pole's two lit shapes placed as the mockup places them (scaled about the foot, the foot at (0, y, foot)),
     in the Tank_Armor bone's frame: a list of (tag, vertices, triangles, source nif, shader block)."""
@@ -128,11 +144,15 @@ def main():
     ap.add_argument("pole")
     ap.add_argument("out")
     ap.add_argument("index", type=int)
+    ap.add_argument("--y", type=float, help="with --lamp: the beacon's y in the lamp's frame")
     ap.add_argument("--scale", type=float, default=0.35)
     ap.add_argument("--foot", type=float, default=112.0)
     ap.add_argument("--light-z", type=float, default=208.0)
     ap.add_argument("--flame", type=float, default=1.6, help="the filament's size, about its foot")
     ap.add_argument("--halo", type=float, default=12.0, help="the halo discs' radius in suit units")
+    ap.add_argument("--lamp", help="the headlamp model: build the beacon into it as static shapes (no skin) in its own frame instead")
+    ap.add_argument("--tubes-only", action="store_true", help="the torso gets the launcher tubes only (the beacon is on the helmet)")
+    ap.add_argument("--glow", type=float, default=1.0, help="multiplier on the flame and halo shaders' emissive multiple")
     ap.add_argument("--housing", help="lighthouse01.nif: put its lantern room round the flame")
     ap.add_argument("--housing-scale", type=float, default=0.038)
     ap.add_argument("--housing-base", type=float, default=198.0, help="z of the housing's floor")
@@ -141,22 +161,29 @@ def main():
     if os.path.isdir(os.path.join(meshes, "meshes")):
         meshes = os.path.join(meshes, "meshes")
     pa = os.path.join(meshes, "actors/powerarmor/characterassets")
-    bones = place["skeleton"](os.path.join(pa, "skeleton.nif"))
-    mock["PA"] = pa + "/"
-    y = mp["TANK_Y"] + 5.0                                   # the launchers' own forward shift, as the mockup
-    tube_v, tube_t, tube_src, tube_shader = launcher_shape(meshes, bones)
-    shapes_ = [("PAXPharosTubes", tube_v, tube_t, tube_src, tube_shader)] + pole_shapes(args.pole, bones, args.scale, args.foot, y)
-    if args.housing:
+    static = bool(args.lamp)
+    if static:                                               # the lamp's frame is the model frame: no bone, y is the beacon's own
+        bones = {BODY_BONE: None}
+        place["to_bone"] = lambda bone, v: v
+        y = args.y if args.y is not None else -27.73
+        shapes_ = pole_shapes(args.pole, bones, args.scale, args.foot, y)
+    else:
+        bones = place["skeleton"](os.path.join(pa, "skeleton.nif"))
+        mock["PA"] = pa + "/"
+        y = mp["TANK_Y"] + 5.0                               # the launchers' own forward shift, as the mockup
+        tube_v, tube_t, tube_src, tube_shader = launcher_shape(meshes, bones)
+        shapes_ = [("PAXPharosTubes", tube_v, tube_t, tube_src, tube_shader)] + ([] if args.tubes_only else pole_shapes(args.pole, bones, args.scale, args.foot, y))
+    if args.housing and not args.tubes_only:
         hs = args.housing_scale
         shapes_ += pole_shapes(args.housing, bones, hs, args.housing_base - 1716 * hs, y,
                                names=("LighthouseGeometry:2 - L1_LighthouseMain:2",), only=HOUSING_PARTS, tag_as="PAXPharosHousing")
-    body = Nif(os.path.join(meshes, BODY))
+    body = Nif(args.lamp if static else os.path.join(meshes, BODY))
     blocks = [bytes(block_of(body, i)) for i in range(len(body.blocks))]
     names = [b[0] for b in body.blocks]
     strings = list(body.strings)
     kept = len(blocks)
     shape_flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
-    node = next(i for i in range(kept) if names[i] in NODES and body.av_object(i)[0] == BODY_BONE)
+    node = None if static else next(i for i in range(kept) if names[i] in NODES and body.av_object(i)[0] == BODY_BONE)
 
     def string(s):
         if s not in strings:
@@ -176,13 +203,20 @@ def main():
             struct.pack_into("<i", shader, at2, -1 if old < 0 else string(src.string(old)))
         struct.pack_into("<I", shader, 16, struct.unpack_from("<I", shader, 16)[0] | SKINNED_FLAG)
         first = len(blocks)
-        struct.pack_into("<i", shader, 40, first + 4 if textures >= 0 else -1)
+        k = 1 if static else 3                               # blocks between the shape and its shader: the skin pair
+        if static:
+            struct.pack_into("<I", shader, 16, struct.unpack_from("<I", shader, 16)[0] & ~SKINNED_FLAG)
+        struct.pack_into("<i", shader, 40, first + k + 1 if textures >= 0 else -1)
         centre = sphere([v[0] for v in verts_])
         has_alpha = tag in ALPHA and textures >= 0
-        new = [("BSTriShape", shape_block(string(tag), shape_flags, verts_, tris_, first + 1, first + 3, first + 5 if has_alpha else -1)),
-               ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
-               ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
-               ("BSLightingShaderProperty", bytes(shader))]
+        if static:
+            new = [("BSTriShape", static_block(string(tag), shape_flags, verts_, tris_, first + 1, first + 3 if has_alpha else -1))]
+        else:
+            new = [("BSTriShape", shape_block(string(tag), shape_flags, verts_, tris_, first + 1, first + 3, first + 5 if has_alpha else -1))]
+        if not static:
+            new += [("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
+                    ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1))]
+        new.append(("BSLightingShaderProperty", bytes(shader)))
         if textures >= 0:
             new.append(("BSShaderTextureSet", bytes(block_of(src, textures))))
         if has_alpha:
@@ -202,7 +236,7 @@ def main():
     fil_v, fil_t = filament_shape(pole_nif, bones, args.scale, args.foot, y, args.flame)
     halo_v, halo_t = halo_shape(pole_nif, bones, args.scale, args.foot, y, args.halo)
 
-    for tag, name, vs_, ts_ in (("PAXPharosFilament", "BrightFilament:0", fil_v, fil_t), ("PAXPharosHalo", "GlowMesh:0", halo_v, halo_t)):
+    for tag, name, vs_, ts_ in (() if args.tubes_only else (("PAXPharosFilament", "BrightFilament:0", fil_v, fil_t), ("PAXPharosHalo", "GlowMesh:0", halo_v, halo_t))):
         data = shape_data(pole_nif, name)
         shape_at = next(i for i, bl in enumerate(pole_nif.blocks) if bl[0].endswith("TriShape") and pole_nif.av_object(i)[0] == name)
         _, _, sp = pole_nif.av_object(shape_at)
@@ -214,12 +248,18 @@ def main():
         f1, f2 = struct.unpack_from("<2I", eff, 12)
         struct.pack_into("<2I", eff, 12, f1 | SKINNED_FLAG, f2 & ~sap["hat"]["VERTEX_COLOURS"])
         struct.pack_into("<4f", eff, 44 + ln + 16, *FLAME, 1.0)                # the emissive colour the animation used to supply
+        struct.pack_into("<f", eff, 44 + ln + 32, struct.unpack_from("<f", eff, 44 + ln + 32)[0] * args.glow)
+        if static:
+            struct.pack_into("<2I", eff, 12, f1 & ~SKINNED_FLAG, f2 & ~sap["hat"]["VERTEX_COLOURS"])
         first = len(blocks)
         centre = sphere([v[0] for v in vs_])
-        new = [("BSTriShape", shape_block(string(tag), shape_flags, vs_, ts_, first + 1, first + 3, first + 4 if alpha_ref >= 0 else -1)),
-               ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
-               ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
-               ("BSEffectShaderProperty", bytes(eff))]
+        if static:
+            new = [("BSTriShape", static_block(string(tag), shape_flags, vs_, ts_, first + 1, first + 2 if alpha_ref >= 0 else -1))]
+        else:
+            new = [("BSTriShape", shape_block(string(tag), shape_flags, vs_, ts_, first + 1, first + 3, first + 4 if alpha_ref >= 0 else -1)),
+                   ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
+                   ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1))]
+        new.append(("BSEffectShaderProperty", bytes(eff)))
         if alpha_ref >= 0:
             alpha = bytearray(block_of(pole_nif, alpha_ref))
             struct.pack_into("<i", alpha, 0, -1)                               # its name is a string number in the pole's table: none here
@@ -275,12 +315,13 @@ def main():
     for i in range(1, kept):
         if bytes(block_of(check, i)) != bytes(block_of(body, i)):
             raise SystemExit("FAIL: vanilla block %d changed" % i)
-    originals = place["posed"](os.path.join(meshes, BODY), bones)
-    shapes = place["posed"](args.out, bones)
-    if len(shapes) != len(originals) + len(shapes_):
-        raise SystemExit("FAIL: %d shapes read back, expected %d" % (len(shapes), len(originals) + len(shapes_)))
+    if not static:
+        originals = place["posed"](os.path.join(meshes, BODY), bones)
+        shapes = place["posed"](args.out, bones)
+        if len(shapes) != len(originals) + len(shapes_):
+            raise SystemExit("FAIL: %d shapes read back, expected %d" % (len(shapes), len(originals) + len(shapes_)))
     found = [check.string(struct.unpack_from("<i", check.d, o)[0]) for (t, o, s) in check.blocks if t == "BSValueNode"]
-    if found != (["AddOnNode%d" % args.index] if args.index > 0 else []):
+    if found != (["AddOnNode121"] if static else []) + (["AddOnNode%d" % args.index] if args.index > 0 else []):
         raise SystemExit("FAIL: value nodes read back as %r" % found)
     print("wrote %s, %d bytes; %s; %d added shapes, light node %s; reads back" % (
         args.out, len(out), ", ".join("%s %d vertices" % (s[0], len(s[1])) for s in shapes_), len(shapes_), ("at (0, %.1f, %.1f)" % (y, args.light_z)) if args.index > 0 else "none"))
