@@ -8,7 +8,7 @@ Standard library.
 MESHES is a folder holding actors/powerarmor/characterassets (the T-51 body and skeleton) and actors/robot/parts (the
 launchers); POLE is dlc03/setdressing/quest/fogcondensor/fogcondensor01.nif. Copied from writesapper.py: the vanilla
 body's blocks are kept byte for byte and skinned shapes are added after them, wholly on the Tank_Armor bone, each with
-its own source shader and textures. The light is a BSValueNode `AddOnNode<INDEX>` under the root (an ADDN record with
+its own source shader and textures. The light is a BSValueNode `AddOnNode<INDEX>` under the Tank_Armor bone node (an ADDN record with
 that number and our light makes the game spawn it; build/test/build_beacon.py). The output is derived from game files:
 keep it out of every repo.
 """
@@ -158,13 +158,19 @@ def main():
     added.append(first)
     shapes_.append(("PAXPharosFlame", fv, ft, None, None))
 
-    # the light: a value node under the root at the pole's top (INDEX 0: none; worn armor drops it, see beacon.sh)
-    value = struct.pack("<iIiI", string("AddOnNode%d" % args.index), 0, -1, 14) + struct.pack("<3f", 0.0, y, args.light_z) \
+    # the light: a value node on the Tank_Armor bone node at the pole's top (INDEX 0: none)
+    lit_at = place["to_bone"](bones[BODY_BONE], (0.0, y, args.light_z))        # the node hangs on the Tank_Armor bone node: its own frame
+    value = struct.pack("<iIiI", string("AddOnNode%d" % args.index), 0, -1, 14) + struct.pack("<3f", *lit_at) \
         + struct.pack("<9f", 1, 0, 0, 0, 1, 0, 0, 0, 1) + struct.pack("<fiI", 1.0, -1, 0) + struct.pack("<IB", args.index, 0)
     if args.index > 0:
         names.append("BSValueNode")
         blocks.append(value)
-        added.append(len(blocks) - 1)
+        bone_node = blocks[node]
+        bat = NODE_HEAD + 4 * struct.unpack_from("<I", bone_node, 4)[0]
+        kids = struct.unpack_from("<I", bone_node, bat)[0]
+        if len(bone_node) != bat + 4 + 4 * kids:
+            raise SystemExit("the bone node is not laid out as expected")
+        blocks[node] = bone_node[:bat] + struct.pack("<I", kids + 1) + bone_node[bat + 4:] + struct.pack("<i", len(blocks) - 1)
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
@@ -194,7 +200,7 @@ def main():
 
     check = Nif(args.out)
     for i in range(1, kept):
-        if bytes(block_of(check, i)) != bytes(block_of(body, i)):
+        if i != node and bytes(block_of(check, i)) != bytes(block_of(body, i)):
             raise SystemExit("FAIL: vanilla block %d changed" % i)
     originals = place["posed"](os.path.join(meshes, BODY), bones)
     shapes = place["posed"](args.out, bones)
