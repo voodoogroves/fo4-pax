@@ -17,7 +17,8 @@
 
 ## Gaps
 1. Drop the resist buff. **Built 2026-12-23**; resistance staying flat on a block was not reported. The spell is gone and its id `0x020009B1` is retired.
-2. ~~Tether the taunt, Braced, Pneumatic and Padded.~~ **Done, played 2026-12-23.**
+2. Tether the taunt: built, **not proven** (test message in, see the handoff). Braced, Pneumatic and Padded: **done, played 2026-12-23.**
+4. Take the test message out: `Testing` in `papyrus/PAX/SentryTaunt.psc`.
 3. In [`text.md`](text.md): say what the taunt does on the left arm, and add "Needs the Bulwark torso." to the tethered pieces once the tether works. The owner's words.
 
 ## Play checklist

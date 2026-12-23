@@ -10,12 +10,16 @@ float Property Look = 0.1 AutoReadOnly          ; seconds between looks for a bl
 float Property Cooldown = 30.0 AutoReadOnly    ; seconds before the next taunt
 float Property Radius = 980.0 AutoReadOnly     ; game units: 14 meters at about 70 units a meter
 int Property LookTimer = 1 AutoReadOnly
+bool Property Testing = true AutoReadOnly      ; TEMPORARY: a message on every block. Turn off once the taunt is proven
+float Property Settle = 2.0 AutoReadOnly       ; test only: seconds after the pull before looking at who switched
 
 Actor wearer
 Keyword torsoMarker
 bool active
 bool wasBlocking
 float lastTaunt
+Actor[] pulled          ; everyone told to attack at this block, each once
+Actor[] elsewhere       ; test only: those of them who were fighting someone else just before
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()
@@ -33,37 +37,68 @@ Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	CancelTimer(LookTimer)
 EndEvent
 
-int Function Taunt(int aiKeyword)
+Function Gather(int aiKeyword)
 	Keyword kw = Game.GetFormFromFile(aiKeyword, "Fallout4.esm") as Keyword
 	If !kw
-		Return 0
+		Return
 	EndIf
-	int n = 0
 	ObjectReference[] found = wearer.FindAllReferencesWithKeyword(kw, Radius)
 	int i = 0
 	While i < found.Length
 		Actor who = found[i] as Actor
-		If who && who != wearer && !who.IsDead() && who.IsInCombat() && who.IsHostileToActor(wearer)
-			who.StartCombat(wearer, true)
-			n += 1
+		If who && who != wearer && !who.IsDead() && who.IsInCombat() && who.IsHostileToActor(wearer) && pulled.Find(who) < 0
+			pulled.Add(who)
 		EndIf
 		i += 1
 	EndWhile
-	Return n
+EndFunction
+
+Function Pull()
+	pulled = new Actor[0]
+	elsewhere = new Actor[0]
+	Gather(0x00013794)      ; ActorTypeNPC
+	Gather(0x00013795)      ; ActorTypeCreature
+	Gather(0x0002CB73)      ; ActorTypeRobot
+	Gather(0x0006D7B6)      ; ActorTypeSuperMutant
+	Gather(0x000EAFB7)      ; ActorTypeGhoul
+	int i = 0
+	While i < pulled.Length
+		If Testing && pulled[i].GetCombatTarget() != wearer
+			elsewhere.Add(pulled[i])
+		EndIf
+		pulled[i].StartCombat(wearer, true)
+		i += 1
+	EndWhile
+	If Testing
+		Utility.Wait(Settle)
+		int switched = 0
+		i = 0
+		While i < elsewhere.Length
+			If !elsewhere[i].IsDead() && elsewhere[i].GetCombatTarget() == wearer
+				switched += 1
+			EndIf
+			i += 1
+		EndWhile
+		Debug.Notification("Taunt: " + pulled.Length + " in range, " + elsewhere.Length + " on others, " + switched + " switched to you")
+	EndIf
+	pulled = None           ; hold no one between blocks
+	elsewhere = None
 EndFunction
 
 Event OnTimer(int aiTimerID)
 	If aiTimerID == LookTimer && active
 		bool blocking = wearer.GetAnimationVariableBool("IsBlocking")
-		If blocking && !wasBlocking && wearer.IsInPowerArmor() && torsoMarker && wearer.WornHasKeyword(torsoMarker)
+		If blocking && !wasBlocking && wearer.IsInPowerArmor()
 			float now = Utility.GetCurrentRealTime()
-			If now - lastTaunt >= Cooldown
+			If !torsoMarker || !wearer.WornHasKeyword(torsoMarker)
+				If Testing
+					Debug.Notification("Taunt: no torso")
+				EndIf
+			ElseIf now - lastTaunt >= Cooldown
 				lastTaunt = now
-				Taunt(0x00013794)      ; ActorTypeNPC
-				Taunt(0x00013795)      ; ActorTypeCreature
-				Taunt(0x0002CB73)      ; ActorTypeRobot
-				Taunt(0x0006D7B6)      ; ActorTypeSuperMutant
-				Taunt(0x000EAFB7)      ; ActorTypeGhoul
+				Pull()
+			ElseIf Testing
+				Debug.Notification("Taunt: cooling down, " + Math.Ceiling(Cooldown - (now - lastTaunt)) + " s")
 			EndIf
 		EndIf
 		wasBlocking = blocking
