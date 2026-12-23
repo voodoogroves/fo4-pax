@@ -6,6 +6,8 @@ Updated: 2026-12-21 (Nuka-World sentry paused; next suit is likely Sapper).
 
 ## Start here
 
+**Do first (2026-12-23):** [`split-handoffs.md`](split-handoffs.md), then [`sapper/pipe-fix.md`](sapper/pipe-fix.md) in a fresh session.
+
 1. Context prep: `python3 ~/Repos/Rhodes/scripts/memory/memindex.py ~/Repos/fo4-pax`, read the "Read now" docs.
 2. This file, then the area notes for the task (table below).
 3. **Before reading code, read [`build/MAP.md`](../build/MAP.md)**: which script makes what, where the records are, the next free id.
@@ -58,7 +60,7 @@ Still to build from the older list (unchanged): the master PAX holotape, the tra
 | Dark Whisperer (test build, visuals done) | [`whisperer/notes.md`](whisperer/notes.md) |
 | Berserker (T-60, Wasteland plates) | [`berserker/notes.md`](berserker/notes.md) |
 | Sentry (T-60 in sentry bot armor) | [`sentry/notes.md`](sentry/notes.md) |
-| **Sapper legs: fix the stretched U pipe (do this first)** | [`sapper/pipe-fix.md`](sapper/pipe-fix.md) |
+| **Sapper legs: fix the stretched U pipe** | [`sapper/pipe-fix.md`](sapper/pipe-fix.md) |
 | Sets (built and later) | [`sets/notes.md`](sets/notes.md) |
 | Lore, holotapes, discovery, training hat | [`lore/notes.md`](lore/notes.md) |
 | Perks and training | [`perks/notes.md`](perks/notes.md), [`perks/power-armor-durability.md`](perks/power-armor-durability.md) |
