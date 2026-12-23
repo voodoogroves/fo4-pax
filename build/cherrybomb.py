@@ -14,30 +14,33 @@ Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece". Ids are fix
 import struct
 
 import esp
+import settext
 from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, sub, text, u32
+
+TEXT = settext.read_text("cherrybomb")
 
 # Per piece: the vanilla piece and its model mod, our four ids (model mod, piece, recipe, naming rules; our plugin
 # has two masters, Fallout4.esm and DLCNukaWorld.esm, so ids read 02xxxxxx), editor id, name, model, description, and for the helmet an addon.
 PIECES = ((0x00140C51, 0x001739BC, (0x02000900, 0x02000901, 0x02000902, 0x02000903), "PAXCherryBombTorso",
-           "Cherry Bomb torso", r"PAX\Armor\CherryBombTorso.nif",
-           "A T-51 torso with a pair of launcher tubes standing on the back tanks."),
+           TEXT["torso"]["name"], r"PAX\Armor\CherryBombTorso.nif",
+           TEXT["torso"]["description"]),
           (0x00140C4C, 0x001739BE, (0x02000904, 0x02000905, 0x02000906, 0x02000907), "PAXCherryBombArmLeft",
-           "Cherry Bomb left arm", r"PAX\Armor\CherryBombLeftArm.nif",
-           "A T-51 left arm with a fin along the outside of the forearm."),
+           TEXT["left arm"]["name"], r"PAX\Armor\CherryBombLeftArm.nif",
+           TEXT["left arm"]["description"]),
           (0x00140C4D, 0x001739C0, (0x02000908, 0x02000909, 0x0200090A, 0x0200090B), "PAXCherryBombArmRight",
-           "Cherry Bomb right arm", r"PAX\Armor\CherryBombRightArm.nif",
-           "A T-51 right arm with a fin along the outside of the forearm."),
+           TEXT["right arm"]["name"], r"PAX\Armor\CherryBombRightArm.nif",
+           TEXT["right arm"]["description"]),
           (0x00140C4F, 0x001739BF, (0x0200090C, 0x0200090D, 0x0200090E, 0x0200090F), "PAXCherryBombLegLeft",
-           "Cherry Bomb left leg", r"PAX\Armor\CherryBombLeftLeg.nif",
-           "A T-51 left leg with a glowing brake light on the back of the heel."),
+           TEXT["left leg"]["name"], r"PAX\Armor\CherryBombLeftLeg.nif",
+           TEXT["left leg"]["description"]),
           (0x00140C50, 0x001739C1, (0x02000910, 0x02000911, 0x02000912, 0x02000913), "PAXCherryBombLegRight",
-           "Cherry Bomb right leg", r"PAX\Armor\CherryBombRightLeg.nif",
-           "A T-51 right leg with a glowing brake light on the back of the heel."),
+           TEXT["right leg"]["name"], r"PAX\Armor\CherryBombRightLeg.nif",
+           TEXT["right leg"]["description"]),
           # The bowl helmet: the Nuka-Girl glass bowl and collar on the suit's head bone (models/writebowl.py), and an addon
           # that leaves the hair and head slots free (46 headband, 50 and 52 only), so the player's head shows inside it.
           (0x00140C4E, 0x001739BD, (0x02000914, 0x02000915, 0x02000916, 0x02000917), "PAXCherryBombHelmet",
-           "Cherry Bomb helmet", r"PAX\Armor\CherryBombHelmet.nif",
-           "A T-51 helmet that is a glass bowl: your head shows inside it.", 0x02000918))        # lamps=0x02000919 builds the two-lamp model mod: only one light spawned
+           TEXT["helmet"]["name"], r"PAX\Armor\CherryBombHelmet.nif",
+           TEXT["helmet"]["description"], 0x02000918))        # lamps=0x02000919 builds the two-lamp model mod: only one light spawned
 HELMET_SLOTS = 0x00510000     # biped slots 46, 50, 52: not 30, 31 (hair), 32 (head), 47 to 49 (eyes, beard, mouth)
 
 
@@ -105,18 +108,18 @@ def mod_costs(mods):
     return total, perks
 
 
-def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, brand="Cherry Bomb"):
+def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT["general"]):
     OMOD_ID, ARMO_ID, COBJ_ID, INNR_ID = ids
     mod = dict(vanilla("OMOD", model_mod))
     mods = [record("OMOD", OMOD_ID, b"".join([text("EDID", edid + "Model"), text("FULL", name), text("DESC", ""),
                                               text("MODL", model), sub("DATA", mod["DATA"])]))]
     misc = SLOT[edid]
     if misc in CLONES:                          # our own copy of a leg mod for this piece (one record shared by both arms)
-        source, like, label, words = CLONES[misc]
+        source, like, label, about = CLONES[misc]
         if misc not in CLONED:
             CLONED.add(misc)
             mods.append(record("OMOD", misc, b"".join(
-                [text("EDID", "PAXCherryBombMod%X" % (misc & 0xFFF)), text("FULL", label), text("DESC", words),
+                [text("EDID", "PAXCherryBombMod%X" % (misc & 0xFFF)), text("FULL", label), text("DESC", about),
                  sub("DATA", dict(vanilla("OMOD", source))["DATA"]), sub("MNAM", dict(vanilla("OMOD", like))["MNAM"])])))
     else:
         source = misc
@@ -163,10 +166,10 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, brand="Che
     parts = [(torso, 1)] + sorted(total.items())
     cobj = record("COBJ", COBJ_ID, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),
-        text("DESC", "Uses up the matching T-51 piece, a servo mod, a Lining C and a car part."),
+        text("DESC", words["recipe"]),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in (science, ARMORER_1) if k in perks]))
-    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": brand, "T-51c": brand}), arma
+    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": words["word"], "T-51c": words["word"]}), arma
 
 
 CLONED = set()

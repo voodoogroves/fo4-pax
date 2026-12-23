@@ -16,10 +16,11 @@ import struct
 
 import esp
 import sentry
+import settext
 from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, naming, record, sub, text, u32
 from cherrybomb import mod_costs, vanilla
 
-TEXT = sentry.read_text("berserker")
+TEXT = settext.read_text("berserker")
 SECTION = {"PAXBerserkerTorso": "torso", "PAXBerserkerArmLeft": "left arm", "PAXBerserkerArmRight": "right arm",
            "PAXBerserkerLegLeft": "left leg", "PAXBerserkerLegRight": "right leg", "PAXBerserkerHelm": "helmet"}
 # Per piece: the vanilla piece, its model mod, our four ids (model mod, piece, recipe, naming rules), editor id, model. Vanilla ids as in build/sentry.py.
@@ -132,7 +133,7 @@ def piece(vanilla_piece, model_mod, ids, edid, model):
     parts = [(vanilla_piece, 1)] + sorted(total.items())
     cobj = record("COBJ", COBJ_ID, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),
-        text("DESC", "Uses up the matching T-60 piece, a Lining F, its mods and the sentry plating."),
+        text("DESC", TEXT["general"]["recipe"]),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", d) for d in checks]))
     word = TEXT["general"]["word"]

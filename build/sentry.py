@@ -17,22 +17,11 @@ from pathlib import Path
 
 import cherrybomb
 import esp
+import settext
 from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, naming, record, sub, text, u32
 from cherrybomb import mod_costs, vanilla
 
-def read_text(area="sentry"):
-    """docs/<area>/text.md: {section: {key: value}}, the owner's words for every name and description."""
-    out, here = {}, None
-    for line in (Path(__file__).resolve().parents[1] / ("docs/%s/text.md" % area)).read_text().splitlines():
-        if line.startswith("## "):
-            here = out.setdefault(line[3:].strip(), {})
-        elif here is not None and ": " in line:
-            key, value = line.split(": ", 1)
-            here[key.strip()] = value.strip()
-    return out
-
-
-TEXT = read_text()
+TEXT = settext.read_text("sentry")
 SECTION = {"PAXSentryTorso": "torso", "PAXSentryArmLeft": "left arm", "PAXSentryArmRight": "right arm",
            "PAXSentryLegLeft": "left leg", "PAXSentryLegRight": "right leg", "PAXSentryHelm": "helmet"}
 T60, MATERIAL = 0x18DFC9, 0x18DFCB                       # ma_PA_T60, ma_PA_Material: the keywords a piece keeps (paint needs only these)
@@ -211,7 +200,7 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
     parts = [(vanilla_piece, 1)] + sorted(total.items())
     cobj = record("COBJ", COBJ_ID, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),
-        text("DESC", "Uses up the matching T-60 piece, its servo mod, a Lining F and the light metal armor mod that lining borrows."),
+        text("DESC", TEXT["general"]["recipe"]),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", d) for d in perk_checks(perks, edid)]))
     return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": TEXT["general"]["word"], "T-60f": TEXT["general"]["word"]})   # Lining F reads "T-60f"

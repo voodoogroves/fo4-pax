@@ -12,7 +12,7 @@ Updated: 2026-12-23. No active branch; everything built is in `main`.
 2. Measure Braced on Bulwark's left arm: a known hit, blocked and not (gap 3).
 3. Move the block perk to the torso and put Braced on the left arm (gap 2).
 4. Tether Strength; the helmet runs the disguise (gaps 4 and 5).
-5. Text file, disguise timing and messages (gaps 6 and 7), then the play checklist.
+5. Disguise timing and messages (gap 6), then the play checklist.
 
 ## Know first
 - The tether method comes from Bulwark ([`../production-spec.md`](../production-spec.md), "The tether rule"). Do that set first.

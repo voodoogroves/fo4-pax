@@ -18,7 +18,6 @@
 
 ## Gaps: the code does not match this yet
 1. Tether the armor ignore and the helmet's Optimized Bracers.
-2. Move names and text to `text.md`.
 
 ## Play checklist
 - [ ] No mod slots on any piece
@@ -30,4 +29,4 @@
 - Rusty Knuckles is a second mod on one arm. Pouncer's second arm mods are tethered for that reason; the 12-22 audit left this one free.
 - Whether the recipes should ask for perks.
 
-Notes: [`../attachments/notes.md`](../attachments/notes.md).
+Text: [`text.md`](text.md). Notes: [`../attachments/notes.md`](../attachments/notes.md).

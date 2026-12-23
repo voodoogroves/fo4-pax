@@ -1,0 +1,48 @@
+# Super T-45: names, descriptions and abilities
+
+Edit the words after each colon. Keep every text on one line.
+
+- `name` and `description` show in the game. `word` starts the piece's name in your inventory. `recipe` shows at the crafting station.
+- `abilities` is the plan in plain words. It does not show in the game. Change it and the next session updates the sheet and the code to match.
+- To see a change: close the game, then run `build/text-quick.sh`. Pieces you already crafted may keep their old text; craft a new one.
+- In `recipe`, leave `{part}`, `{item}` and `{kind}` as they are; the build fills them in. `{item}` is each piece's `made from`.
+
+## general
+word: Super
+recipe: Uses up a T-45 {part}, yours or one in the workshop, and {item}. Nothing from the {kind} carries over. Keep any you value out of both.
+
+## torso
+name: Super T-45 Torso
+description: A T-45 torso with a super mutant's Heavy Armor plate on the chest and a waistcloth hanging from it. +1 Strength.
+abilities: +1 Strength. While blocking, explosions do half damage and everything else 20% less.
+made from: a super mutant's Heavy Armor
+
+## left arm
+name: Super T-45 Left Arm
+description: A T-45 left arm with a super mutant's Heavy Gauntlet as a shield. +1 Strength. While blocking, hits and explosions hurt less.
+abilities: +1 Strength and Braced (needs the torso).
+made from: a super mutant's Heavy Gauntlets
+
+## right arm
+name: Super T-45 Right Arm
+description: A T-45 right arm with a super mutant's Bladed Helmet worn on the shoulder, and a cloth wrap. +1 Strength.
+abilities: +1 Strength (needs the torso).
+made from: a super mutant's Bladed Helmet
+
+## left leg
+name: Super T-45 Left Leg
+description: A T-45 left leg with a super mutant's Cage Helmet as a knee guard, and cloth wraps. +1 Strength.
+abilities: +1 Strength (needs the torso).
+made from: a super mutant's Cage Helmet
+
+## right leg
+name: Super T-45 Right Leg
+description: A T-45 right leg with super mutant chains round the shin, and a cloth wrap. +1 Strength.
+abilities: +1 Strength (needs the torso).
+made from: super mutant chains
+
+## helmet
+name: Super T-45 Helmet
+description: A T-45 helmet under a bearskin cowl, from a super mutant's helmet and a yao guai hide. +1 Strength.
+abilities: +1 Strength (needs the torso). Super mutant disguise (needs all six pieces): one hit blows it, and it comes back after 20 quiet seconds.
+made from: a super mutant's Helmet and a Yao Guai Hide

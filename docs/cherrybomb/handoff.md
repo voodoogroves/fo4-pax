@@ -11,7 +11,7 @@ Updated: 2026-12-23. No active branch; everything built is in `main`.
 1. Launcher probe: can the player fire the cluster shell, and whom does it hurt (gap 1)?
 2. Tether the arm and helmet servos (gap 3).
 3. If the probe passes, build the launcher and drop Kinetic Dynamo (gap 2).
-4. Text file (gap 4), then the play checklist.
+4. Play checklist.
 
 ## Know first
 - The tether method comes from Bulwark ([`../production-spec.md`](../production-spec.md), "The tether rule"). Do that set first.

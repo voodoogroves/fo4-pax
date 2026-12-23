@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import esp  # noqa: E402
+import settext  # noqa: E402
 
 GAME = Path.home() / ".local/share/Steam/steamapps/common/Fallout 4/Data/Fallout4.esm"
 FORM_VERSION = 131
@@ -77,7 +78,6 @@ OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE = 0x02000860, 0x02000861, 0x02000862
 LEG_HEALTH, LEG_ARMOR, LEG_ENERGY = 200, 50, 25    # as crafted, before the lining
 LEG_NAME = "Scrappy Raider Left Leg"
 PA_NAMING, OWN_NAMING = 0x00188160, 0x02000863     # INNR dn_PowerArmor and our copy of it
-NAME_SWAPS = {"Raider Power": "Scrappy Raider", "Raider Power II": "Scrappy Raider"}
 INTERFACE = GAME.with_name("Fallout4 - Interface.ba2")
 
 
@@ -103,9 +103,9 @@ def english_strings():
     return out
 
 
-def naming(formid=OWN_NAMING, edid="PAXScrapNaming", swaps=NAME_SWAPS):
+def naming(formid=OWN_NAMING, edid="PAXScrapNaming", swaps=None):
     """Our copy of the power armor naming rules, with the Raider words changed."""
-    words = english_strings()
+    words, swaps = english_strings(), swaps or NAME_SWAPS
     fields = next(fields for _, formid, fields in esp.records(str(GAME), {"INNR"}) if formid == PA_NAMING)
     body, swapped = [], set()
     for tag, data in fields:
@@ -135,13 +135,11 @@ ARM = (LEG_HEALTH, LEG_ARMOR, LEG_ENERGY, 0x0018418A, "co_PA_Raider_Arm_Lining_B
 HELM = (200, 100, 50, 0x00184189, "co_PA_Raider_Helmet_Lining_B", 6)
 HEADLAMP = 0x001CFE4B                       # OMOD PA_Raider_Helmet_Headlamp, in the vanilla helmet
 BLADED_NAMING = 0x0200086D                  # its names read "Scrappy Raider Bladed"
-BLADED_SWAPS = {"Raider Power": "Scrappy Raider Bladed", "Raider Power II": "Scrappy Raider Bladed"}
 SLEDGEHAMMER = 0x000E7AB9                   # WEAP Sledgehammer
 ALARM_CLOCK, BASEBALL_GLOVE = 0x00059B27, 0x00059A77   # MISC, worn behind the bladed arm's shoulder
 DOG_BOWL, LUNCHBOX = 0x00059A7E, 0x001E55E5            # MISC, behind the brick arm's shoulder
 DOUBLE_BARREL = 0x00092217                  # WEAP DoubleBarrelShotgun, for the torso's guns
 BRICK_NAMING = 0x02000893
-BRICK_SWAPS = {"Raider Power": "Scrappy Raider Brick", "Raider Power II": "Scrappy Raider Brick"}
 # The locked mods (the Cherry Bomb and Pack Pouncer way, owner 2026-12-14): the real vanilla Raider Misc mod stands in the
 # Misc slot where there is one (it replaces the null placeholder LEG_PAINT), a mod that cannot sit in a slot rides on one
 # worn enchantment (BUNDLE, built in build()), and every ma_ keyword but the suit's is stripped, so the workbench offers
@@ -152,13 +150,11 @@ SLOT = {"Scrappy Raider Left Leg": SHOCKS, "Scrappy Raider Right Leg": SHOCKS,
         "Scrappy Raider Bladed Right Arm": HYDRAULIC, "Scrappy Raider Brick Left Arm": HYDRAULIC}
 HIDDEN = {"Scrappy Raider Bladed Right Arm": (RUSTY,), "Scrappy Raider Helmet": (OPTIMIZED,)}
 BUNDLE = {"Scrappy Raider Bladed Right Arm": 0x02000951, "Scrappy Raider Helmet": 0x02000952}   # ids; the effects follow from 0x953
-LOCKED_TEXT = {
-    "Scrappy Raider Left Leg": "Calibrated Shocks are built in.",
-    "Scrappy Raider Right Leg": "Calibrated Shocks are built in.",
-    "Scrappy Raider Torso": "Two shotguns in the chest fire a spread when you block, one shell a time.",
-    "Scrappy Raider Bladed Right Arm": "Hydraulic Bracers and Rusty Knuckles are built in.",
-    "Scrappy Raider Brick Left Arm": "Hydraulic Bracers are built in, and punches ignore a little armor.",
-    "Scrappy Raider Helmet": "Optimized Bracers (cheaper power attacks) and the headlamp are built in."}
+SCRAPPY = settext.read_text("scrappy")               # names and descriptions: docs/scrappy/text.md
+NAME_SWAPS, BLADED_SWAPS, BRICK_SWAPS = ({"Raider Power": w, "Raider Power II": w} for w in
+                                         (SCRAPPY["general"][k] for k in ("word", "word bladed", "word brick")))
+SCRAPPY_PART = {"Scrappy Raider Left Leg": "left leg", "Scrappy Raider Right Leg": "right leg", "Scrappy Raider Torso": "torso",
+                "Scrappy Raider Bladed Right Arm": "right arm", "Scrappy Raider Brick Left Arm": "left arm", "Scrappy Raider Helmet": "helmet"}
 MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if (esp.edid(r) or "").startswith("ma_")}
 LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our model, editor ids, name, junk
     ((OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE), RAIDER_LEFT_LEG, RAIDER_LEG_MOD, SPIKE_LEG_MODEL,
@@ -184,8 +180,7 @@ LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our m
      "Scrappy Raider Helmet", (), HELM, (HEADLAMP,)),
 ]
 # The station draws from the workshop too, and takes whichever matching piece it likes.
-RECIPE_WARNING = ("Uses up a Raider piece, yours or one in the workshop. Nothing from it carries "
-                  "over. Keep any you value out of both.")
+RECIPE_WARNING = SCRAPPY["general"]["recipe"]
 
 
 def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_mods=()):
@@ -213,7 +208,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
             keys = [k for (k,) in struct.iter_unpack("<I", data) if k not in MOD_KEYWORDS or k == RAIDER_SUIT]
             body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
         elif tag == "FULL":
-            body.append(text("FULL", name))
+            body.append(text("FULL", SCRAPPY[SCRAPPY_PART[name]]["name"]))     # `name` itself is only our key
             if name in BUNDLE:                      # the mods that cannot sit in a slot
                 body.append(u32("EITM", BUNDLE[name]))
             if "Brick" in name:                     # harder punches that ignore some armor
@@ -221,7 +216,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
             if name.endswith("Torso"):              # the guns' script
                 body.append(u32("EITM", OWN_VOLLEY_ENCH))
         elif tag == "DESC":
-            body.append(text("DESC", LOCKED_TEXT[name]))
+            body.append(text("DESC", SCRAPPY[SCRAPPY_PART[name]]["description"]))
         elif tag == "DATA":
             value, weight, health = struct.unpack("<IfI", data)
             body.append(sub(tag, struct.pack("<IfI", value, weight, health_)))
@@ -395,39 +390,27 @@ CAGE_HELMET, CHAINS = 0x00248FDF, 0x00248FE4        # ARMO SupermutantHat4_Playa
 SM_HELMET, YAO_GUAI_HIDE = 0x00248FDC, 0x0022B62A     # ARMO SupermutantHat1_Playable, MISC YaoGuaiHide (base game)
 HEAVY_ARMOR, WAISTCLOTH = 0x00248FDB, 0x00248FE0     # ARMO SupermutantArmor2_Torso_Playable, SupermutantRags1_Lower_Playable
 # One entry per Super T45 piece: records (model mod, piece, recipe, enchantment), the T-45 piece and
-# its model mod, our model, editor id stem, name, the super mutant item it also uses up, the description,
-# what to call that item, and which T-45 part it is.
+# its model mod, our model, editor id stem, the super mutant item it also uses up, and which T-45 part it is.
+SUPER = settext.read_text("super")                 # names and descriptions: docs/super/text.md
 SUPER_PIECES = [
     ((SUPER_ARM_MOD, SUPER_ARM, SUPER_ARM_RECIPE, SUPER_ARM_ENCH), 0x00154ABD, 0x0018DFC3,
-     r"PAX\Armor\SuperT45LeftArm.nif", "PAXSuperArmLeft", "Super T-45 Left Arm", GAUNTLET,
-     "A T-45 left arm with a super mutant's Heavy Gauntlet as a shield. +1 Strength. While blocking, "
-     "hits and explosions hurt less.", "a super mutant's Heavy Gauntlets", "left arm"),
+     r"PAX\Armor\SuperT45LeftArm.nif", "PAXSuperArmLeft", GAUNTLET, "left arm"),
     ((0x020008D7, 0x020008D8, 0x020008D9, 0x020008DA), 0x00154ABE, 0x00182D02,
-     r"PAX\Armor\SuperT45RightArm.nif", "PAXSuperArmRight", "Super T-45 Right Arm", BLADED_HELMET,
-     "A T-45 right arm with a super mutant's Bladed Helmet worn on the shoulder, and a cloth wrap. "
-     "+1 Strength.", "a super mutant's Bladed Helmet", "right arm"),
+     r"PAX\Armor\SuperT45RightArm.nif", "PAXSuperArmRight", BLADED_HELMET, "right arm"),
     ((0x020008DB, 0x020008DC, 0x020008DD, 0x020008DE), 0x00154AC0, 0x00182D01,
-     r"PAX\Armor\SuperT45LeftLeg.nif", "PAXSuperLegLeft", "Super T-45 Left Leg", CAGE_HELMET,
-     "A T-45 left leg with a super mutant's Cage Helmet as a knee guard, and cloth wraps. +1 Strength.",
-     "a super mutant's Cage Helmet", "left leg"),
+     r"PAX\Armor\SuperT45LeftLeg.nif", "PAXSuperLegLeft", CAGE_HELMET, "left leg"),
     ((0x020008DF, 0x020008E0, 0x020008E1, 0x020008E2), 0x00154AC1, 0x00182D03,
-     r"PAX\Armor\SuperT45RightLeg.nif", "PAXSuperLegRight", "Super T-45 Right Leg", CHAINS,
-     "A T-45 right leg with super mutant chains round the shin, and a cloth wrap. +1 Strength.",
-     "super mutant chains", "right leg"),
+     r"PAX\Armor\SuperT45RightLeg.nif", "PAXSuperLegRight", CHAINS, "right leg"),
     ((0x020008E3, 0x020008E4, 0x020008E5, 0x020008E6), 0x00154AC2, 0x00182D04,
-     r"PAX\Armor\SuperT45Torso.nif", "PAXSuperTorso", "Super T-45 Torso", HEAVY_ARMOR,
-     "A T-45 torso with a super mutant's Heavy Armor plate on the chest and a waistcloth hanging from it. "
-     "+1 Strength.", "a super mutant's Heavy Armor", "torso"),
+     r"PAX\Armor\SuperT45Torso.nif", "PAXSuperTorso", HEAVY_ARMOR, "torso"),
     ((0x020008E7, 0x020008E8, 0x020008E9, 0x020008EA), 0x00154ABF, 0x00182CFF,
-     r"PAX\Armor\SuperT45Helmet.nif", "PAXSuperHelmet", "Super T-45 Helmet", (SM_HELMET, YAO_GUAI_HIDE),
-     "A T-45 helmet under a bearskin cowl, from a super mutant's helmet and a yao guai hide. +1 Strength.",
-     "a super mutant's Helmet and a Yao Guai Hide", "helmet"),
+     r"PAX\Armor\SuperT45Helmet.nif", "PAXSuperHelmet", (SM_HELMET, YAO_GUAI_HIDE), "helmet"),
 ]
 # The full-set disguise: an ability (script PAX:SuperDisguise), the effect that counts worn pieces (PAX:SuperPiece) and
 # the global it counts in. PAX:SuperPiece finds them by these numbers.
 SUPER_DISGUISE_EFFECT, SUPER_DISGUISE, SUPER_PIECE_EFFECT, SUPER_COUNT = 0x020008EB, 0x020008EC, 0x020008ED, 0x020008EE
 MEDIC_ABILITY = 0x0004C93A                          # SPEL AbPerkNightPerson, whose settings an ability copies
-SUPER_SWAPS = {w: "Super " + w for w in ("T-45", "T-45b", "T-45c", "T-45d", "T-45e", "T-45f")}
+SUPER_SWAPS = {w: SUPER["general"]["word"] + " " + w for w in ("T-45", "T-45b", "T-45c", "T-45d", "T-45e", "T-45f")}
 FORTIFY_STRENGTH = 0x0004D885                       # MGEF AbFortifyStrength, as EnchPA_Strength uses
 IS_BLOCKING = 569                                   # condition function, as the Cavalier's legendary effect
 INCOMING, EXPLOSION = (36, 3), (124, 1)             # perk entry points and their number of condition tabs
@@ -499,7 +482,9 @@ def super_arm_effects():
 
 def super_arm(spec):
     """A Super T45 arm: its model mod, the piece and the recipe that makes it from a T-45 arm."""
-    (own_mod, own, own_recipe, ench), piece, vanilla_mod, model, edid, name, item, desc, item_name, part = spec
+    (own_mod, own, own_recipe, ench), piece, vanilla_mod, model, edid, item, part = spec
+    words = SUPER[part]
+    name, desc, item_name = words["name"], words["description"], words["made from"]
 
     def vanilla(kind, wanted):
         return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
@@ -537,8 +522,7 @@ def super_arm(spec):
         text("EDID", edid + "Recipe"),
         sub("FVPA", struct.pack("<2I", piece, 1)
             + b"".join(struct.pack("<2I", i, 1) for i in (item if isinstance(item, tuple) else (item,)))),
-        text("DESC", "Uses up a T-45 %s, yours or one in the workshop, and %s. Nothing from the %s "
-                     "carries over. Keep any you value out of both." % (part, item_name, part.split()[-1])),
+        text("DESC", SUPER["general"]["recipe"].format(part=part, item=item_name, kind=part.split()[-1])),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
     return omod, armo, recipe
 
@@ -551,7 +535,7 @@ def build():
     disguise_effect, disguise_spell, piece_effect, count = disguise_records()
     super_perk, super_effect, left_ench = super_arm_effects()
     super_mods, super_armors, super_recipes = (list(x) for x in zip(*(super_arm(spec) for spec in SUPER_PIECES)))
-    plain_enchs = [super_ench(spec[0][3], spec[4] + "Ench", "Super T-45 " + spec[8].split()[-1].capitalize(), False)
+    plain_enchs = [super_ench(spec[0][3], spec[4] + "Ench", "Super T-45 " + spec[-1].split()[-1].capitalize(), False)
                    for spec in SUPER_PIECES[1:]]
     names = [naming(), naming(BLADED_NAMING, "PAXBladedNaming", BLADED_SWAPS),
              naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS),

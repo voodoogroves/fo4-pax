@@ -20,13 +20,14 @@
 3. Measure Braced first (Bulwark's left arm has it), then ease the block perk. The perk alone took a grenade to 0.
 4. Let only the helmet add and remove the disguise. Keep the six-piece count.
 5. Tether Strength on the five other pieces.
-6. Move names and text to `text.md`.
-7. Settle the 20 seconds and remove the "PAX disguise" messages before release.
+6. Settle the 20 seconds and remove the "PAX disguise" messages before release.
 
 ## Play checklist
 - [ ] A vanilla paint does not change the green
 - [ ] Disguise with a companion's hit; save and reload with all six on
 - [ ] "Done means" list in the production spec
+
+Text: [`text.md`](text.md).
 
 ## Later
 Two vanilla mutant voice lines, when the disguise starts and when it is blown ([`../sets/notes.md`](../sets/notes.md)).

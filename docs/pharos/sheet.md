@@ -28,4 +28,4 @@ Effects are a plan, not yet built:
 - Whether the volley can tell settlers from enemies.
 - Whether the calm belongs in the first version.
 
-Notes: [`notes.md`](notes.md).
+Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md), first ideas only.
