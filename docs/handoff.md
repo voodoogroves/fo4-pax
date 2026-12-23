@@ -23,6 +23,14 @@ Updated: 2026-12-21 (Nuka-World sentry paused; next suit is likely Sapper).
 - **Cherry Bomb and Sapper naming rules** now swap Lining C's word too (2026-12-19, played).
 - **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
 
+## Balance pass (owner, 2026-12-22): planned, nothing built (all in `roadmap.md`)
+
+Where: [`roadmap.md`](roadmap.md), "Balance pass: the tether rule" (rule, how it is built, audit table, settled items) and each set's "Balance pass" bullet. The rule is logged in `decisions.md`. **Where this section and the Bulwark / Berserker lines above disagree, this section wins** (the dropped buffs below; those lines are not yet edited).
+- **Tether rule:** a set's torso is its root; everything that is not a native vanilla power armor mod on its own frame and slot works only while that torso is worn (conditioned worn-enchantment effects). **Untried: a condition on our own worn effects. First job: probe one piece.** Then a build check that fails on an untethered moved effect.
+- **Per set:** Super T45 lock all six, Lining C, Braced left arm, shield perk and +1 STR on the torso (limb and helmet STR tethered), disguise on the helmet (counter on all six), back off the blocking after measuring Braced. Bulwark: taunt stays on the left arm, **resist buff dropped**. Berserker: **+100 DR dropped**, +10% melee kept. Both T-60 sets stay Lining F; Whisperer unchanged (C); Scrappy and Whisperer only get the rule; Pouncer: second arm mods tethered, may need a boost (D). Cherry Bomb: servos tethered, **Nuka cherry launcher** on the torso (one cherry per block, both tubes forward, 12.5 HP and 5 AP, replaces the Kinetic Dynamo; first probe: can the player fire the cluster shell `010213A7`, and friendly fire).
+- **Text:** externalize all of it (`docs/<set>/text.md`, the build reads it); Super T45 has none yet.
+- **Branches and PRs:** these notes were merged by docs-only PRs. Pharos work is on `feature/pharos-seed` (PR #60), and it also edits this file and the log: **merge order is whoever is second rebases; this section sits apart from its edits on purpose.**
+
 ## 1.0 scope (owner, 2026-12-09, logged 2026-12-11)
 
 Frames and options, the advanced training and the tapes, **all DLC required**. Later frames and the future ideas come after 1.0. Builds in between (0.x) are internal. The frames, themes, sources and a pick-up guide with a first step per item are in [`roadmap.md`](roadmap.md); pick any item from it.
