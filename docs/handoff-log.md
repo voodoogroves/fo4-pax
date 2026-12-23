@@ -2,6 +2,14 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-22: Pharos mockups (right arm, legs)
+
+Mockup work on `feature/pharos-seed`, flat colours only: the Broadsider frame fitted round the right forearm, then a sentry U-handle pipe on each outside calf (several rounds on placement, thickness and roundness). Full text in `roadmap.md`, "Pharos".
+
+**Moved from the handoff (2026-12-22):**
+- **Built as a test, result not recorded:** the training menu tape (`build/test/training.sh`, MO2 mod `PAX Training Test`, 2026-12-03). Ask the owner whether it was played.
+- **Cherry Bomb and Sapper naming rules** now swap Lining C's word too (2026-12-19, played).
+
 ## 2026-12-21: Nuka-World sentry paused
 
 Session work, all flat-colour mockups (no game model): found the Nuka-World sentry parts, tried T-51 and Hellfire frames (no better; Hellfire needs a CC master), stripped the T-60 torso and arms, and placed the sentry kit on the bare frame. Everything found is in `roadmap.md`, "T-60 sentry suits". The owner paused it to think; the next session is likely Sapper. No handoff lines were removed.
