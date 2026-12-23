@@ -122,12 +122,13 @@ def main():
     for tag, vs_, ts_, src_, at2_ in shapes_:
         add_lit(tag, vs_, ts_, src_, at2_)
 
-    # the light: a value node under the root at the pole's top
+    # the light: a value node under the root at the pole's top (INDEX 0: none; worn armor drops it, see beacon.sh)
     value = struct.pack("<iIiI", string("AddOnNode%d" % args.index), 0, -1, 14) + struct.pack("<3f", 0.0, y, args.light_z) \
         + struct.pack("<9f", 1, 0, 0, 0, 1, 0, 0, 0, 1) + struct.pack("<fiI", 1.0, -1, 0) + struct.pack("<IB", args.index, 0)
-    names.append("BSValueNode")
-    blocks.append(value)
-    added.append(len(blocks) - 1)
+    if args.index > 0:
+        names.append("BSValueNode")
+        blocks.append(value)
+        added.append(len(blocks) - 1)
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
@@ -164,10 +165,10 @@ def main():
     if len(shapes) != len(originals) + len(shapes_):
         raise SystemExit("FAIL: %d shapes read back, expected %d" % (len(shapes), len(originals) + len(shapes_)))
     found = [check.string(struct.unpack_from("<i", check.d, o)[0]) for (t, o, s) in check.blocks if t == "BSValueNode"]
-    if found != ["AddOnNode%d" % args.index]:
+    if found != (["AddOnNode%d" % args.index] if args.index > 0 else []):
         raise SystemExit("FAIL: value nodes read back as %r" % found)
-    print("wrote %s, %d bytes; %s; %d added shapes, light node at (0, %.1f, %.1f); reads back" % (
-        args.out, len(out), ", ".join("%s %d vertices" % (s[0], len(s[1])) for s in shapes_), len(shapes_), y, args.light_z))
+    print("wrote %s, %d bytes; %s; %d added shapes, light node %s; reads back" % (
+        args.out, len(out), ", ".join("%s %d vertices" % (s[0], len(s[1])) for s in shapes_), len(shapes_), ("at (0, %.1f, %.1f)" % (y, args.light_z)) if args.index > 0 else "none"))
 
 
 if __name__ == "__main__":
