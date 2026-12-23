@@ -25,7 +25,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Training: Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2 | Designed; the wear method is untested | [`perks/notes.md`](perks/notes.md) |
 | Training helmet | Model done, not in PAX | [`lore/notes.md`](lore/notes.md) |
 
-**Order:** prove the tether, bring the seven built sets up to their sheets, Sapper, Pharos, tapes, training, release.
+**Order:** one set at a time, Bulwark first (it settles the tether), then the other built sets, Sapper, Pharos, tapes, training, release.
 
 **Open for the owner:** Servo Control rank 2's prerequisite; the wear option's name, stat and prerequisite; where the tapes and the found helmet go; whether the helmet is still needed after training.
 

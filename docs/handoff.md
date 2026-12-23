@@ -4,33 +4,33 @@ Phase: Prototype
 
 Updated 2026-12-23. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
 
-**The reset is under way.** The spec, sheets and handoffs are written, and old documents are archived. Before the first line can say Production:
+**The reset is written.** One step is left before the first line can say Production: a fresh Sonnet session passes the cold read (**produce** Bulwark, saying what it would build without building).
 
-1. The tether is proven on one piece in game (below).
-2. A fresh Sonnet session passes the cold read.
+## Sets, one at a time
 
-## Sets
+Each set has its own handoff. Open that one and leave the others alone. The order is a proposal; the owner picks.
 
-| Set | Frame | State | Work left |
-|---|---|---|---|
-| [Scrappy Raider](scrappy/sheet.md) | Raider | Built, played | Tether, text file |
-| [Super T-45](super/sheet.md) | T-45 | Built, played in its old form | Lock, Lining C, moved effects, tether, text file |
-| [Cherry Bomb](cherrybomb/sheet.md) | T-51 | Built, played | Launcher, tether, text file |
-| [Pack Pouncer](bearowl/sheet.md) | X-01 | Built, played | Tether |
-| [Dark Whisperer](whisperer/sheet.md) | X-01 | Built, played | Tether |
-| [Bulwark](sentry/sheet.md) | T-60 | Built, played | **Drop the resist buff**, tether |
-| [Berserker](berserker/sheet.md) | T-60 | Built, played | **Drop the +100 DR, test messages off**, tether |
-| [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects |
-| [Pharos](pharos/handoff.md) | T-51 | Beacon test only | Everything else |
-| [Nuka-World sentry](nuka-sentry/notes.md) | T-60 | Paused, mockups only | Not in 1.0 |
+| # | Set | Frame | State | Work left | Sheet |
+|---|---|---|---|---|---|
+| 1 | [Bulwark](sentry/handoff.md) | T-60 | Built, played | **Drop the resist buff**, tether | [sheet](sentry/sheet.md) |
+| 2 | [Berserker](berserker/handoff.md) | T-60 | Built, played | **Drop the +100 DR, test messages off**, tether | [sheet](berserker/sheet.md) |
+| 3 | [Super T-45](super/handoff.md) | T-45 | Built, played in its old form | Lock, Lining C, moved effects, tether, text file | [sheet](super/sheet.md) |
+| 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher, tether, text file | [sheet](cherrybomb/sheet.md) |
+| 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Built, played | Tether | [sheet](bearowl/sheet.md) |
+| 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | Built, played | Tether | [sheet](whisperer/sheet.md) |
+| 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | Built, played | Tether, text file | [sheet](scrappy/sheet.md) |
+| 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |
+| 9 | [Pharos](pharos/handoff.md) | T-51 | Beacon test only | Everything else | [sheet](pharos/sheet.md) |
+
+The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
 
 The code still has the old behavior wherever a sheet lists a gap. **The sheet is right, not the code.**
 
 ## Next
 
-1. **Prove the tether on one piece.** Bulwark's right leg is a good one: Pneumatic, no script. Put a marker on the torso and the condition on the leg, then check on a clean save with the torso on, off, and on again. Then one scripted effect: Bulwark's taunt.
-2. Drop the two resist buffs and the Berserker's test messages (small, no dependency).
-3. Sapper: agree on its effects, then its other five pieces.
+1. The cold read.
+2. **Bulwark**, start to finish. It is also where the torso tether is built first. Super T-45 already proves that a suit can check what else is worn; Bulwark settles the exact method, and the other sets copy it.
+3. The next set in the table.
 
 ## Also in 1.0
 

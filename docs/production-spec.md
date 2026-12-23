@@ -41,13 +41,13 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 
 ### How to build it
 
-Each torso gets a marker keyword.
+**The concept is proven:** Super T-45 checks its whole set in play. Checking only for the torso is built first on Bulwark, which settles the method for the rest. Each torso gets a marker keyword.
 
 | Kind of effect | Method | State |
 |---|---|---|
-| Runs a script (taunt, pulse, roar, war cry) | The script checks for the torso's marker when it is triggered | **To prove** in PAX. `WornHasKeyword` in a script worked in other work (`fo4-modular-armor-mods`) |
-| Changes something for as long as it is worn (pacify chance) | The script must also notice the torso going on or off, not only its own piece | **To prove** |
-| No script (Braced, Dense, Padded, Pneumatic, Strength, servos) | An effect on the piece's worn enchantment with a `WornHasKeyword` condition | **To prove.** Close precedent: the Whisperer's Sleek has a "while sneaking" condition on our own worn effect, played |
+| Runs a script (taunt, pulse, roar, war cry) | The script checks for the torso's marker when it is triggered | First built on Bulwark's taunt. `WornHasKeyword` in a script worked in other work (`fo4-modular-armor-mods`) |
+| Changes something for as long as it is worn (pacify chance) | The script must also notice the torso going on or off, not only its own piece | First built on the Whisperer's right arm |
+| No script (Braced, Dense, Padded, Pneumatic, Strength, servos) | An effect on the piece's worn enchantment with a `WornHasKeyword` condition | First built on Bulwark's right leg. Close precedent: the Whisperer's Sleek has a "while sneaking" condition on our own worn effect, played |
 | Needs all six pieces | Super T-45's method: each piece counts itself in a global, and a script adds the ability at six | **Proven** in play. Save and reload with all six on is not checked |
 
 - **Fallback** if the condition fails: use Super T-45's method with the torso, a script that adds and removes the effect.
