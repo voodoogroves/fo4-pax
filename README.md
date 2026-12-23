@@ -13,6 +13,8 @@ build/install-mo2.sh
 
 `build.sh` extracts what it needs, writes the models of every set, `PAX.esp` and the scripts into `~/Games/pax-build/PAX`, outside git. `install-mo2.sh` copies that into the MO2 mod "PAX"; nothing is written to the game folder.
 
+Changed only words in a `docs/<set>/text.md`? `build/text-quick.sh` rebuilds and installs in seconds.
+
 | Folder | Holds |
 |---|---|
 | `build/` | The build, the plugin builder (`build_plugin.py`) and the script compiler |

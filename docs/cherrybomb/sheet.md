@@ -19,9 +19,8 @@
 1. Probe: can the player fire the Nuka-World sentry's cluster shell (`010213A7`), and whom does it hurt?
 2. If so, build the launcher and drop Kinetic Dynamo. Until then Dynamo stays.
 3. Turn the arm and helmet servos into tethered worn effects.
-4. Move names and text to `text.md`.
 
 ## Play checklist
 - [ ] "Done means" list in the production spec
 
-Notes: [`notes.md`](notes.md).
+Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).

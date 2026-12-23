@@ -71,7 +71,9 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 
 ## Text
 
-- Names and descriptions live in `docs/<folder>/text.md`, and the build reads them. **Missing:** Scrappy, Super T-45, Cherry Bomb, Sapper.
+- Every set has `docs/<folder>/text.md`: names, descriptions, recipe text and a plain `abilities` line per piece. **The owner edits it.** The build reads it (`build/settext.py`) and stops on a missing or misspelled line. *Proven: the plugin came out the same after the move.*
+- `abilities` lines do not show in the game. When the owner changes one, the next session on that set updates the sheet and the code to match, and asks if the change breaks a rule here.
+- `build/text-quick.sh` rebuilds only the words and installs them.
 - A tethered effect says "Needs the `<set>` torso."
 
 ## Records

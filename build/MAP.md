@@ -35,6 +35,8 @@ Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into th
 
 `build/esp.py` reads records from the game's plugins (the same reader as Rhodes `scripts/esp/esp.py`).
 
+`build/settext.py` reads every set's words from `docs/<folder>/text.md` and checks them. `build/text-quick.sh` rebuilds the plugin only, for a change of words, and installs it.
+
 ## Model scripts (`models/`)
 
 | Script | Makes |

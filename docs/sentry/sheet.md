@@ -18,7 +18,7 @@
 ## Gaps: the code does not match this yet
 1. **Drop the resist buff.** `papyrus/PAX/SentryTaunt.psc` still casts +50 DR / +50 ER for 15 s. Remove the cast and leave the spell id `0x020009B1` unused.
 2. Tether the taunt, Braced, Pneumatic and Padded.
-3. Say in the left arm's text what the taunt does.
+3. In [`text.md`](text.md): say what the taunt does on the left arm, and add "Needs the Bulwark torso." to the tethered pieces once the tether works. The owner's words.
 
 ## Play checklist
 - [ ] The taunt in a real fight, and how long enemies stay on you

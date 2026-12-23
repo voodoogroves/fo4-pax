@@ -8,23 +8,12 @@ import struct
 from pathlib import Path
 
 import esp
+import settext
 from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, naming, record, sub, text, u32
 from cherrybomb import includes, mod_costs, vanilla
 
 # (vanilla armor, its model mod, own mod id, own armor id, own recipe id, edid, name, model)
-def read_text():
-    """docs/whisperer/text.md: {section: {key: value}}, the owner's words for every name and description."""
-    out, here = {}, None
-    for line in (Path(__file__).resolve().parents[1] / "docs/whisperer/text.md").read_text().splitlines():
-        if line.startswith("## "):
-            here = out.setdefault(line[3:].strip(), {})
-        elif here is not None and ": " in line:
-            key, value = line.split(": ", 1)
-            here[key.strip()] = value.strip()
-    return out
-
-
-TEXT = read_text()
+TEXT = settext.read_text("whisperer")
 PIECES = ((0x00154AC8, 0x001681E9, 0x02000959, 0x0200095A, 0x0200095B, "PAXWhispTorso", TEXT["torso"]["name"], r"PAX\Whisperer\Torso.nif"),
           (0x00154AC3, 0x001681EB, 0x0200095C, 0x0200095D, 0x0200095E, "PAXWhispLArm", TEXT["left arm"]["name"], r"PAX\Whisperer\LeftArm.nif"),
           (0x00154AC4, 0x001681ED, 0x0200095F, 0x02000960, 0x02000961, "PAXWhispRArm", TEXT["right arm"]["name"], r"PAX\Whisperer\RightArm.nif"),
@@ -115,7 +104,7 @@ def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
         body.append(u32("EITM", AURAS[WEARS[own]] + 2))
     cobj = record("COBJ", recipe, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in recipe_parts(armor)[0])),
-        text("DESC", "Uses up the matching X-01 piece."),
+        text("DESC", TEXT["general"]["recipe"]),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)] + [sub("CTDA", c) for c in recipe_parts(armor)[1]]))
     return omod, record("ARMO", own, b"".join(body)), cobj
 

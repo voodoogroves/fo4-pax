@@ -16,23 +16,12 @@ import struct
 from pathlib import Path
 
 import esp
+import settext
 from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, sub, text, u32
 from cherrybomb import includes, mod_costs, vanilla
 
 
-def read_text():
-    """docs/bearowl/text.md: {section: {key: value}}, the owner's words for every name and description."""
-    out, here = {}, None
-    for line in (Path(__file__).resolve().parents[1] / "docs/bearowl/text.md").read_text().splitlines():
-        if line.startswith("## "):
-            here = out.setdefault(line[3:].strip(), {})
-        elif here is not None and ": " in line:
-            key, value = line.split(": ", 1)
-            here[key.strip()] = value.strip()
-    return out
-
-
-TEXT = read_text()
+TEXT = settext.read_text("bearowl")
 LOCKED = {part: TEXT[part]["description"] for part in TEXT if part != "general"}
 WORD = TEXT["general"]["word"]
 
@@ -161,7 +150,7 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     parts = [(piece, 1), (pack, 1)] + sorted(total.items())
     cobj = record("COBJ", recipe, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *p) for p in parts)),
-        text("DESC", "Uses up an X-01 %s and a Pack item." % part),
+        text("DESC", TEXT["general"]["recipe"].format(part=part)),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in perks if k in EXTRA[part][3]]))
     made = [omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word, "X-01 Mk. IV": word})]   # Lining D shows its own word, not the suit's

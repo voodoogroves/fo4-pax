@@ -18,10 +18,9 @@ Only the torso's row is built. The rest is the owner's 2026-12-13 brainstorm, no
 ## Gaps
 1. Five pieces to design and build: arms, legs, helmet (and the neck guard).
 2. The torso's recipe item is a placeholder (3 connecting rods).
-3. Move names and text to `text.md`.
 
 ## Open
 - The effects, before any are built.
 - Spike: can a perk match only chosen weapons?
 
-Notes: [`notes.md`](notes.md).
+Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).
