@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add an always-on light node to the T-51 power armor headlamp model. Standard library only.
 
-  python3 -I writebeacon.py IN.nif OUT.nif INDEX [--arm]
+  python3 -I writebeacon.py IN.nif OUT.nif INDEX [--arm | --move X,Y,Z]
 
 IN is the base game's actors/powerarmor/characterassets/mods/pa_t51_headlamp.nif. The model keeps its own
 AddOnNode121 (the helmet lamp the Pip-Boy light key switches) and gets a second BSValueNode, a copy of it with
@@ -9,6 +9,8 @@ value INDEX, as another child of its Helper node. An addon node record (ADDN) wh
 light is ours (build/test/build_beacon.py) makes the game spawn that light there, switch or no switch.
 With --arm, IN is a first-person power armor arm (pa_t51_larm_1st.nif): the game draws no third-person armor in first
 person, so the light goes on the arm's forearm bone node as a new value node there instead.
+With --move X,Y,Z (INDEX ignored), the model's own AddOnNode121 is shifted by that much in the lamp's frame (+Y is
+forward) and no second node is added: the lamp's light, whatever it is, comes from the new place.
 The output is derived from game files: keep it out of every repo.
 """
 import os
@@ -43,10 +45,11 @@ def write(nif, blocks, names, strings, out):
 
 
 def main():
-    if len(sys.argv) not in (4, 5):
+    if len(sys.argv) not in (4, 5, 6):
         sys.exit(__doc__)
     src, out, index = sys.argv[1], sys.argv[2], int(sys.argv[3])
     arm = len(sys.argv) == 5 and sys.argv[4] == "--arm"
+    move = tuple(float(x) for x in sys.argv[5].split(",")) if len(sys.argv) == 6 and sys.argv[4] == "--move" else None
     nif = Nif(src)
     blocks = [bytes(block_of(nif, i)) for i in range(len(nif.blocks))]
     names = [b[0] for b in nif.blocks]
@@ -71,6 +74,12 @@ def main():
         print("wrote %s; value nodes %r" % (out, found))
         return
     node = next(i for i, n in enumerate(names) if n == "BSValueNode" and strings[struct.unpack_from("<i", blocks[i])[0]] == "AddOnNode121")
+    if move:
+        old = struct.unpack_from("<3f", blocks[node], 16)
+        blocks[node] = blocks[node][:16] + struct.pack("<3f", *(old[k] + move[k] for k in range(3))) + blocks[node][28:]
+        write(nif, blocks, names, strings, out)
+        print("wrote %s; AddOnNode121 moved from %r to %r" % (out, tuple(round(x, 2) for x in old), tuple(round(old[k] + move[k], 2) for k in range(3))))
+        return
     helper = next(i for i, n in enumerate(names) if n == "NiNode" and strings[struct.unpack_from("<i", blocks[i])[0]] == "Helper")
     if struct.unpack_from("<I", blocks[node], len(blocks[node]) - 5)[0] != 121 or len(blocks[node]) != 81:
         raise SystemExit("FAIL: the lamp's value node is not laid out as expected")
