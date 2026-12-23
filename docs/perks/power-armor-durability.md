@@ -1,6 +1,6 @@
 # Power armor durability: ways to slow it (Gemini, unvalidated)
 
-> **Unverified, Gemini-generated.** Pasted 2026-11-26 from the owner's phone as a starting idea, not a source of truth. Gemini brainstorming has proven full of hallucinations (see [`concept-spec.md`](../concept-spec.md)): treat every setting name, keyword, record field and engine effect below as unconfirmed until read in xEdit or the script sources, or tested in game.
+> **Unverified, Gemini-generated.** Pasted 2026-11-26 from the owner's phone as a starting idea, not a source of truth. Gemini brainstorming has proven full of hallucinations (see Alexandria `historical/pax/concept-spec.md`): treat every setting name, keyword, record field and engine effect below as unconfirmed until read in xEdit or the script sources, or tested in game.
 
 Question put to Gemini: if I wanted to slow power armor durability loss, would that be a script?
 

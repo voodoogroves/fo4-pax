@@ -2,16 +2,16 @@
 
 Rule (owner, 2026-12-05): **touch only what we need.** Every change to something that is not ours is listed here with why, so a player can read their mod list against it. Update this note whenever the list changes.
 
-Counts read from the built `PAX.esp` on 2026-12-13 (Scrappy Raider, Super T45, Cherry Bomb and Pack Pouncer). Nothing here was tested against other mods.
+Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapper torso). Nothing here was tested against other mods.
 
 ## The plugin
 - A light plugin (ESL flagged) with **two masters, Fallout4.esm and DLCNukaWorld.esm** (since 2026-12-13: Pack Pouncer's recipes use up Pack items from Nuka-World). No Creation Club master. All DLC is required for PAX 1.0 (decisions, 2026-12-11).
 - **It overrides no vanilla record.** The only non-new record is the file header. So no other mod can win a record conflict against PAX, and PAX wins none against them.
-- New records only (own ID range `0x020008xx` to `0x020009xx`, the high byte 02 because Nuka-World is the second master): 1 keyword (the "PAX" recipe tab), 8 magic effects, 1 global, 12 enchantments, 2 spells, 3 perks, 24 armor pieces (with 1 armor addon), 26 object mods, 27 recipes, 1 weapon with its aim model (the torso's volley), 16 naming rules.
+- New records only (own ID range `0x020008xx` to `0x020009xx`, the high byte 02 because Nuka-World is the second master): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 
 ## Files
-- All under our own folders: `Meshes\PAX\Armor` (32 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`SuperDisguise`, `SuperPiece`, `TorsoVolley`). No vanilla path is replaced.
+- All under our own folders: `Meshes\PAX` (60 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`SuperDisguise`, `SuperPiece`, `TorsoVolley`, `SentryTaunt`, `BerserkerRoar`, `WhispererPulse`, `WhispererReach`, `WhispererRoar`). No vanilla path is replaced.
 - The build needs Nuka-World and the handmade shotgun Creation Club content (README). Whether the shipped files need them to run is not checked, except: the Super T45 helmet's cowl uses Far Harbor's textures (handoff, 2026-12-01).
 
 ## Where PAX reaches into the vanilla game
@@ -22,6 +22,9 @@ Counts read from the built `PAX.esp` on 2026-12-13 (Scrappy Raider, Super T45, C
 | Armor slots | Our pieces copy the vanilla pieces' slots (paint, lining), so other mods' options for those slots can show on them | Mods that add slot options (More Power Armour Mods, PAMAP); expected, untested |
 | Body slots | Power armor pieces on 30 to 39, 41 to 50, 52 and 60 | Mods using the same slots on power armor |
 | Super mutant disguise | With all six Super T45 pieces worn, a script adds the player to the vanilla `SuperMutantFaction` while out of combat and removes them after a hit | Mods that read or change that faction or mutant relations |
+| Pacify chance | The Whisperer's right arm raises the vanilla global `holdupPacifyChanceGlobal` by 10 while worn and puts the old value back | Pacify Overhaul ignores that global, so the arm does nothing beside it; Perfect Pacify works with it (both read, not tested) |
+| Enemy targeting | Bulwark's block and Berserker's melee kill make enemies already in combat attack the wearer | Mods that change combat AI |
+| Frenzy and fear | The Whisperer's pulse uses Nuka-World's frenzy grenade explosion; its roar uses a copy with the yao guai's fear effect | Mods that change those effects |
 | Hidden perks | Constant enchantments add hidden perks to the wearer for the shield and the on-hit effects | Mods that list or count perks |
 
 ## Planned, not yet built

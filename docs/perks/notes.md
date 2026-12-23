@@ -299,3 +299,17 @@ Sold on the master holotape's Advanced Training menu (`../lore/notes.md`); each 
 
 ## Suit Intrusion cost (owner, 2026-11-27; replaces the SPECIAL point above)
 - The helmet slot is cost enough: **no SPECIAL point**. The perk prerequisites and parts listed above were not changed.
+
+## Vanilla power armor misc mods (`Fallout4.esm`, read from the plugin)
+| Slot | Mods (keyword suffix after `dn_HasMisc_`) |
+|---|---|
+| Helmet | Targeting HUD (`DetectLife`), Internal Database (`Int`), VATS Matrix Overlay (`VATSChance`), Sensor Array (`Sensor`), Recon Sensors (`Recon`), Rad Scrubbers (`RadScrubbers`) |
+| Torso | Motion-Assist Servos (`Str`), Stealth Boy (`StealthBoy`), Medic Pump (`MedicPump`), Core Assembly (`BatRegen`), Reactive Plates (`Reactive`), Tesla Coils (`Tesla`), Jet Pack (`JetPack`), Blood Cleanser (`Cleanser`), Emergency Protocols (`Emergency`), Kinetic Dynamo (`Kinetic`), Welded Rebar (`DMGShield`) |
+| Arms | Hydraulic Bracers (`Unarmed`), Optimized Bracers (`Optimized`), Tesla Bracers (`ShockDmg`), Rusty Knuckles (`Bleed`) |
+| Legs | Calibrated Shocks (`Carry`), Explosive Vent (`ExplVent`), Overdrive Servos (`SprintBoost`), Optimized Servos (`OptimizedServos`), Kinetic Servos (`APRegen`) |
+
+- All attach at `ap_PowerArmor_Misc`: one per piece.
+- Raider has no Stealth Boy, Jet Pack, Tesla Bracers, VATS Matrix Overlay or Recon Sensors. Welded Rebar is Raider only.
+- Whether `WornHasKeyword` sees these on a worn suit is untested.
+- Rad Scrubbers already exists; the draft's "Closed-Loop Rad Scrubbers" overlaps it.
+- T-60 torso mod recipes checked use perk conditions only.

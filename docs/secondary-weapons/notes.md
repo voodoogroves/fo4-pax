@@ -13,7 +13,7 @@ Later sections replace earlier ones where they say so. Shared goal and rules: [`
 
 ## Grenade / secondary launcher in the jetpack slot (owner, 2026-11-27)
 - The launcher should take the jetpack's slot. The two would likely conflict on models anyway.
-- Note: [`concept-spec.md`](../concept-spec.md) lists Jet Pack among the torso mods, so the launcher would probably also exclude the other mods in that slot *(inferred, unverified)*.
+- Note: Alexandria `historical/pax/concept-spec.md` lists Jet Pack among the torso mods, so the launcher would probably also exclude the other mods in that slot *(inferred, unverified)*.
 - Related: "Shoulder weapons (hotkey)" above.
 
 ## Launchers on X-01 and firing them (2026-11-27)

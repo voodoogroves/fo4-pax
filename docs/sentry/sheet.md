@@ -1,0 +1,32 @@
+# Bulwark: build sheet
+
+**Job:** stand in front. Block, and every enemy in the fight turns on you instead of your friends.
+**Frame:** T-60. **State:** built, played, locked. **Look:** sentry bot armor, hazard orange plates, a manhole cover for a shield. Fixed.
+
+| Piece | Effect | Tether |
+|---|---|---|
+| Torso | Medic Pump, Dense | Root |
+| Left arm | Block taunt: pulls enemies already fighting within 14 m (30 s cooldown). **Nothing else** | **Tethered** |
+| | Braced | **Tethered** |
+| Right arm | Optimized Bracers | Free |
+| Legs | Pneumatic | **Tethered** |
+| Helmet | VATS Matrix Overlay | Free |
+| | Padded | **Tethered** |
+
+**Numbers:** Lining F, health +50%. The defense is the armor itself; the taunt gives no resistance.
+
+## Gaps: the code does not match this yet
+1. **Drop the resist buff.** `papyrus/PAX/SentryTaunt.psc` still casts +50 DR / +50 ER for 15 s. Remove the cast and leave the spell id `0x020009B1` unused.
+2. Tether the taunt, Braced, Pneumatic and Padded.
+3. Say in the left arm's text what the taunt does.
+
+## Play checklist
+- [ ] The taunt in a real fight, and how long enemies stay on you
+- [ ] The helmet cap's rust-orange slivers are gone
+- [ ] "Done means" list in the production spec
+
+## Open
+- If the taunt needs a reward: 10% less damage taken for a while, not resistance. Unproven.
+- "Bulwark T60" here, "Berserker T-60" there: pick one style.
+
+Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).
