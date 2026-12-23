@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-23: Bulwark tethered to its torso
+
+The +50 / +50 on the block taunt is gone (spell `0x020009B1` retired). The torso carries a marker keyword; the taunt's script checks for it at each block, and Braced, both Pneumatic legs and Padded moved from the lining mods to worn enchantments with a `WornHasKeyword` condition. Played by the owner the same day: the taunt pulls with the torso on and pulls nobody with it off, and all three effects follow the torso. Not reported: whether resistance stays flat on a block. PR #80.
+
 ## 2026-12-23: a text file for every set
 
 Scrappy, Super T-45, Cherry Bomb and Sapper had their words in the code; now all nine sets have a `text.md` with an `abilities` line per piece, read by `build/settext.py`. The plugin before and after was compared: the same, except five hidden Super T-45 effect names that had used the wrong word. Built and installed 2026-12-23; not looked at in game.

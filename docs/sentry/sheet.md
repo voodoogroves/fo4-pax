@@ -15,9 +15,9 @@
 
 **Numbers:** Lining F, health +50%. The defense is the armor itself; the taunt gives no resistance.
 
-## Gaps: the code does not match this yet
-1. **Drop the resist buff.** `papyrus/PAX/SentryTaunt.psc` still casts +50 DR / +50 ER for 15 s. Remove the cast and leave the spell id `0x020009B1` unused.
-2. Tether the taunt, Braced, Pneumatic and Padded.
+## Gaps
+1. Drop the resist buff. **Built 2026-12-23**; resistance staying flat on a block was not reported. The spell is gone and its id `0x020009B1` is retired.
+2. ~~Tether the taunt, Braced, Pneumatic and Padded.~~ **Done, played 2026-12-23.**
 3. In [`text.md`](text.md): say what the taunt does on the left arm, and add "Needs the Bulwark torso." to the tethered pieces once the tether works. The owner's words.
 
 ## Play checklist

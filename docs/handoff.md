@@ -12,7 +12,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 
 | # | Set | Frame | State | Work left | Sheet |
 |---|---|---|---|---|---|
-| 1 | [Bulwark](sentry/handoff.md) | T-60 | Built, played | **Drop the resist buff**, tether | [sheet](sentry/sheet.md) |
+| 1 | [Bulwark](sentry/handoff.md) | T-60 | Built, tethered, played | Words, play checklist | [sheet](sentry/sheet.md) |
 | 2 | [Berserker](berserker/handoff.md) | T-60 | Built, played | **Drop the +100 DR, test messages off**, tether | [sheet](berserker/sheet.md) |
 | 3 | [Super T-45](super/handoff.md) | T-45 | Built, played in its old form | Lock, Lining C, moved effects, tether | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher, tether | [sheet](cherrybomb/sheet.md) |
@@ -29,7 +29,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 ## Next
 
 1. The cold read.
-2. **Bulwark**, start to finish. It is also where the torso tether is built first. Super T-45 already proves that a suit can check what else is worn; Bulwark settles the exact method, and the other sets copy it.
+2. **Bulwark**: its words, then the play checklist. The torso tether is proven there; the other sets copy it ([`production-spec.md`](production-spec.md), "How to build it").
 3. The next set in the table.
 
 ## Also in 1.0
