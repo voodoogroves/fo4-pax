@@ -10,7 +10,7 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint.
 Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, the light metal armor mod its lining borrows,
 and (left arm) steel and a Blood Pack (`EXTRAS`).
-Ids `0x02000990` to `0x020009B2`, never reused.
+Ids `0x02000990` to `0x020009B2` and the torso's marker `0x02000A60`, never reused (`0x020009B1`, the dropped resistance spell, is retired).
 """
 import struct
 from pathlib import Path
@@ -73,17 +73,17 @@ EXTRAS = {"PAXSentryArmLeft": ((STEEL, 10), (BLOOD_PACK, 1))}
 # Extra plating is HP only (owner 2026-12-18): +50% of base + Lining F health, nothing on DR or ER. Torso 440+300, limbs 110+75.
 EXTRA_HP = {"PAXSentryTorso": 370, "PAXSentryArmLeft": 93, "PAXSentryArmRight": 93, "PAXSentryLegLeft": 93, "PAXSentryLegRight": 93, "PAXSentryHelm": 93}
 MADE = set()
-# The left arm's block taunt (owner, 2026-12-19): blocking in the suit pulls every hostile within 14 m (980 units) onto the wearer and raises
-# damage and energy resistance for BULWARK_SECONDS. Script papyrus/PAX/SentryTaunt.psc runs from our copy of the Medic Pump effect in a worn
-# enchantment on the left arm; the boost is our own spell (fire and forget) holding vanilla's timed Fortify effects.
-TAUNT_EFFECT, TAUNT_ENCH, BULWARK = 0x020009AF, 0x020009B0, 0x020009B1
-BULWARK_DR, BULWARK_ER, BULWARK_SECONDS = 50.0, 50.0, 15      # owner, 2026-12-20: 50 and 50 (was 100 and 100); tune in game, the Hydraulic Hands baseline is 50 each
-FORTIFY_DR, FORTIFY_ER = 0x00036940, 0x0022699F                 # FortifyDamageResist, FortifyResistEnergyFood: timed value effects
+# The left arm's block taunt (owner, 2026-12-19): blocking in the suit pulls every hostile already fighting within 14 m (980 units) onto the
+# wearer. Script papyrus/PAX/SentryTaunt.psc runs from our copy of the Medic Pump effect in a worn enchantment on the left arm. It gives no
+# resistance (owner, 2026-12-23): the spell that did, 0x020009B1, is gone and its id retired.
+TAUNT_EFFECT, TAUNT_ENCH = 0x020009AF, 0x020009B0
+TORSO_MARKER = 0x02000A60        # PAXSentryTorsoWorn, on the torso only: the tether. The taunt script looks for it at each block
+FORTIFY_DR, FORTIFY_ER = 0x00036940, 0x0022699F                 # FortifyDamageResist, FortifyResistEnergyFood: timed value effects (build/berserker.py uses them)
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716              # PA_MedicPumpEffect, EnchPA_MedicPump: a constant effect that can carry a script
 
 
 def taunt():
-    """The arm's records: the script effect, its worn enchantment, and the Bulwark spell."""
+    """The arm's records: the script effect and its worn enchantment."""
     medic = dict(vanilla("MGEF", MEDIC_EFFECT))
     ench = dict(vanilla("ENCH", MEDIC_ENCH))
     effect = record("MGEF", TAUNT_EFFECT, b"".join([
@@ -92,12 +92,12 @@ def taunt():
     worn = record("ENCH", TAUNT_ENCH, b"".join([
         text("EDID", "PAXSentryTauntEnch"), sub("OBND", bytes(12)), text("FULL", "Bulwark"),
         sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", TAUNT_EFFECT), sub("EFIT", ench["EFIT"])]))
-    spell = record("SPEL", BULWARK, b"".join([
-        text("EDID", "PAXSentryBulwark"), sub("OBND", bytes(12)), text("FULL", "Bulwark"),
-        sub("SPIT", dict(vanilla("SPEL", 0x001FE6AE))["SPIT"]),
-        u32("EFID", FORTIFY_DR), sub("EFIT", struct.pack("<fII", BULWARK_DR, 0, BULWARK_SECONDS)),
-        u32("EFID", FORTIFY_ER), sub("EFIT", struct.pack("<fII", BULWARK_ER, 0, BULWARK_SECONDS))]))
-    return effect, worn, spell
+    return effect, worn
+
+
+def torso_marker():
+    """The keyword that says the Bulwark torso is worn: laid out as vanilla's plain keywords."""
+    return record("KYWD", TORSO_MARKER, text("EDID", "PAXSentryTorsoWorn") + u32("CNAM", 0x00FFFFFF) + u32("TNAM", 0))
 
 
 def keyword(edid):
@@ -185,11 +185,13 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
             body.append(u32("INRD", INNR_ID))
         elif tag == "KWDA":                               # no mod-association keywords but T-60 and Material: nothing to swap but paint
             keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in MOD_KEYWORDS]
-            body.append(sub(tag, struct.pack("<%dI" % len(keys), *keys)))
+            if edid == "PAXSentryTorso":
+                keys.append(TORSO_MARKER)
+            body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]      # the count has to match the shortened list
         elif tag == "DATA":                               # value, weight, health: the plating adds health
             value, weight, health = struct.unpack("<ifI", data[:12])
             body.append(sub(tag, struct.pack("<ifI", value, weight, health + EXTRA_HP[edid]) + data[12:]))
-        elif tag not in ("OBTS", "OBTF", "FULL"):
+        elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
             body.append(sub(tag, data))
     if edid == "PAXSentryArmLeft":
         body.append(u32("EITM", TAUNT_ENCH))              # the block taunt (papyrus/PAX/SentryTaunt.psc)
@@ -210,7 +212,7 @@ def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     MADE.clear()
     made = [piece(*p) for p in PIECES]
-    t_effect, t_ench, t_spell = taunt()
-    return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]),
-            ("MGEF", [t_effect]), ("ENCH", [t_ench]), ("SPEL", [t_spell]), ("COBJ", [m[2] for m in made]),
+    t_effect, t_ench = taunt()
+    return [("KYWD", [torso_marker()]), ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]),
+            ("MGEF", [t_effect]), ("ENCH", [t_ench]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [o for m in made for o in m[0]])]

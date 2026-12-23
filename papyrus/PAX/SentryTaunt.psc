@@ -1,6 +1,8 @@
 Scriptname PAX:SentryTaunt extends ActiveMagicEffect
 {The Sentry's left arm (the shield arm): when the wearer blocks in power armor, every hostile actor already in combat within Radius is told to
-attack the wearer (StartCombat with the preferred-target flag), and a short Bulwark (a damage and energy resistance boost, our spell) goes on the wearer.
+attack the wearer (StartCombat with the preferred-target flag). It gives no resistance.
+Tethered: it works only while the Bulwark torso is worn (its marker keyword, PAXSentryTorsoWorn), checked at each block. Without the torso nothing
+happens and the cooldown does not start.
 Runs while the arm is worn: the arm's worn enchantment holds an effect that is a copy of the Medic Pump effect carrying this script.
 Block detection and cooldown are as PAX:WhispererPulse.}
 
@@ -10,7 +12,7 @@ float Property Radius = 980.0 AutoReadOnly     ; game units: 14 meters at about 
 int Property LookTimer = 1 AutoReadOnly
 
 Actor wearer
-Spell bulwark
+Keyword torsoMarker
 bool active
 bool wasBlocking
 float lastTaunt
@@ -20,10 +22,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	wearer = akTarget
-	bulwark = Game.GetFormFromFile(0x000009B1, "PAX.esp") as Spell      ; PAXSentryBulwark
-	If !bulwark
-		Debug.Notification("PAX taunt: the Bulwark spell is missing")
-	EndIf
+	torsoMarker = Game.GetFormFromFile(0x00000A60, "PAX.esp") as Keyword      ; PAXSentryTorsoWorn
 	active = true
 	lastTaunt = -100.0
 	StartTimer(Look, LookTimer)
@@ -56,7 +55,7 @@ EndFunction
 Event OnTimer(int aiTimerID)
 	If aiTimerID == LookTimer && active
 		bool blocking = wearer.GetAnimationVariableBool("IsBlocking")
-		If blocking && !wasBlocking && wearer.IsInPowerArmor()
+		If blocking && !wasBlocking && wearer.IsInPowerArmor() && torsoMarker && wearer.WornHasKeyword(torsoMarker)
 			float now = Utility.GetCurrentRealTime()
 			If now - lastTaunt >= Cooldown
 				lastTaunt = now
@@ -65,9 +64,6 @@ Event OnTimer(int aiTimerID)
 				Taunt(0x0002CB73)      ; ActorTypeRobot
 				Taunt(0x0006D7B6)      ; ActorTypeSuperMutant
 				Taunt(0x000EAFB7)      ; ActorTypeGhoul
-				If bulwark
-					bulwark.Cast(wearer, wearer)
-				EndIf
 			EndIf
 		EndIf
 		wasBlocking = blocking
