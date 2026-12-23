@@ -340,7 +340,7 @@ def leg_fittings(lv):
             u, w, t = dot(r, a), dot(r, b), dot(r, c)
             if depth != 1.0:
                 ln = wmax - wmin
-                w = wmin + (w - wmin) * (depth * ln - tb) / (ln - tb) if w <= wmax - tb else w + (depth - 1.0) * ln
+                w = w if w <= wmin + 3.4 else wmin + 3.4 + (w - wmin - 3.4) * depth     # the bar (3.4 across, round) keeps its size; only what lies beyond it lengthens
             w -= wmin                                     # the arm tips (smallest w) land on the calf
             new.append(tuple(A[j] + k * (u * a2[j] + w * n2[j] + t * c2[j]) + 0.5 * n2[j] for j in range(3)))
         # balance: measure how far each arm tip sits outside the calf's skin, then tilt the pipe in or out along
