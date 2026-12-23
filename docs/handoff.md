@@ -6,6 +6,8 @@ Updated: 2026-12-23 (Pharos beacon built and played as a test).
 
 ## Start here
 
+**Do first (2026-12-23):** [`split-handoffs.md`](split-handoffs.md), then [`sapper/pipe-fix.md`](sapper/pipe-fix.md) in a fresh session.
+
 1. Context prep: `python3 ~/Repos/Rhodes/scripts/memory/memindex.py ~/Repos/fo4-pax`, read the "Read now" docs.
 2. This file, then the area notes for the task (table below).
 3. **Before reading code, read [`build/MAP.md`](../build/MAP.md)**: which script makes what, where the records are, the next free id.
@@ -21,6 +23,14 @@ Updated: 2026-12-23 (Pharos beacon built and played as a test).
 - **Pharos (T-51 lighthouse and diver support suit): the beacon is built and played as a test, no real armor yet; branch `feature/pharos-seed`, PR #60 open, not merged.** Test mod **"PAX Wide Lamp Test"** (tick only this; `build/test/widelamp.sh`; overrides the vanilla T-51 helmet, headlamp, chest, and every headlamp light): a wide amber area light from the helmet lamp, moved up to a Fog Condenser pole with a lighthouse lantern-room housing and a flame, all skinned to the helmet's HEAD bone behind the head; the torso has the sentry tubes. **Played 2026-12-23: no crash, pole and housing behind the head.** Not yet reported: whether the light stays in the housing as the head turns, the lamp-off glow, first person. Findings and crashes to avoid (no unskinned shapes in the headlamp model; alpha string index): `roadmap.md`, "Pharos", "The beacon". Other decided looks: red and green T-60 lamps on the shoulders, diver helmet (about 1.35x) with a bronze lamp, diver tank low on the back, Pip-Boy forearm gauges, right forearm in the Broadsider frame, a U-handle pipe on each outside calf, bronze and verdigris by recolour. Lamp toggle cannot be read, so the suit is always the beacon. **Next:** check the unreported items; colour (bronze, verdigris); flicker; the real Pharos helmet and torso as their own pieces; then the rope or boot idea, U roundness, grenade stagger. Scripts: `models/mockup_pharos.py`, `writepharos.py`, `writebeacon.py`.
 - **Nuka-World sentry (third T-60 sentry): PAUSED 2026-12-21, mockups only, nothing built.** Owner is thinking and it may not work on the T-60 (the bot's head sits well forward of its shoulders; the frame has no such head). Best look so far: bare T-60 frame, Nuka head and front armor at 1.2x, yoke at 1.0x. Findings, sources and the resume list: `roadmap.md`, "T-60 sentry suits". Scratch is in git-ignored `work/nukasentry/`.
 - **Planned, nothing built:** the Super T45 disguise voice lines (`docs/sets/notes.md`, "Disguise voice lines": the two line ids, the open playback and filter questions, the done-when list).
+
+## Balance pass (owner, 2026-12-22): planned, nothing built (all in `roadmap.md`)
+
+Where: [`roadmap.md`](roadmap.md), "Balance pass: the tether rule" (rule, how it is built, audit table, settled items) and each set's "Balance pass" bullet. The rule is logged in `decisions.md`. **Where this section and the Bulwark / Berserker lines above disagree, this section wins** (the dropped buffs below; those lines are not yet edited).
+- **Tether rule:** a set's torso is its root; everything that is not a native vanilla power armor mod on its own frame and slot works only while that torso is worn (conditioned worn-enchantment effects). **Untried: a condition on our own worn effects. First job: probe one piece.** Then a build check that fails on an untethered moved effect.
+- **Per set:** Super T45 lock all six, Lining C, Braced left arm, shield perk and +1 STR on the torso (limb and helmet STR tethered), disguise on the helmet (counter on all six), back off the blocking after measuring Braced. Bulwark: taunt stays on the left arm, **resist buff dropped**. Berserker: **+100 DR dropped**, +10% melee kept. Both T-60 sets stay Lining F; Whisperer unchanged (C); Scrappy and Whisperer only get the rule; Pouncer: second arm mods tethered, may need a boost (D). Cherry Bomb: servos tethered, **Nuka cherry launcher** on the torso (one cherry per block, both tubes forward, 12.5 HP and 5 AP, replaces the Kinetic Dynamo; first probe: can the player fire the cluster shell `010213A7`, and friendly fire).
+- **Text:** externalize all of it (`docs/<set>/text.md`, the build reads it); Super T45 has none yet.
+- **Branches and PRs:** these notes were merged by docs-only PRs. Pharos work is on `feature/pharos-seed` (PR #60), and it also edits this file and the log: **merge order is whoever is second rebases; this section sits apart from its edits on purpose.**
 
 ## 1.0 scope (owner, 2026-12-09, logged 2026-12-11)
 
@@ -49,6 +59,7 @@ Still to build from the older list (unchanged): the master PAX holotape, the tra
 | Dark Whisperer (test build, visuals done) | [`whisperer/notes.md`](whisperer/notes.md) |
 | Berserker (T-60, Wasteland plates) | [`berserker/notes.md`](berserker/notes.md) |
 | Sentry (T-60 in sentry bot armor) | [`sentry/notes.md`](sentry/notes.md) |
+| **Sapper legs: fix the stretched U pipe** | [`sapper/pipe-fix.md`](sapper/pipe-fix.md) |
 | Sets (built and later) | [`sets/notes.md`](sets/notes.md) |
 | Lore, holotapes, discovery, training hat | [`lore/notes.md`](lore/notes.md) |
 | Perks and training | [`perks/notes.md`](perks/notes.md), [`perks/power-armor-durability.md`](perks/power-armor-durability.md) |
