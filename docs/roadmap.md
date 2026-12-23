@@ -30,6 +30,34 @@ Start a session by naming one part. Details are in the sections below and the ar
 4. A glow map giving cracks on a suit. Blocks the Bone / Horror look. (Cherry Bomb's lights glow but cast no light; cracks are untried.)
 5. Vines skinned to a suit: check one vine model for skinning. Blocks the vines.
 
+## Balance pass: the tether rule (owner, 2026-12-22; planning only, nothing built; logged in `decisions.md`)
+
+**Rule.** Every set's torso is its root. An effect is **native** if it is a vanilla power armor mod on a frame and slot it can already go on. Native effects run free, so mixing them across sets is allowed and fun. Everything else is **tethered**: it works only while its own set's torso is worn. That covers a mod cloned or moved onto another slot, a non-power-armor effect on armor (Shadowed, Muffled, Sleek, Braced, Dense, Padded, Pneumatic, Emergency Protocols off its torso), a mod from another frame, and every custom effect (scripts, perks, our own enchantments), on a limb or the helmet. What the torso itself hosts is never tethered. Optional on top: the very best effect of a set (the Super T45 disguise) can also need all six pieces.
+
+**Why (owner's reasoning).** Moving and stacking abilities is part of the fun, and weird combinations are welcome. What we avoid is the Frankenstein build: crafting every set and wearing the best leg, the best right arm, the best left arm, the best helmet of each, so that no set's identity means anything. Tying non-native effects to the set's torso means a borrowed or custom effect is useful in its own set and dead weight in another, with no per-piece rules to remember. Signature effects sit on the torso and helmet for the same reason, and the helmet's depends on its torso, so a "torso A plus helmet B" pair gets only A's signature.
+
+**How it is built (to prove, not yet tried).**
+- Each set's torso gets a marker keyword. A tethered effect carries one condition: `WornHasKeyword` for that marker (the condition is verified in game on perk entries, `fo4-perks-and-damage`; on enchantment effects the notes say it works, `fo4-armor-and-clothing`; we have not used it on a worn effect of ours).
+- A mod's own properties cannot carry a condition, so a tethered effect has to be an effect on a worn enchantment, not a property of a mod in a slot. Pouncer's hidden bundle (`locked_enchantment` in `build/bearowl.py`) is the pattern. Risk: copied effects read 0 in game before (Cherry Bomb round 1, the Whisperer's shared effects, 2026-12-17), so probe one piece first.
+- The build finds "moved" by comparing a mod's target keywords (`MNAM`) with the piece it sits on. Sensor: the build prints every moved or custom effect with its condition and fails when one has none.
+- A dead effect should say why: add "Needs the <set> torso." to the descriptions.
+- Saves keep old effects on pieces already crafted; test on a clean save.
+
+**Per-set audit (from the build scripts, 2026-12-22; "check" means I did not confirm which frame a vanilla mod belongs to).**
+
+| Set | Tethered under the rule | Free |
+|---|---|---|
+| Super T45 | left arm Braced; +1 STR on the five non-torso pieces (decide: tether or exception); disguise on the helmet (also needs all six) | torso shield perk (root) |
+| Scrappy | Brick Ram (armor ignore on punches); helmet Optimized Bracers | torso volley (root); Hydraulic and Rusty Knuckles on Raider arms, Calibrated Shocks on Raider legs, headlamp (native; check) |
+| Cherry Bomb | arm Kinetic Servos and helmet Optimized Servos (non-standard slots; tethered even as standard mods); an OMOD rework | Overdrive Servos on legs; the new torso launcher (root); Kinetic Dynamo if kept |
+| Pack Pouncer (owner 2026-12-22, option B) | the second arm mods in the hidden bundle (Rusty Knuckles right, Optimized Bracers left) | Hydraulic Bracers, Kinetic Dynamo, jetpack, Explosive Vent, Detect Life (all native X-01) |
+| Dark Whisperer (unchanged, owner 2026-12-22) | Shadowed and Muffled on the five non-torso pieces; Sleek on the legs; pulse (left arm); pacify (right arm); roar (helmet) | Emergency Protocols, slow time, aura (torso, root) |
+| Bulwark | Braced (left arm), Pneumatic (legs), Padded (helmet); taunt (helmet) | Medic Pump, Dense (torso); Optimized Bracers on the T-60 arm (native) |
+| Berserker | Dense and Padded (legs); war cry (helmet) | Welded Rebar (torso); Optimized Servos on T-60 arms (native); red lamp |
+| Sapper, Pharos, Nuka sentry | not built: design every limb and helmet effect under the rule from the start | |
+
+Open: lining tiers on shared frames still let a player pick the best lining (X-01: Pouncer D against Whisperer C; T-60: Bulwark and Berserker are both F). A vanilla lining cannot be tethered; either match the tier per frame or leave it.
+
 ## A. Frames and frame-specific ideas
 
 A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines come from the notes and are not audited.
@@ -45,6 +73,14 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - Planned, nothing built: disguise voice lines.
 - Left out: wolf hood, bear arm.
 - Needs: Far Harbor textures (cowl); Scorched Sierra CC only if its arm is used.
+- **Balance pass plan (owner, 2026-12-22, planning only, nothing built; not yet logged).** Rule for the pass: the strong unique effects move to the torso or helmet; "mod" in the owner's shorthand means a special ability, a vanilla mod or a custom enchantment. Super T45 plan:
+  - **Lock all six pieces** the Cherry Bomb way (strip every `ma_` keyword but T-45 and Material, no slots), **Lining C** fixed (+40 DR / ER a piece; full set about 740 / 550, from 500 / 310 at Lining A). Strength stays the one effect on the arms, legs and helmet (+1 each; owner is happy with that). Lost by locking: the Motion-Assist Servos option (+2 STR).
+  - **Left arm:** Braced lining (own copy "Lining C, Braced", the Bulwark pattern in `build/sentry.py` `LINING_PLUS`) in place of the shield perk. **Torso:** gets the shield perk (while blocking: explosions x0.5, all damage x0.8) plus +1 STR. **Helmet:** the disguise (see below) plus +1 STR.
+  - **Braced, read from the game files (2026-12-22):** vanilla `mod_armor_Universal_Lining_LimbArm_BetterBlocking` `0x1833A0` (the metal version is `0x194093`): enchantment `enchArmorBlockMod` with one effect, `ArmorBlockModEffect` `0x18330F`, magnitude 25; an actor value `0x18330E` set to 15; two float properties (0.25 and 0.2, same as the Lining F pair slot). Not measured in game: what 25 means in percent of blocked damage. Bulwark's left arm already uses it (Lining F plus these entries).
+  - **Stacking risk:** the shield perk alone took a grenade to 0 while blocking (2026-12-01 test), so Braced on the arm plus the perk on the torso may be too much. Plan: measure Braced on the Bulwark arm first (block a known hit with and without), then trim the perk (all-damage x0.8, explosions x0.5) if needed.
+  - **Disguise, how it works now (read 2026-12-22):** `PAX:SuperPiece` runs from an effect on every piece's enchantment and counts worn pieces in the global `0x8EE`; at six it adds the ability (`PAX:SuperDisguise`, spell `0x8EC`) and below six removes it. So the ability is already a full-set bonus, not tied to a piece. Helmet options were A (leave), B (helmet alone grants it), C; **owner chose C (2026-12-22):** keep the counter on all six but let only the helmet's effect add and remove the ability, so it needs the set and reads as the helmet's. Test values to settle before release: 20 s quiet time, the on-screen "PAX disguise" messages.
+  - **Build work this implies (later):** the Super pieces are made with the older pattern (vanilla default combination, model mod swapped, `super_arm`/`SUPER_PIECES` in `build_plugin.py`); the lock needs the Cherry Bomb `piece()` pattern or an equivalent. Lining C and Braced costs go in the recipes (two perk checks at most). Names and text move to a new `docs/super/text.md` the build reads. Ids stay (never renumber); pieces already crafted keep old effects until crafted again, so test on a clean save.
+  - **Still open from before:** paint leaves the green alone (stripping the mod keywords may settle it); companion hits on the disguise; save and reload with all six pieces.
 
 ### Railroad Engineer / Sapper (owner, 2026-12-10; on a second T-51 since 2026-12-13, Cherry Bomb has the first)
 - Why: the game gives only the T-51 a Railroad paint (`PA_T51_Material_Railroad`, `Fallout4.esm`). The Railroad is the Commonwealth's hiding network and Paxton is in hiding, so this is the suit he kept ready to run in. The Railway Rifle is the Railroad's own spike gun.
@@ -92,6 +128,8 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
 - The robot and Tesla ideas stay on file for later: Tesla shield (block and reflect shock), arcing Assaultron blades, back Tesla array or lobber, Tessa's Fist swap at the station, Suit Intrusion helmet (Automatron).
 - Needs: base game for the hot rod look.
 
+- **Balance pass plan, Cherry Bomb (owner, 2026-12-22, planning only; see "Balance pass: the tether rule").** The arm and helmet servos **stay and get tethered to the Cherry Bomb torso, even if the mod is a standard one, because it sits in a non-standard slot** (owner: the non-typical things on the arms and helmet are wanted). So they become conditioned worn effects, not mods in a slot (the OMOD rework, with the probe risk in the rule's section). The legs' Overdrive Servos are native and stay free. **Torso: a new on-block launcher using the back tubes** (the root, untethered; the Scrappy torso volley, `papyrus/PAX/TorsoVolley.psc`, is the template: a script on block that fires from points and uses ammo). **Kinetic Dynamo (the AP source) may be removed** and replaced by a different AP replenisher; the owner can be talked into keeping it; to discuss (it is native, so it would be free if kept). Open for the launcher: rocket count (two tubes), ammo cost against a cooldown, the projectile (needs the explosion flag), self and ally damage.
+
 ### Bone / Horror / Glowing (owner, 2026-12-10 as the X-01 theme; back on the X-01 since 2026-12-15; it was "maybe the T-60" on 2026-12-13, when the X-01 went to Pack Pouncer)
 - One suit that folds the Dunwich and Pickman horror idea and the Children of Atom into a **glowing, feral, bone-covered** look: **glowing cracks** (if we can work it out), **vines**, bones.
 - **Name (owner, 2026-12-10): leaning to *Dark Whisperer* or *Wandering Star*; not final.** Earlier candidates dropped for now: *Starry Wisdom*, *The Whateley*, *Pickman's Model*.
@@ -103,6 +141,7 @@ A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines co
   - Far Harbor Children of Atom skull bowls (`dlc03/setdressing/childrenofatom/`, three variants).
 - **Vine sources:** `BlastedForestVines...` (base game; Nuka-World adds more clusters, corners and hanging vines), `Briar_Vines` (Nuka-World), roots and brambles (base game and Far Harbor). Not opened; whether they can be skinned to a suit is unknown.
 - **Glowing cracks:** the Assaultron suit proved emissive glow in game (Alexandria `fo4-palette-and-glow`): a surface glow set in the material, with a glow map to limit it to chosen parts (the cracks). A glow does not light its surroundings. A separate effect-shape halo is the fallback. Not tried on this suit.
+- **Balance pass decision (owner, 2026-12-22, planning only): the Dark Whisperer stays exactly as built; the only change is the tether rule** (see "Balance pass: the tether rule"). Nothing moves: the pulse stays on the left arm, Emergency Protocols and slow time stay on the torso, the roar on the helmet, pacify on the right arm, Sleek on the legs. Why: the rule already stops anyone wearing a Whisperer arm, helmet or leg on another set, and the set's one-job-per-piece spread keeps the torso from piling up. To do when built: a marker keyword on the torso, a condition on the quiet set (arms, helmet, legs), Sleek, the pulse, the roar and pacify; "Needs the Dark Whisperer torso." added to those descriptions in `docs/whisperer/text.md`. Still open, none urgent: tune the pulse (vanilla grenade radius about 200 units, 30 s) against the roar (600 units, 20 s); the torso's +60 health quirk (Lining C); whether Lining C is the right tier.
 - **Brainstorm 2026-12-13 (owner, chat; nothing built, nothing checked in the game files yet):**
   - **Role:** an ambusher built on terror and obscured vision, **not** invisibility (not a Stealth Boy or chameleon). Keeps it apart from the Super T45 (social disguise) and the Sapper (quiet, tool-based).
   - **Mist, two layers:** (1) an **always-on mist** around the suit, cosmetic first; whether a looping effect can be attached to a suit is unchecked (Cherry Bomb's lights show attached effects work); (2) a **pulse**, like a Glowing One's radiation burst (the owner's reference, unchecked), fired **on block**, with the mist flaring. The glowing cracks dim while sneaking and flare on block or pulse.
@@ -141,6 +180,11 @@ Two defense-first sets on the T-60, a pair of the same idea from two sentry sour
 - Needs: Nuka-World for the second; the first is base game unless a DLC part is used.
 - First step for either: render the sentry bot parts (and the Nuka-World sentry's) flat-colored, as was done for the Pack study, and pick which pieces fit the T-60's shoulders, chest and legs.
 
+- **Balance pass plan, Bulwark (owner, 2026-12-22, planning only).** Taunt **stays on the left arm** (tether it later, with the rest). **The taunt's resist buff is dropped** (was +50 DR / +50 ER for 15 s; owner: the suit already has great defense and HP, so the taunt is just the 14 m pull). Why it was weak anyway: by the notes' formula (`DamageCoeff` goes with DR to the power -0.365) +50 on 1,580 DR is about 1.1% less damage, and a flat 10% would need about +530 DR; energy resistance may not reduce damage at all (notes call it bugged). A 0.9 incoming-damage multiplier was designed and is the fallback if the taunt needs a reward: a worn enchantment adds a perk (the Super shield's pattern, entry point 36) conditioned on a timed marker effect the taunt script casts; untried part: `HasMagicEffect` on a perk entry for our own effect; the Super test's multipliers read much stronger than their numbers, so measure per hit on the SKK dummy.
+  - **Build work when done:** remove the Bulwark spell cast from `papyrus/PAX/SentryTaunt.psc` (and its spell records, or leave them unused; ids are never reused); update the left arm's description in `docs/sentry/text.md` and the notes ("14 m pull plus 100 DR / ER" in `sentry/notes.md` is stale already).
+  - **Berserker (owner, 2026-12-22):** the melee-kill boost **drops the +100 DR and keeps only the +10% melee damage for 10 s** ("ride or die on melee"). Build work later: `HIDE_DR` to 0 / remove the Fortify Damage Resist effect from `PAXBerserkerHide` in `build/berserker.py`, update the helmet text and `berserker/notes.md`. **Berserker stays at Lining F, same as Bulwark** (owner: both will get a lot of attention); the two T-60 sets differ by their effects, not their numbers.
+  - **Bulwark helmet:** VATS Matrix stays (native, free; not objected to). Tethered later: Braced, taunt, Pneumatic, Padded.
+
 ### Post-1.0 frames
 - Warmonger Assaultron plates (dropped from the first release 12-03).
 - Hellfire, Ultracite, Excavator, Nuka-World T-51 (DLC each).
@@ -159,6 +203,8 @@ Two defense-first sets on the T-60, a pair of the same idea from two sentry sour
 - Claws: our own claw work (`placeclaw.py`, `writeclaw.py`) and the claw perk pattern.
 - Risks: the feather cards on a power armor arm are untested; fur is panels and cowls, not true fur; our own owl face is not needed if the bird mask works.
 - Study meshes and renders: `work/pack-study/` (the build now extracts the three Pack meshes it uses itself), `work/renders/pack-study/` (git-ignored).
+
+- **Balance pass decision, Pack Pouncer (owner, 2026-12-22, planning only).** Every mod on the set is a native X-01 mod on its own slot (checked against each mod's target keywords: Hydraulic Bracers `PA_X01_Arm_Misc_Unarmed`, Rusty Knuckles `PA_X01_Arm_Misc_Bleed`, Optimized Bracers `PA_X01_Arm_Misc_Optimized`, Kinetic Dynamo, jetpack, Explosive Vent, Detect Life), so nothing is custom. **Option B: the second mod on each arm in the hidden bundle (Rusty Knuckles on the right, Optimized Bracers on the left) is tethered to the Pouncer torso**, because it is a free second Misc slot beyond what the frame allows. The slot mods (Hydraulic on both arms), the torso (Kinetic Dynamo and the jetpack), legs and helmet stay free. Build work: move those two out of `HIDDEN` in `build/bearowl.py` into a conditioned enchantment (same worn-effect risk as the rule's section).
 
 ### To settle
 - **Chassis for the two themed sets (owner, 2026-12-13):** Railroad Engineer / Sapper goes on **another T-51** (the Railroad paint is the T-51's own); Bone / Horror / Glowing went to **maybe the T-60** and then back to the **X-01** (owner, 2026-12-15; the X-01 carries Pack Pouncer too). Raider, T-45, T-51 and X-01 each already carry a set, and a second set on a shared chassis is fine (owner, 2026-12-10).
