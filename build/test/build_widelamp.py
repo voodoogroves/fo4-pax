@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build PAXWideLampTest.esp, a throwaway test: widen the power armor helmet lamp. Overrides the T-51 headlamp's light
-(PAT45HeadlampLight 0x0013A141, the one the lamp's addon node points at) and the default power armor headlamp light
-(0x000B48A0, which first person may use) so each is omnidirectional, warm amber, radius 1800, steady. Standard library.
+(PAT45HeadlampLight 0x0013A141, the one the lamp's addon node points at), every other headlamp light, and the default power
+armor headlamp light (0x000B48A0, which first person may use) so each is omnidirectional, warm amber, radius 1800, steady. Standard library.
 
   python3 -I build/test/build_widelamp.py OUT.esp
 
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import esp  # noqa: E402
 from build_plugin import GAME, group, record, sub, text  # noqa: E402
 
-LIGHTS = (0x0013A141, 0x000B48A0)
+EXTRA = (0x000B48A0,)         # the default power armor headlamp light, which first person may use
 RADIUS = 1800
 AMBER = (255, 190, 100)
 OMNI = 0x8000                 # the vanilla lamp's 0x4000 (a spotlight) swapped for this
@@ -23,6 +23,14 @@ OMNI = 0x8000                 # the vanilla lamp's 0x4000 (a spotlight) swapped 
 
 def vanilla(wanted):
     return next(fields for _, formid, fields in esp.records(str(GAME), {"LIGH"}) if formid == wanted)
+
+
+def lights():
+    """Every headlamp light in the game (the lights of all the lamp colours and frames, not just the plain T-51 one: the
+    player's helmet may wear any of them) and EXTRA."""
+    out = {formid for _, formid, fields in esp.records(str(GAME), {"LIGH"})
+           if b"headlamp" in dict(fields).get("EDID", b"").lower()}
+    return sorted(out | set(EXTRA))
 
 
 def wide(formid):
@@ -40,7 +48,7 @@ def wide(formid):
 
 
 def build():
-    records = [wide(f) for f in LIGHTS]
+    records = [wide(f) for f in lights()]
     count = len(records) + 1
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x800)), text("CNAM", "voodoogroves"),
