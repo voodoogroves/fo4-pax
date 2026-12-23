@@ -358,7 +358,7 @@ def leg_fittings(lv):
         return (colour, ({"verts": new, "tris": t2, "weights": [], "bones": []}, t2))
 
     # ends: (z, front-back offset from the calf's middle); the left calf's follows the owner's yellow line
-    colour, (part, tris) = lay(4, "L", -1.0, ((26.0, -1.0), (42.0, 2.0)), BRONZE, depth=2.0)
+    colour, (part, tris) = lay(4, "L", -1.0, ((29.0, -0.5), (42.0, 1.5)), BRONZE, depth=2.6)
     mirrored = ({"verts": [(-v[0], v[1], v[2]) for v in part["verts"]], "tris": [(a, c, b) for a, b, c in tris], "weights": [], "bones": []})
     return [(colour, (part, tris)), (colour, (mirrored, mirrored["tris"]))]      # the right is the left's exact mirror
 
