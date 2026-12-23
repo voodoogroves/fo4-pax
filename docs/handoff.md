@@ -58,6 +58,7 @@ Still to build from the older list (unchanged): the master PAX holotape, the tra
 | Dark Whisperer (test build, visuals done) | [`whisperer/notes.md`](whisperer/notes.md) |
 | Berserker (T-60, Wasteland plates) | [`berserker/notes.md`](berserker/notes.md) |
 | Sentry (T-60 in sentry bot armor) | [`sentry/notes.md`](sentry/notes.md) |
+| **Sapper legs: fix the stretched U pipe (do this first)** | [`sapper/pipe-fix.md`](sapper/pipe-fix.md) |
 | Sets (built and later) | [`sets/notes.md`](sets/notes.md) |
 | Lore, holotapes, discovery, training hat | [`lore/notes.md`](lore/notes.md) |
 | Perks and training | [`perks/notes.md`](perks/notes.md), [`perks/power-armor-durability.md`](perks/power-armor-durability.md) |
