@@ -58,6 +58,16 @@ Start a session by naming one part. Details are in the sections below and the ar
 
 Open: lining tiers on shared frames still let a player pick the best lining (X-01: Pouncer D against Whisperer C; T-60: Bulwark and Berserker are both F). A vanilla lining cannot be tethered; either match the tier per frame or leave it.
 
+### Balance pass: open items settled (owner, 2026-12-22, planning only)
+- **Super T45 +1 STR on the arms, legs and helmet: tethered** to the Super torso (it is a custom effect on a limb). The torso's own +1 STR is free.
+- **Lining tiers on shared frames: differ by role, not matched.** Both T-60 sets are strong combat sets and stay at Lining F. The Dark Whisperer stays at C (fine as a utility set). **The Pack Pouncer may need a boost** (it is on D); to look at when we tune numbers.
+- **Scrappy:** Brick Ram and the helmet Optimized Bracers are tethered to the Scrappy torso. Its numbers: about 1750 HP (torso 500, helmet 250, four limbs 250, all seen in game; health is 4x vanilla, an ablative layer of scrap) but only 620 DR and 250 ER (vanilla Raider). That is the lowest protection of any set, and the owner expects it: it is still raider armor and the weakest set. No change.
+- **Super T45 blocking:** measure Braced first, then back off the shield perk. The set's identity is the +1 STR (a super mutant analog), so the blocking can be weaker.
+- **Disguise test values** (20 s quiet, on-screen messages): settle before release.
+- **Cherry Bomb launcher probe:** needs testing; the shells can hurt the player, so the player will have to be careful (friendly fire stays).
+- **Tether proof and the build check:** agreed (probe a condition on a worn enchantment effect, then the sensor that fails on an untethered moved effect).
+- **Text: externalize all of it.** Every set's names and descriptions live in `docs/<set>/text.md` and the build reads them; Super T45 has none yet, so it needs one. Tethered effects say "Needs the <set> torso."
+
 ## A. Frames and frame-specific ideas
 
 A DLC or CC plugin named under "Needs" becomes a requirement. The Needs lines come from the notes and are not audited.
