@@ -41,17 +41,17 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 
 ### How to build it
 
-**The concept is proven:** Super T-45 checks its whole set in play. Checking only for the torso is built first on Bulwark, which settles the method for the rest. Each torso gets a marker keyword.
+**The concept is proven:** Super T-45 checks its whole set in play. Checking only for the torso is **proven** on Bulwark (played 2026-12-23): each torso gets a marker keyword, on the armor record itself. Copy `build/sentry.py` (`TORSO_MARKER`, `TETHERED`).
 
 | Kind of effect | Method | State |
 |---|---|---|
-| Runs a script (taunt, pulse, roar, war cry) | The script checks for the torso's marker when it is triggered | First built on Bulwark's taunt. `WornHasKeyword` in a script worked in other work (`fo4-modular-armor-mods`) |
+| Runs a script (taunt, pulse, roar, war cry) | The script checks for the torso's marker when it is triggered | **Proven** on Bulwark's taunt: no torso, no pull |
 | Changes something for as long as it is worn (pacify chance) | The script must also notice the torso going on or off, not only its own piece | First built on the Whisperer's right arm |
-| No script (Braced, Dense, Padded, Pneumatic, Strength, servos) | An effect on the piece's worn enchantment with a `WornHasKeyword` condition | First built on Bulwark's right leg. Close precedent: the Whisperer's Sleek has a "while sneaking" condition on our own worn effect, played |
+| No script (Braced, Dense, Padded, Pneumatic, Strength, servos) | An effect on the piece's worn enchantment with a `WornHasKeyword` condition | **Proven** on Bulwark's Braced, Pneumatic and Padded: on, off and on again with the torso |
 | Needs all six pieces | Super T-45's method: each piece counts itself in a global, and a script adds the ability at six | **Proven** in play. Save and reload with all six on is not checked |
 
 - **Fallback** if the condition fails: use Super T-45's method with the torso, a script that adds and removes the effect.
-- A mod's own properties cannot carry a condition. The linings that hold Dense, Braced, Padded or Pneumatic today have to give that part up to the worn enchantment.
+- A mod's own properties cannot carry a condition. The linings that hold Dense, Braced, Padded or Pneumatic today have to give that part up to the worn enchantment, and keep only the name keyword. Braced also writes 15 straight onto the mod besides the 25 in its enchantment; move both, as one effect of 40.
 - An armor piece has one worn enchantment, so all its effects share it.
 - Copied vanilla effects have read 0 in game before. Read the value in game, not only the record.
 
