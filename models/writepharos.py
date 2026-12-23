@@ -30,17 +30,21 @@ FLAME = (1.0, 0.68, 0.22)                                  # the flame's unlit c
 LIT = ("FogCondensorMesh:0", "FogCondensorMesh:1")
 
 
-def pole_shapes(pole, bones, scale, foot, y):
+HOUSING_PARTS = (0, 1, 5)      # lighthouse01.nif: lantern room, roof, inner column (all in "LighthouseGeometry:2 - ...")
+ALPHA = {}                     # shape tag -> (source nif, alpha block): copied with the shader
+
+
+def pole_shapes(pole, bones, scale, foot, y, names=LIT, only=None, tag_as=None):
     """The pole's two lit shapes placed as the mockup places them (scaled about the foot, the foot at (0, y, foot)),
     in the Tank_Armor bone's frame: a list of (tag, vertices, triangles, source nif, shader block)."""
     src = Nif(pole)
     parts = {}
     for n, (shape, tris) in enumerate(mp["all_parts"](src), 1):
-        if n not in mp["SKIP"] and shape["name"] in LIT:
+        if (n not in mp["SKIP"] if only is None else n - 1 in only) and shape["name"] in names:
             parts.setdefault(shape["name"], []).append((shape, tris))
     val = lambda b_: tuple(x / 127.5 - 1 for x in b_)
     out = []
-    for name in LIT:
+    for name in names:
         data = shape_data(src, name)
         where, order, tris_out = {}, [], []
         for shape, tris in parts[name]:
@@ -58,7 +62,13 @@ def pole_shapes(pole, bones, scale, foot, y):
             dj = lambda d, v=v, p0=p0: unit(sub(place["to_bone"](bones[BODY_BONE], tuple(v[a] + d[a] for a in range(3))), p0))
             bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
             verts.append((p0, raw[8:12], dj(val(raw[12:15])), dj(val(raw[16:19])), dj(bit)))
-        out.append(("PAXPharos%s" % name.replace(":", ""), verts, tris_out, src, data["shader"]))
+        tag = tag_as or "PAXPharos%s" % name.replace(":", "")
+        if only is not None:
+            at = next(i for i, bl in enumerate(src.blocks) if bl[0].endswith("TriShape") and src.av_object(i)[0] == name)
+            ref = struct.unpack_from("<i", src.d, src.av_object(at)[2] + 24)[0]
+            if ref >= 0:
+                ALPHA[tag] = (src, ref)
+        out.append((tag, verts, tris_out, src, data["shader"]))
     return out
 
 
@@ -123,6 +133,9 @@ def main():
     ap.add_argument("--light-z", type=float, default=208.0)
     ap.add_argument("--flame", type=float, default=1.6, help="the filament's size, about its foot")
     ap.add_argument("--halo", type=float, default=12.0, help="the halo discs' radius in suit units")
+    ap.add_argument("--housing", help="lighthouse01.nif: put its lantern room round the flame")
+    ap.add_argument("--housing-scale", type=float, default=0.038)
+    ap.add_argument("--housing-base", type=float, default=198.0, help="z of the housing's floor")
     args = ap.parse_args()
     meshes = args.meshes
     if os.path.isdir(os.path.join(meshes, "meshes")):
@@ -133,6 +146,10 @@ def main():
     y = mp["TANK_Y"] + 5.0                                   # the launchers' own forward shift, as the mockup
     tube_v, tube_t, tube_src, tube_shader = launcher_shape(meshes, bones)
     shapes_ = [("PAXPharosTubes", tube_v, tube_t, tube_src, tube_shader)] + pole_shapes(args.pole, bones, args.scale, args.foot, y)
+    if args.housing:
+        hs = args.housing_scale
+        shapes_ += pole_shapes(args.housing, bones, hs, args.housing_base - 1716 * hs, y,
+                               names=("LighthouseGeometry:2 - L1_LighthouseMain:2",), only=HOUSING_PARTS, tag_as="PAXPharosHousing")
     body = Nif(os.path.join(meshes, BODY))
     blocks = [bytes(block_of(body, i)) for i in range(len(body.blocks))]
     names = [b[0] for b in body.blocks]
@@ -161,12 +178,17 @@ def main():
         first = len(blocks)
         struct.pack_into("<i", shader, 40, first + 4 if textures >= 0 else -1)
         centre = sphere([v[0] for v in verts_])
-        new = [("BSTriShape", shape_block(string(tag), shape_flags, verts_, tris_, first + 1, first + 3, -1)),
+        has_alpha = tag in ALPHA and textures >= 0
+        new = [("BSTriShape", shape_block(string(tag), shape_flags, verts_, tris_, first + 1, first + 3, first + 5 if has_alpha else -1)),
                ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
                ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
                ("BSLightingShaderProperty", bytes(shader))]
         if textures >= 0:
             new.append(("BSShaderTextureSet", bytes(block_of(src, textures))))
+        if has_alpha:
+            alpha = bytearray(block_of(*ALPHA[tag]))
+            struct.pack_into("<i", alpha, 0, -1)
+            new.append(("NiAlphaProperty", bytes(alpha)))
         for kind, b_ in new:
             names.append(kind)
             blocks.append(b_)

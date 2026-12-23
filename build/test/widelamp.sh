@@ -3,7 +3,7 @@
 # One mod holds everything: PAXWideLampTest.esp (every headlamp light made omnidirectional amber, radius 1800), the
 # T-51 torso with the Fog Condenser pole and the sentry tubes (the pole is only a model), and the T-51 headlamp model
 # with the lamp's own light node moved up and back to the pole's top (LAMP_MOVE, in the lamp's frame: +Y forward).
-# Environment overrides: FO4, BAUNPACK, PAX_BUILD, MO2, LAMP_MOVE
+# Environment overrides: FO4, BAUNPACK, PAX_BUILD, MO2, LAMP_MOVE, HOUSE_SCALE
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 FO4="${FO4:-$HOME/.local/share/Steam/steamapps/common/Fallout 4}"
@@ -16,13 +16,15 @@ DEST="$MO2/mods/PAX Wide Lamp Test"
 LAMP_MOVE="${LAMP_MOVE:-0,-30,58}"
 MODS="Meshes/Actors/PowerArmor/CharacterAssets/Mods"
 POLE="dlc03/setdressing/quest/fogcondensor/fogcondensor01.nif"
+HOUSE="architecture/unique/lighthouse/lighthouse01.nif"
 rm -rf "$SRC" "$MOD"
 mkdir -p "$SRC" "$MOD/$MODS"
 (cd "$SRC" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- actors/powerarmor/characterassets/mods/pa_t51_body.nif \
 	actors/powerarmor/characterassets/skeleton.nif actors/powerarmor/characterassets/mods/pa_t51_headlamp.nif \
-	actors/robot/parts/sentryleftshoulderclustergrenadelauncher.nif actors/robot/parts/sentryrightshoulderclustergrenadelauncher.nif > /dev/null
+	actors/robot/parts/sentryleftshoulderclustergrenadelauncher.nif actors/robot/parts/sentryrightshoulderclustergrenadelauncher.nif $HOUSE > /dev/null
 	"$BAUNPACK" "$FO4/Data/DLCCoast - Main.ba2" -- $POLE > /dev/null)
-python3 -I "$REPO/models/writepharos.py" "$SRC" "$SRC/meshes/$POLE" "$MOD/$MODS/PA_T51_Body.nif" 0
+python3 -I "$REPO/models/writepharos.py" "$SRC" "$SRC/meshes/$POLE" "$MOD/$MODS/PA_T51_Body.nif" 0 \
+	--housing "$SRC/meshes/$HOUSE" --housing-scale "${HOUSE_SCALE:-0.038}" --flame 1.0 --halo 8
 python3 -I "$REPO/models/writebeacon.py" "$SRC/meshes/actors/powerarmor/characterassets/mods/pa_t51_headlamp.nif" "$MOD/$MODS/PA_T51_HeadLamp.nif" 0 --move "$LAMP_MOVE"
 python3 -I "$REPO/build/test/build_widelamp.py" "$MOD/PAXWideLampTest.esp"
 [ "${1:-}" = "--build-only" ] && { echo "built $MOD"; exit 0; }
