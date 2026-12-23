@@ -144,6 +144,7 @@ def main():
     ap.add_argument("pole")
     ap.add_argument("out")
     ap.add_argument("index", type=int)
+    ap.add_argument("--helmet", help="pa_t51_helmet.nif: build the beacon into the helmet, skinned to HEAD, placed in the headlamp's frame")
     ap.add_argument("--y", type=float, help="with --lamp: the beacon's y in the lamp's frame")
     ap.add_argument("--scale", type=float, default=0.35)
     ap.add_argument("--foot", type=float, default=112.0)
@@ -152,6 +153,7 @@ def main():
     ap.add_argument("--halo", type=float, default=12.0, help="the halo discs' radius in suit units")
     ap.add_argument("--lamp", help="the headlamp model: build the beacon into it as static shapes (no skin) in its own frame instead")
     ap.add_argument("--tubes-only", action="store_true", help="the torso gets the launcher tubes only (the beacon is on the helmet)")
+    ap.add_argument("--no-effects", action="store_true", help="fault finding: leave out the flame and halo effect shapes")
     ap.add_argument("--glow", type=float, default=1.0, help="multiplier on the flame and halo shaders' emissive multiple")
     ap.add_argument("--housing", help="lighthouse01.nif: put its lantern room round the flame")
     ap.add_argument("--housing-scale", type=float, default=0.038)
@@ -162,7 +164,19 @@ def main():
         meshes = os.path.join(meshes, "meshes")
     pa = os.path.join(meshes, "actors/powerarmor/characterassets")
     static = bool(args.lamp)
-    if static:                                               # the lamp's frame is the model frame: no bone, y is the beacon's own
+    helmet = bool(args.helmet)
+    if helmet:                                               # skinned to the helmet's HEAD bone, placed in the lamp's frame
+        raw = bytes(block_of(Nif(args.helmet), 1))
+        at = raw.index(b"p-Headlamp") + 10
+        w, qx, qy, qz, tx, ty, tz = struct.unpack_from("<7f", raw, at)
+        R = ((1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy - qz * w), 2 * (qx * qz + qy * w)),
+             (2 * (qx * qy + qz * w), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz - qx * w)),
+             (2 * (qx * qz - qy * w), 2 * (qy * qz + qx * w), 1 - 2 * (qx * qx + qy * qy)))
+        bones = {BODY_BONE: None}
+        place["to_bone"] = lambda bone, v: tuple(sum(R[r][c] * v[c] for c in range(3)) + (tx, ty, tz)[r] for r in range(3))
+        y = args.y if args.y is not None else -27.73
+        shapes_ = pole_shapes(args.pole, bones, args.scale, args.foot, y)
+    elif static:                                               # the lamp's frame is the model frame: no bone, y is the beacon's own
         bones = {BODY_BONE: None}
         place["to_bone"] = lambda bone, v: v
         y = args.y if args.y is not None else -27.73
@@ -177,13 +191,13 @@ def main():
         hs = args.housing_scale
         shapes_ += pole_shapes(args.housing, bones, hs, args.housing_base - 1716 * hs, y,
                                names=("LighthouseGeometry:2 - L1_LighthouseMain:2",), only=HOUSING_PARTS, tag_as="PAXPharosHousing")
-    body = Nif(args.lamp if static else os.path.join(meshes, BODY))
+    body = Nif(args.lamp or args.helmet or os.path.join(meshes, BODY))
     blocks = [bytes(block_of(body, i)) for i in range(len(body.blocks))]
     names = [b[0] for b in body.blocks]
     strings = list(body.strings)
     kept = len(blocks)
     shape_flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
-    node = None if static else next(i for i in range(kept) if names[i] in NODES and body.av_object(i)[0] == BODY_BONE)
+    node = None if static else next(i for i in range(kept) if names[i] in NODES and body.av_object(i)[0] == ("HEAD" if helmet else BODY_BONE))
 
     def string(s):
         if s not in strings:
@@ -236,7 +250,7 @@ def main():
     fil_v, fil_t = filament_shape(pole_nif, bones, args.scale, args.foot, y, args.flame)
     halo_v, halo_t = halo_shape(pole_nif, bones, args.scale, args.foot, y, args.halo)
 
-    for tag, name, vs_, ts_ in (() if args.tubes_only else (("PAXPharosFilament", "BrightFilament:0", fil_v, fil_t), ("PAXPharosHalo", "GlowMesh:0", halo_v, halo_t))):
+    for tag, name, vs_, ts_ in (() if args.tubes_only or args.no_effects else (("PAXPharosFilament", "BrightFilament:0", fil_v, fil_t), ("PAXPharosHalo", "GlowMesh:0", halo_v, halo_t))):
         data = shape_data(pole_nif, name)
         shape_at = next(i for i, bl in enumerate(pole_nif.blocks) if bl[0].endswith("TriShape") and pole_nif.av_object(i)[0] == name)
         _, _, sp = pole_nif.av_object(shape_at)
@@ -315,7 +329,7 @@ def main():
     for i in range(1, kept):
         if bytes(block_of(check, i)) != bytes(block_of(body, i)):
             raise SystemExit("FAIL: vanilla block %d changed" % i)
-    if not static:
+    if not static and not helmet:
         originals = place["posed"](os.path.join(meshes, BODY), bones)
         shapes = place["posed"](args.out, bones)
         if len(shapes) != len(originals) + len(shapes_):
