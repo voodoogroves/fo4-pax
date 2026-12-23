@@ -26,6 +26,7 @@ BODY, BODY_BONE, NODES, NODE_HEAD = sap["BODY"], sap["BODY_BONE"], sap["NODES"],
 SKINNED_FLAG, ROOT_MATERIAL, sphere, ints = sap["SKINNED_FLAG"], sap["ROOT_MATERIAL"], sap["sphere"], sap["ints"]
 shape_block, mock, launcher_shape = sap["shape_block"], sap["mock"], sap["launcher_shape"]
 mock["shoulder_launchers"] = mp["cb"]["shoulder_launchers"]
+FLAME = (1.0, 0.68, 0.22)                                  # the flame's unlit colour
 LIT = ("FogCondensorMesh:0", "FogCondensorMesh:1")
 
 
@@ -59,6 +60,23 @@ def pole_shapes(pole, bones, scale, foot, y):
             verts.append((p0, raw[8:12], dj(val(raw[12:15])), dj(val(raw[16:19])), dj(bit)))
         out.append(("PAXPharos%s" % name.replace(":", ""), verts, tris_out, src, data["shader"]))
     return out
+
+
+def flame_shape(bones, y, z, rx=4.5, rz=10.0):
+    """A teardrop flame (an ellipsoid pulled to a point at the top) centred at (0, y, z) in suit space, in the Tank_Armor
+    bone's frame: (vertices, triangles)."""
+    shape, tris = mp["cb"]["ellipsoid"]((0.0, y, z), (rx, rx, rz), 0, 8, 16)[1]
+    verts = []
+    for v in shape["verts"]:
+        up = (v[2] - z) / rz
+        k = 1.0 - 0.75 * max(0.0, up)
+        v = (v[0] * k + (1 - k) * 0.0, y + (v[1] - y) * k, v[2])
+        nrm = unit((v[0], (v[1] - y), (v[2] - z) / 2.0))
+        p0 = place["to_bone"](bones[BODY_BONE], v)
+        dj = lambda d, v=v, p0=p0: unit(sub(place["to_bone"](bones[BODY_BONE], tuple(v[a] + d[a] for a in range(3))), p0))
+        tan = unit((nrm[1], -nrm[0], 0.0)) if abs(nrm[2]) < 0.99 else (1.0, 0.0, 0.0)
+        verts.append((p0, struct.pack("<2e", 0.5, 0.5), dj(nrm), dj(tan), (0.0, 0.0, 0.0)))
+    return verts, tris
 
 
 def main():
@@ -121,6 +139,24 @@ def main():
 
     for tag, vs_, ts_, src_, at2_ in shapes_:
         add_lit(tag, vs_, ts_, src_, at2_)
+
+    hat = sap["hat"]
+    hat["glow_shader"].__globals__["GLOW"] = FLAME
+    hat["glow_shader"].__globals__["GLOW_STRENGTH"] = 2.5
+    fv, ft = flame_shape(bones, y, args.light_z - 2.0)
+    eff = bytearray(hat["glow_shader"](string("")))
+    f1, f2 = struct.unpack_from("<2I", eff, 12)
+    struct.pack_into("<2I", eff, 12, f1 | SKINNED_FLAG, f2 & ~hat["VERTEX_COLOURS"])
+    first = len(blocks)
+    centre = sphere([v[0] for v in fv])
+    for kind, b_ in (("BSTriShape", shape_block(string("PAXPharosFlame"), shape_flags, fv, ft, first + 1, first + 3, -1)),
+                     ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
+                     ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
+                     ("BSEffectShaderProperty", bytes(eff))):
+        names.append(kind)
+        blocks.append(b_)
+    added.append(first)
+    shapes_.append(("PAXPharosFlame", fv, ft, None, None))
 
     # the light: a value node under the root at the pole's top (INDEX 0: none; worn armor drops it, see beacon.sh)
     value = struct.pack("<iIiI", string("AddOnNode%d" % args.index), 0, -1, 14) + struct.pack("<3f", 0.0, y, args.light_z) \
