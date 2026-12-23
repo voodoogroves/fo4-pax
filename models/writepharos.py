@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write the Pharos T-51 torso test: the T-51 body with the two sentry launcher tubes and the Far Harbor Fog Condenser
-pole standing between them (placements as in mockup_pharos.py), and an always-on light node at the pole's top.
+pole standing between them (placements as in mockup_pharos.py), and an always-on light node (root, Helper node, value node) at the pole's top.
 Standard library.
 
   python3 -I writepharos.py MESHES POLE.nif OUT.nif INDEX [--scale 0.35] [--foot 112] [--light-z 208]
@@ -209,18 +209,19 @@ def main():
         shapes_.append((tag, vs_, ts_, None, None))
 
     # the light: a value node on the Tank_Armor bone node at the pole's top (INDEX 0: none)
-    lit_at = place["to_bone"](bones[BODY_BONE], (0.0, y, args.light_z))        # the node hangs on the Tank_Armor bone node: its own frame
-    value = struct.pack("<iIiI", string("AddOnNode%d" % args.index), 0, -1, 14) + struct.pack("<3f", *lit_at) \
-        + struct.pack("<9f", 1, 0, 0, 0, 1, 0, 0, 0, 1) + struct.pack("<fiI", 1.0, -1, 0) + struct.pack("<IB", args.index, 0)
+    # the light, laid out as the headlamp's is: root -> "Helper" node -> BSValueNode (an ADDN record with that number and our
+    # light makes the game spawn it)
+    def node_bytes(name, at, children, value=None):
+        head = struct.pack("<iIiI", string(name), 0, -1, 14) + struct.pack("<3f", *at) + struct.pack("<9f", 1, 0, 0, 0, 1, 0, 0, 0, 1) \
+            + struct.pack("<fi", 1.0, -1) + struct.pack("<I", len(children)) + b"".join(struct.pack("<i", c) for c in children)
+        return head if value is None else head + struct.pack("<IB", value, 0)
+
     if args.index > 0:
         names.append("BSValueNode")
-        blocks.append(value)
-        bone_node = blocks[node]
-        bat = NODE_HEAD + 4 * struct.unpack_from("<I", bone_node, 4)[0]
-        kids = struct.unpack_from("<I", bone_node, bat)[0]
-        if len(bone_node) != bat + 4 + 4 * kids:
-            raise SystemExit("the bone node is not laid out as expected")
-        blocks[node] = bone_node[:bat] + struct.pack("<I", kids + 1) + bone_node[bat + 4:] + struct.pack("<i", len(blocks) - 1)
+        blocks.append(node_bytes("AddOnNode%d" % args.index, (0.0, 0.0, 0.0), [], args.index))
+        names.append("NiNode")
+        blocks.append(node_bytes("Helper", (0.0, y, args.light_z), [len(blocks) - 1]))
+        added.append(len(blocks) - 1)
 
     root = blocks[0]
     at = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
@@ -250,7 +251,7 @@ def main():
 
     check = Nif(args.out)
     for i in range(1, kept):
-        if i != node and bytes(block_of(check, i)) != bytes(block_of(body, i)):
+        if bytes(block_of(check, i)) != bytes(block_of(body, i)):
             raise SystemExit("FAIL: vanilla block %d changed" % i)
     originals = place["posed"](os.path.join(meshes, BODY), bones)
     shapes = place["posed"](args.out, bones)
