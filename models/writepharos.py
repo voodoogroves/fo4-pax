@@ -62,20 +62,53 @@ def pole_shapes(pole, bones, scale, foot, y):
     return out
 
 
-def flame_shape(bones, y, z, rx=4.5, rz=10.0):
-    """A teardrop flame (an ellipsoid pulled to a point at the top) centred at (0, y, z) in suit space, in the Tank_Armor
-    bone's frame: (vertices, triangles)."""
-    shape, tris = mp["cb"]["ellipsoid"]((0.0, y, z), (rx, rx, rz), 0, 8, 16)[1]
+def _vertex(bones, v, nrm, uv):
+    p0 = place["to_bone"](bones[BODY_BONE], v)
+    dj = lambda d: unit(sub(place["to_bone"](bones[BODY_BONE], tuple(v[a] + d[a] for a in range(3))), p0))
+    tan = unit((nrm[1], -nrm[0], 0.0)) if abs(nrm[2]) < 0.99 else (1.0, 0.0, 0.0)
+    return (p0, uv, dj(nrm), dj(tan), (0.0, 0.0, 0.0))
+
+
+def filament_shape(src, bones, scale, foot, y, grow):
+    """The pole's BrightFilament shape in the bone's frame, scaled by `grow` about its foot: (vertices, triangles)."""
+    parts = [(sh, t) for sh, t in mp["all_parts"](src) if sh["name"] == "BrightFilament:0"]
+    data = shape_data(src, "BrightFilament:0")
+    base = (0.0, 0.0, min(sh["verts"][i][2] for sh, t in parts for tri in t for i in tri))
+    where, order, tris_out = {}, [], []
+    for shape, tris in parts:
+        for t in tris:
+            for i in t:
+                if i not in where:
+                    where[i] = len(order)
+                    order.append((i, shape["verts"][i]))
+        tris_out += [tuple(where[i] for i in t) for t in tris]
     verts = []
-    for v in shape["verts"]:
-        up = (v[2] - z) / rz
-        k = 1.0 - 0.75 * max(0.0, up)
-        v = (v[0] * k + (1 - k) * 0.0, y + (v[1] - y) * k, v[2])
-        nrm = unit((v[0], (v[1] - y), (v[2] - z) / 2.0))
-        p0 = place["to_bone"](bones[BODY_BONE], v)
-        dj = lambda d, v=v, p0=p0: unit(sub(place["to_bone"](bones[BODY_BONE], tuple(v[a] + d[a] for a in range(3))), p0))
-        tan = unit((nrm[1], -nrm[0], 0.0)) if abs(nrm[2]) < 0.99 else (1.0, 0.0, 0.0)
-        verts.append((p0, struct.pack("<2e", 0.5, 0.5), dj(nrm), dj(tan), (0.0, 0.0, 0.0)))
+    for i, p in order:
+        q = tuple(base[k] + (p[k] - base[k]) * grow for k in range(3))
+        v = (q[0] * scale, q[1] * scale + y, q[2] * scale + foot)
+        c = (0.0, y, v[2])
+        verts.append(_vertex(bones, v, unit((v[0], v[1] - y, 0.0001)), data["vertices"][i][8:12]))
+    return verts, tris_out
+
+
+def halo_shape(src, bones, scale, foot, y, radius):
+    """The pole's GlowMesh disc, stood up as two crossed discs (one across the other) of `radius` at the filament's middle,
+    in the bone's frame: (vertices, triangles). The pole's own halo turns to face the camera; this one cannot."""
+    data = shape_data(src, "GlowMesh:0")
+    disc = next(sh for sh in src.shapes() if sh["name"] == "GlowMesh:0")
+    fil = [v for sh, t in mp["all_parts"](src) if sh["name"] == "BrightFilament:0" for tri in t for i in tri for v in (sh["verts"][i],)]
+    mid = (0.0, y, foot + scale * (min(v[2] for v in fil) + max(v[2] for v in fil)) / 2)
+    r0 = max(abs(v[0]) for v in disc["verts"])
+    verts, tris = [], []
+    for axis in (0, 1):
+        base = len(verts)
+        for i, p in enumerate(disc["verts"]):
+            a, b = p[0] / r0 * radius, p[1] / r0 * radius
+            v = (mid[0] + (a if axis == 0 else 0.0), mid[1] + (a if axis == 1 else 0.0), mid[2] + b)
+            nrm = (0.0, 1.0, 0.0) if axis == 0 else (1.0, 0.0, 0.0)
+            verts.append(_vertex(bones, v, nrm, data["vertices"][i][8:12]))
+        tris += [tuple(base + i for i in t) for t in disc["tris"]]
+        tris += [tuple(base + i for i in t[::-1]) for t in disc["tris"]]
     return verts, tris
 
 
@@ -88,6 +121,8 @@ def main():
     ap.add_argument("--scale", type=float, default=0.35)
     ap.add_argument("--foot", type=float, default=112.0)
     ap.add_argument("--light-z", type=float, default=208.0)
+    ap.add_argument("--flame", type=float, default=1.6, help="the filament's size, about its foot")
+    ap.add_argument("--halo", type=float, default=12.0, help="the halo discs' radius in suit units")
     args = ap.parse_args()
     meshes = args.meshes
     if os.path.isdir(os.path.join(meshes, "meshes")):
@@ -140,23 +175,36 @@ def main():
     for tag, vs_, ts_, src_, at2_ in shapes_:
         add_lit(tag, vs_, ts_, src_, at2_)
 
-    hat = sap["hat"]
-    hat["glow_shader"].__globals__["GLOW"] = FLAME
-    hat["glow_shader"].__globals__["GLOW_STRENGTH"] = 2.5
-    fv, ft = flame_shape(bones, y, args.light_z - 2.0)
-    eff = bytearray(hat["glow_shader"](string("")))
-    f1, f2 = struct.unpack_from("<2I", eff, 12)
-    struct.pack_into("<2I", eff, 12, f1 | SKINNED_FLAG, f2 & ~hat["VERTEX_COLOURS"])
-    first = len(blocks)
-    centre = sphere([v[0] for v in fv])
-    for kind, b_ in (("BSTriShape", shape_block(string("PAXPharosFlame"), shape_flags, fv, ft, first + 1, first + 3, -1)),
-                     ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
-                     ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
-                     ("BSEffectShaderProperty", bytes(eff))):
-        names.append(kind)
-        blocks.append(b_)
-    added.append(first)
-    shapes_.append(("PAXPharosFlame", fv, ft, None, None))
+    # the flame: the pole's own filament and halo shapes with their own effect shaders, recoloured, static
+    pole_nif = Nif(args.pole)
+    fil_v, fil_t = filament_shape(pole_nif, bones, args.scale, args.foot, y, args.flame)
+    halo_v, halo_t = halo_shape(pole_nif, bones, args.scale, args.foot, y, args.halo)
+
+    for tag, name, vs_, ts_ in (("PAXPharosFilament", "BrightFilament:0", fil_v, fil_t), ("PAXPharosHalo", "GlowMesh:0", halo_v, halo_t)):
+        data = shape_data(pole_nif, name)
+        shape_at = next(i for i, bl in enumerate(pole_nif.blocks) if bl[0].endswith("TriShape") and pole_nif.av_object(i)[0] == name)
+        _, _, sp = pole_nif.av_object(shape_at)
+        alpha_ref = struct.unpack_from("<i", pole_nif.d, sp + 24)[0]
+        eff = bytearray(block_of(pole_nif, data["shader"]))
+        ln = struct.unpack_from("<I", eff, 36)[0]
+        struct.pack_into("<i", eff, 0, string(""))
+        struct.pack_into("<i", eff, 8, -1)                                     # no colour controller
+        f1, f2 = struct.unpack_from("<2I", eff, 12)
+        struct.pack_into("<2I", eff, 12, f1 | SKINNED_FLAG, f2 & ~sap["hat"]["VERTEX_COLOURS"])
+        struct.pack_into("<4f", eff, 44 + ln + 16, *FLAME, 1.0)                # the emissive colour the animation used to supply
+        first = len(blocks)
+        centre = sphere([v[0] for v in vs_])
+        new = [("BSTriShape", shape_block(string(tag), shape_flags, vs_, ts_, first + 1, first + 3, first + 4 if alpha_ref >= 0 else -1)),
+               ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
+               ("BSSkin::BoneData", struct.pack("<I17f", 1, *centre, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)),
+               ("BSEffectShaderProperty", bytes(eff))]
+        if alpha_ref >= 0:
+            new.append(("NiAlphaProperty", bytes(block_of(pole_nif, alpha_ref))))
+        for kind, b_ in new:
+            names.append(kind)
+            blocks.append(b_)
+        added.append(first)
+        shapes_.append((tag, vs_, ts_, None, None))
 
     # the light: a value node on the Tank_Armor bone node at the pole's top (INDEX 0: none)
     lit_at = place["to_bone"](bones[BODY_BONE], (0.0, y, args.light_z))        # the node hangs on the Tank_Armor bone node: its own frame
