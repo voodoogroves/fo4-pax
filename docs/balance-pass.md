@@ -122,7 +122,7 @@ Linings and looks are not changed by this pass.
 - **Settled 2026-12-24:** Dense moves to the left arm, because the torso holds the special effect and Dense is an ordinary mod.
 - **Proposed:** the sight on the helmet.
 - **Open:** the right arm, now free. Only the torso model exists, so the rest of the row is still a sketch.
-- **Longer throws, no script:** the Creation Kit wiki lists a perk entry point `Mod Actor Grenade Speed Mult`, without a description. Untested.
+- **Longer throws, no script:** a perk entry that speeds up what is thrown, starting at 1.4 times. Recipe and evidence: [`sapper/notes.md`](sapper/notes.md), "Handy: longer throws". Not built.
 - **Longer reach: wanted, but no working method known.** The wiki lists no perk entry point for it. It is a game setting (`fActivatePickLength`), which would apply to every suit, and a forum post says changing it did nothing. `Mod Telekinesis Distance` is listed without a description; not a lead we have checked.
 - **The sight needs a script** and a list of what counts. Another mod already highlights mines in red; whether it needs F4SE was not found. Tanks are placed objects of many kinds, so the list has to be read from the game files.
 - Dense is not offered as training (owner), so Sapper is the only suit with it. Dense, tool damage and stagger reduction are the owner's earlier ideas.
@@ -166,9 +166,9 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
 | 7 | Does the jump bonus work in power armor? It worked on our armor at 2.5 (`JumpHeightMult`) | Pack Pouncer |
 | 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
-| 9a | Does `Mod Actor Grenade Speed Mult` throw grenades farther? Mines too? | Sapper |
+| 9a | Longer throws: expected to work. Does the fuse go off in the air, does it stop with the torso off, and do mines go farther too? | Sapper |
 | 9b | Can a script find and highlight mines and explosive tanks nearby without costing frame rate? | Sapper |
-| 9c | Can a perk match only chosen tools? If not, use all melee weapons | Sapper |
+| 9c | Does `IsInList` match a list of chosen weapons? If not, name each one in its own condition ([`sapper/notes.md`](sapper/notes.md), last section) | Sapper |
 | 9d | Can anything make the wearer's reach longer, only while the torso is worn and without F4SE? If not, Handy ships with the other two | Sapper |
 | 10 | Does the flash stagger without turning settlers hostile? | Pharos |
 | 11 | Bulwark's helmet with Pharos's or Dark Whisperer's torso: one block does both | All: it can now happen |
