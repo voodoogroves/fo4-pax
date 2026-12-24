@@ -76,3 +76,23 @@ body += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((GRENADE_SPEED, 3, 1))
 - [ ] Mines and Molotovs: farther too?
 
 If the entry does nothing, drop longer throws from Handy. A script that throws a faster copy is more work and more fragile than it is worth.
+
+## Handy: tool damage, how to build it (2026-12-24, researched, not built)
+
+**A list of exact weapons, no script.** A second entry in Handy's perk: more attack damage (entry point 35, multiply, 3 condition tabs, as Scrappy's old arm perks), only when the weapon is on our list. Matching goes by the weapon's record, so mods and renaming do not matter.
+
+- **Condition, to prove:** `IsInList` (function 372) on the weapon tab (tab 1), pointing at our own form list (`FLST`). New Vegas perks do this; not seen proven in Fallout 4. **Fallback:** one `GetIsID` (72) per weapon joined with OR, or `GetEquipped` (182) on the owner tab.
+- **Start at +25%** (proposed).
+- **Creation Club weapons go straight in the list,** which makes their pack a master and a requirement. That is allowed.
+- Read each weapon's record before adding it. Uniques may be records of their own.
+
+| Weapon | From | On the list |
+|---|---|---|
+| Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Railway Rifle | Base game | Yes |
+| Anchor Hammer (check which file it is in) | See the tool list above | Yes |
+| Nailgun, Saw Blade Launcher | Creation Club grenade pack, `ccsbjfo4003-grenade.esl` | Yes |
+| Ripper | Base game | No (owner) |
+| Pipe guns | Base game | No (proposed): homemade, not tools, and too many |
+| Super Sledge, Machete | Base game | Proposed |
+| Pole Hook, Meat Hook | Far Harbor | Proposed |
+| Harpoon Gun | Far Harbor | Maybe: a fishing tool, but it already hits very hard |
