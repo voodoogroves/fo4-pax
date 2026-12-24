@@ -109,7 +109,7 @@ Every piece is placed in the mockups above (legs, chest and chest spikes, should
 **The damage resistance is dropped (owner, 2026-12-22); only +10% melee damage for 10 s stays. Not yet removed from the code. The numbers below are history.**
 - Keyword guard dropped: it did not stop wear (owner, played), and the other routes need F4SE (owner: avoid F4SE). `BerserkerRoar.psc` now also casts `PAXBerserkerHide` (0x020009CD, vanilla Fortify Damage Resist, no ER) on a melee kill: +75 DR for 5 s (`HIDE_DR`, `HIDE_SECONDS` in `build/berserker.py`, first guess; the script keeps its own `HideSeconds` for the test message). Test messages still on (`Test` property).
 - Owner 2026-12-20: Bulwark block boost lowered to 50 DR / 50 ER for 15 s (was 100/100); Berserker melee-kill boost raised to 100 DR for 5 s.
-- Owner 2026-12-20: the melee-kill spell also gives +10% melee damage (`HIDE_MELEE` 0.10 on vanilla `FortifyMeleeDamage` 0x4696E, actor value 0x2DE; same timer, restarts on each kill). **Did nothing in game (2026-12-23); replaced by a timed perk, x1.10 on melee and unarmed weapons.** `getav meleedamage` does not exist.
+- Owner 2026-12-20: the melee-kill spell also gives +10% melee damage (`HIDE_MELEE` 0.10 on vanilla `FortifyMeleeDamage` 0x4696E, actor value 0x2DE; same timer, restarts on each kill). **Did nothing in game (2026-12-23); replaced by a timed perk, x1.10 on melee and unarmed weapons, which works.** Detail: Alexandria `fo4-perks-and-damage`. `getav meleedamage` does not exist.
 - Owner 2026-12-20: the boost lasts 10 s (was 5), played: the 10% melee shows on the dummy and the DR shows in the Pip-Boy. `HIDE_SECONDS` 10 in `build/berserker.py` and `HideSeconds` in the script.
 
 ## Recipes (2026-12-20, built)
