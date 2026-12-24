@@ -1,5 +1,7 @@
 # Super T-45: build sheet
 
+> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+
 **Job:** pass for a super mutant: strong, and left alone until you hit someone.
 **Frame:** T-45. **State:** built and played in its old form; the balance pass below is not built.
 **Look:** sickly green, mutant armor and wraps, bearskin cowl. The green is fixed.

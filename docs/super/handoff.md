@@ -10,14 +10,13 @@ Updated: 2026-12-23. No active branch; everything built is in `main`.
 ## Next
 **No launch per change:** build, read it back, add the checks to [`../play-session.md`](../play-session.md).
 
-1. Lock the six pieces and fit Lining C (gap 1).
-2. Measure Braced on Bulwark's left arm: a known hit, blocked and not (gap 3).
-3. Move the block perk to the torso and put Braced on the left arm (gap 2).
-4. Tether Strength; the helmet runs the disguise (gaps 4 and 5).
+1. New layout: move Super T-45's section of [`../balance-pass.md`](../balance-pass.md) into [`sheet.md`](sheet.md) and [`text.md`](text.md), then build it. No tether.
+2. Lock the six pieces and fit Lining C (gap 1).
+3. The shared shield effect on the left arm replaces the block perk; no Braced.
+4. The helmet runs the disguise, which still needs all six pieces (gap 5).
 5. Disguise timing and messages (gap 6), then the play checklist.
 
 ## Know first
-- The tether method comes from Bulwark ([`../production-spec.md`](../production-spec.md), "The tether rule"). Do that set first.
 - This set's six-piece count (`SuperPiece.psc`) is the proven set check. Keep it.
 - The pieces use an older record pattern than the other sets; the lock needs Cherry Bomb's.
 - Pieces already crafted keep their old effects: craft new ones on a clean save.

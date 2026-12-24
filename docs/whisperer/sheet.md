@@ -1,5 +1,7 @@
 # Dark Whisperer: build sheet
 
+> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+
 **Job:** a quiet ambusher that spreads dread, with a way out when it goes wrong.
 **Frame:** X-01. **State:** built, played, locked. The owner signed the effects off on 2026-12-17; only the tether is added.
 **Look:** very dark green, vines, horns, glowing plants, purple aura. Fixed.

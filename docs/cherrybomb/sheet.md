@@ -1,5 +1,7 @@
 # Cherry Bomb: build sheet
 
+> **The Tether column is out of date:** the tether is dropped ([`../balance-pass.md`](../balance-pass.md)).
+
 **Job:** speed, and a pair of launchers that run on Nuka Cherry.
 **Frame:** T-51. **State:** built, played, locked; the launcher and the tether are not built.
 **Look:** cherry red and chrome, tail fins, running lights, glass bowl helmet. Fixed.

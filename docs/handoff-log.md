@@ -2,6 +2,41 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-24: the tether rule, retired
+
+Moved word for word from `production-spec.md`. **No longer a rule**; kept because the method is proven.
+
+### The tether rule
+
+> **Being retired for every suit (owner, 2026-12-24).** Do not add it to any suit. Only Super T-45's disguise still needs all six pieces. A suit that has it keeps it until its new layout is built, and loses it in that same change: [`balance-pass.md`](balance-pass.md).
+
+A set's torso is its root.
+
+| Effect | Works |
+|---|---|
+| Anything on the torso | Always |
+| A vanilla power armor mod on its own frame and its own slot | Always, so mixing these across sets is fine |
+| Everything else on a limb or helmet: moved or copied mods, regular-armor effects, our own perks and scripts | Only while that set's torso is worn |
+| The very best effect of a set (Super T-45's disguise) | May need all six pieces |
+
+Why: mixing is fun, but wearing the best arm of one set, the best leg of another and the best helmet of a third would leave no set with an identity.
+
+#### How to build it
+
+**The concept is proven:** Super T-45 checks its whole set in play. Checking only for the torso is **proven** on Bulwark (played 2026-12-23): each torso gets a marker keyword, on the armor record itself. Copy `build/sentry.py` (`TORSO_MARKER`, `TETHERED`).
+
+| Kind of effect | Method | State |
+|---|---|---|
+| Runs a script (taunt, pulse, roar, war cry) | The script checks for the torso's marker when it is triggered | **Proven** on Bulwark's taunt, counted by a test message: 6 of the 6 enemies fighting someone else switched to the wearer, and with the torso off nothing was pulled |
+| Changes something for as long as it is worn (pacify chance) | The script must also notice the torso going on or off, not only its own piece | First built on the Whisperer's right arm |
+| No script (Braced, Dense, Padded, Pneumatic, Strength, servos) | An effect on the piece's worn enchantment with a `WornHasKeyword` condition | **Proven** on Bulwark's Braced, Pneumatic and Padded: on, off and on again with the torso |
+| Needs all six pieces | Super T-45's method: each piece counts itself in a global, and a script adds the ability at six | **Proven** in play. Save and reload with all six on is not checked |
+
+- **Fallback** if the condition fails: use Super T-45's method with the torso, a script that adds and removes the effect.
+- A mod's own properties cannot carry a condition. The linings that hold Dense, Braced, Padded or Pneumatic today have to give that part up to the worn enchantment, and keep only the name keyword. Braced also writes 15 straight onto the mod besides the 25 in its enchantment; move both, as one effect of 40.
+- An armor piece has one worn enchantment, so all its effects share it.
+- Copied vanilla effects have read 0 in game before. Read the value in game, not only the record.
+
 ## 2026-12-24: Berserker finished and merged
 
 Played: war cry pulled 2 of 2 enemies fighting someone else; torso off and gun kills do nothing; a second kill keeps the boost. The first +10% (vanilla `FortifyMeleeDamage`) did nothing, so it became a timed perk, which shows in the Pip-Boy. The legs' tether was proven with Dense and Padded, then the owner moved Dense to the torso and put Pneumatic on both legs, as Bulwark: both suits pull enemies, and a melee one must not be staggered. Dense's perk stuck in the test save after the change; on a clean save it reads 1 with the torso and 0 without. Names lost the built-in mods' words. `docs/suits.md` added. PR #83.

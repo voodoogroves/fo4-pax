@@ -1,5 +1,7 @@
 # Bulwark: build sheet
 
+> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+
 **Job:** stand in front. Block, and every enemy in the fight turns on you instead of your friends.
 **Frame:** T-60. **State:** built, played, locked. **Look:** sentry bot armor, hazard orange plates, a manhole cover for a shield. Fixed.
 
