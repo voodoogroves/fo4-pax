@@ -9,9 +9,8 @@ Updated: 2026-12-23. Branch: `feature/bulwark-plain-names`.
 - **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
 
 ## Next
-1. The owner's words for the left arm and "Needs the Bulwark torso." on the tethered pieces (gap 3), then the play checklist. Draft for the left arm, not approved: "A manhole cover for a shield. Block, and every enemy in the fight comes for you."
+1. The descriptions in [`text.md`](text.md) are drafts by the assistant (2026-12-23), in the game but not approved; the owner edits them. Then the play checklist.
 2. Glance at damage resistance while blocking: it should not change (the old buff is out of the build).
-3. Look at the names: all six should read "Bulwark Torso", "Bulwark Helmet" and so on, with no "Medical", "Bracers" or "VATS" in front. Built 2026-12-23, not looked at in game. The descriptions have to say what each piece does; the legs' and left arm's do not yet.
 
 ## Know first
 - The torso carries the marker keyword `PAXSentryTorsoWorn` (`0x02000A60`), directly on the armor record. A script and a condition both see it on the worn piece, in game.
