@@ -30,4 +30,5 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 |---|---|---|
 | All | Every recipe crafts; names and descriptions read well; first-person arms; frame rate | |
 | All | Effects work without the set's torso (except Super T-45's disguise) | |
+| Bulwark | The play checklist in its [sheet](sentry/sheet.md) | |
 | Dark Whisperer, Berserker | Cooldowns still work after a relaunch | |

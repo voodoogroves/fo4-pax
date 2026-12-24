@@ -1,9 +1,8 @@
 Scriptname PAX:SentryTaunt extends ActiveMagicEffect
-{The Sentry's left arm (the shield arm): when the wearer blocks in power armor, every hostile actor already in combat within Radius is told to
+{Bulwark's helmet: when the wearer blocks in power armor, every hostile actor already in combat within Radius is told to
 attack the wearer (StartCombat with the preferred-target flag). It gives no resistance.
-Tethered: it works only while the Bulwark torso is worn (its marker keyword, PAXSentryTorsoWorn), checked at each block. Without the torso nothing
-happens. No cooldown: every block pulls (owner, 2026-12-23).
-Runs while the arm is worn: the arm's worn enchantment holds an effect that is a copy of the Medic Pump effect carrying this script.
+No cooldown: every block pulls (owner, 2026-12-23). It needs no other piece of the set (owner, 2026-12-24).
+Runs while the helmet is worn: its worn enchantment holds an effect that is a copy of the Medic Pump effect carrying this script.
 Block detection is as PAX:WhispererPulse.}
 
 float Property Look = 0.1 AutoReadOnly          ; seconds between looks for a block
@@ -11,7 +10,6 @@ float Property Radius = 980.0 AutoReadOnly     ; game units: 14 meters at about 
 int Property LookTimer = 1 AutoReadOnly
 
 Actor wearer
-Keyword torsoMarker
 bool active
 bool wasBlocking
 Actor[] pulled          ; everyone told to attack at this block, each once
@@ -21,7 +19,6 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	wearer = akTarget
-	torsoMarker = Game.GetFormFromFile(0x00000A60, "PAX.esp") as Keyword      ; PAXSentryTorsoWorn
 	active = true
 	StartTimer(Look, LookTimer)
 EndEvent
@@ -66,9 +63,7 @@ Event OnTimer(int aiTimerID)
 	If aiTimerID == LookTimer && active
 		bool blocking = wearer.GetAnimationVariableBool("IsBlocking")
 		If blocking && !wasBlocking && wearer.IsInPowerArmor()
-			If torsoMarker && wearer.WornHasKeyword(torsoMarker)
-				Pull()
-			EndIf
+			Pull()
 		EndIf
 		wasBlocking = blocking
 		If active

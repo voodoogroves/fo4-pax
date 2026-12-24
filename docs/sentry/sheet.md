@@ -1,12 +1,12 @@
 # Bulwark: build sheet
 
 **Job:** stand in front. Block, and everyone turns on you while your friends heal.
-**Frame:** T-60. **State:** new layout planned, not built; the old one is built, played and locked. **Look:** sentry bot armor, hazard orange plates, a manhole cover for a shield. Fixed.
+**Frame:** T-60. **State:** new layout built, not played; locked. **Look:** sentry bot armor, hazard orange plates, a manhole cover for a shield. Fixed.
 
 | Piece | The one thing it does | From |
 |---|---|---|
 | Helmet | **Block taunt:** every block turns enemies already fighting within 14 m on you. No cooldown | Moved from the left arm; built and played there |
-| Torso | **Guardian:** every block in combat heals everyone nearby who is not hostile, 5% of their full health | New, needs a script |
+| Torso | **Guardian:** every block in combat heals everyone nearby who is not hostile, 5% of their full health | New, our script |
 | Left arm | **Shield:** less damage while blocking | The effect shared with Super T-45's shield arm |
 | Right arm | Optimized Bracers | Its own slot; no change |
 | Left leg | Kinetic Dynamo | A torso mod, moved to its home slot |
@@ -26,16 +26,12 @@ Starting guesses. **(owner)** was said by the owner; **(proposed)** has not been
 - **The shield** takes off 15% while blocking, as a starting number to measure in the test launch (owner, 2026-12-24). The same amount on both shield arms, as a direct cut to damage with no extra cut for explosions (proposed).
 
 ## Gaps
-What the build has to change. The code still holds the old layout.
+The new layout is **built 2026-12-24 and read back from the plugin, not played.** What is left is proof in game.
 
-1. Helmet: move the taunt here from the left arm. VATS Matrix Overlay and Padded go.
-2. Torso: build Guardian. Medic Pump and Dense go. **Waits for test 5.**
-3. Left arm: the shared shield effect. The taunt and Braced go. **Waits for test 3.**
-4. Left leg: Kinetic Dynamo. Pneumatic goes. **Waits for test 4.**
-5. Right leg: Medic Pump, with its healing. Pneumatic goes. **Waits for test 4.**
-6. Take out the tether: the torso's marker keyword, the conditions, and the taunt script's check for the torso. Retired ids are never reused.
-7. Recipes: follow the new mods, and drop the light metal armor mods the old linings borrowed. The Blood Pack and Intimidation 1 move from the left arm to the helmet with the taunt (owner, 2026-12-24).
-8. Put the words in [`text.md`](text.md) in the game with the new layout. They are the assistant's drafts; the owner is fine starting with them (2026-12-24).
+1. Guardian: does the heal reach companions and settlers? (test 5)
+2. Left leg and right leg: do Kinetic Dynamo and Medic Pump work from a leg? They are copies of the T-60 torso mods. (test 4)
+3. The shield: how much does 15% really take off, next to a plain block? (test 3)
+4. Turn Guardian's test message off for the release build (`TestMessages` in `SentryGuardian.psc`).
 
 Test numbers are from [`../balance-pass.md`](../balance-pass.md), "To test before building on it": 3, how much Braced really blocks; 4, whether Kinetic Dynamo and Medic Pump work from a leg; 5, whether a script can heal allies nearby, settlers included (Guardian no longer needs the part about reacting to a hit).
 
@@ -51,6 +47,7 @@ Test numbers are from [`../balance-pass.md`](../balance-pass.md), "To test befor
 - [ ] "Done means" list in the production spec
 
 ## Open
+- Guardian's torso costs only the T-60 torso and Lining F. Does it want a themed ingredient, as the helmet has its Blood Pack?
 - If the taunt needs a reward: 10% less damage taken for a while, not resistance. Unproven.
 - "Bulwark T60" here, "Berserker T-60" there: pick one style.
 

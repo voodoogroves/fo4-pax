@@ -28,7 +28,7 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 ## No tether
 
-**Dropped for every suit (owner, 2026-12-24).** Effects work without the set's torso. Only Super T-45's disguise needs all six pieces: each piece counts itself in a global, and a script adds the ability at six (**proven**; save and reload with all six on is not checked). Bulwark and Berserker still have the tether in the build and lose it with their new layout. The old rule and how it was built: [`handoff-log.md`](handoff-log.md), 2026-12-24.
+**Dropped for every suit (owner, 2026-12-24).** Effects work without the set's torso. Only Super T-45's disguise needs all six pieces: each piece counts itself in a global, and a script adds the ability at six (**proven**; save and reload with all six on is not checked). Berserker still has the tether in the build and loses it with its new layout; Bulwark's is out. The old rule and how it was built: [`handoff-log.md`](handoff-log.md), 2026-12-24.
 
 ## Records of worn effects
 
