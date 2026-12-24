@@ -3,7 +3,7 @@
 Phase: Prototype
 Updated: 2026-12-24. Branch: `feature/aggro-legs`.
 
-- **State:** built, played, locked. **First set through the line.** The taunt, Braced, Pneumatic and Padded are tethered to the torso, played. **Changed 2026-12-24, not played:** the right leg has Asbestos (+15 energy resistance) instead of a second Pneumatic, which added nothing.
+- **State:** built, played, locked. **First set through the line.** The taunt, Braced, Pneumatic and Padded are tethered to the torso, played. **Changed 2026-12-24, not played:** the right leg has Calibrated Shocks in its Misc slot instead of a second Pneumatic, which should add nothing (a one-rank perk). Asbestos was looked at and dropped: only +15 energy resistance.
 - **Files:** `build/sentry.py`, `models/writesentry.py`, `papyrus/PAX/SentryTaunt.psc`; quick build `build/sentry-quick.sh`
 - **Words and abilities:** [`text.md`](text.md), the owner edits it; `build/text-quick.sh` puts the words in the game. Compare its `abilities` lines with the sheet at the start of a session; where they differ, the owner changed something.
 - **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.

@@ -10,7 +10,7 @@ This is the plan, not proof of what is built: a suit with open gaps does not mat
 
 | Suit | Torso | Left arm | Right arm | Left leg | Right leg | Helmet |
 |---|---|---|---|---|---|---|
-| **Bulwark** | Medic Pump and Dense. | 🔒 Block taunt: enemies already fighting within 14 m turn on you, on every block. Braced. | Optimized Bracers. | Pneumatic 🔒. | Asbestos: +15 energy resistance 🔒. | VATS Matrix Overlay. Padded 🔒. |
+| **Bulwark** | Medic Pump and Dense. | 🔒 Block taunt: enemies already fighting within 14 m turn on you, on every block. Braced. | Optimized Bracers. | Pneumatic 🔒. | Calibrated Shocks: +50 carry weight. | VATS Matrix Overlay. Padded 🔒. |
 | **Berserker** | Welded Rebar: melee attackers get hurt. Dense. | Optimized Bracers. | same | Pneumatic 🔒. | A second Pneumatic that adds to the left leg's 🔒. | 🔒 War cry on a melee kill: enemies already fighting within 14 m turn on you, and you do 10% more melee damage for 10 seconds. |
 | **Super T-45** | +1 Strength. While blocking, explosions do half damage and everything else 20% less. | +1 Strength and Braced 🔒. | +1 Strength 🔒. | +1 Strength 🔒. | same | +1 Strength 🔒. Super mutant disguise (needs all six pieces): one hit blows it, and it comes back after 20 quiet seconds. |
 | **Cherry Bomb** | Blocking uses up a Nuka Cherry, fires both launchers and gives back what drinking it would. Until that is built: Kinetic Dynamo. | Kinetic Servos 🔒. | same | Overdrive Servos. | same | Optimized Servos 🔒. |

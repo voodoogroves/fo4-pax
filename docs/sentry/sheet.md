@@ -10,7 +10,7 @@
 | | Braced | **Tethered** |
 | Right arm | Optimized Bracers | Free |
 | Left leg | Pneumatic | **Tethered** |
-| Right leg | Asbestos: +15 energy resistance (owner, 2026-12-24; not played) | **Tethered** |
+| Right leg | Calibrated Shocks (owner, 2026-12-24; not played) | Free |
 | Helmet | VATS Matrix Overlay | Free |
 | | Padded | **Tethered** |
 
