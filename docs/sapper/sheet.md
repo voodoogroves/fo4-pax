@@ -1,5 +1,7 @@
 # Sapper: build sheet
 
+> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+
 **Job:** the Railroad's engineer: tools, explosives, and getting out again.
 **Frame:** T-51. **State:** only the torso is built and played.
 **Look:** tidy, strapped-on tools, not junk. One Mr. Handy arm over the left shoulder. A bomb-suit neck guard.

@@ -1,5 +1,7 @@
 # Berserker: build sheet
 
+> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+
 **Job:** ride or die on melee. Every melee kill pulls the rest onto you and makes you hit harder.
 **Frame:** T-60. **State:** built, locked; tethered, played. **Look:** Wasteland sentry war plates, spikes, horned crest, red lamp.
 

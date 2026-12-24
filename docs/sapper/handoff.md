@@ -7,11 +7,11 @@ Updated: 2026-12-23. No active branch; the torso is in `main`.
 - **Not started:** arms, legs, helmet, neck guard, all effects, the final recipe.
 
 ## Next
-1. Agree on the effects in [`sheet.md`](sheet.md) with the owner.
+1. The effects are in [`../balance-pass.md`](../balance-pass.md), "Sapper"; the torso's is called Handy. Still open: the right arm. Then move them into [`sheet.md`](sheet.md).
 2. Mock up the legs: tools and pouches strapped on, no U pipe (scrapped 2026-12-23).
 3. Then the arms, helmet and neck guard.
 
 ## Open
-- Can a perk match only chosen weapons (tools)? The arms' effect depends on it.
+- Can a perk match only chosen weapons (tools)? Handy, on the torso, depends on it.
 
 New ids come from Sapper's block in `build/MAP.md`.

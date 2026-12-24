@@ -8,6 +8,8 @@ Updated: 2026-12-23. Everything is in `main` (PR #60 merged). Worktree: `work/wt
 - **No real armor pieces, records or effects.**
 
 ## Next
+The effects are in [`../balance-pass.md`](../balance-pass.md), "Pharos"; the sheet still has older ones.
+
 1. Ask what the last test showed: does the light stay in the housing as the head turns, what shows with the lamp off, and how is first person?
 2. Color: bronze and verdigris. Then the flicker.
 3. The real helmet and torso as their own pieces.
