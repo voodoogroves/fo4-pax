@@ -39,3 +39,40 @@ History and findings. Where it disagrees with [`sheet.md`](sheet.md), the sheet 
 - Motion: see "Animation" in section B (rigid arms; idle motion is a post-1.0 question).
 - Also on file: the Nuka-World T-51 ideas (Nuka radiation helmet mod, "Liquid Diet", Mr. Frosty propellers, Nuka boost); see Post-1.0.
 - Needs: Automatron (arms), Nuka-World (Operator parts), the grenade CC (nail gun, saw blade launcher).
+
+## Handy: longer throws, how to build it (2026-12-24, researched, not built)
+
+**One hidden perk on the torso, no script, no F4SE.** The perk multiplies the speed of what you throw; faster means farther.
+
+- **Entry point 103, `Mod Actor Grenade Speed Mult`**, function 3 (multiply), **1 condition tab** (perk owner only). The number is from xEdit's source (`wbDefinitionsFO4.pas`); the tab from a modder's notes, below. xEdit's issue #215 lists it as unused in vanilla, so there is no vanilla perk to copy from.
+- **Same chain as Super T-45's shield perk:** copy `super_arm_effects()` in `build/build_plugin.py` (perk, a copy of the vanilla add-perk effect, one constant enchantment on the armor record's `EITM`). Ids from Sapper's block in `build/MAP.md`.
+- The perk's entry, in that style:
+
+```python
+GRENADE_SPEED, HANDY_THROW = 103, 1.4       # Mod Actor Grenade Speed Mult
+
+body += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((GRENADE_SPEED, 3, 1))),
+         sub("EPFT", b"\x01"), sub("EPFB", struct.pack("<H", 0)),
+         sub("EPFD", struct.pack("<f", HANDY_THROW)), sub("PRKF", b"")]
+```
+
+- The tool damage can be a second entry in the same perk, numbered 1 in `EPFB`. The torso's one worn enchantment holds everything it does.
+
+**Start at 1.4.** By plain physics distance grows with the square of the speed: 1.25 is about 1.5 times as far, 1.4 about twice, 1.7 about three times. Not measured in game.
+
+**Evidence**
+
+| Source | Says | Trust |
+|---|---|---|
+| Modder's notes, fallout.wiki `User:Alegendv1` (search excerpt only; the page refuses automated reads) | The entry speeds up the thrown grenade, not the animation. Thrown far enough, it may never explode. Speed also changes the bounce | Good |
+| Thorgosh's Perk Overhaul, Nexus 16765 | A perk that throws grenades 50% farther. Method not stated: open it in xEdit if ours fails | Good for the idea |
+| Nexus forum topic 9532268 | A perk with this entry at 9999 threw very far, and still did after the mod was removed | Weak: VR, where throwing differs |
+
+**To check in game**
+- [ ] Farther than without the torso, from the same spot
+- [ ] Torso off: back to normal, also after save and reload
+- [ ] The fuse: does it blow up in the air before landing?
+- [ ] The aiming arc (Demolition Expert 2) still shows where it lands
+- [ ] Mines and Molotovs: farther too?
+
+If the entry does nothing, drop longer throws from Handy. A script that throws a faster copy is more work and more fragile than it is worth.

@@ -12,6 +12,7 @@ Updated: 2026-12-23. No active branch; the torso is in `main`.
 3. Then the arms, helmet and neck guard.
 
 ## Open
+- Handy's longer throws have a recipe, not built: [`notes.md`](notes.md), last section.
 - Can a perk match only chosen weapons (tools)? Handy, on the torso, depends on it.
 
 New ids come from Sapper's block in `build/MAP.md`.
