@@ -1,5 +1,7 @@
 # Pack Pouncer: build sheet
 
+> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+
 **Job:** see prey, leap, land on it, punch.
 **Frame:** X-01. **State:** built, played, locked. **Look:** Pack fur, feathers, blades and bird mask.
 

@@ -1,5 +1,7 @@
 # Pharos: build sheet
 
+> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+
 **Job:** a walking lighthouse: see far, protect the people near you, stagger what comes at them.
 **Frame:** T-51. **State:** the beacon works as a test; no real armor pieces yet.
 **Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, diver tank low on the back, red and green shoulder lamps.

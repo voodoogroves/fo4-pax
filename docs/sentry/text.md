@@ -9,21 +9,21 @@ Edit the words after each colon. Keep every text on one line.
 
 ## general
 word: Bulwark
-recipe: Uses up the matching T-60 piece, its servo mod, a Lining F and the light metal armor mod that lining borrows.
+recipe: Uses up the matching T-60 piece, plus the parts for a Lining F and for any mod built in.
 
 ## torso
 name: Bulwark T60 torso
-description: The heart of the set: the other pieces lean on it. Dense plating shrugs off explosions, and the Medic Pump uses a Stimpak for you when you're badly hurt.
-abilities: Medic Pump and Dense.
-lining name: Lining F, Dense
-lining description: Lining F armor with Dense plating: reduces explosive damage.
+description: You hold the line, your friends feel better. Guardian: block in a fight, and everyone nearby who isn't an enemy heals a little.
+abilities: Guardian: every block in combat heals everyone within 14 m who is not hostile, 10% of their full health.
+lining name: Lining F
+lining description: Lining F armor.
 
 ## left arm
 name: Bulwark T60 left arm
-description: A manhole cover for a shield. Block, and every enemy in the fight nearby comes for you. Braced, so melee hits hurt less while you block. Needs the Bulwark torso.
-abilities: Block taunt: enemies already fighting within 14 m turn on you, on every block. Braced. Both need the torso.
+description: A manhole cover for a shield. Braced, so the melee hits that push through your block hurt less.
+abilities: Braced, as strong as the vanilla mod: less melee damage while blocking.
 lining name: Lining F, Braced
-lining description: Lining F armor, Braced: less melee damage while blocking. Needs the Bulwark torso.
+lining description: Lining F armor, braced for blocking.
 
 ## right arm
 name: Bulwark T60 right arm
@@ -33,21 +33,21 @@ lining name: Lining F
 
 ## left leg
 name: Bulwark T60 left leg
-description: Sentry bot plating over the shin. Pneumatic: hits have a harder time staggering you. Needs the Bulwark torso.
-abilities: Pneumatic (needs the torso).
-lining name: Lining F, Pneumatic
-lining description: Lining F armor, Pneumatic: harder to stagger. Needs the Bulwark torso.
+description: Sentry bot plating over the shin. Kinetic Dynamo: getting hit gives you back AP, and you'll be getting hit.
+abilities: Kinetic Dynamo.
+lining name: Lining F
+lining description: Lining F armor.
 
 ## right leg
 name: Bulwark T60 right leg
-description: Sentry bot plating over the shin. Calibrated Shocks let you carry more.
-abilities: Calibrated Shocks: +50 carry weight.
+description: Sentry bot plating over the shin. The Medic Pump uses a Stimpak for you when you're badly hurt.
+abilities: Medic Pump.
 lining name: Lining F
 lining description: Lining F armor.
 
 ## helmet
 name: Bulwark T60 helmet
-description: Sentry bot plates over the top and back. VATS Matrix Overlay raises your VATS hit chance. Padded against explosions: needs the Bulwark torso.
-abilities: VATS Matrix Overlay. Padded (needs the torso).
-lining name: Lining F, Padded
-lining description: Lining F armor, Padded: reduces explosive damage. Needs the Bulwark torso.
+description: Sentry bot plates over the top and back, and a face nobody can ignore. Block, and every enemy in the fight nearby comes for you.
+abilities: Block taunt: enemies already fighting within 14 m turn on you, on every block.
+lining name: Lining F
+lining description: Lining F armor.

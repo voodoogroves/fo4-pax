@@ -1,5 +1,7 @@
 # Scrappy Raider: build sheet
 
+> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+
 **Job:** the first suit. Weak protection, a lot of health, and a shotgun blast when you block.
 **Frame:** Raider. **State:** built, played, locked. **Look:** road signs, toys and kitchen junk welded on.
 

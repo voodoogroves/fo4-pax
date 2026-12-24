@@ -5,7 +5,7 @@ Rule (owner, 2026-12-05): **touch only what we need.** Every change to something
 Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapper torso). Nothing here was tested against other mods.
 
 ## The plugin
-- A light plugin (ESL flagged) with **two masters, Fallout4.esm and DLCNukaWorld.esm** (since 2026-12-13: Pack Pouncer's recipes use up Pack items from Nuka-World). No Creation Club master. All DLC is required for PAX 1.0 (decisions, 2026-12-11).
+- A light plugin (ESL flagged) with **two masters, Fallout4.esm and DLCNukaWorld.esm** (since 2026-12-13: Pack Pouncer's recipes use up Pack items from Nuka-World). No Creation Club master yet; they are allowed (owner, 2026-12-24), and each one used gets listed here. All DLC is required for PAX 1.0 (decisions, 2026-12-11).
 - **It overrides no vanilla record.** The only non-new record is the file header. So no other mod can win a record conflict against PAX, and PAX wins none against them.
 - New records only (own ID range `0x020008xx` to `0x020009xx`, the high byte 02 because Nuka-World is the second master): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
 - Record IDs are fixed and never reused, so saves stay valid across updates.

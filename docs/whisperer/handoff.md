@@ -8,12 +8,12 @@ Updated: 2026-12-23. No active branch; everything built is in `main`.
 - **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
 
 ## Next
-1. Tether the limb and helmet effects (gap 1).
-2. Add the "Needs the torso" line to the text (gap 2).
+**No launch per change:** build, read it back, add the checks to [`../play-session.md`](../play-session.md).
+
+1. New layout: move Dark Whisperer's section of [`../balance-pass.md`](../balance-pass.md) into [`sheet.md`](sheet.md) and [`text.md`](text.md), then build it. No tether.
+2. Fix the cooldowns so they survive a relaunch (`WhispererPulse`, `WhispererRoar`).
 3. Play checklist.
 
 ## Know first
-- The tether method comes from Bulwark ([`../production-spec.md`](../production-spec.md), "The tether rule"). Do that set first.
-- Nothing else about the set changes.
-- The pacify bonus is set when the arm goes on, so its script must also notice the torso coming off.
+- The pacify bonus moves from the right arm to the torso, next to the frenzy pulse.
 - Pieces already crafted keep their old effects: craft new ones on a clean save.
