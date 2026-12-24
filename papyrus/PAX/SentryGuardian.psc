@@ -6,7 +6,7 @@ Block detection is as PAX:SentryTaunt.}
 
 float Property Look = 0.1 AutoReadOnly          ; seconds between looks for a block
 float Property Radius = 980.0 AutoReadOnly      ; game units: 14 meters at about 70 units a meter
-float Property Share = 0.05 AutoReadOnly        ; of each one's full health, a block
+float Property Share = 0.1 AutoReadOnly         ; of each one's full health, a block (owner, 2026-12-24)
 int Property LookTimer = 1 AutoReadOnly
 bool Property TestMessages = true AutoReadOnly  ; say on screen what a block did. False for the release build
 
@@ -52,17 +52,21 @@ Function Mend()
 	Gather(0x0006D7B6, friends)      ; ActorTypeSuperMutant
 	ActorValue health = Game.GetHealthAV()
 	int healed = 0
+	string report = ""
 	int i = 0
 	While i < friends.Length
 		float part = friends[i].GetValuePercentage(health)      ; 0 to 1
 		If part > 0.0 && part < 1.0
 			friends[i].RestoreValue(health, friends[i].GetValue(health) / part * Share)
 			healed += 1
+			If TestMessages && healed <= 4
+				report += " " + (part * 100.0) as int + "% to " + (friends[i].GetValuePercentage(health) * 100.0) as int + "%."
+			EndIf
 		EndIf
 		i += 1
 	EndWhile
 	If TestMessages
-		Debug.Notification("Guardian: " + friends.Length + " friends near, healed " + healed)
+		Debug.Notification("Guardian: " + friends.Length + " friends near, healed " + healed + "." + report)
 	EndIf
 EndFunction
 

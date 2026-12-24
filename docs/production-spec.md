@@ -33,7 +33,7 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 ## Records of worn effects
 
 - An armor piece has one worn enchantment, so all its effects share it. A mod's own properties cannot carry a condition.
-- Vanilla's Braced gives blocking twice: 25 from its enchantment and 15 written straight on the mod.
+- Vanilla's Braced holds two numbers: 25 in its enchantment and 15 written straight on the mod. Worn on Bulwark's arm with both, the stat reads 15 (`ArmorBlockPercent`, 2026-12-24).
 - Copied vanilla effects have read 0 in game before. Read the value in game, not only the record.
 
 ## Numbers

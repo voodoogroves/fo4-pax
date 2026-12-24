@@ -14,16 +14,16 @@ recipe: Uses up the matching T-60 piece, plus the parts for a Lining F and for a
 ## torso
 name: Bulwark T60 torso
 description: You hold the line, your friends feel better. Guardian: block in a fight, and everyone nearby who isn't an enemy heals a little.
-abilities: Guardian: every block in combat heals everyone within 14 m who is not hostile, 5% of their full health.
+abilities: Guardian: every block in combat heals everyone within 14 m who is not hostile, 10% of their full health.
 lining name: Lining F
 lining description: Lining F armor.
 
 ## left arm
 name: Bulwark T60 left arm
-description: A manhole cover for a shield. Block with it and you take less damage.
-abilities: Shield: less damage while blocking.
-lining name: Lining F
-lining description: Lining F armor.
+description: A manhole cover for a shield. Braced, so the melee hits that push through your block hurt less.
+abilities: Braced, as strong as the vanilla mod: less melee damage while blocking.
+lining name: Lining F, Braced
+lining description: Lining F armor, braced for blocking.
 
 ## right arm
 name: Bulwark T60 right arm

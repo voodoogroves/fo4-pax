@@ -90,3 +90,19 @@ Two defense-first sets on the T-60, a pair of the same idea from two sentry sour
   - **Build work when done:** remove the Bulwark spell cast from `papyrus/PAX/SentryTaunt.psc` (and its spell records, or leave them unused; ids are never reused); update the left arm's description in `docs/sentry/text.md` and the notes ("14 m pull plus 100 DR / ER" in `sentry/notes.md` is stale already).
   - **Berserker (owner, 2026-12-22):** the melee-kill boost **drops the +100 DR and keeps only the +10% melee damage for 10 s** ("ride or die on melee"). Build work later: `HIDE_DR` to 0 / remove the Fortify Damage Resist effect from `PAXBerserkerHide` in `build/berserker.py`, update the helmet text and `berserker/notes.md`. **Berserker stays at Lining F, same as Bulwark** (owner: both will get a lot of attention); the two T-60 sets differ by their effects, not their numbers.
   - **Bulwark helmet:** VATS Matrix stays (native, free; not objected to). Tethered later: Braced, taunt, Pneumatic, Padded.
+
+## Shield tests (2026-12-24)
+
+The left arm first had our own perk: all damage x0.85 while blocking (entry point 36 with `IsBlocking`, as the Cavalier's legendary effect). The owner tested it in the full suit with a throwaway script, which is not kept. It alternated the perk hit by hit and read the health lost.
+
+| Test | Without | With the shield |
+|---|---|---|
+| Frag blasts placed by script, blocking | 30.86 (3) | 30.86 (3) |
+| Combat rifle, blocked bullets | 5.25 (5 hits) | 5.58 (4 hits) |
+| Sledgehammer, blocked | no hit cost health | 21.10 (2 hits) |
+
+- **31 blocks against one raider with a sledgehammer:** nearly all made the raider recoil and cost nothing. A few, likely power attacks, pushed through (owner).
+- One block lasts about 0.57 s. It is an animation, not a hold.
+- Not proven: why the perk did nothing. The samples are small, and a script-placed blast has no attacker or weapon. Super T-45's all-damage cut uses the same entry point and condition, so it may do nothing either.
+- **Outcome (owner):** vanilla's Braced on every shield arm. The perk is gone and its ids are retired.
+- **Braced on the arm (played):** `player.getav ArmorBlockPercent` reads 15 with it, 0 without.
