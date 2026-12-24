@@ -11,19 +11,17 @@ import settext
 SUITS = ("sentry", "berserker", "super", "cherrybomb", "bearowl", "whisperer", "scrappy", "sapper", "pharos")      # the order of docs/handoff.md
 PAGE = settext.DOCS / "suits.md"
 LOCK = "\U0001F512"
-TETHER = ((r"\s*\(needs the torso\)", ""), (r"\s*\bNeeds the torso\.", ""), (r"\s*\b(?:Both|All) need the torso\.", ""))
+WHOLE = r"\s*\b(?:Needs|(?:Both|All) need) the torso\."      # a sentence of its own: everything on the piece
 
 
 def cell(words):
-    """One ability line for the grid: the torso rule becomes a lock, ideas and undecided ones are in italics."""
-    locked = False
-    for pattern, new in TETHER:
-        words, n = re.subn(pattern, new, words)
-        locked = locked or n > 0
-    words = words.strip().replace("|", "/")
+    """One ability line for the grid: the torso rule becomes a lock (behind the one effect, or in front for the whole piece); ideas are in italics."""
+    words = words.replace("|", "/").replace(" (needs the torso)", " " + LOCK)
+    words, whole = re.subn(WHOLE, "", words)
+    words = words.strip()
     if words.startswith(("Idea", "Undecided")):
         words = "*%s*" % words
-    return words + (" " + LOCK if locked else "")
+    return (LOCK + " " if whole else "") + words
 
 
 def field(sheet, name, where):
@@ -60,7 +58,7 @@ def page():
                       "Made by `build/suits.py` at every build. **Do not edit this page:** change the `abilities` lines in `<suit>/text.md` or the suit's `sheet.md`.", "",
                       "This is the plan, not proof of what is built: a suit with open gaps does not match it yet.", "",
                       "## What is on each piece", "",
-                      LOCK + " works only with that suit's torso on. *Italics*: an idea, or undecided.", "",
+                      LOCK + " works only with that suit's torso on: behind one effect it means that effect, in front it means everything on the piece. *Italics*: an idea, or undecided.", "",
                       "| Suit | Torso | Left arm | Right arm | Left leg | Right leg | Helmet |", "|---|---|---|---|---|---|---|"] + grid
                      + ["", "## Job, armor and state", "", "| Suit | Frame | Job | Numbers | State | Open gaps |", "|---|---|---|---|---|---|"] + facts) + "\n"
 
