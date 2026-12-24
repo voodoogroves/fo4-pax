@@ -10,7 +10,7 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint.
 Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, the light metal armor mod its lining borrows,
 and (left arm) steel and a Blood Pack (`EXTRAS`).
-Ids `0x02000990` to `0x020009B2` and the tether's `0x02000A60` to `0x02000A62`, never reused (`0x020009B1`, the dropped resistance spell, is retired).
+Ids `0x02000990` to `0x020009B2` and the tether's `0x02000A60` to `0x02000A62` and `0x02000A6B`, never reused (`0x020009B1`, the dropped resistance spell, is retired).
 """
 import struct
 from pathlib import Path
@@ -50,21 +50,22 @@ LINING_F = {"PAXSentryArmLeft": 0x18209D, "PAXSentryArmRight": 0x18209D, "PAXSen
             "PAXSentryTorso": 0x1820A1, "PAXSentryHelm": 0x18209C}
 # Our own lining per piece where it carries a regular-armor mod's effect (those mods attach to the wrong slot): our lining id,
 # the mod it borrows from, how many of its last property entries to copy (enchantment, keyword, and for Braced a property), the name.
-# The defense concept (owner 2026-12-18): Dense torso, Braced left arm, Pneumatic legs, Padded helmet.
+# The defense concept (owner 2026-12-18): Dense torso, Braced left arm, Pneumatic left leg, Padded helmet; Asbestos on the right leg (owner, 2026-12-24:
+# a second Pneumatic adds nothing, it is a one-rank perk).
 LINING_PLUS = {"PAXSentryTorso": (0x020009AA, 0x245B14, 2, "Lining F, Dense"),
                "PAXSentryArmLeft": (0x020009AB, 0x1833A0, 3, "Lining F, Braced"),
                "PAXSentryLegLeft": (0x020009AC, 0x245AEB, 2, "Lining F, Pneumatic"),
-               "PAXSentryLegRight": (0x020009AD, 0x245AEB, 2, "Lining F, Pneumatic"),
+               "PAXSentryLegRight": (0x020009AD, 0x245ACF, 2, "Lining F, Asbestos"),
                "PAXSentryHelm": (0x020009A9, 0x245AB0, 2, "Lining F, Padded")}
 # The tether (docs/production-spec.md): off the torso, a borrowed effect cannot stay in the lining, because a mod's entries take no condition.
 # The lining keeps only the borrowed mod's name keyword, and the effect sits on the piece's worn enchantment, on only while the torso is worn.
 # Per piece: our enchantment's id (None: it joins the taunt's), the vanilla effect, its strength. Dense stays in the torso's lining: the root.
 # Braced gave 25 from its enchantment and 15 from a direct actor value entry on the same value (ArmorBlockPercent): 40 together.
 TETHERED = {"PAXSentryArmLeft": (None, 0x0018330F, 40.0),             # Braced: ArmorBlockModEffect
-            "PAXSentryLegLeft": (0x02000A61, 0x00245AFF, 1.0),        # Pneumatic: ArmorLessStaggerEffect, one enchantment for both legs
-            "PAXSentryLegRight": (0x02000A61, 0x00245AFF, 1.0),
+            "PAXSentryLegLeft": (0x02000A61, 0x00245AFF, 1.0),        # Pneumatic: ArmorLessStaggerEffect
+            "PAXSentryLegRight": (0x02000A6B, 0x000559A4, 15.0),      # Asbestos: vanilla writes +15 energy resistance on the mod; AbFortifyResistEnergy here
             "PAXSentryHelm": (0x02000A62, 0x00245AC9, 1.0)}           # Padded: ArmorExplosion1Effect
-TETHER_NAMES = {0x02000A61: ("PAXSentryLegEnch", "Pneumatic"), 0x02000A62: ("PAXSentryHelmEnch", "Padded")}
+TETHER_NAMES = {0x02000A61: ("PAXSentryLegEnch", "Pneumatic"), 0x02000A6B: ("PAXSentryLegRightEnch", "Asbestos"), 0x02000A62: ("PAXSentryHelmEnch", "Padded")}
 WORN_HAS_KEYWORD = 682
 HEADLAMP_VANILLA = 0x19B652                                       # PA_T60_Helmet_Headlamp_Bright: the bright lamp (owner, 2026-12-19); plain is 0x1507B4
 HEADLAMP = 0x020009B2        # our copy of that mod with the T-60 bright lamp's own model (vanilla points the T-60 mod at the T-45 lamp, which lit 90 degrees off in third person)
@@ -76,7 +77,7 @@ SLOT = {"PAXSentryTorso": 0x18103F,                       # PA_T60_Torso_Misc_Me
         "PAXSentryHelm": 0x20374C}                        # PA_T60_Helmet_Misc_VATSChance, VATS Matrix Overlay
 # Recipe (owner, 2026-12-19): the T-60 piece, the vanilla recipes of its Misc mod and Lining F, the vanilla light-metal-armor recipe of the mod
 # the lining borrows (`METAL_LINING`: Dense, Braced, Pneumatic, Padded), extra steel on the shield arm, and one Blood Pack on that arm for the pull.
-METAL_LINING = {"PAXSentryTorso": 0x245B10, "PAXSentryArmLeft": 0x194093, "PAXSentryLegLeft": 0x245AE7, "PAXSentryLegRight": 0x245AE7,
+METAL_LINING = {"PAXSentryTorso": 0x245B10, "PAXSentryArmLeft": 0x194093, "PAXSentryLegLeft": 0x245AE7, "PAXSentryLegRight": 0x245AD1,
                 "PAXSentryHelm": 0x245AAC}       # Metal_Lining_Torso_Explosion2, _LimbArm_BetterBlocking, _Torso_LessStagger, _Torso_Explosion1
 STEEL, BLOOD_PACK = 0x0001FABD, 0x00052409        # c_Steel, Bloodpack
 EXTRAS = {"PAXSentryArmLeft": ((STEEL, 10), (BLOOD_PACK, 1))}
@@ -112,7 +113,7 @@ def tethered(edid):
 
 
 def tether_enchantments():
-    """The worn enchantments of the legs (shared) and the helmet."""
+    """The worn enchantments of the legs and the helmet."""
     pieces = {ids[0]: edid for edid, ids in TETHERED.items() if ids[0]}
     return [record("ENCH", i, b"".join([
         text("EDID", TETHER_NAMES[i][0]), sub("OBND", bytes(12)), text("FULL", TETHER_NAMES[i][1]),

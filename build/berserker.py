@@ -12,7 +12,8 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writeberserk
 Recipes sit on the PAX tab and use up the matching T-60 piece, Lining F's vanilla recipe, the installed mods' recipes and the robot workbench price of the sentry plates it wears (`PLATES`).
 Names and descriptions: docs/berserker/text.md. Ids `0x020009B3` to `0x020009CA` (four a piece, in the order of PIECES), never reused;
 `0x020009CB` to `0x020009CD` are the war cry, `0x020009D1` to `0x020009D5` the mods and linings, `0x02000A63` to `0x02000A65` the tether,
-`0x02000A66` and `0x02000A67` the melee boost's perk and effect, `0x02000A68` the torso's Dense lining.
+`0x02000A66` and `0x02000A67` the melee boost's perk and effect, `0x02000A68` the torso's Dense lining,
+`0x02000A69` and `0x02000A6A` the right leg's second Pneumatic.
 """
 import struct
 
@@ -71,7 +72,10 @@ LINING_PLUS = {"PAXBerserkerTorso": (0x02000A68, 0x245B14, 2),        # Dense (o
 TORSO_MARKER = 0x02000A63        # PAXBerserkerTorsoWorn, on the torso only; papyrus/PAX/BerserkerRoar.psc looks for it too
 # Per piece: our worn enchantment's id, its editor id and name, the vanilla effect, its strength (as in the vanilla enchantment).
 TETHERED = {"PAXBerserkerLegLeft": (0x02000A64, "PAXBerserkerLegLeftEnch", "Pneumatic", 0x00245AFF, 1.0),       # ArmorLessStaggerEffect
-            "PAXBerserkerLegRight": (0x02000A65, "PAXBerserkerLegRightEnch", "Pneumatic", 0x00245AFF, 1.0)}
+            "PAXBerserkerLegRight": (0x02000A65, "PAXBerserkerLegRightEnch", "Pneumatic", 0x02000A6A, 1.0)}      # STAGGER_EFFECT
+# Vanilla's Pneumatic is a one-rank perk, so two pieces that give it count once. The right leg applies our own copy of the perk instead, and the
+# two together take two steps off a stagger (owner, 2026-12-24: a step up fits the melee suit). To prove in game.
+PNEUMATIC_PERK, PNEUMATIC_EFFECT, STAGGER_PERK, STAGGER_EFFECT = 0x00245AFE, 0x00245AFF, 0x02000A69, 0x02000A6A
 METAL_LINING = {"PAXBerserkerTorso": 0x245B10, "PAXBerserkerLegLeft": 0x245AE7, "PAXBerserkerLegRight": 0x245AE7}
 
 
@@ -163,6 +167,18 @@ def piece(vanilla_piece, model_mod, ids, edid, model):
     return [mod] + extra, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": word, "T-60f": word}, mod_words=False)   # Lining F reads "T-60f"
 
 
+def second_pneumatic():
+    """Our copy of vanilla's Pneumatic perk, and of the effect that applies it."""
+    fields = [text("EDID", "PAXBerserkerStaggerPerk") if t == "EDID" else text(t, "Pneumatic") if t in ("FULL", "DESC") else sub(t, d)
+              for t, d in vanilla("PERK", PNEUMATIC_PERK)]
+    data, old = dict(vanilla("MGEF", PNEUMATIC_EFFECT))["DATA"], struct.pack("<I", PNEUMATIC_PERK)
+    if data.count(old) != 1:
+        raise SystemExit("FAIL: the Pneumatic effect is not as expected")
+    return record("PERK", STAGGER_PERK, b"".join(fields)), record("MGEF", STAGGER_EFFECT, b"".join([
+        text("EDID", "PAXBerserkerStaggerEffect"), text("FULL", "Pneumatic"), sub("DATA", data.replace(old, struct.pack("<I", STAGGER_PERK))),
+        sub("SNDD", b""), sub("DNAM", bytes(4))]))
+
+
 def torso_marker():
     """The keyword that says the Berserker torso is worn: laid out as vanilla's plain keywords."""
     return record("KYWD", TORSO_MARKER, text("EDID", "PAXBerserkerTorsoWorn") + u32("CNAM", 0x00FFFFFF) + u32("TNAM", 0))
@@ -218,4 +234,5 @@ def groups():
               for k, (source, like, label, words) in CLONES.items()]
     effect, worn, spell = roar()
     perk, boost = melee_boost()
-    return [("KYWD", [torso_marker()]), ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("PERK", [perk]), ("MGEF", [effect, boost]), ("ENCH", [worn] + tether_enchantments()), ("SPEL", [spell]), ("COBJ", [m[2] for m in made]), ("OMOD", [o for m in made for o in m[0]] + clones)]
+    stagger_perk, stagger = second_pneumatic()
+    return [("KYWD", [torso_marker()]), ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("PERK", [perk, stagger_perk]), ("MGEF", [effect, boost, stagger]), ("ENCH", [worn] + tether_enchantments()), ("SPEL", [spell]), ("COBJ", [m[2] for m in made]), ("OMOD", [o for m in made for o in m[0]] + clones)]

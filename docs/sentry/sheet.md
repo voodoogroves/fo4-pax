@@ -9,7 +9,8 @@
 | Left arm | Block taunt: pulls enemies already fighting within 14 m, on every block (no cooldown). **Nothing else** | **Tethered** |
 | | Braced | **Tethered** |
 | Right arm | Optimized Bracers | Free |
-| Legs | Pneumatic | **Tethered** |
+| Left leg | Pneumatic | **Tethered** |
+| Right leg | Asbestos: +15 energy resistance (owner, 2026-12-24; not played) | **Tethered** |
 | Helmet | VATS Matrix Overlay | Free |
 | | Padded | **Tethered** |
 

@@ -40,10 +40,10 @@ lining description: Lining F armor, Pneumatic: harder to stagger. Needs the Bulw
 
 ## right leg
 name: Bulwark T60 right leg
-description: Sentry bot plating over the shin. Pneumatic: hits have a harder time staggering you. Needs the Bulwark torso.
-abilities: Pneumatic (needs the torso).
-lining name: Lining F, Pneumatic
-lining description: Lining F armor, Pneumatic: harder to stagger. Needs the Bulwark torso.
+description: Sentry bot plating over the shin. Asbestos lining: a little more energy resistance. Needs the Bulwark torso.
+abilities: Asbestos: +15 energy resistance (needs the torso).
+lining name: Lining F, Asbestos
+lining description: Lining F armor, Asbestos: more energy resistance. Needs the Bulwark torso.
 
 ## helmet
 name: Bulwark T60 helmet

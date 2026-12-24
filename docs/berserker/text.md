@@ -36,8 +36,8 @@ lining description: Lining F armor, Pneumatic: harder to stagger. Needs the Bers
 
 ## right leg
 name: Berserker T-60 right leg
-description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin. Pneumatic: hits have a harder time staggering you. Needs the Berserker torso.
-abilities: Pneumatic (needs the torso).
+description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin. Pneumatic, and it adds to the left leg's: together, hits have a very hard time staggering you. Needs the Berserker torso.
+abilities: A second Pneumatic that adds to the left leg's (needs the torso).
 lining name: Lining F, Pneumatic
 lining description: Lining F armor, Pneumatic: harder to stagger. Needs the Berserker torso.
 
