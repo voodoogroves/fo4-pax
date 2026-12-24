@@ -28,7 +28,7 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 ## The tether rule
 
-> **Being retired (owner, 2026-12-24),** as long as special effects stay on the torso and helmet. From now on only a special effect on a limb is tethered; the exceptions are listed in the balance pass. A suit that has it keeps it until its new layout is built, and loses it in that same change: [`balance-pass.md`](balance-pass.md).
+> **Being retired for every suit (owner, 2026-12-24).** Do not add it to any suit. Only Super T-45's disguise still needs all six pieces. A suit that has it keeps it until its new layout is built, and loses it in that same change: [`balance-pass.md`](balance-pass.md).
 
 A set's torso is its root.
 
@@ -76,7 +76,7 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 - Every set has `docs/<folder>/text.md`: names, descriptions, recipe text and a plain `abilities` line per piece. **The owner edits it.** The build reads it (`build/settext.py`) and stops on a missing or misspelled line. *Proven: the plugin came out the same after the move.*
 - `abilities` lines do not show in the game. When the owner changes one, the next session on that set updates the sheet and the code to match, and asks if the change breaks a rule here.
 - `build/text-quick.sh` rebuilds only the words and installs them.
-- A tethered effect says "Needs the `<set>` torso."
+- No effect says "Needs the `<set>` torso" any more; take that line out with the tether.
 
 ## Records
 
@@ -90,7 +90,7 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 - [ ] Built by `build/build.sh`, and the build checks pass
 - [ ] Played on a clean save with newly crafted pieces
 - [ ] Every recipe crafted once in game
-- [ ] If a limb has a special effect, tether checked: it works with the torso on and stops with it off
+- [ ] The old torso tether is gone: every effect works without the set's torso (except Super T-45's disguise)
 - [ ] If the look is fixed, a vanilla paint does not change it
 - [ ] First-person arms looked at
 - [ ] Frame rate acceptable on the Deck
@@ -102,7 +102,7 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 
 Neither exists yet:
 
-- Fail when a special effect on a limb has no tether, or a moved mod is off its home slot and not a listed exception.
+- Fail when a special effect is on a limb, or a moved mod is off its home slot, and it is not a listed exception.
 - Fail on a duplicate id, or an id outside its set's block.
 
 ## Models

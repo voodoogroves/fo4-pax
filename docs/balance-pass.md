@@ -36,17 +36,15 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 |---|---|
 | Super T-45's three +1 Strength limbs | Allowed, not tethered |
 | Cherry Bomb's Kinetic Servos (arms) and Optimized Servos (helmet) | Allowed, not tethered: odd placement is what makes it itself |
-| Dark Whisperer's right arm (chance to pacify) | Special effect on a limb: stays tethered to its torso |
+| Dark Whisperer's right arm (chance to pacify) | Allowed, not tethered |
 | Dark Whisperer's stealth on every piece | Allowed, the exception in rule 2 |
-| Sapper's right arm (longer throws) | Special effect on a limb: tethered to its torso |
 
-### The tether goes, as long as the rules above hold
+### The tether goes
 
-**Dropped by the owner, 2026-12-24, on condition that we stick to these rules.** It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two free special effects (one torso, one helmet). The rest are ordinary mods, or one of the exceptions listed above. Super T-45's disguise still needs all six pieces.
+**Dropped by the owner for every suit, 2026-12-24.** First on condition that the rules above hold, then outright, for all of them. It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two free special effects (one torso, one helmet). The rest are ordinary mods, or one of the exceptions listed above. Super T-45's disguise still needs all six pieces.
 
-- **A suit keeps its tether until its new layout is built.** Take it out in the same change, never on its own, or special effects still sitting on limbs run free.
-- **An exception to the rules brings the question back:** a special effect on a limb is either moved or tethered.
-- The build could enforce this (proposed): fail when a special effect on a limb has no tether, or a moved mod is off its home slot and not in the exceptions. It would replace the planned "no tether" check.
+- **A suit keeps its tether until its new layout is built.** Take it out in the same change.
+- The build could enforce this (proposed): fail when a special effect is on a limb, or a moved mod is off its home slot, and it is not in the exceptions. It would replace the planned "no tether" check.
 
 ## The nine suits
 
@@ -59,7 +57,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Frenzy pulse on block | Stealth only | +10 to the chance to pacify | Stealth only | Medic Pump |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
-| **Sapper** | Hazard sight: things that explode are highlighted | More damage with tools | Dense | Longer throws | Kinetic Dynamo | Stacking stagger reduction |
+| **Sapper** | Hazard sight: things that explode are highlighted | More damage with tools | Dense | Longer throws (may move to the torso) | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
 Linings and looks are not changed by this pass.
@@ -117,7 +115,8 @@ Linings and looks are not changed by this pass.
 - **Owner (2026-12-24):** longer throws and/or longer interaction range, and a sight that highlights things that explode: mines, oxygen tanks, fuel tanks and so on. This replaces the assistant's "explosives do more damage".
 - **Owner (2026-12-24):** the tool damage bonus goes on the torso.
 - **Settled 2026-12-24:** Dense moves to the left arm, because the torso holds the special effect and Dense is an ordinary mod.
-- **Proposed:** the sight on the helmet, longer throws on the right arm, tethered.
+- **Proposed:** the sight on the helmet.
+- **Open:** where longer throws go. The owner may bake them into the torso (2026-12-24), next to or instead of the tool damage; the right arm would then be free. Sapper has barely been started, so its whole row is a sketch.
 - **Longer throws, no script:** the Creation Kit wiki lists a perk entry point `Mod Actor Grenade Speed Mult`, without a description. Untested.
 - **Interaction range, left out for now:** the wiki lists no perk entry point for it. It is a game setting (`fActivatePickLength`), which would apply to every suit, and a forum post says changing it did nothing. `Mod Telekinesis Distance` is listed without a description; not a lead we have checked.
 - **The sight needs a script** and a list of what counts. Another mod already highlights mines in red; whether it needs F4SE was not found. Tanks are placed objects of many kinds, so the list has to be read from the game files.
@@ -183,7 +182,7 @@ Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launc
 
 ## Settled by the owner, 2026-12-24
 
-1. Sapper: tool damage on the torso, Dense on the left arm.
+1. Sapper: tool damage on the torso, Dense on the left arm. Longer throws may join the torso; open until Sapper is worked on.
 2. Scrappy: Optimized Bracers on the left leg, the bleed on the helmet.
 3. PR #84: its legs change before it merges.
 4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down.

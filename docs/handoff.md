@@ -19,7 +19,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 3 | [Super T-45](super/handoff.md) | T-45 | Built, played in its old form | Lock, Lining C, new layout (disguise keeps its six-piece check) | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher | [sheet](cherrybomb/sheet.md) |
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Built, played | New layout | [sheet](bearowl/sheet.md) |
-| 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | Built, played | New layout, tether on the right arm only | [sheet](whisperer/sheet.md) |
+| 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | Built, played | New layout | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | Built, played | New layout | [sheet](scrappy/sheet.md) |
 | 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |
 | 9 | [Pharos](pharos/handoff.md) | T-51 | Beacon test only | Everything else | [sheet](pharos/sheet.md) |
