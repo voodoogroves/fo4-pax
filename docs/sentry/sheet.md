@@ -18,7 +18,7 @@
 ## Gaps
 1. Drop the resist buff. **Built 2026-12-23**; resistance staying flat on a block was not reported. The spell is gone and its id `0x020009B1` is retired.
 2. ~~Tether the taunt, Braced, Pneumatic and Padded.~~ **Done, played 2026-12-23.**
-3. In [`text.md`](text.md): say what the taunt does on the left arm, and add "Needs the Bulwark torso." to the tethered pieces once the tether works. The owner's words.
+3. The descriptions in [`text.md`](text.md) say what each piece does and name the torso: **drafted 2026-12-23, waiting for the owner's edit.**
 
 ## Play checklist
 - [ ] The taunt in a real fight, and how long enemies stay on you

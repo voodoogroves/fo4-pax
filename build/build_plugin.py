@@ -103,10 +103,33 @@ def english_strings():
     return out
 
 
-def naming(formid=OWN_NAMING, edid="PAXScrapNaming", swaps=None):
-    """Our copy of the power armor naming rules, with the Raider words changed."""
+def without_mod_words(fields):
+    """The naming rules without the word a Misc mod puts in front ("Medical", "Bracers"): its rule set stays, with no names in it,
+    as vanilla's own unused sets are. One name is WNAM, KSIZ, KWDA, XNAM, YNAM; VNAM before them is how many there are."""
+    misc = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if esp.edid(r).startswith("dn_HasMisc_")}
+    sets = [[]]
+    for tag, data in fields:                             # split at each VNAM
+        if tag == "VNAM":
+            sets.append([])
+        sets[-1].append((tag, data))
+    out, emptied = list(sets[0]), 0
+    for part in sets[1:]:
+        keys = {k for t, d in part if t == "KWDA" for k in struct.unpack("<%dI" % (len(d) // 4), d)}
+        if keys and keys <= misc:
+            tail = [f for f in part if f[0] not in ("VNAM", "WNAM", "KSIZ", "KWDA", "XNAM", "YNAM")]
+            part, emptied = [("VNAM", bytes(4))] + tail, emptied + 1
+        out += part
+    if emptied != 1:
+        raise SystemExit("FAIL: expected one rule set of Misc mod words, found %d" % emptied)
+    return out
+
+
+def naming(formid=OWN_NAMING, edid="PAXScrapNaming", swaps=None, mod_words=True):
+    """Our copy of the power armor naming rules, with the Raider words changed. mod_words=False: no word from the Misc mod in front."""
     words, swaps = english_strings(), swaps or NAME_SWAPS
     fields = next(fields for _, formid, fields in esp.records(str(GAME), {"INNR"}) if formid == PA_NAMING)
+    if not mod_words:
+        fields = without_mod_words(fields)
     body, swapped = [], set()
     for tag, data in fields:
         if tag == "EDID":

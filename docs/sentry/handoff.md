@@ -1,7 +1,7 @@
 # Bulwark: handoff
 
 Phase: Prototype
-Updated: 2026-12-23. No active branch; everything built is in `main`.
+Updated: 2026-12-23. Branch: `feature/bulwark-plain-names`.
 
 - **State:** built, played, locked. **First set through the line.** The taunt, Braced, Pneumatic and Padded are tethered to the torso, played.
 - **Files:** `build/sentry.py`, `models/writesentry.py`, `papyrus/PAX/SentryTaunt.psc`; quick build `build/sentry-quick.sh`
@@ -9,7 +9,7 @@ Updated: 2026-12-23. No active branch; everything built is in `main`.
 - **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
 
 ## Next
-1. The owner's words for the left arm and "Needs the Bulwark torso." on the tethered pieces (gap 3), then the play checklist. Draft for the left arm, not approved: "A manhole cover for a shield. Block, and every enemy in the fight comes for you."
+1. The descriptions in [`text.md`](text.md) are drafts by the assistant (2026-12-23), in the game but not approved; the owner edits them. Then the play checklist.
 2. Glance at damage resistance while blocking: it should not change (the old buff is out of the build).
 
 ## Know first
