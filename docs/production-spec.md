@@ -24,11 +24,11 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 2. **One clear job**, said in one line at the top of its sheet. If two suits have the same line, one of them changes.
 3. **Every suit is locked.** Its mods and lining are fixed, and the workbench offers nothing to swap but paint. Every `ma_` keyword is stripped except the frame's and Material. *Proven on Cherry Bomb and others; Super T-45 is not locked yet. Scrappy also gives up paint.*
 4. **Each suit chooses whether its look is fixed**, and its sheet says so. To fix it, the model names our own materials, so a vanilla paint finds nothing to change. *Proven on Cherry Bomb.*
-5. **An effect sits on the piece where it makes sense** (a block effect on the blocking arm, a kill effect on the helmet). Any piece is fine as long as the tether rule is met.
+5. **An effect sits on the piece where it makes sense** (a block effect on the blocking arm, a kill effect on the helmet). What makes a suit special goes on its torso and helmet; limbs hold ordinary mods, one effect per piece ([`balance-pass.md`](balance-pass.md)).
 
 ## The tether rule
 
-> **Being retired (owner, 2026-12-24),** as long as special effects stay on the torso and helmet. Do not add it to more suits. A suit that has it keeps it until its new layout is built, and loses it in that same change: [`balance-pass.md`](balance-pass.md).
+> **Being retired (owner, 2026-12-24),** as long as special effects stay on the torso and helmet. From now on only a special effect on a limb is tethered; the exceptions are listed in the balance pass. A suit that has it keeps it until its new layout is built, and loses it in that same change: [`balance-pass.md`](balance-pass.md).
 
 A set's torso is its root.
 
@@ -90,7 +90,7 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 - [ ] Built by `build/build.sh`, and the build checks pass
 - [ ] Played on a clean save with newly crafted pieces
 - [ ] Every recipe crafted once in game
-- [ ] Tether checked: each tethered effect works with the torso on and stops with it off
+- [ ] If a limb has a special effect, tether checked: it works with the torso on and stops with it off
 - [ ] If the look is fixed, a vanilla paint does not change it
 - [ ] First-person arms looked at
 - [ ] Frame rate acceptable on the Deck
@@ -102,7 +102,7 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 
 Neither exists yet:
 
-- Fail when a moved or custom effect on a limb or helmet has no tether.
+- Fail when a special effect on a limb has no tether, or a moved mod is off its home slot and not a listed exception.
 - Fail on a duplicate id, or an id outside its set's block.
 
 ## Models

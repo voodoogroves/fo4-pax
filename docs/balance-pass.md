@@ -18,7 +18,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 4. **Every shield arm reduces damage** (owner), **while blocking**, by one shared amount, about 15% (proposed). The shield arms are Bulwark's and Super T-45's left arms.
 5. **A moved mod always goes to the same slot** (owner, for Medic Pump and Kinetic Dynamo; proposed for the rest). Two moved copies can then never be worn together.
 6. **Training always matters.** It is general, works only in power armor, and stacks with a similar effect on a suit. (owner)
-7. **Balance against the worst case:** the suit plus every training. (proposed; the owner asked to watch power creep)
+7. **Stacking is not a big worry.** (owner, 2026-12-24) Two of the same mod across suits may add up. Fix it only if play shows a real problem.
 
 | Moved effect | Home slot |
 |---|---|
@@ -28,13 +28,25 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 | Rusty Knuckles (bleed) | Helmet |
 | Optimized Bracers | Left leg |
 
+A mod on the slot the game made it for needs no home slot (Optimized Bracers on an arm, Cherry Bomb's Dynamo on its torso).
+
+**Limbs and helmets that do not fit rules 1 and 5:**
+
+| Piece | What happens |
+|---|---|
+| Super T-45's three +1 Strength limbs | Allowed, not tethered |
+| Cherry Bomb's Kinetic Servos (arms) and Optimized Servos (helmet) | Allowed, not tethered: odd placement is what makes it itself |
+| Dark Whisperer's right arm (chance to pacify) | Special effect on a limb: stays tethered to its torso |
+| Dark Whisperer's stealth on every piece | Allowed, the exception in rule 2 |
+| Sapper's right arm (longer throws) | Special effect on a limb: tethered to its torso |
+
 ### The tether goes, as long as the rules above hold
 
-**Dropped by the owner, 2026-12-24, on condition that we stick to these rules.** It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two special effects (one torso, one helmet), and the rest are ordinary mods with fixed homes. Super T-45's disguise still needs all six pieces.
+**Dropped by the owner, 2026-12-24, on condition that we stick to these rules.** It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two free special effects (one torso, one helmet). The rest are ordinary mods, or one of the exceptions listed above. Super T-45's disguise still needs all six pieces.
 
 - **A suit keeps its tether until its new layout is built.** Take it out in the same change, never on its own, or special effects still sitting on limbs run free.
 - **An exception to the rules brings the question back:** a special effect on a limb is either moved or tethered.
-- The build could enforce this (proposed): fail when a special effect is on a limb, or a moved mod is off its home slot. It would replace the planned "no tether" check.
+- The build could enforce this (proposed): fail when a special effect on a limb has no tether, or a moved mod is off its home slot and not in the exceptions. It would replace the planned "no tether" check.
 
 ## The nine suits
 
@@ -96,7 +108,7 @@ Linings and looks are not changed by this pass.
 
 - **Owner:** a puncher, so Hydraulic Bracers on both arms.
 - **Owner:** keep both Optimized Bracers and the bleed, with one of them on a leg.
-- **Proposed:** the bleed takes the helmet, its home on Pack Pouncer, so the two can never be worn together; Optimized Bracers take the left leg. That costs one of the two Calibrated Shocks.
+- **Settled 2026-12-24:** the bleed takes the helmet, its home on Pack Pouncer, so the two can never be worn together; Optimized Bracers take the left leg. That costs one of the two Calibrated Shocks.
 - **Gone:** one Calibrated Shocks; punches ignoring 10% armor (now the Crushing Blows training).
 
 ### Sapper
@@ -104,7 +116,8 @@ Linings and looks are not changed by this pass.
 - **In one line:** see what will blow up, set it off from far away, and shrug off the blast.
 - **Owner (2026-12-24):** longer throws and/or longer interaction range, and a sight that highlights things that explode: mines, oxygen tanks, fuel tanks and so on. This replaces the assistant's "explosives do more damage".
 - **Owner (2026-12-24):** the tool damage bonus goes on the torso.
-- **Proposed:** the sight on the helmet, longer throws on the right arm. Dense moves to the left arm, because the torso holds the special effect and Dense is an ordinary mod.
+- **Settled 2026-12-24:** Dense moves to the left arm, because the torso holds the special effect and Dense is an ordinary mod.
+- **Proposed:** the sight on the helmet, longer throws on the right arm, tethered.
 - **Longer throws, no script:** the Creation Kit wiki lists a perk entry point `Mod Actor Grenade Speed Mult`, without a description. Untested.
 - **Interaction range, left out for now:** the wiki lists no perk entry point for it. It is a game setting (`fActivatePickLength`), which would apply to every suit, and a forum post says changing it did nothing. `Mod Telekinesis Distance` is listed without a description; not a lead we have checked.
 - **The sight needs a script** and a list of what counts. Another mod already highlights mines in red; whether it needs F4SE was not found. Tanks are placed objects of many kinds, so the list has to be read from the game files.
@@ -166,10 +179,11 @@ Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launc
 | Berserker | Pneumatic left leg, our own stacking copy on the right | Kinetic Dynamo left; the stacking copy on the right **stays** |
 | Bulwark | Pneumatic left leg, Calibrated Shocks right | Kinetic Dynamo left, Medic Pump right |
 
-Its stacking stagger perk is exactly what this plan needs. The leg layout around it changes.
+**Settled 2026-12-24: change its legs before merging.** Its stacking stagger perk stays; it is exactly what this plan needs.
 
-## For the owner to confirm
+## Settled by the owner, 2026-12-24
 
-1. Sapper: tool damage on the torso, with Dense moved to the left arm?
-2. Scrappy: which of the two goes on the leg (see its section)?
-3. PR #84: merge it as a step, or change its legs first?
+1. Sapper: tool damage on the torso, Dense on the left arm.
+2. Scrappy: Optimized Bracers on the left leg, the bleed on the helmet.
+3. PR #84: its legs change before it merges.
+4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down.

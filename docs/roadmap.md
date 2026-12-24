@@ -25,9 +25,9 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Training, one rank each: Stability Compensators, Crushing Blows, Guard Stance, Servo Control, Fire Suppression | Designed 2026-12-24, untested | [`balance-pass.md`](balance-pass.md) |
 | Training helmet | Model done, not in PAX | [`lore/notes.md`](lore/notes.md) |
 
-**Order:** one set at a time, Bulwark first (it settles the tether), then the other built sets, Sapper, Pharos, tapes, training, release.
+**Order:** one set at a time, Bulwark first (it tries out the new layout), then the other built sets, Sapper, Pharos, tapes, training, release.
 
-**Open for the owner:** the confirm list in [`balance-pass.md`](balance-pass.md); where the tapes and the found helmet go; whether the helmet is still needed after training.
+**Open for the owner:** where the tapes and the found helmet go; whether the helmet is still needed after training.
 
 ## After 1.0
 
