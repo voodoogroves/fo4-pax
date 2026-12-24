@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-24: Berserker finished and merged
+
+Played: war cry pulled 2 of 2 enemies fighting someone else; torso off and gun kills do nothing; a second kill keeps the boost. The first +10% (vanilla `FortifyMeleeDamage`) did nothing, so it became a timed perk, which shows in the Pip-Boy. The legs' tether was proven with Dense and Padded, then the owner moved Dense to the torso and put Pneumatic on both legs, as Bulwark: both suits pull enemies, and a melee one must not be staggered. Dense's perk stuck in the test save after the change; on a clean save it reads 1 with the torso and 0 without. Names lost the built-in mods' words. `docs/suits.md` added. PR #83.
+
 ## 2026-12-23: Berserker tethered to its torso
 
 Built, installed and read back from the plugin; not played. The +100 DR and the on-screen test messages are gone. The war cry checks for the torso at each melee kill, and Dense and Padded moved from the leg linings to worn enchantments with a torso condition. The war cry's 3 s cooldown went too, under the 2026-12-23 decision that taunts pulling enemies onto the wearer have none; it had the same relaunch bug as Bulwark's. Also fixed: all six pieces declared more keywords than they held.
