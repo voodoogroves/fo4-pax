@@ -11,7 +11,8 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writeberserk
   - the helmet carries Bulwark's bright-headlamp mod copy (`sentry.HEADLAMP`), which build/sentry.py makes: this set needs the Sentry records.
 Recipes sit on the PAX tab and use up the matching T-60 piece, Lining F's vanilla recipe, the installed mods' recipes and the robot workbench price of the sentry plates it wears (`PLATES`).
 Names and descriptions: docs/berserker/text.md. Ids `0x020009B3` to `0x020009CA` (four a piece, in the order of PIECES), never reused;
-`0x020009CB` to `0x020009CD` are the war cry, `0x020009D1` to `0x020009D5` the mods and linings, `0x02000A63` to `0x02000A65` the tether.
+`0x020009CB` to `0x020009CD` are the war cry, `0x020009D1` to `0x020009D5` the mods and linings, `0x02000A63` to `0x02000A65` the tether,
+`0x02000A66` and `0x02000A67` the melee boost's perk and effect.
 """
 import struct
 
@@ -47,7 +48,12 @@ PLATES = {"PAXBerserkerTorso": (0x0100EA79,),                      # Sentry fron
 # (the Cherry Bomb way, build/cherrybomb.py). The paint is the null Material (the stock look; titanium was tried and read too close to the Sentry).
 OPTIMIZED, TITANIUM = 0x1CFE4A, 0x1E2152
 REBAR_ID, LAMP_ID = 0x020009D1, 0x020009D3
-HIDE_MELEE, FORTIFY_MELEE = 0.10, 0x0004696E    # the melee kill's reward, +10% melee damage (owner, 2026-12-20: keep it rolling); vanilla FortifyMeleeDamage, as the Grognak costume's 0.25 is +25%
+# The melee kill's reward, +10% melee damage (owner, 2026-12-20: keep it rolling): a timed effect that applies a hidden perk, as the Fury chem's.
+# Vanilla FortifyMeleeDamage (0x4696E, actor value 0x2DE) at 0.10 showed nothing in the Pip-Boy (played 2026-12-23).
+HIDE_MELEE, MELEE_PERK, MELEE_EFFECT = 1.10, 0x02000A66, 0x02000A67
+FURY_EFFECT, FURY_PERK = 0x00246C03, 0x000628CB          # FortifyMeleeDamageFury and the perk it applies
+ATTACK_DAMAGE, HAS_KEYWORD = 35, 560                      # perk entry point and condition function, as in build_plugin.py
+MELEE_KEYWORDS = (0x0004A0A4, 0x0004A0A5, 0x0005240E)     # WeaponTypeMelee1H, Melee2H, Unarmed (Fury leaves fists out)
 HIDE_SECONDS = 10                      # how long it lasts. No resistance (owner, 2026-12-23)
 ROAR_EFFECT, ROAR_ENCH, HIDE = 0x020009CB, 0x020009CC, 0x020009CD       # the helmet's melee-kill yell: (papyrus/PAX/BerserkerRoar.psc) and its worn enchantment
 # our id: (vanilla mod to copy, vanilla mod whose target keywords it takes, name, description)
@@ -180,8 +186,25 @@ def roar():
     spell = record("SPEL", HIDE, b"".join([
         text("EDID", "PAXBerserkerHide"), sub("OBND", bytes(12)), text("FULL", "War Cry"),
         sub("SPIT", dict(vanilla("SPEL", 0x001FE6AE))["SPIT"]),
-        u32("EFID", FORTIFY_MELEE), sub("EFIT", struct.pack("<fII", HIDE_MELEE, 0, HIDE_SECONDS))]))
+        u32("EFID", MELEE_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, HIDE_SECONDS))]))
     return effect, worn, spell
+
+
+def melee_boost():
+    """The hidden perk (melee and unarmed damage up) and the timed effect that applies it."""
+    either = [struct.pack("<B3xfH2xIIIIi", 1, 1.0, HAS_KEYWORD, k, 0, 0, 0, -1) for k in MELEE_KEYWORDS]      # 1: OR with the next
+    perk = record("PERK", MELEE_PERK, b"".join([
+        text("EDID", "PAXBerserkerMeleePerk"), text("FULL", "War Cry"), text("DESC", "Melee attacks hit harder."),
+        sub("DATA", bytes((0, 0, 1, 0, 1))), sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((ATTACK_DAMAGE, 3, 3))),
+        sub("PRKC", bytes((1,)))] + [sub("CTDA", c) for c in either]
+        + [sub("EPFT", b"\x01"), sub("EPFB", bytes(2)), sub("EPFD", struct.pack("<f", HIDE_MELEE)), sub("PRKF", b"")]))
+    data, old = dict(vanilla("MGEF", FURY_EFFECT))["DATA"], struct.pack("<I", FURY_PERK)
+    if data.count(old) != 1:
+        raise SystemExit("FAIL: the Fury effect is not as expected")
+    effect = record("MGEF", MELEE_EFFECT, b"".join([
+        text("EDID", "PAXBerserkerMeleeEffect"), text("FULL", "War Cry"), sub("DATA", data.replace(old, struct.pack("<I", MELEE_PERK))),
+        sub("SNDD", b""), text("DNAM", "Melee damage +10%")]))
+    return perk, effect
 
 
 def groups():
@@ -191,4 +214,5 @@ def groups():
                                            sub("DATA", dict(vanilla("OMOD", source))["DATA"]), sub("MNAM", dict(vanilla("OMOD", like))["MNAM"])]))
               for k, (source, like, label, words) in CLONES.items()]
     effect, worn, spell = roar()
-    return [("KYWD", [torso_marker()]), ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("MGEF", [effect]), ("ENCH", [worn] + tether_enchantments()), ("SPEL", [spell]), ("COBJ", [m[2] for m in made]), ("OMOD", [o for m in made for o in m[0]] + clones)]
+    perk, boost = melee_boost()
+    return [("KYWD", [torso_marker()]), ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("PERK", [perk]), ("MGEF", [effect, boost]), ("ENCH", [worn] + tether_enchantments()), ("SPEL", [spell]), ("COBJ", [m[2] for m in made]), ("OMOD", [o for m in made for o in m[0]] + clones)]

@@ -3,7 +3,7 @@
 Phase: Prototype
 Updated: 2026-12-23. Branch: `feature/berserker-tether`.
 
-- **State:** every gap in the sheet is built and installed: +100 DR gone, war cry, Dense and Padded tethered, no cooldown on the war cry, texts drafted. Read back from the plugin; **war cry played with the torso on (2026-12-23): 4 in range, 2 on others, 2 of 2 switched, melee boost message seen**. Not played: torso off, a gun kill, Dense and Padded, the size of the melee boost, the recipes. Temporary test messages are on for the rest. The models did not change.
+- **State:** every gap in the sheet is built and installed: +100 DR gone, war cry, Dense and Padded tethered, no cooldown on the war cry, texts drafted. Read back from the plugin; **war cry played with the torso on (2026-12-23): 4 in range, 2 on others, 2 of 2 switched; torso off and a gun kill do nothing**. The +10% melee damage did not show in the Pip-Boy, so it was rebuilt as a timed perk (the Fury chem's pattern). Not played: the new boost, Dense and Padded, the recipes. Temporary test messages are on for the rest. The models did not change.
 - **Files:** `build/berserker.py`, `models/writeberserker.py`, `papyrus/PAX/BerserkerRoar.psc`; quick build `build/berserker-quick.sh`
 - **What it should be:** [`sheet.md`](sheet.md).
 

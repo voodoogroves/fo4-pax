@@ -80,6 +80,11 @@ Function Pull()
 			EndIf
 			i += 1
 		EndWhile
+		If wearer.HasPerk(Game.GetFormFromFile(0x00000A66, "PAX.esp") as Perk)      ; PAXBerserkerMeleePerk
+			Debug.Notification("War cry: melee boost is ON")
+		Else
+			Debug.Notification("War cry: melee boost MISSING")
+		EndIf
 		Debug.Notification("War cry: " + pulled.Length + " in range, " + elsewhere.Length + " on others, " + switched + " switched to you, " + dead + " died")
 	EndIf
 EndFunction
@@ -104,7 +109,7 @@ Event OnKill(Actor akVictim)
 	If hide
 		hide.Cast(wearer, wearer)      ; recasting while it runs restarts the count
 		If Testing
-			Debug.Notification("War cry: fired, melee boost on")
+			Debug.Notification("War cry: fired")
 			StartTimer(HideSeconds, HideTimer)
 		EndIf
 	EndIf
