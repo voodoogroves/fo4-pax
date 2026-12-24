@@ -93,6 +93,5 @@ If the entry does nothing, drop longer throws from Handy. A script that throws a
 | Nailgun, Saw Blade Launcher | Creation Club grenade pack, `ccsbjfo4003-grenade.esl` | Yes |
 | Ripper | Base game | No (owner) |
 | Pipe guns | Base game | No (proposed): homemade, not tools, and too many |
-| Super Sledge, Machete | Base game | Proposed |
-| Pole Hook, Meat Hook | Far Harbor | Proposed |
-| Harpoon Gun | Far Harbor | Maybe: a fishing tool, but it already hits very hard |
+| Super Sledge, Machete | Base game | No (owner, 2026-12-24): strong enough already |
+| Pole Hook, Meat Hook, Harpoon Gun | Far Harbor | No (owner, 2026-12-24): strong enough already |
