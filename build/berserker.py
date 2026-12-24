@@ -157,7 +157,7 @@ def piece(vanilla_piece, model_mod, ids, edid, model):
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", d) for d in checks]))
     word = TEXT["general"]["word"]
-    return [mod] + extra, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": word, "T-60f": word})   # Lining F reads "T-60f"
+    return [mod] + extra, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": word, "T-60f": word}, mod_words=False)   # Lining F reads "T-60f"
 
 
 def torso_marker():

@@ -28,4 +28,6 @@ None.
 ## Open
 - Its own paint, fixed or not. It shows the plain T-60's today.
 
+**Names** carry no word from a built-in mod, as on Bulwark (owner, 2026-12-23).
+
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).
