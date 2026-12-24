@@ -24,7 +24,7 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 2. **One clear job**, said in one line at the top of its sheet. If two suits have the same line, one of them changes.
 3. **Every suit is locked.** Its mods and lining are fixed, and the workbench offers nothing to swap but paint. Every `ma_` keyword is stripped except the frame's and Material. *Proven on Cherry Bomb and others; Super T-45 is not locked yet. Scrappy also gives up paint.*
 4. **Each suit chooses whether its look is fixed**, and its sheet says so. To fix it, the model names our own materials, so a vanilla paint finds nothing to change. *Proven on Cherry Bomb.*
-5. **An effect sits on the piece where it makes sense** (a block effect on the blocking arm, a kill effect on the helmet). What makes a suit special goes on its torso and helmet; limbs hold ordinary mods, one effect per piece ([`balance-pass.md`](balance-pass.md)).
+5. **An effect sits on the piece where it makes sense** (a block effect on the blocking arm, a kill effect on the helmet). What makes a suit special goes on its torso and helmet; limbs hold ordinary mods. One thing per piece, and a thing can be several tools that serve one idea ([`balance-pass.md`](balance-pass.md)).
 
 ## The tether rule
 

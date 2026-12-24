@@ -13,7 +13,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 ## Rules
 
 1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special, like Welded Rebar on a T-60. (proposed)
-2. **One effect per piece.** A piece may be left plain. (owner for one effect; plain pieces proposed) The one exception is Dark Whisperer's stealth, which runs through every piece.
+2. **One thing per piece.** (owner) A thing is one idea, and it can be a collection of tools: Dark Whisperer's torso has a frenzy pulse and a better chance to pacify, and both are manipulating people. The test: can you say what the piece is for in a few words? A piece may be left plain (proposed). Dark Whisperer's stealth runs through every piece.
 3. **Ordinary mods may repeat across suits; special effects may not.** (proposed)
 4. **Every shield arm reduces damage** (owner), **while blocking**, by one shared amount, about 15% (proposed). The shield arms are Bulwark's and Super T-45's left arms.
 5. **A moved mod always goes to the same slot** (owner, for Medic Pump and Kinetic Dynamo; proposed for the rest). Two moved copies can then never be worn together.
@@ -36,12 +36,11 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 |---|---|
 | Super T-45's three +1 Strength limbs | Allowed, not tethered |
 | Cherry Bomb's Kinetic Servos (arms) and Optimized Servos (helmet) | Allowed, not tethered: odd placement is what makes it itself |
-| Dark Whisperer's right arm (chance to pacify) | Allowed, not tethered; may move to the torso |
 | Dark Whisperer's stealth on every piece | Allowed, the exception in rule 2 |
 
 ### The tether goes
 
-**Dropped by the owner for every suit, 2026-12-24.** First on condition that the rules above hold, then outright, for all of them. It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two free special effects (one torso, one helmet). The rest are ordinary mods, or one of the exceptions listed above. Super T-45's disguise still needs all six pieces.
+**Dropped by the owner for every suit, 2026-12-24.** First on condition that the rules above hold, then outright, for all of them. It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two special things (one torso, one helmet). The rest are ordinary mods, or one of the exceptions listed above. Super T-45's disguise still needs all six pieces.
 
 - **A suit keeps its tether until its new layout is built.** Take it out in the same change.
 - The build could enforce this (proposed): fail when a special effect is on a limb, or a moved mod is off its home slot, and it is not in the exceptions. It would replace the planned "no tether" check.
@@ -55,7 +54,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Super T-45** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Shield | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
-| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Frenzy pulse on block | Stealth only | +10 to the chance to pacify (may move to the torso) | Stealth only | Medic Pump |
+| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Manipulates people: frenzy pulse on block, +10 to the chance to pacify | Stealth only | Stealth only | Stealth only | Medic Pump |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
 | **Sapper** | Hazard sight: things that explode are highlighted | More damage with tools | Dense | Longer throws (may move to the torso) | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
@@ -86,7 +85,7 @@ Linings and looks are not changed by this pass.
 
 ### Cherry Bomb
 
-- No change (proposed): it already has one effect per piece, and unusual placement is what makes it itself (owner). Kinetic Dynamo stays on the torso until the launcher is built.
+- No change (proposed): it already has one thing per piece, and unusual placement is what makes it itself (owner). Kinetic Dynamo stays on the torso until the launcher is built.
 
 ### Pack Pouncer
 
@@ -100,7 +99,7 @@ Linings and looks are not changed by this pass.
 - **Owner:** the frenzy pulse moves to the torso; Medic Pump on a leg.
 - **Owner:** Medic Pump **replaces** the low-health effect (faster, half damage, slowed time).
 - **Proposed:** Sleek leaves the legs.
-- **To consider (owner, 2026-12-24):** move the +10 to the chance to pacify from the right arm to the torso. The torso already has the frenzy pulse, so either it holds both, as an exception to one effect per piece (proposed: the +10 is small and always on, and both work on enemies' minds), or one of them goes elsewhere. The right arm would then be stealth only, like the left.
+- **Owner (2026-12-24):** the +10 to the chance to pacify moves from the right arm to the torso, next to the frenzy pulse. They are one thing: manipulating people. Both arms are then stealth only.
 - The pulse keeps its cooldown (decision of 2026-12-23), which still has to survive a relaunch.
 
 ### Scrappy Raider
