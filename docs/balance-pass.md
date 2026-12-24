@@ -24,7 +24,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 |---|---|
 | Kinetic Dynamo | Left leg |
 | Medic Pump | Right leg |
-| Emergency Protocols | Right leg |
+| Getting away (slowed time, less damage at low health) | Right leg |
 | Stacking stagger reduction | Right leg |
 | Rusty Knuckles (bleed) | Helmet |
 | Optimized Bracers | Left leg |
@@ -55,7 +55,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Super T-45** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Shield | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
-| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Manipulates people: frenzy pulse on block, +10 to the chance to pacify | Stealth only | Stealth only | Stealth only | Getting away: Emergency Protocols and slowed time |
+| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Manipulates people: frenzy pulse on block, +10 to the chance to pacify | Stealth only | Stealth only | Stealth only | Getting away: at low health, time slows and you take less damage |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
 | **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws, longer reach | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
@@ -98,9 +98,11 @@ Linings and looks are not changed by this pass.
 ### Dark Whisperer
 
 - **Owner:** the frenzy pulse moves to the torso.
-- **Owner (2026-12-24, corrects the Medic Pump named here before):** there is no Medic Pump on this suit. It has a copy of **Emergency Protocols** (under 20% health: faster, half damage), on the torso today; it goes on a leg.
+- **Owner (2026-12-24, corrects the Medic Pump named here before):** there is no Medic Pump on this suit. It has a copy of **Emergency Protocols**, on the torso today; what is kept of it goes on a leg.
 - **Proposed:** the right leg.
-- **Kept together (the assistant's reading, 2026-12-24):** the owner thinks of Emergency Protocols as slowing everyone else down. As built that is two vanilla effects under 20% health: Emergency Protocols (+25% speed, half damage) and the legendary Martyr's slow time. Both move to the leg as one thing: getting away. A copy of Emergency Protocols alone may not slow anyone; to see, wear a vanilla torso with only that mod.
+- **Owner (2026-12-24), what the leg does:** under x% health, time slows and you take less damage. **The +25% speed goes.**
+- **How (proposed):** as built it is three vanilla effects, all under 20% health: Emergency Protocols' speed and half damage, and the legendary Martyr's slow time. Copy the last two and leave the speed out. x starts at 20% and the damage cut at half, as today; the owner has not picked either number.
+- The Fandom wiki says wearing more than one Martyr's piece can stop time from slowing: test without another one on.
 - **Proposed:** Sleek leaves the legs.
 - **Owner (2026-12-24):** the +10 to the chance to pacify moves from the right arm to the torso, next to the frenzy pulse. They are one thing: manipulating people. Both arms are then stealth only.
 - The pulse keeps its cooldown (decision of 2026-12-23), which still has to survive a relaunch.
