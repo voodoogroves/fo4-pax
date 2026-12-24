@@ -45,7 +45,7 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 
 | Kind of effect | Method | State |
 |---|---|---|
-| Runs a script (taunt, pulse, roar, war cry) | The script checks for the torso's marker when it is triggered | **Proven** on Bulwark's taunt: no torso, no pull |
+| Runs a script (taunt, pulse, roar, war cry) | The script checks for the torso's marker when it is triggered | **Proven** on Bulwark's taunt, counted by a test message: 6 of the 6 enemies fighting someone else switched to the wearer, and with the torso off nothing was pulled |
 | Changes something for as long as it is worn (pacify chance) | The script must also notice the torso going on or off, not only its own piece | First built on the Whisperer's right arm |
 | No script (Braced, Dense, Padded, Pneumatic, Strength, servos) | An effect on the piece's worn enchantment with a `WornHasKeyword` condition | **Proven** on Bulwark's Braced, Pneumatic and Padded: on, off and on again with the torso |
 | Needs all six pieces | Super T-45's method: each piece counts itself in a global, and a script adds the ability at six | **Proven** in play. Save and reload with all six on is not checked |

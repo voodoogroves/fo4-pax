@@ -13,8 +13,9 @@ Updated: 2026-12-23. No active branch; everything built is in `main`.
 2. Glance at damage resistance while blocking: it should not change (the old buff is out of the build).
 
 ## Know first
-- The torso carries the marker keyword `PAXSentryTorsoWorn` (`0x02000A60`), directly on the armor record. A script sees it on the worn piece (the taunt works in game).
-- Without the torso, a block does nothing and does not start the 30 s cooldown.
+- The torso carries the marker keyword `PAXSentryTorsoWorn` (`0x02000A60`), directly on the armor record. A script and a condition both see it on the worn piece, in game.
+- Without the torso, a block does nothing.
+- The taunt has no cooldown (owner, 2026-12-23). The old one was broken: it saved `Utility.GetCurrentRealTime()`, which restarts at 0 each launch, so after a relaunch it could wait many minutes ("cooling down 800 seconds"). `WhispererPulse`, `WhispererRoar` and `BerserkerRoar` still have that bug.
 - Braced, Pneumatic and Padded sit on the piece's worn enchantment with a `WornHasKeyword` condition (`TETHERED` in `build/sentry.py`); their linings keep only the name keyword. Dense stays in the torso's lining.
 - Vanilla's Braced gives blocking twice: 25 from its enchantment and 15 written straight on the mod. Both had to move, so ours is one effect of 40. Super T-45's Braced needs the same care.
 - Pieces already crafted keep their old effects: craft new ones on a clean save.

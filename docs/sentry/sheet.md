@@ -6,7 +6,7 @@
 | Piece | Effect | Tether |
 |---|---|---|
 | Torso | Medic Pump, Dense | Root |
-| Left arm | Block taunt: pulls enemies already fighting within 14 m (30 s cooldown). **Nothing else** | **Tethered** |
+| Left arm | Block taunt: pulls enemies already fighting within 14 m, on every block (no cooldown). **Nothing else** | **Tethered** |
 | | Braced | **Tethered** |
 | Right arm | Optimized Bracers | Free |
 | Legs | Pneumatic | **Tethered** |

@@ -21,7 +21,7 @@ lining description: Lining F armor with Dense plating: reduces explosive damage.
 ## left arm
 name: Bulwark T60 left arm
 description: A T-60 left arm in sentry bot forearm armor, with a manhole cover for a shield.
-abilities: Block taunt: enemies already fighting within 14 m turn on you, every 30 seconds at most. Braced. Both need the torso.
+abilities: Block taunt: enemies already fighting within 14 m turn on you, on every block. Braced. Both need the torso.
 lining name: Lining F, Braced
 lining description: Lining F armor, Braced: improved blocking.
 
