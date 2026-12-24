@@ -47,7 +47,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Frenzy pulse on block | Stealth only | +10 to the chance to pacify | Stealth only | Medic Pump |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
-| **Sapper** | Your explosives do more damage | Dense | More damage with tools | More damage with tools | Kinetic Dynamo | Stacking stagger reduction |
+| **Sapper** | Hazard sight: things that explode are highlighted | Dense | More damage with tools | Longer throws | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
 Linings and looks are not changed by this pass.
@@ -101,9 +101,13 @@ Linings and looks are not changed by this pass.
 
 ### Sapper
 
-- **In one line:** set off big blasts and walk out of them.
-- **Mostly proposed, not settled:** asked about the demolition direction, the owner said "kinda". Dense, tool damage and stagger reduction are the owner's earlier ideas; the helmet is the assistant's.
-- Dense is not offered as training (owner), so Sapper is the only suit with it.
+- **In one line:** see what will blow up, set it off from far away, and shrug off the blast.
+- **Owner (2026-12-24):** longer throws and/or longer interaction range, and a sight that highlights things that explode: mines, oxygen tanks, fuel tanks and so on. This replaces the assistant's "explosives do more damage".
+- **Proposed:** the sight on the helmet, longer throws on the right arm, the tool bonus on the left arm only.
+- **Longer throws, no script:** the Creation Kit wiki lists a perk entry point `Mod Actor Grenade Speed Mult`, without a description. Untested.
+- **Interaction range, left out for now:** the wiki lists no perk entry point for it. It is a game setting (`fActivatePickLength`), which would apply to every suit, and a forum post says changing it did nothing. `Mod Telekinesis Distance` is listed without a description; not a lead we have checked.
+- **The sight needs a script** and a list of what counts. Another mod already highlights mines in red; whether it needs F4SE was not found. Tanks are placed objects of many kinds, so the list has to be read from the game files.
+- Dense is not offered as training (owner), so Sapper is the only suit with it. Dense, tool damage and stagger reduction are the owner's earlier ideas.
 
 ### Pharos
 
@@ -144,7 +148,9 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
 | 7 | Does the jump bonus work in power armor? It worked on our armor at 2.5 (`JumpHeightMult`) | Pack Pouncer |
 | 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
-| 9 | Can a perk match only chosen tools? If not, use all melee weapons | Sapper |
+| 9a | Does `Mod Actor Grenade Speed Mult` throw grenades farther? Mines too? | Sapper |
+| 9b | Can a script find and highlight mines and explosive tanks nearby without costing frame rate? | Sapper |
+| 9c | Can a perk match only chosen tools? If not, use all melee weapons | Sapper |
 | 10 | Does the flash stagger without turning settlers hostile? | Pharos |
 | 11 | Bulwark's helmet with Pharos's or Dark Whisperer's torso: one block does both | All: it can now happen |
 
@@ -163,6 +169,6 @@ Its stacking stagger perk is exactly what this plan needs. The leg layout around
 
 ## For the owner to confirm
 
-1. Sapper: "kinda" on demolition (2026-12-24). What should change?
+1. Sapper: throws on one arm and tools on the other?
 2. Scrappy: which of the two goes on the leg (see its section)?
 3. PR #84: merge it as a step, or change its legs first?
