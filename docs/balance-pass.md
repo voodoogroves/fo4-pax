@@ -24,6 +24,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 |---|---|
 | Kinetic Dynamo | Left leg |
 | Medic Pump | Right leg |
+| Getting away (slowed time, less damage at low health) | Right leg |
 | Stacking stagger reduction | Right leg |
 | Rusty Knuckles (bleed) | Helmet |
 | Optimized Bracers | Left leg |
@@ -54,9 +55,9 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Super T-45** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Braced | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
-| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Manipulates people: frenzy pulse on block, +10 to the chance to pacify | Stealth only | Stealth only | Stealth only | Medic Pump |
+| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Manipulates people: frenzy pulse on block, +10 to the chance to pacify | Stealth only | Stealth only | Stealth only | Getting away: at low health, time slows and you take less damage |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
-| **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws, longer reach | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
+| **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
 Linings and looks are not changed by this pass.
@@ -89,8 +90,12 @@ Linings and looks are not changed by this pass.
 
 ### Dark Whisperer
 
-- **Owner:** the frenzy pulse moves to the torso; Medic Pump on a leg.
-- **Owner:** Medic Pump **replaces** the low-health effect (faster, half damage, slowed time).
+- **Owner:** the frenzy pulse moves to the torso.
+- **Owner (2026-12-24, corrects the Medic Pump named here before):** there is no Medic Pump on this suit. It has a copy of **Emergency Protocols**, on the torso today; what is kept of it goes on a leg.
+- **Proposed:** the right leg.
+- **Owner (2026-12-24), what the leg does:** under x% health, time slows and you take less damage. **The +25% speed goes.**
+- **How (proposed):** as built it is three vanilla effects, all under 20% health: Emergency Protocols' speed and half damage, and the legendary Martyr's slow time. Copy the last two and leave the speed out. x starts at 20% and the damage cut at half, as today; the owner has not picked either number.
+- The Fandom wiki says wearing more than one Martyr's piece can stop time from slowing: test without another one on.
 - **Proposed:** Sleek leaves the legs.
 - **Owner (2026-12-24):** the +10 to the chance to pacify moves from the right arm to the torso, next to the frenzy pulse. They are one thing: manipulating people. Both arms are then stealth only.
 - The pulse keeps its cooldown (decision of 2026-12-23), which still has to survive a relaunch.
@@ -106,12 +111,12 @@ Linings and looks are not changed by this pass.
 
 - **In one line:** see what will blow up, set it off from far away, and shrug off the blast.
 - **Owner (2026-12-24):** longer throws and/or longer interaction range, and a sight that highlights things that explode: mines, oxygen tanks, fuel tanks and so on. This replaces the assistant's "explosives do more damage".
-- **Owner (2026-12-24):** the torso's ability is called **Handy**, after the Mr. Handy arm already on it. One thing, three tools: more damage with tool-like weapons, longer throws, and longer reach for picking up and using things ("manipulation range").
+- **Owner (2026-12-24):** the torso's ability is called **Handy**, after the Mr. Handy arm already on it. One thing, two tools: more damage with tool-like weapons and longer throws. Longer reach was a third until the owner's grenade idea replaced it, below.
 - **Settled 2026-12-24:** Dense moves to the left arm, because the torso holds the special effect and Dense is an ordinary mod.
 - **Proposed:** the sight on the helmet.
 - **Open:** the right arm, now free. Only the torso model exists, so the rest of the row is still a sketch.
-- **Longer throws, no script:** the Creation Kit wiki lists a perk entry point `Mod Actor Grenade Speed Mult`, without a description. Untested.
-- **Longer reach: wanted, but no working method known.** The wiki lists no perk entry point for it. It is a game setting (`fActivatePickLength`), which would apply to every suit, and a forum post says changing it did nothing. `Mod Telekinesis Distance` is listed without a description; not a lead we have checked.
+- **Longer throws, no script:** a perk entry that speeds up what is thrown, starting at 1.4 times. Recipe and evidence: [`sapper/notes.md`](sapper/notes.md), "Handy: longer throws". Not built.
+- **Longer reach became a grenade, outside PAX** (owner, 2026-12-24): it pulls loose items toward you from where it lands. It belongs to a separate weapon pack (Rhodes `scratch/weapon-pack/handoff.md`) and works in any suit; Sapper's longer throws make it better with no link between the two. Reach itself is a game-wide ini setting (`fActivatePickLength`, which other players do use) and needs the script extender to change in play.
 - **The sight needs a script** and a list of what counts. Another mod already highlights mines in red; whether it needs F4SE was not found. Tanks are placed objects of many kinds, so the list has to be read from the game files.
 - Dense is not offered as training (owner), so Sapper is the only suit with it. Dense, tool damage and stagger reduction are the owner's earlier ideas.
 
@@ -149,15 +154,14 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 1 | Does a perk entry with a power armor condition switch on and off with the suit? Try a bare frame with no pieces too | All training |
 | 2 | Does the training menu test tape work: Confirm takes the stat, the perk shows in the Pip-Boy? Built 2026-12-03, no result recorded | All training |
 | 3 | How much does Braced really block? A clean block makes the attacker recoil and costs nothing, so it only matters for hits that push through (Bulwark, 2026-12-24) | Shield arms, Guard Stance |
-| 4 | **Yes, both, played on Bulwark 2026-12-24.** Do Kinetic Dynamo and Medic Pump work from a leg? Promising for Medic Pump: our scripts already run from copies of its effect record on arms and helmets. Those copies carry our script, not the healing, so the healing itself is not cloned yet | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
+| 4 | **Kinetic Dynamo and Medic Pump: yes, both, played on Bulwark 2026-12-24.** Does Emergency Protocols work from a leg? It already works as a copy on Dark Whisperer's torso, with no script | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
 | 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? Bulwark now needs only the second half: Guardian goes off on a block | Bulwark, Pharos |
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
 | 7 | Does the jump bonus work in power armor? It worked on our armor at 2.5 (`JumpHeightMult`) | Pack Pouncer |
 | 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
-| 9a | Does `Mod Actor Grenade Speed Mult` throw grenades farther? Mines too? | Sapper |
+| 9a | Longer throws: expected to work. Does the fuse go off in the air, does it stop with the torso off, and do mines go farther too? | Sapper |
 | 9b | Can a script find and highlight mines and explosive tanks nearby without costing frame rate? | Sapper |
-| 9c | Can a perk match only chosen tools? If not, use all melee weapons | Sapper |
-| 9d | Can anything make the wearer's reach longer, only while the torso is worn and without F4SE? If not, Handy ships with the other two | Sapper |
+| 9c | Does `IsInList` match a list of chosen weapons? If not, name each one in its own condition ([`sapper/notes.md`](sapper/notes.md), last section) | Sapper |
 | 10 | Does the flash stagger without turning settlers hostile? | Pharos |
 | 11 | Bulwark's helmet with Pharos's or Dark Whisperer's torso: one block does both | All: it can now happen |
 
@@ -176,7 +180,7 @@ Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launc
 
 ## Settled by the owner, 2026-12-24
 
-1. Sapper: tool damage on the torso, Dense on the left arm. Extended the same day: the torso's ability is **Handy** (tool damage, longer throws, longer reach).
+1. Sapper: tool damage on the torso, Dense on the left arm. Extended the same day: the torso's ability is **Handy** (tool damage, longer throws).
 2. Scrappy: Optimized Bracers on the left leg, the bleed on the helmet.
 3. PR #84: its legs change before it merges.
 4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down.

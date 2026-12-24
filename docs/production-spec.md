@@ -62,7 +62,7 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 - Suits go straight into the main PAX plugin, one id block each, reserved in `build/MAP.md` before work starts.
 - Ids are never reused or renumbered, even when an effect is dropped.
 - No vanilla record is overridden, and F4SE is not required.
-- Base game, all DLC, no Creation Club master.
+- Base game, all DLC, and Creation Club content where a suit uses it (owner, 2026-12-24). A pack we use is a requirement: list it in [`compatibility.md`](compatibility.md).
 
 ## Done means
 

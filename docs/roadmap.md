@@ -34,6 +34,6 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 - **Suit ideas:** Devil X-02, Quantum X-01, Nuka-World T-51 ([`sets/notes.md`](sets/notes.md)); Warmonger Assaultron plates; Hellfire, Ultracite and Excavator frames; a slim Assaultron-style frame (its own project).
 - **The Nuka-World sentry**, paused ([`nuka-sentry/notes.md`](nuka-sentry/notes.md)).
 - **Super T-45's voice lines** ([`sets/notes.md`](sets/notes.md)).
-- **Arm blades as fist weapons**, so a suit keeps the unarmed block ([`attachments/notes.md`](attachments/notes.md), last section).
+- **Moved out of PAX:** arm blades as fist weapons go to a separate weapon pack (owner, 2026-12-24; Rhodes `scratch/weapon-pack/handoff.md`). Notes: [`attachments/notes.md`](attachments/notes.md), last section.
 - **Training:** Suit Lockpick and Locksmith, Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
 - **Bigger things:** overclocks ([`overclocks/`](overclocks/notes.md)), shoulder launchers ([`secondary-weapons/`](secondary-weapons/notes.md)), the repair bot BARB1E ([`repair-bot/`](repair-bot/notes.md)), turret mines and moving parts ([`future/`](future/notes.md)).
