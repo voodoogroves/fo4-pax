@@ -2,7 +2,7 @@
 
 Edit the words after each colon. Keep every text on one line.
 
-- `name` and `description` show in the game. `word` starts the piece's name in your inventory. `recipe` shows at the crafting station.
+- `description` shows in the game. `word` starts the piece's name in your inventory ("Bulwark Torso"); the game builds that name itself, so `name` is normally not what you see. `recipe` shows at the crafting station.
 - `abilities` is the plan in plain words. It does not show in the game. Change it and the next session updates the sheet and the code to match.
 - To see a change: close the game, then run `build/text-quick.sh`. Pieces you already crafted may keep their old text; craft a new one.
 - `lining name` and `lining description` are the text on that piece's lining mod.

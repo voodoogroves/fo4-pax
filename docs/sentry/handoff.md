@@ -1,7 +1,7 @@
 # Bulwark: handoff
 
 Phase: Prototype
-Updated: 2026-12-23. No active branch; everything built is in `main`.
+Updated: 2026-12-23. Branch: `feature/bulwark-plain-names`.
 
 - **State:** built, played, locked. **First set through the line.** The taunt, Braced, Pneumatic and Padded are tethered to the torso, played.
 - **Files:** `build/sentry.py`, `models/writesentry.py`, `papyrus/PAX/SentryTaunt.psc`; quick build `build/sentry-quick.sh`
@@ -11,6 +11,7 @@ Updated: 2026-12-23. No active branch; everything built is in `main`.
 ## Next
 1. The owner's words for the left arm and "Needs the Bulwark torso." on the tethered pieces (gap 3), then the play checklist. Draft for the left arm, not approved: "A manhole cover for a shield. Block, and every enemy in the fight comes for you."
 2. Glance at damage resistance while blocking: it should not change (the old buff is out of the build).
+3. Look at the names: all six should read "Bulwark Torso", "Bulwark Helmet" and so on, with no "Medical", "Bracers" or "VATS" in front. Built 2026-12-23, not looked at in game. The descriptions have to say what each piece does; the legs' and left arm's do not yet.
 
 ## Know first
 - The torso carries the marker keyword `PAXSentryTorsoWorn` (`0x02000A60`), directly on the armor record. A script and a condition both see it on the worn piece, in game.
