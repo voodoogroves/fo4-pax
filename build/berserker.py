@@ -5,14 +5,14 @@ recipes. Standard library.
 Each piece is a copy of a vanilla T-60 piece with our model (models/writeberserker.py: PAX\\Armor\\Berserker*.nif), the matching name
 ("T-60" reads "Berserker") and a default combination of vanilla mods, locked the Cherry Bomb way (as build/sentry.py):
   - Lining F replaces the lining (the strongest, a starting point as in Bulwark); the Misc slot and the material are the null ones where the piece has no Misc mod;
-  - the tether (docs/production-spec.md, as build/sentry.py): the torso carries a marker keyword; the legs' Dense and Padded sit on worn
-    enchantments that are on only while it is worn, and the helmet's war cry script looks for it at each kill;
+  - the tether (docs/production-spec.md, as build/sentry.py): the torso carries a marker keyword; the legs' Pneumatic sits on worn
+    enchantments that are on only while it is worn (Dense is in the torso's own lining: the root needs no tether), and the helmet's war cry script looks for it at each kill;
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint;
   - the helmet carries Bulwark's bright-headlamp mod copy (`sentry.HEADLAMP`), which build/sentry.py makes: this set needs the Sentry records.
 Recipes sit on the PAX tab and use up the matching T-60 piece, Lining F's vanilla recipe, the installed mods' recipes and the robot workbench price of the sentry plates it wears (`PLATES`).
 Names and descriptions: docs/berserker/text.md. Ids `0x020009B3` to `0x020009CA` (four a piece, in the order of PIECES), never reused;
 `0x020009CB` to `0x020009CD` are the war cry, `0x020009D1` to `0x020009D5` the mods and linings, `0x02000A63` to `0x02000A65` the tether,
-`0x02000A66` and `0x02000A67` the melee boost's perk and effect.
+`0x02000A66` and `0x02000A67` the melee boost's perk and effect, `0x02000A68` the torso's Dense lining.
 """
 import struct
 
@@ -63,15 +63,16 @@ MISC = {"PAXBerserkerArmLeft": OPTIMIZED, "PAXBerserkerArmRight": OPTIMIZED, "PA
 MISC_SOURCE = {k: v[0] for k, v in CLONES.items()}      # whose recipe the cost comes from
 # The red tactical lamp: the vanilla mod points at the T-45 lamp model, which lit 90 degrees off, so ours carries the T-60 red lamp's.
 LAMP_VANILLA, LAMP_MODEL = 0x1A60CE, "Actors\\PowerArmor\\CharacterAssets\\Mods\\PA_T60_HeadLampRed.nif"
-# Our own leg linings, Lining F with a regular armor mod's effect entries added (as build/sentry.py LINING_PLUS):
-# our id, the mod it borrows from, how many of its last property entries to look at; METAL_LINING is the recipe's extra mod. Only the name keyword
-# is copied: a mod's entries take no condition, so the effect itself is on the piece's worn enchantment (TETHERED). Words: docs/berserker/text.md.
-LINING_PLUS = {"PAXBerserkerLegLeft": (0x020009D4, 0x245B14, 2), "PAXBerserkerLegRight": (0x020009D5, 0x245AB0, 2)}
+# Our own torso and leg linings, Lining F with a regular armor mod's effect entries added (as build/sentry.py LINING_PLUS):
+# our id, the mod it borrows from, how many of its last property entries to look at; METAL_LINING is the recipe's extra mod. On a leg only the
+# name keyword is copied: a mod's entries take no condition, so the effect itself is on the piece's worn enchantment (TETHERED). Words: docs/berserker/text.md.
+LINING_PLUS = {"PAXBerserkerTorso": (0x02000A68, 0x245B14, 2),        # Dense (owner, 2026-12-24: as Bulwark, both pull the enemies)
+               "PAXBerserkerLegLeft": (0x020009D4, 0x245AEB, 2), "PAXBerserkerLegRight": (0x020009D5, 0x245AEB, 2)}      # Pneumatic
 TORSO_MARKER = 0x02000A63        # PAXBerserkerTorsoWorn, on the torso only; papyrus/PAX/BerserkerRoar.psc looks for it too
 # Per piece: our worn enchantment's id, its editor id and name, the vanilla effect, its strength (as in the vanilla enchantment).
-TETHERED = {"PAXBerserkerLegLeft": (0x02000A64, "PAXBerserkerLegLeftEnch", "Dense", 0x00245B01, 1.0),       # ArmorExplosion2Effect
-            "PAXBerserkerLegRight": (0x02000A65, "PAXBerserkerLegRightEnch", "Padded", 0x00245AC9, 1.0)}    # ArmorExplosion1Effect
-METAL_LINING = {"PAXBerserkerLegLeft": 0x245B10, "PAXBerserkerLegRight": 0x245AAC}
+TETHERED = {"PAXBerserkerLegLeft": (0x02000A64, "PAXBerserkerLegLeftEnch", "Pneumatic", 0x00245AFF, 1.0),       # ArmorLessStaggerEffect
+            "PAXBerserkerLegRight": (0x02000A65, "PAXBerserkerLegRightEnch", "Pneumatic", 0x00245AFF, 1.0)}
+METAL_LINING = {"PAXBerserkerTorso": 0x245B10, "PAXBerserkerLegLeft": 0x245AE7, "PAXBerserkerLegRight": 0x245AE7}
 
 
 def plate_cost(mods):
@@ -100,11 +101,13 @@ def piece(vanilla_piece, model_mod, ids, edid, model):
         lname, ldesc = words["lining name"], words["lining description"]
         data = bytearray(dict(vanilla("OMOD", lining))["DATA"])
         borrowed = dict(vanilla("OMOD", source))["DATA"][-24 * k:]
-        borrowed = [borrowed[i:i + 24] for i in range(0, len(borrowed), 24) if struct.unpack_from("<H", borrowed, i + 8)[0] == 3]   # 3: a keyword
-        if len(borrowed) != 1:
-            raise SystemExit("FAIL: %s: expected one name keyword in the borrowed mod, found %d" % (edid, len(borrowed)))
-        data += borrowed[0]
-        struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + 1)
+        borrowed = [borrowed[i:i + 24] for i in range(0, len(borrowed), 24)]
+        if edid in TETHERED:
+            borrowed = [b for b in borrowed if struct.unpack_from("<H", b, 8)[0] == 3]   # 3: a keyword
+            if len(borrowed) != 1:
+                raise SystemExit("FAIL: %s: expected one name keyword in the borrowed mod, found %d" % (edid, len(borrowed)))
+        data += b"".join(borrowed)
+        struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + len(borrowed))
         fields = [text("EDID", "PAXBerserkerLining%X" % (plus & 0xFFF)) if t == "EDID" else text("FULL", lname) if t == "FULL"
                   else text("DESC", ldesc) if t == "DESC" else sub("DATA", bytes(data)) if t == "DATA" else sub(t, d)
                   for t, d in vanilla("OMOD", lining)]

@@ -8,7 +8,7 @@ Updated 2026-12-23. Current state only; history is in [`handoff-log.md`](handoff
 
 ## Sets, one at a time
 
-Each set has its own handoff. Open that one and leave the others alone. Its words and abilities are in its `text.md`, which the owner edits. The order is a proposal; the owner picks.
+Each set has its own handoff. Open that one and leave the others alone. Its words and abilities are in its `text.md`, which the owner edits. All of them side by side: [`suits.md`](suits.md). The order is a proposal; the owner picks.
 
 | # | Set | Frame | State | Work left | Sheet |
 |---|---|---|---|---|---|

@@ -85,7 +85,7 @@ Every piece is placed in the mockups above (legs, chest and chest spikes, should
 ## Trial defaults (2026-12-20, built, not installed)
 - Paint: stock Titanium Plating (`PA_T60_Material_Titanium` 0x1E2152) on all six, to see the look. Replaces the null Material until the owner decides.
 - Left arm: Optimized Bracers like the right (arm recipes drop Science 1). Helmet: Blood Cleanser (own copy 0x020009D2 with helmet keywords, as torso Cleanser has none for helmets) and the red tactical lamp (own copy 0x020009D3 pointing at `PA_T60_HeadLampRed.nif`, since the vanilla mod points at the T-45 lamp).
-- Legs: Lining F plus Dense on the left (0x020009D4, borrows 0x245B14) and Padded on the right (0x020009D5, borrows 0x245AB0), as the Sentry's linings; recipes add the metal armor mods.
+- **Since 2026-12-24: Dense on the torso, Pneumatic on both legs, as Bulwark.** Before that, legs: Lining F plus Dense on the left (0x020009D4, borrows 0x245B14) and Padded on the right (0x020009D5, borrows 0x245AB0), as the Sentry's linings; recipes add the metal armor mods.
 
 - Titanium tried in game and dropped: too close to the Sentry plates. Paint is the null Material again.
 
