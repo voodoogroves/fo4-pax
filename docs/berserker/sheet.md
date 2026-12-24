@@ -17,7 +17,7 @@
 None.
 
 ## Play checklist
-- [ ] Recipes craft
+- [x] Recipes craft (all six, 2026-12-24)
 - [x] Melee kill with the torso on: nearby enemies turn on you, and melee hits land about 10% harder for 10 s
 - [x] The same with the torso off: nothing happens
 - [x] A gun kill does nothing
