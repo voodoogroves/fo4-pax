@@ -25,12 +25,16 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 | Kinetic Dynamo | Left leg |
 | Medic Pump | Right leg |
 | Stacking stagger reduction | Right leg |
+| Rusty Knuckles (bleed) | Helmet |
+| Optimized Bracers | Left leg |
 
-### The tether goes (confirm this one)
+### The tether goes, as long as the rules above hold
 
-The owner said it may no longer be needed; the assistant then listed "no tether" as a rule and it was not challenged. It reverses the 2026-12-22 and 2026-12-23 decisions, and the tether is built and proven on Bulwark and Berserker, so **do not remove any tether code until the owner confirms.**
+**Dropped by the owner, 2026-12-24, on condition that we stick to these rules.** It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two special effects (one torso, one helmet), and the rest are ordinary mods with fixed homes. Super T-45's disguise still needs all six pieces.
 
-Why it may not be needed: nobody can wear more than two special effects (one torso, one helmet), and the rest are ordinary mods with fixed homes. Super T-45's disguise still needs all six pieces.
+- **A suit keeps its tether until its new layout is built.** Take it out in the same change, never on its own, or special effects still sitting on limbs run free.
+- **An exception to the rules brings the question back:** a special effect on a limb is either moved or tethered.
+- The build could enforce this (proposed): fail when a special effect is on a limb, or a moved mod is off its home slot. It would replace the planned "no tether" check.
 
 ## The nine suits
 
@@ -42,7 +46,7 @@ Why it may not be needed: nobody can wear more than two special effects (one tor
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Frenzy pulse on block | Stealth only | +10 to the chance to pacify | Stealth only | Medic Pump |
-| **Scrappy Raider** | Optimized Bracers, headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
+| **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
 | **Sapper** | Your explosives do more damage | Dense | More damage with tools | More damage with tools | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
@@ -84,19 +88,21 @@ Linings and looks are not changed by this pass.
 ### Dark Whisperer
 
 - **Owner:** the frenzy pulse moves to the torso; Medic Pump on a leg.
-- **Proposed reading, confirm:** Medic Pump **replaces** the low-health effect (faster, half damage, slowed time). Sleek leaves the legs.
+- **Owner:** Medic Pump **replaces** the low-health effect (faster, half damage, slowed time).
+- **Proposed:** Sleek leaves the legs.
 - The pulse keeps its cooldown (decision of 2026-12-23), which still has to survive a relaunch.
 
 ### Scrappy Raider
 
 - **Owner:** a puncher, so Hydraulic Bracers on both arms.
-- **Proposed reading of "Optimized is fine", confirm:** Optimized Bracers stay on the helmet and there is no bleed, which leaves bleed to Pack Pouncer.
-- **Gone:** Rusty Knuckles; punches ignoring 10% armor (now the Crushing Blows training).
+- **Owner:** keep both Optimized Bracers and the bleed, with one of them on a leg.
+- **Proposed:** the bleed takes the helmet, its home on Pack Pouncer, so the two can never be worn together; Optimized Bracers take the left leg. That costs one of the two Calibrated Shocks.
+- **Gone:** one Calibrated Shocks; punches ignoring 10% armor (now the Crushing Blows training).
 
 ### Sapper
 
 - **In one line:** set off big blasts and walk out of them.
-- **Mostly proposed, confirm the demolition direction.** Dense, tool damage and stagger reduction are the owner's earlier ideas; the helmet is the assistant's.
+- **Mostly proposed, not settled:** asked about the demolition direction, the owner said "kinda". Dense, tool damage and stagger reduction are the owner's earlier ideas; the helmet is the assistant's.
 - Dense is not offered as training (owner), so Sapper is the only suit with it.
 
 ### Pharos
@@ -133,14 +139,14 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 1 | Does a perk entry with a power armor condition switch on and off with the suit? Try a bare frame with no pieces too | All training |
 | 2 | Does the training menu test tape work: Confirm takes the stat, the perk shows in the Pip-Boy? Built 2026-12-03, no result recorded | All training |
 | 3 | How much does Braced really block? | Shield arms, Guard Stance |
-| 4 | Do Kinetic Dynamo and Medic Pump work from a leg? | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
+| 4 | Do Kinetic Dynamo and Medic Pump work from a leg? Promising for Medic Pump: our scripts already run from copies of its effect record on arms and helmets. Those copies carry our script, not the healing, so the healing itself is not cloned yet | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
 | 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? | Bulwark, Pharos |
-| 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | Dropping the tether |
+| 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
 | 7 | Does the jump bonus work in power armor? It worked on our armor at 2.5 (`JumpHeightMult`) | Pack Pouncer |
 | 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
 | 9 | Can a perk match only chosen tools? If not, use all melee weapons | Sapper |
 | 10 | Does the flash stagger without turning settlers hostile? | Pharos |
-| 11 | Bulwark's helmet with Pharos's or Dark Whisperer's torso: one block does both | Dropping the tether |
+| 11 | Bulwark's helmet with Pharos's or Dark Whisperer's torso: one block does both | All: it can now happen |
 
 Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launch, which broke the old ones.
 
@@ -157,8 +163,6 @@ Its stacking stagger perk is exactly what this plan needs. The leg layout around
 
 ## For the owner to confirm
 
-1. Drop the tether?
-2. Dark Whisperer: Medic Pump replaces the low-health effect?
-3. Scrappy: Optimized Bracers on the helmet and no bleed?
-4. Sapper: the demolition direction?
-5. PR #84: merge it as a step, or change its legs first?
+1. Sapper: "kinda" on demolition (2026-12-24). What should change?
+2. Scrappy: which of the two goes on the leg (see its section)?
+3. PR #84: merge it as a step, or change its legs first?
