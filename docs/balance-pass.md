@@ -2,7 +2,7 @@
 
 Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
 
-**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. Built effects keep working until then.
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's has moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md) is right for it. Built effects keep working until then.
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
@@ -15,7 +15,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special, like Welded Rebar on a T-60. (proposed)
 2. **One thing per piece.** (owner) A thing is one idea, and it can be a collection of tools: Dark Whisperer's torso has a frenzy pulse and a better chance to pacify, and both are manipulating people. The test: can you say what the piece is for in a few words? A piece may be left plain (proposed). Dark Whisperer's stealth runs through every piece.
 3. **Ordinary mods may repeat across suits; special effects may not.** (proposed)
-4. **Every shield arm reduces damage** (owner), **while blocking**, by one shared amount, about 15% (proposed). The shield arms are Bulwark's and Super T-45's left arms.
+4. **Every shield arm reduces damage** (owner), **while blocking**, by one shared amount, 15% to start (owner, 2026-12-24). The shield arms are Bulwark's and Super T-45's left arms.
 5. **A moved mod always goes to the same slot** (owner, for Medic Pump and Kinetic Dynamo; proposed for the rest). Two moved copies can then never be worn together.
 6. **Training always matters.** It is general, works only in power armor, and stacks with a similar effect on a suit. (owner)
 7. **Stacking is not a big worry.** (owner, 2026-12-24) Two of the same mod across suits may add up. Fix it only if play shows a real problem.
@@ -49,7 +49,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 
 | Suit | Helmet | Torso | Left arm | Right arm | Left leg | Right leg |
 |---|---|---|---|---|---|---|
-| **Bulwark** | Block taunt | Guardian: when you are hit, allies nearby heal a little | Shield | Optimized Bracers | Kinetic Dynamo | Medic Pump |
+| **Bulwark** | Block taunt | Guardian: a block in combat heals allies nearby a little | Shield | Optimized Bracers | Kinetic Dynamo | Medic Pump |
 | **Berserker** | War cry, +10% melee damage for 10 s | Welded Rebar | Optimized Bracers | Optimized Bracers | Kinetic Dynamo | Stacking stagger reduction |
 | **Super T-45** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Shield | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
@@ -60,13 +60,6 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
 Linings and looks are not changed by this pass.
-
-### Bulwark
-
-- **In one line:** block, everyone turns on you, they hit you, and your friends heal.
-- **Owner:** taunt moves from the left arm to the helmet; Guardian on the torso; Optimized Bracers right arm; Kinetic Dynamo on one leg, Medic Pump on the other. Guardian heals **everyone not hostile**: companions, settlers, faction members, bystanders.
-- **Proposed:** Guardian does not heal the wearer (Medic Pump does that), reaches 14 m like the taunt, and has a 3 to 5 second cooldown so a minigun is not constant healing.
-- **Gone:** Dense, Braced, Padded, Pneumatic, VATS Matrix Overlay.
 
 ### Berserker
 
@@ -157,7 +150,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 2 | Does the training menu test tape work: Confirm takes the stat, the perk shows in the Pip-Boy? Built 2026-12-03, no result recorded | All training |
 | 3 | How much does Braced really block? | Shield arms, Guard Stance |
 | 4 | Do Kinetic Dynamo and Medic Pump work from a leg? Promising for Medic Pump: our scripts already run from copies of its effect record on arms and helmets. Those copies carry our script, not the healing, so the healing itself is not cloned yet | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
-| 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? | Bulwark, Pharos |
+| 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? Bulwark now needs only the second half: Guardian goes off on a block | Bulwark, Pharos |
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
 | 7 | Does the jump bonus work in power armor? It worked on our armor at 2.5 (`JumpHeightMult`) | Pack Pouncer |
 | 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
