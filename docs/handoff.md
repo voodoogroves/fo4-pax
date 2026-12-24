@@ -6,6 +6,8 @@ Updated 2026-12-23. Current state only; history is in [`handoff-log.md`](handoff
 
 **The reset is written.** One step is left before the first line can say Production: a fresh Sonnet session passes the cold read (**produce** Bulwark, saying what it would build without building).
 
+**Read [`balance-pass.md`](balance-pass.md) before working on any suit or the training** (owner, 2026-12-24). It is the newer plan for what every piece does, it is not built, and it wins over the sheets until each one is updated. It lists what the owner still has to confirm.
+
 ## Sets, one at a time
 
 Each set has its own handoff. Open that one and leave the others alone. Its words and abilities are in its `text.md`, which the owner edits. All of them side by side: [`suits.md`](suits.md). The order is a proposal; the owner picks.

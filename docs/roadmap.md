@@ -22,12 +22,12 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Finding a tape unlocks recipes | Proven in a test mod | [`lore/notes.md`](lore/notes.md) |
 | One tape per set | Not built | [`collection/notes.md`](collection/notes.md) |
 | Master holotape and training menu | Test tape built 2026-12-03; ask whether it was played | [`lore/notes.md`](lore/notes.md) |
-| Training: Stability Compensators x2, Crushing Blows, Servo Control x2, armor wear x2 | Designed; the wear method is untested | [`perks/notes.md`](perks/notes.md) |
+| Training, one rank each: Stability Compensators, Crushing Blows, Guard Stance, Servo Control, Fire Suppression | Designed 2026-12-24, untested | [`balance-pass.md`](balance-pass.md) |
 | Training helmet | Model done, not in PAX | [`lore/notes.md`](lore/notes.md) |
 
 **Order:** one set at a time, Bulwark first (it settles the tether), then the other built sets, Sapper, Pharos, tapes, training, release.
 
-**Open for the owner:** Servo Control rank 2's prerequisite; the wear option's name, stat and prerequisite; where the tapes and the found helmet go; whether the helmet is still needed after training.
+**Open for the owner:** the confirm list in [`balance-pass.md`](balance-pass.md); where the tapes and the found helmet go; whether the helmet is still needed after training.
 
 ## After 1.0
 
@@ -35,5 +35,5 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 - **The Nuka-World sentry**, paused ([`nuka-sentry/notes.md`](nuka-sentry/notes.md)).
 - **Super T-45's voice lines** ([`sets/notes.md`](sets/notes.md)).
 - **Arm blades as fist weapons**, so a suit keeps the unarmed block ([`attachments/notes.md`](attachments/notes.md), last section).
-- **Training:** Guard Stance, Suit Lockpick and Locksmith, Suit Intrusion, Fire Suppression, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
+- **Training:** Suit Lockpick and Locksmith, Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
 - **Bigger things:** overclocks ([`overclocks/`](overclocks/notes.md)), shoulder launchers ([`secondary-weapons/`](secondary-weapons/notes.md)), the repair bot BARB1E ([`repair-bot/`](repair-bot/notes.md)), turret mines and moving parts ([`future/`](future/notes.md)).

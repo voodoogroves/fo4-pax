@@ -28,6 +28,8 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 ## The tether rule
 
+> **Under review (2026-12-24):** the owner is leaning toward dropping the tether, with special effects only on the torso and helmet. Do not remove it, and do not add it to more suits, until that is confirmed: [`balance-pass.md`](balance-pass.md).
+
 A set's torso is its root.
 
 | Effect | Works |

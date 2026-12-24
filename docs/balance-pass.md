@@ -1,0 +1,164 @@
+# Balance pass: what each suit is for
+
+Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
+
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. Built effects keep working until then.
+
+Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
+
+## Why
+
+Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, Padded, Pneumatic). That made them alike, and it used up what the training should offer. (owner)
+
+## Rules
+
+1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special, like Welded Rebar on a T-60. (proposed)
+2. **One effect per piece.** A piece may be left plain. (owner for one effect; plain pieces proposed) The one exception is Dark Whisperer's stealth, which runs through every piece.
+3. **Ordinary mods may repeat across suits; special effects may not.** (proposed)
+4. **Every shield arm reduces damage** (owner), **while blocking**, by one shared amount, about 15% (proposed). The shield arms are Bulwark's and Super T-45's left arms.
+5. **A moved mod always goes to the same slot** (owner, for Medic Pump and Kinetic Dynamo; proposed for the rest). Two moved copies can then never be worn together.
+6. **Training always matters.** It is general, works only in power armor, and stacks with a similar effect on a suit. (owner)
+7. **Balance against the worst case:** the suit plus every training. (proposed; the owner asked to watch power creep)
+
+| Moved effect | Home slot |
+|---|---|
+| Kinetic Dynamo | Left leg |
+| Medic Pump | Right leg |
+| Stacking stagger reduction | Right leg |
+
+### The tether goes (confirm this one)
+
+The owner said it may no longer be needed; the assistant then listed "no tether" as a rule and it was not challenged. It reverses the 2026-12-22 and 2026-12-23 decisions, and the tether is built and proven on Bulwark and Berserker, so **do not remove any tether code until the owner confirms.**
+
+Why it may not be needed: nobody can wear more than two special effects (one torso, one helmet), and the rest are ordinary mods with fixed homes. Super T-45's disguise still needs all six pieces.
+
+## The nine suits
+
+| Suit | Helmet | Torso | Left arm | Right arm | Left leg | Right leg |
+|---|---|---|---|---|---|---|
+| **Bulwark** | Block taunt | Guardian: when you are hit, allies nearby heal a little | Shield | Optimized Bracers | Kinetic Dynamo | Medic Pump |
+| **Berserker** | War cry, +10% melee damage for 10 s | Welded Rebar | Optimized Bracers | Optimized Bracers | Kinetic Dynamo | Stacking stagger reduction |
+| **Super T-45** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Shield | +1 Strength | +1 Strength | +1 Strength |
+| **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
+| **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
+| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Frenzy pulse on block | Stealth only | +10 to the chance to pacify | Stealth only | Medic Pump |
+| **Scrappy Raider** | Optimized Bracers, headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
+| **Sapper** | Your explosives do more damage | Dense | More damage with tools | More damage with tools | Kinetic Dynamo | Stacking stagger reduction |
+| **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
+
+Linings and looks are not changed by this pass.
+
+### Bulwark
+
+- **In one line:** block, everyone turns on you, they hit you, and your friends heal.
+- **Owner:** taunt moves from the left arm to the helmet; Guardian on the torso; Optimized Bracers right arm; Kinetic Dynamo on one leg, Medic Pump on the other. Guardian heals **everyone not hostile**: companions, settlers, faction members, bystanders.
+- **Proposed:** Guardian does not heal the wearer (Medic Pump does that), reaches 14 m like the taunt, and has a 3 to 5 second cooldown so a minigun is not constant healing.
+- **Gone:** Dense, Braced, Padded, Pneumatic, VATS Matrix Overlay.
+
+### Berserker
+
+- **In one line:** they come to you, and you hit back harder.
+- **Owner:** works with any melee weapon or fists, so no punch-only arm mods; Welded Rebar stays; Kinetic Dynamo on one leg; any stagger reduction must stack with the training.
+- **Proposed:** Optimized Bracers stay on both arms; stagger reduction on one leg only.
+- **Gone:** Dense, and the Pneumatic on the left leg.
+- **Shelved:** payback (hits build up, then burst and knock enemies back).
+
+### Super T-45
+
+- **Owner:** block perk removed, no Braced, Motion-Assist Servos on the torso, no +1 Strength on the shield arm. Accepted: no +1 on torso or helmet either.
+- Strength from the set is +5, so 16 in the suit (17 today).
+- The old block perk (explosions x0.5, all damage x0.8) took a grenade to 0. The shared shield effect replaces it.
+- After 1.0, Actuator Overclock needs Motion-Assist Servos and adds up to +4 Strength: check it against this suit.
+
+### Cherry Bomb
+
+- No change (proposed): it already has one effect per piece, and unusual placement is what makes it itself (owner). Kinetic Dynamo stays on the torso until the launcher is built.
+
+### Pack Pouncer
+
+- **In one line:** leap, land on it, punch, and it bleeds.
+- **Owner:** jetpack, Kinetic Dynamo and Detect Life go; a very high jump, 3x or 4x, **on every jump**; Rusty Knuckles' effect moves to the helmet. This knowingly brings back the jump bonus dropped earlier because each big jump sets off the power armor landing.
+- **Proposed:** start at 3x; Hydraulic Bracers on both arms, Optimized Bracers go.
+- **Optional, if it still feels plain (proposed):** the first punch within a few seconds of landing hits much harder. Needs a script.
+
+### Dark Whisperer
+
+- **Owner:** the frenzy pulse moves to the torso; Medic Pump on a leg.
+- **Proposed reading, confirm:** Medic Pump **replaces** the low-health effect (faster, half damage, slowed time). Sleek leaves the legs.
+- The pulse keeps its cooldown (decision of 2026-12-23), which still has to survive a relaunch.
+
+### Scrappy Raider
+
+- **Owner:** a puncher, so Hydraulic Bracers on both arms.
+- **Proposed reading of "Optimized is fine", confirm:** Optimized Bracers stay on the helmet and there is no bleed, which leaves bleed to Pack Pouncer.
+- **Gone:** Rusty Knuckles; punches ignoring 10% armor (now the Crushing Blows training).
+
+### Sapper
+
+- **In one line:** set off big blasts and walk out of them.
+- **Mostly proposed, confirm the demolition direction.** Dense, tool damage and stagger reduction are the owner's earlier ideas; the helmet is the assistant's.
+- Dense is not offered as training (owner), so Sapper is the only suit with it.
+
+### Pharos
+
+- **In one line:** stay in the light and you are safe; come at it and you are blinded.
+- **Owner:** the resistance boost is on the helmet, the stagger flash on the torso.
+- **Proposed:** the boost is for allies only, about +50 / +50, 14 m; the flash does little or no damage and has a 10 second cooldown; Medic Pump on the right leg.
+- **Gone:** healing (Bulwark's now), courage, calm, marking enemies.
+
+## Advanced training for 1.0
+
+**One rank each** (owner). Every training is our own perk with a "wearing power armor" condition, no script and no F4SE. Being our own copy is what lets it add to a suit's version: the vanilla Pneumatic is a one-rank perk, so a second one should add nothing.
+
+| Training | Copy of | Effect | Costs 1 | Needs |
+|---|---|---|---|---|
+| Stability Compensators | Pneumatic | Incoming stagger one step down | Agility | Adamantium Skeleton 1 |
+| Crushing Blows | Weighted | Melee and punches ignore 10% armor | Perception | Basher 1 |
+| Guard Stance | Braced | Less damage while blocking | Endurance | Moving Target 1 |
+| Servo Control | Stabilized | 4% steadier scope | Agility | Sniper 1 |
+| Fire Suppression | Asbestos Lined, in spirit | Less or no burning | Luck | Refractor 1 |
+
+The owner agreed the list. Guard Stance's stat and Fire Suppression's requirement were first proposed there.
+
+- **Guard Stance and Fire Suppression move up** from after 1.0.
+- **Armor wear reduction is out:** the owner says it needs the script extender.
+- **Left out:** Dense and Dark Whisperer's stealth (owner). Padded was a maybe (owner); left out so blast protection stays Sapper's (proposed).
+- **Stagger tops out at two steps:** one from training, one from Berserker's or Sapper's right leg.
+- Fire Suppression copies the vanilla immunity perks (`perks/notes.md`, "Fire Suppression Protocols"), not the lining, which checks for something worn.
+
+## To test before building on it
+
+| # | Question | Who needs it |
+|---|---|---|
+| 1 | Does a perk entry with a power armor condition switch on and off with the suit? Try a bare frame with no pieces too | All training |
+| 2 | Does the training menu test tape work: Confirm takes the stat, the perk shows in the Pip-Boy? Built 2026-12-03, no result recorded | All training |
+| 3 | How much does Braced really block? | Shield arms, Guard Stance |
+| 4 | Do Kinetic Dynamo and Medic Pump work from a leg? | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
+| 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? | Bulwark, Pharos |
+| 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | Dropping the tether |
+| 7 | Does the jump bonus work in power armor? It worked on our armor at 2.5 (`JumpHeightMult`) | Pack Pouncer |
+| 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
+| 9 | Can a perk match only chosen tools? If not, use all melee weapons | Sapper |
+| 10 | Does the flash stagger without turning settlers hostile? | Pharos |
+| 11 | Bulwark's helmet with Pharos's or Dark Whisperer's torso: one block does both | Dropping the tether |
+
+Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launch, which broke the old ones.
+
+## Clash with work in progress
+
+**PR #84** (`feature/aggro-legs`, open, not played) was made before this plan:
+
+| Suit | PR #84 | This plan |
+|---|---|---|
+| Berserker | Pneumatic left leg, our own stacking copy on the right | Kinetic Dynamo left; the stacking copy on the right **stays** |
+| Bulwark | Pneumatic left leg, Calibrated Shocks right | Kinetic Dynamo left, Medic Pump right |
+
+Its stacking stagger perk is exactly what this plan needs. The leg layout around it changes.
+
+## For the owner to confirm
+
+1. Drop the tether?
+2. Dark Whisperer: Medic Pump replaces the low-health effect?
+3. Scrappy: Optimized Bracers on the helmet and no bleed?
+4. Sapper: the demolition direction?
+5. PR #84: merge it as a step, or change its legs first?
