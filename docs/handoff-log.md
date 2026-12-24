@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-23: the taunt proven, cooldown removed
+
+The test message showed the cooldown was broken across game launches ("cooling down 800 seconds"), which is why the earlier tests were unclear. The cooldown was removed (the owner's call). First block after that: 11 in range, 6 on others, 6 switched to the wearer; torso off: "no torso". The message is out again.
+
 ## 2026-12-23: the taunt is not proven after all
 
 Correction to the entry below. The owner tested again and could not say whether the taunt pulled the enemies or they turned because Codsworth got hurt. The taunt's script check goes back to "to prove" and a temporary message was added. Braced, Pneumatic and Padded stand: they were read as numbers.

@@ -9,15 +9,12 @@ Block detection is as PAX:WhispererPulse.}
 float Property Look = 0.1 AutoReadOnly          ; seconds between looks for a block
 float Property Radius = 980.0 AutoReadOnly     ; game units: 14 meters at about 70 units a meter
 int Property LookTimer = 1 AutoReadOnly
-bool Property Testing = true AutoReadOnly      ; TEMPORARY: a message on every block. Turn off once the taunt is proven
-float Property Settle = 2.0 AutoReadOnly       ; test only: seconds after the pull before looking at who switched
 
 Actor wearer
 Keyword torsoMarker
 bool active
 bool wasBlocking
 Actor[] pulled          ; everyone told to attack at this block, each once
-Actor[] elsewhere       ; test only: those of them who were fighting someone else just before
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()
@@ -52,7 +49,6 @@ EndFunction
 
 Function Pull()
 	pulled = new Actor[0]
-	elsewhere = new Actor[0]
 	Gather(0x00013794)      ; ActorTypeNPC
 	Gather(0x00013795)      ; ActorTypeCreature
 	Gather(0x0002CB73)      ; ActorTypeRobot
@@ -60,37 +56,17 @@ Function Pull()
 	Gather(0x000EAFB7)      ; ActorTypeGhoul
 	int i = 0
 	While i < pulled.Length
-		If Testing && pulled[i].GetCombatTarget() != wearer
-			elsewhere.Add(pulled[i])
-		EndIf
 		pulled[i].StartCombat(wearer, true)
 		i += 1
 	EndWhile
-	If Testing
-		Utility.Wait(Settle)
-		int switched = 0
-		i = 0
-		While i < elsewhere.Length
-			If !elsewhere[i].IsDead() && elsewhere[i].GetCombatTarget() == wearer
-				switched += 1
-			EndIf
-			i += 1
-		EndWhile
-		Debug.Notification("Taunt: " + pulled.Length + " in range, " + elsewhere.Length + " on others, " + switched + " switched to you")
-	EndIf
 	pulled = None           ; hold no one between blocks
-	elsewhere = None
 EndFunction
 
 Event OnTimer(int aiTimerID)
 	If aiTimerID == LookTimer && active
 		bool blocking = wearer.GetAnimationVariableBool("IsBlocking")
 		If blocking && !wasBlocking && wearer.IsInPowerArmor()
-			If !torsoMarker || !wearer.WornHasKeyword(torsoMarker)
-				If Testing
-					Debug.Notification("Taunt: no torso")
-				EndIf
-			Else
+			If torsoMarker && wearer.WornHasKeyword(torsoMarker)
 				Pull()
 			EndIf
 		EndIf
