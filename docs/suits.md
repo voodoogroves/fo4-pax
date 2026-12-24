@@ -6,19 +6,19 @@ This is the plan, not proof of what is built: a suit with open gaps does not mat
 
 ## What is on each piece
 
-🔒 works only with that suit's torso on. *Italics*: an idea, or undecided.
+🔒 works only with that suit's torso on: behind one effect it means that effect, in front it means everything on the piece. *Italics*: an idea, or undecided.
 
 | Suit | Torso | Left arm | Right arm | Left leg | Right leg | Helmet |
 |---|---|---|---|---|---|---|
-| **Bulwark** | Medic Pump and Dense. | Block taunt: enemies already fighting within 14 m turn on you, on every block. Braced. 🔒 | Optimized Bracers. | Pneumatic. 🔒 | same | VATS Matrix Overlay. Padded. 🔒 |
-| **Berserker** | Welded Rebar: melee attackers get hurt. Dense. | Optimized Bracers. | same | Pneumatic. 🔒 | same | War cry on a melee kill: enemies already fighting within 14 m turn on you, and you do 10% more melee damage for 10 seconds. 🔒 |
-| **Super T-45** | +1 Strength. While blocking, explosions do half damage and everything else 20% less. | +1 Strength and Braced. 🔒 | +1 Strength. 🔒 | +1 Strength. 🔒 | same | +1 Strength. Super mutant disguise (needs all six pieces): one hit blows it, and it comes back after 20 quiet seconds. 🔒 |
-| **Cherry Bomb** | Blocking uses up a Nuka Cherry, fires both launchers and gives back what drinking it would. Until that is built: Kinetic Dynamo. | Kinetic Servos. 🔒 | same | Overdrive Servos. | same | Optimized Servos. 🔒 |
-| **Pack Pouncer** | Kinetic Dynamo and a jetpack. | Hydraulic Bracers. Optimized Bracers. 🔒 | Hydraulic Bracers. Rusty Knuckles. 🔒 | Explosive Vent. | same | Detect Life. |
-| **Dark Whisperer** | Shadowed and Muffled. Under 20% health: faster, half damage, slowed time. | Shadowed and Muffled. Blocking sends out a frenzy pulse, every 30 seconds at most. 🔒 | Shadowed and Muffled. +10 to the chance to pacify. 🔒 | Shadowed and Muffled, and Sleek (faster while sneaking). 🔒 | same | Shadowed and Muffled. A kill makes enemies nearby flee, every 20 seconds at most. 🔒 |
-| **Scrappy Raider** | Blocking fires the shotguns, one shell each time. | Hydraulic Bracers. Punches ignore 10% of armor. 🔒 | Hydraulic Bracers and Rusty Knuckles. | Calibrated Shocks. | same | Optimized Bracers. Headlamp. 🔒 |
-| **Sapper** | Kinetic Dynamo. Idea: explosions hurt less. | *Idea: more damage with tools.* 🔒 | same | *Idea: harder to stagger.* 🔒 | same | *Undecided: lockpicking and hacking, or spotting mines.* 🔒 |
-| **Pharos** | *Idea: people near you slowly heal, stand their ground and take a little less damage. Blocking fires a volley that staggers and barely hurts.* | *Undecided.* | *Idea: calms weak enemies outside combat.* 🔒 | *Undecided.* | same | The beacon, always lit while worn. Idea: marks enemies. 🔒 |
+| **Bulwark** | Medic Pump and Dense. | 🔒 Block taunt: enemies already fighting within 14 m turn on you, on every block. Braced. | Optimized Bracers. | Pneumatic 🔒. | same | VATS Matrix Overlay. Padded 🔒. |
+| **Berserker** | Welded Rebar: melee attackers get hurt. Dense. | Optimized Bracers. | same | Pneumatic 🔒. | same | 🔒 War cry on a melee kill: enemies already fighting within 14 m turn on you, and you do 10% more melee damage for 10 seconds. |
+| **Super T-45** | +1 Strength. While blocking, explosions do half damage and everything else 20% less. | +1 Strength and Braced 🔒. | +1 Strength 🔒. | +1 Strength 🔒. | same | +1 Strength 🔒. Super mutant disguise (needs all six pieces): one hit blows it, and it comes back after 20 quiet seconds. |
+| **Cherry Bomb** | Blocking uses up a Nuka Cherry, fires both launchers and gives back what drinking it would. Until that is built: Kinetic Dynamo. | Kinetic Servos 🔒. | same | Overdrive Servos. | same | Optimized Servos 🔒. |
+| **Pack Pouncer** | Kinetic Dynamo and a jetpack. | Hydraulic Bracers. Optimized Bracers 🔒. | Hydraulic Bracers. Rusty Knuckles 🔒. | Explosive Vent. | same | Detect Life. |
+| **Dark Whisperer** | Shadowed and Muffled. Under 20% health: faster, half damage, slowed time. | 🔒 Shadowed and Muffled. Blocking sends out a frenzy pulse, every 30 seconds at most. | 🔒 Shadowed and Muffled. +10 to the chance to pacify. | 🔒 Shadowed and Muffled, and Sleek (faster while sneaking). | same | 🔒 Shadowed and Muffled. A kill makes enemies nearby flee, every 20 seconds at most. |
+| **Scrappy Raider** | Blocking fires the shotguns, one shell each time. | Hydraulic Bracers. Punches ignore 10% of armor 🔒. | Hydraulic Bracers and Rusty Knuckles. | Calibrated Shocks. | same | Optimized Bracers 🔒. Headlamp. |
+| **Sapper** | Kinetic Dynamo. Idea: explosions hurt less. | *Idea: more damage with tools 🔒.* | same | *Idea: harder to stagger 🔒.* | same | *Undecided: lockpicking and hacking, or spotting mines 🔒.* |
+| **Pharos** | *Idea: people near you slowly heal, stand their ground and take a little less damage. Blocking fires a volley that staggers and barely hurts.* | *Undecided.* | *Idea: calms weak enemies outside combat 🔒.* | *Undecided.* | same | The beacon, always lit while worn. Idea: marks enemies 🔒. |
 
 ## Job, armor and state
 
