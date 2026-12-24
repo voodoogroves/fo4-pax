@@ -31,8 +31,10 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 ## Next
 
 1. **Bulwark's sheet and `text.md`** take in its part of the balance pass, then the cold read.
-2. **Bulwark**: test first whether Kinetic Dynamo and Medic Pump work from a leg, whether a script can react to a hit, and whether it can heal allies nearby. Then the new layout, words and play checklist. PR #84's legs change before it merges.
-3. The next set in the table.
+2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, a script reacting to a hit, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
+3. **Reshape the built suits one after another, Bulwark first, without launching.** PR #84's legs change before it merges.
+4. Fit Sapper and Pharos in small rounds in game.
+5. **The one check session** for everything: [`play-session.md`](play-session.md).
 
 ## Also in 1.0
 
@@ -44,4 +46,4 @@ Tapes and the master holotape, the advanced training and its helmet: [`roadmap.m
 - Close the browser before testing; SteamOS can kill the game when memory is low.
 - Tick only PAX or only one test mod, never both. Keep Addictol unticked.
 - Pieces already crafted keep their old effects. Craft new ones on a clean save.
-- One change per round. Say what was played and what was not.
+- **Reshaping a built suit needs no launch:** its checks go on the list in [`play-session.md`](play-session.md), and everything is crafted and checked in one session at the end (owner, 2026-12-24). One change per round is only for fitting and modeling. Say what was played and what was not.

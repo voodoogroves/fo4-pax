@@ -8,6 +8,8 @@ Updated: 2026-12-23. No active branch; everything built is in `main`.
 - **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
 
 ## Next
+**No launch per change:** build, read it back, add the checks to [`../play-session.md`](../play-session.md).
+
 1. Lock the six pieces and fit Lining C (gap 1).
 2. Measure Braced on Bulwark's left arm: a known hit, blocked and not (gap 3).
 3. Move the block perk to the torso and put Braced on the left arm (gap 2).

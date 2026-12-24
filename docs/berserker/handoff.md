@@ -8,6 +8,8 @@ Updated: 2026-12-24. No active branch; everything built is in `main` (PR #83).
 - **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
+**No launch per change:** build, read it back, add the checks to [`../play-session.md`](../play-session.md).
+
 1. The owner edits the drafted words in [`text.md`](text.md).
 2. The rest of the "Done means" list in the production spec: first-person arms, frame rate, how the text and the new names read in game.
 
