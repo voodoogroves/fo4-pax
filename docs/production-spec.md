@@ -24,9 +24,11 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 2. **One clear job**, said in one line at the top of its sheet. If two suits have the same line, one of them changes.
 3. **Every suit is locked.** Its mods and lining are fixed, and the workbench offers nothing to swap but paint. Every `ma_` keyword is stripped except the frame's and Material. *Proven on Cherry Bomb and others; Super T-45 is not locked yet. Scrappy also gives up paint.*
 4. **Each suit chooses whether its look is fixed**, and its sheet says so. To fix it, the model names our own materials, so a vanilla paint finds nothing to change. *Proven on Cherry Bomb.*
-5. **An effect sits on the piece where it makes sense** (a block effect on the blocking arm, a kill effect on the helmet). Any piece is fine as long as the tether rule is met.
+5. **An effect sits on the piece where it makes sense** (a block effect on the blocking arm, a kill effect on the helmet). What makes a suit special goes on its torso and helmet; limbs hold ordinary mods. One thing per piece, and a thing can be several tools that serve one idea ([`balance-pass.md`](balance-pass.md)).
 
 ## The tether rule
+
+> **Being retired for every suit (owner, 2026-12-24).** Do not add it to any suit. Only Super T-45's disguise still needs all six pieces. A suit that has it keeps it until its new layout is built, and loses it in that same change: [`balance-pass.md`](balance-pass.md).
 
 A set's torso is its root.
 
@@ -74,7 +76,7 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 - Every set has `docs/<folder>/text.md`: names, descriptions, recipe text and a plain `abilities` line per piece. **The owner edits it.** The build reads it (`build/settext.py`) and stops on a missing or misspelled line. *Proven: the plugin came out the same after the move.*
 - `abilities` lines do not show in the game. When the owner changes one, the next session on that set updates the sheet and the code to match, and asks if the change breaks a rule here.
 - `build/text-quick.sh` rebuilds only the words and installs them.
-- A tethered effect says "Needs the `<set>` torso."
+- No effect says "Needs the `<set>` torso" any more; take that line out with the tether.
 
 ## Records
 
@@ -88,7 +90,7 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 - [ ] Built by `build/build.sh`, and the build checks pass
 - [ ] Played on a clean save with newly crafted pieces
 - [ ] Every recipe crafted once in game
-- [ ] Tether checked: each tethered effect works with the torso on and stops with it off
+- [ ] The old torso tether is gone: every effect works without the set's torso (except Super T-45's disguise)
 - [ ] If the look is fixed, a vanilla paint does not change it
 - [ ] First-person arms looked at
 - [ ] Frame rate acceptable on the Deck
@@ -100,7 +102,7 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 
 Neither exists yet:
 
-- Fail when a moved or custom effect on a limb or helmet has no tether.
+- Fail when a special effect is on a limb, or a moved mod is off its home slot, and it is not a listed exception.
 - Fail on a duplicate id, or an id outside its set's block.
 
 ## Models
