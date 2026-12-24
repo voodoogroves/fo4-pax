@@ -15,7 +15,7 @@
 **Numbers:** Lining F, the same as Bulwark. The two differ by what they do, not by their armor.
 
 ## Gaps: the code does not match this yet
-None.
+1. Take out the temporary test messages (`Testing` in `papyrus/PAX/BerserkerRoar.psc`) once the war cry is proven.
 
 ## Play checklist
 - [ ] Recipes craft
