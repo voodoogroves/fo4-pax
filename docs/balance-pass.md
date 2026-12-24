@@ -24,6 +24,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 |---|---|
 | Kinetic Dynamo | Left leg |
 | Medic Pump | Right leg |
+| Emergency Protocols | Right leg |
 | Stacking stagger reduction | Right leg |
 | Rusty Knuckles (bleed) | Helmet |
 | Optimized Bracers | Left leg |
@@ -54,7 +55,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Super T-45** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Shield | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
-| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Manipulates people: frenzy pulse on block, +10 to the chance to pacify | Stealth only | Stealth only | Stealth only | Medic Pump |
+| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Manipulates people: frenzy pulse on block, +10 to the chance to pacify | Stealth only | Stealth only | Stealth only | Emergency Protocols |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
 | **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws, longer reach | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
@@ -96,8 +97,10 @@ Linings and looks are not changed by this pass.
 
 ### Dark Whisperer
 
-- **Owner:** the frenzy pulse moves to the torso; Medic Pump on a leg.
-- **Owner:** Medic Pump **replaces** the low-health effect (faster, half damage, slowed time).
+- **Owner:** the frenzy pulse moves to the torso.
+- **Owner (2026-12-24, corrects the Medic Pump named here before):** there is no Medic Pump on this suit. It has a copy of **Emergency Protocols** (under 20% health: faster, half damage), on the torso today; it goes on a leg.
+- **Proposed:** the right leg.
+- **Open:** the torso today also has the legendary "time slows under 20% health", a separate effect beside Emergency Protocols. Keep it with the leg, or drop it?
 - **Proposed:** Sleek leaves the legs.
 - **Owner (2026-12-24):** the +10 to the chance to pacify moves from the right arm to the torso, next to the frenzy pulse. They are one thing: manipulating people. Both arms are then stealth only.
 - The pulse keeps its cooldown (decision of 2026-12-23), which still has to survive a relaunch.
@@ -156,7 +159,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 1 | Does a perk entry with a power armor condition switch on and off with the suit? Try a bare frame with no pieces too | All training |
 | 2 | Does the training menu test tape work: Confirm takes the stat, the perk shows in the Pip-Boy? Built 2026-12-03, no result recorded | All training |
 | 3 | How much does Braced really block? | Shield arms, Guard Stance |
-| 4 | Do Kinetic Dynamo and Medic Pump work from a leg? Promising for Medic Pump: our scripts already run from copies of its effect record on arms and helmets. Those copies carry our script, not the healing, so the healing itself is not cloned yet | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
+| 4 | Do Kinetic Dynamo, Medic Pump and Emergency Protocols work from a leg? Emergency Protocols already works as a copy on Dark Whisperer's torso, with no script. Promising for Medic Pump: our scripts already run from copies of its effect record on arms and helmets. Those copies carry our script, not the healing, so the healing itself is not cloned yet | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
 | 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? | Bulwark, Pharos |
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
 | 7 | Does the jump bonus work in power armor? It worked on our armor at 2.5 (`JumpHeightMult`) | Pack Pouncer |
