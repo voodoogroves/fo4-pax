@@ -9,6 +9,8 @@ Updated: 2026-12-23. Branch: `feature/bulwark-plain-names`.
 - **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
 
 ## Next
+**No launch per change:** build, read it back, add the checks to [`../play-session.md`](../play-session.md).
+
 1. The descriptions in [`text.md`](text.md) are drafts by the assistant (2026-12-23), in the game but not approved; the owner edits them. Then the play checklist.
 2. Glance at damage resistance while blocking: it should not change (the old buff is out of the build).
 

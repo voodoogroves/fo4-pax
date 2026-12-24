@@ -88,8 +88,8 @@ Why: mixing is fun, but wearing the best arm of one set, the best leg of another
 ## Done means
 
 - [ ] Built by `build/build.sh`, and the build checks pass
-- [ ] Played on a clean save with newly crafted pieces
-- [ ] Every recipe crafted once in game
+- [ ] Played on a clean save with newly crafted pieces, in the one check session ([`play-session.md`](play-session.md))
+- [ ] Every recipe crafted once in game, in that same session
 - [ ] The old torso tether is gone: every effect works without the set's torso (except Super T-45's disguise)
 - [ ] If the look is fixed, a vanilla paint does not change it
 - [ ] First-person arms looked at

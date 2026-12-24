@@ -1,0 +1,33 @@
+# The one big check session
+
+Owner, 2026-12-24: launching the game is slow and painful, so **everything already built is reshaped first, then crafted and checked in one session**, not suit by suit.
+
+## Which way to work
+
+| Work | How it is checked |
+|---|---|
+| Reshaping a built suit: moving effects, new layout, words, recipes, taking out the tether | **No launch.** Build it, read the plugin back, add what to check to the list below, go on to the next suit |
+| Fitting and modeling: Sapper, Pharos, Cherry Bomb's launcher | Small rounds in game, one object at a time, as before |
+| An open question a layout depends on | Put all open questions in **one** test launch before building on them (proposed) |
+
+**For assistants:** do not ask the owner to close the game, launch it or craft something for a reshape. If you think a launch cannot wait, say why in one line and let the owner decide. A reshaped suit is "built, not played" until the session; never write "played" for it.
+
+**Before a suit goes on the list,** without the game: it builds, and the plugin read back shows the right effect on each piece, the right recipe and the right words.
+
+## The session
+
+1. One clean save, one build with everything in it, test messages on.
+2. Craft all six pieces of every suit in one go. That covers every recipe.
+3. Wear one suit at a time and go down its list. Write down what fails and keep going; do not stop to fix.
+4. Fix everything found in one batch, then one short second session for only what failed.
+5. Turn the test messages off for the release build.
+
+## To check
+
+Each suit's session adds its lines here. Its sheet's own play checklist counts too.
+
+| Suit | Check | Result |
+|---|---|---|
+| All | Every recipe crafts; names and descriptions read well; first-person arms; frame rate | |
+| All | Effects work without the set's torso (except Super T-45's disguise) | |
+| Dark Whisperer, Berserker | Cooldowns still work after a relaunch | |

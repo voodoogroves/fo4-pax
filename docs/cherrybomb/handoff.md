@@ -8,6 +8,8 @@ Updated: 2026-12-23. No active branch; everything built is in `main`.
 - **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
 
 ## Next
+**No launch per change:** build, read it back, add the checks to [`../play-session.md`](../play-session.md).
+
 1. Launcher probe: can the player fire the cluster shell, and whom does it hurt (gap 1)?
 2. Tether the arm and helmet servos (gap 3).
 3. If the probe passes, build the launcher and drop Kinetic Dynamo (gap 2).
