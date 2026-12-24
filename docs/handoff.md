@@ -8,12 +8,12 @@ Updated 2026-12-23. Current state only; history is in [`handoff-log.md`](handoff
 
 ## Sets, one at a time
 
-Each set has its own handoff. Open that one and leave the others alone. Its words and abilities are in its `text.md`, which the owner edits. The order is a proposal; the owner picks.
+Each set has its own handoff. Open that one and leave the others alone. Its words and abilities are in its `text.md`, which the owner edits. All of them side by side: [`suits.md`](suits.md). The order is a proposal; the owner picks.
 
 | # | Set | Frame | State | Work left | Sheet |
 |---|---|---|---|---|---|
 | 1 | [Bulwark](sentry/handoff.md) | T-60 | Built, tethered, played | Words, play checklist | [sheet](sentry/sheet.md) |
-| 2 | [Berserker](berserker/handoff.md) | T-60 | Built, played | **Drop the +100 DR, test messages off**, tether | [sheet](berserker/sheet.md) |
+| 2 | [Berserker](berserker/handoff.md) | T-60 | Built, tethered, played | Words, last looks (first person, frame rate, text) | [sheet](berserker/sheet.md) |
 | 3 | [Super T-45](super/handoff.md) | T-45 | Built, played in its old form | Lock, Lining C, moved effects, tether | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher, tether | [sheet](cherrybomb/sheet.md) |
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Built, played | Tether | [sheet](bearowl/sheet.md) |

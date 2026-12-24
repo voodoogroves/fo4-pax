@@ -1,18 +1,17 @@
 # Berserker: handoff
 
 Phase: Prototype
-Updated: 2026-12-23. No active branch; everything built is in `main`.
+Updated: 2026-12-24. No active branch; everything built is in `main` (PR #83).
 
-- **State:** built, played, locked.
+- **State:** built, tethered, played: war cry (pull, torso off, gun kill, second kill), +10% melee damage in the Pip-Boy, Dense on the torso, Pneumatic legs that follow the torso, all six recipes.
 - **Files:** `build/berserker.py`, `models/writeberserker.py`, `papyrus/PAX/BerserkerRoar.psc`; quick build `build/berserker-quick.sh`
-- **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
+- **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
-1. Drop the +100 DR and turn off the test messages (gaps 1 and 2).
-2. Tether the war cry, Dense and Padded (gap 3).
-3. Helmet text (gap 4), then the play checklist.
+1. The owner edits the drafted words in [`text.md`](text.md).
+2. The rest of the "Done means" list in the production spec: first-person arms, frame rate, how the text and the new names read in game.
 
 ## Know first
-- The tether method comes from Bulwark ([`../production-spec.md`](../production-spec.md), "The tether rule"). Do that set first.
-- The war cry works like Bulwark's taunt, so its tether should too.
-- Pieces already crafted keep their old effects: craft new ones on a clean save.
+- The tether copies Bulwark's ([`../production-spec.md`](../production-spec.md), "The tether rule"): marker `0x02000A63` on the torso, leg enchantments `0x02000A64` and `0x02000A65`.
+- Check the effects by their perks: `player.hasperk 00245B04` (Dense), `player.hasperk 00245AFE` (Pneumatic).
+- Test on a save that never wore an older build of the pieces: a perk from the old Dense leg stayed stuck in one save, and `removeperk` did not clear it.

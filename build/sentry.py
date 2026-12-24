@@ -88,7 +88,6 @@ MADE = set()
 # resistance (owner, 2026-12-23): the spell that did, 0x020009B1, is gone and its id retired.
 TAUNT_EFFECT, TAUNT_ENCH = 0x020009AF, 0x020009B0
 TORSO_MARKER = 0x02000A60        # PAXSentryTorsoWorn, on the torso only: the tether. The taunt script looks for it at each block
-FORTIFY_DR, FORTIFY_ER = 0x00036940, 0x0022699F                 # FortifyDamageResist, FortifyResistEnergyFood: timed value effects (build/berserker.py uses them)
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716              # PA_MedicPumpEffect, EnchPA_MedicPump: a constant effect that can carry a script
 
 

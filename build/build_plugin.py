@@ -596,4 +596,6 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     with open(sys.argv[1], "xb") as f:
         f.write(build())
+    import suits
+    suits.write()                                       # docs/suits.md, every suit side by side
     print(sys.argv[1])
