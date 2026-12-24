@@ -27,15 +27,19 @@ abilities: Optimized Bracers.
 
 ## left leg
 name: Berserker T-60 left leg
-description: A T-60 left leg in a sentry bot's war plate, with spikes up the shin.
+description: A T-60 left leg in a sentry bot's war plate, with spikes up the shin. Dense plating shrugs off explosions. Needs the Berserker torso.
 abilities: Dense (needs the torso).
+lining name: Lining F, Dense
+lining description: Lining F armor with Dense plating: reduces explosive damage. Needs the Berserker torso.
 
 ## right leg
 name: Berserker T-60 right leg
-description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin.
+description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin. Padded against explosions. Needs the Berserker torso.
 abilities: Padded (needs the torso).
+lining name: Lining F, Padded
+lining description: Lining F armor, Padded: reduces explosive damage. Needs the Berserker torso.
 
 ## helmet
 name: Berserker T-60 helmet
-description: A T-60 helmet with a sentry bot's horned crest behind it.
+description: A sentry bot's horned crest and a red lamp. Kill something in melee and you let out a war cry: every enemy in the fight nearby comes for you, and you hit 10% harder in melee for 10 seconds. Needs the Berserker torso.
 abilities: War cry on a melee kill: enemies already fighting within 14 m turn on you, and you do 10% more melee damage for 10 seconds. Needs the torso.

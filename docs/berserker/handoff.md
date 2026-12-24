@@ -1,18 +1,20 @@
 # Berserker: handoff
 
 Phase: Prototype
-Updated: 2026-12-23. No active branch; everything built is in `main`.
+Updated: 2026-12-23. Branch: `feature/berserker-tether`.
 
-- **State:** built, played, locked.
+- **State:** every gap in the sheet is built and installed: +100 DR gone, test messages gone, war cry, Dense and Padded tethered, no cooldown on the war cry, texts drafted. Read back from the plugin; **not played**. The models did not change.
 - **Files:** `build/berserker.py`, `models/writeberserker.py`, `papyrus/PAX/BerserkerRoar.psc`; quick build `build/berserker-quick.sh`
-- **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
+- **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
-1. Drop the +100 DR and turn off the test messages (gaps 1 and 2).
-2. Tether the war cry, Dense and Padded (gap 3).
-3. Helmet text (gap 4), then the play checklist.
+1. The owner plays the sheet's checklist on a clean save with newly crafted pieces.
+2. The owner edits the drafted words in [`text.md`](text.md) (helmet and both legs).
+3. Merge the branch.
+
+## Open
+- Names: should the built-in mods' words ("Bracers") be left out, as on Bulwark? Not decided for this set.
 
 ## Know first
-- The tether method comes from Bulwark ([`../production-spec.md`](../production-spec.md), "The tether rule"). Do that set first.
-- The war cry works like Bulwark's taunt, so its tether should too.
+- The tether copies Bulwark's ([`../production-spec.md`](../production-spec.md), "The tether rule"): marker `0x02000A63` on the torso, leg enchantments `0x02000A64` and `0x02000A65`.
 - Pieces already crafted keep their old effects: craft new ones on a clean save.

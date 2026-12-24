@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-23: Berserker tethered to its torso
+
+Built, installed and read back from the plugin; not played. The +100 DR and the on-screen test messages are gone. The war cry checks for the torso at each melee kill, and Dense and Padded moved from the leg linings to worn enchantments with a torso condition. The war cry's 3 s cooldown went too, under the 2026-12-23 decision that taunts pulling enemies onto the wearer have none; it had the same relaunch bug as Bulwark's. Also fixed: all six pieces declared more keywords than they held.
+
 ## 2026-12-23: the taunt proven, cooldown removed
 
 The test message showed the cooldown was broken across game launches ("cooling down 800 seconds"), which is why the earlier tests were unclear. The cooldown was removed (the owner's call). First block after that: 11 in range, 6 on others, 6 switched to the wearer; torso off: "no torso". The message is out again.
