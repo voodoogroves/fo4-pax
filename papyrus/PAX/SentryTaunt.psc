@@ -2,12 +2,11 @@ Scriptname PAX:SentryTaunt extends ActiveMagicEffect
 {The Sentry's left arm (the shield arm): when the wearer blocks in power armor, every hostile actor already in combat within Radius is told to
 attack the wearer (StartCombat with the preferred-target flag). It gives no resistance.
 Tethered: it works only while the Bulwark torso is worn (its marker keyword, PAXSentryTorsoWorn), checked at each block. Without the torso nothing
-happens and the cooldown does not start.
+happens. No cooldown: every block pulls (owner, 2026-12-23).
 Runs while the arm is worn: the arm's worn enchantment holds an effect that is a copy of the Medic Pump effect carrying this script.
-Block detection and cooldown are as PAX:WhispererPulse.}
+Block detection is as PAX:WhispererPulse.}
 
 float Property Look = 0.1 AutoReadOnly          ; seconds between looks for a block
-float Property Cooldown = 30.0 AutoReadOnly    ; seconds before the next taunt
 float Property Radius = 980.0 AutoReadOnly     ; game units: 14 meters at about 70 units a meter
 int Property LookTimer = 1 AutoReadOnly
 bool Property Testing = true AutoReadOnly      ; TEMPORARY: a message on every block. Turn off once the taunt is proven
@@ -17,7 +16,6 @@ Actor wearer
 Keyword torsoMarker
 bool active
 bool wasBlocking
-float lastTaunt
 Actor[] pulled          ; everyone told to attack at this block, each once
 Actor[] elsewhere       ; test only: those of them who were fighting someone else just before
 
@@ -28,7 +26,6 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	wearer = akTarget
 	torsoMarker = Game.GetFormFromFile(0x00000A60, "PAX.esp") as Keyword      ; PAXSentryTorsoWorn
 	active = true
-	lastTaunt = -100.0
 	StartTimer(Look, LookTimer)
 EndEvent
 
@@ -89,16 +86,12 @@ Event OnTimer(int aiTimerID)
 	If aiTimerID == LookTimer && active
 		bool blocking = wearer.GetAnimationVariableBool("IsBlocking")
 		If blocking && !wasBlocking && wearer.IsInPowerArmor()
-			float now = Utility.GetCurrentRealTime()
 			If !torsoMarker || !wearer.WornHasKeyword(torsoMarker)
 				If Testing
 					Debug.Notification("Taunt: no torso")
 				EndIf
-			ElseIf now - lastTaunt >= Cooldown
-				lastTaunt = now
+			Else
 				Pull()
-			ElseIf Testing
-				Debug.Notification("Taunt: cooling down, " + Math.Ceiling(Cooldown - (now - lastTaunt)) + " s")
 			EndIf
 		EndIf
 		wasBlocking = blocking
