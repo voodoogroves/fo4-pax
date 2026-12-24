@@ -47,7 +47,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Frenzy pulse on block | Stealth only | +10 to the chance to pacify | Stealth only | Medic Pump |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
-| **Sapper** | Hazard sight: things that explode are highlighted | Dense | More damage with tools | Longer throws | Kinetic Dynamo | Stacking stagger reduction |
+| **Sapper** | Hazard sight: things that explode are highlighted | More damage with tools | Dense | Longer throws | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
 Linings and looks are not changed by this pass.
@@ -103,7 +103,8 @@ Linings and looks are not changed by this pass.
 
 - **In one line:** see what will blow up, set it off from far away, and shrug off the blast.
 - **Owner (2026-12-24):** longer throws and/or longer interaction range, and a sight that highlights things that explode: mines, oxygen tanks, fuel tanks and so on. This replaces the assistant's "explosives do more damage".
-- **Proposed:** the sight on the helmet, longer throws on the right arm, the tool bonus on the left arm only.
+- **Owner (2026-12-24):** the tool damage bonus goes on the torso.
+- **Proposed:** the sight on the helmet, longer throws on the right arm. Dense moves to the left arm, because the torso holds the special effect and Dense is an ordinary mod.
 - **Longer throws, no script:** the Creation Kit wiki lists a perk entry point `Mod Actor Grenade Speed Mult`, without a description. Untested.
 - **Interaction range, left out for now:** the wiki lists no perk entry point for it. It is a game setting (`fActivatePickLength`), which would apply to every suit, and a forum post says changing it did nothing. `Mod Telekinesis Distance` is listed without a description; not a lead we have checked.
 - **The sight needs a script** and a list of what counts. Another mod already highlights mines in red; whether it needs F4SE was not found. Tanks are placed objects of many kinds, so the list has to be read from the game files.
@@ -169,6 +170,6 @@ Its stacking stagger perk is exactly what this plan needs. The leg layout around
 
 ## For the owner to confirm
 
-1. Sapper: throws on one arm and tools on the other?
+1. Sapper: tool damage on the torso, with Dense moved to the left arm?
 2. Scrappy: which of the two goes on the leg (see its section)?
 3. PR #84: merge it as a step, or change its legs first?
