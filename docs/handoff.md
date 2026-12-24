@@ -4,7 +4,7 @@ Phase: Prototype
 
 Updated 2026-12-24. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
 
-**The reset is written.** Two steps are left before the first line can say Production: Bulwark's sheet and `text.md` take in the balance pass, then a fresh Sonnet session passes the cold read (**produce** Bulwark, saying what it would build without building).
+**The reset is written.** Bulwark's sheet and `text.md` hold the balance pass (2026-12-24). One step is left before the first line can say Production: a fresh Sonnet session passes the cold read (**produce** Bulwark, saying what it would build without building).
 
 **Read [`balance-pass.md`](balance-pass.md) before working on any suit or the training** (owner, 2026-12-24). It is the newer plan for what every piece does, it is not built, and it wins over the sheets until each one is updated. Do not run the cold read against the old sheet.
 
@@ -14,7 +14,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 
 | # | Set | Frame | State | Work left | Sheet |
 |---|---|---|---|---|---|
-| 1 | [Bulwark](sentry/handoff.md) | T-60 | Old layout built, tethered, played | New layout, words, play checklist | [sheet](sentry/sheet.md) |
+| 1 | [Bulwark](sentry/handoff.md) | T-60 | New layout built, every effect seen working | Test launch, play checklist | [sheet](sentry/sheet.md) |
 | 2 | [Berserker](berserker/handoff.md) | T-60 | Old layout built, tethered, played | New layout, words, last looks (first person, frame rate, text) | [sheet](berserker/sheet.md) |
 | 3 | [Super T-45](super/handoff.md) | T-45 | Built, played in its old form | Lock, Lining C, new layout (disguise keeps its six-piece check) | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher | [sheet](cherrybomb/sheet.md) |
@@ -30,9 +30,9 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 
 ## Next
 
-1. **Bulwark's sheet and `text.md`** take in its part of the balance pass, then the cold read.
-2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, a script reacting to a hit, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
-3. **Reshape the built suits one after another, Bulwark first, without launching.** PR #84's legs change before it merges.
+1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
+2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
+3. **Reshape the built suits one after another, Berserker next, without launching.** PR #84's legs change before it merges.
 4. Fit Sapper and Pharos in small rounds in game.
 5. **The one check session** for everything: [`play-session.md`](play-session.md).
 

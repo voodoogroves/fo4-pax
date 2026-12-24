@@ -1,33 +1,54 @@
 # Bulwark: build sheet
 
-> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+**Job:** stand in front. Block, and everyone turns on you while your friends heal.
+**Frame:** T-60. **State:** new layout built, mostly played; locked. **Look:** sentry bot armor, hazard orange plates, a manhole cover for a shield. Fixed.
 
-**Job:** stand in front. Block, and every enemy in the fight turns on you instead of your friends.
-**Frame:** T-60. **State:** built, played, locked. **Look:** sentry bot armor, hazard orange plates, a manhole cover for a shield. Fixed.
-
-| Piece | Effect | Tether |
+| Piece | The one thing it does | From |
 |---|---|---|
-| Torso | Medic Pump, Dense | Root |
-| Left arm | Block taunt: pulls enemies already fighting within 14 m, on every block (no cooldown). **Nothing else** | **Tethered** |
-| | Braced | **Tethered** |
-| Right arm | Optimized Bracers | Free |
-| Legs | Pneumatic | **Tethered** |
-| Helmet | VATS Matrix Overlay | Free |
-| | Padded | **Tethered** |
+| Helmet | **Block taunt:** every block turns enemies already fighting within 14 m on you. No cooldown | Moved from the left arm; built and played there |
+| Torso | **Guardian:** every block in combat heals everyone nearby who is not hostile, 10% of their full health | New, our script |
+| Left arm | Braced: less melee damage while blocking | A regular-armor mod, vanilla strength; shared with Super T-45's shield arm |
+| Right arm | Optimized Bracers | Its own slot; no change |
+| Left leg | Kinetic Dynamo | A torso mod, moved to its home slot |
+| Right leg | Medic Pump | A torso mod, moved to its home slot |
 
 **Numbers:** Lining F, health +50%. The defense is the armor itself; the taunt gives no resistance.
 
+No tether: every piece works without the Bulwark torso.
+
+## Details
+
+Starting guesses. **(owner)** was said by the owner; **(proposed)** has not been confirmed.
+
+- **Guardian heals** companions, settlers, faction members and bystanders (owner). It does not heal the wearer; Medic Pump does that (proposed).
+- **Guardian goes off** on every block, only while you are in combat, and heals 10% of each person's full health (owner, 2026-12-24; raised from 5% after the first test). No cooldown: blocking is slow enough by itself. It uses the block detection the taunt already has. This replaces "when you are hit" in the first plan.
+- **Guardian's reach** is 14 m, like the taunt (proposed).
+- **The shield arm is Braced, at vanilla strength** (owner, 2026-12-24). It replaces our own 15% cut, which showed no benefit in the tests ([`notes.md`](notes.md), "Shield tests"). It helps with melee hits that push through a block; a clean block already makes the attacker recoil and costs nothing. It is not for bullets.
+
 ## Gaps
-1. Drop the resist buff. **Built 2026-12-23**; resistance staying flat on a block was not reported. The spell is gone and its id `0x020009B1` is retired.
-2. ~~Tether the taunt, Braced, Pneumatic and Padded.~~ **Done, played 2026-12-23.**
-3. The descriptions in [`text.md`](text.md) say what each piece does and name the torso: **drafted 2026-12-23, waiting for the owner's edit.**
+The new layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
+
+1. ~~Guardian: does the heal work on friends nearby? (test 5)~~ **Played 2026-12-24** with Codsworth, settlers and ghouls: the script runs from the torso, and a test version that healed 100% filled them up. The 10% is not played yet.
+2. ~~Left leg and right leg: do Kinetic Dynamo and Medic Pump work from a leg? (test 4)~~ **Both work, played 2026-12-24.** They are copies of the T-60 torso mods.
+3. ~~Braced: does our arm carry it?~~ **Yes, played 2026-12-24:** `player.getav ArmorBlockPercent` reads 15 with the arm on and 0 without. The enchantment's 25 does not show in the stat. An ordinary Braced arm was not read beside it. How much damage 15 stops is not measured (test 3).
+4. Turn Guardian's test message off for the release build (`TestMessages` in `SentryGuardian.psc`).
+
+Test numbers are from [`../balance-pass.md`](../balance-pass.md), "To test before building on it": 3, how much Braced really blocks; 4, whether Kinetic Dynamo and Medic Pump work from a leg; 5, whether a script can heal allies nearby, settlers included (Guardian no longer needs the part about reacting to a hit).
 
 ## Play checklist
-- [ ] The taunt in a real fight, and how long enemies stay on you
+- [x] The taunt works from the helmet in a real fight (2026-12-24)
+- [ ] How long enemies stay on you
+- [ ] Damage resistance does not change on a block (the old buff was taken out 2026-12-23, never confirmed in play)
+- [ ] Guardian heals a companion and a settler, does not heal enemies, and does not turn anyone hostile
+- [ ] Guardian does nothing out of combat
+- [ ] Guardian and the taunt both go off on the same block, and 10% a block feels right
+- [x] The left arm raises the blocking stat: 15 with it, 0 without (2026-12-24)
+- [x] Kinetic Dynamo gives AP when you are hit; Medic Pump uses a Stimpak when you are badly hurt (2026-12-24)
 - [ ] The helmet cap's rust-orange slivers are gone
 - [ ] "Done means" list in the production spec
 
 ## Open
+- Guardian's torso costs only the T-60 torso and Lining F. Does it want a themed ingredient, as the helmet has its Blood Pack?
 - If the taunt needs a reward: 10% less damage taken for a while, not resistance. Unproven.
 - "Bulwark T60" here, "Berserker T-60" there: pick one style.
 

@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""The Sentry T-60 set's records, for build_plugin.py: five craftable pieces (torso, both arms, both legs; the helmet stays the
-vanilla T-60's), their locked mods and recipes. Standard library.
+"""Bulwark's records (the T-60 dressed in sentry bot armor; folders and ids say Sentry), for build_plugin.py: six craftable pieces, their
+locked mods and recipes. Standard library. What each piece does: docs/sentry/sheet.md.
 
 Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.py: PAX\\Armor\\Sentry*.nif), the matching name
-("T-60" reads "Sentry") and a default combination of vanilla mods, locked the Cherry Bomb way (build/cherrybomb.py `piece`):
-  - the Misc slot holds a real power-armor mod where it has one (torso Medic Pump, right arm Optimized Bracers, helmet VATS Matrix
-    Overlay), else the null one (`SLOT`);
-  - Lining F replaces the lining (`LINING_F`): the strongest, owner 2026-12-18: start here, raise a little later a piece; the material is the plain null one;
+("T-60" reads "Bulwark") and a default combination of vanilla mods, locked the Cherry Bomb way (build/cherrybomb.py `piece`):
+  - the Misc slot holds a power armor mod where the piece has one (right arm Optimized Bracers; left leg Kinetic Dynamo and right leg Medic Pump,
+    our copies of the T-60 torso mods made to fit a leg, `CLONES`), else the null one (`SLOT`);
+  - our own effects sit on the worn enchantment (`WORN`): helmet block taunt, torso Guardian;
+  - Lining F replaces the lining (`LINING_F`, our copies in `LINING_OWN`; the left arm's also carries vanilla's Braced, `BRACED`); the material is
+    the plain null one;
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint.
-Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, the light metal armor mod its lining borrows,
-and (left arm) steel and a Blood Pack (`EXTRAS`).
-Ids `0x02000990` to `0x020009B2` and the tether's `0x02000A60` to `0x02000A62`, never reused (`0x020009B1`, the dropped resistance spell, is retired).
+Nothing is tethered to the torso (dropped by the owner, 2026-12-24).
+Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, and `EXTRAS`.
+Ids `0x02000990` to `0x020009B2` and `0x02000A6B` to `0x02000A71`, never reused. Retired: `0x020009B1` (the resistance spell), `0x02000A60` to
+`0x02000A62` (the tether's marker keyword and two enchantments), `0x02000A6D` to `0x02000A6F` (the shield's perk, effect and enchantment).
 """
 import struct
 from pathlib import Path
@@ -18,7 +21,7 @@ from pathlib import Path
 import cherrybomb
 import esp
 import settext
-from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, condition, naming, record, sub, text, u32
+from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, script_effect, sub, text, u32
 from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("sentry")
@@ -48,80 +51,63 @@ PIECES = ((0x00140C42, 0x00055F8B, (0x02000990, 0x02000991, 0x02000992, 0x020009
 # Lining F in place of the lining (vanilla T-60 ids): arm, leg, torso, helmet.
 LINING_F = {"PAXSentryArmLeft": 0x18209D, "PAXSentryArmRight": 0x18209D, "PAXSentryLegLeft": 0x18209E, "PAXSentryLegRight": 0x18209E,
             "PAXSentryTorso": 0x1820A1, "PAXSentryHelm": 0x18209C}
-# Our own lining per piece where it carries a regular-armor mod's effect (those mods attach to the wrong slot): our lining id,
-# the mod it borrows from, how many of its last property entries to copy (enchantment, keyword, and for Braced a property), the name.
-# The defense concept (owner 2026-12-18): Dense torso, Braced left arm, Pneumatic legs, Padded helmet.
-LINING_PLUS = {"PAXSentryTorso": (0x020009AA, 0x245B14, 2, "Lining F, Dense"),
-               "PAXSentryArmLeft": (0x020009AB, 0x1833A0, 3, "Lining F, Braced"),
-               "PAXSentryLegLeft": (0x020009AC, 0x245AEB, 2, "Lining F, Pneumatic"),
-               "PAXSentryLegRight": (0x020009AD, 0x245AEB, 2, "Lining F, Pneumatic"),
-               "PAXSentryHelm": (0x020009A9, 0x245AB0, 2, "Lining F, Padded")}
-# The tether (docs/production-spec.md): off the torso, a borrowed effect cannot stay in the lining, because a mod's entries take no condition.
-# The lining keeps only the borrowed mod's name keyword, and the effect sits on the piece's worn enchantment, on only while the torso is worn.
-# Per piece: our enchantment's id (None: it joins the taunt's), the vanilla effect, its strength. Dense stays in the torso's lining: the root.
-# Braced gave 25 from its enchantment and 15 from a direct actor value entry on the same value (ArmorBlockPercent): 40 together.
-TETHERED = {"PAXSentryArmLeft": (None, 0x0018330F, 40.0),             # Braced: ArmorBlockModEffect
-            "PAXSentryLegLeft": (0x02000A61, 0x00245AFF, 1.0),        # Pneumatic: ArmorLessStaggerEffect, one enchantment for both legs
-            "PAXSentryLegRight": (0x02000A61, 0x00245AFF, 1.0),
-            "PAXSentryHelm": (0x02000A62, 0x00245AC9, 1.0)}           # Padded: ArmorExplosion1Effect
-TETHER_NAMES = {0x02000A61: ("PAXSentryLegEnch", "Pneumatic"), 0x02000A62: ("PAXSentryHelmEnch", "Padded")}
-WORN_HAS_KEYWORD = 682
+# Our own copies of Lining F, plain but for the left arm's. They used to carry Dense, Braced, Pneumatic and Padded; the ids stay because pieces already crafted hold them.
+LINING_OWN = {"PAXSentryTorso": 0x020009AA, "PAXSentryArmLeft": 0x020009AB, "PAXSentryLegLeft": 0x020009AC,
+              "PAXSentryLegRight": 0x020009AD, "PAXSentryHelm": 0x020009A9}
+# Braced on the shield arm, as vanilla has it (owner, 2026-12-24): both effect entries of the regular-armor mod, its enchantment (25) and its own
+# ArmorBlockPercent (15), so ours matches theirs. In game the stat reads 15 (2026-12-24). The keyword between them only names the item; left out.
+BRACED = 0x1833A0                                                 # mod_armor_Universal_Lining_LimbArm_BetterBlocking
+BRACED_COST = 0x194093                                            # its light metal armor version, the one with a recipe
+WORN_HAS_KEYWORD = 682                                            # the Berserker's tether still uses this
 HEADLAMP_VANILLA = 0x19B652                                       # PA_T60_Helmet_Headlamp_Bright: the bright lamp (owner, 2026-12-19); plain is 0x1507B4
 HEADLAMP = 0x020009B2        # our copy of that mod with the T-60 bright lamp's own model (vanilla points the T-60 mod at the T-45 lamp, which lit 90 degrees off in third person)
 HEADLAMP_MODEL = "Actors\\PowerArmor\\CharacterAssets\\Mods\\PA_T60_HeadLampBright.nif"
 MISC_NULL = 0x77D3A                                       # PA_Misc_Null
-SLOT = {"PAXSentryTorso": 0x18103F,                       # PA_T60_Torso_Misc_MedicPump
-        "PAXSentryArmLeft": MISC_NULL, "PAXSentryLegLeft": MISC_NULL, "PAXSentryLegRight": MISC_NULL,
-        "PAXSentryArmRight": 0x1CFE4A,                    # PA_T60_Arm_Misc_Optimized: Optimized Bracers (cheaper power attacks)
-        "PAXSentryHelm": 0x20374C}                        # PA_T60_Helmet_Misc_VATSChance, VATS Matrix Overlay
-# Recipe (owner, 2026-12-19): the T-60 piece, the vanilla recipes of its Misc mod and Lining F, the vanilla light-metal-armor recipe of the mod
-# the lining borrows (`METAL_LINING`: Dense, Braced, Pneumatic, Padded), extra steel on the shield arm, and one Blood Pack on that arm for the pull.
-METAL_LINING = {"PAXSentryTorso": 0x245B10, "PAXSentryArmLeft": 0x194093, "PAXSentryLegLeft": 0x245AE7, "PAXSentryLegRight": 0x245AE7,
-                "PAXSentryHelm": 0x245AAC}       # Metal_Lining_Torso_Explosion2, _LimbArm_BetterBlocking, _Torso_LessStagger, _Torso_Explosion1
+# The T-60 torso's mods on a leg: our id: (vanilla mod to copy, vanilla mod whose target keywords it takes, editor id). Cherry Bomb's pattern.
+KINETIC_LEG, MEDIC_LEG = 0x02000A6B, 0x02000A6C
+CLONES = {KINETIC_LEG: (0x70517, 0x1D026F, "PAXSentryLegKinetic"),       # PA_T60_Torso_Misc_Kinetic, PA_T60_Leg_Misc_Carry
+          MEDIC_LEG: (0x18103F, 0x1D026F, "PAXSentryLegMedicPump")}      # PA_T60_Torso_Misc_MedicPump
+CLONE_WORDS = {KINETIC_LEG: {"FULL": "Kinetic Dynamo", "DESC": "Taking damage recharges Action Points."},
+               MEDIC_LEG: {"FULL": "Medic Pump", "DESC": "Detects hits during combat and automatically uses a Stimpak when Health is low."}}
+SLOT = {"PAXSentryTorso": MISC_NULL, "PAXSentryArmLeft": MISC_NULL, "PAXSentryHelm": MISC_NULL,
+        "PAXSentryLegLeft": KINETIC_LEG, "PAXSentryLegRight": MEDIC_LEG,
+        "PAXSentryArmRight": 0x1CFE4A}                    # PA_T60_Arm_Misc_Optimized: Optimized Bracers (cheaper power attacks)
+# Recipe (owner, 2026-12-19 and 2026-12-24): the T-60 piece, the vanilla recipes of its Misc mod, Lining F and (left arm) Braced, extra steel on the shield arm, and one
+# Blood Pack on the helmet for the taunt.
 STEEL, BLOOD_PACK = 0x0001FABD, 0x00052409        # c_Steel, Bloodpack
-EXTRAS = {"PAXSentryArmLeft": ((STEEL, 10), (BLOOD_PACK, 1))}
+EXTRAS = {"PAXSentryArmLeft": ((STEEL, 10),), "PAXSentryHelm": ((BLOOD_PACK, 1),)}
 # Extra plating is HP only (owner 2026-12-18): +50% of base + Lining F health, nothing on DR or ER. Torso 440+300, limbs 110+75.
 EXTRA_HP = {"PAXSentryTorso": 370, "PAXSentryArmLeft": 93, "PAXSentryArmRight": 93, "PAXSentryLegLeft": 93, "PAXSentryLegRight": 93, "PAXSentryHelm": 93}
-MADE = set()
-# The left arm's block taunt (owner, 2026-12-19): blocking in the suit pulls every hostile already fighting within 14 m (980 units) onto the
-# wearer. Script papyrus/PAX/SentryTaunt.psc runs from our copy of the Medic Pump effect in a worn enchantment on the left arm. It gives no
-# resistance (owner, 2026-12-23): the spell that did, 0x020009B1, is gone and its id retired.
+# The helmet's block taunt (papyrus/PAX/SentryTaunt.psc): every block pulls the hostiles already fighting within 14 m (980 units) onto the wearer.
+# The torso's Guardian (papyrus/PAX/SentryGuardian.psc): every block in combat heals everyone not hostile within 14 m by 10% of their full health.
+# Both scripts run from our copies of the Medic Pump effect in the piece's worn enchantment.
 TAUNT_EFFECT, TAUNT_ENCH = 0x020009AF, 0x020009B0
-TORSO_MARKER = 0x02000A60        # PAXSentryTorsoWorn, on the torso only: the tether. The taunt script looks for it at each block
+GUARDIAN_EFFECT, GUARDIAN_ENCH = 0x02000A70, 0x02000A71
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716              # PA_MedicPumpEffect, EnchPA_MedicPump: a constant effect that can carry a script
+WORN_ENIT = 0x00245BDE                                         # the vanilla worn enchantment whose settings ours copy
+WORN = {"PAXSentryHelm": TAUNT_ENCH, "PAXSentryTorso": GUARDIAN_ENCH}
 
 
-def taunt():
-    """The arm's records: the script effect and its worn enchantment."""
-    medic = dict(vanilla("MGEF", MEDIC_EFFECT))
-    ench = dict(vanilla("ENCH", MEDIC_ENCH))
-    effect = record("MGEF", TAUNT_EFFECT, b"".join([
-        text("EDID", "PAXSentryTauntEffect"), attached_script("PAX:SentryTaunt"), text("FULL", "Bulwark"),
-        sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
-    worn = record("ENCH", TAUNT_ENCH, b"".join([
-        text("EDID", "PAXSentryTauntEnch"), sub("OBND", bytes(12)), text("FULL", "Bulwark"),
-        sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", TAUNT_EFFECT), sub("EFIT", ench["EFIT"]),
-        tethered("PAXSentryArmLeft")]))
-    return effect, worn
+def worn_enchantment(formid, edid, name, effect):
+    return record("ENCH", formid, b"".join([
+        text("EDID", edid), sub("OBND", bytes(12)), text("FULL", name), sub("ENIT", dict(vanilla("ENCH", WORN_ENIT))["ENIT"]),
+        u32("EFID", effect), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
 
 
-def tethered(edid):
-    """A piece's borrowed effect, on only while the Bulwark torso is worn: the fields of one effect in a worn enchantment."""
-    _, effect, strength = TETHERED[edid]
-    return u32("EFID", effect) + sub("EFIT", struct.pack("<fII", strength, 0, 0)) + condition(WORN_HAS_KEYWORD, TORSO_MARKER)
+def scripted(effect_id, ench_id, edid, script, name):
+    """A script that runs while a piece is worn: its effect and the piece's worn enchantment."""
+    return script_effect(effect_id, edid + "Effect", script, name), worn_enchantment(ench_id, edid + "Ench", name, effect_id)
 
 
-def tether_enchantments():
-    """The worn enchantments of the legs (shared) and the helmet."""
-    pieces = {ids[0]: edid for edid, ids in TETHERED.items() if ids[0]}
-    return [record("ENCH", i, b"".join([
-        text("EDID", TETHER_NAMES[i][0]), sub("OBND", bytes(12)), text("FULL", TETHER_NAMES[i][1]),
-        sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), tethered(edid)])) for i, edid in sorted(pieces.items())]
-
-
-def torso_marker():
-    """The keyword that says the Bulwark torso is worn: laid out as vanilla's plain keywords."""
-    return record("KYWD", TORSO_MARKER, text("EDID", "PAXSentryTorsoWorn") + u32("CNAM", 0x00FFFFFF) + u32("TNAM", 0))
+def with_braced(data):
+    """A lining's mod data with Braced's two effect entries added at the end."""
+    entries = dict(vanilla("OMOD", BRACED))["DATA"][-72:]
+    ench, value = entries[:24], entries[48:]
+    if struct.unpack_from("<I", ench, 12)[0] != 0x183310 or struct.unpack_from("<If", value, 12) != (0x18330E, 15.0):
+        raise SystemExit("FAIL: the vanilla Braced mod is not as expected")
+    data = bytearray(data + ench + value)
+    struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + 2)      # how many entries it holds
+    return bytes(data)
 
 
 def keyword(edid):
@@ -129,18 +115,16 @@ def keyword(edid):
 
 
 INTIMIDATION_1 = 0x001D02B5
-PERK_SWAP = {"PAXSentryArmLeft": INTIMIDATION_1}      # a perk the piece asks for beyond its mods' own (owner, 2026-12-19): the shield arm wants Intimidation 1
 
 
-NO_SCIENCE = {"PAXSentryArmLeft", "PAXSentryArmRight", "PAXBerserkerArmRight", "PAXBerserkerArmLeft", "PAXBerserkerHelm"}     # the station lists two perks at most (owner, 2026-12-19): the arms drop Lining F's Science 1
+NO_SCIENCE = {"PAXSentryArmLeft", "PAXSentryArmRight", "PAXSentryHelm", "PAXBerserkerArmRight", "PAXBerserkerArmLeft", "PAXBerserkerHelm"}     # the station lists two perks at most (owner, 2026-12-19): the arms drop Lining F's Science 1
 
 
-ADD_PERK = {"PAXBerserkerHelm": INTIMIDATION_1}      # a perk asked for besides the mods' own (owner, 2026-12-20): the Berserker helmet wants Armorer and Intimidation 1
+ADD_PERK = {"PAXBerserkerHelm": INTIMIDATION_1, "PAXSentryHelm": INTIMIDATION_1}      # a perk asked for besides the mods' own: the two taunting helmets want Intimidation 1
 
 
 def perk_checks(perks, edid):
-    """One check per perk family, at the highest rank any of the piece's mods asks for (a perk's ranks are separate forms, ids rising with rank),
-    and the shield arm's Intimidation 1 in place of the Armorer 1 its borrowed mod asked for."""
+    """One check per perk family, at the highest rank any of the piece's mods asks for (a perk's ranks are separate forms, ids rising with rank)."""
     names = {k: dict(f).get("EDID", b"").rstrip(b"\0").decode() for _, k, f in esp.records(str(GAME), {"PERK"}) if k in perks}
     best = {}
     for k, name in names.items():
@@ -153,9 +137,6 @@ def perk_checks(perks, edid):
     template = next(iter(checks.values()))
     if edid in ADD_PERK:
         checks[ADD_PERK[edid]] = template[:12] + struct.pack("<I", ADD_PERK[edid]) + template[16:]
-    if edid in PERK_SWAP:
-        checks.pop(next((k for k in checks if names[k] == "Armorer01"), None), None)
-        checks[PERK_SWAP[edid]] = template[:12] + struct.pack("<I", PERK_SWAP[edid]) + template[16:]
     return [checks[k] for k in sorted(checks)]
 
 
@@ -177,26 +158,20 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
             fields.append(text("EDID", "PAXSentryHeadlampBright") if t == "EDID" else text("MODL", HEADLAMP_MODEL) if t == "MODL" else sub(t, d))
         mods.append(record("OMOD", HEADLAMP, b"".join(fields)))
     lining = LINING_F[edid]
-    if edid in LINING_PLUS:                           # ours: the vanilla Lining F with the borrowed mod's effect entries added
-        lining, source, k, _ = LINING_PLUS[edid]
-        if lining not in MADE:
-            MADE.add(lining)
-            data = bytearray(dict(vanilla("OMOD", LINING_F[edid]))["DATA"])
-            borrowed = dict(vanilla("OMOD", source))["DATA"][-24 * k:]
-            if edid in TETHERED:                         # only the name keyword (property 3); the effect is on the worn enchantment
-                borrowed = b"".join(borrowed[i:i + 24] for i in range(0, len(borrowed), 24) if struct.unpack_from("<H", borrowed, i + 8)[0] == 3)
-                k = len(borrowed) // 24
-                if k != 1:
-                    raise SystemExit("FAIL: %s: expected one name keyword in the borrowed mod, found %d" % (edid, k))
-            data += borrowed
-            struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + k)
-            fields = []
-            for t, d in vanilla("OMOD", LINING_F[edid]):   # same fields, same order: our id, name and data
-                fields.append(text("EDID", "PAXSentryLining%X" % (lining & 0xFFF)) if t == "EDID" else text("FULL", words["lining name"]) if t == "FULL" else text("DESC", words["lining description"]) if t == "DESC" and "lining description" in words
-                              else sub("DATA", bytes(data)) if t == "DATA" else sub(t, d))
-            mods.append(record("OMOD", lining, b"".join(fields)))
+    if edid in LINING_OWN:                            # same fields, same order: our id and words
+        lining = LINING_OWN[edid]
+        mods.append(record("OMOD", lining, b"".join(
+            text("EDID", "PAXSentryLining%X" % (lining & 0xFFF)) if t == "EDID" else text("FULL", words["lining name"]) if t == "FULL"
+            else text("DESC", words["lining description"]) if t == "DESC"
+            else sub("DATA", with_braced(d)) if t == "DATA" and edid == "PAXSentryArmLeft" else sub(t, d) for t, d in vanilla("OMOD", LINING_F[edid]))))
     misc = SLOT[edid]
     cost = misc
+    if misc in CLONES:
+        cost, like, clone_edid = CLONES[misc]             # the recipe asks what the vanilla torso mod costs
+        target = dict(vanilla("OMOD", like))["MNAM"]
+        mods.append(record("OMOD", misc, b"".join(
+            text("EDID", clone_edid) if t == "EDID" else text(t, CLONE_WORDS[misc][t]) if t in CLONE_WORDS[misc]
+            else sub("MNAM", target) if t == "MNAM" else sub(t, d) for t, d in vanilla("OMOD", cost) if t != "LNAM")))      # LNAM: the torso mod's loose item
     included = [OMOD_ID, lining, misc, MATERIAL_NULL] + ([HEADLAMP] if edid == "PAXSentryHelm" else [])   # the lamp is its own mod: without it the light works and nothing shows
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
@@ -215,18 +190,16 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
             body.append(u32("INRD", INNR_ID))
         elif tag == "KWDA":                               # no mod-association keywords but T-60 and Material: nothing to swap but paint
             keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in MOD_KEYWORDS]
-            if edid == "PAXSentryTorso":
-                keys.append(TORSO_MARKER)
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]      # the count has to match the shortened list
         elif tag == "DATA":                               # value, weight, health: the plating adds health
             value, weight, health = struct.unpack("<ifI", data[:12])
             body.append(sub(tag, struct.pack("<ifI", value, weight, health + EXTRA_HP[edid]) + data[12:]))
         elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
             body.append(sub(tag, data))
-    if edid in TETHERED:                                  # the left arm: the block taunt (papyrus/PAX/SentryTaunt.psc) and Braced
-        body.append(u32("EITM", TETHERED[edid][0] or TAUNT_ENCH))
+    if edid in WORN:
+        body.append(u32("EITM", WORN[edid]))
     armo = record("ARMO", ARMO_ID, b"".join(body))
-    total, perks = mod_costs({cost, LINING_F[edid]} | ({METAL_LINING[edid]} if edid in METAL_LINING else set()))
+    total, perks = mod_costs({cost, LINING_F[edid]} | ({BRACED_COST} if edid == "PAXSentryArmLeft" else set()))
     for item, n in EXTRAS.get(edid, ()):
         total[item] = total.get(item, 0) + n
     parts = [(vanilla_piece, 1)] + sorted(total.items())
@@ -240,9 +213,8 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
 
 def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
-    MADE.clear()
     made = [piece(*p) for p in PIECES]
-    t_effect, t_ench = taunt()
-    return [("KYWD", [torso_marker()]), ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]),
-            ("MGEF", [t_effect]), ("ENCH", [t_ench] + tether_enchantments()), ("COBJ", [m[2] for m in made]),
-            ("OMOD", [o for m in made for o in m[0]])]
+    taunt, taunt_ench = scripted(TAUNT_EFFECT, TAUNT_ENCH, "PAXSentryTaunt", "PAX:SentryTaunt", "Bulwark")
+    guardian, guardian_ench = scripted(GUARDIAN_EFFECT, GUARDIAN_ENCH, "PAXSentryGuardian", "PAX:SentryGuardian", "Guardian")
+    return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("MGEF", [taunt, guardian]),
+            ("ENCH", [taunt_ench, guardian_ench]), ("COBJ", [m[2] for m in made]), ("OMOD", [o for m in made for o in m[0]])]

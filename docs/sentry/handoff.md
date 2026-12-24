@@ -1,24 +1,22 @@
 # Bulwark: handoff
 
 Phase: Prototype
-Updated: 2026-12-23. Branch: `feature/bulwark-plain-names`.
+Updated: 2026-12-24. Branch: `feature/bulwark-new-layout`.
 
-- **State:** built, played, locked. **First set through the line.** The taunt, Braced, Pneumatic and Padded are tethered to the torso, played.
-- **Files:** `build/sentry.py`, `models/writesentry.py`, `papyrus/PAX/SentryTaunt.psc`; quick build `build/sentry-quick.sh`
+- **State:** the new layout is built, and every piece was read back from the plugin. **Played and working (2026-12-24):** Guardian's heal, the taunt from the helmet, Kinetic Dynamo and Medic Pump from the legs. The left arm is now vanilla's Braced instead of our own shield perk, and reads 15 in game (0 without it). The tether is out. Models and look did not change.
+- **Files:** `build/sentry.py`, `models/writesentry.py`, `papyrus/PAX/SentryTaunt.psc` (helmet), `papyrus/PAX/SentryGuardian.psc` (torso); quick build `build/sentry-quick.sh`
 - **Words and abilities:** [`text.md`](text.md), the owner edits it; `build/text-quick.sh` puts the words in the game. Compare its `abilities` lines with the sheet at the start of a session; where they differ, the owner changed something.
-- **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
+- **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
-**No launch per change:** build, read it back, add the checks to [`../play-session.md`](../play-session.md).
-
-1. New layout: move Bulwark's section of [`../balance-pass.md`](../balance-pass.md) into [`sheet.md`](sheet.md) and [`text.md`](text.md), then build it. Take the tether out in the same change.
-2. The descriptions in [`text.md`](text.md) are drafts by the assistant (2026-12-23), in the game but not approved; the owner edits them. Then the play checklist.
-3. Glance at damage resistance while blocking: it should not change (the old buff is out of the build).
+1. The rest of the sheet's play checklist can wait for [`../play-session.md`](../play-session.md).
+2. Tune from what was seen: `Share` in `SentryGuardian.psc` (0.1).
+3. The cold read is still owed before Production. A set that is not built yet, such as Berserker, tests the documents better.
 
 ## Know first
-- The torso carries the marker keyword `PAXSentryTorsoWorn` (`0x02000A60`), directly on the armor record. A script and a condition both see it on the worn piece, in game.
-- Without the torso, a block does nothing.
-- The taunt has no cooldown (owner, 2026-12-23). The old one was broken: it saved `Utility.GetCurrentRealTime()`, which restarts at 0 each launch, so after a relaunch it could wait many minutes ("cooling down 800 seconds"). `WhispererPulse`, `WhispererRoar` and `BerserkerRoar` still have that bug.
-- Braced, Pneumatic and Padded sit on the piece's worn enchantment with a `WornHasKeyword` condition (`TETHERED` in `build/sentry.py`); their linings keep only the name keyword. Dense stays in the torso's lining.
-- Vanilla's Braced gives blocking twice: 25 from its enchantment and 15 written straight on the mod. Both had to move, so ours is one effect of 40. Super T-45's Braced needs the same care.
-- Pieces already crafted keep their old effects: craft new ones on a clean save.
+- **Clean save, new pieces.** The left arm changed again (Braced), and pieces crafted before may not follow. The owner's test save read 15 in the blocking stat with a build that gave none; the source is not known.
+- Guardian shows a test message on each block in combat: how many friends are near, how many it healed, and the health of up to four before and after.
+- The taunt has no cooldown (owner, 2026-12-23). The old one was broken: it saved `Utility.GetCurrentRealTime()`, which restarts at 0 each launch. `WhispererPulse` and `WhispererRoar` still have that bug.
+- The five plain linings keep their old ids because pieces already crafted hold them. Those pieces lose Dense, Pneumatic and Padded.
+- Super T-45's shield arm is to get the same Braced, in its own session: `with_braced` in `build/sentry.py`.
+- Backups of the plugin: `work/backups/PAX-before-bulwark-new-layout.esp`, and `PAX-before-bulwark-braced.esp` (with the shield perk).

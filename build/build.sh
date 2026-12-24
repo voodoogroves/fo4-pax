@@ -180,6 +180,6 @@ for v in G H K; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$WH/AuraParti
 python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
-"$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:BerserkerRoar
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{TorsoVolley,SuperPiece,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,BerserkerRoar}.pex "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:TorsoVolley PAX:SuperPiece PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{TorsoVolley,SuperPiece,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar}.pex "$MOD/Scripts/PAX/"
 echo "built $MOD"
