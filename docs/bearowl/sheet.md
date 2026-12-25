@@ -18,6 +18,7 @@ No tether: every piece works without the Pouncer torso.
 
 ## Details
 - **Leap is on every jump** (owner), so most jumps set off the power armor landing and both vents. The jump bonus was dropped once for that; bringing it back is on purpose. 3x is the starting guess, 4x the other choice (`LEAP` in `build/bearowl.py`).
+- **The jetpack sputters at each jump** (owner's idea, 2026-12-24): three short coughs of the vanilla jetpack's flame, then a hiss. Looks only (`PouncerSputter.psc`).
 - **Bite is as strong as vanilla's:** 3 damage a second for 3 seconds, on punches only.
 - **Gone:** the jetpack, Kinetic Dynamo, Detect Life, Optimized Bracers (owner, 2026-12-24).
 - **The thruster nozzles stay** on the torso's model, and its recipe still costs what a jetpack does (proposed): the leap has to cost something.
@@ -28,9 +29,12 @@ No tether: every piece works without the Pouncer torso.
 The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
 
 1. Does the jump bonus work in power armor at all? It worked on the assault suit, outside a frame.
+2. The sputter: is the jump seen, and do the flames light? Not played.
+3. Turn the sputter's test message off for the release build (`TestMessages`).
 
 ## Play checklist
 - [ ] A jump is clearly higher, about 3 times; `player.getav JumpHeightMult` reads 3 with the torso on
+- [ ] The jetpack coughs a few flames at each jump, and nothing burns the rest of the time, also after a save and reload
 - [ ] No fall damage from your own leap
 - [ ] The landing goes off after a leap, with both vents (about 100 damage before): fun or a nuisance? Does it beat punching? If so, one vent
 - [ ] A landing beside settlers does not turn them hostile

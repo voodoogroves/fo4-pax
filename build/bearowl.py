@@ -10,7 +10,7 @@ Each piece is a copy of a vanilla X-01 piece with our model (models/writebearowl
 What each piece does: docs/bearowl/sheet.md. Nothing is tethered.
 Recipes sit on the PAX tab and use up the matching X-01 piece, one Pack item and the summed vanilla recipes of every mod.
 Ids are fixed and never reused. Retired: `0x0200093F`, `0x02000940`, `0x02000942`, `0x02000943` and `0x02000950` (the arms' hidden mods and unused leg bundles).
-The leap's effect and the helmet's enchantment are `0x02000A74` and `0x02000A75`. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
+The leap's effect and the helmet's enchantment are `0x02000A74` and `0x02000A75`; the sputter's effect is `0x02000A76`. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
 Cherry Bomb's block; the file's high byte is 02 (two masters; Nuka-World's Pack items read 01xxxxxx).
 Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece".
 """
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import esp
 import settext
-from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, sub, text, u32
+from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, script_effect, sub, text, u32
 from cherrybomb import includes, mod_costs, vanilla
 
 
@@ -70,6 +70,7 @@ HIDDEN = {"helmet": (KNUCKLES,)}
 # suit's jump (there the stat read 2.5 at 2.5, in game; fo4-armor-records-from-scratch). In power armor it is not played yet.
 LEAP_EFFECT, LEAP = 0x02000A74, 3.0            # LEAP: 3x, a starting guess (owner: 3x or 4x)
 LEAP_DATA = bytes.fromhex("02020004000000000000000000000000000000000000ffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000959e2400000000000000000000000000000000000000000000000000000000000000000000000000000000000000803f000000000000000000000000000000000000000000000000010000000000000000000000")
+SPUTTER_EFFECT = 0x02000A76             # looks only: the jetpack coughs a few flames at each jump (papyrus/PAX/PouncerSputter.psc)
 OMODS = {f for _, f, _ in esp.records(str(GAME), {"OMOD"})}
 # Cherry Bomb's lock: strip every ma_ keyword but the suit type and Material (paint); removing ma_PA_Misc alone left the slot.
 KEEP_KEYWORDS = {0x18DFCA, 0x18DFCB}                      # ma_PA_X01, ma_PA_Material
@@ -117,12 +118,14 @@ def locked_enchantment(own_id, edid, mods, next_id):
 
 
 def leap(own_id, edid):
-    """The torso's worn enchantment and the effect it holds: a much higher jump."""
+    """The torso's worn enchantment and its two effects: a much higher jump, and the sputtering jetpack that goes with it."""
     effect = record("MGEF", LEAP_EFFECT, b"".join([text("EDID", edid + "LeapEffect"), text("FULL", "Leap"), sub("DATA", LEAP_DATA),
                                                     sub("SNDD", b""), text("DNAM", "Increases jump height.")]))
     enit = dict(vanilla("ENCH", 0x125C84))["ENIT"]            # a plain worn enchantment
     return [record("ENCH", own_id, b"".join([text("EDID", edid + "Leap"), sub("OBND", bytes(12)), text("FULL", "Leap"), sub("ENIT", enit),
-                                             u32("EFID", LEAP_EFFECT), sub("EFIT", struct.pack("<fII", LEAP, 0, 0))])), effect]
+                                             u32("EFID", LEAP_EFFECT), sub("EFIT", struct.pack("<fII", LEAP, 0, 0)),
+                                             u32("EFID", SPUTTER_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))])),
+            effect, script_effect(SPUTTER_EFFECT, edid + "SputterEffect", "PAX:PouncerSputter", "Leap")]
 
 
 def variant(piece, vanilla_mod, ids, edid, name, model, word, part):

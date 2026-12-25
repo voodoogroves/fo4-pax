@@ -4,7 +4,7 @@ Phase: Prototype
 Updated: 2026-12-24. No active branch; everything built is in `main`.
 
 - **State:** the new layout in [`sheet.md`](sheet.md) is built, read back from the plugin and installed, **not played**. Models and look did not change.
-- **Files:** `build/bearowl.py` (`LEAP`, `HIDDEN`, `SLOT`), `models/writebearowl.py`
+- **Files:** `build/bearowl.py` (`LEAP`, `HIDDEN`, `SLOT`), `papyrus/PAX/PouncerSputter.psc`, `models/writebearowl.py`
 - **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
