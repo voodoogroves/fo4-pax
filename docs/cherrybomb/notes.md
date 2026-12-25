@@ -69,7 +69,7 @@ Design (owner): this suit is special, so its mods are fixed and may sit on piece
 - **Correction to the Nuka Cherry numbers below:** they missed the durations. One gives 5 health a second for 10 s and 5 AP a second for 5 s: **50 health and 25 AP** (cold: 75 and 35). The 7.5 is not a second heal: the two health effects have opposite conditions on `PerkMagWastelandSurvival03` `001C63E7`, so only one runs (75 health with the magazine perk).
 - The script fires the vanilla weapon `DLC04SentryBotRightShoulderClusterLauncher` `010213A5` (ammo `000CABA3`), so there is no weapon record of ours. The shell bursts after 0.8 s *(read)*; speed 1700, gravity 2.5 *(read)*. Each child missile does 20 damage within about 125 units *(read)*.
 - The tubes stand upright, so the shells start at height 165, above the helmet, 10 out to each side, aimed 15 degrees above the view.
-- The heal is two spells of ours holding the drink's own effects and conditions, without rads, caffeine and the bottle cap.
+- **Trigger:** `OnItemEquipped` on the player, which `HC_ManagerScript` uses to notice food and drink *(source)*. A first build fired on a block or gun bash and gave the heal through two spells of ours; replaced the same day, never played.
 
 # From the roadmap (moved here word for word, 2026-12-23)
 

@@ -1,17 +1,18 @@
-Scriptname PAX:CherryLauncher extends PAX:Defend
-{Cherry Bomb's torso: when the wearer blocks, or bashes with a gun (PAX:Defend), one Nuka Cherry is used up, both launchers fire the Nuka-World
-sentry bot's cluster shell forward, and the wearer gets the health and Action Points that drinking it would give (no rads). No Cherry, no shot.
+Scriptname PAX:CherryLauncher extends ActiveMagicEffect
+{Cherry Bomb's torso: drinking a Nuka Cherry with a weapon or fists up fires both launchers, the Nuka-World sentry bot's cluster shell, forward.
+The game itself uses up the bottle and gives its health and Action Points. With the weapon away it is only a drink. In power armor only.
+The drink is seen by the event OnItemEquipped, as the game's own survival script does (HC_ManagerScript).
 The shell bursts into five small missiles after 0.8 seconds or on impact; the scatter is the shell's own, so the shots need no spread.
 Runs while the torso is worn: an effect of its worn enchantment (build/cherrybomb.py) carries this script.
 
 The tubes stand upright, so each shell starts from an invisible point above its tube, clear of the helmet, and lobs forward.
-TEST BUILD (Testing): blocks take turns between two ways of firing, because it is not known which one is safe for the wearer and gives XP:
+TEST BUILD (Testing): drinks take turns between two ways of firing, because it is not known which one is safe for the wearer and gives XP:
 A, from the points above the tubes; B, from the wearer. A message names the way, then the largest sudden loss of health in the next 3 seconds.}
 
 ; Settings (script constants: changing them needs only a recompile).
 bool Property Testing = true AutoReadOnly      ; false for the release build
 float Property Gap = 0.5 AutoReadOnly          ; seconds before the next shot, against key mashing
-int Property GapTimer = 2 AutoReadOnly         ; Defend owns timer 1
+int Property GapTimer = 1 AutoReadOnly
 
 Actor wearer
 Weapon launcher
@@ -19,8 +20,6 @@ Ammo shell
 Sound blast
 Potion warmCherry
 Potion coldCherry
-Spell warmDrink
-Spell coldDrink
 ObjectReference leftPoint
 ObjectReference rightPoint
 bool active
@@ -37,10 +36,8 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	blast = Game.GetForm(0x0022D0F9) as Sound                                      ; WPNRobotSentryBotClusterLauncherFire
 	warmCherry = Game.GetForm(0x00048360) as Potion                                ; NukaColaCherry
 	coldCherry = Game.GetForm(0x00178B24) as Potion                                ; NukaColaCherry_Cold
-	warmDrink = Game.GetFormFromFile(0x00000A82, "PAX.esp") as Spell
-	coldDrink = Game.GetFormFromFile(0x00000A83, "PAX.esp") as Spell
 	Form marker = Game.GetForm(0x0000003B)                                         ; XMarker, invisible
-	If !launcher || !shell || !warmCherry || !coldCherry || !warmDrink || !coldDrink || !marker
+	If !launcher || !shell || !warmCherry || !coldCherry || !marker
 		Debug.Notification("PAX launchers: something is missing")
 		Return
 	EndIf
@@ -49,7 +46,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	leftPoint = wearer.PlaceAtMe(marker, 1, false, false)
 	rightPoint = wearer.PlaceAtMe(marker, 1, false, false)
 	If active
-		Watch(wearer)
+		RegisterForRemoteEvent(wearer, "OnItemEquipped")
 	Else
 		RemovePoints()                         ; taken off while the points were being made
 	EndIf
@@ -57,7 +54,7 @@ EndEvent
 
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	active = false
-	Unwatch()
+	UnregisterForRemoteEvent(akTarget, "OnItemEquipped")
 	CancelTimer(GapTimer)
 	RemovePoints()
 EndEvent
@@ -77,23 +74,18 @@ Function RemovePoints()
 	EndIf
 EndFunction
 
-Function Defended()
-	If waiting || !active
+Event Actor.OnItemEquipped(Actor akSender, Form akBaseObject, ObjectReference akReference)
+	If akBaseObject != warmCherry && akBaseObject != coldCherry
 		Return
 	EndIf
-	Potion cherry = warmCherry                 ; the room-temperature one goes first: a cold one is worth more
-	Spell drink = warmDrink
-	If wearer.GetItemCount(warmCherry) < 1
-		cherry = coldCherry
-		drink = coldDrink
+	If active && !waiting && wearer.IsInPowerArmor() && wearer.IsWeaponDrawn()
+		Launch()
 	EndIf
-	If wearer.GetItemCount(cherry) < 1
-		Debug.Notification("No Nuka Cherry for the launchers.")
-		Return
-	EndIf
+EndEvent
+
+Function Launch()
 	waiting = true
 	StartTimer(Gap, GapTimer)
-	wearer.RemoveItem(cherry, 1, true)
 	If blast
 		blast.Play(wearer)
 	EndIf
@@ -105,7 +97,6 @@ Function Defended()
 		FireTube(leftPoint, -10.0)
 		FireTube(rightPoint, 10.0)
 	EndIf
-	drink.Cast(wearer, wearer)
 	If Testing
 		fromWearer = !fromWearer
 		Var[] args = new Var[2]
@@ -164,7 +155,5 @@ EndFunction
 Event OnTimer(int aiTimerID)
 	If aiTimerID == GapTimer
 		waiting = false
-	Else
-		Parent.OnTimer(aiTimerID)
 	EndIf
 EndEvent

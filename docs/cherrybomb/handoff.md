@@ -13,12 +13,14 @@ Updated: 2026-12-24. Branch `feature/cherry-launcher`, not merged.
 3. The rest of the play checklist waits for [`../play-session.md`](../play-session.md). Then the prototype is done.
 
 ## What the test launch answers
-Blocks take turns between two ways of firing, named on screen: **A** from points above the tubes, **B** from the wearer.
+**The trigger (owner, 2026-12-24, to try):** drinking a Nuka Cherry with a weapon or fists up. Does it fire from a favorites slot, and from the Pip-Boy, in power armor?
+
+Drinks take turns between two ways of firing, named on screen: **A** from points above the tubes, **B** from the wearer.
 - Do shells fly at all, and which way looks right? Where do they land?
 - The message "biggest hit on you": does either way hurt the wearer?
 - Does a kill give XP, each way? (Scrappy's shots from points gave none.)
 - Do settlers or a companion get hurt or turn hostile?
-- Health and AP: about 50 and 25 over a few seconds, one Cherry gone.
+- Weapon away: only a drink.
 
 If neither way does both, the next thing to try is `Spell.RemoteCast`, which names an actor to blame.
 

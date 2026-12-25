@@ -15,7 +15,7 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 
 **Numbers:** Lining C. Fast and strong, but clearly below a top T-51.
 
-**The launchers:** a block or a gun bash uses up one Nuka Cherry (room temperature first, then cold), fires both tubes forward, and gives back the health and AP that drinking it would: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35). No rads. No Cherry, no shot. No cooldown beyond half a second. It can hurt the wearer. The gun bash is proposed, to match Scrappy, Dark Whisperer and Pharos.
+**The launchers:** drinking a Nuka Cherry, warm or cold, with a weapon or fists up fires both tubes forward (owner, 2026-12-24, to try; it replaces the block). The drink does what it always does: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35), and its rads. Weapon away: only a drink. Another drink within half a second does not fire. It can hurt the wearer.
 
 **Recipe:** the torso still costs what Kinetic Dynamo and Lining C cost, plus 2 coolant caps.
 
@@ -24,8 +24,9 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 
 ## Play checklist
 - [ ] The launcher questions in [`handoff.md`](handoff.md)
-- [ ] No Cherry: a message, no shot
-- [ ] Take the torso off, and block: nothing fires
+- [ ] Weapon away: a drink, no shot
+- [ ] Another drink, such as Nuka-Cola: no shot
+- [ ] Take the torso off and drink: nothing fires
 - [ ] "Done means" list in the production spec
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).
