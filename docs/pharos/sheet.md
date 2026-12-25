@@ -24,21 +24,22 @@ Agreed with the owner, 2026-12-25. Nothing here is built.
 - **The beacon is for allies only.** The wearer gets the stagger and the arms.
 - **Sensors on the arms** (owner): the other arm mods are all heavy combat. Vanilla T-51 mods to copy: Recon `0x00183586` (enchantment `0x00185922`), Sensor Array `0x001CFEAE` (enchantment `0x0023841E`).
 - **Scopes on the forearms** (owner, 2026-12-25), on the outside, pointing from the elbow to the hand. Left: a small recon scope, so it carries Recon Sensors. Right: the pipe gun's glow reflex sight and the Manwell rifle's long scope, shrunk to 0.6 and 1.5 times as thick. They replace the cannon frame. Mockup only: `models/mockup_pharossights.py`. The Manwell is Creation Club (`ccsbjfo4002_manwellrifle`, in MO2's `overwrite`); list it in `compatibility.md` when it is built in.
-- **Gone:** the right forearm's cannon frame, healing people nearby, courage, calm, enemies marked by the beacon, the ten-grenade volley, the tether.
+- **Legs** (owner, 2026-12-25): right, rope wound round the calf with a ship's anchor (`setdressing/boats/anchorstatic.nif`) and a Far Harbor buoy (`buoyhangsm01.nif`) hanging from it; left, two round pipes. The script makes the rope and the pipes, so they stay round. Mockup only: `models/mockup_pharoslegs.py`.
+- **Gone:** the right forearm's cannon frame, the U-handles, diver's boots (only the ankles are separate parts, and the T-51's feet hide them), healing people nearby, courage, calm, enemies marked by the beacon, the ten-grenade volley, the tether.
 
 ## Gaps
 1. The real helmet and torso as their own pieces; the test overrides vanilla records, which PAX never does.
 2. Color, and a flicker on the flame.
-3. The U-handle pipes on the legs come out flat because the mockup stretches the mesh (`lay()` in `models/mockup_pharos.py`). Use the original pipe scaled by one number, or rebuild it round along a longer center line. If two tries fail, drop them.
-4. Every effect above.
+3. Every effect above.
 
 ## Open
+- Does the anchor clip the foot when walking? It hangs down to z 17.7, near the ankle.
 - The wide light needs the vanilla headlamp lights overridden in the test. A way that overrides nothing is needed.
 - Does Recon Sensors work from an arm? Its enchantment has no strength of its own, so something else may do the marking.
 - Does a blast with no damage still stagger through the enchantment, and leave settlers alone?
 - Can the beacon flare as the flashbangs go off? (proposed)
 - The older cost, no stealth because a lighthouse cannot hide: keep it?
 - The lining.
-- The look: the U-handles, tank and lamps (all mockups) mostly stay, unless something cooler and on theme turns up (owner, 2026-12-25). Swaps to look at (proposed): rope and diver's boots for the U-handles, gauges on the left arm, a ship's bell.
+- The look: the tank and lamps (all mockups) mostly stay, unless something cooler and on theme turns up (owner, 2026-12-25). Swaps to look at (proposed): gauges on the left arm, a ship's bell.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md), first ideas only.

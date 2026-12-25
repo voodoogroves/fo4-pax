@@ -4,7 +4,7 @@ Phase: Concept
 Updated: 2026-12-25. The beacon test is in `main` (PR #60). Worktree: `work/wt-pharos`, branch `feature/pharos-seed`.
 
 - **Built as a test, played 2026-12-23:** the beacon: a wide amber light, and a pole with a lantern housing and flame behind the head. No crash. MO2 mod **"PAX Wide Lamp Test"**; tick only that one. Built by `build/test/widelamp.sh`.
-- **Mockups only:** scopes on both forearms (`models/mockup_pharossights.py`); leg U-handles, diver tank, lamps (`models/mockup_pharos.py`). The right forearm's cannon frame is dropped.
+- **Mockups only:** scopes on both forearms (`models/mockup_pharossights.py`); rope, anchor and buoy on the right leg, pipes on the left (`models/mockup_pharoslegs.py`); diver tank, lamps (`models/mockup_pharos.py`).
 - **No real armor pieces, records or effects.**
 
 ## Next
