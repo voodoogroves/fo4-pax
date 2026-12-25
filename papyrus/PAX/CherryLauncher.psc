@@ -7,8 +7,8 @@ Runs while the torso is worn: an effect of its worn enchantment (build/cherrybom
 
 The tubes stand upright, so each shell starts from an invisible point above its tube, clear of the helmet, and lobs forward.
 Shots from the wearer came out behind them and hit them (played 2026-12-24), so everything starts from the points.
-TEST BUILD (Testing): it is not known which signal of the drink arrives, so the Cherries are also counted: one fewer always fires, weapon out
-or not, and a message lists the signals heard (remote, direct, removed) and whether the weapon read as out.
+TEST BUILD (Testing): the Cherries are also counted, and a drink that did not fire says what was heard (remote, direct, removed) and whether the
+weapon read as out. With the weapon away that is right.
 Drinks take turns between two shots:
 A, the sentry's shell lobbed high, so that it bursts in the air; B, five of its small missiles straight from each tube (our own weapon, PAXCherryMissile).
 A message names the shot, then the largest sudden loss of health in the next 3 seconds.}
@@ -31,6 +31,7 @@ bool active
 bool waiting
 bool missiles                                  ; test only: this drink fires B
 int held                                       ; test only: Cherries at the last count
+bool fired                                     ; test only: a shot since the last count
 string heard                                   ; test only: the signals since the last count
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
@@ -101,7 +102,6 @@ Event Actor.OnItemEquipped(Actor akSender, Form akBaseObject, ObjectReference ak
 	EndIf
 	If Testing
 		Hear("remote")
-		Return
 	EndIf
 	If active && !waiting && wearer.IsInPowerArmor() && wearer.IsWeaponDrawn()
 		Launch()
@@ -136,15 +136,18 @@ EndFunction
 Function CountCherries()
 	int now = Cherries()
 	If now < held && wearer.IsInPowerArmor()
+		Utility.Wait(0.5)                      ; let the signals and the shot come in
 		string said = heard
 		If said == ""
 			said = "nothing"
 		EndIf
-		Debug.Notification("Cherry heard: " + said)
-		Launch()
+		If !fired
+			Debug.Notification("Cherry, no shot. Heard: " + said)
+		EndIf
 	EndIf
 	If now != held
 		heard = ""
+		fired = false
 	EndIf
 	held = now
 	If active
@@ -154,6 +157,7 @@ EndFunction
 
 Function Launch()
 	waiting = true
+	fired = true
 	StartTimer(Gap, GapTimer)
 	If blast
 		blast.Play(wearer)

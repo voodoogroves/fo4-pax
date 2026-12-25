@@ -20,11 +20,11 @@ Drinks take turns between two shots, named on screen, both from above the tubes:
 - "Biggest hit on you", for each.
 - Does a kill give XP? (Scrappy's shots from points gave none.) If not, try `Spell.RemoteCast`, which names an actor to blame.
 - Do settlers or a companion get hurt or turn hostile?
-- What does "Cherry heard" list?
+- The real trigger is back (the remote signal, weapon out). Does it fire every time with the weapon out, and never with it away? "Cherry, no shot" says why not.
 
-**First launch (2026-12-24): drinking fired nothing.** The exit save showed the script running on the torso with every form found, and most likely no launch: the drink signal did not arrive, or the weapon read as away. The test build now also counts Cherries (one fewer always fires) and says which signals it heard. Keep the signal that works, then put the weapon check back.
+**First launch (2026-12-24): drinking fired nothing.** The exit save showed the script running on the torso with every form found, and most likely no launch: the drink signal did not arrive, or the weapon read as away. The next build counted Cherries to fire anyway and listed the signals.
 
-**Second launch (2026-12-24):** counting Cherries fires every time, from a favorite and from the Pip-Boy, weapon out or not. Shots from points above the tubes look right; shots from the wearer came out behind them and hit them constantly, so that way is out. Only two blasts, close, with little arc: at 15 degrees the shell probably lands before its 0.8 second burst *(worked out, not seen)*. Which signals were heard was not reported. No drinking animation in power armor (owner).
+**Second launch (2026-12-24):** counting Cherries fires every time, from a favorite and from the Pip-Boy, weapon out or not. Shots from points above the tubes look right; shots from the wearer came out behind them and hit them constantly, so that way is out. Only two blasts, close, with little arc: at 15 degrees the shell probably lands before its 0.8 second burst *(worked out, not seen)*. The remote signal arrives and the weapon reads as out ("remote out, etc.", owner), so why the first launch fired nothing is not known. No drinking animation in power armor (owner).
 
 ## Know first
 - **Clean save, newly crafted torso.** An old one keeps Kinetic Dynamo.
