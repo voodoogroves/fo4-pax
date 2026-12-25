@@ -1,30 +1,50 @@
 # Berserker: build sheet
 
-> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+**Job:** they come to you, and you hit back harder. Every melee kill pulls the rest onto you.
+**Frame:** T-60. **State:** new layout built, not played; locked. **Look:** Wasteland sentry war plates, spikes, horned crest, red lamp.
 
-**Job:** ride or die on melee. Every melee kill pulls the rest onto you and makes you hit harder.
-**Frame:** T-60. **State:** built, locked; tethered, played. **Look:** Wasteland sentry war plates, spikes, horned crest, red lamp.
-
-| Piece | Effect | Tether |
+| Piece | The one thing it does | From |
 |---|---|---|
-| Torso | Welded Rebar (hurts melee attackers), Dense | Root |
-| Arms | Optimized Bracers | Free |
-| Legs | Pneumatic, both (harder to stagger) | **Tethered** |
-| Helmet | War cry on a melee kill: pulls enemies already fighting within 14 m and gives **+10% melee damage for 10 s. No resistance, no cooldown** | **Tethered** |
-| | Red headlamp | Free |
+| Helmet | **War cry:** a melee kill turns enemies already fighting within 14 m on you and gives +10% melee damage for 10 s. No resistance, no cooldown | Our script; built and played |
+| Torso | **Welded Rebar:** hurts anyone who hits you in melee | The Raider torso's mod, our copy; built |
+| Left arm | Optimized Bracers | Its own slot; no change |
+| Right arm | Optimized Bracers | Its own slot; no change |
+| Left leg | Kinetic Dynamo | A torso mod, moved to its home slot; the same record as Bulwark's left leg |
+| Right leg | Pneumatic, our own copy: one step less stagger, and it adds to the training | A regular-armor mod, in its home slot; the copy is built, not played |
 
 **Numbers:** Lining F, the same as Bulwark. The two differ by what they do, not by their armor.
 
-## Gaps: the code does not match this yet
-None.
+No tether: every piece works without the Berserker torso. The helmet also has its red headlamp.
+
+## Details
+
+**(owner)** was said by the owner; **(proposed)** has not been confirmed.
+
+- **Any melee weapon or fists** (owner), so no punch-only mods on the arms. Optimized Bracers stay on both (proposed).
+- **Stagger reduction is on one leg only** (proposed) and must stack with the training (owner). Vanilla's Pneumatic is a one-rank perk, so two pieces that give it should count once; ours is a separate perk. This leg is one step, the Stability Compensators training is the second, and two is the most.
+- **Gone:** Dense on the torso, and the Pneumatic on the left leg.
+- **Shelved:** payback (hits build up, then burst and knock enemies back).
+
+## Gaps
+None in the code: the new layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game, below.
 
 ## Play checklist
-- [x] Recipes craft (all six, 2026-12-24)
-- [x] Melee kill with the torso on: nearby enemies turn on you, and melee hits land about 10% harder for 10 s
-- [x] The same with the torso off: nothing happens
-- [x] A gun kill does nothing
-- [x] Dense is on with the torso; Pneumatic is on with the torso and off without it
+
+The new layout, all in the one check session ([`../play-session.md`](../play-session.md)):
+
+- [ ] War cry works with another torso on
+- [ ] Kinetic Dynamo gives AP when you are hit
+- [ ] The right leg alone makes you harder to stagger, with another torso on
+- [ ] With the Stability Compensators training too, clearly harder again (once the training is built)
+- [ ] Welded Rebar hurts a melee attacker
+- [ ] Dense is gone: `player.hasperk 00245B04` reads 0 in the full suit
+- [ ] Recipes craft again: the torso's and the left leg's change
 - [ ] "Done means" list in the production spec
+
+Played on the old layout, and not changing:
+
+- [x] Melee kill: nearby enemies turn on you, and melee hits land about 10% harder for 10 s
+- [x] A gun kill does nothing
 
 ## Open
 - Its own paint, fixed or not. It shows the plain T-60's today.

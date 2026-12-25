@@ -15,7 +15,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | # | Set | Frame | State | Work left | Sheet |
 |---|---|---|---|---|---|
 | 1 | [Bulwark](sentry/handoff.md) | T-60 | New layout built, every effect seen working | Test launch, play checklist | [sheet](sentry/sheet.md) |
-| 2 | [Berserker](berserker/handoff.md) | T-60 | Old layout built, tethered, played | New layout, words, last looks (first person, frame rate, text) | [sheet](berserker/sheet.md) |
+| 2 | [Berserker](berserker/handoff.md) | T-60 | New layout built, not played | Play checklist, words, last looks (first person, frame rate, text) | [sheet](berserker/sheet.md) |
 | 3 | [Super T-45](super/handoff.md) | T-45 | Built, played in its old form | Lock, Lining C, new layout (disguise keeps its six-piece check) | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher | [sheet](cherrybomb/sheet.md) |
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Built, played | New layout | [sheet](bearowl/sheet.md) |
@@ -32,7 +32,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 
 1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
 2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
-3. **Reshape the built suits one after another, Berserker next, without launching.** PR #84's legs change before it merges.
+3. **Reshape the built suits one after another, Super T-45 next, without launching.** Berserker's is in PR #84.
 4. Fit Sapper and Pharos in small rounds in game.
 5. **The one check session** for everything: [`play-session.md`](play-session.md).
 

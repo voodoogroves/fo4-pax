@@ -12,10 +12,10 @@ recipe: Uses up the matching T-60 piece, a Lining F, its mods and the sentry pla
 
 ## torso
 name: Berserker T-60 torso
-description: A T-60 torso with a sentry bot's war plate on the chest and spikes welded to the front. Welded Rebar hurts anyone who hits you in melee, and Dense plating shrugs off explosions.
-abilities: Welded Rebar: melee attackers get hurt. Dense.
-lining name: Lining F, Dense
-lining description: Lining F armor with Dense plating: reduces explosive damage.
+description: A T-60 torso with a sentry bot's war plate on the chest and spikes welded to the front. Welded Rebar hurts anyone who hits you in melee.
+abilities: Welded Rebar: melee attackers get hurt.
+lining name: Lining F
+lining description: Lining F armor.
 
 ## left arm
 name: Berserker T-60 left arm
@@ -29,19 +29,19 @@ abilities: Optimized Bracers.
 
 ## left leg
 name: Berserker T-60 left leg
-description: A T-60 left leg in a sentry bot's war plate, with spikes up the shin. Pneumatic: hits have a harder time staggering you. Needs the Berserker torso.
-abilities: Pneumatic (needs the torso).
-lining name: Lining F, Pneumatic
-lining description: Lining F armor, Pneumatic: harder to stagger. Needs the Berserker torso.
+description: A T-60 left leg in a sentry bot's war plate, with spikes up the shin. Kinetic Dynamo: every hit you take gives you back AP, so let them come.
+abilities: Kinetic Dynamo.
+lining name: Lining F
+lining description: Lining F armor.
 
 ## right leg
 name: Berserker T-60 right leg
-description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin. Pneumatic: hits have a harder time staggering you. Needs the Berserker torso.
-abilities: Pneumatic (needs the torso).
+description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin. Pneumatic: hits have a harder time staggering you.
+abilities: Pneumatic, our own copy: one step less stagger, and it adds to the training.
 lining name: Lining F, Pneumatic
-lining description: Lining F armor, Pneumatic: harder to stagger. Needs the Berserker torso.
+lining description: Lining F armor, Pneumatic: harder to stagger.
 
 ## helmet
 name: Berserker T-60 helmet
-description: A sentry bot's horned crest and a red lamp. Kill something in melee and you let out a war cry: every enemy in the fight nearby comes for you, and you hit 10% harder in melee for 10 seconds. Needs the Berserker torso.
-abilities: War cry on a melee kill: enemies already fighting within 14 m turn on you, and you do 10% more melee damage for 10 seconds. Needs the torso.
+description: A sentry bot's horned crest and a red lamp. Kill something in melee and you let out a war cry: every enemy in the fight nearby comes for you, and you hit 10% harder in melee for 10 seconds.
+abilities: War cry on a melee kill: enemies already fighting within 14 m turn on you, and you do 10% more melee damage for 10 seconds.

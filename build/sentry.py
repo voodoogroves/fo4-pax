@@ -58,7 +58,6 @@ LINING_OWN = {"PAXSentryTorso": 0x020009AA, "PAXSentryArmLeft": 0x020009AB, "PAX
 # ArmorBlockPercent (15), so ours matches theirs. In game the stat reads 15 (2026-12-24). The keyword between them only names the item; left out.
 BRACED = 0x1833A0                                                 # mod_armor_Universal_Lining_LimbArm_BetterBlocking
 BRACED_COST = 0x194093                                            # its light metal armor version, the one with a recipe
-WORN_HAS_KEYWORD = 682                                            # the Berserker's tether still uses this
 HEADLAMP_VANILLA = 0x19B652                                       # PA_T60_Helmet_Headlamp_Bright: the bright lamp (owner, 2026-12-19); plain is 0x1507B4
 HEADLAMP = 0x020009B2        # our copy of that mod with the T-60 bright lamp's own model (vanilla points the T-60 mod at the T-45 lamp, which lit 90 degrees off in third person)
 HEADLAMP_MODEL = "Actors\\PowerArmor\\CharacterAssets\\Mods\\PA_T60_HeadLampBright.nif"

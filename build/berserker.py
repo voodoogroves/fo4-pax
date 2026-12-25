@@ -5,21 +5,22 @@ recipes. Standard library.
 Each piece is a copy of a vanilla T-60 piece with our model (models/writeberserker.py: PAX\\Armor\\Berserker*.nif), the matching name
 ("T-60" reads "Berserker") and a default combination of vanilla mods, locked the Cherry Bomb way (as build/sentry.py):
   - Lining F replaces the lining (the strongest, a starting point as in Bulwark); the Misc slot and the material are the null ones where the piece has no Misc mod;
-  - the tether (docs/production-spec.md, as build/sentry.py): the torso carries a marker keyword; the legs' Pneumatic sits on worn
-    enchantments that are on only while it is worn (Dense is in the torso's own lining: the root needs no tether), and the helmet's war cry script looks for it at each kill;
+  - our own effects sit on the worn enchantment (`WORN`): the helmet's war cry script, and the right leg's own copy of Pneumatic. The left leg
+    carries Bulwark's leg version of the Kinetic Dynamo (`sentry.KINETIC_LEG`), which build/sentry.py makes;
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint;
-  - the helmet carries Bulwark's bright-headlamp mod copy (`sentry.HEADLAMP`), which build/sentry.py makes: this set needs the Sentry records.
+Nothing is tethered to the torso (dropped by the owner, 2026-12-24). What each piece does: docs/berserker/sheet.md.
 Recipes sit on the PAX tab and use up the matching T-60 piece, Lining F's vanilla recipe, the installed mods' recipes and the robot workbench price of the sentry plates it wears (`PLATES`).
 Names and descriptions: docs/berserker/text.md. Ids `0x020009B3` to `0x020009CA` (four a piece, in the order of PIECES), never reused;
-`0x020009CB` to `0x020009CD` are the war cry, `0x020009D1` to `0x020009D5` the mods and linings, `0x02000A63` to `0x02000A65` the tether,
-`0x02000A66` and `0x02000A67` the melee boost's perk and effect, `0x02000A68` the torso's Dense lining.
+`0x020009CB` to `0x020009CD` are the war cry, `0x020009D1` to `0x020009D5` the mods and linings, `0x02000A65` the right leg's worn enchantment,
+`0x02000A66` and `0x02000A67` the melee boost's perk and effect, `0x02000A68` the torso's lining, `0x02000A69` and `0x02000A6A` the right leg's
+Pneumatic. Retired: `0x02000A63` and `0x02000A64` (the tether's marker keyword and the left leg's enchantment).
 """
 import struct
 
 import esp
 import sentry
 import settext
-from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, condition, naming, record, sub, text, u32
+from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, naming, record, sub, text, u32
 from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("berserker")
@@ -59,20 +60,20 @@ ROAR_EFFECT, ROAR_ENCH, HIDE = 0x020009CB, 0x020009CC, 0x020009CD       # the he
 # our id: (vanilla mod to copy, vanilla mod whose target keywords it takes, name, description)
 CLONES = {REBAR_ID: (0x18419B, 0x70517, "Welded Rebar", "Damages melee attackers, as the Raider torso's mod does."),
           }
-MISC = {"PAXBerserkerArmLeft": OPTIMIZED, "PAXBerserkerArmRight": OPTIMIZED, "PAXBerserkerTorso": REBAR_ID}
-MISC_SOURCE = {k: v[0] for k, v in CLONES.items()}      # whose recipe the cost comes from
+MISC = {"PAXBerserkerArmLeft": OPTIMIZED, "PAXBerserkerArmRight": OPTIMIZED, "PAXBerserkerTorso": REBAR_ID,
+        "PAXBerserkerLegLeft": sentry.KINETIC_LEG}
+MISC_SOURCE = {k: v[0] for k, v in (CLONES | sentry.CLONES).items()}      # whose recipe the cost comes from
 # The red tactical lamp: the vanilla mod points at the T-45 lamp model, which lit 90 degrees off, so ours carries the T-60 red lamp's.
 LAMP_VANILLA, LAMP_MODEL = 0x1A60CE, "Actors\\PowerArmor\\CharacterAssets\\Mods\\PA_T60_HeadLampRed.nif"
-# Our own torso and leg linings, Lining F with a regular armor mod's effect entries added (as build/sentry.py LINING_PLUS):
-# our id, the mod it borrows from, how many of its last property entries to look at; METAL_LINING is the recipe's extra mod. On a leg only the
-# name keyword is copied: a mod's entries take no condition, so the effect itself is on the piece's worn enchantment (TETHERED). Words: docs/berserker/text.md.
-LINING_PLUS = {"PAXBerserkerTorso": (0x02000A68, 0x245B14, 2),        # Dense (owner, 2026-12-24: as Bulwark, both pull the enemies)
-               "PAXBerserkerLegLeft": (0x020009D4, 0x245AEB, 2), "PAXBerserkerLegRight": (0x020009D5, 0x245AEB, 2)}      # Pneumatic
-TORSO_MARKER = 0x02000A63        # PAXBerserkerTorsoWorn, on the torso only; papyrus/PAX/BerserkerRoar.psc looks for it too
-# Per piece: our worn enchantment's id, its editor id and name, the vanilla effect, its strength (as in the vanilla enchantment).
-TETHERED = {"PAXBerserkerLegLeft": (0x02000A64, "PAXBerserkerLegLeftEnch", "Pneumatic", 0x00245AFF, 1.0),       # ArmorLessStaggerEffect
-            "PAXBerserkerLegRight": (0x02000A65, "PAXBerserkerLegRightEnch", "Pneumatic", 0x00245AFF, 1.0)}
-METAL_LINING = {"PAXBerserkerTorso": 0x245B10, "PAXBerserkerLegLeft": 0x245AE7, "PAXBerserkerLegRight": 0x245AE7}
+# Our own copies of Lining F. The torso's and the left leg's are plain; they used to carry Dense and Pneumatic, and the ids stay because pieces
+# already crafted hold them. The right leg's also has the name keyword of a regular armor mod. Words: docs/berserker/text.md.
+LINING_OWN = {"PAXBerserkerTorso": 0x02000A68, "PAXBerserkerLegLeft": 0x020009D4, "PAXBerserkerLegRight": 0x020009D5}
+NAME_KEYWORD = {"PAXBerserkerLegRight": 0x245AEB}          # the regular armor mod with Pneumatic
+METAL_LINING = {"PAXBerserkerLegRight": 0x245AE7}          # its light metal armor version, the one with a recipe
+# The right leg's stagger reduction. Vanilla's Pneumatic is a one-rank perk, so two things that give it count once. This leg applies our own copy
+# of the perk, so that it adds to the training's (owner, 2026-12-24). To prove in game.
+PNEUMATIC_PERK, PNEUMATIC_EFFECT, STAGGER_PERK, STAGGER_EFFECT, STAGGER_ENCH = 0x00245AFE, 0x00245AFF, 0x02000A69, 0x02000A6A, 0x02000A65
+WORN = {"PAXBerserkerHelm": ROAR_ENCH, "PAXBerserkerLegRight": STAGGER_ENCH}
 
 
 def plate_cost(mods):
@@ -96,23 +97,21 @@ def piece(vanilla_piece, model_mod, ids, edid, model):
     lining = LINING_F[edid]
     misc = MISC.get(edid, sentry.MISC_NULL)
     extra = []
-    if edid in LINING_PLUS:
-        plus, source, k = LINING_PLUS[edid]
-        lname, ldesc = words["lining name"], words["lining description"]
+    if edid in LINING_OWN:
+        own = LINING_OWN[edid]
         data = bytearray(dict(vanilla("OMOD", lining))["DATA"])
-        borrowed = dict(vanilla("OMOD", source))["DATA"][-24 * k:]
-        borrowed = [borrowed[i:i + 24] for i in range(0, len(borrowed), 24)]
-        if edid in TETHERED:
-            borrowed = [b for b in borrowed if struct.unpack_from("<H", b, 8)[0] == 3]   # 3: a keyword
-            if len(borrowed) != 1:
-                raise SystemExit("FAIL: %s: expected one name keyword in the borrowed mod, found %d" % (edid, len(borrowed)))
-        data += b"".join(borrowed)
-        struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + len(borrowed))
-        fields = [text("EDID", "PAXBerserkerLining%X" % (plus & 0xFFF)) if t == "EDID" else text("FULL", lname) if t == "FULL"
-                  else text("DESC", ldesc) if t == "DESC" else sub("DATA", bytes(data)) if t == "DATA" else sub(t, d)
+        if edid in NAME_KEYWORD:
+            entries = dict(vanilla("OMOD", NAME_KEYWORD[edid]))["DATA"][-48:]
+            named_by = [e for e in (entries[:24], entries[24:]) if struct.unpack_from("<H", e, 8)[0] == 3]   # 3: a keyword
+            if len(named_by) != 1:
+                raise SystemExit("FAIL: %s: expected one name keyword in the borrowed mod, found %d" % (edid, len(named_by)))
+            data += named_by[0]
+            struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + 1)      # how many entries it holds
+        fields = [text("EDID", "PAXBerserkerLining%X" % (own & 0xFFF)) if t == "EDID" else text("FULL", words["lining name"]) if t == "FULL"
+                  else text("DESC", words["lining description"]) if t == "DESC" else sub("DATA", bytes(data)) if t == "DATA" else sub(t, d)
                   for t, d in vanilla("OMOD", lining)]
-        extra.append(record("OMOD", plus, b"".join(fields)))
-        lining = plus
+        extra.append(record("OMOD", own, b"".join(fields)))
+        lining = own
     if edid == "PAXBerserkerHelm":
         fields = [text("EDID", "PAXBerserkerRedLamp") if t == "EDID" else text("MODL", LAMP_MODEL) if t == "MODL" else sub(t, d)
                   for t, d in vanilla("OMOD", LAMP_VANILLA) if t != "MODT"]      # MODT is the T-45 model's texture list
@@ -135,15 +134,11 @@ def piece(vanilla_piece, model_mod, ids, edid, model):
             body.append(u32("INRD", INNR_ID))
         elif tag == "KWDA":                               # no mod-association keywords but T-60 and Material: nothing to swap but paint
             keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in sentry.MOD_KEYWORDS]
-            if edid == "PAXBerserkerTorso":
-                keys.append(TORSO_MARKER)
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]      # the count has to match the shortened list
         elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
             body.append(sub(tag, data))
-    if edid == "PAXBerserkerHelm":
-        body.append(u32("EITM", ROAR_ENCH))
-    if edid in TETHERED:
-        body.append(u32("EITM", TETHERED[edid][0]))
+    if edid in WORN:
+        body.append(u32("EITM", WORN[edid]))
     armo = record("ARMO", ARMO_ID, b"".join(body))
     total, perks = mod_costs({sentry.MISC_NULL, LINING_F[edid], MISC_SOURCE.get(misc, misc)} | ({METAL_LINING[edid]} if edid in METAL_LINING else set()))
     for item, n in plate_cost(set(PLATES[edid])).items():
@@ -163,17 +158,18 @@ def piece(vanilla_piece, model_mod, ids, edid, model):
     return [mod] + extra, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": word, "T-60f": word}, mod_words=False)   # Lining F reads "T-60f"
 
 
-def torso_marker():
-    """The keyword that says the Berserker torso is worn: laid out as vanilla's plain keywords."""
-    return record("KYWD", TORSO_MARKER, text("EDID", "PAXBerserkerTorsoWorn") + u32("CNAM", 0x00FFFFFF) + u32("TNAM", 0))
-
-
-def tether_enchantments():
-    """The legs' worn enchantments: the borrowed effect, on only while the Berserker torso is worn."""
-    return [record("ENCH", i, b"".join([
-        text("EDID", ench_edid), sub("OBND", bytes(12)), text("FULL", label), sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]),
-        u32("EFID", effect), sub("EFIT", struct.pack("<fII", strength, 0, 0)), condition(sentry.WORN_HAS_KEYWORD, TORSO_MARKER)]))
-        for i, ench_edid, label, effect, strength in TETHERED.values()]
+def own_pneumatic():
+    """Our copy of vanilla's Pneumatic perk, the effect that applies it, and the right leg's worn enchantment."""
+    fields = [text("EDID", "PAXBerserkerStaggerPerk") if t == "EDID" else text(t, "Pneumatic") if t in ("FULL", "DESC") else sub(t, d)
+              for t, d in vanilla("PERK", PNEUMATIC_PERK)]
+    data, old = dict(vanilla("MGEF", PNEUMATIC_EFFECT))["DATA"], struct.pack("<I", PNEUMATIC_PERK)
+    if data.count(old) != 1:
+        raise SystemExit("FAIL: the Pneumatic effect is not as expected")
+    return record("PERK", STAGGER_PERK, b"".join(fields)), record("MGEF", STAGGER_EFFECT, b"".join([
+        text("EDID", "PAXBerserkerStaggerEffect"), text("FULL", "Pneumatic"), sub("DATA", data.replace(old, struct.pack("<I", STAGGER_PERK))),
+        sub("SNDD", b""), sub("DNAM", bytes(4))])), record("ENCH", STAGGER_ENCH, b"".join([
+        text("EDID", "PAXBerserkerLegRightEnch"), sub("OBND", bytes(12)), text("FULL", "Pneumatic"),
+        sub("ENIT", dict(vanilla("ENCH", sentry.WORN_ENIT))["ENIT"]), u32("EFID", STAGGER_EFFECT), sub("EFIT", struct.pack("<fII", 1.0, 0, 0))]))
 
 
 def roar():
@@ -218,4 +214,5 @@ def groups():
               for k, (source, like, label, words) in CLONES.items()]
     effect, worn, spell = roar()
     perk, boost = melee_boost()
-    return [("KYWD", [torso_marker()]), ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("PERK", [perk]), ("MGEF", [effect, boost]), ("ENCH", [worn] + tether_enchantments()), ("SPEL", [spell]), ("COBJ", [m[2] for m in made]), ("OMOD", [o for m in made for o in m[0]] + clones)]
+    stagger_perk, stagger, stagger_worn = own_pneumatic()
+    return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("PERK", [perk, stagger_perk]), ("MGEF", [effect, boost, stagger]), ("ENCH", [worn, stagger_worn]), ("SPEL", [spell]), ("COBJ", [m[2] for m in made]), ("OMOD", [o for m in made for o in m[0]] + clones)]
