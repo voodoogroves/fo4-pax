@@ -1,7 +1,7 @@
 # Pharos: build sheet
 
 **Job:** a walking lighthouse: stay in the light and you are safe, come at it and you are blinded.
-**Frame:** T-51. **State:** concept; the beacon was tried as a test, no real armor pieces yet.
+**Frame:** T-51. **State:** prototype; effects and look agreed, the beacon was tried as a test, no real armor pieces yet.
 **Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, the sentry launcher tubes on the back, diver tank low on the back, one red lamp on the left shoulder and one green on the right. The whole suit: `models/mockup_pharosfull.py`.
 
 Agreed with the owner, 2026-12-25. Nothing here is built.
