@@ -36,6 +36,8 @@ The shot: a trail behind a runner; otherwise two shells straight up.
 
 **On hold, 2026-12-25:** an idea that the helmet takes the radiation out of Nuka Cherry. **Optimized Servos stays** (owner: very weak alone, only a small rider; the stronger Nuka-World T-51 ideas are further than they want to lean yet). Vanilla Rad Scrubbers does not seem to cover Nuka drinks (`docs/sets/notes.md`), so that would be our own mod.
 
+**Repair cost (all suits, 2026-12-25, not played):** repairs asked for the crafting recipe's rare parts (connecting rod, hubcap), because our pieces had no other recipe. The owner: crafting big, repairs without the rare parts. Every PAX piece now also has a copy of its vanilla piece's no-workbench recipe (`repairs()` in `build/build_plugin.py`), listed before the crafting one. No official piece has both kinds, so which one the game takes is not known: repair one and see. If it still asks for the rare parts, put them after the crafting recipes instead. Check too that crafting still lists each piece once, at its full cost.
+
 **AP and the helmet (open, 2026-12-25):** sprinting seemed to cost no AP, but the owner had no legs on. Read: each Overdrive leg +25% sprint cost, Optimized helmet -20%, Kinetic arms add AP regen while moving, doubled with both. Being retested in the full suit. If it is still too cheap (owner): the helmet becomes "Liquid Diet" with no rads from any Nuka drink (`docs/sets/notes.md`); the torso stays as it is.
 
 ## Know first
