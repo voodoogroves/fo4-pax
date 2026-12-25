@@ -3,12 +3,14 @@
 
 Each piece is a copy of a vanilla X-01 piece with our model (models/writebearowl.py: PAX\\Armor\\BearOwl*.nif), the matching name
 ("X-01" reads the word in docs/bearowl/text.md) and a default combination of vanilla mods, locked the Cherry Bomb way:
-  - the real vanilla Misc mod replaces the Misc null placeholder (`SLOT`);
+  - a vanilla X-01 Misc mod sits in the slot on the arms (Hydraulic Bracers) and legs (Explosive Vent); the torso's and helmet's stay empty (`SLOT`);
   - Lining D replaces Lining A on the locked pieces (`LINING`);
   - every "ma_" keyword but X-01 and Material is stripped, so the workbench offers nothing to swap but paint;
-  - the mods that cannot sit in a slot (jetpack, Rusty Knuckles, Optimized Bracers...) ride on one worn enchantment (`HIDDEN`).
+  - what makes the suit special is on a worn enchantment: the torso's leap (`leap`), and Rusty Knuckles' bleed on the helmet (`HIDDEN`).
+What each piece does: docs/bearowl/sheet.md. Nothing is tethered.
 Recipes sit on the PAX tab and use up the matching X-01 piece, one Pack item and the summed vanilla recipes of every mod.
-Ids are fixed and never reused. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
+Ids are fixed and never reused. Retired: `0x0200093F`, `0x02000940`, `0x02000942`, `0x02000943` and `0x02000950` (the arms' hidden mods and unused leg bundles).
+The leap's effect and the helmet's enchantment are `0x02000A74` and `0x02000A75`. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
 Cherry Bomb's block; the file's high byte is 02 (two masters; Nuka-World's Pack items read 01xxxxxx).
 Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece".
 """
@@ -42,26 +44,33 @@ VARIANTS = ((0x00154AC4, 0x001681ED, (0x02000922, 0x02000923, 0x02000924, 0x0200
              TEXT["helmet"]["name"], r"PAX\Armor\BearOwlHelmet.nif", WORD, "helmet"))
 
 
-# What each piece also locks in and costs. Own bundle mod (one hidden mod holding the properties of the
-# vanilla Misc mods listed, so they stack on one piece); the Pack item the recipe uses up; the perk checks.
-# Perks are copied from the vanilla recipes: Blacksmith03, Science03, Science04, Armorer04.
+# What each piece costs: its worn enchantment's id (or None); the vanilla mods whose recipes it asks for; the Pack item it
+# uses up; the perk checks. Perks are copied from the vanilla recipes: Blacksmith02, Blacksmith03, Science03, Science04, Armorer04.
+# The torso still costs what the jetpack does: its nozzles stay on the model, and the leap has to cost something.
+JETPACK, KNUCKLES = 0x18357C, 0x1CCE17             # PA_X01_Torso_Misc_JetPack, PA_X01_Arm_Misc_Bleed (Rusty Knuckles)
 PACK = 0x01000000    # DLCNukaWorld.esm is our second master, so its records read 01xxxxxx
-EXTRA = {"right arm": (0x0200093F, (0x1CCE17, 0x203747), PACK | 0x2740D, (0x264D8,)),
-         "left arm": (0x02000940, (0x203747, 0x1CFE47), PACK | 0x2740B, (0x264D8,)),
-         "torso": (0x02000941, (0x18357C, 0x1D0332), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
-         "left leg": (0x02000942, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
-         "right leg": (0x02000943, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
-         "helmet": (None, (0x183518,), PACK | 0x27709, (0x264DB,))}
+EXTRA = {"right arm": (None, (0x203747,), PACK | 0x2740D, (0x264D8,)),
+         "left arm": (None, (0x203747,), PACK | 0x2740B, (0x264D8,)),
+         "torso": (0x02000941, (JETPACK,), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
+         "left leg": (None, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
+         "right leg": (None, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
+         "helmet": (0x02000A75, (KNUCKLES,), PACK | 0x27709, (0x4B26A,))}
 
 
-# The real vanilla mods installed by default in the Misc slot (replacing the null placeholder 0x77D3A), which the
-# player may swap or remove; and the ones kept hidden on the piece's own enchantment, which cannot come off.
-SLOT = {"right arm": 0x203747, "left arm": 0x203747, "torso": 0x1D0332, "left leg": 0x1D0271, "right leg": 0x1D0271,
-        "helmet": 0x183518}          # the helmet: Detect Life (the Targeting HUD cloak)
+# The vanilla mod in each piece's Misc slot (replacing the null placeholder 0x77D3A; MISC_NULL leaves it empty), and the ones
+# whose effects ride on the piece's own enchantment instead.
+MISC_NULL = 0x77D3A
+SLOT = {"right arm": 0x203747, "left arm": 0x203747, "torso": MISC_NULL, "left leg": 0x1D0271, "right leg": 0x1D0271,
+        "helmet": MISC_NULL}
 # Lining D in place of Lining A (vanilla ids) on the locked pieces, which lose the lining slot: +60 DR and +60 ER a piece.
 LINING = {0x77DA8: 0x1834EA, 0x77DA5: 0x1834DA, 0x77DA7: 0x1834DE,      # torso, arm, leg: Lining A: Lining D
           0x77DA6: 0x1834D6}                                             # helmet (Lining D reads "Mk. IV" in game)
-HIDDEN = {"right arm": (0x1CCE17,), "left arm": (0x1CFE47,), "torso": (0x18357C,)}
+HIDDEN = {"helmet": (KNUCKLES,)}
+# The leap: a value effect on JumpHeightMult, on every jump. Its data is the Creation Club Moon Boots' effect with that stat, as the assault
+# suit's jump (there the stat read 2.5 at 2.5, in game; fo4-armor-records-from-scratch). In power armor it is not played yet.
+LEAP_EFFECT, LEAP = 0x02000A74, 3.0            # LEAP: 3x, a starting guess (owner: 3x or 4x)
+LEAP_DATA = bytes.fromhex("02020004000000000000000000000000000000000000ffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000959e2400000000000000000000000000000000000000000000000000000000000000000000000000000000000000803f000000000000000000000000000000000000000000000000010000000000000000000000")
+OMODS = {f for _, f, _ in esp.records(str(GAME), {"OMOD"})}
 # Cherry Bomb's lock: strip every ma_ keyword but the suit type and Material (paint); removing ma_PA_Misc alone left the slot.
 KEEP_KEYWORDS = {0x18DFCA, 0x18DFCB}                      # ma_PA_X01, ma_PA_Material
 MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"})
@@ -107,6 +116,15 @@ def locked_enchantment(own_id, edid, mods, next_id):
     return [ench] + extra, next_id
 
 
+def leap(own_id, edid):
+    """The torso's worn enchantment and the effect it holds: a much higher jump."""
+    effect = record("MGEF", LEAP_EFFECT, b"".join([text("EDID", edid + "LeapEffect"), text("FULL", "Leap"), sub("DATA", LEAP_DATA),
+                                                    sub("SNDD", b""), text("DNAM", "Increases jump height.")]))
+    enit = dict(vanilla("ENCH", 0x125C84))["ENIT"]            # a plain worn enchantment
+    return [record("ENCH", own_id, b"".join([text("EDID", edid + "Leap"), sub("OBND", bytes(12)), text("FULL", "Leap"), sub("ENIT", enit),
+                                             u32("EFID", LEAP_EFFECT), sub("EFIT", struct.pack("<fII", LEAP, 0, 0))])), effect]
+
+
 def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     own_mod, own, recipe, rules_id = ids
     mod = dict(vanilla("OMOD", vanilla_mod))
@@ -115,7 +133,7 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     # One default combination written out as the Scrappy pieces do (no keywords, 7 bytes per mod),
     # with our model mod in place of the vanilla one.
     bundle_id, mods, pack, _ = EXTRA[part]
-    included = [own_mod if m == vanilla_mod else m for m in includes(piece, vanilla_mod)]
+    included = [own_mod if m == vanilla_mod else m for m in includes(piece, vanilla_mod) if m in OMODS]      # the list starts with a keyword, not a mod
     if part in SLOT:           # the Misc slot is filled by a null mod (0x77D3A) in the default combination
         if 0x77D3A not in included:
             raise SystemExit("FAIL: the default combination has no Misc null mod to replace")
@@ -129,7 +147,7 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
         if tag == "KWDA" and part in SLOT:            # no mod slots: the mods in them cannot be swapped or removed
             keys = [k for (k,) in struct.iter_unpack("<I", data) if k not in MOD_KEYWORDS]
             body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
-        elif tag == "FULL" and not named and part in HIDDEN:
+        elif tag == "FULL" and not named and bundle_id:
             named = True
             body += [text("FULL", name), u32("EITM", bundle_id)]
         elif tag == "DESC":     # the vanilla one is a string-table number, which reads as junk in our plugin
@@ -153,10 +171,12 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
         text("DESC", TEXT["general"]["recipe"].format(part=part)),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in perks if k in EXTRA[part][3]]))
-    made = [omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word, "X-01 Mk. IV": word})]   # Lining D shows its own word, not the suit's
+    made = [omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word, "X-01 Mk. IV": word}, mod_words=False)]   # Lining D shows its own word, not the suit's
     extra = []
     if part in HIDDEN:
         extra, NEXT[0] = locked_enchantment(bundle_id, edid, HIDDEN[part], NEXT[0])
+    elif part == "torso":
+        extra = leap(bundle_id, edid)
     return made, extra
 
 

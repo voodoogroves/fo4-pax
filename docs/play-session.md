@@ -33,4 +33,5 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Bulwark | The play checklist in its [sheet](sentry/sheet.md) | |
 | Berserker | The play checklist in its [sheet](berserker/sheet.md) | |
 | Super T-45 | The play checklist in its [sheet](super/sheet.md) | |
+| Pack Pouncer | The play checklist in its [sheet](bearowl/sheet.md); the leap first | |
 | Dark Whisperer | Cooldowns still work after a relaunch | |

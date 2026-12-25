@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-24: Pack Pouncer's old form, replaced
+
+Built and played until the new layout: Kinetic Dynamo and a jetpack on the torso, Hydraulic Bracers on both arms with a hidden second mod (Rusty Knuckles right, Optimized Bracers left), Explosive Vent on both legs, Detect Life on the helmet. The jetpack flew, flamed and smoked from a worn enchantment (`locked_enchantment` with mod `0x18357C`). Retired ids: `0x0200093F`, `0x02000940`, `0x02000942`, `0x02000943`, `0x02000950`.
+
 ## 2026-12-24: Super T-45's old form, replaced
 
 Built and played until the new layout: +1 Strength on all six pieces (17 in the suit), Lining A with open mod slots, and a shield perk on the left arm (while blocking, explosions x0.5 and all damage x0.8). The perk took a grenade to 0. Every piece's script could add and remove the disguise; now only the helmet's does. The records were in `build_plugin.py` (`SUPER_PIECES`), now `supert45.py`. Retired ids: `0x020008D3`, `0x020008D4`.

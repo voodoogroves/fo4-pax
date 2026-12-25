@@ -1,30 +1,42 @@
 # Pack Pouncer: build sheet
 
-> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+**Job:** leap, land on it, punch, and it bleeds.
+**Frame:** X-01. **State:** new layout built, not played; locked. **Look:** Pack fur, feathers, blades and bird mask.
 
-**Job:** see prey, leap, land on it, punch.
-**Frame:** X-01. **State:** built, played, locked. **Look:** Pack fur, feathers, blades and bird mask.
-
-| Piece | Effect | Tether |
+| Piece | The one thing it does | From |
 |---|---|---|
-| Torso | Kinetic Dynamo, jetpack | Root |
-| Right arm | Hydraulic Bracers | Free |
-| | Rusty Knuckles (second mod) | **Tethered** |
-| Left arm | Hydraulic Bracers | Free |
-| | Optimized Bracers (second mod) | **Tethered** |
-| Legs | Explosive Vent | Free |
-| Helmet | Detect Life | Free |
+| Helmet | **Bite:** punches bleed | Rusty Knuckles' effect, moved from the right arm to its home slot |
+| Torso | **Leap:** every jump is 3 times as high | New, our own effect |
+| Left arm | Hydraulic Bracers: +15 unarmed damage | Its own slot; no change |
+| Right arm | Hydraulic Bracers: +15 unarmed damage | Its own slot; no change |
+| Left leg | Explosive Vent | Its own slot; no change |
+| Right leg | Explosive Vent | Its own slot; no change |
 
-**Numbers:** Lining D (reads "Mk. IV" in game).
+**Numbers:** Lining D, +60 DR / +60 ER a piece.
 
-## Gaps: the code does not match this yet
-1. Tether the second mod on each arm (`HIDDEN` in `build/bearowl.py`).
+No tether: every piece works without the Pouncer torso.
+
+## Details
+- **Leap is on every jump** (owner), so most jumps set off the power armor landing and both vents. The jump bonus was dropped once for that; bringing it back is on purpose. 3x is the starting guess, 4x the other choice (`LEAP` in `build/bearowl.py`).
+- **Bite is as strong as vanilla's:** 3 damage a second for 3 seconds, on punches only.
+- **Gone:** the jetpack, Kinetic Dynamo, Detect Life, Optimized Bracers (owner, 2026-12-24).
+- **The thruster nozzles stay** on the torso's model, and its recipe still costs what a jetpack does (proposed): the leap has to cost something.
+- **Names** carry no word from a built-in mod ("Pack Pouncer Left Arm", not "Hydraulic ..."), as on the other reshaped suits (proposed).
+- **If it still feels plain** (proposed): the first punch within a few seconds of landing hits much harder. Needs a script.
+
+## Gaps
+The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
+
+1. Does the jump bonus work in power armor at all? It worked on the assault suit, outside a frame.
 
 ## Play checklist
+- [ ] A jump is clearly higher, about 3 times; `player.getav JumpHeightMult` reads 3 with the torso on
+- [ ] No fall damage from your own leap
+- [ ] The landing goes off after a leap, with both vents (about 100 damage before): fun or a nuisance? Does it beat punching? If so, one vent
+- [ ] A landing beside settlers does not turn them hostile
+- [ ] Punches bleed with the helmet on and not without; a gun or blade does not
+- [ ] Detect Life, the jetpack and Kinetic Dynamo are gone
 - [ ] A vanilla paint does not change the look
 - [ ] "Done means" list in the production spec
-
-## Open
-- It may need a boost; decide when numbers are tuned.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).
