@@ -1,5 +1,5 @@
 Scriptname PAX:CherryLauncher extends ActiveMagicEffect
-{Cherry Bomb's torso: drinking a Nuka Cherry in power armor lights a short fuse and says so on screen. The launch comes as soon
+{Cherry Bomb's torso: drinking a Nuka Cherry in power armor lights a short fuse; "Cherry Bomb!" shows at the launch. The launch comes as soon
 as the wearer sprints or when the fuse runs out. Sprinting, ten small cherry missiles go nearly straight up, pair by pair like a plane's flares, and come
 down behind the wearer; otherwise each tube sends a shell straight up that bursts into eight, and they fizz down (Flare). Weapon out or not, in combat or not (owner).
 The game itself uses up the bottle and gives its health and Action Points.
@@ -139,7 +139,6 @@ Function Prime()
 	waiting = true
 	fired = true
 	fuseLeft = Fuse
-	Debug.Notification("Cherry launchers primed. Move!")          ; stays in the release build (owner)
 	StartTimer(0.1, FuseTimer)
 EndFunction
 
