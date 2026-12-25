@@ -2,7 +2,7 @@
 
 Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
 
-**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's, Pack Pouncer's and Dark Whisperer's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md), [`bearowl/sheet.md`](bearowl/sheet.md) and [`whisperer/sheet.md`](whisperer/sheet.md) are right for them. Built effects keep working until then.
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's, Pack Pouncer's, Dark Whisperer's and Scrappy Raider's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md), [`bearowl/sheet.md`](bearowl/sheet.md), [`whisperer/sheet.md`](whisperer/sheet.md) and [`scrappy/sheet.md`](scrappy/sheet.md) are right for them. Built effects keep working until then.
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
@@ -64,13 +64,6 @@ Linings and looks are not changed by this pass.
 ### Cherry Bomb
 
 - No change (proposed): it already has one thing per piece, and unusual placement is what makes it itself (owner). Kinetic Dynamo stays on the torso until the launcher is built.
-
-### Scrappy Raider
-
-- **Owner:** a puncher, so Hydraulic Bracers on both arms.
-- **Owner:** keep both Optimized Bracers and the bleed, with one of them on a leg.
-- **Settled 2026-12-24:** the bleed takes the helmet, its home on Pack Pouncer, so the two can never be worn together; Optimized Bracers take the left leg. That costs one of the two Calibrated Shocks.
-- **Gone:** one Calibrated Shocks; punches ignoring 10% armor (now the Crushing Blows training).
 
 ### Sapper
 

@@ -19,25 +19,25 @@ abilities: Blocking fires the shotguns, one shell each time.
 
 ## left arm
 name: Scrappy Raider Brick Left Arm
-description: Hydraulic Bracers are built in, and punches ignore a little armor.
-abilities: Hydraulic Bracers. Punches ignore 10% of armor (needs the torso).
+description: Hydraulic Bracers: +15 unarmed damage.
+abilities: Hydraulic Bracers.
 
 ## right arm
 name: Scrappy Raider Bladed Right Arm
-description: Hydraulic Bracers and Rusty Knuckles are built in.
-abilities: Hydraulic Bracers and Rusty Knuckles.
+description: Hydraulic Bracers: +15 unarmed damage.
+abilities: Hydraulic Bracers.
 
 ## left leg
 name: Scrappy Raider Left Leg
-description: Calibrated Shocks are built in.
-abilities: Calibrated Shocks.
+description: Optimized Bracers: power attacks cost less.
+abilities: Optimized Bracers.
 
 ## right leg
 name: Scrappy Raider Right Leg
-description: Calibrated Shocks are built in.
+description: Calibrated Shocks: you can carry more.
 abilities: Calibrated Shocks.
 
 ## helmet
 name: Scrappy Raider Helmet
-description: Optimized Bracers (cheaper power attacks) and the headlamp are built in.
-abilities: Optimized Bracers (needs the torso). Headlamp.
+description: Rusty Knuckles: your punches make enemies bleed. The headlamp is built in.
+abilities: Rusty Knuckles: punches bleed. Headlamp.
