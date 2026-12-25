@@ -32,7 +32,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 
 1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
 2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
-3. **Reshape the built suits one after another, Super T-45 next, without launching.** Berserker's is in PR #84.
+3. **Reshape the built suits one after another, Super T-45 next, without launching.** Bulwark's and Berserker's are done and in `main`.
 4. Fit Sapper and Pharos in small rounds in game.
 5. **The one check session** for everything: [`play-session.md`](play-session.md).
 
