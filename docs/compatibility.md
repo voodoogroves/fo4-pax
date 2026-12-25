@@ -11,7 +11,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 
 ## Files
-- All under our own folders: `Meshes\PAX` (60 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`Defend`, `SuperDisguise`, `SuperPiece`, `SuperHelmet`, `TorsoVolley`, `SentryTaunt`, `BerserkerRoar`, `PouncerSputter`, `WhispererPulse`, `WhispererReach`, `WhispererRoar`). No vanilla path is replaced.
+- All under our own folders: `Meshes\PAX` (60 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`Defend`, `CherryLauncher`, `SuperDisguise`, `SuperPiece`, `SuperHelmet`, `TorsoVolley`, `SentryTaunt`, `BerserkerRoar`, `PouncerSputter`, `WhispererPulse`, `WhispererReach`, `WhispererRoar`). No vanilla path is replaced.
 - The build needs Nuka-World and the handmade shotgun Creation Club content (README). Whether the shipped files need them to run is not checked, except: the Super T45 helmet's cowl uses Far Harbor's textures (handoff, 2026-12-01).
 
 ## Where PAX reaches into the vanilla game

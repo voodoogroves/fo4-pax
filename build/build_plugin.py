@@ -381,6 +381,53 @@ def script_effect(effect_id, edid, script, name):
         sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
 
 
+# Repairs (owner, 2026-12-25: crafting may ask for rare parts, repairs may not). The game takes a repair's cost from a recipe that makes the piece; vanilla
+# pieces have one with no workbench and little but steel. Each of ours gets a copy of its base piece's. The id is the place in this list: only ever add
+# at the end. Reserved: 0x02000AC0 to 0x02000AFF.
+FIRST_REPAIR = 0x02000AC0
+REPAIRED = (
+    "PAXScrapLegLeft", "PAXScrapLegRight", "PAXScrapTorso", "PAXScrapBladedArm", "PAXScrapBrickArm", "PAXScrapHelmet", "PAXSuperArmLeft",
+    "PAXSuperArmRight", "PAXSuperLegLeft", "PAXSuperLegRight", "PAXSuperTorso", "PAXSuperHelmet", "PAXCherryBombTorso", "PAXCherryBombArmLeft",
+    "PAXCherryBombArmRight", "PAXCherryBombLegLeft", "PAXCherryBombLegRight", "PAXCherryBombHelmet", "PAXBearOwlArm", "PAXBearOwlTorso",
+    "PAXBearOwlArmLeft", "PAXBearOwlLegLeft", "PAXBearOwlLegRight", "PAXBearOwlHelmet", "PAXSapperTorso", "PAXSentryTorso", "PAXSentryArmLeft",
+    "PAXSentryArmRight", "PAXSentryLegLeft", "PAXSentryLegRight", "PAXSentryHelm", "PAXBerserkerTorso", "PAXBerserkerArmLeft",
+    "PAXBerserkerArmRight", "PAXBerserkerLegLeft", "PAXBerserkerLegRight", "PAXBerserkerHelm", "PAXWhispTorso", "PAXWhispLArm", "PAXWhispRArm",
+    "PAXWhispHelmet", "PAXWhispLLeg", "PAXWhispRLeg",
+)
+
+
+def fields_of(rec):
+    """The (tag, data) fields of one of our own records (none is compressed or over 64 KB a field)."""
+    at, out = 24, []
+    while at < len(rec):
+        size = struct.unpack_from("<H", rec, at + 4)[0]
+        out.append((rec[at:at + 4].decode(), rec[at + 6:at + 6 + size]))
+        at += 6 + size
+    return out
+
+
+def repairs(armors, recipes):
+    """A repair recipe for every piece that has a crafting recipe, copied from the vanilla piece it is made from."""
+    names = {struct.unpack_from("<I", r, 12)[0]: dict(fields_of(r))["EDID"].rstrip(b"\0").decode() for r in armors}
+    vanilla = {}
+    for _, i, f in esp.records(str(GAME), {"COBJ"}):
+        d = dict(f)
+        if d.get("EDID", b"").startswith(b"co_Armor_Power_") and "BNAM" not in d:
+            vanilla[struct.unpack("<I", d["CNAM"])[0]] = d["FVPA"]
+    made = {}
+    for recipe in recipes:
+        d = dict(fields_of(recipe))
+        piece = struct.unpack("<I", d["CNAM"])[0]
+        if piece not in names:
+            continue
+        base = [item for item, _ in struct.iter_unpack("<2I", d["FVPA"]) if item in vanilla]
+        if len(base) != 1 or names[piece] not in REPAIRED:
+            raise SystemExit("FAIL: no repair recipe for %s: add it to REPAIRED, or its recipe has no one vanilla piece" % names[piece])
+        made[names[piece]] = record("COBJ", FIRST_REPAIR + REPAIRED.index(names[piece]), b"".join([
+            text("EDID", names[piece] + "Repair"), sub("FVPA", vanilla[base[0]]), text("DESC", ""), u32("CNAM", piece), u32("INTV", 1)]))
+    return [made[name] for name in REPAIRED if name in made]
+
+
 def build(extra=()):
     """The whole plugin. extra: more (tag, [records]) groups, for a test build (build/test/build_bash.py)."""
     leg_mods, legs, leg_recipes = map(list, zip(*(crafted_leg(*spec) for spec in LEGS)))
@@ -405,6 +452,8 @@ def build(extra=()):
             found[1].extend(records)
         else:
             groups.append((tag, records))
+    parts = dict(groups)
+    parts["COBJ"][:0] = repairs(parts["ARMO"], parts["COBJ"])     # before the crafting recipes, so that a search finds them first
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups
     # The next free ID is above every record here. IDs are never reused: saves hold them.
     header = record("TES4", 0, b"".join([

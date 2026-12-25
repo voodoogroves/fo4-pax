@@ -64,6 +64,17 @@ Design (owner): this suit is special, so its mods are fixed and may sit on piece
 - **Recipes** (`EXTRAS`, `mod_costs`): the T-51 piece, the vanilla recipes of its mod and Lining C, and one car part (torso 2 coolant caps, helmet 3 nuclear material, each arm 2 connecting rods, each leg 1 hubcap, halved from the first guess); perks: the mod's Science and Armorer 1 (the screen shows two). Not yet tested in game. They sit on the PAX tab, and were played and work.
 - **Open:** whether the owner wants other part counts; the helmet's nuclear material is the only extra of that kind.
 
+## The launchers (2026-12-24, built, not played)
+
+- **Correction to the Nuka Cherry numbers below:** they missed the durations. One gives 5 health a second for 10 s and 5 AP a second for 5 s: **50 health and 25 AP** (cold: 75 and 35). The 7.5 is not a second heal: the two health effects have opposite conditions on `PerkMagWastelandSurvival03` `001C63E7`, so only one runs (75 health with the magazine perk).
+- **What is fired:** our copy of `DLC04SentryBotRightShoulderClusterLauncher` `010213A5` with our copy of the shell's small missile `010213A8`, speed 800 instead of 1000 so that it comes down sooner (gravity 2.0, 20 damage within about 125 units *(read)*). The big shell `010213A7` itself bursts after 0.8 s; tried, the owner liked the small ones better.
+- The tubes stand upright, so the missiles start at height 170, above the helmet, 10 out to each side.
+- **Shots from a point give no XP** *(played)*. The wearer doing 1 damage to each enemy in reach gave none either *(played 2026-12-25)*, probably because the blast still landed the last blow. Now the blast's enchantment only runs `CherryFlareHit.psc` on each hostile caught, and the player does all 20 damage with `DoCombatSpellApply`. It works *(played 2026-12-25)*.
+- **Enemies only:** our copy of the cherry explosion does 0 damage and carries an enchantment with the condition `IsHostileToActor` (function 719) on `PlayerRef`. The damage (`DamageHealthContact` `001A03FD`) may ignore armor *(not checked)*. The wearer takes none and settlers do not mind *(played 2026-12-25)*.
+- **Standing shot (2026-12-25):** the ring was a compromise. The random fizz of ten small missiles was tried again, but the look the owner remembered was the big shell's burst (like Dark Whisperer's motes). So: our copy of the shell, straight up at 450 with a 0.15 s timer (900 and 0.5 s was too high; 650 and 0.25 s a better height, but the owner saw no fizz), bursting (`DLC04SentryShoulderClusterExplosionChild` `010213A9`, which throws 5 in a 30 degree cone) into eight, in a 75 degree cone, slower and lighter copies of the small missile (350, gravity 1.0). The shell's shot-down explosion is left out.
+- **The yellow** was the glow shader's base colour (1, 0.737, 0.431) and `FXMissileLightSmall` `0021635B`; the glow's texture is grey and the smoke trail white *(read)*.
+- **Trigger:** `OnItemEquipped` on the player, which `HC_ManagerScript` uses to notice food and drink *(source)*. A first build fired on a block or gun bash and gave the heal through two spells of ours; replaced the same day, never played.
+
 # From the roadmap (moved here word for word, 2026-12-23)
 
 History and findings. Where it disagrees with [`sheet.md`](sheet.md), the sheet is right.

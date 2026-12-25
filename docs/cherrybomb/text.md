@@ -12,18 +12,18 @@ recipe: Uses up the matching T-51 piece, a servo mod, a Lining C and a car part.
 
 ## torso
 name: Cherry Bomb torso
-description: A T-51 torso with a pair of launcher tubes standing on the back tanks.
-abilities: Blocking uses up a Nuka Cherry, fires both launchers and gives back what drinking it would. Until that is built: Kinetic Dynamo.
+description: A T-51 torso with a pair of launcher tubes on the back tanks. Drink a Nuka Cherry, then stand your ground or run. If you run low, it drinks one for you.
+abilities: Drinking a Nuka Cherry primes the launchers, and the torso drinks one for you when health or AP runs low. Run, and ten small cherry bombs land behind you; stay, and two shells go straight up, burst and fizz down around you.
 
 ## left arm
 name: Cherry Bomb left arm
 description: A T-51 left arm with a fin along the outside of the forearm.
-abilities: Kinetic Servos (needs the torso).
+abilities: Kinetic Servos.
 
 ## right arm
 name: Cherry Bomb right arm
 description: A T-51 right arm with a fin along the outside of the forearm.
-abilities: Kinetic Servos (needs the torso).
+abilities: Kinetic Servos.
 
 ## left leg
 name: Cherry Bomb left leg
@@ -38,4 +38,4 @@ abilities: Overdrive Servos.
 ## helmet
 name: Cherry Bomb helmet
 description: A T-51 helmet that is a glass bowl: your head shows inside it.
-abilities: Optimized Servos (needs the torso).
+abilities: Optimized Servos.
