@@ -1,8 +1,10 @@
 Scriptname PAX:CherryLauncher extends ActiveMagicEffect
-{Cherry Bomb's torso: drinking a Nuka Cherry with a weapon or fists up fires ten small cherry missiles from the two tubes. They land in five
+{Cherry Bomb's torso: drinking a Nuka Cherry with a weapon or fists up lights a fuse and says so on screen, because sprinting and picking a
+favorite at once is hard. Sprint before it runs out and the flares go up at once; otherwise the line goes out ahead when it ends.
+The line: ten small cherry missiles from the two tubes. They land in five
 pairs that walk away from the wearer in a line, each pair a bit farther from the last and a bit wider, with some chance in it (Tube). The first pair
 lands just far enough not to hurt the wearer, the last at about 19 m, and what is straight ahead gets hit on the way.
-While sprinting the same ten go nearly straight up instead, pair by pair like a plane's flares, and come down behind the wearer (Flare).
+The flares: the same ten go nearly straight up instead, pair by pair like a plane's flares, and come down behind the wearer (Flare).
 The game itself uses up the bottle and gives its health and Action Points. With the weapon away it is only a drink. In power armor only.
 The drink is seen by the event OnItemEquipped, as the game's own survival script does (HC_ManagerScript).
 Runs while the torso is worn: an effect of its worn enchantment (build/cherrybomb.py) carries this script.
@@ -17,6 +19,8 @@ int Property Shots = 10 AutoReadOnly           ; every other one from each tube
 float Property Reach = 1380.0 AutoReadOnly     ; as far as the last pair can land: the cap (the places are in Tube)
 float Property Gap = 1.0 AutoReadOnly          ; seconds before the next launch: the points have to be free again
 float Property FlareGap = 2.0 AutoReadOnly     ; the same after flares, which take longer to leave
+float Property Fuse = 2.5 AutoReadOnly         ; seconds to start sprinting after the drink
+int Property FuseTimer = 3 AutoReadOnly
 int Property GapTimer = 1 AutoReadOnly
 int Property CountTimer = 2 AutoReadOnly       ; test only
 
@@ -30,7 +34,8 @@ Potion warmCherry
 Potion coldCherry
 ObjectReference[] points
 bool active
-bool waiting
+bool waiting                                   ; from the drink until the points are free again
+float fuseLeft
 int held                                       ; test only: Cherries at the last count
 bool fired                                     ; test only: a launch since the last count
 string heard                                   ; test only: what the drinks since the last count looked like
@@ -78,6 +83,7 @@ EndEvent
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	active = false
 	UnregisterForRemoteEvent(akTarget, "OnItemEquipped")
+	CancelTimer(FuseTimer)
 	CancelTimer(GapTimer)
 	CancelTimer(CountTimer)
 	RemovePoints()
@@ -103,14 +109,29 @@ Event Actor.OnItemEquipped(Actor akSender, Form akBaseObject, ObjectReference ak
 		heard = heard + "drink, weapon out " + out + ", waiting " + waiting + ". "
 	EndIf
 	If out && !waiting && wearer.IsInPowerArmor()
-		Launch()
+		waiting = true
+		fired = true
+		fuseLeft = Fuse
+		Debug.Notification("Cherry launchers primed. Move!")      ; stays in the release build (owner)
+		StartTimer(0.1, FuseTimer)
 	EndIf
 EndEvent
 
-Function Launch()
-	waiting = true
-	fired = true
-	bool flares = wearer.IsSprinting()
+; Looks for a sprint every 0.1 seconds until the fuse is out.
+Function Burn()
+	fuseLeft -= 0.1
+	If !wearer.IsInPowerArmor()
+		waiting = false
+	ElseIf wearer.IsSprinting()
+		Launch(true)
+	ElseIf fuseLeft <= 0.0
+		Launch(false)
+	Else
+		StartTimer(0.1, FuseTimer)
+	EndIf
+EndFunction
+
+Function Launch(bool flares)
 	string how = "Tube"
 	Weapon gun = missile
 	If flares
@@ -285,7 +306,11 @@ Function CountCherries()
 EndFunction
 
 Event OnTimer(int aiTimerID)
-	If aiTimerID == GapTimer
+	If aiTimerID == FuseTimer
+		If active
+			Burn()
+		EndIf
+	ElseIf aiTimerID == GapTimer
 		waiting = false
 	ElseIf aiTimerID == CountTimer && active
 		CountCherries()
