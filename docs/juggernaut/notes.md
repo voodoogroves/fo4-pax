@@ -4,6 +4,8 @@ Phase: Concept. Started 2026-12-25. Flat-colour mockups only: no game model, rec
 
 **Intent (owner, 2026-12-25):** a juggernaut look. The most brutish suit: heavy armor and lots of defensive capability. The pre-war tank is a second inspiration.
 
+**A special case (owner, 2026-12-25):** it may break some of the PAX rules, and it may not be in the default PAX lineup. What goes on which piece is worked out later, after some brainstorming.
+
 It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and neck bar set aside when Bulwark was made. That section keeps them for the Nuka-World sentry, which is paused; if both suits are ever made, they need to look different.
 
 ## The look so far: mockup C7
@@ -32,7 +34,8 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 
 - **Shoulder launchers go off at low health** (owner, 2026-12-25), like Medic Pump or an emergency escape, and maybe not on a block. What they fire is open: smoke or grenades (assistant).
 - **The back tubes** have no job yet. Cherry Bomb uses the same launchers for its Nuka Cherry volley, so they should do something different here (assistant).
-- **To keep in mind (assistant):** special effects belong on the torso and helmet, and limbs hold ordinary mods (`../decisions.md`, 2026-12-24). The shoulder launchers are part of the arm models, so the effect would sit on the torso. A moved Medic Pump goes on the right leg (`../balance-pass.md`).
+- **Last stand** (assistant, not agreed): below about 30% health all six shoulder tubes fire at once, smoke bursts around the wearer, enemies up close are staggered, and the wearer takes much less damage for a few seconds; then a cooldown.
+- **The usual lineup rules, for reference:** special effects on the torso and helmet, ordinary mods on limbs (`../decisions.md`, 2026-12-24); a moved Medic Pump on the right leg (`../balance-pass.md`). This suit may break them. The shoulder launchers are part of the arm models.
 
 ## To solve
 
