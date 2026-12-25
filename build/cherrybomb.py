@@ -64,11 +64,10 @@ SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,    
 COST = {"PAXCherryBombTorso": 0x1D0331}                   # the launchers cost what the Kinetic Dynamo they replaced did
 # The torso's launchers: a script effect on its worn enchantment. Ids 0x02000A82 and 0x02000A83 (the drink as spells) are retired.
 LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x02000A80, 0x02000A81
-# The launchers' weapon (the sentry's launcher), its projectile (the small missile of the sentry's cluster shell, faster so that it carries) and the
-# 1 damage each enemy takes from the wearer, so that kills give XP.
-MISSILE, MISSILE_SHOT, CREDIT = 0x02000A84, 0x02000A85, 0x02000A86
-FLARE, FLARE_SHOT = 0x02000A87, 0x02000A88                # the same pair for the flares a sprint sends up
-CHILD_SPEED, MISSILE_SPEED, FLARE_SPEED = 1000.0, 1400.0, 800.0      # MISSILE_SPEED: `speed` in CherryLauncher.psc has to match
+# The launchers' weapon (the sentry's launcher), its projectile (the small missile of the sentry's cluster shell, slower so that it comes down sooner)
+# and the 1 damage each enemy takes from the wearer, so that kills give XP. Ids 0x02000A84 and 0x02000A85 (a faster missile, for a line ahead) are retired.
+CREDIT, FLARE, FLARE_SHOT = 0x02000A86, 0x02000A87, 0x02000A88
+CHILD_SPEED, FLARE_SPEED = 1000.0, 800.0
 DOG_BITE, DAMAGE_CONTACT = 0x1D4AB8, 0x1A03FD             # PerkDogmeatBleedingDmg, a one-effect hostile spell, and its effect DamageHealthContact
 SENTRY_LAUNCHER, CLUSTER, CLUSTER_CHILD = 0x010213A5, 0x010213A7, 0x010213A8      # DLCNukaWorld.esm, our second master, so its ids read the same here
 PROJECTILE_AT = 29                                        # offset of the projectile in a weapon's FNAM
@@ -213,7 +212,7 @@ def shooter(weapon_id, shot_id, edid, speed):
 
 
 def launcher():
-    """The launchers' groups: the script effect, the torso's worn enchantment that carries it, the two weapons with their projectiles, and the credit spell."""
+    """The launchers' groups: the script effect, the torso's worn enchantment that carries it, the weapon with its projectile, and the credit spell."""
     effect = script_effect(LAUNCHER_EFFECT, "PAXCherryLauncherEffect", "PAX:CherryLauncher", "Nuka Cherry Launchers")
     ench = record("ENCH", LAUNCHER_ENCH, b"".join([
         text("EDID", "PAXCherryLauncherEnch"), sub("OBND", bytes(12)), text("FULL", "Nuka Cherry Launchers"),
@@ -223,8 +222,8 @@ def launcher():
         raise SystemExit("FAIL: the damage spell is not as expected")
     words = {"EDID": b"PAXCherryCredit\0", "FULL": b"Nuka Cherry Launchers\0", "DESC": b"\0", "EFIT": struct.pack("<fII", 1.0, 0, 0)}
     credit = record("SPEL", CREDIT, b"".join(sub(t, words.get(t, d)) for t, d in bite))
-    guns, shots = zip(shooter(MISSILE, MISSILE_SHOT, "PAXCherryMissile", MISSILE_SPEED), shooter(FLARE, FLARE_SHOT, "PAXCherryFlare", FLARE_SPEED))
-    return [("MGEF", [effect]), ("ENCH", [ench]), ("WEAP", list(guns)), ("PROJ", list(shots)), ("SPEL", [credit])]
+    gun, shot = shooter(FLARE, FLARE_SHOT, "PAXCherryFlare", FLARE_SPEED)
+    return [("MGEF", [effect]), ("ENCH", [ench]), ("WEAP", [gun]), ("PROJ", [shot]), ("SPEL", [credit])]
 
 
 CLONED = set()

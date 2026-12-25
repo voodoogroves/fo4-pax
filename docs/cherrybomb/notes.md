@@ -67,9 +67,9 @@ Design (owner): this suit is special, so its mods are fixed and may sit on piece
 ## The launchers (2026-12-24, built, not played)
 
 - **Correction to the Nuka Cherry numbers below:** they missed the durations. One gives 5 health a second for 10 s and 5 AP a second for 5 s: **50 health and 25 AP** (cold: 75 and 35). The 7.5 is not a second heal: the two health effects have opposite conditions on `PerkMagWastelandSurvival03` `001C63E7`, so only one runs (75 health with the magazine perk).
-- **What is fired:** our copy of `DLC04SentryBotRightShoulderClusterLauncher` `010213A5` with our copy of the shell's small missile `010213A8`, speed 1400 instead of 1000 so that it carries (gravity 2.0, 20 damage within about 125 units *(read)*). The big shell `010213A7` itself bursts after 0.8 s; tried, the owner liked the small ones better.
+- **What is fired:** our copy of `DLC04SentryBotRightShoulderClusterLauncher` `010213A5` with our copy of the shell's small missile `010213A8`, speed 800 instead of 1000 so that it comes down sooner (gravity 2.0, 20 damage within about 125 units *(read)*). The big shell `010213A7` itself bursts after 0.8 s; tried, the owner liked the small ones better.
 - The tubes stand upright, so the missiles start at height 170, above the helmet, 10 out to each side.
-- **Shots from a point give no XP** *(played)*. Fix, not played: the wearer does 1 damage to each enemy in the line with `DoCombatSpellApply`, after Scrappy's pellet from the wearer, which was enough.
+- **Shots from a point give no XP** *(played)*. Fix, not played: the wearer does 1 damage to each enemy in reach with `DoCombatSpellApply`, after Scrappy's pellet from the wearer, which was enough.
 - **Trigger:** `OnItemEquipped` on the player, which `HC_ManagerScript` uses to notice food and drink *(source)*. A first build fired on a block or gun bash and gave the heal through two spells of ours; replaced the same day, never played.
 
 # From the roadmap (moved here word for word, 2026-12-23)
