@@ -20,7 +20,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher | [sheet](cherrybomb/sheet.md) |
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | New layout built, leap and sputter played | Rest of the play checklist, words | [sheet](bearowl/sheet.md) |
 | 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | New layout built, not played | Play checklist, words | [sheet](whisperer/sheet.md) |
-| 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | Built, played | New layout | [sheet](scrappy/sheet.md) |
+| 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | New layout built, not played | Play checklist, words | [sheet](scrappy/sheet.md) |
 | 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |
 | 9 | [Pharos](pharos/handoff.md) | T-51 | Beacon test only | Everything else | [sheet](pharos/sheet.md) |
 
@@ -32,7 +32,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 
 1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
 2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
-3. **Reshape the built suits one after another, Scrappy Raider next, without launching.** Bulwark's, Berserker's, Super T-45's, Pack Pouncer's and Dark Whisperer's are done and in `main`.
+3. **Reshaping the built suits is done** (Cherry Bomb needed no change); all of it is in `main` and waits for the check session.
 4. Fit Sapper and Pharos in small rounds in game.
 5. **The one check session** for everything: [`play-session.md`](play-session.md).
 

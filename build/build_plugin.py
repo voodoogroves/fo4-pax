@@ -9,9 +9,8 @@ the game at build time, so the output is game-derived: keep it out of git.
 
 Pieces (health / armor / energy, with the Welded Plate they are crafted with): torso 500/220/100,
 helmet 250/120/50, each arm and leg 250/70/25. Every recipe uses up the matching Raider piece, from
-the inventory or the workshop. Each arm adds 10% to unarmed damage; with the bladed arm punches
-also poison, with the brick arm they ignore 10% of armor; the torso runs the script PAX:TorsoVolley, which fires a weak
-one-pellet weapon from several points. Backup recipes make a lost teddy bear, cooking pot or hubcap. All recipes sit at the Chemistry Station
+the inventory or the workshop. What each piece does is in docs/scrappy/sheet.md (`SLOT`, `HIDDEN`); the torso runs the script PAX:TorsoVolley,
+which fires a weak one-pellet weapon from several points. Backup recipes make a lost teddy bear, cooking pot or hubcap. All recipes sit at the Chemistry Station
 in their own "PAX" tab (a new category keyword), not under Utility.
 
 Record IDs are fixed and never reused, because saved games hold them.
@@ -66,8 +65,6 @@ def condition(function, parameter):
 UNARMED, MACHETE = 0x0005240E, 0x00033FE0           # WeaponTypeUnarmed, Machete
 ATTACK_DAMAGE, BASH_DAMAGE = 35, 26                 # perk entry points, as Iron Fist and Basher
 HAS_PERK, HAS_KEYWORD = 448, 560                    # condition functions
-ADD_PERK_EFFECT, ADD_PERK_ENCH = 0x001F4423, 0x001F4425   # vanilla chain to copy
-VANILLA_PERK = struct.pack("<I", 0x001F4166)
 RAIDER_LEFT_LEG, RAIDER_LEG_MOD = 0x00140C55, 0x00137B7E   # ARMO, OMOD PA_Raider_LLeg
 LEG_LINING, LEG_PAINT = 0x0018418B, 0x00077D3A      # Welded Plate, and the vanilla leg's null mod
 LEG_STEEL = 3                                       # test amount, beside the welding aluminum
@@ -171,8 +168,13 @@ RAIDER_SUIT = 0x00078593                            # ma_PA_Raider, the only mod
 HYDRAULIC, RUSTY, SHOCKS, OPTIMIZED = 0x0020374A, 0x00184191, 0x001D0272, 0x001D0325   # vanilla Raider Misc mods
 SLOT = {"Scrappy Raider Left Leg": SHOCKS, "Scrappy Raider Right Leg": SHOCKS,
         "Scrappy Raider Bladed Right Arm": HYDRAULIC, "Scrappy Raider Brick Left Arm": HYDRAULIC}
-HIDDEN = {"Scrappy Raider Bladed Right Arm": (RUSTY,), "Scrappy Raider Helmet": (OPTIMIZED,)}
-BUNDLE = {"Scrappy Raider Bladed Right Arm": 0x02000951, "Scrappy Raider Helmet": 0x02000952}   # ids; the effects follow from 0x953
+# Moved off their own slot (owner, 2026-12-24): the bleed is on the helmet, its home on Pack Pouncer too, so two can never be worn together.
+# Optimized Bracers join the shotguns on the torso, which were not strong enough alone.
+HIDDEN = {"Scrappy Raider Helmet": (RUSTY,), "Scrappy Raider Torso": (OPTIMIZED,)}
+BUNDLE = {"Scrappy Raider Helmet": 0x02000A7B, "Scrappy Raider Torso": 0x02000A7F}   # ids; the effects follow from FIRST_BUNDLE_EFFECT
+FIRST_BUNDLE_EFFECT = 0x02000A7D
+# Retired with the old layout, never reuse: 0x02000951 to 0x02000954 (the bladed arm's and the helmet's bundles), 0x02000894 to 0x02000896 (the brick arm's armor ignore),
+# 0x020008C1 (the torso's enchantment with the guns alone) and 0x02000A7C (a left leg bundle, installed for an hour).
 SCRAPPY = settext.read_text("scrappy")               # names and descriptions: docs/scrappy/text.md
 NAME_SWAPS, BLADED_SWAPS, BRICK_SWAPS = ({"Raider Power": w, "Raider Power II": w} for w in
                                          (SCRAPPY["general"][k] for k in ("word", "word bladed", "word brick")))
@@ -234,10 +236,6 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
             body.append(text("FULL", SCRAPPY[SCRAPPY_PART[name]]["name"]))     # `name` itself is only our key
             if name in BUNDLE:                      # the mods that cannot sit in a slot
                 body.append(u32("EITM", BUNDLE[name]))
-            if "Brick" in name:                     # harder punches that ignore some armor
-                body.append(u32("EITM", OWN_BRICK_ENCH))
-            if name.endswith("Torso"):              # the guns' script
-                body.append(u32("EITM", OWN_VOLLEY_ENCH))
         elif tag == "DESC":
             body.append(text("DESC", SCRAPPY[SCRAPPY_PART[name]]["description"]))
         elif tag == "DATA":
@@ -293,38 +291,6 @@ def backups():
         for n, (edid, item, cost) in enumerate(BACKUPS)]
 
 
-OWN_BRICK_PERK, OWN_BRICK_EFFECT, OWN_BRICK_ENCH = 0x02000894, 0x02000895, 0x02000896
-# Perk entries, both "multiply value" on unarmed attacks: attack damage up, and the target's damage
-# resistance down (entry 37, as the vanilla PlayerPerk's melee armor penetration).
-ARM_DAMAGE = 1.10                       # each arm, as a vanilla Brawling arm lining
-BRICK_ENTRIES = ((37, 0.90),)      # 10% of armor, as a Weighted lining; the damage is the Hydraulic Bracers' now
-
-
-def brick_effects():
-    """What wearing the brick arm does: a hidden perk (harder punches that ignore some armor),
-    granted by a constant enchantment on the piece. No script."""
-    vanilla = {formid: dict(fields) for _, formid, fields in esp.records(str(GAME), {"MGEF", "ENCH"})
-               if formid in (ADD_PERK_EFFECT, ADD_PERK_ENCH)}
-    body = [text("EDID", "PAXBrickPerk"), text("FULL", "Brick Ram"),
-            text("DESC", "Punches ignore a little armor."), sub("DATA", bytes((0, 0, 1, 0, 1)))]
-    for number, (entry, value) in enumerate(BRICK_ENTRIES):
-        body += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((entry, 3, 3))),
-                 sub("PRKC", bytes((1,))), condition(HAS_KEYWORD, UNARMED),
-                 sub("EPFT", b"\x01"), sub("EPFB", struct.pack("<H", number)),
-                 sub("EPFD", struct.pack("<f", value)), sub("PRKF", b"")]
-    perk_ = record("PERK", OWN_BRICK_PERK, b"".join(body))
-    data = vanilla[ADD_PERK_EFFECT]["DATA"]
-    if data.count(VANILLA_PERK) != 1:
-        raise SystemExit("FAIL: the vanilla add-perk effect is not as expected")
-    effect = record("MGEF", OWN_BRICK_EFFECT, b"".join([
-        text("EDID", "PAXBrickAddPerk"), text("FULL", "Brick Ram"),
-        sub("DATA", data.replace(VANILLA_PERK, struct.pack("<I", OWN_BRICK_PERK))),
-        sub("SNDD", b""), sub("DNAM", bytes(4))]))
-    ench = record("ENCH", OWN_BRICK_ENCH, b"".join([
-        text("EDID", "PAXBrickEnch"), sub("OBND", bytes(12)), text("FULL", "Brick Ram"),
-        sub("ENIT", vanilla[ADD_PERK_ENCH]["ENIT"]),
-        u32("EFID", OWN_BRICK_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
-    return perk_, effect, ench
 # The torso's blast: our own copy of the double barrel, one weak pellet a shot.
 VOLLEY_GUN, VOLLEY_AIM = 0x020008B2, 0x020008B1    # 8B0 was a short-lived sound record
 DOUBLE_BARREL_AIM = 0x0001F63E              # AMDL DoubleBarrelShotgun_AM, cone 12 degrees
@@ -375,7 +341,7 @@ def volley_gun():
     return record("AMDL", VOLLEY_AIM, b"".join(aim)), record("WEAP", VOLLEY_GUN, b"".join(body))
 # The torso guns as a worn effect: a constant enchantment on the Scrappy torso whose magic effect
 # runs our script (fo4-pax PAX:TorsoVolley), the way the Medic Pump torso mod runs its own.
-OWN_VOLLEY_EFFECT, OWN_VOLLEY_ENCH = 0x020008C0, 0x020008C1
+OWN_VOLLEY_EFFECT = 0x020008C0
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716   # PA_MedicPumpEffect, EnchPA_MedicPump
 VOLLEY_SCRIPT = "PAX:TorsoVolley"
 
@@ -387,6 +353,7 @@ def attached_script(name):
 
 
 def torso_effects():
+    """The guns' script effect, and its EFID/EFIT pair for the torso's worn enchantment (BUNDLE), which also holds Optimized Bracers."""
     def vanilla(kind, wanted):
         return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
     medic = dict(vanilla("MGEF", MEDIC_EFFECT))
@@ -398,10 +365,7 @@ def torso_effects():
     ench = dict(vanilla("ENCH", MEDIC_ENCH))
     if struct.unpack("<I", ench["EFID"])[0] != MEDIC_EFFECT:
         raise SystemExit("FAIL: the Medic Pump's enchantment is not as expected")
-    worn = record("ENCH", OWN_VOLLEY_ENCH, b"".join([
-        text("EDID", "PAXTorsoVolleyEnch"), sub("OBND", bytes(12)), text("FULL", "Torso Guns"),
-        sub("ENIT", ench["ENIT"]), u32("EFID", OWN_VOLLEY_EFFECT), sub("EFIT", ench["EFIT"])]))
-    return effect, worn
+    return effect, u32("EFID", OWN_VOLLEY_EFFECT) + sub("EFIT", ench["EFIT"])
 
 
 MEDIC_ABILITY = 0x0004C93A                          # SPEL AbPerkNightPerson, whose settings an ability copies
@@ -419,20 +383,18 @@ def script_effect(effect_id, edid, script, name):
 
 def build():
     leg_mods, legs, leg_recipes = map(list, zip(*(crafted_leg(*spec) for spec in LEGS)))
-    brick_perk, brick_effect, brick_ench = brick_effects()
     volley_aim, volley_weapon = volley_gun()
-    torso_effect, torso_ench = torso_effects()
-    names = [naming(), naming(BLADED_NAMING, "PAXBladedNaming", BLADED_SWAPS),
-             naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS)]
+    torso_effect, guns = torso_effects()
+    names = [naming(mod_words=False), naming(BLADED_NAMING, "PAXBladedNaming", BLADED_SWAPS, mod_words=False),
+             naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS, mod_words=False)]
     import bearowl                                              # Pack Pouncer, X-01 (build/bearowl.py); its locked_enchantment is ours too
-    next_id, bundles = 0x02000953, []
+    next_id, bundles = FIRST_BUNDLE_EFFECT, []
     for name, mods in HIDDEN.items():
-        made, next_id = bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, next_id)
+        made, next_id = bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, next_id, guns if name.endswith("Torso") else b"")
         bundles += made
-    groups = [("KYWD", [category_keyword()]), ("MGEF", [brick_effect, torso_effect]),
-              ("ENCH", [brick_ench, torso_ench]),
+    groups = [("KYWD", [category_keyword()]), ("MGEF", [torso_effect]),
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
-              ("COBJ", leg_recipes + backups()), ("PERK", [brick_perk]),
+              ("COBJ", leg_recipes + backups()),
               ("OMOD", leg_mods), ("INNR", names)]
     import berserker, cherrybomb, sapper, sentry, supert45, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
     for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),

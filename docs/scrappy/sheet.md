@@ -1,34 +1,40 @@
 # Scrappy Raider: build sheet
 
-> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+**Job:** the first suit, a puncher. Weak protection, a lot of health, and a shotgun blast when you block.
+**Frame:** Raider. **State:** new layout built, not played; locked, paint too. **Look:** road signs, toys and kitchen junk welded on.
 
-**Job:** the first suit. Weak protection, a lot of health, and a shotgun blast when you block.
-**Frame:** Raider. **State:** built, played, locked. **Look:** road signs, toys and kitchen junk welded on.
-
-| Piece | Effect | Tether |
+| Piece | The one thing it does | From |
 |---|---|---|
-| Torso | Shotguns fire on block, one shell each time | Root |
-| Right arm (Bladed) | Hydraulic Bracers | Free |
-| | Rusty Knuckles | Raider arm mod in the hidden enchantment; see Open |
-| Left arm (Brick) | Hydraulic Bracers | Free |
-| | Punches ignore 10% armor | **Tethered** |
-| Legs | Calibrated Shocks | Free |
-| Helmet | Optimized Bracers | **Tethered** |
-| | Headlamp | Free |
+| Helmet | Rusty Knuckles: punches bleed. The headlamp stays | Moved from the right arm to its home slot |
+| Torso | **The brawler's core:** shotguns fire on a block, one shell each time, and power attacks cost less (Optimized Bracers) | Optimized Bracers moved from the helmet |
+| Left arm (Brick) | Hydraulic Bracers | Its own slot; no change |
+| Right arm (Bladed) | Hydraulic Bracers | Its own slot; no change |
+| Legs | Calibrated Shocks: carry more | Its own slot; no change |
 
 **Numbers:** welded plate lining. Full set about 1,750 health, 620 DR, 250 ER. The lowest protection of any set, on purpose.
 
-## Gaps: the code does not match this yet
-1. Tether the armor ignore and the helmet's Optimized Bracers.
+No tether: every piece works without the Scrappy torso.
+
+## Details
+- **Optimized Bracers join the shotguns** (owner, 2026-12-24): the guns are fun but not strong enough to fill a torso alone. It is off the mod's home slot (left leg) on purpose.
+- **Gone (owner, 2026-12-24):** the left arm's punches that ignore 10% armor (now the Crushing Blows training).
+- **The bleed is on the helmet**, as on Pack Pouncer, so nobody can wear two.
+- **Names** carry no word from a built-in mod in front, as on the other reshaped suits (proposed). "Bladed" and "Brick" stay: they are what the arms look like.
+- **Recipes** follow the mods: the helmet now pays for Rusty Knuckles, the torso for Optimized Bracers, the right arm for one mod instead of two.
+
+## Gaps
+The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
 
 ## Play checklist
-- [ ] No mod slots on any piece
-- [ ] Hydraulic Bracers and Calibrated Shocks felt; Rusty Knuckles bleeds; helmet lowers power attack cost
-- [ ] Recipes craft
+- [ ] No mod slots on any piece, paint included
+- [ ] Punches bleed with the helmet on and not without
+- [ ] Power attacks cost less with the torso on and not without
+- [ ] Hydraulic Bracers felt on both arms; carry weight goes up with each leg
+- [ ] A block fires the shotguns, one shell each; the headlamp works
+- [ ] Recipes craft; names and text read well
 - [ ] "Done means" list in the production spec
 
 ## Open
-- Rusty Knuckles is a second mod on one arm. Pouncer's second arm mods are tethered for that reason; the 12-22 audit left this one free.
-- Whether the recipes should ask for perks.
+- Whether the recipes should ask for perks. None do today (proposed: leave it so, this is the first suit).
 
 Text: [`text.md`](text.md). Notes: [`../attachments/notes.md`](../attachments/notes.md).

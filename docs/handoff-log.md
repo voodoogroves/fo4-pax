@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-24: Scrappy Raider's old form, replaced
+
+Built and played until the new layout: Rusty Knuckles as a second mod on the right arm, a hidden perk on the left arm (punches ignore 10% armor, `brick_effects` in `build_plugin.py`), Optimized Bracers on the helmet. Retired ids: `0x020008C1`, `0x02000894` to `0x02000896`, `0x02000951` to `0x02000954`.
+
 ## 2026-12-24: Dark Whisperer's old form, replaced
 
 Built and played until the new layout: the frenzy pulse and the aura on the left arm, +10 to the chance to pacify on the right arm, Emergency Protocols whole (with +25 speed) and slowed time on the torso, the fear roar on the helmet. The owner signed it off on 2026-12-17. Both cooldowns compared clock times and could stick after a relaunch. Retired ids: `0x02000982`, `0x02000984`, `0x02000988`, `0x02000989`.
