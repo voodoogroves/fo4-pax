@@ -15,7 +15,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | # | Set | Frame | State | Work left | Sheet |
 |---|---|---|---|---|---|
 | 1 | [Bulwark](sentry/handoff.md) | T-60 | New layout built, every effect seen working | Test launch, play checklist | [sheet](sentry/sheet.md) |
-| 2 | [Berserker](berserker/handoff.md) | T-60 | Old layout built, tethered, played | New layout, words, last looks (first person, frame rate, text) | [sheet](berserker/sheet.md) |
+| 2 | [Berserker](berserker/handoff.md) | T-60 | New layout in its sheet, not built; old one built, tethered, played | Build the new layout, words, last looks (first person, frame rate, text) | [sheet](berserker/sheet.md) |
 | 3 | [Super T-45](super/handoff.md) | T-45 | Built, played in its old form | Lock, Lining C, new layout (disguise keeps its six-piece check) | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher | [sheet](cherrybomb/sheet.md) |
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Built, played | New layout | [sheet](bearowl/sheet.md) |

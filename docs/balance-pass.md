@@ -2,7 +2,7 @@
 
 Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
 
-**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's has moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md) is right for it. Built effects keep working until then.
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's and Berserker's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md) and [`berserker/sheet.md`](berserker/sheet.md) are right for them. Built effects keep working until then.
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
@@ -61,14 +61,6 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
 Linings and looks are not changed by this pass.
-
-### Berserker
-
-- **In one line:** they come to you, and you hit back harder.
-- **Owner:** works with any melee weapon or fists, so no punch-only arm mods; Welded Rebar stays; Kinetic Dynamo on one leg; any stagger reduction must stack with the training.
-- **Proposed:** Optimized Bracers stay on both arms; stagger reduction on one leg only.
-- **Gone:** Dense, and the Pneumatic on the left leg.
-- **Shelved:** payback (hits build up, then burst and knock enemies back).
 
 ### Super T-45
 
