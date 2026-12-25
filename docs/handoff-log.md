@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-24: Super T-45's old form, replaced
+
+Built and played until the new layout: +1 Strength on all six pieces (17 in the suit), Lining A with open mod slots, and a shield perk on the left arm (while blocking, explosions x0.5 and all damage x0.8). The perk took a grenade to 0. Every piece's script could add and remove the disguise; now only the helmet's does. The records were in `build_plugin.py` (`SUPER_PIECES`), now `supert45.py`. Retired ids: `0x020008D3`, `0x020008D4`.
+
 ## 2026-12-24: the tether rule, retired
 
 Moved word for word from `production-spec.md`. **No longer a rule**; kept because the method is proven.

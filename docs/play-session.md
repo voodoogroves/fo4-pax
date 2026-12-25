@@ -32,4 +32,5 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | All | Effects work without the set's torso (except Super T-45's disguise) | |
 | Bulwark | The play checklist in its [sheet](sentry/sheet.md) | |
 | Berserker | The play checklist in its [sheet](berserker/sheet.md) | |
+| Super T-45 | The play checklist in its [sheet](super/sheet.md) | |
 | Dark Whisperer | Cooldowns still work after a relaunch | |

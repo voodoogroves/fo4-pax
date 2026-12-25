@@ -1,22 +1,22 @@
 # Super T-45: handoff
 
 Phase: Prototype
-Updated: 2026-12-23. No active branch; everything built is in `main`.
+Updated: 2026-12-24. Branch `feature/super-layout`.
 
-- **State:** built and played in its old form. The biggest rework of the built sets.
-- **Files:** `build/build_plugin.py` (`SUPER_PIECES`), `models/writesuper.py`, `papyrus/PAX/SuperPiece.psc`, `SuperDisguise.psc`
-- **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
+- **State:** the new layout in [`sheet.md`](sheet.md) is built, read back from the plugin and installed, **not played**. All six pieces are locked. Models and look did not change.
+- **Files:** `build/supert45.py`, `models/writesuper.py`, `papyrus/PAX/SuperPiece.psc`, `SuperHelmet.psc`, `SuperDisguise.psc`
+- **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
-**No launch per change:** build, read it back, add the checks to [`../play-session.md`](../play-session.md).
+**No launch per change:** the checks are on the list in [`../play-session.md`](../play-session.md).
 
-1. New layout: move Super T-45's section of [`../balance-pass.md`](../balance-pass.md) into [`sheet.md`](sheet.md) and [`text.md`](text.md), then build it. No tether.
-2. Lock the six pieces and fit Lining C (gap 1).
-3. The shared shield effect on the left arm replaces the block perk; no Braced.
-4. The helmet runs the disguise, which still needs all six pieces (gap 5).
-5. Disguise timing and messages (gap 6), then the play checklist.
+1. The sheet's play checklist, in the one check session.
+2. The words in [`text.md`](text.md): the torso, left arm and helmet descriptions are drafts for the owner.
+3. The disguise's 20 seconds, then its messages off for release.
 
 ## Know first
-- This set's six-piece count (`SuperPiece.psc`) is the proven set check. Keep it.
-- The pieces use an older record pattern than the other sets; the lock needs Cherry Bomb's.
-- Pieces already crafted keep their old effects: craft new ones on a clean save.
+- **Take the old pieces off before loading this build, then craft new ones on a clean save.** Old pieces may keep old effects, and the count can drift.
+- The helmet's script is new and unplayed. If the disguise never starts, look there first.
+- The left arm's Braced comes from `with_braced` in `build/sentry.py`: a change there changes Bulwark too.
+- Recipes now also ask for the parts and perks of Lining C (and the torso's servos, the left arm's Braced). Not crafted yet.
+- Backups from before: `work/backups/PAX-before-super-new-layout.esp`, `SuperPiece-` and `SuperDisguise-before-new-layout.pex`.

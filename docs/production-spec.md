@@ -7,7 +7,7 @@ How any PAX suit is built. What is special about one suit is in its sheet (`docs
 | Set | Frame | Folder and script | Editor ids |
 |---|---|---|---|
 | Scrappy Raider | Raider | `scrappy`, `build_plugin.py` | `PAXScrap*` and others |
-| Super T-45 | T-45 | `super`, `build_plugin.py` | `PAXSuper*` |
+| Super T-45 | T-45 | `super`, `supert45.py` | `PAXSuper*` |
 | Cherry Bomb | T-51 | `cherrybomb` | `PAXCherryBomb*` |
 | Pack Pouncer | X-01 | `bearowl` | `PAXBearOwl*` |
 | Dark Whisperer | X-01 | `whisperer` | `PAXWhisp*` |
@@ -22,13 +22,13 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 1. **Six pieces**, each a copy of the vanilla frame's piece with our own model. The recipe uses up the vanilla piece. *Proven.*
 2. **One clear job**, said in one line at the top of its sheet. If two suits have the same line, one of them changes.
-3. **Every suit is locked.** Its mods and lining are fixed, and the workbench offers nothing to swap but paint. Every `ma_` keyword is stripped except the frame's and Material. *Proven on Cherry Bomb and others; Super T-45 is not locked yet. Scrappy also gives up paint.*
+3. **Every suit is locked.** Its mods and lining are fixed, and the workbench offers nothing to swap but paint. Every `ma_` keyword is stripped except the frame's and Material. *Proven on Cherry Bomb and others. Super T-45 is locked but not played. Scrappy also gives up paint.*
 4. **Each suit chooses whether its look is fixed**, and its sheet says so. To fix it, the model names our own materials, so a vanilla paint finds nothing to change. *Proven on Cherry Bomb.*
 5. **An effect sits on the piece where it makes sense** (a block effect on the blocking arm, a kill effect on the helmet). What makes a suit special goes on its torso and helmet; limbs hold ordinary mods. One thing per piece, and a thing can be several tools that serve one idea ([`balance-pass.md`](balance-pass.md)).
 
 ## No tether
 
-**Dropped for every suit (owner, 2026-12-24).** Effects work without the set's torso. Only Super T-45's disguise needs all six pieces: each piece counts itself in a global, and a script adds the ability at six (**proven**; save and reload with all six on is not checked). It is out of Bulwark and Berserker. The old rule and how it was built: [`handoff-log.md`](handoff-log.md), 2026-12-24.
+**Dropped for every suit (owner, 2026-12-24).** Effects work without the set's torso. Only Super T-45's disguise needs all six pieces: each piece counts itself in a global (**proven**), and the helmet's script adds the ability at six (**to prove**; so is save and reload with all six on). It is out of Bulwark and Berserker. The old rule and how it was built: [`handoff-log.md`](handoff-log.md), 2026-12-24.
 
 ## Records of worn effects
 
