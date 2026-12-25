@@ -12,30 +12,30 @@ recipe: Uses up the matching X-01 piece.
 
 ## torso
 name: Dark Whisperer Torso
-description: Shadowed and Muffled. Under a fifth of your health: faster, half damage and time slows.
-abilities: Shadowed and Muffled. Under 20% health: faster, half damage, slowed time.
+description: Shadowed and Muffled. Blocking sends a frenzy pulse through the enemies nearby. Under a fifth of your health, you take half damage and time slows.
+abilities: Shadowed and Muffled. Blocking sends out a frenzy pulse, every 30 seconds at most. Under 20% health: half damage, slowed time.
 
 ## left arm
 name: Dark Whisperer Left Arm
-description: Shadowed and Muffled. Blocking sends a frenzy pulse through the enemies nearby.
-abilities: Shadowed and Muffled. Blocking sends out a frenzy pulse, every 30 seconds at most. All need the torso.
+description: Shadowed and Muffled: harder to see, harder to hear.
+abilities: Shadowed and Muffled.
 
 ## right arm
 name: Dark Whisperer Right Arm
-description: Shadowed and Muffled. Adds 10 to your chance to pacify.
-abilities: Shadowed and Muffled. +10 to the chance to pacify. All need the torso.
+description: Shadowed and Muffled: harder to see, harder to hear.
+abilities: Shadowed and Muffled.
 
 ## left leg
 name: Dark Whisperer Left Leg
 description: Shadowed, Muffled and Sleek: you move faster while sneaking.
-abilities: Shadowed and Muffled, and Sleek (faster while sneaking). All need the torso.
+abilities: Shadowed and Muffled, and Sleek (faster while sneaking).
 
 ## right leg
 name: Dark Whisperer Right Leg
 description: Shadowed, Muffled and Sleek: you move faster while sneaking.
-abilities: Shadowed and Muffled, and Sleek (faster while sneaking). All need the torso.
+abilities: Shadowed and Muffled, and Sleek (faster while sneaking).
 
 ## helmet
 name: Dark Whisperer Helmet
-description: Shadowed and Muffled. When you make a kill, enemies nearby break and run.
-abilities: Shadowed and Muffled. A kill makes enemies nearby flee, every 20 seconds at most. All need the torso.
+description: Shadowed and Muffled. When you make a kill, enemies nearby break and run. Adds 10 to your chance to pacify.
+abilities: Shadowed and Muffled. A kill makes enemies nearby flee, every 20 seconds at most. +10 to the chance to pacify.

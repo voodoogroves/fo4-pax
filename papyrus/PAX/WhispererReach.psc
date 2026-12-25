@@ -1,11 +1,11 @@
 Scriptname PAX:WhispererReach extends ActiveMagicEffect
-{The Dark Whisperer's right arm (the aiming arm): while it is worn, the vanilla pacify perks (Intimidation, Wasteland Whisperer) succeed more often.
-Nothing is copied or edited: the pacify roll reads holdupPacifyChanceGlobal (vanilla 40), so the arm remembers the value on equip, adds PacifyChanceAdd,
+{The Dark Whisperer's helmet, beside the fear roar: while it is worn, the vanilla pacify perks (Intimidation, Wasteland Whisperer) succeed more often.
+Nothing is copied or edited: the pacify roll reads holdupPacifyChanceGlobal (vanilla 40), so the script remembers the value on equip, adds PacifyChanceAdd,
 and puts the remembered value back on unequip. That keeps another mod's value (Perfect Pacify sets 50). A mod that replaces the roll's script
-(Pacify Overhaul) ignores the global, so the arm then does nothing. It grants no perk: the wearer still needs a vanilla rank, and the vanilla
-conditions (aiming, range, target level) still apply. Spike: the test message comes off before release.}
+(Pacify Overhaul) ignores the global, so this then does nothing. It grants no perk: the wearer still needs a vanilla rank, and the vanilla
+conditions (aiming, range, target level) still apply.}
 
-float Property PacifyChanceAdd = 10.0 AutoReadOnly       ; the arm's bonus (played: the global moves the roll; 0 never worked, 50 did)
+float Property PacifyChanceAdd = 10.0 AutoReadOnly       ; the bonus (played: the global moves the roll; 0 never worked, 50 did)
 
 bool applied
 float saved

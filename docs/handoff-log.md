@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-24: Dark Whisperer's old form, replaced
+
+Built and played until the new layout: the frenzy pulse and the aura on the left arm, +10 to the chance to pacify on the right arm, Emergency Protocols whole (with +25 speed) and slowed time on the torso, the fear roar on the helmet. The owner signed it off on 2026-12-17. Both cooldowns compared clock times and could stick after a relaunch. Retired ids: `0x02000982`, `0x02000984`, `0x02000988`, `0x02000989`.
+
 ## 2026-12-24: Pack Pouncer's old form, replaced
 
 Built and played until the new layout: Kinetic Dynamo and a jetpack on the torso, Hydraulic Bracers on both arms with a hidden second mod (Rusty Knuckles right, Optimized Bracers left), Explosive Vent on both legs, Detect Life on the helmet. The jetpack flew, flamed and smoked from a worn enchantment (`locked_enchantment` with mod `0x18357C`). Retired ids: `0x0200093F`, `0x02000940`, `0x02000942`, `0x02000943`, `0x02000950`.

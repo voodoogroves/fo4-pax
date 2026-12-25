@@ -3,7 +3,8 @@
 
 Each armor is a copy of the vanilla X-01 piece; its default combination swaps the vanilla model mod for our own mod (vanilla OMOD data,
 our model path) and Lining A for Lining C; the mod keywords are stripped (no mod slots). Recipes (PAX tab) use up the matching X-01 piece.
-Names and descriptions come from docs/whisperer/text.md. Ids 0x02000959-0x0200098F. Standard library; game-derived output: keep it out of git."""
+Names and descriptions come from docs/whisperer/text.md. Ids 0x02000959-0x0200098F and
+0x02000A77-0x02000A7A (the worn enchantments of the 2026-12-24 layout, docs/whisperer/sheet.md). Standard library; game-derived output: keep it out of git."""
 import struct
 from pathlib import Path
 
@@ -90,18 +91,7 @@ def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
-    if own == HELMET:
-        body.append(u32("EITM", ROAR_ENCH))              # the helmet's fear roar on a kill (papyrus/PAX/WhispererRoar.psc)
-    elif own == RARM:
-        body.append(u32("EITM", REACH_ENCH))             # the right arm's reach script (papyrus/PAX/WhispererReach.psc)
-    elif own in SHARED_ENCH:
-        body.append(u32("EITM", SHARED_ENCH[own]))       # the torso and the legs: the shared quiet set (Sleek on the legs)
-    elif SCRIPT_AURA and own != LARM:
-        pass                                             # the left arm's script plays the aura (papyrus/PAX/WhispererPulse.psc)
-    elif own == LARM:
-        body.append(u32("EITM", PULSE_ENCH))             # the aura and the block pulse in one enchantment (an armor has one EITM)
-    elif own in WEARS:
-        body.append(u32("EITM", AURAS[WEARS[own]] + 2))
+    body.append(u32("EITM", WORN[own]))      # an armor has one worn enchantment: all its effects are in it
     cobj = record("COBJ", recipe, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in recipe_parts(armor)[0])),
         text("DESC", TEXT["general"]["recipe"]),
@@ -111,8 +101,7 @@ def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
 
 NEAR_BLACK = (10, 10, 12)
 AURAS = {"A": 0x0200096B, "B": 0x0200096E, "C": 0x02000971, "D": 0x02000974, "F": 0x02000978, "G": 0x0200097B, "H": 0x0200097E}      # first id of each (shader, effect, enchantment)
-WEARS = {piece[3]: ("G" if piece[3] == 0x0200095A else "H") for piece in PIECES}      # the vanilla green radiation shader on the torso (G: motes and cloud), a motes-only copy on the other pieces (H) (the smoke, fire and ability tests are kept below, unused: LIVE)
-LIVE = ("G", "H")
+LIVE = ("G", "H")      # G: the vanilla radiation shader in purple, motes and cloud (the one the torso's script plays); H: motes only. The smoke, fire and ability tests are kept below, unused
 
 
 DEATH_SHADER = 0x0200098E
@@ -192,12 +181,11 @@ def aura(letter):
 
 
 SPELL_A = 0x02000977
-SCRIPT_AURA = True      # False: the old constant aura on every piece (an enchantment effect; it ends after its 900 s)
-LARM, PULSE_EFFECT, PULSE_ENCH = 0x0200095D, 0x02000981, 0x02000982
-RARM, REACH_EFFECT, REACH_ENCH = 0x02000960, 0x02000983, 0x02000984
-HELMET = 0x02000963
-TORSO, LLEG, RLEG = 0x0200095A, 0x02000966, 0x02000969
-SHARED_ENCH = {TORSO: 0x02000989, LLEG: 0x0200098A, RLEG: 0x0200098B}      # the torso's and the legs' own enchantments (the other three pieces carry the shared effects in their script enchantments)
+PULSE_EFFECT, REACH_EFFECT = 0x02000981, 0x02000983
+TORSO, LARM, RARM, HELMET, LLEG, RLEG = 0x0200095A, 0x0200095D, 0x02000960, 0x02000963, 0x02000966, 0x02000969
+# The worn enchantment of each piece. The legs' did not change on 2026-12-24 and keep their ids. Retired with the old layout, never reuse: 0x02000982 (left arm),
+# 0x02000984 (right arm), 0x02000988 (helmet), 0x02000989 (torso). New ids, so an old piece in a save cannot run a new effect under an old number.
+WORN = {TORSO: 0x02000A77, LARM: 0x02000A78, RARM: 0x02000A79, HELMET: 0x02000A7A, LLEG: 0x0200098A, RLEG: 0x0200098B}
 # The shared quiet set (owner, 2026-12-17): every piece Shadowed and Muffled, both legs Sleek, all vanilla effects at the vanilla leather magnitudes (15, 10, 5; owner's call, they stack on every piece).
 # Probe in game, one piece at a time: player.getav 00183312 (Shadowed), player.getav 00183316 (Muffled); Sleek is a speed bonus: player.getav speedmult while sneaking.
 # Shadowed and Muffled are stats the engine reads (ArmorShadowHide, ArmorQuietMod). Copying vanilla's effects onto a worn enchantment read 0 in game (2026-12-17), while one vanilla
@@ -208,7 +196,7 @@ SHADOW_EFFECT, QUIET_EFFECT = 0x0200098C, 0x0200098D
 FORTIFY_UNARMED = 0x001D6CCB                                           # a plain peak value mod, the template
 SHADOWED, MUFFLED, SLEEK = (SHADOW_EFFECT, 5.0), (QUIET_EFFECT, 5.0), (0x00084278, 5.0)      # (effect, magnitude); Sleek: AbFortifyActorSpeedMult (+percent)
 SNEAKING = 286
-ROAR_EXPL, ROAR_FEAR, ROAR_EFFECT, ROAR_ENCH = 0x02000985, 0x02000986, 0x02000987, 0x02000988
+ROAR_EXPL, ROAR_FEAR, ROAR_EFFECT = 0x02000985, 0x02000986, 0x02000987
 ROAR_RADIUS = 600.0     # game units (the Frenzy grenade's is 200, the Yao Guai roar's spell area is 40, about 850 units if feet); tune in game
 ROAR_MAGNITUDE, ROAR_SECONDS = 25.0, 10      # as the Yao Guai roar (EFIT 25, duration 10)
 YAO_EFFECT, YAO_EXPL, FRENZY_EXPL, FRENZY_ENCH = 0x00106FBA, 0x001073CC, 0x00216214, 0x000E98E1
@@ -244,14 +232,14 @@ def shared(sleek=False):
     return out
 
 
-def shared_ench(piece_id, sleek):
-    """The torso's or a leg's own enchantment: only the shared quiet set."""
-    return record("ENCH", SHARED_ENCH[piece_id], b"".join([
-        text("EDID", "PAXWhispQuiet%X" % piece_id), sub("OBND", bytes(12)), text("FULL", "Whisperer's Hush"),
-        sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), shared(sleek)]))
+def worn(piece_id, edid, name, effects):
+    """A piece's worn enchantment: constant, no charge, holding these EFID/EFIT pairs."""
+    return record("ENCH", WORN[piece_id], b"".join([
+        text("EDID", edid), sub("OBND", bytes(12)), text("FULL", name), sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), effects]))
 
 
 EP_ENCH, SLOW_ENCH = 0x00084279, 0x001F2D3E      # vanilla: EnchPA_EmergencyProtocols (speed +25 and half damage under 20% health), and the legendary "time slows under 20% health"
+EP_CUT = 0x0008427B                              # PA_EmergencyProtocolsEffect: gives the perk that halves damage; the perk (0x0008427A) holds the 20% check itself
 
 
 def vanilla_effects(ench_id):
@@ -267,48 +255,42 @@ def vanilla_effects(ench_id):
     return groups
 
 
-def torso_ench():
-    """The torso's enchantment: the shared quiet set, then Emergency Protocols' two effects and the legendary slow time effect, as vanilla has them (passive, under 20% health)."""
-    extra = b"".join(u32("EFID", struct.unpack("<I", i)[0]) + sub("EFIT", t) + b"".join(sub("CTDA", c) for c in cs)
-                     for e in (EP_ENCH, SLOW_ENCH) for i, t, cs in vanilla_effects(e))
-    return record("ENCH", SHARED_ENCH[TORSO], b"".join([
-        text("EDID", "PAXWhispQuiet%X" % TORSO), sub("OBND", bytes(12)), text("FULL", "Whisperer's Last Breath"),
-        sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), shared(False), extra]))
+def getaway():
+    """The torso's way out (owner, 2026-12-24): half damage and slowed time under 20% health, as vanilla has them, without Emergency Protocols' +25 speed.
+    The slowed time also wants combat, lasts 15 seconds and has no cooldown: it starts again each time the health drops under the line."""
+    kept = [g for g in vanilla_effects(EP_ENCH) if struct.unpack("<I", g[0])[0] == EP_CUT] + vanilla_effects(SLOW_ENCH)
+    if len(kept) != 2:
+        raise SystemExit("FAIL: the getaway should be two vanilla effects, found %d" % len(kept))
+    return b"".join(sub("EFID", i) + sub("EFIT", t) + b"".join(sub("CTDA", c) for c in cs) for i, t, cs in kept)
 
 
-def pulse():
-    """The left arm's block pulse: a copy of the Medic Pump effect running PAX:WhispererPulse, and the arm's enchantment holding it beside the aura."""
-    medic = dict(vanilla("MGEF", MEDIC_EFFECT))
-    ench = dict(vanilla("ENCH", MEDIC_ENCH))
-    effect = record("MGEF", PULSE_EFFECT, b"".join([
-        text("EDID", "PAXWhispPulseEffect"), attached_script("PAX:WhispererPulse"), text("FULL", "Incite Pulse"),
-        sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
-    aura_ench = dict(vanilla("ENCH", 0x00245BDE))
-    worn = record("ENCH", PULSE_ENCH, b"".join([
-        text("EDID", "PAXWhispPulseEnch"), sub("OBND", bytes(12)), text("FULL", "Shadow Pulse"),
-        sub("ENIT", aura_ench["ENIT"]),
-        b"" if SCRIPT_AURA else u32("EFID", AURAS["H"] + 1) + sub("EFIT", struct.pack("<fII", 1.0, 0, 900)),
-        u32("EFID", PULSE_EFFECT), sub("EFIT", ench["EFIT"]), shared()]))
-    return effect, worn
+def script_effect(fid, edid, script, name):
+    """A copy of the Medic Pump effect that runs our script while the piece is worn: (the effect's record, its EFID/EFIT pair)."""
+    effect = record("MGEF", fid, b"".join([
+        text("EDID", edid), attached_script(script), text("FULL", name),
+        sub("DATA", dict(vanilla("MGEF", MEDIC_EFFECT))["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    return effect, u32("EFID", fid) + sub("EFIT", dict(vanilla("ENCH", MEDIC_ENCH))["EFIT"])
 
 
-def reach():
-    """The right arm's reach: the same kind of record pair as the pulse (a copy of the Medic Pump effect running PAX:WhispererReach, a constant enchantment holding it)."""
-    medic = dict(vanilla("MGEF", MEDIC_EFFECT))
-    ench = dict(vanilla("ENCH", MEDIC_ENCH))
-    effect = record("MGEF", REACH_EFFECT, b"".join([
-        text("EDID", "PAXWhispReachEffect"), attached_script("PAX:WhispererReach"), text("FULL", "Whisperer's Reach"),
-        sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
-    worn = record("ENCH", REACH_ENCH, b"".join([
-        text("EDID", "PAXWhispReachEnch"), sub("OBND", bytes(12)), text("FULL", "Whisperer's Reach"),
-        sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", REACH_EFFECT), sub("EFIT", ench["EFIT"]), shared()]))
-    return effect, worn
+def layout():
+    """(script effects, worn enchantments) of the six pieces (owner, 2026-12-24). The torso is the way out when cornered: the frenzy pulse on a block (its
+    script also plays the aura) and the getaway. The helmet works on minds: the fear roar on a kill and +10 to the chance to pacify. The arms are stealth
+    only; both legs are Sleek too."""
+    pulse, pulse_on = script_effect(PULSE_EFFECT, "PAXWhispPulseEffect", "PAX:WhispererPulse", "Incite Pulse")
+    reach, reach_on = script_effect(REACH_EFFECT, "PAXWhispReachEffect", "PAX:WhispererReach", "Whisperer's Reach")
+    fear, fear_on = script_effect(ROAR_EFFECT, "PAXWhispRoarEffect", "PAX:WhispererRoar", "Whisperer's Roar")
+    return [pulse, reach, fear], [
+        worn(TORSO, "PAXWhispTorsoEnch", "Whisperer's Last Breath", pulse_on + getaway() + shared()),
+        worn(HELMET, "PAXWhispHelmetEnch", "Whisperer's Roar", fear_on + reach_on + shared()),
+        worn(LARM, "PAXWhispLArmEnch", "Whisperer's Hush", shared()),
+        worn(RARM, "PAXWhispRArmEnch", "Whisperer's Hush", shared()),
+        worn(LLEG, "PAXWhispQuiet%X" % LLEG, "Whisperer's Hush", shared(True)),
+        worn(RLEG, "PAXWhispQuiet%X" % RLEG, "Whisperer's Hush", shared(True))]
 
 
 def roar():
-    """The helmet's fear roar. Records: our explosion (a copy of the base game's frenzy grenade explosion, with the Yao Guai roar's empty model
-    and shake, our radius, and our enchantment), the enchantment (the Yao Guai roar's Demoralize effect, vanilla's, as it is), and the helmet's
-    worn effect (a copy of the Medic Pump effect running PAX:WhispererRoar) in its own enchantment."""
+    """The helmet's fear roar: our explosion (a copy of the base game's frenzy grenade explosion, with the Yao Guai roar's empty model and shake,
+    our radius, and our enchantment) and that enchantment (the Yao Guai roar's Demoralize effect, vanilla's, as it is). layout() has the worn side."""
     yao = dict(vanilla("EXPL", YAO_EXPL))
     body = []
     for tag, data in vanilla("EXPL", FRENZY_EXPL):
@@ -328,15 +310,7 @@ def roar():
         text("EDID", "PAXWhispRoarFear"), sub("OBND", bytes(12)), text("FULL", "Whisperer's Roar"),
         sub("ENIT", dict(vanilla("ENCH", FRENZY_ENCH))["ENIT"]), u32("EFID", YAO_EFFECT),
         sub("EFIT", struct.pack("<fII", ROAR_MAGNITUDE, 0, ROAR_SECONDS))]))
-    medic = dict(vanilla("MGEF", MEDIC_EFFECT))
-    ench = dict(vanilla("ENCH", MEDIC_ENCH))
-    effect = record("MGEF", ROAR_EFFECT, b"".join([
-        text("EDID", "PAXWhispRoarEffect"), attached_script("PAX:WhispererRoar"), text("FULL", "Whisperer's Roar"),
-        sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
-    worn = record("ENCH", ROAR_ENCH, b"".join([
-        text("EDID", "PAXWhispRoarEnch"), sub("OBND", bytes(12)), text("FULL", "Whisperer's Roar"),
-        sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", ROAR_EFFECT), sub("EFIT", ench["EFIT"]), shared()]))
-    return expl, fear, effect, worn
+    return expl, fear
 
 
 def ability():
@@ -352,12 +326,10 @@ def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     made = [piece(*p) for p in PIECES]
     auras = [aura(letter) for letter in LIVE]
-    pulse_effect, pulse_ench = pulse()
-    reach_effect, reach_ench = reach()
-    roar_expl, roar_fear, roar_effect, roar_ench = roar()
+    script_effects, worn_enchantments = layout()
+    roar_expl, roar_fear = roar()
     return [("OMOD", [m[0] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("EFSH", [a[0] for a in auras] + [death_shader()]),
-            ("MGEF", [a[1] for a in auras] + [pulse_effect, reach_effect, roar_effect] + stat_effects()),
-            ("ENCH", [a[2] for a in auras] + [pulse_ench, reach_ench, roar_fear, roar_ench]
-             + [torso_ench(), shared_ench(LLEG, True), shared_ench(RLEG, True)]),
+            ("MGEF", [a[1] for a in auras] + script_effects + stat_effects()),
+            ("ENCH", [a[2] for a in auras] + [roar_fear] + worn_enchantments),
             ("EXPL", [roar_expl]), ("INNR", [naming(NAMING, "PAXWhispNaming", {"X-01": WORDS, "X-01 Mk. III": WORDS})])]
