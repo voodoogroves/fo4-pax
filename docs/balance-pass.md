@@ -159,20 +159,9 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 
 Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launch, which broke the old ones.
 
-## Clash with work in progress
-
-**PR #84** (`feature/aggro-legs`, open, not played) was made before this plan:
-
-| Suit | PR #84 | This plan |
-|---|---|---|
-| Berserker | Pneumatic left leg, our own stacking copy on the right | Kinetic Dynamo left; the stacking copy on the right **stays** |
-| Bulwark | Pneumatic left leg, Calibrated Shocks right | Kinetic Dynamo left, Medic Pump right |
-
-**Settled 2026-12-24: change its legs before merging.** Its stacking stagger perk stays; it is exactly what this plan needs.
-
 ## Settled by the owner, 2026-12-24
 
 1. Sapper: tool damage on the torso, Dense on the left arm. Extended the same day: the torso's ability is **Handy** (tool damage, longer throws).
 2. Scrappy: Optimized Bracers on the left leg, the bleed on the helmet.
-3. PR #84: its legs change before it merges.
+3. PR #84: its legs change before it merges. Done 2026-12-24: it now holds Berserker's whole new layout.
 4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down.

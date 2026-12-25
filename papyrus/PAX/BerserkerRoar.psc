@@ -2,15 +2,13 @@ Scriptname PAX:BerserkerRoar extends ActiveMagicEffect
 {The Berserker helmet's war cry: when the wearer kills something in melee in power armor, every hostile actor already in combat within Radius is
 told to attack the wearer (StartCombat with the preferred-target flag), as the Bulwark's block taunt (PAX:SentryTaunt), and a short melee damage
 boost (our spell PAXBerserkerHide, build/berserker.py) goes on the wearer. It gives no resistance.
-Tethered: it works only while the Berserker torso is worn (its marker keyword, PAXBerserkerTorsoWorn), checked at each kill. Without the torso
-nothing happens. No cooldown: every melee kill pulls (owner, 2026-12-23: taunts that pull enemies onto the wearer go without).
+No cooldown: every melee kill pulls (owner, 2026-12-23: taunts that pull enemies onto the wearer go without).
 Runs while the helmet is worn: the helmet's worn enchantment holds an effect that is a copy of the Medic Pump effect carrying this script.}
 
 float Property Radius = 980.0 AutoReadOnly     ; game units: 14 meters at about 70 units a meter
 
 Actor wearer
 Spell hide
-Keyword torsoMarker
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()
@@ -18,7 +16,6 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	EndIf
 	wearer = akTarget
 	hide = Game.GetFormFromFile(0x000009CD, "PAX.esp") as Spell                ; PAXBerserkerHide
-	torsoMarker = Game.GetFormFromFile(0x00000A63, "PAX.esp") as Keyword      ; PAXBerserkerTorsoWorn
 EndEvent
 
 Function Gather(int aiKeyword, Actor[] pulled)
@@ -53,9 +50,6 @@ EndFunction
 
 Event OnKill(Actor akVictim)
 	If !wearer || !wearer.IsInPowerArmor()
-		Return
-	EndIf
-	If !torsoMarker || !wearer.WornHasKeyword(torsoMarker)
 		Return
 	EndIf
 	int held = wearer.GetEquippedItemType(0)      ; 0 is bare fists, 1 to 6 melee weapons; guns, grenades and mines are 9 to 11

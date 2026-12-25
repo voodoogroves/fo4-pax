@@ -1,7 +1,7 @@
 # Berserker: build sheet
 
 **Job:** they come to you, and you hit back harder. Every melee kill pulls the rest onto you.
-**Frame:** T-60. **State:** new layout written, not built; the old one is built, tethered and mostly played. Locked. **Look:** Wasteland sentry war plates, spikes, horned crest, red lamp.
+**Frame:** T-60. **State:** new layout built, not played; locked. **Look:** Wasteland sentry war plates, spikes, horned crest, red lamp.
 
 | Piece | The one thing it does | From |
 |---|---|---|
@@ -9,7 +9,7 @@
 | Torso | **Welded Rebar:** hurts anyone who hits you in melee | The Raider torso's mod, our copy; built |
 | Left arm | Optimized Bracers | Its own slot; no change |
 | Right arm | Optimized Bracers | Its own slot; no change |
-| Left leg | Kinetic Dynamo | A torso mod, moved to its home slot |
+| Left leg | Kinetic Dynamo | A torso mod, moved to its home slot; the same record as Bulwark's left leg |
 | Right leg | Pneumatic, our own copy: one step less stagger, and it adds to the training | A regular-armor mod, in its home slot; the copy is built, not played |
 
 **Numbers:** Lining F, the same as Bulwark. The two differ by what they do, not by their armor.
@@ -25,13 +25,8 @@ No tether: every piece works without the Berserker torso. The helmet also has it
 - **Gone:** Dense on the torso, and the Pneumatic on the left leg.
 - **Shelved:** payback (hits build up, then burst and knock enemies back).
 
-## Gaps: the code does not match this yet
-
-1. Torso: take Dense out of the lining and its cost out of the recipe. Welded Rebar stays.
-2. Left leg: Kinetic Dynamo instead of Pneumatic, in the mod and the recipe. Bulwark's left leg does the same on the same frame (`CLONES` in `build/sentry.py`; works from a leg, played 2026-12-24).
-3. Right leg: the effect is right; take off its "torso is worn" condition.
-4. Helmet: take the torso check out of `BerserkerRoar.psc`.
-5. Take out what is left of the tether: the torso's marker and the left leg's worn enchantment. Their ids are retired, not reused (`build/MAP.md`).
+## Gaps
+None in the code: the new layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game, below.
 
 ## Play checklist
 
