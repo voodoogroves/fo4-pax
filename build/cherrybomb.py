@@ -64,7 +64,11 @@ SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,    
 COST = {"PAXCherryBombTorso": 0x1D0331}                   # the launchers cost what the Kinetic Dynamo they replaced did
 # The torso's launchers: a script effect on its worn enchantment. Ids 0x02000A82 and 0x02000A83 (the drink as spells) are retired.
 LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x02000A80, 0x02000A81
-MISSILE = 0x02000A84                                      # a copy of the sentry's launcher that fires the shell's small missile
+# The launchers' weapon (the sentry's launcher), its projectile (the small missile of the sentry's cluster shell, faster so that it carries) and the
+# 1 damage each enemy takes from the wearer, so that kills give XP.
+MISSILE, MISSILE_SHOT, CREDIT = 0x02000A84, 0x02000A85, 0x02000A86
+CHILD_SPEED, MISSILE_SPEED = 1000.0, 1400.0               # `speed` in CherryLauncher.psc has to match
+DOG_BITE, DAMAGE_CONTACT = 0x1D4AB8, 0x1A03FD             # PerkDogmeatBleedingDmg, a one-effect hostile spell, and its effect DamageHealthContact
 SENTRY_LAUNCHER, CLUSTER, CLUSTER_CHILD = 0x010213A5, 0x010213A7, 0x010213A8      # DLCNukaWorld.esm, our second master, so its ids read the same here
 PROJECTILE_AT = 29                                        # offset of the projectile in a weapon's FNAM
 WORN_ENIT = 0x00245BDE                                    # the vanilla worn enchantment whose settings ours copies
@@ -183,13 +187,28 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
 
 
 def launcher():
-    """The launchers' script effect, and the torso's worn enchantment that carries it, and the small missile's weapon."""
+    """The launchers' script effect, and the torso's worn enchantment that carries it, the small missile's weapon and projectile, and the credit spell."""
     effect = script_effect(LAUNCHER_EFFECT, "PAXCherryLauncherEffect", "PAX:CherryLauncher", "Nuka Cherry Launchers")
     ench = record("ENCH", LAUNCHER_ENCH, b"".join([
         text("EDID", "PAXCherryLauncherEnch"), sub("OBND", bytes(12)), text("FULL", "Nuka Cherry Launchers"),
         sub("ENIT", dict(vanilla("ENCH", WORN_ENIT))["ENIT"]), u32("EFID", LAUNCHER_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
+    nuka = str(GAME.parent / "DLCNukaWorld.esm")
+    shot = []
+    for tag, data in next(f for _, i, f in esp.records(nuka, {"PROJ"}) if i == CLUSTER_CHILD):
+        if tag == "EDID":
+            data = b"PAXCherryMissileShot\0"
+        elif tag == "DNAM":                     # flags and type, gravity, speed
+            if struct.unpack_from("<2f", data, 4) != (2.0, CHILD_SPEED):
+                raise SystemExit("FAIL: the small missile's gravity and speed are not where expected")
+            data = data[:8] + struct.pack("<f", MISSILE_SPEED) + data[12:]
+        shot.append(sub(tag, data))
+    bite = vanilla("SPEL", DOG_BITE)
+    if [struct.unpack("<I", d)[0] for t, d in bite if t == "EFID"] != [DAMAGE_CONTACT]:
+        raise SystemExit("FAIL: the damage spell is not as expected")
+    words = {"EDID": b"PAXCherryCredit\0", "FULL": b"Nuka Cherry Launchers\0", "DESC": b"\0", "EFIT": struct.pack("<fII", 1.0, 0, 0)}
+    tagged = record("SPEL", CREDIT, b"".join(sub(t, words.get(t, d)) for t, d in bite))
     weapon = []
-    for tag, data in next(f for _, i, f in esp.records(str(GAME.parent / "DLCNukaWorld.esm"), {"WEAP"}) if i == SENTRY_LAUNCHER):
+    for tag, data in next(f for _, i, f in esp.records(nuka, {"WEAP"}) if i == SENTRY_LAUNCHER):
         if tag == "EDID":
             data = b"PAXCherryMissile\0"
         elif tag == "DESC":                     # the master's texts are string table numbers
@@ -197,9 +216,9 @@ def launcher():
         elif tag == "FNAM":
             if struct.unpack_from("<I", data, PROJECTILE_AT)[0] != CLUSTER:
                 raise SystemExit("FAIL: the sentry launcher's projectile is not where expected")
-            data = data[:PROJECTILE_AT] + struct.pack("<I", CLUSTER_CHILD) + data[PROJECTILE_AT + 4:]
+            data = data[:PROJECTILE_AT] + struct.pack("<I", MISSILE_SHOT) + data[PROJECTILE_AT + 4:]
         weapon.append(sub(tag, data))
-    return effect, ench, record("WEAP", MISSILE, b"".join(weapon))
+    return effect, ench, record("WEAP", MISSILE, b"".join(weapon)), record("PROJ", MISSILE_SHOT, b"".join(shot)), tagged
 
 
 CLONED = set()
@@ -209,7 +228,7 @@ def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     CLONED.clear()
     made = [piece(*p) for p in PIECES]
-    effect, ench, missile = launcher()
-    return [("MGEF", [effect]), ("ENCH", [ench]), ("WEAP", [missile]),
+    effect, ench, missile, shot, tagged = launcher()
+    return [("MGEF", [effect]), ("ENCH", [ench]), ("WEAP", [missile]), ("PROJ", [shot]), ("SPEL", [tagged]),
             ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [o for m in made for o in m[0]]), ("ARMA", [m[4] for m in made if m[4]])]

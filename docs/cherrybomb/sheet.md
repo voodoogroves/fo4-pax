@@ -15,12 +15,12 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 
 **Numbers:** Lining C. Fast and strong, but clearly below a top T-51.
 
-**The launchers:** drinking a Nuka Cherry, warm or cold, with a weapon or fists up fires both tubes forward (owner, 2026-12-24, to try; it replaces the block). The drink does what it always does: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35), and its rads. Weapon away: only a drink. Another drink within half a second does not fire. It can hurt the wearer.
+**The launchers:** drinking a Nuka Cherry, warm or cold, with a weapon or fists up fires ten small cherry missiles, five from each tube (owner, 2026-12-24, to try; it replaces the block). They land in five pairs that walk away in a line, each gap a bit longer than the last, with some randomness: the first pair just far enough not to hurt the wearer (4 m), the last at 19 m, the cap (owner's idea; the distances are starting guesses). The drink does what it always does: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35), and its rads. Weapon away: only a drink. Another drink within a second does not fire. Kills give XP.
 
 **Recipe:** the torso still costs what Kinetic Dynamo and Lining C cost, plus 2 coolant caps.
 
 ## Gaps: the code does not match this yet
-1. Pick the way of firing after the test launch, and turn `Testing` off in `CherryLauncher.psc`.
+1. Play the walking line and the XP fix, tune, and turn `Testing` off in `CherryLauncher.psc`.
 
 ## Play checklist
 - [ ] The launcher questions in [`handoff.md`](handoff.md)
