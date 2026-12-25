@@ -33,16 +33,28 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 ## Armor and mods
 
 - **Lining F on every piece, and extra armor health** (owner, 2026-12-25). F adds 100 DR and 100 ER per piece. How much health is open; Bulwark has +50%.
-- **Core mods** (assistant, not agreed; placement comes later): Almost Unbreakable (`PA_Legendary_Any_Unbreakable`, 4x durability), Dense (explosions x0.5), Pneumatic (stagger one step down), Kinetic Dynamo (being hit gives AP). Maybe Titan's (15% less damage standing still).
+- **Nothing on this suit increases offense** (owner, 2026-12-25): that is part of its balance. Kinetic Dynamo is dropped for it. Reactive Plates are out too (assistant): they reflect 50% of melee damage and do not reduce what the wearer takes.
+- **Layout under discussion** (assistant's proposal, not agreed):
+
+| Piece | Mod | Note |
+|---|---|---|
+| Torso | Smoke Screen, with the Stimpak | owner's idea, below |
+| Helmet | Targeting HUD | stock T-51 mod; the idea is to see enemies through the smoke, to check |
+| Left arm | Dense | explosions x0.5; a regular torso mod, untested on an arm |
+| Right arm | Asbestos Lining | no burning, less energy damage; a regular torso mod, untested here |
+| Left leg | **open** | Titan's was proposed; the owner is unsure because it is a legendary mod, and is thinking about others |
+| Right leg | Pneumatic | stagger one step down; Berserker's copy is built, not played |
+
+- **More armor health:** Almost Unbreakable (4x durability) was proposed for every piece, but it is a legendary mod as well. The other way is a plain health bonus, as on Bulwark.
 
 ## Abilities: ideas, nothing built
 
-- **Smoke Screen** (working name; owner, 2026-12-25). Below X health the shoulder launchers fire, the shells burst into smoke and chaff, and damage is cut by X% for Y seconds: the smoke is the reason for the cut. It moves with the wearer (owner, for simplicity). It can also use a Stimpak (owner: "if we care"). It must not be Dark Whisperer's slow time.
-  - Starting numbers (assistant): below 30% health, 60% less damage, 10 seconds, 60 second cooldown. It cannot save the wearer from one hit that goes from above 30% to dead.
+- **Smoke Screen** (working name; owner, 2026-12-25). Below about 30 to 35% health (owner) it uses a Stimpak, the shoulder launchers fire, the shells burst into smoke and chaff, and damage is cut by X% for Y seconds: the smoke is the reason for the cut. It moves with the wearer (owner, for simplicity). It must not be Dark Whisperer's slow time.
+  - Starting numbers (assistant): below 35% health, 60% less damage, 10 seconds, 60 second cooldown. It cannot save the wearer from one hit that goes from above 35% to dead.
   - Pieces to build from *(read, not tried for this)*: `papyrus/PAX/CherryLauncher.psc` checks health twice a second and fires shells from the launchers; Berserker's timed perk; the stock pump's script (`PA_MedicPumpScript`: reacts to a hit, then uses a Stimpak); stock Emergency Protocols (perk `0008427A`: damage x0.5 below 20% health); smoke from the artillery smoke grenade (`ArtillerySmokeFlareExplosion` `000A133A`).
   - To check: a cloud that looks right without blinding the player or hurting the frame rate. Do not time the cooldown with `Utility.GetCurrentRealTime()`: it restarts at 0 each launch (`../sentry/handoff.md`).
   - Maybe later (assistant): enemies lose their aim or lose track of the wearer; a small stagger up close.
-- **The back tubes** have no job yet. Cherry Bomb uses the same launchers for its Nuka Cherry volley, so they should do something different here (assistant).
+- **The back tubes** have no job yet. Cherry Bomb uses the same launchers for its Nuka Cherry volley, so they should do something different here (assistant). The owner is thinking about it; a mortar would break the no-offense rule.
 - **The usual lineup rules, for reference:** special effects on the torso and helmet, ordinary mods on limbs (`../decisions.md`, 2026-12-24); a moved Medic Pump on the right leg (`../balance-pass.md`). This suit may break them. The shoulder launchers are part of the arm models.
 
 ## To solve
