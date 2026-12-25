@@ -12,7 +12,7 @@ behind them and hit them (played 2026-12-24). The blasts' damage is dealt by Che
 Testing: messages for a drink by the torso and for a drink that did not fire.}
 
 ; Settings (script constants: changing them needs only a recompile). 70 units are about a meter.
-bool Property Testing = true AutoReadOnly      ; false for the release build
+bool Property Testing = false AutoReadOnly     ; false for the release build
 int Property Shots = 10 AutoReadOnly           ; every other one from each tube
 float Property Gap = 2.0 AutoReadOnly          ; seconds from a launch to the next drink that counts: the points have to be free again
 float Property Fuse = 1.0 AutoReadOnly         ; seconds to start sprinting after the drink
@@ -182,6 +182,7 @@ Function Burn()
 EndFunction
 
 Function Launch()
+	Debug.Notification("Cherry Bomb!")         ; stays in the release build (owner)
 	StartTimer(Gap, GapTimer)
 	If blast
 		blast.Play(wearer)
@@ -273,7 +274,7 @@ Event OnTimer(int aiTimerID)
 		If active
 			Pump()
 		EndIf
-	ElseIf aiTimerID == CountTimer && active
+	ElseIf aiTimerID == CountTimer && active && Testing
 		CountCherries()
 	EndIf
 EndEvent

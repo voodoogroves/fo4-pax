@@ -1,16 +1,15 @@
 # Cherry Bomb: handoff
 
 Phase: Prototype
-Updated: 2026-12-25. Branch `feature/cherry-launcher`, not merged.
+Updated: 2026-12-25. The launcher is in `main`.
 
-- **State:** the set is built, played and locked. The torso's launchers fire and are being tuned; Kinetic Dynamo is out.
+- **State:** the set is built, played and locked. The torso's launchers are played and approved; Kinetic Dynamo is out.
 - **Files:** `build/cherrybomb.py`, `papyrus/PAX/CherryLauncher.psc`, `CherryFlareHit.psc`, `models/writecherrybomb.py`, `writeflare.py`, `writebowl.py`, `makecherry.py`
 - **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
-1. **Test launch** (small rounds in game are allowed for the launcher). Questions, below.
-2. Tune the flares in `CherryLauncher.psc` (`Flare`), then set `Testing` to false in both scripts.
-3. The rest of the play checklist waits for [`../play-session.md`](../play-session.md). Then the prototype is done.
+1. The play checklist waits for [`../play-session.md`](../play-session.md). Then the prototype is done.
+2. Test messages are off (`Testing` in both scripts). "Cherry launchers primed. Move!" on a drink and "Cherry Bomb!" at the launch stay (owner; the second is built, not played).
 
 ## What the test launch answers
 **The trigger (owner, 2026-12-24, to try):** drinking a Nuka Cherry. Fires from a favorites slot and from the Pip-Boy (played). Since 2026-12-25 the weapon does not matter (built, not played).
@@ -18,7 +17,7 @@ Updated: 2026-12-25. Branch `feature/cherry-launcher`, not merged.
 The shot: a trail behind a runner; otherwise two shells straight up.
 - **The shell: approved** (played 2026-12-25, "they look good and they sound good"): bursts just over the tubes into eight small bombs each, thrown wide. Knobs: `SHELL_SPEED`, `SHELL_FUSE`, `FIZZ_*` in `build/cherrybomb.py`.
 - **White glow and light** on every small bomb and the shell (`models/writeflare.py`, `FLARE_LIGHT`). White enough?
-- **The fuse:** 1 second after the drink (`Fuse`; was 2.5, the owner found that too long, 2026-12-25). Built, not installed or played. Right message?
+- **The fuse:** 1 second after the drink (`Fuse`; was 2.5, the owner found that too long, 2026-12-25). Played, no complaint.
 - Knobs: `Flare` in the script, `FLARE_SPEED` in `build/cherrybomb.py`.
 - **XP works** (played 2026-12-25): the player deals the damage (`CherryFlareHit.psc`).
 - **Auto-drink works** (played 2026-12-25): below 35% health or 10% AP, in combat or not, every 15 seconds at most (`Pump`). Burning Cherries fast is wanted (owner).

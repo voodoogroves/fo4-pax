@@ -3,7 +3,7 @@ Scriptname PAX:CherryFlareHit extends ActiveMagicEffect
 through). The player deals the damage here, not the blast, so that a kill counts as theirs: blasts from the script's points earned no XP (played 2026-12-25).
 The effect has no duration, so nothing here may lean on the effect itself after the start.}
 
-bool Property Testing = true AutoReadOnly      ; false for the release build
+bool Property Testing = false AutoReadOnly     ; false for the release build
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	Actor player = Game.GetPlayer()
