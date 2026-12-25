@@ -30,11 +30,19 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 
 **Tried and dropped:** no belly (waist too slim); the whole belly squeezed narrower (looks like three bulges); the tank's side pods on the thighs (hidden by the arms); tank treads on the shoulders (owner); the whole tank pod on each shoulder (thin from the front).
 
-## Abilities: ideas only
+## Armor and mods
 
-- **Shoulder launchers go off at low health** (owner, 2026-12-25), like Medic Pump or an emergency escape, and maybe not on a block. What they fire is open: smoke or grenades (assistant).
+- **Lining F on every piece, and extra armor health** (owner, 2026-12-25). F adds 100 DR and 100 ER per piece. How much health is open; Bulwark has +50%.
+- **Core mods** (assistant, not agreed; placement comes later): Almost Unbreakable (`PA_Legendary_Any_Unbreakable`, 4x durability), Dense (explosions x0.5), Pneumatic (stagger one step down), Kinetic Dynamo (being hit gives AP). Maybe Titan's (15% less damage standing still).
+
+## Abilities: ideas, nothing built
+
+- **Smoke Screen** (working name; owner, 2026-12-25). Below X health the shoulder launchers fire, the shells burst into smoke and chaff, and damage is cut by X% for Y seconds: the smoke is the reason for the cut. It moves with the wearer (owner, for simplicity). It can also use a Stimpak (owner: "if we care"). It must not be Dark Whisperer's slow time.
+  - Starting numbers (assistant): below 30% health, 60% less damage, 10 seconds, 60 second cooldown. It cannot save the wearer from one hit that goes from above 30% to dead.
+  - Pieces to build from *(read, not tried for this)*: `papyrus/PAX/CherryLauncher.psc` checks health twice a second and fires shells from the launchers; Berserker's timed perk; the stock pump's script (`PA_MedicPumpScript`: reacts to a hit, then uses a Stimpak); stock Emergency Protocols (perk `0008427A`: damage x0.5 below 20% health); smoke from the artillery smoke grenade (`ArtillerySmokeFlareExplosion` `000A133A`).
+  - To check: a cloud that looks right without blinding the player or hurting the frame rate. Do not time the cooldown with `Utility.GetCurrentRealTime()`: it restarts at 0 each launch (`../sentry/handoff.md`).
+  - Maybe later (assistant): enemies lose their aim or lose track of the wearer; a small stagger up close.
 - **The back tubes** have no job yet. Cherry Bomb uses the same launchers for its Nuka Cherry volley, so they should do something different here (assistant).
-- **Last stand** (assistant, not agreed): below about 30% health all six shoulder tubes fire at once, smoke bursts around the wearer, enemies up close are staggered, and the wearer takes much less damage for a few seconds; then a cooldown.
 - **The usual lineup rules, for reference:** special effects on the torso and helmet, ordinary mods on limbs (`../decisions.md`, 2026-12-24); a moved Medic Pump on the right leg (`../balance-pass.md`). This suit may break them. The shoulder launchers are part of the arm models.
 
 ## To solve
