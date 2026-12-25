@@ -31,6 +31,8 @@ The shot: ten small cherry bombs straight up, in pairs: a trail behind a runner,
 
 **Fourth launch (2026-12-24):** running, the flares land behind as wanted. Stopping dead cost about 28 health in one hit, with only the torso worn; the owner is fine with small hits. Standing, a line of blasts ahead felt odd, because the wearer may have turned by the time the fuse ran out: replaced by the ring.
 
+**Where it stands (2026-12-24, end of session):** the owner loves the flares behind a runner, but **you cannot see them, even in third person**, and that takes the shine off. They are sleeping on it: do not build further until they come back. The ring, and XP for kills, have not been reported on. Also asked: a Medic Pump that drinks a Nuka Cherry instead of using a Stimpak, and whether that would set off the launchers.
+
 ## Know first
 - **Clean save, newly crafted torso.** An old one keeps Kinetic Dynamo.
 - Backup of the plugin: `work/backups/PAX-before-cherry-launcher.esp`.
