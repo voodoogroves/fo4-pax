@@ -62,7 +62,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 | Test | MO2 mod | What |
 |---|---|---|
 | `discovery` | PAX Discovery Test (mod deleted 2026-12-13) | Hidden recipes, a tape unlocks one on pickup (passed) |
-| `bash` | PAX itself (`bash.sh --remove` takes it out) | Which signals a bash gives a script (not played) |
+| `bash` | PAX itself (`bash.sh --remove` takes it out) | Which signals a bash gives a script (played 2026-12-24: `HitFrame` with a gun out) |
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
 | `training` | PAX Training Test | The training menu tape (result not recorded) |
@@ -72,4 +72,4 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 
 ## Papyrus (`papyrus/PAX/`)
 
-Live: `TorsoVolley` (the Scrappy torso's volley on block), `SuperPiece` (counts worn Super T45 pieces), `SuperHelmet` (hands out the disguise at six), `SuperDisguise` (the faction disguise), `SentryTaunt` (Bulwark's block taunt), `SentryGuardian` (Bulwark's heal for friends on a block), `BerserkerRoar` (the melee-kill war cry), `PouncerSputter` (Pack Pouncer's coughing jetpack at a jump, looks only), `WhispererPulse`, `WhispererReach`, `WhispererRoar`. Test only: `BashTest`, `LampTest`, `LightTest` and their helpers (Pharos), `DiscoveryTape`, `DiscoveryTest`, `SuperMeter`, `SuperTest`, `TrainingTest`, and the terminal fragments in `papyrus/Fragments/`. Compile with `build/compile.sh PAX:Name`.
+Live: `Defend` (the shared "blocked, or bashed with a gun" trigger that `TorsoVolley` and `WhispererPulse` extend), `TorsoVolley` (the Scrappy torso's volley on block), `SuperPiece` (counts worn Super T45 pieces), `SuperHelmet` (hands out the disguise at six), `SuperDisguise` (the faction disguise), `SentryTaunt` (Bulwark's block taunt), `SentryGuardian` (Bulwark's heal for friends on a block), `BerserkerRoar` (the melee-kill war cry), `PouncerSputter` (Pack Pouncer's coughing jetpack at a jump, looks only), `WhispererPulse`, `WhispererReach`, `WhispererRoar`. Test only: `BashTest`, `LampTest`, `LightTest` and their helpers (Pharos), `DiscoveryTape`, `DiscoveryTest`, `SuperMeter`, `SuperTest`, `TrainingTest`, and the terminal fragments in `papyrus/Fragments/`. Compile with `build/compile.sh PAX:Name`.

@@ -12,8 +12,8 @@ recipe: Uses up the matching X-01 piece.
 
 ## torso
 name: Dark Whisperer Torso
-description: Shadowed and Muffled. Blocking sends a frenzy pulse through the enemies nearby. Under a fifth of your health, you take half damage and time slows.
-abilities: Shadowed and Muffled. Blocking sends out a frenzy pulse, every 30 seconds at most. Under 20% health: half damage, slowed time.
+description: Shadowed and Muffled. Block, or bash with a gun, to send a frenzy pulse through the enemies nearby. Under a fifth of your health, you take half damage and time slows.
+abilities: Shadowed and Muffled. A block or a gun bash sends out a frenzy pulse, every 30 seconds at most. Under 20% health: half damage, slowed time.
 
 ## left arm
 name: Dark Whisperer Left Arm

@@ -1,12 +1,12 @@
 # Scrappy Raider: build sheet
 
-**Job:** the first suit, a puncher. Weak protection, a lot of health, and a shotgun blast when you block.
+**Job:** the first suit, a puncher. Weak protection, a lot of health, and a shotgun blast when you block or bash.
 **Frame:** Raider. **State:** new layout built, not played; locked, paint too. **Look:** road signs, toys and kitchen junk welded on.
 
 | Piece | The one thing it does | From |
 |---|---|---|
 | Helmet | Rusty Knuckles: punches bleed. The headlamp stays | Moved from the right arm to its home slot |
-| Torso | **The brawler's core:** shotguns fire on a block, one shell each time, and power attacks cost less (Optimized Bracers) | Optimized Bracers moved from the helmet |
+| Torso | **The brawler's core:** shotguns fire on a block or a gun bash, one shell each time, and power attacks cost less (Optimized Bracers) | Optimized Bracers moved from the helmet |
 | Left arm (Brick) | Hydraulic Bracers | Its own slot; no change |
 | Right arm (Bladed) | Hydraulic Bracers | Its own slot; no change |
 | Legs | Calibrated Shocks: carry more | Its own slot; no change |
@@ -16,6 +16,7 @@
 No tether: every piece works without the Scrappy torso.
 
 ## Details
+- **Block or bash (owner, 2026-12-24):** a gun cannot block, so a bash with a gun sets it off too, hit or miss. Shared script: `papyrus/PAX/Defend.psc`.
 - **Optimized Bracers join the shotguns** (owner, 2026-12-24): the guns are fun but not strong enough to fill a torso alone. It is off the mod's home slot (left leg) on purpose.
 - **Gone (owner, 2026-12-24):** the left arm's punches that ignore 10% armor (now the Crushing Blows training).
 - **The bleed is on the helmet**, as on Pack Pouncer, so nobody can wear two.
@@ -30,6 +31,7 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 - [ ] Punches bleed with the helmet on and not without
 - [ ] Power attacks cost less with the torso on and not without
 - [ ] Hydraulic Bracers felt on both arms; carry weight goes up with each leg
+- [ ] A gun bash fires the shotguns once, one shell, hit or miss; shooting and aiming do not
 - [ ] A block fires the shotguns, one shell each; the headlamp works
 - [ ] Recipes craft; names and text read well
 - [ ] "Done means" list in the production spec

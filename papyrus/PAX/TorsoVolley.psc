@@ -1,5 +1,5 @@
-Scriptname PAX:TorsoVolley extends ActiveMagicEffect
-{The Scrappy torso's guns: when the wearer blocks, one shell is used and a fan of pellets goes off.
+Scriptname PAX:TorsoVolley extends PAX:Defend
+{The Scrappy torso's guns: when the wearer blocks, or bashes with a gun (PAX:Defend), one shell is used and a fan of pellets goes off.
 Runs while the torso is worn: PAX.esp puts it on an effect of the torso's enchantment.
 
 A script's shot does not spread, so each pellet is fired from its own invisible point, turned at
@@ -10,9 +10,6 @@ the wearer, straight ahead.}
 ; Settings (script constants: changing them needs only a recompile).
 int Property Pellets = 8 AutoReadOnly          ; in the fan, besides the wearer's own
 float Property Arc = 30.0 AutoReadOnly         ; width of the fan in degrees
-float Property Look = 0.1 AutoReadOnly         ; seconds between looks for a block
-
-int Property LookTimer = 1 AutoReadOnly
 
 Actor wearer
 Weapon gun
@@ -20,7 +17,6 @@ Ammo shell
 Sound blast
 ObjectReference[] points
 bool active
-bool wasBlocking              ; one volley for each new block, with no other delay
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()            ; others in this torso get nothing
@@ -47,7 +43,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		i += 1
 	EndWhile
 	If active
-		StartTimer(Look, LookTimer)
+		Watch(wearer)
 	Else
 		RemovePoints()                         ; taken off while the points were being made
 	EndIf
@@ -55,24 +51,12 @@ EndEvent
 
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	active = false
-	CancelTimer(LookTimer)
+	Unwatch()
 	RemovePoints()
 EndEvent
 
-Event OnTimer(int aiTimerID)
-	If aiTimerID == LookTimer && active
-		bool blocking = wearer.GetAnimationVariableBool("IsBlocking")
-		If blocking && !wasBlocking && wearer.IsInPowerArmor()
-			Volley()
-		EndIf
-		wasBlocking = blocking
-		If active
-			StartTimer(Look, LookTimer)
-		EndIf
-	EndIf
-EndEvent
-
-Function Volley()
+; One volley for each new block or bash, with no other delay.
+Function Defended()
 	If wearer.GetItemCount(shell) < 1
 		Debug.Notification("PAX torso guns: no shells")
 		Return
