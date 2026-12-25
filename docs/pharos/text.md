@@ -14,29 +14,29 @@ recipe:
 ## torso
 name: Pharos torso
 description:
-abilities: Idea: people near you slowly heal, stand their ground and take a little less damage. Blocking fires a volley that staggers and barely hurts.
+abilities: Idea: a block or a gun bash fires two flashbangs that stagger enemies in front of you and do no real damage. Medic Pump.
 
 ## left arm
 name: Pharos left arm
 description:
-abilities: Undecided.
+abilities: Idea: Recon Sensors, sighted aiming marks enemies with a compass pip.
 
 ## right arm
 name: Pharos right arm
 description:
-abilities: Idea: calms weak enemies outside combat (needs the torso).
+abilities: Idea: Sensor Array, more Perception.
 
 ## left leg
 name: Pharos left leg
 description:
-abilities: Undecided.
+abilities: Idea: Calibrated Shocks, carry more.
 
 ## right leg
 name: Pharos right leg
 description:
-abilities: Undecided.
+abilities: Idea: Calibrated Shocks, carry more.
 
 ## helmet
 name: Pharos helmet
 description:
-abilities: The beacon, always lit while worn. Idea: marks enemies (needs the torso).
+abilities: Idea: the beacon, always lit while worn. Friendly people nearby get more damage and energy resistance.

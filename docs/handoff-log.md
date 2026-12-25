@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-25: Pharos goes back to Concept
+
+The owner said it is still a concept, and its effects were agreed again ([`pharos/sheet.md`](pharos/sheet.md)). Its handoff said Prototype, with these next steps: ask what the beacon test showed; color (bronze and verdigris), then the flicker; the real helmet and torso as their own pieces. Dropped from the sheet: slow healing, courage and a little protection from the torso, a volley on block, a helmet that marks enemies, a right arm that calms weak enemies, and the tether. Dropped from the balance pass: plain arms and left leg, Medic Pump on the right leg.
+
 ## 2026-12-24: Scrappy Raider's old form, replaced
 
 Built and played until the new layout: Rusty Knuckles as a second mod on the right arm, a hidden perk on the left arm (punches ignore 10% armor, `brick_effects` in `build_plugin.py`), Optimized Bracers on the helmet. Retired ids: `0x020008C1`, `0x02000894` to `0x02000896`, `0x02000951` to `0x02000954`.

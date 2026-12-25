@@ -1,23 +1,30 @@
 # Pharos: build sheet
 
-> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
+**Job:** a walking lighthouse: stay in the light and you are safe, come at it and you are blinded.
+**Frame:** T-51. **State:** concept; the beacon was tried as a test, no real armor pieces yet.
+**Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, the sentry launcher tubes on the back, diver tank low on the back, red and green lamps.
 
-**Job:** a walking lighthouse: see far, protect the people near you, stagger what comes at them.
-**Frame:** T-51. **State:** the beacon works as a test; no real armor pieces yet.
-**Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, diver tank low on the back, red and green shoulder lamps.
+Agreed with the owner, 2026-12-25. Nothing here is built.
 
-Effects are a plan, not yet built:
-
-| Piece | Effect | Tether |
+| Piece | The one thing it does | From |
 |---|---|---|
-| Torso | Aura for anyone friendly: slow healing, courage, a little protection | Root |
-| | On block, a volley that staggers and barely hurts | Root |
-| Helmet | The beacon, always lit while worn; marks enemies | **Tethered** |
-| Right arm | Calms weak enemies outside combat | **Tethered** |
-| Left arm, legs | Undecided | **Tethered** |
+| Helmet | **Beacon:** friendly people nearby get more damage and energy resistance | Ours |
+| Torso | **Flash:** a block or a gun bash fires two flashbangs that stagger enemies. Medic Pump beside it | Ours; Medic Pump is in its own slot |
+| Left arm | Recon Sensors: sighted aiming marks enemies with a compass pip | Moved from the helmet |
+| Right arm | Sensor Array: more Perception | Moved from the helmet |
+| Legs | Calibrated Shocks: carry more | Its own slot; no change |
 
-**The cost:** a lighthouse cannot hide. No stealth, and enemies notice you sooner.
-**Numbers:** none set.
+**Numbers:** none set. Starting guesses (proposed): beacon +50 / +50 within 14 m; flash at most every 10 seconds.
+
+## Details
+- **Two flashbangs, not ten bombs** (owner): one from each tube, a bigger area than Cherry Bomb's, no damage or next to none. The stagger does the work, and it protects the wearer too.
+- **Where they burst** (owner: close, 30 to 45 degrees off straight ahead, one left and one right). Proposed: 30 degrees, about 5 m out, so the two overlap on whoever is in front.
+- **Enemies only, the Cherry Bomb way** (owner): the blast's enchantment lets only those hostile to the player through (`build/cherrybomb.py`). Settlers were unbothered by those bombs (played 2026-12-25). Here the effect is a stagger instead of 20 damage.
+- **Block or bash** (owner, 2026-12-24): `papyrus/PAX/Defend.psc`.
+- **The beacon is for allies only.** The wearer gets the stagger and the arms.
+- **Sensors on the arms** (owner): the other arm mods are all heavy combat. Vanilla T-51 mods to copy: Recon `0x00183586` (enchantment `0x00185922`), Sensor Array `0x001CFEAE` (enchantment `0x0023841E`).
+- **Scopes on the forearms** (owner, 2026-12-25), on the outside, pointing from the elbow to the hand. Left: a small recon scope, so it carries Recon Sensors. Right: the pipe gun's glow reflex sight and the Manwell rifle's long scope, shrunk to 0.6 and 1.5 times as thick. They replace the cannon frame. Mockup only: `models/mockup_pharossights.py`. The Manwell is Creation Club (`ccsbjfo4002_manwellrifle`, in MO2's `overwrite`); list it in `compatibility.md` when it is built in.
+- **Gone:** the right forearm's cannon frame, healing people nearby, courage, calm, enemies marked by the beacon, the ten-grenade volley, the tether.
 
 ## Gaps
 1. The real helmet and torso as their own pieces; the test overrides vanilla records, which PAX never does.
@@ -27,7 +34,11 @@ Effects are a plan, not yet built:
 
 ## Open
 - The wide light needs the vanilla headlamp lights overridden in the test. A way that overrides nothing is needed.
-- Whether the volley can tell settlers from enemies.
-- Whether the calm belongs in the first version.
+- Does Recon Sensors work from an arm? Its enchantment has no strength of its own, so something else may do the marking.
+- Does a blast with no damage still stagger through the enchantment, and leave settlers alone?
+- Can the beacon flare as the flashbangs go off? (proposed)
+- The older cost, no stealth because a lighthouse cannot hide: keep it?
+- The lining.
+- The look: the U-handles, tank and lamps (all mockups) mostly stay, unless something cooler and on theme turns up (owner, 2026-12-25). Swaps to look at (proposed): rope and diver's boots for the U-handles, gauges on the left arm, a ship's bell.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md), first ideas only.

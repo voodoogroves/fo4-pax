@@ -1,18 +1,19 @@
 # Pharos: handoff
 
-Phase: Prototype
-Updated: 2026-12-23. Everything is in `main` (PR #60 merged). Worktree: `work/wt-pharos`, branch `feature/pharos-seed`.
+Phase: Concept
+Updated: 2026-12-25. The beacon test is in `main` (PR #60). Worktree: `work/wt-pharos`, branch `feature/pharos-seed`.
 
 - **Built as a test, played 2026-12-23:** the beacon: a wide amber light, and a pole with a lantern housing and flame behind the head. No crash. MO2 mod **"PAX Wide Lamp Test"**; tick only that one. Built by `build/test/widelamp.sh`.
-- **Mockups only:** right forearm frame, leg U-handles, diver tank, lamps (`models/mockup_pharos.py`).
+- **Mockups only:** scopes on both forearms (`models/mockup_pharossights.py`); leg U-handles, diver tank, lamps (`models/mockup_pharos.py`). The right forearm's cannon frame is dropped.
 - **No real armor pieces, records or effects.**
 
 ## Next
-The effects are in [`../balance-pass.md`](../balance-pass.md), "Pharos"; the sheet still has older ones.
+The owner put Pharos back in Concept on 2026-12-25. **Sketch and compare; no build.** The effects are agreed: [`sheet.md`](sheet.md).
 
-1. Ask what the last test showed: does the light stay in the housing as the head turns, what shows with the lamp off, and how is first person?
-2. Color: bronze and verdigris. Then the flicker.
-3. The real helmet and torso as their own pieces.
+1. Settle the sheet's "Open" list with the owner: the look, the stealth cost, the lining.
+2. When the owner moves it to Prototype, try the riskiest first: the wide light without overriding vanilla, Recon Sensors on an arm, the stagger with no damage.
+
+Never answered from the 2026-12-23 beacon test: does the light stay in the housing as the head turns, what shows with the lamp off, and how is first person?
 
 ## Know before touching the model
 - Unskinned shapes in the headlamp model crash the game.
