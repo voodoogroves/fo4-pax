@@ -1,5 +1,5 @@
 Scriptname PAX:SuperDisguise extends ActiveMagicEffect
-{Test of the Super T45 disguise. While the ability is on the player, they join the super mutant
+{The Super T-45 disguise. While the ability is on the player, they join the super mutant
 faction when out of combat. The first hit that they or a companion land on a super mutant or mutant
 hound ends it, until they have been out of combat for a while.}
 
@@ -7,6 +7,7 @@ hound ends it, until they have been out of combat for a while.}
 int Property Quiet = 20 AutoReadOnly           ; seconds out of combat before cover returns (test value)
 float Property Reach = 6000.0 AutoReadOnly     ; how far to watch for mutants, in game units
 int Property LookTimer = 1 AutoReadOnly
+bool Property TestMessages = true AutoReadOnly ; the "PAX disguise" messages; false for the release build
 
 Actor wearer
 Faction mutants
@@ -34,7 +35,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	active = true
-	Debug.Notification("PAX disguise: on")
+	Tell("PAX disguise: on")
 	StartTimer(1.0, LookTimer)
 EndEvent
 
@@ -44,7 +45,7 @@ Event OnEffectFinish(Actor akTarget, Actor akCaster)
 		CancelTimer(LookTimer)
 		UnregisterForAllHitEvents()
 		wearer.RemoveFromFaction(mutants)
-		Debug.Notification("PAX disguise: off")
+		Tell("PAX disguise: off")
 	EndIf
 EndEvent
 
@@ -65,7 +66,7 @@ Event OnTimer(int aiTimerID)
 	If !blown && !covered && !wearer.IsInCombat()
 		wearer.AddToFaction(mutants)
 		covered = true
-		Debug.Notification("PAX disguise: you pass for one of them")
+		Tell("PAX disguise: you pass for one of them")
 	EndIf
 	If covered
 		Watch(wearer.FindAllReferencesWithKeyword(mutantKind, Reach), false)
@@ -76,6 +77,12 @@ Event OnTimer(int aiTimerID)
 		StartTimer(1.0, LookTimer)
 	EndIf
 EndEvent
+
+Function Tell(string words)
+	If TestMessages
+		Debug.Notification(words)
+	EndIf
+EndFunction
 
 Function Watch(ObjectReference[] near, bool houndsOnly)
 	int i = 0
@@ -99,7 +106,7 @@ Event OnHit(ObjectReference akTarget, ObjectReference akAggressor, Form akSource
 		calm = 0
 		UnregisterForAllHitEvents()
 		wearer.RemoveFromFaction(mutants)
-		Debug.Notification("PAX disguise: your cover is blown")
+		Tell("PAX disguise: your cover is blown")
 	Else
 		RegisterForHitEvent(akTarget)          ; someone else's hit: keep watching this one
 	EndIf

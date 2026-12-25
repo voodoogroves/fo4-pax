@@ -2,7 +2,7 @@
 
 Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
 
-**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's and Berserker's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md) and [`berserker/sheet.md`](berserker/sheet.md) are right for them. Built effects keep working until then.
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's and Super T-45's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md) and [`super/sheet.md`](super/sheet.md) are right for them. Built effects keep working until then.
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
@@ -61,13 +61,6 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
 Linings and looks are not changed by this pass.
-
-### Super T-45
-
-- **Owner:** block perk removed, Braced on the shield arm (2026-12-24, replaces "no Braced"), Motion-Assist Servos on the torso, no +1 Strength on the shield arm. Accepted: no +1 on torso or helmet either.
-- Strength from the set is +5, so 16 in the suit (17 today).
-- The old block perk (explosions x0.5, all damage x0.8) took a grenade to 0. Braced replaces it.
-- After 1.0, Actuator Overclock needs Motion-Assist Servos and adds up to +4 Strength: check it against this suit.
 
 ### Cherry Bomb
 

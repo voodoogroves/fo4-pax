@@ -2,7 +2,7 @@
 
 Where things are, so a session reads the right twenty lines instead of the whole file. Update this when a script is added, retired or takes on a new job, and when the next free id moves. Every script's docstring has its usage line.
 
-**Reserved blocks (2026-12-23), for new records only:** Sapper `0x020009E0` to `0x02000A1F`; Pharos `0x02000A20` to `0x02000A5F`; tether markers and effects of the built sets `0x02000A60` to `0x02000ABF` (used: `0x02000A60` to `0x02000A62`, Bulwark's torso marker and its leg and helmet enchantments, in `sentry.py`; `0x02000A63` to `0x02000A65`, Berserker's torso marker and its two leg enchantments, `0x02000A66` and `0x02000A67`, its melee boost's perk and effect, `0x02000A68`, its torso lining, and `0x02000A69` and `0x02000A6A`, its own Pneumatic's perk and effect, in `berserker.py`; `0x02000A63` and `0x02000A64`, the marker and the left leg's enchantment, are retired with Berserker's tether; `0x02000A6B` to `0x02000A71`, Bulwark's two leg mods, its retired shield perk, effect and enchantment (`0x02000A6D` to `0x02000A6F`), and Guardian's effect and enchantment, in `sentry.py`; `0x02000A60` to `0x02000A62` are retired with Bulwark's tether; next `0x02000A72`). A session takes ids only from its own set's block.
+**Reserved blocks (2026-12-23), for new records only:** Sapper `0x020009E0` to `0x02000A1F`; Pharos `0x02000A20` to `0x02000A5F`; tether markers and effects of the built sets `0x02000A60` to `0x02000ABF` (used: `0x02000A60` to `0x02000A62`, Bulwark's torso marker and its leg and helmet enchantments, in `sentry.py`; `0x02000A63` to `0x02000A65`, Berserker's torso marker and its two leg enchantments, `0x02000A66` and `0x02000A67`, its melee boost's perk and effect, `0x02000A68`, its torso lining, and `0x02000A69` and `0x02000A6A`, its own Pneumatic's perk and effect, in `berserker.py`; `0x02000A63` and `0x02000A64`, the marker and the left leg's enchantment, are retired with Berserker's tether; `0x02000A6B` to `0x02000A71`, Bulwark's two leg mods, its retired shield perk, effect and enchantment (`0x02000A6D` to `0x02000A6F`), and Guardian's effect and enchantment, in `sentry.py`; `0x02000A60` to `0x02000A62` are retired with Bulwark's tether; `0x02000A72` and `0x02000A73`, Super T-45's helmet effect and its left arm's Braced lining, in `supert45.py`; next `0x02000A74`). A session takes ids only from its own set's block.
 
 **Next free record id outside the blocks: `0x020009D6` to `0x020009DF`, then `0x02000AC0`** (the plugin has two masters, Fallout4 and Nuka-World, so own ids read `02xxxxxx`; only the low three digits matter in game. Cherry Bomb holds `0x02000900` to `0x02000921` in `cherrybomb.py`, Pack Pouncer `0x02000922` to `0x02000950` in `bearowl.py`, the Scrappy locked bundles `0x02000951` to `0x02000954` in `build_plugin.py`, the Sapper torso `0x02000955` to `0x02000958` in `sapper.py`, the Dark Whisperer `0x02000959` to `0x0200098F` in `whisperer.py` (`BUNDLE`, built with `bearowl.locked_enchantment`), Sentry `0x02000990` to `0x020009B2` in `sentry.py` (`0x020009B1`, the dropped resistance spell, is retired), Berserker `0x020009B3` to `0x020009CA` in `berserker.py` (`0x020009CB` the helmet roar effect, `0x020009CC` its enchantment and `0x020009CD` its melee damage spell, `0x020009CE` to `0x020009D0` free; `0x020009D1` to `0x020009D5` its Welded Rebar, Blood Cleanser, red lamp and two leg linings), the retired Tooth Blade ids `0x02000880` to `0x02000883`, the PAX tab is `0x020008EF`; `backups()` counts up from `0x02000870`, so check a new range against it). Ids are never reused.
 
@@ -14,12 +14,12 @@ Where things are, so a session reads the right twenty lines instead of the whole
 4. **Cherry Bomb:** extracts the car, launcher and Nuka glass meshes and the T-51 materials; `models/makecherry.py`, `makestraps.py`, `makechrome.py`; `writecherrybomb.py --piece body|larm|rarm|lleg|rleg`; `writebowl.py` (the helmet); first-person copies.
 5a. **Dark Whisperer:** extracts landscape plants, vines, sprouts and the hood into `work/whisperer/` once (`.sources` marks it), the X-01 materials and the radiation particles into `$OUT`; `models/makedark.py`, `writewhisperer.py --piece body|larm|rarm|helmet|lleg|rleg`, `writeaura.py` G/H/K, `writeglow.py`; scripts `PAX:Whisperer{Pulse,Reach,Roar}`.
 5. **Pack Pouncer:** extracts the Pack meshes from Nuka-World; `models/writebearowl.py --piece rarm|larm|lleg|rleg|body|helmet`; first-person copies of the plain X-01 arms and torso.
-6. `build/build_plugin.py`: `PAX.esp`; it imports `build/cherrybomb.py` for the six Cherry Bomb pieces (mods, Lining C, recipes, keyword lock; `CLONES`, `EXTRAS`, `KEEP_KEYWORDS`) `build/whisperer.py` for the six Dark Whisperer pieces (X-01 copies, Lining C, shared quiet effects, arm scripts, roar, recipes; text from `docs/whisperer/text.md`), and `build/bearowl.py` for the six Pack Pouncer pieces (Misc mods, Lining D, the locked enchantments, recipes; `SLOT`, `HIDDEN`, `EXTRA`, `LINING`).
-7. `build/compile.sh` for `PAX:TorsoVolley`, `PAX:SuperPiece`, `PAX:SuperDisguise`; the `.pex` files are copied into the mod.
+6. `build/build_plugin.py`: `PAX.esp`; it imports `build/supert45.py` for the six Super T-45 pieces (T-45 copies, Lining C, the disguise, recipes; `0x020008D3` and `0x020008D4`, the old shield perk, are retired), `build/cherrybomb.py` for the six Cherry Bomb pieces (mods, Lining C, recipes, keyword lock; `CLONES`, `EXTRAS`, `KEEP_KEYWORDS`) `build/whisperer.py` for the six Dark Whisperer pieces (X-01 copies, Lining C, shared quiet effects, arm scripts, roar, recipes; text from `docs/whisperer/text.md`), and `build/bearowl.py` for the six Pack Pouncer pieces (Misc mods, Lining D, the locked enchantments, recipes; `SLOT`, `HIDDEN`, `EXTRA`, `LINING`).
+7. `build/compile.sh` for `PAX:TorsoVolley`, `PAX:SuperPiece`, `PAX:SuperHelmet`, `PAX:SuperDisguise` and the other sets' scripts; the `.pex` files are copied into the mod.
 
 Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into the MO2 mod "PAX".
 
-## `build/build_plugin.py` (about 600 lines)
+## `build/build_plugin.py` (about 460 lines)
 
 | Lines (approx.) | What |
 |---|---|
@@ -29,9 +29,8 @@ Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into th
 | 145 to 170 | **The Scrappy pieces table** (ids, vanilla piece, vanilla mod, model per piece). |
 | 172 to 255 | `crafted_leg` (one Scrappy piece: mod, armor, recipe), `backups` (the shoulder-junk backup recipes). |
 | 255 to 415 | Scrappy effects: `tooth_effects` (bladed arm poison), `brick_effects`, `volley_gun`, `attached_script`, `torso_effects`. |
-| 413 to 455 | **The Super T45:** ingredient ids, the `SUPER_PIECES` table, the disguise ids. |
-| 457 to 565 | `super_ench`, `script_effect`, `disguise_records`, `super_arm_effects` (the shield perk), `super_arm`. |
-| 566 to the end | `build()`: puts it all together. |
+| 405 to 418 | `MEDIC_ABILITY`, `script_effect` (a worn script; used by several sets). |
+| 420 to the end | `build()`: puts it all together. |
 
 `build/esp.py` reads records from the game's plugins (the same reader as Rhodes `scripts/esp/esp.py`).
 
@@ -72,4 +71,4 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 
 ## Papyrus (`papyrus/PAX/`)
 
-Live: `TorsoVolley` (the Scrappy torso's volley on block), `SuperPiece` (counts worn Super T45 pieces), `SuperDisguise` (the faction disguise), `SentryTaunt` (Bulwark's block taunt), `SentryGuardian` (Bulwark's heal for friends on a block), `BerserkerRoar` (the melee-kill war cry), `WhispererPulse`, `WhispererReach`, `WhispererRoar`. Test only: `LampTest`, `LightTest` and their helpers (Pharos), `DiscoveryTape`, `DiscoveryTest`, `SuperMeter`, `SuperTest`, `TrainingTest`, and the terminal fragments in `papyrus/Fragments/`. Compile with `build/compile.sh PAX:Name`.
+Live: `TorsoVolley` (the Scrappy torso's volley on block), `SuperPiece` (counts worn Super T45 pieces), `SuperHelmet` (hands out the disguise at six), `SuperDisguise` (the faction disguise), `SentryTaunt` (Bulwark's block taunt), `SentryGuardian` (Bulwark's heal for friends on a block), `BerserkerRoar` (the melee-kill war cry), `WhispererPulse`, `WhispererReach`, `WhispererRoar`. Test only: `LampTest`, `LightTest` and their helpers (Pharos), `DiscoveryTape`, `DiscoveryTest`, `SuperMeter`, `SuperTest`, `TrainingTest`, and the terminal fragments in `papyrus/Fragments/`. Compile with `build/compile.sh PAX:Name`.
