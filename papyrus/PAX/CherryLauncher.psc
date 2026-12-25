@@ -1,7 +1,7 @@
 Scriptname PAX:CherryLauncher extends ActiveMagicEffect
 {Cherry Bomb's torso: drinking a Nuka Cherry in power armor lights a short fuse and says so on screen. The launch comes as soon
 as the wearer sprints or when the fuse runs out. Sprinting, ten small cherry missiles go nearly straight up, pair by pair like a plane's flares, and come
-down behind the wearer; otherwise each tube sends a shell straight up that bursts into five, and they fizz down (Flare). Weapon out or not, in combat or not (owner).
+down behind the wearer; otherwise each tube sends a shell straight up that bursts into eight, and they fizz down (Flare). Weapon out or not, in combat or not (owner).
 The game itself uses up the bottle and gives its health and Action Points.
 The torso also drinks one by itself, like the Medic Pump, on low health or low Action Points, in combat or not: a sports car guzzles fuel (Pump).
 The drink is seen by the event OnItemEquipped, as the game's own survival script does (HC_ManagerScript).
@@ -78,7 +78,7 @@ EndEvent
 
 bool Function FindForms()
 	flareGun = Game.GetFormFromFile(0x00000A87, "PAX.esp") as Weapon               ; PAXCherryFlare, slower, so that it comes down sooner
-	shellGun = Game.GetFormFromFile(0x00000A8C, "PAX.esp") as Weapon               ; PAXCherryShell, bursts into five that float down
+	shellGun = Game.GetFormFromFile(0x00000A8C, "PAX.esp") as Weapon               ; PAXCherryShell, bursts into eight that float down
 	shell = Game.GetForm(0x000CABA3) as Ammo                                       ; the ammo the sentry's launcher names
 	blast = Game.GetForm(0x0022D0F9) as Sound                                      ; WPNRobotSentryBotClusterLauncherFire
 	warmCherry = Game.GetForm(0x00048360) as Potion                                ; NukaColaCherry
@@ -208,7 +208,7 @@ Function Launch()
 EndFunction
 
 ; Move one point above its tube and fire it. Flares (sprinting): nearly straight up, a pair every 0.3 seconds from where the wearer is by then, a little
-; back and to its own side, so the blasts follow behind. Shells: straight up, a touch to their own side; each bursts into five small bombs that
+; back and to its own side, so the blasts follow behind. Shells: straight up, a touch to their own side; each bursts into eight small bombs that
 ; float down around the wearer.
 Function Flare(ObjectReference akPoint, Actor akWearer, Weapon akGun, Ammo akShell, int aiNumber, bool abShell) global
 	float side = 10.0

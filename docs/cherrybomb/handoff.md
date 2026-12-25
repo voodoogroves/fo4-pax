@@ -16,12 +16,12 @@ Updated: 2026-12-25. Branch `feature/cherry-launcher`, not merged.
 **The trigger (owner, 2026-12-24, to try):** drinking a Nuka Cherry. Fires from a favorites slot and from the Pip-Boy (played). Since 2026-12-25 the weapon does not matter (built, not played).
 
 The shot: a trail behind a runner; otherwise two shells straight up.
-- **The shell** (built 2026-12-25, not played; replaces the ring, then the random fizz ahead, which the owner had mixed up with the big shell): straight up, bursts into five that float down. Does it burst high enough, spread well, and can you see it? Knobs: `SHELL_SPEED`, `SHELL_FUSE`, `FIZZ_*` in `build/cherrybomb.py`.
+- **The shell** (burst lowered twice, 2026-12-25; this version not played): straight up, bursts just over the tubes into eight small bombs each, thrown wide. The owner saw no fizz in the last one. Can you see the small bombs now? If not, check that the burst throws them at all. Knobs: `SHELL_SPEED`, `SHELL_FUSE`, `FIZZ_*` in `build/cherrybomb.py`.
 - **White glow and light** on every small bomb and the shell (`models/writeflare.py`, `FLARE_LIGHT`). White enough?
 - **The fuse:** 1 second after the drink (`Fuse`; was 2.5, the owner found that too long, 2026-12-25). Built, not installed or played. Right message?
 - Knobs: `Flare` in the script, `FLARE_SPEED` in `build/cherrybomb.py`.
 - **XP works** (played 2026-12-25): the player deals the damage (`CherryFlareHit.psc`).
-- **Auto-drink** (built 2026-12-25; first try did nothing: the exit save showed the torso's script had started before the update, with the health and AP lookups empty. It now refreshes itself on load; not played): below 35% health or 10% AP, in combat or not, every 15 seconds at most (`Pump`). Does it drink and fire? Burning Cherries fast is wanted (owner).
+- **Auto-drink works** (played 2026-12-25): below 35% health or 10% AP, in combat or not, every 15 seconds at most (`Pump`). Burning Cherries fast is wanted (owner).
 - **Enemies only** (built 2026-12-24): the owner took no damage from the bombs (played 2026-12-25). Settlers are unbothered by them (played 2026-12-25). Do ghouls still get hurt? Are a companion and settlers unhurt, and do they stay friendly?
 
 **First launch (2026-12-24): drinking fired nothing.** The exit save showed the script running on the torso with every form found, and most likely no launch: the drink signal did not arrive, or the weapon read as away. The next build counted Cherries to fire anyway and listed the signals.
@@ -36,9 +36,9 @@ The shot: a trail behind a runner; otherwise two shells straight up.
 
 **On hold, 2026-12-25:** an idea that the helmet takes the radiation out of Nuka Cherry. **Optimized Servos stays** (owner: very weak alone, only a small rider; the stronger Nuka-World T-51 ideas are further than they want to lean yet). Vanilla Rad Scrubbers does not seem to cover Nuka drinks (`docs/sets/notes.md`), so that would be our own mod.
 
-**Repair cost (all suits, 2026-12-25, not played):** repairs asked for the crafting recipe's rare parts (connecting rod, hubcap), because our pieces had no other recipe. The owner: crafting big, repairs without the rare parts. Every PAX piece now also has a copy of its vanilla piece's no-workbench recipe (`repairs()` in `build/build_plugin.py`), listed before the crafting one. No official piece has both kinds, so which one the game takes is not known: repair one and see. If it still asks for the rare parts, put them after the crafting recipes instead. Check too that crafting still lists each piece once, at its full cost.
+**Repair cost (all suits): works** (played 2026-12-25). Every PAX piece has a copy of its vanilla piece's no-workbench recipe (`repairs()` in `build/build_plugin.py`), listed before the crafting one. The owner's rule: no less than the base piece, nowhere near the crafting cost, never the rare parts. Not reported: that crafting still lists each piece once, at full cost.
 
-**AP and the helmet (open, 2026-12-25):** sprinting seemed to cost no AP, but the owner had no legs on. Read: each Overdrive leg +25% sprint cost, Optimized helmet -20%, Kinetic arms add AP regen while moving, doubled with both. Being retested in the full suit. If it is still too cheap (owner): the helmet becomes "Liquid Diet" with no rads from any Nuka drink (`docs/sets/notes.md`); the torso stays as it is.
+**AP and the helmet: settled** (played 2026-12-25). In the full suit AP drains quickly; it only seemed free because the legs were off. Optimized Servos stays; "Liquid Diet" is an idea for later.
 
 ## Know first
 - **Clean save, newly crafted torso.** An old one keeps Kinetic Dynamo.
