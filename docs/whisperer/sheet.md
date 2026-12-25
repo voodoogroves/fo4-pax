@@ -1,29 +1,41 @@
 # Dark Whisperer: build sheet
 
-> **Older plan.** [`../balance-pass.md`](../balance-pass.md) wins on effects, and the tether is dropped. Remove this line once the new layout is in this sheet.
-
 **Job:** a quiet ambusher that spreads dread, with a way out when it goes wrong.
-**Frame:** X-01. **State:** built, played, locked. The owner signed the effects off on 2026-12-17; only the tether is added.
+**Frame:** X-01. **State:** new layout built, not played; locked.
 **Look:** very dark green, vines, horns, glowing plants, purple aura. Fixed.
 
-| Piece | Effect | Tether |
+| Piece | The one thing it does | From |
 |---|---|---|
-| Torso | Shadowed, Muffled; under 20% health: faster, half damage, slowed time | Root |
-| Left arm | Block sends a frenzy pulse (30 s cooldown) | **Tethered** |
-| Right arm | +10 to the chance to pacify | **Tethered** |
-| Legs | Sleek: faster while sneaking | **Tethered** |
-| Helmet | A kill makes enemies nearby flee (20 s cooldown) | **Tethered** |
-| Arms, legs and helmet | Shadowed and Muffled | **Tethered** |
+| Helmet | **Gets into heads:** a kill makes enemies nearby flee (20 s cooldown), and +10 to the chance to pacify | The pacify bonus moved from the right arm |
+| Torso | **The way out when cornered:** a block sends a frenzy pulse (30 s cooldown); under 20% health, half damage and slowed time | The pulse moved from the left arm; the +25% speed is gone |
+| Arms | Stealth only | Their effects moved away |
+| Legs | Sleek: 5% faster a leg while sneaking | No change |
+| Every piece | Shadowed and Muffled | No change |
 
 **Numbers:** Lining C. Shadowed and Muffled 5 a piece.
 
-## Gaps: the code does not match this yet
-1. Tether everything marked above. The pacify bonus must also go when the torso comes off.
-2. Add "Needs the Dark Whisperer torso." to those descriptions.
+No tether: every piece works without the Dark Whisperer torso.
+
+## Details
+- **Owner, 2026-12-24:** the frenzy pulse on the torso; the getaway stays on the torso (a leg was planned); the pacify bonus on the helmet; Sleek stays on both legs; 20% health and half damage, as played before.
+- **The slowed time** is the vanilla legendary effect: in combat only, 15 seconds, no cooldown. It starts again each time your health drops under 20%.
+- **The aura** comes from the torso's script now, not the left arm's. It lasts 5 minutes and each pulse renews it.
+- **The pacify bonus** still needs a rank of Intimidation or Wasteland Whisperer.
+- **Cooldowns** are timers now, so a relaunch should not leave them stuck.
+- **Recipes** did not change.
+
+## Gaps
+The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
 
 ## Play checklist
+- [ ] A block sends the pulse with only the torso on; a second block within 30 seconds does not
+- [ ] The aura shows with the torso on, goes when it comes off, and is there after fast travel
+- [ ] Under 20% health in combat: time slows and hits do about half; you are not faster. Test without another Martyr's piece on
+- [ ] A kill makes enemies nearby flee, at most every 20 seconds
+- [ ] `getglobalvalue 00249AD9` reads 50 with the helmet on and 40 with it off
+- [ ] Pulse and roar both work after a save, quitting the game and a relaunch
+- [ ] The arms do nothing but stealth
 - [ ] Recipes craft; leg frame rate; text reads well
-- [ ] Aura after fast travel
 - [ ] "Done means" list in the production spec
 
 ## Open, none urgent

@@ -2,7 +2,7 @@
 
 Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
 
-**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's and Pack Pouncer's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md) and [`bearowl/sheet.md`](bearowl/sheet.md) are right for them. Built effects keep working until then.
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's, Pack Pouncer's and Dark Whisperer's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md), [`bearowl/sheet.md`](bearowl/sheet.md) and [`whisperer/sheet.md`](whisperer/sheet.md) are right for them. Built effects keep working until then.
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
@@ -13,7 +13,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 ## Rules
 
 1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special, like Welded Rebar on a T-60. (proposed)
-2. **One thing per piece.** (owner) A thing is one idea, and it can be a collection of tools: Dark Whisperer's torso has a frenzy pulse and a better chance to pacify, and both are manipulating people. The test: can you say what the piece is for in a few words? A piece may be left plain (proposed). Dark Whisperer's stealth runs through every piece.
+2. **One thing per piece.** (owner) A thing is one idea, and it can be a collection of tools: Dark Whisperer's helmet makes enemies flee and raises the chance to pacify, and both get into people's heads. The test: can you say what the piece is for in a few words? A piece may be left plain (proposed). Dark Whisperer's stealth runs through every piece.
 3. **Ordinary mods may repeat across suits; special effects may not.** (proposed)
 4. **Every shield arm is Braced, at vanilla strength** (owner, 2026-12-24): less melee damage while blocking. It replaces our own 15% cut, which showed no benefit in play ([`sentry/notes.md`](sentry/notes.md), "Shield tests"). The shield arms are Bulwark's and Super T-45's left arms.
 5. **A moved mod always goes to the same slot** (owner, for Medic Pump and Kinetic Dynamo; proposed for the rest). Two moved copies can then never be worn together.
@@ -24,7 +24,6 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 |---|---|
 | Kinetic Dynamo | Left leg |
 | Medic Pump | Right leg |
-| Getting away (slowed time, less damage at low health) | Right leg |
 | Stacking stagger reduction | Right leg |
 | Rusty Knuckles (bleed) | Helmet |
 | Optimized Bracers | Left leg |
@@ -55,7 +54,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Super T-45** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Braced | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
-| **Dark Whisperer** (stealth on every piece) | A kill makes enemies nearby flee | Manipulates people: frenzy pulse on block, +10 to the chance to pacify | Stealth only | Stealth only | Stealth only | Getting away: at low health, time slows and you take less damage |
+| **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on block; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
 | **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
@@ -65,18 +64,6 @@ Linings and looks are not changed by this pass.
 ### Cherry Bomb
 
 - No change (proposed): it already has one thing per piece, and unusual placement is what makes it itself (owner). Kinetic Dynamo stays on the torso until the launcher is built.
-
-### Dark Whisperer
-
-- **Owner:** the frenzy pulse moves to the torso.
-- **Owner (2026-12-24, corrects the Medic Pump named here before):** there is no Medic Pump on this suit. It has a copy of **Emergency Protocols**, on the torso today; what is kept of it goes on a leg.
-- **Proposed:** the right leg.
-- **Owner (2026-12-24), what the leg does:** under x% health, time slows and you take less damage. **The +25% speed goes.**
-- **How (proposed):** as built it is three vanilla effects, all under 20% health: Emergency Protocols' speed and half damage, and the legendary Martyr's slow time. Copy the last two and leave the speed out. x starts at 20% and the damage cut at half, as today; the owner has not picked either number.
-- The Fandom wiki says wearing more than one Martyr's piece can stop time from slowing: test without another one on.
-- **Proposed:** Sleek leaves the legs.
-- **Owner (2026-12-24):** the +10 to the chance to pacify moves from the right arm to the torso, next to the frenzy pulse. They are one thing: manipulating people. Both arms are then stealth only.
-- The pulse keeps its cooldown (decision of 2026-12-23), which still has to survive a relaunch.
 
 ### Scrappy Raider
 
@@ -132,7 +119,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 1 | Does a perk entry with a power armor condition switch on and off with the suit? Try a bare frame with no pieces too | All training |
 | 2 | Does the training menu test tape work: Confirm takes the stat, the perk shows in the Pip-Boy? Built 2026-12-03, no result recorded | All training |
 | 3 | How much does Braced really block? A clean block makes the attacker recoil and costs nothing, so it only matters for hits that push through (Bulwark, 2026-12-24) | Shield arms, Guard Stance |
-| 4 | **Kinetic Dynamo and Medic Pump: yes, both, played on Bulwark 2026-12-24.** Does Emergency Protocols work from a leg? It already works as a copy on Dark Whisperer's torso, with no script | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
+| 4 | **Kinetic Dynamo and Medic Pump: yes, both, played on Bulwark 2026-12-24.** | Bulwark, Berserker, Sapper, Pharos |
 | 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? Bulwark now needs only the second half: Guardian goes off on a block | Bulwark, Pharos |
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
 | 7 | **The jump bonus works in power armor: yes, played on Pack Pouncer 2026-12-24** (`JumpHeightMult` at 3) | Pack Pouncer |

@@ -22,7 +22,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 | Armor slots | Our pieces copy the vanilla pieces' slots (paint, lining), so other mods' options for those slots can show on them | Mods that add slot options (More Power Armour Mods, PAMAP); expected, untested |
 | Body slots | Power armor pieces on 30 to 39, 41 to 50, 52 and 60 | Mods using the same slots on power armor |
 | Super mutant disguise | With all six Super T45 pieces worn, a script adds the player to the vanilla `SuperMutantFaction` while out of combat and removes them after a hit | Mods that read or change that faction or mutant relations |
-| Pacify chance | The Whisperer's right arm raises the vanilla global `holdupPacifyChanceGlobal` by 10 while worn and puts the old value back | Pacify Overhaul ignores that global, so the arm does nothing beside it; Perfect Pacify works with it (both read, not tested) |
+| Pacify chance | The Whisperer's helmet raises the vanilla global `holdupPacifyChanceGlobal` by 10 while worn and puts the old value back | Pacify Overhaul ignores that global, so the bonus does nothing beside it; Perfect Pacify works with it (both read, not tested) |
 | Enemy targeting | Bulwark's block and Berserker's melee kill make enemies already in combat attack the wearer | Mods that change combat AI |
 | Frenzy and fear | The Whisperer's pulse uses Nuka-World's frenzy grenade explosion; its roar uses a copy with the yao guai's fear effect | Mods that change those effects |
 | Hidden perks | Constant enchantments add hidden perks to the wearer for the shield and the on-hit effects | Mods that list or count perks |
