@@ -1,21 +1,27 @@
 # Cherry Bomb: handoff
 
 Phase: Prototype
-Updated: 2026-12-23. No active branch; everything built is in `main`.
+Updated: 2026-12-24. Branch `feature/cherry-launcher`, not merged.
 
-- **State:** built, played, locked, recipes work.
-- **Files:** `build/cherrybomb.py`, `models/writecherrybomb.py`, `writebowl.py`, `makecherry.py`
-- **What it should be:** [`sheet.md`](sheet.md). Gap numbers below are the sheet's.
+- **State:** the set is built, played and locked. The torso's launchers are **built, not played**; Kinetic Dynamo is out.
+- **Files:** `build/cherrybomb.py`, `papyrus/PAX/CherryLauncher.psc`, `models/writecherrybomb.py`, `writebowl.py`, `makecherry.py`
+- **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
-**No launch per change:** build, read it back, add the checks to [`../play-session.md`](../play-session.md).
+1. **Test launch** (small rounds in game are allowed for the launcher). Questions, below.
+2. Keep the better way of firing in `CherryLauncher.psc`, set `Testing` to false, tune `up` and `lift`.
+3. The rest of the play checklist waits for [`../play-session.md`](../play-session.md). Then the prototype is done.
 
-1. Launcher probe: can the player fire the cluster shell, and whom does it hurt (gap 1)?
-2. If the probe passes, build the launcher and drop Kinetic Dynamo (gap 2).
-3. Play checklist.
+## What the test launch answers
+Blocks take turns between two ways of firing, named on screen: **A** from points above the tubes, **B** from the wearer.
+- Do shells fly at all, and which way looks right? Where do they land?
+- The message "biggest hit on you": does either way hurt the wearer?
+- Does a kill give XP, each way? (Scrappy's shots from points gave none.)
+- Do settlers or a companion get hurt or turn hostile?
+- Health and AP: about 50 and 25 over a few seconds, one Cherry gone.
+
+If neither way does both, the next thing to try is `Spell.RemoteCast`, which names an actor to blame.
 
 ## Know first
-- The balance pass changes nothing here, and gap 3 (the tether) is dropped.
-- The launcher is unproven; the rest of the set does not wait for it.
-- The shell's records and numbers are in [`notes.md`](notes.md), "From the roadmap".
-- Pieces already crafted keep their old effects: craft new ones on a clean save.
+- **Clean save, newly crafted torso.** An old one keeps Kinetic Dynamo.
+- Backup of the plugin: `work/backups/PAX-before-cherry-launcher.esp`.

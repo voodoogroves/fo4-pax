@@ -3,8 +3,9 @@
 
 Each piece is a copy of a vanilla T-51 piece with our model (models/writecherrybomb.py, writebowl.py: PAX\\Armor\\CherryBomb*.nif),
 the matching name ("T-51" reads "Cherry Bomb") and a default combination of vanilla mods, made to be fixed:
-  - the Misc mod replaces the null placeholder: legs Overdrive Servos, torso Kinetic Dynamo, arms Kinetic Servos and
+  - the Misc mod replaces the null placeholder: legs Overdrive Servos, arms Kinetic Servos and
     helmet Optimized Servos (those two are copies of the leg mods' records with the part's target keywords, `CLONES`);
+    the torso keeps the null one, and its launchers run from its worn enchantment (`launcher`, papyrus/PAX/CherryLauncher.psc);
   - Lining C replaces Lining A (+40 DR and +40 ER a piece);
   - every "ma_" keyword except T-51 and Material is removed from the piece, so the workbench offers no Misc, lining or
     model swap and keeps paint (the paint cannot change the cherry red).
@@ -15,7 +16,7 @@ import struct
 
 import esp
 import settext
-from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, sub, text, u32
+from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, script_effect, sub, text, u32
 
 TEXT = settext.read_text("cherrybomb")
 
@@ -59,7 +60,14 @@ CLONES = {0x02000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action P
 SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,        # Overdrive Servos
         "PAXCherryBombArmLeft": 0x02000920, "PAXCherryBombArmRight": 0x02000920,    # Kinetic Servos, arm copy
         "PAXCherryBombHelmet": 0x02000921,                                          # Optimized Servos, helmet copy
-        "PAXCherryBombTorso": 0x1D0331}                                             # Kinetic Dynamo
+        "PAXCherryBombTorso": MISC_NULL}                                            # the launchers are its one thing
+COST = {"PAXCherryBombTorso": 0x1D0331}                   # the launchers cost what the Kinetic Dynamo they replaced did
+# The torso's launchers: a script effect on its worn enchantment, and what a Nuka Cherry gives as a spell the script casts on the wearer.
+LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x02000A80, 0x02000A81
+WORN_ENIT = 0x00245BDE                                    # the vanilla worn enchantment whose settings ours copies
+DRINKS = {0x02000A82: (0x048360, "PAXCherryDrink"), 0x02000A83: (0x178B24, "PAXCherryDrinkCold")}      # our spell: (the drink, editor id)
+DRINK_EFFECTS = {0x397E: 2, 0x47668: 1}                   # RestoreHealthFood (one with and one without the Wasteland Survival perk), RestoreActionPoints
+SELF_SPELL = 0x1E67BA                                     # CompCuriePerkHeal: cast once, on yourself
 LINING_C = set(LINING.values())
 
 # What a piece costs (owner, 2026-12-13): the T-51 piece, the vanilla recipes of its mod and of Lining C, and one
@@ -122,7 +130,7 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
                 [text("EDID", "PAXCherryBombMod%X" % (misc & 0xFFF)), text("FULL", label), text("DESC", about),
                  sub("DATA", dict(vanilla("OMOD", source))["DATA"]), sub("MNAM", dict(vanilla("OMOD", like))["MNAM"])])))
     else:
-        source = misc
+        source = COST.get(edid, misc)
     included = [OMOD_ID if m == model_mod else m for m in includes(torso, model_mod)]
     if len([m for m in included if m in LINING]) != 1 or MISC_NULL not in included:
         raise SystemExit("FAIL: %s needs one Lining_A and the Misc null in its default combination: %s"
@@ -149,9 +157,11 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
             body.append(sub("BOD2", struct.pack("<I", HELMET_SLOTS)))
         elif tag == "KWDA":                     # no mod-association keywords but T-51 and Material: nothing to swap but paint
             keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in MOD_KEYWORDS]
-            body.append(sub(tag, struct.pack("<%dI" % len(keys), *keys)))
-        elif tag not in ("OBTS", "OBTF", "FULL"):
+            body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]      # the count has to match the shortened list
+        elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
             body.append(sub(tag, data))
+    if edid == "PAXCherryBombTorso":
+        body.append(u32("EITM", LAUNCHER_ENCH))
     arma = None
     if addon:                                   # our own addon (a copy of the vanilla one) with the head slots free
         arma = record("ARMA", addon, b"".join(
@@ -172,6 +182,32 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
     return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": words["word"], "T-51c": words["word"]}), arma
 
 
+def launcher():
+    """The launchers' script effect, the torso's worn enchantment that carries it, and the two drink spells: the health and AP
+    effects of the vanilla drink word for word, conditions included, without its rads, caffeine or bottle cap."""
+    effect = script_effect(LAUNCHER_EFFECT, "PAXCherryLauncherEffect", "PAX:CherryLauncher", "Nuka Cherry Launchers")
+    ench = record("ENCH", LAUNCHER_ENCH, b"".join([
+        text("EDID", "PAXCherryLauncherEnch"), sub("OBND", bytes(12)), text("FULL", "Nuka Cherry Launchers"),
+        sub("ENIT", dict(vanilla("ENCH", WORN_ENIT))["ENIT"]), u32("EFID", LAUNCHER_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
+    like, spells = dict(vanilla("SPEL", SELF_SPELL)), []
+    for formid, (drink, edid) in DRINKS.items():
+        kept, found, keep = [], {}, False
+        for tag, data in vanilla("ALCH", drink):
+            if tag == "EFID":
+                effect_id = struct.unpack("<I", data)[0]
+                keep = effect_id in DRINK_EFFECTS
+                if keep:
+                    found[effect_id] = found.get(effect_id, 0) + 1
+            if keep and tag in ("EFID", "EFIT", "CTDA"):
+                kept.append(sub(tag, data))
+        if found != DRINK_EFFECTS:
+            raise SystemExit("FAIL: %s: the drink's effects are not as expected: %s" % (edid, found))
+        spells.append(record("SPEL", formid, b"".join([
+            text("EDID", edid), sub("OBND", bytes(12)), text("FULL", "Nuka Cherry"), sub("ETYP", like["ETYP"]), text("DESC", ""),
+            sub("SPIT", like["SPIT"])] + kept)))
+    return effect, ench, spells
+
+
 CLONED = set()
 
 
@@ -179,5 +215,7 @@ def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     CLONED.clear()
     made = [piece(*p) for p in PIECES]
-    return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+    effect, ench, drinks = launcher()
+    return [("MGEF", [effect]), ("ENCH", [ench]), ("SPEL", drinks),
+            ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [o for m in made for o in m[0]]), ("ARMA", [m[4] for m in made if m[4]])]

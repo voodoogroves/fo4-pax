@@ -2,7 +2,7 @@
 
 Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
 
-**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's, Pack Pouncer's, Dark Whisperer's and Scrappy Raider's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md), [`bearowl/sheet.md`](bearowl/sheet.md), [`whisperer/sheet.md`](whisperer/sheet.md) and [`scrappy/sheet.md`](scrappy/sheet.md) are right for them. Built effects keep working until then.
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's, Pack Pouncer's, Dark Whisperer's, Scrappy Raider's and Cherry Bomb's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md), [`bearowl/sheet.md`](bearowl/sheet.md), [`whisperer/sheet.md`](whisperer/sheet.md), [`scrappy/sheet.md`](scrappy/sheet.md) and [`cherrybomb/sheet.md`](cherrybomb/sheet.md) are right for them. Built effects keep working until then.
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
@@ -28,7 +28,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 | Rusty Knuckles (bleed) | Helmet |
 | Optimized Bracers | Left leg |
 
-A mod on the slot the game made it for needs no home slot (Optimized Bracers on an arm, Cherry Bomb's Dynamo on its torso).
+A mod on the slot the game made it for needs no home slot (Optimized Bracers on an arm).
 
 **Limbs and helmets that do not fit rules 1 and 5:**
 
@@ -61,10 +61,6 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block or gun bash staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
 Linings and looks are not changed by this pass.
-
-### Cherry Bomb
-
-- No change (proposed): it already has one thing per piece, and unusual placement is what makes it itself (owner). Kinetic Dynamo stays on the torso until the launcher is built.
 
 ### Sapper
 
