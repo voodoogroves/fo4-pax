@@ -18,7 +18,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 2 | [Berserker](berserker/handoff.md) | T-60 | New layout built, not played | Play checklist, words, last looks (first person, frame rate, text) | [sheet](berserker/sheet.md) |
 | 3 | [Super T-45](super/handoff.md) | T-45 | New layout built, not played | Play checklist, words, disguise timing | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher | [sheet](cherrybomb/sheet.md) |
-| 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Built, played | New layout | [sheet](bearowl/sheet.md) |
+| 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | New layout built, leap and sputter played | Rest of the play checklist, words | [sheet](bearowl/sheet.md) |
 | 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | Built, played | New layout | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | Built, played | New layout | [sheet](scrappy/sheet.md) |
 | 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |
@@ -32,7 +32,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 
 1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
 2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
-3. **Reshape the built suits one after another, Pack Pouncer next, without launching.** Bulwark's, Berserker's and Super T-45's are done and in `main`.
+3. **Reshape the built suits one after another, Dark Whisperer next, without launching.** Bulwark's, Berserker's, Super T-45's and Pack Pouncer's are done and in `main`.
 4. Fit Sapper and Pharos in small rounds in game.
 5. **The one check session** for everything: [`play-session.md`](play-session.md).
 

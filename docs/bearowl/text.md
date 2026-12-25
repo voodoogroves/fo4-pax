@@ -13,30 +13,30 @@ recipe: Uses up an X-01 {part} and a Pack item.
 
 ## torso
 name: Pack Pouncer Torso
-description: A jetpack is built in and cannot come off. Kinetic Dynamo sits in the slot (regain AP when you take damage).
-abilities: Kinetic Dynamo and a jetpack.
+description: Feathers, fur and a pair of thrusters with one job: up. Leap: you jump three times as high.
+abilities: Leap: every jump is 3 times as high.
 
 ## left arm
 name: Pack Pouncer Left Arm
-description: Optimized Bracers is built in and cannot come off. Hydraulic Bracers sit in the slot (+15 unarmed damage).
-abilities: Hydraulic Bracers. Optimized Bracers (needs the torso).
+description: Fur, feathers and blades down the forearm. Hydraulic Bracers: +15 unarmed damage.
+abilities: Hydraulic Bracers.
 
 ## right arm
 name: Pack Pouncer Right Arm
-description: Rusty Knuckles is built in and cannot come off. Hydraulic Bracers sit in the slot (+15 unarmed damage).
-abilities: Hydraulic Bracers. Rusty Knuckles (needs the torso).
+description: Fur, feathers and blades down the forearm. Hydraulic Bracers: +15 unarmed damage.
+abilities: Hydraulic Bracers.
 
 ## left leg
 name: Pack Pouncer Left Leg
-description: Explosive Vent sits in the slot. Both legs together make the biggest landing.
+description: Fur down to the bladed foot. Explosive Vent: land hard, and everything around you feels it. Both legs together make the biggest landing.
 abilities: Explosive Vent.
 
 ## right leg
 name: Pack Pouncer Right Leg
-description: Explosive Vent sits in the slot. Both legs together make the biggest landing.
+description: Fur down to the bladed foot. Explosive Vent: land hard, and everything around you feels it. Both legs together make the biggest landing.
 abilities: Explosive Vent.
 
 ## helmet
 name: Pack Pouncer Helmet
-description: Fur, feathers and a mask. Detect Life and the Mk. IV lining are built in.
-abilities: Detect Life.
+description: Fur, feathers and a mask with a beak. Bite: your punches make enemies bleed.
+abilities: Bite: punches bleed, as Rusty Knuckles.

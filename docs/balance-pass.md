@@ -2,7 +2,7 @@
 
 Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
 
-**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's and Super T-45's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md) and [`super/sheet.md`](super/sheet.md) are right for them. Built effects keep working until then.
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's and Pack Pouncer's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md) and [`bearowl/sheet.md`](bearowl/sheet.md) are right for them. Built effects keep working until then.
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
@@ -65,13 +65,6 @@ Linings and looks are not changed by this pass.
 ### Cherry Bomb
 
 - No change (proposed): it already has one thing per piece, and unusual placement is what makes it itself (owner). Kinetic Dynamo stays on the torso until the launcher is built.
-
-### Pack Pouncer
-
-- **In one line:** leap, land on it, punch, and it bleeds.
-- **Owner:** jetpack, Kinetic Dynamo and Detect Life go; a very high jump, 3x or 4x, **on every jump**; Rusty Knuckles' effect moves to the helmet. This knowingly brings back the jump bonus dropped earlier because each big jump sets off the power armor landing.
-- **Proposed:** start at 3x; Hydraulic Bracers on both arms, Optimized Bracers go.
-- **Optional, if it still feels plain (proposed):** the first punch within a few seconds of landing hits much harder. Needs a script.
 
 ### Dark Whisperer
 
@@ -142,7 +135,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 4 | **Kinetic Dynamo and Medic Pump: yes, both, played on Bulwark 2026-12-24.** Does Emergency Protocols work from a leg? It already works as a copy on Dark Whisperer's torso, with no script | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
 | 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? Bulwark now needs only the second half: Guardian goes off on a block | Bulwark, Pharos |
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
-| 7 | Does the jump bonus work in power armor? It worked on our armor at 2.5 (`JumpHeightMult`) | Pack Pouncer |
+| 7 | **The jump bonus works in power armor: yes, played on Pack Pouncer 2026-12-24** (`JumpHeightMult` at 3) | Pack Pouncer |
 | 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
 | 9a | Longer throws: expected to work. Does the fuse go off in the air, does it stop with the torso off, and do mines go farther too? | Sapper |
 | 9b | Can a script find and highlight mines and explosive tanks nearby without costing frame rate? | Sapper |
