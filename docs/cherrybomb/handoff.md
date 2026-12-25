@@ -16,11 +16,11 @@ Updated: 2026-12-24. Branch `feature/cherry-launcher`, not merged.
 **The trigger (owner, 2026-12-24, to try):** drinking a Nuka Cherry with a weapon or fists up. Does it fire from a favorites slot, and from the Pip-Boy, in power armor?
 
 The shot: ten small cherry bombs straight up, in pairs: a trail behind a runner, a ring around someone standing.
-- **The ring:** does it land around you, near enough to hit what surrounds you? "Biggest hit on you", in the full suit?
+- **The ring:** does it land around you, near enough to hit what surrounds you? 
 - **The fuse:** 2.5 seconds after the drink (`Fuse`). Right length, right message?
 - Knobs: `Flare` in the script, `FLARE_SPEED` in `build/cherrybomb.py`.
 - **XP:** each enemy in reach takes 1 damage from the wearer. Is that enough for a kill's XP? If not, try `Spell.RemoteCast`, which names an actor to blame.
-- Do settlers or a companion get hurt or turn hostile?
+- **Enemies only** (built 2026-12-24, not played): "biggest hit on you" should be 0 in the ring. Do ghouls still get hurt? Are a companion and settlers unhurt, and do they stay friendly?
 - The real trigger is back (the remote signal, weapon out). Does it fire every time with the weapon out, and never with it away? "Cherry, no shot" says why not.
 
 **First launch (2026-12-24): drinking fired nothing.** The exit save showed the script running on the torso with every form found, and most likely no launch: the drink signal did not arrive, or the weapon read as away. The next build counted Cherries to fire anyway and listed the signals.

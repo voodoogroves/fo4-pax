@@ -68,6 +68,12 @@ LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x02000A80, 0x02000A81
 # and the 1 damage each enemy takes from the wearer, so that kills give XP. Ids 0x02000A84 and 0x02000A85 (a faster missile, for a line ahead) are retired.
 CREDIT, FLARE, FLARE_SHOT = 0x02000A86, 0x02000A87, 0x02000A88
 CHILD_SPEED, FLARE_SPEED = 1000.0, 800.0
+# The flares' blast: a copy of the sentry's cherry explosion that does no damage itself, but carries an enchantment that does the same damage only to
+# whoever is hostile to the player, so the wearer, companions and settlers are spared (owner, 2026-12-24).
+FLARE_BLAST, FLARE_HURT = 0x02000A89, 0x02000A8A
+CHERRY_BLAST, BLAST_DAMAGE = 0x010505EA, 20.0             # DLC04SentryShoulderCherryExplosion
+GRENADE_ENCH = 0x2458BF                                   # EnchPlasmaGrenadeEnergyDmg: how vanilla puts an effect on an explosion
+HOSTILE_TO_PLAYER = struct.pack("<B3xfH2x5I", 0, 1.0, 719, 0x14, 0, 0, 0, 0xFFFFFFFF)      # IsHostileToActor(PlayerRef) == 1, asked of whoever is caught
 DOG_BITE, DAMAGE_CONTACT = 0x1D4AB8, 0x1A03FD             # PerkDogmeatBleedingDmg, a one-effect hostile spell, and its effect DamageHealthContact
 SENTRY_LAUNCHER, CLUSTER, CLUSTER_CHILD = 0x010213A5, 0x010213A7, 0x010213A8      # DLCNukaWorld.esm, our second master, so its ids read the same here
 PROJECTILE_AT = 29                                        # offset of the projectile in a weapon's FNAM
@@ -196,7 +202,9 @@ def shooter(weapon_id, shot_id, edid, speed):
         elif tag == "DNAM":                     # flags and type, gravity, speed
             if struct.unpack_from("<2f", data, 4) != (2.0, CHILD_SPEED):
                 raise SystemExit("FAIL: the small missile's gravity and speed are not where expected")
-            data = data[:8] + struct.pack("<f", speed) + data[12:]
+            if struct.unpack_from("<I", data, 32)[0] != CHERRY_BLAST:
+                raise SystemExit("FAIL: the small missile's explosion is not where expected")
+            data = data[:8] + struct.pack("<f", speed) + data[12:32] + struct.pack("<I", FLARE_BLAST) + data[36:]
         shot.append(sub(tag, data))
     for tag, data in next(f for _, i, f in esp.records(nuka, {"WEAP"}) if i == SENTRY_LAUNCHER):
         if tag == "EDID":
@@ -211,6 +219,25 @@ def shooter(weapon_id, shot_id, edid, speed):
     return record("WEAP", weapon_id, b"".join(weapon)), record("PROJ", shot_id, b"".join(shot))
 
 
+def friendly_blast():
+    """The flares' explosion and the enchantment it carries."""
+    hurt = record("ENCH", FLARE_HURT, b"".join([
+        text("EDID", "PAXCherryFlareHurt"), sub("OBND", bytes(12)), sub("ENIT", dict(vanilla("ENCH", GRENADE_ENCH))["ENIT"]),
+        u32("EFID", DAMAGE_CONTACT), sub("EFIT", struct.pack("<fII", BLAST_DAMAGE, 0, 0)), sub("CTDA", HOSTILE_TO_PLAYER)]))
+    body = []
+    for tag, data in next(f for _, i, f in esp.records(str(GAME.parent / "DLCNukaWorld.esm"), {"EXPL"}) if i == CHERRY_BLAST):
+        if tag == "EDID":
+            data = b"PAXCherryFlareBlast\0"
+        elif tag == "MNAM":                     # the enchantment goes before it, as in vanilla's grenades
+            body.append(u32("EITM", FLARE_HURT))
+        elif tag == "DATA":
+            if struct.unpack_from("<f", data, 28)[0] != BLAST_DAMAGE:
+                raise SystemExit("FAIL: the cherry explosion's damage is not where expected")
+            data = data[:28] + struct.pack("<f", 0.0) + data[32:]
+        body.append(sub(tag, data))
+    return record("EXPL", FLARE_BLAST, b"".join(body)), hurt
+
+
 def launcher():
     """The launchers' groups: the script effect, the torso's worn enchantment that carries it, the weapon with its projectile, and the credit spell."""
     effect = script_effect(LAUNCHER_EFFECT, "PAXCherryLauncherEffect", "PAX:CherryLauncher", "Nuka Cherry Launchers")
@@ -223,7 +250,8 @@ def launcher():
     words = {"EDID": b"PAXCherryCredit\0", "FULL": b"Nuka Cherry Launchers\0", "DESC": b"\0", "EFIT": struct.pack("<fII", 1.0, 0, 0)}
     credit = record("SPEL", CREDIT, b"".join(sub(t, words.get(t, d)) for t, d in bite))
     gun, shot = shooter(FLARE, FLARE_SHOT, "PAXCherryFlare", FLARE_SPEED)
-    return [("MGEF", [effect]), ("ENCH", [ench]), ("WEAP", [gun]), ("PROJ", [shot]), ("SPEL", [credit])]
+    blast, hurt = friendly_blast()
+    return [("MGEF", [effect]), ("ENCH", [ench, hurt]), ("EXPL", [blast]), ("WEAP", [gun]), ("PROJ", [shot]), ("SPEL", [credit])]
 
 
 CLONED = set()

@@ -70,6 +70,7 @@ Design (owner): this suit is special, so its mods are fixed and may sit on piece
 - **What is fired:** our copy of `DLC04SentryBotRightShoulderClusterLauncher` `010213A5` with our copy of the shell's small missile `010213A8`, speed 800 instead of 1000 so that it comes down sooner (gravity 2.0, 20 damage within about 125 units *(read)*). The big shell `010213A7` itself bursts after 0.8 s; tried, the owner liked the small ones better.
 - The tubes stand upright, so the missiles start at height 170, above the helmet, 10 out to each side.
 - **Shots from a point give no XP** *(played)*. Fix, not played: the wearer does 1 damage to each enemy in reach with `DoCombatSpellApply`, after Scrappy's pellet from the wearer, which was enough.
+- **Enemies only:** our copy of the cherry explosion does 0 damage and carries an enchantment (`DamageHealthContact` `001A03FD`, 20) with the condition `IsHostileToActor` (function 719) on `PlayerRef`. The damage may ignore armor *(not checked)*. Built, not played.
 - **Trigger:** `OnItemEquipped` on the player, which `HC_ManagerScript` uses to notice food and drink *(source)*. A first build fired on a block or gun bash and gave the heal through two spells of ours; replaced the same day, never played.
 
 # From the roadmap (moved here word for word, 2026-12-23)
