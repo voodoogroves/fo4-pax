@@ -21,7 +21,7 @@ The shot: a trail behind a runner; otherwise two shells straight up.
 - **The fuse:** 1 second after the drink (`Fuse`; was 2.5, the owner found that too long, 2026-12-25). Built, not installed or played. Right message?
 - Knobs: `Flare` in the script, `FLARE_SPEED` in `build/cherrybomb.py`.
 - **XP works** (played 2026-12-25): the player deals the damage (`CherryFlareHit.psc`).
-- **Auto-drink** (built 2026-12-25, not played): below 35% health or 10% AP, in combat or not, every 15 seconds at most (`Pump`). Does it drink and fire? Burning Cherries fast is wanted (owner).
+- **Auto-drink** (built 2026-12-25; first try did nothing: the exit save showed the torso's script had started before the update, with the health and AP lookups empty. It now refreshes itself on load; not played): below 35% health or 10% AP, in combat or not, every 15 seconds at most (`Pump`). Does it drink and fire? Burning Cherries fast is wanted (owner).
 - **Enemies only** (built 2026-12-24): the owner took no damage from the bombs (played 2026-12-25). Settlers are unbothered by them (played 2026-12-25). Do ghouls still get hurt? Are a companion and settlers unhurt, and do they stay friendly?
 
 **First launch (2026-12-24): drinking fired nothing.** The exit save showed the script running on the torso with every form found, and most likely no launch: the drink signal did not arrive, or the weapon read as away. The next build counted Cherries to fire anyway and listed the signals.

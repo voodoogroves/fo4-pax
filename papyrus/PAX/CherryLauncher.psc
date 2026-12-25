@@ -46,19 +46,11 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	wearer = akTarget
-	flareGun = Game.GetFormFromFile(0x00000A87, "PAX.esp") as Weapon               ; PAXCherryFlare, slower, so that it comes down sooner
-	shellGun = Game.GetFormFromFile(0x00000A8C, "PAX.esp") as Weapon               ; PAXCherryShell, bursts into five that float down
-	shell = Game.GetForm(0x000CABA3) as Ammo                                       ; the ammo the sentry's launcher names
-	blast = Game.GetForm(0x0022D0F9) as Sound                                      ; WPNRobotSentryBotClusterLauncherFire
-	warmCherry = Game.GetForm(0x00048360) as Potion                                ; NukaColaCherry
-	coldCherry = Game.GetForm(0x00178B24) as Potion                                ; NukaColaCherry_Cold
-	health = Game.GetForm(0x000002D4) as ActorValue
-	actionPoints = Game.GetForm(0x000002D5) as ActorValue
-	Form marker = Game.GetForm(0x0000003B)                                         ; XMarker, invisible
-	If !flareGun || !shellGun || !shell || !warmCherry || !coldCherry || !health || !actionPoints || !marker
+	If !FindForms()
 		Debug.Notification("PAX launchers: something is missing")
 		Return
 	EndIf
+	Form marker = Game.GetForm(0x0000003B)                                         ; XMarker, invisible
 	active = true
 	waiting = false
 	points = new ObjectReference[0]
@@ -75,6 +67,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	RegisterForRemoteEvent(wearer, "OnItemEquipped")
+	RegisterForRemoteEvent(wearer, "OnPlayerLoadGame")
 	StartTimer(0.5, PumpTimer)
 	If Testing
 		held = Cherries()
@@ -83,9 +76,34 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	EndIf
 EndEvent
 
+bool Function FindForms()
+	flareGun = Game.GetFormFromFile(0x00000A87, "PAX.esp") as Weapon               ; PAXCherryFlare, slower, so that it comes down sooner
+	shellGun = Game.GetFormFromFile(0x00000A8C, "PAX.esp") as Weapon               ; PAXCherryShell, bursts into five that float down
+	shell = Game.GetForm(0x000CABA3) as Ammo                                       ; the ammo the sentry's launcher names
+	blast = Game.GetForm(0x0022D0F9) as Sound                                      ; WPNRobotSentryBotClusterLauncherFire
+	warmCherry = Game.GetForm(0x00048360) as Potion                                ; NukaColaCherry
+	coldCherry = Game.GetForm(0x00178B24) as Potion                                ; NukaColaCherry_Cold
+	health = Game.GetForm(0x000002D4) as ActorValue
+	actionPoints = Game.GetForm(0x000002D5) as ActorValue
+	Return flareGun && shellGun && shell && warmCherry && coldCherry && health && actionPoints
+EndFunction
+
+; A torso that was already on when the mod was updated keeps running with the old version's variables: whatever is new would be empty, and the watch on
+; health and Action Points never started (found in the owner's save, 2026-12-25). So look everything up again and restart the watch.
+Function Refresh()
+	If active && FindForms()
+		StartTimer(0.5, PumpTimer)
+	EndIf
+EndFunction
+
+Event Actor.OnPlayerLoadGame(Actor akSender)
+	Refresh()
+EndEvent
+
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	active = false
 	UnregisterForRemoteEvent(akTarget, "OnItemEquipped")
+	UnregisterForRemoteEvent(akTarget, "OnPlayerLoadGame")
 	CancelTimer(FuseTimer)
 	CancelTimer(GapTimer)
 	CancelTimer(PumpTimer)
@@ -222,6 +240,11 @@ EndFunction
 
 ; Test only: a Cherry went and nothing fired.
 Function CountCherries()
+	If !shellGun || !health                    ; from before this version, and not yet listening for a load
+		RegisterForRemoteEvent(wearer, "OnPlayerLoadGame")
+		Refresh()
+		Debug.Notification("Cherry launchers updated")
+	EndIf
 	int now = Cherries()
 	If now < held && wearer.IsInPowerArmor()
 		Utility.Wait(0.5)                      ; let the drink and the launch come in
