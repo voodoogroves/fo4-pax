@@ -1,7 +1,7 @@
 # Dark Whisperer: handoff
 
 Phase: Prototype
-Updated: 2026-12-24. Branch: `feature/whisperer-layout`.
+Updated: 2026-12-24. No active branch; everything built is in `main`.
 
 - **State:** the new layout in [`sheet.md`](sheet.md) is built and installed, not played. Models and look did not change.
 - **Files:** `build/whisperer.py` (`layout()`, `getaway()`, `WORN`), `papyrus/PAX/WhispererPulse.psc` (torso), `WhispererReach.psc` and `WhispererRoar.psc` (helmet), `models/writewhisperer.py`
