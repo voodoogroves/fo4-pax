@@ -9,7 +9,7 @@ Updated: 2026-12-25. The launcher is in `main`.
 
 ## Next
 1. The play checklist waits for [`../play-session.md`](../play-session.md). Then the prototype is done.
-2. Test messages are off (`Testing` in both scripts). "Cherry launchers primed. Move!" on a drink and "Cherry Bomb!" at the launch stay (owner; the second is built, not played).
+2. Test messages are off (`Testing` in both scripts). Only "Cherry Bomb!" at the launch stays (owner; built, not played).
 
 ## What the test launch answers
 **The trigger (owner, 2026-12-24, to try):** drinking a Nuka Cherry. Fires from a favorites slot and from the Pip-Boy (played). Since 2026-12-25 the weapon does not matter (built, not played).

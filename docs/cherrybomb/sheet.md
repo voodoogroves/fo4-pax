@@ -15,7 +15,7 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 
 **Numbers:** Lining C. Fast and strong, but clearly below a top T-51.
 
-**The launchers** (owner, 2026-12-24)**:** drinking a Nuka Cherry, warm or cold, weapon out or not, lights a 1 second fuse, with a message that stays in the game ("Cherry launchers primed. Move!", then "Cherry Bomb!" as they go; owner), because picking a favorite while sprinting is hard. Then the launchers fire. They start at once if you sprint, or when the fuse runs out.
+**The launchers** (owner, 2026-12-24)**:** drinking a Nuka Cherry, warm or cold, weapon out or not, lights a 1 second fuse, because picking a favorite while sprinting is hard. One message: "Cherry Bomb!" as they launch (owner). Then the launchers fire. They start at once if you sprint, or when the fuse runs out.
 
 - **Run:** ten small cherry bombs go nearly straight up, in pairs, like a plane's flares, and come down behind you, on whoever is chasing.
 - **Stand or walk:** each tube sends a shell straight up; it bursts about 3 m up *(worked out)* into eight small bombs that fly out wide and fizz down around you (owner, 2026-12-25).
