@@ -16,7 +16,7 @@ Updated: 2026-12-25. Branch `feature/cherry-launcher`, not merged.
 **The trigger (owner, 2026-12-24, to try):** drinking a Nuka Cherry. Fires from a favorites slot and from the Pip-Boy (played). Since 2026-12-25 the weapon does not matter (built, not played).
 
 The shot: a trail behind a runner; otherwise two shells straight up.
-- **The shell** (burst lowered twice, 2026-12-25; this version not played): straight up, bursts just over the tubes into eight small bombs each, thrown wide. The owner saw no fizz in the last one. Can you see the small bombs now? If not, check that the burst throws them at all. Knobs: `SHELL_SPEED`, `SHELL_FUSE`, `FIZZ_*` in `build/cherrybomb.py`.
+- **The shell: approved** (played 2026-12-25, "they look good and they sound good"): bursts just over the tubes into eight small bombs each, thrown wide. Knobs: `SHELL_SPEED`, `SHELL_FUSE`, `FIZZ_*` in `build/cherrybomb.py`.
 - **White glow and light** on every small bomb and the shell (`models/writeflare.py`, `FLARE_LIGHT`). White enough?
 - **The fuse:** 1 second after the drink (`Fuse`; was 2.5, the owner found that too long, 2026-12-25). Built, not installed or played. Right message?
 - Knobs: `Flare` in the script, `FLARE_SPEED` in `build/cherrybomb.py`.
