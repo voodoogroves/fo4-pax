@@ -7,12 +7,15 @@ Runs while the torso is worn: an effect of its worn enchantment (build/cherrybom
 
 The tubes stand upright, so each shell starts from an invisible point above its tube, clear of the helmet, and lobs forward.
 TEST BUILD (Testing): drinks take turns between two ways of firing, because it is not known which one is safe for the wearer and gives XP:
+and it is not known which signal of the drink arrives, so the Cherries are also counted: one fewer always fires, weapon out or not, and a message
+lists the signals heard (remote, direct, removed) and whether the weapon read as out.
 A, from the points above the tubes; B, from the wearer. A message names the way, then the largest sudden loss of health in the next 3 seconds.}
 
 ; Settings (script constants: changing them needs only a recompile).
 bool Property Testing = true AutoReadOnly      ; false for the release build
 float Property Gap = 0.5 AutoReadOnly          ; seconds before the next shot, against key mashing
 int Property GapTimer = 1 AutoReadOnly
+int Property CountTimer = 2 AutoReadOnly       ; test only
 
 Actor wearer
 Weapon launcher
@@ -25,6 +28,8 @@ ObjectReference rightPoint
 bool active
 bool waiting
 bool fromWearer
+int held                                       ; test only: Cherries at the last count
+string heard                                   ; test only: the signals since the last count
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()
@@ -47,6 +52,14 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	rightPoint = wearer.PlaceAtMe(marker, 1, false, false)
 	If active
 		RegisterForRemoteEvent(wearer, "OnItemEquipped")
+		If Testing
+			AddInventoryEventFilter(warmCherry)
+			AddInventoryEventFilter(coldCherry)
+			held = Cherries()
+			heard = ""
+			Debug.Notification("Cherry launchers ready")
+			StartTimer(0.3, CountTimer)
+		EndIf
 	Else
 		RemovePoints()                         ; taken off while the points were being made
 	EndIf
@@ -56,6 +69,8 @@ Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	active = false
 	UnregisterForRemoteEvent(akTarget, "OnItemEquipped")
 	CancelTimer(GapTimer)
+	CancelTimer(CountTimer)
+	RemoveAllInventoryEventFilters()
 	RemovePoints()
 EndEvent
 
@@ -78,10 +93,58 @@ Event Actor.OnItemEquipped(Actor akSender, Form akBaseObject, ObjectReference ak
 	If akBaseObject != warmCherry && akBaseObject != coldCherry
 		Return
 	EndIf
+	If Testing
+		Hear("remote")
+		Return
+	EndIf
 	If active && !waiting && wearer.IsInPowerArmor() && wearer.IsWeaponDrawn()
 		Launch()
 	EndIf
 EndEvent
+
+; Test only, from here to Launch.
+Event OnItemEquipped(Form akBaseObject, ObjectReference akReference)
+	If Testing && (akBaseObject == warmCherry || akBaseObject == coldCherry)
+		Hear("direct")
+	EndIf
+EndEvent
+
+Event OnItemRemoved(Form akBaseItem, int aiItemCount, ObjectReference akItemReference, ObjectReference akDestContainer)
+	If Testing && (akBaseItem == warmCherry || akBaseItem == coldCherry)
+		Hear("removed")
+	EndIf
+EndEvent
+
+Function Hear(string asSignal)
+	string out = "-away "
+	If wearer && wearer.IsWeaponDrawn()
+		out = "-out "
+	EndIf
+	heard = heard + asSignal + out
+EndFunction
+
+int Function Cherries()
+	Return wearer.GetItemCount(warmCherry) + wearer.GetItemCount(coldCherry)
+EndFunction
+
+Function CountCherries()
+	int now = Cherries()
+	If now < held && wearer.IsInPowerArmor()
+		string said = heard
+		If said == ""
+			said = "nothing"
+		EndIf
+		Debug.Notification("Cherry heard: " + said)
+		Launch()
+	EndIf
+	If now != held
+		heard = ""
+	EndIf
+	held = now
+	If active
+		StartTimer(0.3, CountTimer)
+	EndIf
+EndFunction
 
 Function Launch()
 	waiting = true
@@ -155,5 +218,7 @@ EndFunction
 Event OnTimer(int aiTimerID)
 	If aiTimerID == GapTimer
 		waiting = false
+	ElseIf aiTimerID == CountTimer && active
+		CountCherries()
 	EndIf
 EndEvent

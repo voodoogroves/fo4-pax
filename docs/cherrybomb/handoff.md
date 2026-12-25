@@ -24,6 +24,8 @@ Drinks take turns between two ways of firing, named on screen: **A** from points
 
 If neither way does both, the next thing to try is `Spell.RemoteCast`, which names an actor to blame.
 
+**First launch (2026-12-24): drinking fired nothing.** The exit save showed the script running on the torso with every form found, and most likely no launch: the drink signal did not arrive, or the weapon read as away. The test build now also counts Cherries (one fewer always fires) and says which signals it heard. Keep the signal that works, then put the weapon check back.
+
 ## Know first
 - **Clean save, newly crafted torso.** An old one keeps Kinetic Dynamo.
 - Backup of the plugin: `work/backups/PAX-before-cherry-launcher.esp`.
