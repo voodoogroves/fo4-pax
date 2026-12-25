@@ -2,29 +2,33 @@ Scriptname PAX:CherryLauncher extends ActiveMagicEffect
 {Cherry Bomb's torso: drinking a Nuka Cherry with a weapon or fists up lights a fuse and says so on screen, because sprinting and picking a
 favorite at once is hard. Then ten small cherry missiles go nearly straight up from the two tubes, pair by pair like a plane's flares. They start as
 soon as the wearer sprints, or when the fuse runs out. Running, they come down behind the wearer; standing, in a ring around them (Flare).
-The game itself uses up the bottle and gives its health and Action Points. With the weapon away it is only a drink. In power armor only.
+The game itself uses up the bottle and gives its health and Action Points. Out of combat with the weapon away it is only a drink. In power armor only.
+In combat the torso also drinks one by itself, like the Medic Pump, on low health or low Action Points (Pump).
 The drink is seen by the event OnItemEquipped, as the game's own survival script does (HC_ManagerScript).
 Runs while the torso is worn: an effect of its worn enchantment (build/cherrybomb.py) carries this script.
 
 The missiles are fired by our own weapon and projectile (PAXCherryFlare) from invisible points above the tubes: shots from the wearer came out
-behind them and hit them (played 2026-12-24). Shots from points earn no XP, so each enemy in reach also takes 1 damage from the wearer (Tag).
-Testing: messages for a launch, for the largest sudden loss of health after it, and for a drink that did not fire.}
+behind them and hit them (played 2026-12-24). The blasts' damage is dealt by CherryFlareHit.
+Testing: messages for a drink by the torso and for a drink that did not fire.}
 
 ; Settings (script constants: changing them needs only a recompile). 70 units are about a meter.
 bool Property Testing = true AutoReadOnly      ; false for the release build
 int Property Shots = 10 AutoReadOnly           ; every other one from each tube
-float Property Trail = 1400.0 AutoReadOnly     ; how far behind a runner enemies are credited
-float Property Ring = 500.0 AutoReadOnly       ; the same all around someone standing
 float Property Gap = 2.0 AutoReadOnly          ; seconds from a launch to the next drink that counts: the points have to be free again
 float Property Fuse = 1.0 AutoReadOnly         ; seconds to start sprinting after the drink
+float Property LowHealth = 0.35 AutoReadOnly   ; the torso drinks below this part of full health (owner, 2026-12-25)
+float Property LowPoints = 0.10 AutoReadOnly   ; or below this part of full Action Points (owner, 2026-12-25)
+float Property PumpRest = 15.0 AutoReadOnly    ; seconds between two drinks by the torso
 int Property FuseTimer = 3 AutoReadOnly
+int Property PumpTimer = 4 AutoReadOnly
 int Property GapTimer = 1 AutoReadOnly
 int Property CountTimer = 2 AutoReadOnly       ; test only
 
 Actor wearer
 Weapon flareGun
 Ammo shell
-Spell credit
+ActorValue health
+ActorValue actionPoints
 Sound blast
 Potion warmCherry
 Potion coldCherry
@@ -42,13 +46,14 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	EndIf
 	wearer = akTarget
 	flareGun = Game.GetFormFromFile(0x00000A87, "PAX.esp") as Weapon               ; PAXCherryFlare, slower, so that it comes down sooner
-	credit = Game.GetFormFromFile(0x00000A86, "PAX.esp") as Spell                  ; PAXCherryCredit, 1 damage
 	shell = Game.GetForm(0x000CABA3) as Ammo                                       ; the ammo the sentry's launcher names
 	blast = Game.GetForm(0x0022D0F9) as Sound                                      ; WPNRobotSentryBotClusterLauncherFire
 	warmCherry = Game.GetForm(0x00048360) as Potion                                ; NukaColaCherry
 	coldCherry = Game.GetForm(0x00178B24) as Potion                                ; NukaColaCherry_Cold
+	health = Game.GetForm(0x000002D4) as ActorValue
+	actionPoints = Game.GetForm(0x000002D5) as ActorValue
 	Form marker = Game.GetForm(0x0000003B)                                         ; XMarker, invisible
-	If !flareGun || !credit || !shell || !warmCherry || !coldCherry || !marker
+	If !flareGun || !shell || !warmCherry || !coldCherry || !health || !actionPoints || !marker
 		Debug.Notification("PAX launchers: something is missing")
 		Return
 	EndIf
@@ -68,6 +73,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	RegisterForRemoteEvent(wearer, "OnItemEquipped")
+	StartTimer(0.5, PumpTimer)
 	If Testing
 		held = Cherries()
 		Debug.Notification("Cherry launchers ready")
@@ -80,6 +86,7 @@ Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	UnregisterForRemoteEvent(akTarget, "OnItemEquipped")
 	CancelTimer(FuseTimer)
 	CancelTimer(GapTimer)
+	CancelTimer(PumpTimer)
 	CancelTimer(CountTimer)
 	RemovePoints()
 EndEvent
@@ -99,34 +106,65 @@ Event Actor.OnItemEquipped(Actor akSender, Form akBaseObject, ObjectReference ak
 	If !active || (akBaseObject != warmCherry && akBaseObject != coldCherry)
 		Return
 	EndIf
-	bool out = wearer.IsWeaponDrawn()
+	bool ready = wearer.IsWeaponDrawn() || wearer.IsInCombat()
 	If Testing
-		heard = heard + "drink, weapon out " + out + ", waiting " + waiting + ". "
+		heard = heard + "drink, ready " + ready + ", waiting " + waiting + ". "
 	EndIf
-	If out && !waiting && wearer.IsInPowerArmor()
-		waiting = true
-		fired = true
-		fuseLeft = Fuse
-		Debug.Notification("Cherry launchers primed. Move!")      ; stays in the release build (owner)
-		StartTimer(0.1, FuseTimer)
+	If ready
+		Prime()
 	EndIf
 EndEvent
+
+Function Prime()
+	If !wearer.IsInPowerArmor() || waiting         ; waiting is read last: the call before it lets other threads in
+		Return
+	EndIf
+	waiting = true
+	fired = true
+	fuseLeft = Fuse
+	Debug.Notification("Cherry launchers primed. Move!")          ; stays in the release build (owner)
+	StartTimer(0.1, FuseTimer)
+EndFunction
+
+; Twice a second: in combat, on low health or low Action Points, drink a Cherry (warm ones first) and light the fuse. Weapon out or not (owner).
+Function Pump()
+	float next = 0.5
+	If !waiting && wearer.IsInCombat() && wearer.IsInPowerArmor() && !wearer.IsDead()
+		float healthLeft = wearer.GetValuePercentage(health)
+		float pointsLeft = wearer.GetValuePercentage(actionPoints)
+		If healthLeft < LowHealth || pointsLeft < LowPoints
+			Potion bottle = warmCherry
+			If wearer.GetItemCount(warmCherry) < 1
+				bottle = coldCherry
+			EndIf
+			If wearer.GetItemCount(bottle) > 0
+				next = PumpRest
+				wearer.EquipItem(bottle, false, true)
+				If Testing
+					Debug.Notification("Torso drank: health " + ((healthLeft * 100.0) as int) + "%, AP " + ((pointsLeft * 100.0) as int) + "%")
+				EndIf
+				Prime()                        ; the drink's own signal does this too; whichever comes second does nothing
+			EndIf
+		EndIf
+	EndIf
+	If active
+		StartTimer(next, PumpTimer)
+	EndIf
+EndFunction
 
 ; Looks for a sprint every 0.1 seconds until the fuse is out.
 Function Burn()
 	fuseLeft -= 0.1
 	If !wearer.IsInPowerArmor()
 		waiting = false
-	ElseIf wearer.IsSprinting()
-		Launch(true)
-	ElseIf fuseLeft <= 0.0
-		Launch(false)
+	ElseIf wearer.IsSprinting() || fuseLeft <= 0.0
+		Launch()
 	Else
 		StartTimer(0.1, FuseTimer)
 	EndIf
 EndFunction
 
-Function Launch(bool running)
+Function Launch()
 	StartTimer(Gap, GapTimer)
 	If blast
 		blast.Play(wearer)
@@ -142,16 +180,6 @@ Function Launch(bool running)
 		Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", "Flare", args)       ; each on its own thread: the calls wait for a frame
 		i += 1
 	EndWhile
-	Var[] line = new Var[5]
-	line[0] = wearer
-	line[1] = credit
-	line[2] = Ring
-	If running
-		line[2] = Trail
-	EndIf
-	line[3] = running
-	line[4] = Testing
-	Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", "Tag", line)
 EndFunction
 
 ; Move one point above its tube and fire it nearly straight up. A pair goes every 0.3 seconds from where the wearer is by then, and is in the air for
@@ -179,55 +207,6 @@ Function Flare(ObjectReference akPoint, Actor akWearer, Weapon akGun, Ammo akShe
 	akPoint.MoveTo(akWearer, side * Math.cos(heading) - 20.0 * Math.sin(heading), -side * Math.sin(heading) - 20.0 * Math.cos(heading), 170.0, false)
 	akPoint.SetAngle(lean - 90.0, 0.0, heading + toward)
 	akGun.Fire(akPoint, akShell)
-EndFunction
-
-; Every enemy within reach, all around or, for a runner, behind, takes 1 damage from the wearer, so that a kill counts as theirs. Then the test messages.
-Function Tag(Actor akWearer, Spell akCredit, float afReach, bool abBehind, bool abTesting) global
-	Actor[] done = new Actor[0]
-	int[] kinds = new int[5]
-	kinds[0] = 0x00013794       ; ActorTypeNPC
-	kinds[1] = 0x00013795       ; ActorTypeCreature
-	kinds[2] = 0x0002CB73       ; ActorTypeRobot
-	kinds[3] = 0x0006D7B6       ; ActorTypeSuperMutant
-	kinds[4] = 0x000EAFB7       ; ActorTypeGhoul
-	int k = 0
-	While k < kinds.Length
-		ObjectReference[] found = akWearer.FindAllReferencesWithKeyword(Game.GetForm(kinds[k]), afReach)
-		int i = 0
-		While found && i < found.Length
-			Actor who = found[i] as Actor
-			If who && who != akWearer && done.Find(who) < 0 && !who.IsDead() && who.IsHostileToActor(akWearer)
-				If (!abBehind || Math.abs(akWearer.GetHeadingAngle(who)) > 90.0) && akWearer.HasDirectLOS(who)
-					done.Add(who)
-					akWearer.DoCombatSpellApply(akCredit, who)
-				EndIf
-			EndIf
-			i += 1
-		EndWhile
-		k += 1
-	EndWhile
-	If !abTesting
-		Return
-	EndIf
-	string what = "Cherry ring: "
-	If abBehind
-		what = "Cherry trail: "
-	EndIf
-	Debug.Notification(what + done.Length + " enemies tagged")
-	ActorValue health = Game.GetForm(0x000002D4) as ActorValue
-	float last = akWearer.GetValue(health)
-	float worst = 0.0
-	int looks = 0
-	While looks < 30            ; the drink adds health a little at a time, so a blast shows as a sudden drop between two looks
-		Utility.Wait(0.1)
-		float now = akWearer.GetValue(health)
-		If last - now > worst
-			worst = last - now
-		EndIf
-		last = now
-		looks += 1
-	EndWhile
-	Debug.Notification(what + "biggest hit on you " + (worst as int))
 EndFunction
 
 int Function Cherries()
@@ -260,6 +239,10 @@ Event OnTimer(int aiTimerID)
 		EndIf
 	ElseIf aiTimerID == GapTimer
 		waiting = false
+	ElseIf aiTimerID == PumpTimer
+		If active
+			Pump()
+		EndIf
 	ElseIf aiTimerID == CountTimer && active
 		CountCherries()
 	EndIf

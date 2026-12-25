@@ -16,7 +16,7 @@ import struct
 
 import esp
 import settext
-from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, script_effect, sub, text, u32
+from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, naming, record, script_effect, sub, text, u32
 
 TEXT = settext.read_text("cherrybomb")
 
@@ -65,12 +65,12 @@ COST = {"PAXCherryBombTorso": 0x1D0331}                   # the launchers cost w
 # The torso's launchers: a script effect on its worn enchantment. Ids 0x02000A82 and 0x02000A83 (the drink as spells) are retired.
 LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x02000A80, 0x02000A81
 # The launchers' weapon (the sentry's launcher), its projectile (the small missile of the sentry's cluster shell, slower so that it comes down sooner)
-# and the 1 damage each enemy takes from the wearer, so that kills give XP. Ids 0x02000A84 and 0x02000A85 (a faster missile, for a line ahead) are retired.
+# and the spell the player hurts each enemy caught with (CherryFlareHit.psc), so that kills give XP. Ids 0x02000A84 and 0x02000A85 (a faster missile, for a line ahead) are retired.
 CREDIT, FLARE, FLARE_SHOT = 0x02000A86, 0x02000A87, 0x02000A88
 CHILD_SPEED, FLARE_SPEED = 1000.0, 800.0
-# The flares' blast: a copy of the sentry's cherry explosion that does no damage itself, but carries an enchantment that does the same damage only to
-# whoever is hostile to the player, so the wearer, companions and settlers are spared (owner, 2026-12-24).
-FLARE_BLAST, FLARE_HURT = 0x02000A89, 0x02000A8A
+# The flares' blast: a copy of the sentry's cherry explosion that does no damage itself, but carries an enchantment whose script has the player do the same damage,
+# only to whoever is hostile to the player, so the wearer, companions and settlers are spared (owner, 2026-12-24).
+FLARE_BLAST, FLARE_HURT, FLARE_HIT = 0x02000A89, 0x02000A8A, 0x02000A8B
 CHERRY_BLAST, BLAST_DAMAGE = 0x010505EA, 20.0             # DLC04SentryShoulderCherryExplosion
 GRENADE_ENCH = 0x2458BF                                   # EnchPlasmaGrenadeEnergyDmg: how vanilla puts an effect on an explosion
 HOSTILE_TO_PLAYER = struct.pack("<B3xfH2x5I", 0, 1.0, 719, 0x14, 0, 0, 0, 0xFFFFFFFF)      # IsHostileToActor(PlayerRef) == 1, asked of whoever is caught
@@ -220,10 +220,18 @@ def shooter(weapon_id, shot_id, edid, speed):
 
 
 def friendly_blast():
-    """The flares' explosion and the enchantment it carries."""
+    """The flares' explosion, the enchantment it carries, and that enchantment's script effect."""
+    data = bytearray(dict(vanilla("MGEF", DAMAGE_CONTACT))["DATA"])                 # on contact, at once: as the damage effect, but running a script
+    if struct.unpack_from("<2I", data, 64) != (0, 0x2D4) or struct.unpack_from("<2I", data, 80) != (1, 1):
+        raise SystemExit("FAIL: the damage effect is not laid out as expected")
+    struct.pack_into("<I", data, 0, 0xE00)                                          # no duration, magnitude or area; not hostile in itself
+    struct.pack_into("<2I", data, 64, 1, 0xFFFFFFFF)                                # the script archetype, no actor value
+    hit = record("MGEF", FLARE_HIT, b"".join([
+        text("EDID", "PAXCherryFlareHitEffect"), attached_script("PAX:CherryFlareHit"), text("FULL", "Nuka Cherry Launchers"),
+        sub("DATA", bytes(data)), sub("SNDD", b""), sub("DNAM", bytes(4))]))
     hurt = record("ENCH", FLARE_HURT, b"".join([
         text("EDID", "PAXCherryFlareHurt"), sub("OBND", bytes(12)), sub("ENIT", dict(vanilla("ENCH", GRENADE_ENCH))["ENIT"]),
-        u32("EFID", DAMAGE_CONTACT), sub("EFIT", struct.pack("<fII", BLAST_DAMAGE, 0, 0)), sub("CTDA", HOSTILE_TO_PLAYER)]))
+        u32("EFID", FLARE_HIT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0)), sub("CTDA", HOSTILE_TO_PLAYER)]))
     body = []
     for tag, data in next(f for _, i, f in esp.records(str(GAME.parent / "DLCNukaWorld.esm"), {"EXPL"}) if i == CHERRY_BLAST):
         if tag == "EDID":
@@ -235,7 +243,7 @@ def friendly_blast():
                 raise SystemExit("FAIL: the cherry explosion's damage is not where expected")
             data = data[:28] + struct.pack("<f", 0.0) + data[32:]
         body.append(sub(tag, data))
-    return record("EXPL", FLARE_BLAST, b"".join(body)), hurt
+    return record("EXPL", FLARE_BLAST, b"".join(body)), hurt, hit
 
 
 def launcher():
@@ -247,11 +255,11 @@ def launcher():
     bite = vanilla("SPEL", DOG_BITE)
     if [struct.unpack("<I", d)[0] for t, d in bite if t == "EFID"] != [DAMAGE_CONTACT]:
         raise SystemExit("FAIL: the damage spell is not as expected")
-    words = {"EDID": b"PAXCherryCredit\0", "FULL": b"Nuka Cherry Launchers\0", "DESC": b"\0", "EFIT": struct.pack("<fII", 1.0, 0, 0)}
+    words = {"EDID": b"PAXCherryCredit\0", "FULL": b"Nuka Cherry Launchers\0", "DESC": b"\0", "EFIT": struct.pack("<fII", BLAST_DAMAGE, 0, 0)}
     credit = record("SPEL", CREDIT, b"".join(sub(t, words.get(t, d)) for t, d in bite))
     gun, shot = shooter(FLARE, FLARE_SHOT, "PAXCherryFlare", FLARE_SPEED)
-    blast, hurt = friendly_blast()
-    return [("MGEF", [effect]), ("ENCH", [ench, hurt]), ("EXPL", [blast]), ("WEAP", [gun]), ("PROJ", [shot]), ("SPEL", [credit])]
+    blast, hurt, hit = friendly_blast()
+    return [("MGEF", [effect, hit]), ("ENCH", [ench, hurt]), ("EXPL", [blast]), ("WEAP", [gun]), ("PROJ", [shot]), ("SPEL", [credit])]
 
 
 CLONED = set()

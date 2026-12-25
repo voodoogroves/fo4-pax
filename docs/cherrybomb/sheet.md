@@ -20,7 +20,8 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 - **Run:** they come down behind you, on whoever is chasing.
 - **Stand:** they come down in a ring around you, about 3 to 4 m out (proposed).
 - **Only enemies get hurt** (owner): the blast does 20 damage to whoever is hostile to the player, and none to the wearer, companions or settlers.
-- The drink does what it always does: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35), and its rads. Weapon away, or the launchers still busy: only a drink. Kills give XP.
+- The drink does what it always does: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35), and its rads. Weapon away out of combat, or the launchers still busy: only a drink. Kills should give XP.
+- **The torso drinks one by itself** (owner, 2026-12-25): in combat, below 35% health or 10% AP, weapon out or not, at most once every 15 seconds. It takes warm ones first and lights the fuse like any other.
 
 **Recipe:** the torso still costs what Kinetic Dynamo and Lining C cost, plus 2 coolant caps.
 
