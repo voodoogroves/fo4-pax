@@ -1,7 +1,7 @@
 # Berserker: handoff
 
 Phase: Prototype
-Updated: 2026-12-24. Branch: `feature/aggro-legs`; the rest is in `main` (PR #83).
+Updated: 2026-12-24. No active branch; everything built is in `main` (PR #84).
 
 - **State:** the new layout in [`sheet.md`](sheet.md) is built and read back from the plugin (2026-12-24), installed, **not played**. The tether is out. Models and look did not change.
 - **Files:** `build/berserker.py`, `models/writeberserker.py`, `papyrus/PAX/BerserkerRoar.psc`; quick build `build/berserker-quick.sh`

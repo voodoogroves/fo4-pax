@@ -163,5 +163,5 @@ Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launc
 
 1. Sapper: tool damage on the torso, Dense on the left arm. Extended the same day: the torso's ability is **Handy** (tool damage, longer throws).
 2. Scrappy: Optimized Bracers on the left leg, the bleed on the helmet.
-3. PR #84: its legs change before it merges. Done 2026-12-24: it now holds Berserker's whole new layout.
+3. PR #84: its legs change before it merges. Done: merged 2026-12-24 with Berserker's whole new layout.
 4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down.

@@ -1,7 +1,7 @@
 # Bulwark: handoff
 
 Phase: Prototype
-Updated: 2026-12-24. Branch: `feature/bulwark-new-layout`.
+Updated: 2026-12-24. No active branch; everything built is in `main` (PR #91).
 
 - **State:** the new layout is built, and every piece was read back from the plugin. **Played and working (2026-12-24):** Guardian's heal, the taunt from the helmet, Kinetic Dynamo and Medic Pump from the legs. The left arm is now vanilla's Braced instead of our own shield perk, and reads 15 in game (0 without it). The tether is out. Models and look did not change.
 - **Files:** `build/sentry.py`, `models/writesentry.py`, `papyrus/PAX/SentryTaunt.psc` (helmet), `papyrus/PAX/SentryGuardian.psc` (torso); quick build `build/sentry-quick.sh`
