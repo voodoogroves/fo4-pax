@@ -1,9 +1,9 @@
 Scriptname PAX:CherryLauncher extends ActiveMagicEffect
-{Cherry Bomb's torso: drinking a Nuka Cherry with a weapon or fists up lights a fuse and says so on screen, because sprinting and picking a
-favorite at once is hard. Then ten small cherry missiles go nearly straight up from the two tubes, pair by pair like a plane's flares. They start as
-soon as the wearer sprints, or when the fuse runs out. Running, they come down behind the wearer; standing, in a ring around them (Flare).
-The game itself uses up the bottle and gives its health and Action Points. Out of combat with the weapon away it is only a drink. In power armor only.
-In combat the torso also drinks one by itself, like the Medic Pump, on low health or low Action Points (Pump).
+{Cherry Bomb's torso: drinking a Nuka Cherry in power armor lights a short fuse and says so on screen. Then ten small cherry missiles go from the
+two tubes, as soon as the wearer sprints or when the fuse runs out. Sprinting, they go nearly straight up, pair by pair like a plane's flares, and come
+down behind the wearer; otherwise they fizz out ahead, at random moments, heights and angles (Flare). Weapon out or not, in combat or not (owner).
+The game itself uses up the bottle and gives its health and Action Points.
+The torso also drinks one by itself, like the Medic Pump, on low health or low Action Points, in combat or not: a sports car guzzles fuel (Pump).
 The drink is seen by the event OnItemEquipped, as the game's own survival script does (HC_ManagerScript).
 Runs while the torso is worn: an effect of its worn enchantment (build/cherrybomb.py) carries this script.
 
@@ -106,13 +106,10 @@ Event Actor.OnItemEquipped(Actor akSender, Form akBaseObject, ObjectReference ak
 	If !active || (akBaseObject != warmCherry && akBaseObject != coldCherry)
 		Return
 	EndIf
-	bool ready = wearer.IsWeaponDrawn() || wearer.IsInCombat()
 	If Testing
-		heard = heard + "drink, ready " + ready + ", waiting " + waiting + ". "
+		heard = heard + "drink, waiting " + waiting + ". "
 	EndIf
-	If ready
-		Prime()
-	EndIf
+	Prime()
 EndEvent
 
 Function Prime()
@@ -126,10 +123,10 @@ Function Prime()
 	StartTimer(0.1, FuseTimer)
 EndFunction
 
-; Twice a second: in combat, on low health or low Action Points, drink a Cherry (warm ones first) and light the fuse. Weapon out or not (owner).
+; Twice a second: on low health or low Action Points, drink a Cherry (warm ones first) and light the fuse.
 Function Pump()
 	float next = 0.5
-	If !waiting && wearer.IsInCombat() && wearer.IsInPowerArmor() && !wearer.IsDead()
+	If !waiting && wearer.IsInPowerArmor() && !wearer.IsDead()
 		float healthLeft = wearer.GetValuePercentage(health)
 		float pointsLeft = wearer.GetValuePercentage(actionPoints)
 		If healthLeft < LowHealth || pointsLeft < LowPoints
@@ -182,30 +179,30 @@ Function Launch()
 	EndWhile
 EndFunction
 
-; Move one point above its tube and fire it nearly straight up. A pair goes every 0.3 seconds from where the wearer is by then, and is in the air for
-; about 1.3 seconds (worked out). Sprinting: a little back and to its own side, so the blasts follow behind. Not sprinting: out from the wearer, each
-; pair to opposite sides and turned from the last, so the ten make a ring about 3 to 4 meters out; a blast reaches about 2.
+; Move one point above its tube and fire it. Sprinting: nearly straight up, a pair every 0.3 seconds from where the wearer is by then, a little back and
+; to its own side, so the blasts follow behind. Not sprinting: all ten within about a third of a second, each at its own moment, height and angle, fanned
+; out the way the wearer faces when it goes; they land about 8 meters ahead (worked out).
 Function Flare(ObjectReference akPoint, Actor akWearer, Weapon akGun, Ammo akShell, int aiNumber) global
-	int pair = aiNumber / 2
 	float side = 10.0
 	If aiNumber % 2 == 0
 		side = -side
 	EndIf
-	Utility.Wait(0.25 + 0.3 * pair + Utility.RandomFloat(0.0, 0.08))
-	float lean                                     ; degrees off straight up
-	float toward                                   ; which way it leans, clockwise from where the wearer faces
+	float pitch                                    ; degrees, up is negative
+	float turn                                     ; clockwise from where the wearer faces
 	If akWearer.IsSprinting()
+		Utility.Wait(0.25 + 0.3 * (aiNumber / 2) + Utility.RandomFloat(0.0, 0.08))
 		float back = Utility.RandomFloat(6.0, 16.0)
 		float out = Utility.RandomFloat(2.0, 12.0)
-		lean = Math.sqrt(back * back + out * out)
-		toward = 180.0 - Math.atan(out / back) * side / 10.0
+		pitch = Math.sqrt(back * back + out * out) - 90.0
+		turn = 180.0 - Math.atan(out / back) * side / 10.0
 	Else
-		lean = Utility.RandomFloat(11.0, 16.0)
-		toward = 90.0 * side / 10.0 + 36.0 * pair + Utility.RandomFloat(-12.0, 12.0)
+		Utility.Wait(Utility.RandomFloat(0.01, 0.35))
+		pitch = -Utility.RandomFloat(20.0, 34.0)
+		turn = Utility.RandomFloat(-4.0, 14.0) * side / 10.0
 	EndIf
 	float heading = akWearer.GetAngleZ()
 	akPoint.MoveTo(akWearer, side * Math.cos(heading) - 20.0 * Math.sin(heading), -side * Math.sin(heading) - 20.0 * Math.cos(heading), 170.0, false)
-	akPoint.SetAngle(lean - 90.0, 0.0, heading + toward)
+	akPoint.SetAngle(pitch, 0.0, heading + turn)
 	akGun.Fire(akPoint, akShell)
 EndFunction
 
@@ -213,7 +210,7 @@ int Function Cherries()
 	Return wearer.GetItemCount(warmCherry) + wearer.GetItemCount(coldCherry)
 EndFunction
 
-; Test only: a Cherry went and nothing fired. With the weapon away that is right.
+; Test only: a Cherry went and nothing fired.
 Function CountCherries()
 	int now = Cherries()
 	If now < held && wearer.IsInPowerArmor()

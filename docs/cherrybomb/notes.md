@@ -71,6 +71,7 @@ Design (owner): this suit is special, so its mods are fixed and may sit on piece
 - The tubes stand upright, so the missiles start at height 170, above the helmet, 10 out to each side.
 - **Shots from a point give no XP** *(played)*. The wearer doing 1 damage to each enemy in reach gave none either *(played 2026-12-25)*, probably because the blast still landed the last blow. Now the blast's enchantment only runs `CherryFlareHit.psc` on each hostile caught, and the player does all 20 damage with `DoCombatSpellApply`. Built, not played. If it fails: `Spell.RemoteCast`, which names an actor to blame.
 - **Enemies only:** our copy of the cherry explosion does 0 damage and carries an enchantment with the condition `IsHostileToActor` (function 719) on `PlayerRef`. The damage (`DamageHealthContact` `001A03FD`) may ignore armor *(not checked)*. The wearer takes none and settlers do not mind *(played 2026-12-25)*.
+- **Standing shot (2026-12-25):** the ring was a compromise; the owner asked for the random "fizz" of the ten small missiles back.
 - **Trigger:** `OnItemEquipped` on the player, which `HC_ManagerScript` uses to notice food and drink *(source)*. A first build fired on a block or gun bash and gave the heal through two spells of ours; replaced the same day, never played.
 
 # From the roadmap (moved here word for word, 2026-12-23)

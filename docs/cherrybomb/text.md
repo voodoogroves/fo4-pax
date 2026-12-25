@@ -12,8 +12,8 @@ recipe: Uses up the matching T-51 piece, a servo mod, a Lining C and a car part.
 
 ## torso
 name: Cherry Bomb torso
-description: A T-51 torso with a pair of launcher tubes on the back tanks. Drink a Nuka Cherry with your weapon out, then stand your ground or run.
-abilities: Drinking a Nuka Cherry with a weapon or fists up primes the launchers. Small cherry bombs go up like flares: run, and they land behind you; stay, and they land in a ring around you.
+description: A T-51 torso with a pair of launcher tubes on the back tanks. Drink a Nuka Cherry, then stand your ground or run. If you run low, it drinks one for you.
+abilities: Drinking a Nuka Cherry primes the launchers, and the torso drinks one for you when health or AP runs low. Ten small cherry bombs fizz out: run, and they land behind you; stay, and they go out ahead.
 
 ## left arm
 name: Cherry Bomb left arm

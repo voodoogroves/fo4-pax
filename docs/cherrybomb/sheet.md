@@ -15,13 +15,13 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 
 **Numbers:** Lining C. Fast and strong, but clearly below a top T-51.
 
-**The launchers** (owner, 2026-12-24, still being tried)**:** drinking a Nuka Cherry, warm or cold, with a weapon or fists up lights a 1 second fuse, with a message that stays in the game ("Cherry launchers primed. Move!"), because picking a favorite while sprinting is hard. Then ten small cherry bombs go nearly straight up, in pairs, like a plane's flares. They start at once if you sprint, or when the fuse runs out.
+**The launchers** (owner, 2026-12-24, still being tried)**:** drinking a Nuka Cherry, warm or cold, weapon out or not, lights a 1 second fuse, with a message that stays in the game ("Cherry launchers primed. Move!"), because picking a favorite while sprinting is hard. Then ten small cherry bombs go off. They start at once if you sprint, or when the fuse runs out.
 
-- **Run:** they come down behind you, on whoever is chasing.
-- **Stand:** they come down in a ring around you, about 3 to 4 m out (proposed).
+- **Run:** they go nearly straight up, in pairs, like a plane's flares, and come down behind you, on whoever is chasing.
+- **Stand or walk:** they fizz out ahead of you, each at its own random moment, height and angle (owner, 2026-12-25; replaces the ring).
 - **Only enemies get hurt** (owner): the blast does 20 damage to whoever is hostile to the player, and none to the wearer, companions or settlers.
-- The drink does what it always does: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35), and its rads. Weapon away out of combat, or the launchers still busy: only a drink. Kills should give XP.
-- **The torso drinks one by itself** (owner, 2026-12-25): in combat, below 35% health or 10% AP, weapon out or not, at most once every 15 seconds. It takes warm ones first and lights the fuse like any other.
+- The drink does what it always does: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35), and its rads. While the launchers are still busy, only a drink. Kills should give XP.
+- **The torso drinks one by itself** (owner, 2026-12-25): below 35% health or 10% AP, in combat or not, at most once every 15 seconds. It takes warm ones first and lights the fuse like any other. It burns through Cherries fast, on purpose: a sports car guzzles fuel.
 
 **Recipe:** the torso still costs what Kinetic Dynamo and Lining C cost, plus 2 coolant caps.
 
