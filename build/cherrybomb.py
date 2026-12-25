@@ -72,6 +72,12 @@ CHILD_SPEED, FLARE_SPEED = 1000.0, 800.0
 # only to whoever is hostile to the player, so the wearer, companions and settlers are spared (owner, 2026-12-24).
 FLARE_BLAST, FLARE_HURT, FLARE_HIT = 0x02000A89, 0x02000A8A, 0x02000A8B
 CHERRY_BLAST, BLAST_DAMAGE = 0x010505EA, 20.0             # DLC04SentryShoulderCherryExplosion
+# Standing or walking: a shell from each tube goes straight up, bursts near the top of its climb, and its five small bombs float down (owner, 2026-12-25).
+SHELL, SHELL_SHOT, SHELL_BURST, FIZZ_SHOT, FLARE_LIGHT = 0x02000A8C, 0x02000A8D, 0x02000A8E, 0x02000A8F, 0x02000A90
+CLUSTER_BURST, MISSILE_LIGHT = 0x010213A9, 0x21635B       # DLC04SentryShoulderClusterExplosionChild; FXMissileLightSmall
+SHELL_SPEED, SHELL_FUSE = 900.0, 0.5                      # bursts about 6 m up (worked out); vanilla 1700 and 0.8
+FIZZ_SPEED, FIZZ_GRAVITY = 500.0, 1.0                     # vanilla 1000 and 2.0
+FIZZ_CONE, FIZZ_COUNT = 30.0, 5                           # as vanilla
 GRENADE_ENCH = 0x2458BF                                   # EnchPlasmaGrenadeEnergyDmg: how vanilla puts an effect on an explosion
 HOSTILE_TO_PLAYER = struct.pack("<B3xfH2x5I", 0, 1.0, 719, 0x14, 0, 0, 0, 0xFFFFFFFF)      # IsHostileToActor(PlayerRef) == 1, asked of whoever is caught
 DOG_BITE, DAMAGE_CONTACT = 0x1D4AB8, 0x1A03FD             # PerkDogmeatBleedingDmg, a one-effect hostile spell, and its effect DamageHealthContact
@@ -192,21 +198,39 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
     return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": words["word"], "T-51c": words["word"]}), arma
 
 
-def shooter(weapon_id, shot_id, edid, speed):
-    """A weapon and its projectile for the launcher script: the sentry's launcher, firing the small missile of its cluster shell at our speed."""
-    nuka = str(GAME.parent / "DLCNukaWorld.esm")
-    shot, weapon = [], []
-    for tag, data in next(f for _, i, f in esp.records(nuka, {"PROJ"}) if i == CLUSTER_CHILD):
+def nuka_record(kind, form):
+    return next(f for _, i, f in esp.records(str(GAME.parent / "DLCNukaWorld.esm"), {kind}) if i == form)
+
+
+def missile(shot_id, edid, source, model, was, gravity, speed, blast, fuse=None):
+    """A copy of one of the sentry's cluster projectiles: our white model and light, gravity, speed and explosion, and the time to its burst.
+    was: the vanilla (gravity, speed, explosion), to be sure of the places."""
+    shot = []
+    for tag, data in nuka_record("PROJ", source):
+        if tag in ("DEST", "DSTD", "DSTF"):     # the shell can be shot down, with a vanilla blast that would hurt anyone: ours cannot
+            continue
         if tag == "EDID":
             data = edid.encode() + b"Shot\0"
-        elif tag == "DNAM":                     # flags and type, gravity, speed
-            if struct.unpack_from("<2f", data, 4) != (2.0, CHILD_SPEED):
-                raise SystemExit("FAIL: the small missile's gravity and speed are not where expected")
-            if struct.unpack_from("<I", data, 32)[0] != CHERRY_BLAST:
-                raise SystemExit("FAIL: the small missile's explosion is not where expected")
-            data = data[:8] + struct.pack("<f", speed) + data[12:32] + struct.pack("<I", FLARE_BLAST) + data[36:]
+        elif tag == "MODL":
+            data = b"PAX\\Effects\\" + model + b"\0"
+        elif tag == "DNAM":                     # flags and type, gravity, speed, range, light, muzzle light, proximity, timer, explosion
+            if struct.unpack_from("<2f", data, 4) + struct.unpack_from("<I", data, 32) != was:
+                raise SystemExit("FAIL: %s: the projectile's settings are not where expected" % edid)
+            data = bytearray(data)
+            struct.pack_into("<2f", data, 4, gravity, speed)
+            struct.pack_into("<I", data, 16, FLARE_LIGHT)
+            struct.pack_into("<I", data, 32, blast)
+            if fuse:
+                struct.pack_into("<f", data, 28, fuse)
+            data = bytes(data)
         shot.append(sub(tag, data))
-    for tag, data in next(f for _, i, f in esp.records(nuka, {"WEAP"}) if i == SENTRY_LAUNCHER):
+    return record("PROJ", shot_id, b"".join(shot))
+
+
+def shooter(weapon_id, shot_id, edid):
+    """A weapon for the launcher script: the sentry's launcher, firing our projectile."""
+    weapon = []
+    for tag, data in nuka_record("WEAP", SENTRY_LAUNCHER):
         if tag == "EDID":
             data = edid.encode() + b"\0"
         elif tag == "DESC":                     # the master's texts are string table numbers
@@ -216,7 +240,35 @@ def shooter(weapon_id, shot_id, edid, speed):
                 raise SystemExit("FAIL: the sentry launcher's projectile is not where expected")
             data = data[:PROJECTILE_AT] + struct.pack("<I", shot_id) + data[PROJECTILE_AT + 4:]
         weapon.append(sub(tag, data))
-    return record("WEAP", weapon_id, b"".join(weapon)), record("PROJ", shot_id, b"".join(shot))
+    return record("WEAP", weapon_id, b"".join(weapon))
+
+
+def shots():
+    """The flares for a sprint; the shell that goes straight up and bursts into five slower, floating ones; and their white light."""
+    small, big = (2.0, CHILD_SPEED, CHERRY_BLAST), (2.5, 1700.0, CLUSTER_BURST)
+    burst = []
+    for tag, data in nuka_record("EXPL", CLUSTER_BURST):
+        if tag == "EDID":
+            data = b"PAXCherryShellBurst\0"
+        elif tag == "DATA":                     # what it throws, and at the end the cone in degrees and the number
+            if struct.unpack_from("<I", data, 20)[0] != CLUSTER_CHILD or struct.unpack_from("<fI", data, 76) != (30.0, 5):
+                raise SystemExit("FAIL: the shell's burst is not laid out as expected")
+            data = data[:20] + struct.pack("<I", FIZZ_SHOT) + data[24:76] + struct.pack("<fI", FIZZ_CONE, FIZZ_COUNT)
+        burst.append(sub(tag, data))
+    light = []
+    for tag, data in vanilla("LIGH", MISSILE_LIGHT):
+        if tag == "EDID":
+            data = b"PAXCherryFlareLight\0"
+        elif tag == "DATA":                     # time, radius, colour
+            if data[8:11] != bytes((250, 193, 75)):
+                raise SystemExit("FAIL: the missile light's colour is not where expected")
+            data = data[:8] + bytes((255, 248, 240)) + data[11:]
+        light.append(sub(tag, data))
+    return [("LIGH", [record("LIGH", FLARE_LIGHT, b"".join(light))]), ("EXPL", [record("EXPL", SHELL_BURST, b"".join(burst))]),
+            ("WEAP", [shooter(FLARE, FLARE_SHOT, "PAXCherryFlare"), shooter(SHELL, SHELL_SHOT, "PAXCherryShell")]),
+            ("PROJ", [missile(FLARE_SHOT, "PAXCherryFlare", CLUSTER_CHILD, b"CherryFlare.nif", small, 2.0, FLARE_SPEED, FLARE_BLAST),
+                      missile(SHELL_SHOT, "PAXCherryShell", CLUSTER, b"CherryShell.nif", big, 2.5, SHELL_SPEED, SHELL_BURST, SHELL_FUSE),
+                      missile(FIZZ_SHOT, "PAXCherryFizz", CLUSTER_CHILD, b"CherryFlare.nif", small, FIZZ_GRAVITY, FIZZ_SPEED, FLARE_BLAST)])]
 
 
 def friendly_blast():
@@ -257,9 +309,8 @@ def launcher():
         raise SystemExit("FAIL: the damage spell is not as expected")
     words = {"EDID": b"PAXCherryCredit\0", "FULL": b"Nuka Cherry Launchers\0", "DESC": b"\0", "EFIT": struct.pack("<fII", BLAST_DAMAGE, 0, 0)}
     credit = record("SPEL", CREDIT, b"".join(sub(t, words.get(t, d)) for t, d in bite))
-    gun, shot = shooter(FLARE, FLARE_SHOT, "PAXCherryFlare", FLARE_SPEED)
     blast, hurt, hit = friendly_blast()
-    return [("MGEF", [effect, hit]), ("ENCH", [ench, hurt]), ("EXPL", [blast]), ("WEAP", [gun]), ("PROJ", [shot]), ("SPEL", [credit])]
+    return [("MGEF", [effect, hit]), ("ENCH", [ench, hurt]), ("EXPL", [blast]), ("SPEL", [credit])]
 
 
 CLONED = set()
@@ -269,5 +320,5 @@ def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     CLONED.clear()
     made = [piece(*p) for p in PIECES]
-    return launcher() + [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+    return launcher() + shots() + [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [o for m in made for o in m[0]]), ("ARMA", [m[4] for m in made if m[4]])]

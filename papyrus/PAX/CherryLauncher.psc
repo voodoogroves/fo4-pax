@@ -1,7 +1,7 @@
 Scriptname PAX:CherryLauncher extends ActiveMagicEffect
-{Cherry Bomb's torso: drinking a Nuka Cherry in power armor lights a short fuse and says so on screen. Then ten small cherry missiles go from the
-two tubes, as soon as the wearer sprints or when the fuse runs out. Sprinting, they go nearly straight up, pair by pair like a plane's flares, and come
-down behind the wearer; otherwise they fizz out ahead, at random moments, heights and angles (Flare). Weapon out or not, in combat or not (owner).
+{Cherry Bomb's torso: drinking a Nuka Cherry in power armor lights a short fuse and says so on screen. The launch comes as soon
+as the wearer sprints or when the fuse runs out. Sprinting, ten small cherry missiles go nearly straight up, pair by pair like a plane's flares, and come
+down behind the wearer; otherwise each tube sends a shell straight up that bursts into five, and they fizz down (Flare). Weapon out or not, in combat or not (owner).
 The game itself uses up the bottle and gives its health and Action Points.
 The torso also drinks one by itself, like the Medic Pump, on low health or low Action Points, in combat or not: a sports car guzzles fuel (Pump).
 The drink is seen by the event OnItemEquipped, as the game's own survival script does (HC_ManagerScript).
@@ -26,6 +26,7 @@ int Property CountTimer = 2 AutoReadOnly       ; test only
 
 Actor wearer
 Weapon flareGun
+Weapon shellGun
 Ammo shell
 ActorValue health
 ActorValue actionPoints
@@ -46,6 +47,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	EndIf
 	wearer = akTarget
 	flareGun = Game.GetFormFromFile(0x00000A87, "PAX.esp") as Weapon               ; PAXCherryFlare, slower, so that it comes down sooner
+	shellGun = Game.GetFormFromFile(0x00000A8C, "PAX.esp") as Weapon               ; PAXCherryShell, bursts into five that float down
 	shell = Game.GetForm(0x000CABA3) as Ammo                                       ; the ammo the sentry's launcher names
 	blast = Game.GetForm(0x0022D0F9) as Sound                                      ; WPNRobotSentryBotClusterLauncherFire
 	warmCherry = Game.GetForm(0x00048360) as Potion                                ; NukaColaCherry
@@ -53,7 +55,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	health = Game.GetForm(0x000002D4) as ActorValue
 	actionPoints = Game.GetForm(0x000002D5) as ActorValue
 	Form marker = Game.GetForm(0x0000003B)                                         ; XMarker, invisible
-	If !flareGun || !shell || !warmCherry || !coldCherry || !health || !actionPoints || !marker
+	If !flareGun || !shellGun || !shell || !warmCherry || !coldCherry || !health || !actionPoints || !marker
 		Debug.Notification("PAX launchers: something is missing")
 		Return
 	EndIf
@@ -166,43 +168,51 @@ Function Launch()
 	If blast
 		blast.Play(wearer)
 	EndIf
+	bool up = !wearer.IsSprinting()
+	Weapon gun = flareGun
+	int count = Shots
+	If up
+		gun = shellGun
+		count = 2
+	EndIf
 	int i = 0
-	While points && i < points.Length
-		Var[] args = new Var[5]
+	While points && i < points.Length && i < count
+		Var[] args = new Var[6]
 		args[0] = points[i]
 		args[1] = wearer
-		args[2] = flareGun
+		args[2] = gun
 		args[3] = shell
 		args[4] = i
+		args[5] = up
 		Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", "Flare", args)       ; each on its own thread: the calls wait for a frame
 		i += 1
 	EndWhile
 EndFunction
 
-; Move one point above its tube and fire it. Sprinting: nearly straight up, a pair every 0.3 seconds from where the wearer is by then, a little back and
-; to its own side, so the blasts follow behind. Not sprinting: all ten within about a third of a second, each at its own moment, height and angle, fanned
-; out the way the wearer faces when it goes; they land about 8 meters ahead (worked out).
-Function Flare(ObjectReference akPoint, Actor akWearer, Weapon akGun, Ammo akShell, int aiNumber) global
+; Move one point above its tube and fire it. Flares (sprinting): nearly straight up, a pair every 0.3 seconds from where the wearer is by then, a little
+; back and to its own side, so the blasts follow behind. Shells: straight up, a touch to their own side; each bursts into five small bombs that
+; float down around the wearer.
+Function Flare(ObjectReference akPoint, Actor akWearer, Weapon akGun, Ammo akShell, int aiNumber, bool abShell) global
 	float side = 10.0
 	If aiNumber % 2 == 0
 		side = -side
 	EndIf
-	float pitch                                    ; degrees, up is negative
-	float turn                                     ; clockwise from where the wearer faces
-	If akWearer.IsSprinting()
+	float lean                                     ; degrees off straight up
+	float toward                                   ; which way it leans, clockwise from where the wearer faces
+	If abShell
+		Utility.Wait(Utility.RandomFloat(0.01, 0.2))
+		lean = Utility.RandomFloat(2.0, 7.0)
+		toward = 90.0 * side / 10.0
+	Else
 		Utility.Wait(0.25 + 0.3 * (aiNumber / 2) + Utility.RandomFloat(0.0, 0.08))
 		float back = Utility.RandomFloat(6.0, 16.0)
 		float out = Utility.RandomFloat(2.0, 12.0)
-		pitch = Math.sqrt(back * back + out * out) - 90.0
-		turn = 180.0 - Math.atan(out / back) * side / 10.0
-	Else
-		Utility.Wait(Utility.RandomFloat(0.01, 0.35))
-		pitch = -Utility.RandomFloat(20.0, 34.0)
-		turn = Utility.RandomFloat(-4.0, 14.0) * side / 10.0
+		lean = Math.sqrt(back * back + out * out)
+		toward = 180.0 - Math.atan(out / back) * side / 10.0
 	EndIf
 	float heading = akWearer.GetAngleZ()
 	akPoint.MoveTo(akWearer, side * Math.cos(heading) - 20.0 * Math.sin(heading), -side * Math.sin(heading) - 20.0 * Math.cos(heading), 170.0, false)
-	akPoint.SetAngle(pitch, 0.0, heading + turn)
+	akPoint.SetAngle(lean - 90.0, 0.0, heading + toward)
 	akGun.Fire(akPoint, akShell)
 EndFunction
 

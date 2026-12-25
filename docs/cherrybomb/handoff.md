@@ -4,7 +4,7 @@ Phase: Prototype
 Updated: 2026-12-25. Branch `feature/cherry-launcher`, not merged.
 
 - **State:** the set is built, played and locked. The torso's launchers fire and are being tuned; Kinetic Dynamo is out.
-- **Files:** `build/cherrybomb.py`, `papyrus/PAX/CherryLauncher.psc`, `CherryFlareHit.psc`, `models/writecherrybomb.py`, `writebowl.py`, `makecherry.py`
+- **Files:** `build/cherrybomb.py`, `papyrus/PAX/CherryLauncher.psc`, `CherryFlareHit.psc`, `models/writecherrybomb.py`, `writeflare.py`, `writebowl.py`, `makecherry.py`
 - **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
@@ -15,11 +15,12 @@ Updated: 2026-12-25. Branch `feature/cherry-launcher`, not merged.
 ## What the test launch answers
 **The trigger (owner, 2026-12-24, to try):** drinking a Nuka Cherry. Fires from a favorites slot and from the Pip-Boy (played). Since 2026-12-25 the weapon does not matter (built, not played).
 
-The shot: ten small cherry bombs straight up, in pairs: a trail behind a runner; otherwise a random fizz ahead.
-- **The fizz** (built 2026-12-25, not played; replaces the ring): the timing and angles of the ten small missiles from the second comparison, about 8 m ahead *(worked out)*. Does it look like fizz, and can you see it?
+The shot: a trail behind a runner; otherwise two shells straight up.
+- **The shell** (built 2026-12-25, not played; replaces the ring, then the random fizz ahead, which the owner had mixed up with the big shell): straight up, bursts into five that float down. Does it burst high enough, spread well, and can you see it? Knobs: `SHELL_SPEED`, `SHELL_FUSE`, `FIZZ_*` in `build/cherrybomb.py`.
+- **White glow and light** on every small bomb and the shell (`models/writeflare.py`, `FLARE_LIGHT`). White enough?
 - **The fuse:** 1 second after the drink (`Fuse`; was 2.5, the owner found that too long, 2026-12-25). Built, not installed or played. Right message?
 - Knobs: `Flare` in the script, `FLARE_SPEED` in `build/cherrybomb.py`.
-- **XP:** 1 damage from the wearer gave none. Now the player does all of the damage (`CherryFlareHit.psc`); built, not played. Do enemies still get hurt, and does "Cherry kill, yours: True" come with XP?
+- **XP works** (played 2026-12-25): the player deals the damage (`CherryFlareHit.psc`).
 - **Auto-drink** (built 2026-12-25, not played): below 35% health or 10% AP, in combat or not, every 15 seconds at most (`Pump`). Does it drink and fire? Burning Cherries fast is wanted (owner).
 - **Enemies only** (built 2026-12-24): the owner took no damage from the bombs (played 2026-12-25). Settlers are unbothered by them (played 2026-12-25). Do ghouls still get hurt? Are a companion and settlers unhurt, and do they stay friendly?
 

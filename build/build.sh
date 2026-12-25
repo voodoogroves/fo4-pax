@@ -100,6 +100,9 @@ python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombLeftLeg.ni
 python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombRightLeg.nif" --piece rleg
 python3 -I "$REPO/models/writebowl.py" "$MESHES" "$MESHES/meshes/dlc04/clothes/nukaspacesuit/nukaspacesuitf_helmetglass.nif" "$CB/CherryBombHelmet.nif" \
 	--cowl "$MESHES/meshes/dlc04/clothes/nukaspacesuit/nukaspacesuitf_body.nif" --chrome
+# The launchers' shell and small bombs, glowing white.
+extract "Fallout4 - Meshes.ba2" meshes/effects/cluster01projectile.nif meshes/effects/clusterminiprojectile.nif
+python3 -I "$REPO/models/writeflare.py" "$MESHES" "$MOD/Meshes/PAX/Effects"
 PA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
 for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg; do
 	cp "$PA/pa_t51_${pair%%:*}_1st.nif" "$CB/CherryBomb${pair##*:}_1st.nif" 2>/dev/null || true
