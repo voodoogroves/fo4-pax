@@ -1,7 +1,7 @@
 # Super T-45: handoff
 
 Phase: Prototype
-Updated: 2026-12-24. Branch `feature/super-layout`.
+Updated: 2026-12-24. No active branch; everything built is in `main` (PR #93).
 
 - **State:** the new layout in [`sheet.md`](sheet.md) is built, read back from the plugin and installed, **not played**. All six pieces are locked. Models and look did not change.
 - **Files:** `build/supert45.py`, `models/writesuper.py`, `papyrus/PAX/SuperPiece.psc`, `SuperHelmet.psc`, `SuperDisguise.psc`
