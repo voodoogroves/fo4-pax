@@ -7,7 +7,7 @@
 | Piece | The one thing it does | From |
 |---|---|---|
 | Helmet | **Gets into heads:** a kill makes enemies nearby flee (20 s cooldown), and +10 to the chance to pacify | The pacify bonus moved from the right arm |
-| Torso | **The way out when cornered:** a block sends a frenzy pulse (30 s cooldown); under 20% health, half damage and slowed time | The pulse moved from the left arm; the +25% speed is gone |
+| Torso | **The way out when cornered:** a block, or a gun bash, sends a frenzy pulse (30 s cooldown); under 20% health, half damage and slowed time | The pulse moved from the left arm; the +25% speed is gone |
 | Arms | Stealth only | Their effects moved away |
 | Legs | Sleek: 5% faster a leg while sneaking | No change |
 | Every piece | Shadowed and Muffled | No change |
@@ -17,6 +17,7 @@
 No tether: every piece works without the Dark Whisperer torso.
 
 ## Details
+- **Block or bash (owner, 2026-12-24):** a gun cannot block, so a bash with a gun sets it off too, hit or miss. Shared script: `papyrus/PAX/Defend.psc`.
 - **Owner, 2026-12-24:** the frenzy pulse on the torso; the getaway stays on the torso (a leg was planned); the pacify bonus on the helmet; Sleek stays on both legs; 20% health and half damage, as played before.
 - **The slowed time** is the vanilla legendary effect: in combat only, 15 seconds, no cooldown. It starts again each time your health drops under 20%.
 - **The aura** comes from the torso's script now, not the left arm's. It lasts 5 minutes and each pulse renews it.
@@ -29,6 +30,7 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 
 ## Play checklist
 - [ ] A block sends the pulse with only the torso on; a second block within 30 seconds does not
+- [ ] A gun bash sends the pulse, hit or miss, in first and third person; shooting and aiming do not
 - [ ] The aura shows with the torso on, goes when it comes off, and is there after fast travel
 - [ ] Under 20% health in combat: time slows and hits do about half; you are not faster. Test without another Martyr's piece on
 - [ ] A kill makes enemies nearby flee, at most every 20 seconds

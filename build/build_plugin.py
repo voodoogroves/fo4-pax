@@ -381,7 +381,8 @@ def script_effect(effect_id, edid, script, name):
         sub("DATA", medic["DATA"]), sub("SNDD", b""), sub("DNAM", bytes(4))]))
 
 
-def build():
+def build(extra=()):
+    """The whole plugin. extra: more (tag, [records]) groups, for a test build (build/test/build_bash.py)."""
     leg_mods, legs, leg_recipes = map(list, zip(*(crafted_leg(*spec) for spec in LEGS)))
     volley_aim, volley_weapon = volley_gun()
     torso_effect, guns = torso_effects()
@@ -398,7 +399,7 @@ def build():
               ("OMOD", leg_mods), ("INNR", names)]
     import berserker, cherrybomb, sapper, sentry, supert45, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
     for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
-                                                                  ("MGEF", [r for r in bundles if r[:4] == b"MGEF"])]:
+                                                                  ("MGEF", [r for r in bundles if r[:4] == b"MGEF"]), *extra]:
         found = next((g for g in groups if g[0] == tag), None)
         if found:
             found[1].extend(records)

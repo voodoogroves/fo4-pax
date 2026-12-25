@@ -14,8 +14,8 @@ recipe: Uses up a Raider piece, yours or one in the workshop. Nothing from it ca
 
 ## torso
 name: Scrappy Raider Torso
-description: Two shotguns in the chest fire a spread when you block, one shell a time. Optimized Bracers: power attacks cost less.
-abilities: Blocking fires the shotguns, one shell each time. Optimized Bracers.
+description: Two shotguns in the chest fire a spread when you block, or bash with a gun, one shell a time. Optimized Bracers: power attacks cost less.
+abilities: A block or a gun bash fires the shotguns, one shell each time. Optimized Bracers.
 
 ## left arm
 name: Scrappy Raider Brick Left Arm

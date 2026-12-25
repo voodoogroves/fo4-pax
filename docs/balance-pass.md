@@ -55,10 +55,10 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Super T-45** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Braced | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
-| **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on block; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
-| **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block, Optimized Bracers | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
+| **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on a block or gun bash; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
+| **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on a block or gun bash, Optimized Bracers | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
 | **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
-| **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
+| **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block or gun bash staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
 Linings and looks are not changed by this pass.
 
@@ -81,6 +81,7 @@ Linings and looks are not changed by this pass.
 
 ### Pharos
 
+- **Owner (2026-12-24):** the flash goes off on a block or a gun bash; extend `papyrus/PAX/Defend.psc`. Bulwark stays on block only.
 - **In one line:** stay in the light and you are safe; come at it and you are blinded.
 - **Owner:** the resistance boost is on the helmet, the stagger flash on the torso.
 - **Proposed:** the boost is for allies only, about +50 / +50, 14 m; the flash does little or no damage and has a 10 second cooldown; Medic Pump on the right leg.
