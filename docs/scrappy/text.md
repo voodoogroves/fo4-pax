@@ -14,8 +14,8 @@ recipe: Uses up a Raider piece, yours or one in the workshop. Nothing from it ca
 
 ## torso
 name: Scrappy Raider Torso
-description: Two shotguns in the chest fire a spread when you block, one shell a time.
-abilities: Blocking fires the shotguns, one shell each time.
+description: Two shotguns in the chest fire a spread when you block, one shell a time. Optimized Bracers: power attacks cost less.
+abilities: Blocking fires the shotguns, one shell each time. Optimized Bracers.
 
 ## left arm
 name: Scrappy Raider Brick Left Arm
@@ -29,8 +29,8 @@ abilities: Hydraulic Bracers.
 
 ## left leg
 name: Scrappy Raider Left Leg
-description: Optimized Bracers: power attacks cost less.
-abilities: Optimized Bracers.
+description: Calibrated Shocks: you can carry more.
+abilities: Calibrated Shocks.
 
 ## right leg
 name: Scrappy Raider Right Leg

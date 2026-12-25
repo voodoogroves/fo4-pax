@@ -166,13 +166,15 @@ BRICK_NAMING = 0x02000893
 # nothing to swap. Keyed by the piece's name.
 RAIDER_SUIT = 0x00078593                            # ma_PA_Raider, the only mod keyword the pieces keep
 HYDRAULIC, RUSTY, SHOCKS, OPTIMIZED = 0x0020374A, 0x00184191, 0x001D0272, 0x001D0325   # vanilla Raider Misc mods
-SLOT = {"Scrappy Raider Right Leg": SHOCKS,
+SLOT = {"Scrappy Raider Left Leg": SHOCKS, "Scrappy Raider Right Leg": SHOCKS,
         "Scrappy Raider Bladed Right Arm": HYDRAULIC, "Scrappy Raider Brick Left Arm": HYDRAULIC}
 # Moved off their own slot (owner, 2026-12-24): the bleed is on the helmet, its home on Pack Pouncer too, so two can never be worn together.
-HIDDEN = {"Scrappy Raider Helmet": (RUSTY,), "Scrappy Raider Left Leg": (OPTIMIZED,)}
-BUNDLE = {"Scrappy Raider Helmet": 0x02000A7B, "Scrappy Raider Left Leg": 0x02000A7C}   # ids; the effects follow from FIRST_BUNDLE_EFFECT
+# Optimized Bracers join the shotguns on the torso, which were not strong enough alone.
+HIDDEN = {"Scrappy Raider Helmet": (RUSTY,), "Scrappy Raider Torso": (OPTIMIZED,)}
+BUNDLE = {"Scrappy Raider Helmet": 0x02000A7B, "Scrappy Raider Torso": 0x02000A7F}   # ids; the effects follow from FIRST_BUNDLE_EFFECT
 FIRST_BUNDLE_EFFECT = 0x02000A7D
-# Retired with the old layout, never reuse: 0x02000951 to 0x02000954 (the bladed arm's and the helmet's bundles), 0x02000894 to 0x02000896 (the brick arm's armor ignore).
+# Retired with the old layout, never reuse: 0x02000951 to 0x02000954 (the bladed arm's and the helmet's bundles), 0x02000894 to 0x02000896 (the brick arm's armor ignore),
+# 0x020008C1 (the torso's enchantment with the guns alone) and 0x02000A7C (a left leg bundle, installed for an hour).
 SCRAPPY = settext.read_text("scrappy")               # names and descriptions: docs/scrappy/text.md
 NAME_SWAPS, BLADED_SWAPS, BRICK_SWAPS = ({"Raider Power": w, "Raider Power II": w} for w in
                                          (SCRAPPY["general"][k] for k in ("word", "word bladed", "word brick")))
@@ -234,8 +236,6 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
             body.append(text("FULL", SCRAPPY[SCRAPPY_PART[name]]["name"]))     # `name` itself is only our key
             if name in BUNDLE:                      # the mods that cannot sit in a slot
                 body.append(u32("EITM", BUNDLE[name]))
-            if name.endswith("Torso"):              # the guns' script
-                body.append(u32("EITM", OWN_VOLLEY_ENCH))
         elif tag == "DESC":
             body.append(text("DESC", SCRAPPY[SCRAPPY_PART[name]]["description"]))
         elif tag == "DATA":
@@ -341,7 +341,7 @@ def volley_gun():
     return record("AMDL", VOLLEY_AIM, b"".join(aim)), record("WEAP", VOLLEY_GUN, b"".join(body))
 # The torso guns as a worn effect: a constant enchantment on the Scrappy torso whose magic effect
 # runs our script (fo4-pax PAX:TorsoVolley), the way the Medic Pump torso mod runs its own.
-OWN_VOLLEY_EFFECT, OWN_VOLLEY_ENCH = 0x020008C0, 0x020008C1
+OWN_VOLLEY_EFFECT = 0x020008C0
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716   # PA_MedicPumpEffect, EnchPA_MedicPump
 VOLLEY_SCRIPT = "PAX:TorsoVolley"
 
@@ -353,6 +353,7 @@ def attached_script(name):
 
 
 def torso_effects():
+    """The guns' script effect, and its EFID/EFIT pair for the torso's worn enchantment (BUNDLE), which also holds Optimized Bracers."""
     def vanilla(kind, wanted):
         return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
     medic = dict(vanilla("MGEF", MEDIC_EFFECT))
@@ -364,10 +365,7 @@ def torso_effects():
     ench = dict(vanilla("ENCH", MEDIC_ENCH))
     if struct.unpack("<I", ench["EFID"])[0] != MEDIC_EFFECT:
         raise SystemExit("FAIL: the Medic Pump's enchantment is not as expected")
-    worn = record("ENCH", OWN_VOLLEY_ENCH, b"".join([
-        text("EDID", "PAXTorsoVolleyEnch"), sub("OBND", bytes(12)), text("FULL", "Torso Guns"),
-        sub("ENIT", ench["ENIT"]), u32("EFID", OWN_VOLLEY_EFFECT), sub("EFIT", ench["EFIT"])]))
-    return effect, worn
+    return effect, u32("EFID", OWN_VOLLEY_EFFECT) + sub("EFIT", ench["EFIT"])
 
 
 MEDIC_ABILITY = 0x0004C93A                          # SPEL AbPerkNightPerson, whose settings an ability copies
@@ -386,16 +384,15 @@ def script_effect(effect_id, edid, script, name):
 def build():
     leg_mods, legs, leg_recipes = map(list, zip(*(crafted_leg(*spec) for spec in LEGS)))
     volley_aim, volley_weapon = volley_gun()
-    torso_effect, torso_ench = torso_effects()
+    torso_effect, guns = torso_effects()
     names = [naming(mod_words=False), naming(BLADED_NAMING, "PAXBladedNaming", BLADED_SWAPS, mod_words=False),
              naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS, mod_words=False)]
     import bearowl                                              # Pack Pouncer, X-01 (build/bearowl.py); its locked_enchantment is ours too
     next_id, bundles = FIRST_BUNDLE_EFFECT, []
     for name, mods in HIDDEN.items():
-        made, next_id = bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, next_id)
+        made, next_id = bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, next_id, guns if name.endswith("Torso") else b"")
         bundles += made
     groups = [("KYWD", [category_keyword()]), ("MGEF", [torso_effect]),
-              ("ENCH", [torso_ench]),
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
               ("COBJ", leg_recipes + backups()),
               ("OMOD", leg_mods), ("INNR", names)]

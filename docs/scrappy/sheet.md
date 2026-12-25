@@ -6,21 +6,21 @@
 | Piece | The one thing it does | From |
 |---|---|---|
 | Helmet | Rusty Knuckles: punches bleed. The headlamp stays | Moved from the right arm to its home slot |
-| Torso | **Shotguns** fire on a block, one shell each time | No change |
+| Torso | **The brawler's core:** shotguns fire on a block, one shell each time, and power attacks cost less (Optimized Bracers) | Optimized Bracers moved from the helmet |
 | Left arm (Brick) | Hydraulic Bracers | Its own slot; no change |
 | Right arm (Bladed) | Hydraulic Bracers | Its own slot; no change |
-| Left leg | Optimized Bracers: cheaper power attacks | Moved from the helmet to its home slot |
-| Right leg | Calibrated Shocks: carry more | Its own slot; no change |
+| Legs | Calibrated Shocks: carry more | Its own slot; no change |
 
 **Numbers:** welded plate lining. Full set about 1,750 health, 620 DR, 250 ER. The lowest protection of any set, on purpose.
 
 No tether: every piece works without the Scrappy torso.
 
 ## Details
-- **Gone (owner, 2026-12-24):** one Calibrated Shocks, and the left arm's punches that ignore 10% armor (now the Crushing Blows training).
+- **Optimized Bracers join the shotguns** (owner, 2026-12-24): the guns are fun but not strong enough to fill a torso alone. It is off the mod's home slot (left leg) on purpose.
+- **Gone (owner, 2026-12-24):** the left arm's punches that ignore 10% armor (now the Crushing Blows training).
 - **The bleed is on the helmet**, as on Pack Pouncer, so nobody can wear two.
 - **Names** carry no word from a built-in mod in front, as on the other reshaped suits (proposed). "Bladed" and "Brick" stay: they are what the arms look like.
-- **Recipes** follow the mods: the helmet now pays for Rusty Knuckles, the left leg for Optimized Bracers, the right arm for one mod instead of two.
+- **Recipes** follow the mods: the helmet now pays for Rusty Knuckles, the torso for Optimized Bracers, the right arm for one mod instead of two.
 
 ## Gaps
 The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
@@ -28,8 +28,8 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 ## Play checklist
 - [ ] No mod slots on any piece, paint included
 - [ ] Punches bleed with the helmet on and not without
-- [ ] The left leg lowers the cost of power attacks
-- [ ] Hydraulic Bracers felt on both arms; carry weight goes up with the right leg only
+- [ ] Power attacks cost less with the torso on and not without
+- [ ] Hydraulic Bracers felt on both arms; carry weight goes up with each leg
 - [ ] A block fires the shotguns, one shell each; the headlamp works
 - [ ] Recipes craft; names and text read well
 - [ ] "Done means" list in the production spec

@@ -36,6 +36,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 |---|---|
 | Super T-45's three +1 Strength limbs | Allowed, not tethered |
 | Cherry Bomb's Kinetic Servos (arms) and Optimized Servos (helmet) | Allowed, not tethered: odd placement is what makes it itself |
+| Scrappy Raider's Optimized Bracers (torso) | Allowed: the shotguns are not strong enough alone (owner) |
 | Dark Whisperer's stealth on every piece | Allowed, the exception in rule 2 |
 
 ### The tether goes
@@ -55,7 +56,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on block; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
-| **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block | Hydraulic Bracers | Hydraulic Bracers | Optimized Bracers | Calibrated Shocks |
+| **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on block, Optimized Bracers | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
 | **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
 
@@ -128,6 +129,6 @@ Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launc
 ## Settled by the owner, 2026-12-24
 
 1. Sapper: tool damage on the torso, Dense on the left arm. Extended the same day: the torso's ability is **Handy** (tool damage, longer throws).
-2. Scrappy: Optimized Bracers on the left leg, the bleed on the helmet.
+2. Scrappy: Optimized Bracers on the torso beside the shotguns (changed from the left leg the same day), the bleed on the helmet.
 3. PR #84: its legs change before it merges. Done: merged 2026-12-24 with Berserker's whole new layout.
 4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down.

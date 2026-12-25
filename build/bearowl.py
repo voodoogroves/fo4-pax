@@ -80,9 +80,9 @@ FIRST_EFFECT = 0x0200094F
 NEXT = [FIRST_EFFECT]         # the next free id for our effects that set the hidden mods' actor values
 
 
-def locked_enchantment(own_id, edid, mods, next_id):
+def locked_enchantment(own_id, edid, mods, next_id, own_effects=b""):
     """One worn enchantment holding every effect of the vanilla mods' enchantments, plus an effect that sets each
-    mod's actor value (the landing, bleed and bracer checks read those). Returns the records and the next free id."""
+    mod's actor value (the landing, bleed and bracer checks read those). own_effects: EFID/EFIT pairs of ours to put first. Returns the records and the next free id."""
     omods = {f: dict(r) for _, f, r in esp.records(str(GAME), {"OMOD"}) if f in mods}
     enchants = {f: r for _, f, r in esp.records(str(GAME), {"ENCH"})}
     effects, extra = [], []
@@ -113,7 +113,7 @@ def locked_enchantment(own_id, edid, mods, next_id):
                 next_id += 1
     enit = dict(enchants[0x125C84])["ENIT"]               # a plain worn enchantment
     ench = record("ENCH", own_id, b"".join([text("EDID", edid + "Locked"), sub("OBND", bytes(12)),
-                                            text("FULL", "Locked mods"), sub("ENIT", enit)] + effects))
+                                            text("FULL", "Locked mods"), sub("ENIT", enit), own_effects] + effects))
     return [ench] + extra, next_id
 
 

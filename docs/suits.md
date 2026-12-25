@@ -16,7 +16,7 @@ This is the plan, not proof of what is built: a suit with open gaps does not mat
 | **Cherry Bomb** | Blocking uses up a Nuka Cherry, fires both launchers and gives back what drinking it would. Until that is built: Kinetic Dynamo. | Kinetic Servos 🔒. | same | Overdrive Servos. | same | Optimized Servos 🔒. |
 | **Pack Pouncer** | Leap: every jump is 3 times as high. | Hydraulic Bracers. | same | Explosive Vent. | same | Bite: punches bleed, as Rusty Knuckles. |
 | **Dark Whisperer** | Shadowed and Muffled. Blocking sends out a frenzy pulse, every 30 seconds at most. Under 20% health: half damage, slowed time. | Shadowed and Muffled. | same | Shadowed and Muffled, and Sleek (faster while sneaking). | same | Shadowed and Muffled. A kill makes enemies nearby flee, every 20 seconds at most. +10 to the chance to pacify. |
-| **Scrappy Raider** | Blocking fires the shotguns, one shell each time. | Hydraulic Bracers. | same | Optimized Bracers. | Calibrated Shocks. | Rusty Knuckles: punches bleed. Headlamp. |
+| **Scrappy Raider** | Blocking fires the shotguns, one shell each time. Optimized Bracers. | Hydraulic Bracers. | same | Calibrated Shocks. | same | Rusty Knuckles: punches bleed. Headlamp. |
 | **Sapper** | Kinetic Dynamo. Idea: explosions hurt less. | *Idea: more damage with tools 🔒.* | same | *Idea: harder to stagger 🔒.* | same | *Undecided: lockpicking and hacking, or spotting mines 🔒.* |
 | **Pharos** | *Idea: people near you slowly heal, stand their ground and take a little less damage. Blocking fires a volley that staggers and barely hurts.* | *Undecided.* | *Idea: calms weak enemies outside combat 🔒.* | *Undecided.* | same | The beacon, always lit while worn. Idea: marks enemies 🔒. |
 

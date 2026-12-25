@@ -4,7 +4,7 @@ History, newest first. **Not the current state**: read [`handoff.md`](handoff.md
 
 ## 2026-12-24: Scrappy Raider's old form, replaced
 
-Built and played until the new layout: Rusty Knuckles as a second mod on the right arm, a hidden perk on the left arm (punches ignore 10% armor, `brick_effects` in `build_plugin.py`), Calibrated Shocks on both legs, Optimized Bracers on the helmet. Retired ids: `0x02000894` to `0x02000896`, `0x02000951` to `0x02000954`.
+Built and played until the new layout: Rusty Knuckles as a second mod on the right arm, a hidden perk on the left arm (punches ignore 10% armor, `brick_effects` in `build_plugin.py`), Optimized Bracers on the helmet. Retired ids: `0x020008C1`, `0x02000894` to `0x02000896`, `0x02000951` to `0x02000954`.
 
 ## 2026-12-24: Dark Whisperer's old form, replaced
 
