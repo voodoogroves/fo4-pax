@@ -10,7 +10,7 @@ Updated: 2026-12-25. The beacon test is in `main` (PR #60). Worktree: `work/wt-p
 ## Next
 The owner put Pharos back in Concept on 2026-12-25. **Sketch and compare; no build.** The effects are agreed: [`sheet.md`](sheet.md).
 
-1. Settle the sheet's "Open" list with the owner: the stealth cost, the lining. The look is drawn as a full suit and waits for the owner's word.
+1. The look is drawn as a full suit and waits for the owner's word. Lining (E) and stealth (no penalty of ours) were settled 2026-12-25; what is left on the sheet's "Open" list needs a build.
 2. When the owner moves it to Prototype, try the riskiest first: the wide light without overriding vanilla, Recon Sensors on an arm, the stagger with no damage.
 
 Never answered from the 2026-12-23 beacon test: does the light stay in the housing as the head turns, what shows with the lamp off, and how is first person?

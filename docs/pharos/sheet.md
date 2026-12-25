@@ -14,9 +14,11 @@ Agreed with the owner, 2026-12-25. Nothing here is built.
 | Right arm | Sensor Array: more Perception | Moved from the helmet |
 | Legs | Calibrated Shocks: carry more | Its own slot; no change |
 
-**Numbers:** none set. Starting guesses (proposed): beacon +50 / +50 within 14 m; flash at most every 10 seconds.
+**Numbers:** Lining E, a tier under Bulwark's F: it isn't a paper lighthouse. Starting guesses (proposed): beacon +50 / +50 within 14 m; flash at most every 10 seconds.
 
 ## Details
+- **Lining E** (owner, 2026-12-25: "D or E"; E picked as the sturdier). By the pattern of the other tiers, +80 DR / +80 ER a piece; check it in the game files at the build.
+- **No stealth penalty of our own** (owner, 2026-12-25): the game already counts light when enemies try to spot you, so the beacon should be the cost. Not checked for our lamp.
 - **Two flashbangs, not ten bombs** (owner): one from each tube, a bigger area than Cherry Bomb's, no damage or next to none. The stagger does the work, and it protects the wearer too.
 - **Where they burst** (owner: close, 30 to 45 degrees off straight ahead, one left and one right). Proposed: 30 degrees, about 5 m out, so the two overlap on whoever is in front.
 - **Enemies only, the Cherry Bomb way** (owner): the blast's enchantment lets only those hostile to the player through (`build/cherrybomb.py`). Settlers were unbothered by those bombs (played 2026-12-25). Here the effect is a stagger instead of 20 damage.
@@ -40,7 +42,6 @@ Agreed with the owner, 2026-12-25. Nothing here is built.
 - Does Recon Sensors work from an arm? Its enchantment has no strength of its own, so something else may do the marking.
 - Does a blast with no damage still stagger through the enchantment, and leave settlers alone?
 - Can the beacon flare as the flashbangs go off? (proposed)
-- The older cost, no stealth because a lighthouse cannot hide: keep it?
-- The lining.
+- Does the beacon's light really make the wearer easier to spot? (test it when built)
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md), first ideas only.
