@@ -75,8 +75,8 @@ CHERRY_BLAST, BLAST_DAMAGE = 0x010505EA, 20.0             # DLC04SentryShoulderC
 # Standing or walking: a shell from each tube goes straight up, bursts near the top of its climb, and its five small bombs float down (owner, 2026-12-25).
 SHELL, SHELL_SHOT, SHELL_BURST, FIZZ_SHOT, FLARE_LIGHT = 0x02000A8C, 0x02000A8D, 0x02000A8E, 0x02000A8F, 0x02000A90
 CLUSTER_BURST, MISSILE_LIGHT = 0x010213A9, 0x21635B       # DLC04SentryShoulderClusterExplosionChild; FXMissileLightSmall
-SHELL_SPEED, SHELL_FUSE = 900.0, 0.5                      # bursts about 6 m up (worked out); vanilla 1700 and 0.8
-FIZZ_SPEED, FIZZ_GRAVITY = 500.0, 1.0                     # vanilla 1000 and 2.0
+SHELL_SPEED, SHELL_FUSE = 650.0, 0.25                     # bursts about 4 m up (worked out; 6 was too high, owner); vanilla 1700 and 0.8
+FIZZ_SPEED, FIZZ_GRAVITY = 350.0, 1.0                     # vanilla 1000 and 2.0
 FIZZ_CONE, FIZZ_COUNT = 30.0, 5                           # as vanilla
 GRENADE_ENCH = 0x2458BF                                   # EnchPlasmaGrenadeEnergyDmg: how vanilla puts an effect on an explosion
 HOSTILE_TO_PLAYER = struct.pack("<B3xfH2x5I", 0, 1.0, 719, 0x14, 0, 0, 0, 0xFFFFFFFF)      # IsHostileToActor(PlayerRef) == 1, asked of whoever is caught

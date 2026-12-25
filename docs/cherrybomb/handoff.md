@@ -36,6 +36,8 @@ The shot: a trail behind a runner; otherwise two shells straight up.
 
 **On hold, 2026-12-25:** an idea that the helmet takes the radiation out of Nuka Cherry. **Optimized Servos stays** (owner: very weak alone, only a small rider; the stronger Nuka-World T-51 ideas are further than they want to lean yet). Vanilla Rad Scrubbers does not seem to cover Nuka drinks (`docs/sets/notes.md`), so that would be our own mod.
 
+**AP and the helmet (open, 2026-12-25):** sprinting seemed to cost no AP, but the owner had no legs on. Read: each Overdrive leg +25% sprint cost, Optimized helmet -20%, Kinetic arms add AP regen while moving, doubled with both. Being retested in the full suit. If it is still too cheap (owner): the helmet becomes "Liquid Diet" with no rads from any Nuka drink (`docs/sets/notes.md`); the torso stays as it is.
+
 ## Know first
 - **Clean save, newly crafted torso.** An old one keeps Kinetic Dynamo.
 - Backup of the plugin: `work/backups/PAX-before-cherry-launcher.esp`.

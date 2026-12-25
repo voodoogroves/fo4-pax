@@ -18,7 +18,7 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 **The launchers** (owner, 2026-12-24, still being tried)**:** drinking a Nuka Cherry, warm or cold, weapon out or not, lights a 1 second fuse, with a message that stays in the game ("Cherry launchers primed. Move!"), because picking a favorite while sprinting is hard. Then the launchers fire. They start at once if you sprint, or when the fuse runs out.
 
 - **Run:** ten small cherry bombs go nearly straight up, in pairs, like a plane's flares, and come down behind you, on whoever is chasing.
-- **Stand or walk:** each tube sends a shell straight up; it bursts about 6 m up *(worked out)* into five small bombs that fizz down around you (owner, 2026-12-25).
+- **Stand or walk:** each tube sends a shell straight up; it bursts about 4 m up *(worked out; 6 was too high, owner)* into five small bombs that fizz down around you (owner, 2026-12-25).
 - **White, not yellow** (owner, 2026-12-25): the bombs' glow and light.
 - **Only enemies get hurt** (owner): the blast does 20 damage to whoever is hostile to the player, and none to the wearer, companions or settlers.
 - The drink does what it always does: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35), and its rads. While the launchers are still busy, only a drink. Kills give XP.
