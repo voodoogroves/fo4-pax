@@ -6,10 +6,12 @@ The shell bursts into five small missiles after 0.8 seconds or on impact; the sc
 Runs while the torso is worn: an effect of its worn enchantment (build/cherrybomb.py) carries this script.
 
 The tubes stand upright, so each shell starts from an invisible point above its tube, clear of the helmet, and lobs forward.
-TEST BUILD (Testing): drinks take turns between two ways of firing, because it is not known which one is safe for the wearer and gives XP:
-and it is not known which signal of the drink arrives, so the Cherries are also counted: one fewer always fires, weapon out or not, and a message
-lists the signals heard (remote, direct, removed) and whether the weapon read as out.
-A, from the points above the tubes; B, from the wearer. A message names the way, then the largest sudden loss of health in the next 3 seconds.}
+Shots from the wearer came out behind them and hit them (played 2026-12-24), so everything starts from the points.
+TEST BUILD (Testing): it is not known which signal of the drink arrives, so the Cherries are also counted: one fewer always fires, weapon out
+or not, and a message lists the signals heard (remote, direct, removed) and whether the weapon read as out.
+Drinks take turns between two shots:
+A, the sentry's shell lobbed high, so that it bursts in the air; B, five of its small missiles straight from each tube (our own weapon, PAXCherryMissile).
+A message names the shot, then the largest sudden loss of health in the next 3 seconds.}
 
 ; Settings (script constants: changing them needs only a recompile).
 bool Property Testing = true AutoReadOnly      ; false for the release build
@@ -19,15 +21,15 @@ int Property CountTimer = 2 AutoReadOnly       ; test only
 
 Actor wearer
 Weapon launcher
+Weapon missile
 Ammo shell
 Sound blast
 Potion warmCherry
 Potion coldCherry
-ObjectReference leftPoint
-ObjectReference rightPoint
+ObjectReference[] points                       ; even ones over the left tube, odd over the right
 bool active
 bool waiting
-bool fromWearer
+bool missiles                                  ; test only: this drink fires B
 int held                                       ; test only: Cherries at the last count
 string heard                                   ; test only: the signals since the last count
 
@@ -37,19 +39,27 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	EndIf
 	wearer = akTarget
 	launcher = Game.GetFormFromFile(0x000213A5, "DLCNukaWorld.esm") as Weapon     ; DLC04SentryBotRightShoulderClusterLauncher
+	missile = Game.GetFormFromFile(0x00000A84, "PAX.esp") as Weapon
 	shell = Game.GetForm(0x000CABA3) as Ammo                                       ; the ammo that weapon names
 	blast = Game.GetForm(0x0022D0F9) as Sound                                      ; WPNRobotSentryBotClusterLauncherFire
 	warmCherry = Game.GetForm(0x00048360) as Potion                                ; NukaColaCherry
 	coldCherry = Game.GetForm(0x00178B24) as Potion                                ; NukaColaCherry_Cold
 	Form marker = Game.GetForm(0x0000003B)                                         ; XMarker, invisible
-	If !launcher || !shell || !warmCherry || !coldCherry || !marker
+	If !launcher || !missile || !shell || !warmCherry || !coldCherry || !marker
 		Debug.Notification("PAX launchers: something is missing")
 		Return
 	EndIf
 	active = true
 	waiting = false
-	leftPoint = wearer.PlaceAtMe(marker, 1, false, false)
-	rightPoint = wearer.PlaceAtMe(marker, 1, false, false)
+	points = new ObjectReference[0]
+	int i = 0
+	While i < 10 && active
+		ObjectReference made = wearer.PlaceAtMe(marker, 1, false, false)
+		If made
+			points.Add(made)
+		EndIf
+		i += 1
+	EndWhile
 	If active
 		RegisterForRemoteEvent(wearer, "OnItemEquipped")
 		If Testing
@@ -75,18 +85,14 @@ Event OnEffectFinish(Actor akTarget, Actor akCaster)
 EndEvent
 
 Function RemovePoints()
-	ObjectReference left = leftPoint
-	ObjectReference right = rightPoint
-	leftPoint = None
-	rightPoint = None
-	If left
-		left.Disable()
-		left.Delete()
-	EndIf
-	If right
-		right.Disable()
-		right.Delete()
-	EndIf
+	ObjectReference[] old = points
+	points = None
+	int i = 0
+	While old && i < old.Length
+		old[i].Disable()
+		old[i].Delete()
+		i += 1
+	EndWhile
 EndFunction
 
 Event Actor.OnItemEquipped(Actor akSender, Form akBaseObject, ObjectReference akReference)
@@ -152,52 +158,61 @@ Function Launch()
 	If blast
 		blast.Play(wearer)
 	EndIf
-	bool own = Testing && fromWearer
-	If own
-		launcher.Fire(wearer, shell)
-		launcher.Fire(wearer, shell)
-	Else
-		FireTube(leftPoint, -10.0)
-		FireTube(rightPoint, 10.0)
+	bool small = missiles
+	Weapon gun = launcher
+	int shots = 2
+	If small
+		gun = missile
+		shots = 10
 	EndIf
+	int i = 0
+	While points && i < points.Length && i < shots
+		Var[] args = new Var[6]
+		args[0] = points[i]
+		args[1] = wearer
+		args[2] = gun
+		args[3] = shell
+		args[4] = i % 2 == 1
+		args[5] = small
+		Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", "Tube", args)       ; each on its own thread: the calls wait for a frame
+		i += 1
+	EndWhile
 	If Testing
-		fromWearer = !fromWearer
-		Var[] args = new Var[2]
-		args[0] = wearer
-		args[1] = own
-		Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", "Report", args)
+		missiles = !missiles
+		Var[] told = new Var[2]
+		told[0] = wearer
+		told[1] = small
+		Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", "Report", told)
 	EndIf
 EndFunction
 
-; Each tube on its own thread: the calls wait for a frame, and one after the other the shots would come apart.
-Function FireTube(ObjectReference akPoint, float afSide)
-	If !akPoint
-		Return
-	EndIf
-	Var[] args = new Var[5]
-	args[0] = akPoint
-	args[1] = wearer
-	args[2] = launcher
-	args[3] = shell
-	args[4] = afSide
-	Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", "Tube", args)
-EndFunction
-
-Function Tube(ObjectReference akPoint, Actor akWearer, Weapon akLauncher, Ammo akShell, float afSide) global
+; Move one point above its tube, aim it and fire.
+Function Tube(ObjectReference akPoint, Actor akWearer, Weapon akGun, Ammo akShell, bool abRight, bool abSmall) global
 	float up = 165.0            ; above the helmet, whose top is at about 157
-	float lift = 15.0           ; degrees above where the wearer looks: the shell drops fast
+	float lift = 35.0           ; A: degrees above where the wearer looks, enough to be in the air when it bursts
+	float turn = 3.0            ; A: outward, so the two bursts land apart
+	If abSmall                  ; B: a loose ripple instead of one bang
+		Utility.Wait(Utility.RandomFloat(0.0, 0.35))
+		lift = Utility.RandomFloat(20.0, 34.0)
+		turn = Utility.RandomFloat(-4.0, 14.0)
+	EndIf
+	float side = 10.0
+	If !abRight
+		side = -side
+		turn = -turn
+	EndIf
 	float heading = akWearer.GetAngleZ()
-	akPoint.MoveTo(akWearer, afSide * Math.cos(heading), -afSide * Math.sin(heading), up, false)
-	akPoint.SetAngle(akWearer.GetAngleX() - lift, 0.0, heading)
-	akLauncher.Fire(akPoint, akShell)
+	akPoint.MoveTo(akWearer, side * Math.cos(heading), -side * Math.sin(heading), up, false)
+	akPoint.SetAngle(akWearer.GetAngleX() - lift, 0.0, heading + turn)
+	akGun.Fire(akPoint, akShell)
 EndFunction
 
 ; Test only. The drink adds health a little at a time, so a blast shows as a sudden drop between two looks.
-Function Report(Actor akWearer, bool abOwn) global
+Function Report(Actor akWearer, bool abSmall) global
 	ActorValue health = Game.GetForm(0x000002D4) as ActorValue
-	string way = "A (tubes)"
-	If abOwn
-		way = "B (you)"
+	string way = "A (big shells)"
+	If abSmall
+		way = "B (ten small)"
 	EndIf
 	Debug.Notification("Cherry " + way)
 	float last = akWearer.GetValue(health)

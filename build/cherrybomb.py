@@ -64,6 +64,9 @@ SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,    
 COST = {"PAXCherryBombTorso": 0x1D0331}                   # the launchers cost what the Kinetic Dynamo they replaced did
 # The torso's launchers: a script effect on its worn enchantment. Ids 0x02000A82 and 0x02000A83 (the drink as spells) are retired.
 LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x02000A80, 0x02000A81
+MISSILE = 0x02000A84                                      # a copy of the sentry's launcher that fires the shell's small missile
+SENTRY_LAUNCHER, CLUSTER, CLUSTER_CHILD = 0x010213A5, 0x010213A7, 0x010213A8      # DLCNukaWorld.esm, our second master, so its ids read the same here
+PROJECTILE_AT = 29                                        # offset of the projectile in a weapon's FNAM
 WORN_ENIT = 0x00245BDE                                    # the vanilla worn enchantment whose settings ours copies
 LINING_C = set(LINING.values())
 
@@ -180,12 +183,23 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
 
 
 def launcher():
-    """The launchers' script effect, and the torso's worn enchantment that carries it."""
+    """The launchers' script effect, and the torso's worn enchantment that carries it, and the small missile's weapon."""
     effect = script_effect(LAUNCHER_EFFECT, "PAXCherryLauncherEffect", "PAX:CherryLauncher", "Nuka Cherry Launchers")
     ench = record("ENCH", LAUNCHER_ENCH, b"".join([
         text("EDID", "PAXCherryLauncherEnch"), sub("OBND", bytes(12)), text("FULL", "Nuka Cherry Launchers"),
         sub("ENIT", dict(vanilla("ENCH", WORN_ENIT))["ENIT"]), u32("EFID", LAUNCHER_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
-    return effect, ench
+    weapon = []
+    for tag, data in next(f for _, i, f in esp.records(str(GAME.parent / "DLCNukaWorld.esm"), {"WEAP"}) if i == SENTRY_LAUNCHER):
+        if tag == "EDID":
+            data = b"PAXCherryMissile\0"
+        elif tag == "DESC":                     # the master's texts are string table numbers
+            data = b"\0"
+        elif tag == "FNAM":
+            if struct.unpack_from("<I", data, PROJECTILE_AT)[0] != CLUSTER:
+                raise SystemExit("FAIL: the sentry launcher's projectile is not where expected")
+            data = data[:PROJECTILE_AT] + struct.pack("<I", CLUSTER_CHILD) + data[PROJECTILE_AT + 4:]
+        weapon.append(sub(tag, data))
+    return effect, ench, record("WEAP", MISSILE, b"".join(weapon))
 
 
 CLONED = set()
@@ -195,7 +209,7 @@ def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     CLONED.clear()
     made = [piece(*p) for p in PIECES]
-    effect, ench = launcher()
-    return [("MGEF", [effect]), ("ENCH", [ench]),
+    effect, ench, missile = launcher()
+    return [("MGEF", [effect]), ("ENCH", [ench]), ("WEAP", [missile]),
             ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [o for m in made for o in m[0]]), ("ARMA", [m[4] for m in made if m[4]])]
