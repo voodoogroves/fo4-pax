@@ -1,7 +1,7 @@
 # Scrappy Raider: build sheet
 
 **Job:** the first suit, a puncher. Weak protection, a lot of health, and a shotgun blast when you block or bash.
-**Frame:** Raider. **State:** new layout built, not played; locked, paint too. **Look:** road signs, toys and kitchen junk welded on.
+**Frame:** Raider. **State:** new layout built, the shotguns played; locked, paint too. **Look:** road signs, toys and kitchen junk welded on.
 
 | Piece | The one thing it does | From |
 |---|---|---|
@@ -31,8 +31,9 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 - [ ] Punches bleed with the helmet on and not without
 - [ ] Power attacks cost less with the torso on and not without
 - [ ] Hydraulic Bracers felt on both arms; carry weight goes up with each leg
-- [ ] A gun bash fires the shotguns once, one shell, hit or miss; shooting and aiming do not
-- [ ] A block fires the shotguns, one shell each; the headlamp works
+- [x] The shotguns fire on a block and on a gun bash (2026-12-24)
+- [ ] One shell each time; shooting and aiming do not set them off
+- [ ] The headlamp works
 - [ ] Recipes craft; names and text read well
 - [ ] "Done means" list in the production spec
 
