@@ -2,7 +2,7 @@
 
 Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
 
-**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's, Pack Pouncer's, Dark Whisperer's, Scrappy Raider's and Cherry Bomb's have moved** (2026-12-24): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md), [`bearowl/sheet.md`](bearowl/sheet.md), [`whisperer/sheet.md`](whisperer/sheet.md), [`scrappy/sheet.md`](scrappy/sheet.md) and [`cherrybomb/sheet.md`](cherrybomb/sheet.md) are right for them. Built effects keep working until then.
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's, Pack Pouncer's, Dark Whisperer's, Scrappy Raider's, Cherry Bomb's and Pharos's have moved** (2026-12-24, Pharos 2026-12-25): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md), [`bearowl/sheet.md`](bearowl/sheet.md), [`whisperer/sheet.md`](whisperer/sheet.md), [`scrappy/sheet.md`](scrappy/sheet.md), [`cherrybomb/sheet.md`](cherrybomb/sheet.md) and [`pharos/sheet.md`](pharos/sheet.md) are right for them. Built effects keep working until then.
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
@@ -27,6 +27,8 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 | Stacking stagger reduction | Right leg |
 | Rusty Knuckles (bleed) | Helmet |
 | Optimized Bracers | Left leg |
+| Recon Sensors | Left arm |
+| Sensor Array | Right arm |
 
 A mod on the slot the game made it for needs no home slot (Optimized Bracers on an arm).
 
@@ -58,7 +60,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on a block or gun bash; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on a block or gun bash, Optimized Bracers | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
 | **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
-| **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block or gun bash staggers enemies nearby | Plain | Plain | Plain | Medic Pump |
+| **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block or gun bash fires two flashbangs that stagger enemies, Medic Pump | Recon Sensors | Sensor Array (Perception) | Calibrated Shocks | Calibrated Shocks |
 
 Linings and looks are not changed by this pass.
 
@@ -74,14 +76,6 @@ Linings and looks are not changed by this pass.
 - **Longer reach became a grenade, outside PAX** (owner, 2026-12-24): it pulls loose items toward you from where it lands. It belongs to a separate weapon pack (Rhodes `scratch/weapon-pack/handoff.md`) and works in any suit; Sapper's longer throws make it better with no link between the two. Reach itself is a game-wide ini setting (`fActivatePickLength`, which other players do use) and needs the script extender to change in play.
 - **The sight needs a script** and a list of what counts. Another mod already highlights mines in red; whether it needs F4SE was not found. Tanks are placed objects of many kinds, so the list has to be read from the game files.
 - Dense is not offered as training (owner), so Sapper is the only suit with it. Dense, tool damage and stagger reduction are the owner's earlier ideas.
-
-### Pharos
-
-- **Owner (2026-12-24):** the flash goes off on a block or a gun bash; extend `papyrus/PAX/Defend.psc`. Bulwark stays on block only.
-- **In one line:** stay in the light and you are safe; come at it and you are blinded.
-- **Owner:** the resistance boost is on the helmet, the stagger flash on the torso.
-- **Proposed:** the boost is for allies only, about +50 / +50, 14 m; the flash does little or no damage and has a 10 second cooldown; Medic Pump on the right leg.
-- **Gone:** healing (Bulwark's now), courage, calm, marking enemies.
 
 ## Advanced training for 1.0
 
@@ -110,7 +104,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 1 | Does a perk entry with a power armor condition switch on and off with the suit? Try a bare frame with no pieces too | All training |
 | 2 | Does the training menu test tape work: Confirm takes the stat, the perk shows in the Pip-Boy? Built 2026-12-03, no result recorded | All training |
 | 3 | How much does Braced really block? A clean block makes the attacker recoil and costs nothing, so it only matters for hits that push through (Bulwark, 2026-12-24) | Shield arms, Guard Stance |
-| 4 | **Kinetic Dynamo and Medic Pump: yes, both, played on Bulwark 2026-12-24.** | Bulwark, Berserker, Sapper, Pharos |
+| 4 | **Kinetic Dynamo and Medic Pump: yes, both, played on Bulwark 2026-12-24.** | Bulwark, Berserker, Sapper |
 | 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? Bulwark now needs only the second half: Guardian goes off on a block | Bulwark, Pharos |
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
 | 7 | **The jump bonus works in power armor: yes, played on Pack Pouncer 2026-12-24** (`JumpHeightMult` at 3) | Pack Pouncer |
@@ -119,6 +113,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 9b | Can a script find and highlight mines and explosive tanks nearby without costing frame rate? | Sapper |
 | 9c | Does `IsInList` match a list of chosen weapons? If not, name each one in its own condition ([`sapper/notes.md`](sapper/notes.md), last section) | Sapper |
 | 10 | Does the flash stagger without turning settlers hostile? | Pharos |
+| 10a | Do Recon Sensors mark enemies from an arm? | Pharos |
 | 11 | Bulwark's helmet with Pharos's or Dark Whisperer's torso: one block does both | All: it can now happen |
 
 Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launch, which broke the old ones.
