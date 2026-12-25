@@ -17,6 +17,7 @@ Updated: 2026-12-24. Branch `feature/cherry-launcher`, not merged.
 
 The shot: ten small missiles in five pairs, walking away from 4 to 19 m.
 - Do the pairs walk out in a line? Where do the first and the last land? If all fall short or long, change `pull` in `Tube`: the game's gravity was worked out, not measured.
+- **Sprinting:** flares. Does drinking from a favorite break the sprint, and does the shot see it? Do they land behind, close enough to hit chasers? Knobs: `Flare` in the script, `FLARE_SPEED` in `build/cherrybomb.py`. Stop dead right after: does it hurt?
 - "Biggest hit on you": should be 0 on open ground.
 - **XP:** each enemy in the line takes 1 damage from the wearer. Is that enough for a kill's XP? If not, try `Spell.RemoteCast`, which names an actor to blame.
 - Do settlers or a companion get hurt or turn hostile?

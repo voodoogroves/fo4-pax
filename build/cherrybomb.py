@@ -67,7 +67,8 @@ LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x02000A80, 0x02000A81
 # The launchers' weapon (the sentry's launcher), its projectile (the small missile of the sentry's cluster shell, faster so that it carries) and the
 # 1 damage each enemy takes from the wearer, so that kills give XP.
 MISSILE, MISSILE_SHOT, CREDIT = 0x02000A84, 0x02000A85, 0x02000A86
-CHILD_SPEED, MISSILE_SPEED = 1000.0, 1400.0               # `speed` in CherryLauncher.psc has to match
+FLARE, FLARE_SHOT = 0x02000A87, 0x02000A88                # the same pair for the flares a sprint sends up
+CHILD_SPEED, MISSILE_SPEED, FLARE_SPEED = 1000.0, 1400.0, 800.0      # MISSILE_SPEED: `speed` in CherryLauncher.psc has to match
 DOG_BITE, DAMAGE_CONTACT = 0x1D4AB8, 0x1A03FD             # PerkDogmeatBleedingDmg, a one-effect hostile spell, and its effect DamageHealthContact
 SENTRY_LAUNCHER, CLUSTER, CLUSTER_CHILD = 0x010213A5, 0x010213A7, 0x010213A8      # DLCNukaWorld.esm, our second master, so its ids read the same here
 PROJECTILE_AT = 29                                        # offset of the projectile in a weapon's FNAM
@@ -186,39 +187,44 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
     return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": words["word"], "T-51c": words["word"]}), arma
 
 
-def launcher():
-    """The launchers' script effect, and the torso's worn enchantment that carries it, the small missile's weapon and projectile, and the credit spell."""
-    effect = script_effect(LAUNCHER_EFFECT, "PAXCherryLauncherEffect", "PAX:CherryLauncher", "Nuka Cherry Launchers")
-    ench = record("ENCH", LAUNCHER_ENCH, b"".join([
-        text("EDID", "PAXCherryLauncherEnch"), sub("OBND", bytes(12)), text("FULL", "Nuka Cherry Launchers"),
-        sub("ENIT", dict(vanilla("ENCH", WORN_ENIT))["ENIT"]), u32("EFID", LAUNCHER_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
+def shooter(weapon_id, shot_id, edid, speed):
+    """A weapon and its projectile for the launcher script: the sentry's launcher, firing the small missile of its cluster shell at our speed."""
     nuka = str(GAME.parent / "DLCNukaWorld.esm")
-    shot = []
+    shot, weapon = [], []
     for tag, data in next(f for _, i, f in esp.records(nuka, {"PROJ"}) if i == CLUSTER_CHILD):
         if tag == "EDID":
-            data = b"PAXCherryMissileShot\0"
+            data = edid.encode() + b"Shot\0"
         elif tag == "DNAM":                     # flags and type, gravity, speed
             if struct.unpack_from("<2f", data, 4) != (2.0, CHILD_SPEED):
                 raise SystemExit("FAIL: the small missile's gravity and speed are not where expected")
-            data = data[:8] + struct.pack("<f", MISSILE_SPEED) + data[12:]
+            data = data[:8] + struct.pack("<f", speed) + data[12:]
         shot.append(sub(tag, data))
-    bite = vanilla("SPEL", DOG_BITE)
-    if [struct.unpack("<I", d)[0] for t, d in bite if t == "EFID"] != [DAMAGE_CONTACT]:
-        raise SystemExit("FAIL: the damage spell is not as expected")
-    words = {"EDID": b"PAXCherryCredit\0", "FULL": b"Nuka Cherry Launchers\0", "DESC": b"\0", "EFIT": struct.pack("<fII", 1.0, 0, 0)}
-    tagged = record("SPEL", CREDIT, b"".join(sub(t, words.get(t, d)) for t, d in bite))
-    weapon = []
     for tag, data in next(f for _, i, f in esp.records(nuka, {"WEAP"}) if i == SENTRY_LAUNCHER):
         if tag == "EDID":
-            data = b"PAXCherryMissile\0"
+            data = edid.encode() + b"\0"
         elif tag == "DESC":                     # the master's texts are string table numbers
             data = b"\0"
         elif tag == "FNAM":
             if struct.unpack_from("<I", data, PROJECTILE_AT)[0] != CLUSTER:
                 raise SystemExit("FAIL: the sentry launcher's projectile is not where expected")
-            data = data[:PROJECTILE_AT] + struct.pack("<I", MISSILE_SHOT) + data[PROJECTILE_AT + 4:]
+            data = data[:PROJECTILE_AT] + struct.pack("<I", shot_id) + data[PROJECTILE_AT + 4:]
         weapon.append(sub(tag, data))
-    return effect, ench, record("WEAP", MISSILE, b"".join(weapon)), record("PROJ", MISSILE_SHOT, b"".join(shot)), tagged
+    return record("WEAP", weapon_id, b"".join(weapon)), record("PROJ", shot_id, b"".join(shot))
+
+
+def launcher():
+    """The launchers' groups: the script effect, the torso's worn enchantment that carries it, the two weapons with their projectiles, and the credit spell."""
+    effect = script_effect(LAUNCHER_EFFECT, "PAXCherryLauncherEffect", "PAX:CherryLauncher", "Nuka Cherry Launchers")
+    ench = record("ENCH", LAUNCHER_ENCH, b"".join([
+        text("EDID", "PAXCherryLauncherEnch"), sub("OBND", bytes(12)), text("FULL", "Nuka Cherry Launchers"),
+        sub("ENIT", dict(vanilla("ENCH", WORN_ENIT))["ENIT"]), u32("EFID", LAUNCHER_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
+    bite = vanilla("SPEL", DOG_BITE)
+    if [struct.unpack("<I", d)[0] for t, d in bite if t == "EFID"] != [DAMAGE_CONTACT]:
+        raise SystemExit("FAIL: the damage spell is not as expected")
+    words = {"EDID": b"PAXCherryCredit\0", "FULL": b"Nuka Cherry Launchers\0", "DESC": b"\0", "EFIT": struct.pack("<fII", 1.0, 0, 0)}
+    credit = record("SPEL", CREDIT, b"".join(sub(t, words.get(t, d)) for t, d in bite))
+    guns, shots = zip(shooter(MISSILE, MISSILE_SHOT, "PAXCherryMissile", MISSILE_SPEED), shooter(FLARE, FLARE_SHOT, "PAXCherryFlare", FLARE_SPEED))
+    return [("MGEF", [effect]), ("ENCH", [ench]), ("WEAP", list(guns)), ("PROJ", list(shots)), ("SPEL", [credit])]
 
 
 CLONED = set()
@@ -228,7 +234,5 @@ def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     CLONED.clear()
     made = [piece(*p) for p in PIECES]
-    effect, ench, missile, shot, tagged = launcher()
-    return [("MGEF", [effect]), ("ENCH", [ench]), ("WEAP", [missile]), ("PROJ", [shot]), ("SPEL", [tagged]),
-            ("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+    return launcher() + [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [o for m in made for o in m[0]]), ("ARMA", [m[4] for m in made if m[4]])]

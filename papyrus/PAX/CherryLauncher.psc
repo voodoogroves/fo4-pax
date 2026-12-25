@@ -2,6 +2,7 @@ Scriptname PAX:CherryLauncher extends ActiveMagicEffect
 {Cherry Bomb's torso: drinking a Nuka Cherry with a weapon or fists up fires ten small cherry missiles from the two tubes. They land in five
 pairs that walk away from the wearer in a line, each pair a bit farther from the last and a bit wider, with some chance in it (Tube). The first pair
 lands just far enough not to hurt the wearer, the last at about 19 m, and what is straight ahead gets hit on the way.
+While sprinting the same ten go nearly straight up instead, pair by pair like a plane's flares, and come down behind the wearer (Flare).
 The game itself uses up the bottle and gives its health and Action Points. With the weapon away it is only a drink. In power armor only.
 The drink is seen by the event OnItemEquipped, as the game's own survival script does (HC_ManagerScript).
 Runs while the torso is worn: an effect of its worn enchantment (build/cherrybomb.py) carries this script.
@@ -15,11 +16,13 @@ bool Property Testing = true AutoReadOnly      ; false for the release build
 int Property Shots = 10 AutoReadOnly           ; every other one from each tube
 float Property Reach = 1380.0 AutoReadOnly     ; as far as the last pair can land: the cap (the places are in Tube)
 float Property Gap = 1.0 AutoReadOnly          ; seconds before the next launch: the points have to be free again
+float Property FlareGap = 2.0 AutoReadOnly     ; the same after flares, which take longer to leave
 int Property GapTimer = 1 AutoReadOnly
 int Property CountTimer = 2 AutoReadOnly       ; test only
 
 Actor wearer
 Weapon missile
+Weapon flareGun
 Ammo shell
 Spell credit
 Sound blast
@@ -38,13 +41,14 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	EndIf
 	wearer = akTarget
 	missile = Game.GetFormFromFile(0x00000A84, "PAX.esp") as Weapon                ; PAXCherryMissile
+	flareGun = Game.GetFormFromFile(0x00000A87, "PAX.esp") as Weapon               ; PAXCherryFlare, slower, so that it comes down sooner
 	credit = Game.GetFormFromFile(0x00000A86, "PAX.esp") as Spell                  ; PAXCherryCredit, 1 damage
 	shell = Game.GetForm(0x000CABA3) as Ammo                                       ; the ammo the sentry's launcher names
 	blast = Game.GetForm(0x0022D0F9) as Sound                                      ; WPNRobotSentryBotClusterLauncherFire
 	warmCherry = Game.GetForm(0x00048360) as Potion                                ; NukaColaCherry
 	coldCherry = Game.GetForm(0x00178B24) as Potion                                ; NukaColaCherry_Cold
 	Form marker = Game.GetForm(0x0000003B)                                         ; XMarker, invisible
-	If !missile || !credit || !shell || !warmCherry || !coldCherry || !marker
+	If !missile || !flareGun || !credit || !shell || !warmCherry || !coldCherry || !marker
 		Debug.Notification("PAX launchers: something is missing")
 		Return
 	EndIf
@@ -106,7 +110,16 @@ EndEvent
 Function Launch()
 	waiting = true
 	fired = true
-	StartTimer(Gap, GapTimer)
+	bool flares = wearer.IsSprinting()
+	string how = "Tube"
+	Weapon gun = missile
+	If flares
+		how = "Flare"
+		gun = flareGun
+		StartTimer(FlareGap, GapTimer)
+	Else
+		StartTimer(Gap, GapTimer)
+	EndIf
 	If blast
 		blast.Play(wearer)
 	EndIf
@@ -116,18 +129,19 @@ Function Launch()
 		Var[] args = new Var[6]
 		args[0] = points[i]
 		args[1] = wearer
-		args[2] = missile
+		args[2] = gun
 		args[3] = shell
 		args[4] = i
 		args[5] = heading
-		Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", "Tube", args)       ; each on its own thread: the calls wait for a frame
+		Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", how, args)       ; each on its own thread: the calls wait for a frame
 		i += 1
 	EndWhile
-	Var[] line = new Var[4]
+	Var[] line = new Var[5]
 	line[0] = wearer
 	line[1] = credit
 	line[2] = Reach
-	line[3] = Testing
+	line[3] = flares
+	line[4] = Testing
 	Utility.CallGlobalFunctionNoWait("PAX:CherryLauncher", "Tag", line)
 EndFunction
 
@@ -166,8 +180,32 @@ Function Tube(ObjectReference akPoint, Actor akWearer, Weapon akGun, Ammo akShel
 	akGun.Fire(akPoint, akShell)
 EndFunction
 
-; Every enemy in view, in the line or beside it, takes 1 damage from the wearer, so that a kill counts as theirs. Then the test messages.
-Function Tag(Actor akWearer, Spell akCredit, float afReach, bool abTesting) global
+; Sprinting: a pair every 0.3 seconds from where the wearer is by then, up and a little back, so the blasts follow behind. A flare is in the air for
+; about 1.3 seconds (worked out). If the wearer has stopped, the rest lean far back instead and still miss.
+Function Flare(ObjectReference akPoint, Actor akWearer, Weapon akGun, Ammo akShell, int aiNumber, float afHeading) global
+	int pair = aiNumber / 2
+	float side = 10.0
+	float out = Utility.RandomFloat(2.0, 12.0)     ; degrees to its own side
+	Utility.Wait(0.25 + 0.3 * pair + Utility.RandomFloat(0.0, 0.08))
+	float back = Utility.RandomFloat(6.0, 16.0)    ; degrees off straight up
+	If !akWearer.IsSprinting()
+		back = 35.0
+	EndIf
+	If aiNumber % 2 == 0
+		side = -side
+		out = -out
+	EndIf
+	float heading = akWearer.GetAngleZ()           ; the run may have turned since the drink
+	float s = Math.sin(heading)
+	float c = Math.cos(heading)
+	akPoint.MoveTo(akWearer, side * c - 20.0 * s, -side * s - 20.0 * c, 170.0, false)
+	float lean = Math.sqrt(back * back + out * out)
+	akPoint.SetAngle(lean - 90.0, 0.0, heading + 180.0 - Math.atan(out / back))
+	akGun.Fire(akPoint, akShell)
+EndFunction
+
+; Every enemy in view, in the line or beside it (behind, for flares: everyone after the wearer), takes 1 damage from the wearer, so that a kill counts as theirs. Then the test messages.
+Function Tag(Actor akWearer, Spell akCredit, float afReach, bool abBehind, bool abTesting) global
 	float wide = 260.0          ; to each side of the line: a little more than a blast reaches
 	Actor[] done = new Actor[0]
 	int[] kinds = new int[5]
@@ -184,7 +222,13 @@ Function Tag(Actor akWearer, Spell akCredit, float afReach, bool abTesting) glob
 			Actor who = found[i] as Actor
 			If who && who != akWearer && done.Find(who) < 0 && !who.IsDead() && who.IsHostileToActor(akWearer)
 				float angle = akWearer.GetHeadingAngle(who)
-				If Math.abs(angle) < 90.0 && Math.abs(akWearer.GetDistance(who) * Math.sin(angle)) < wide && akWearer.HasDetectionLOS(who)
+				bool reached = false
+				If abBehind                    ; HasDetectionLOS asks the camera, which looks ahead
+					reached = Math.abs(angle) > 90.0 && akWearer.HasDirectLOS(who)
+				Else
+					reached = Math.abs(angle) < 90.0 && Math.abs(akWearer.GetDistance(who) * Math.sin(angle)) < wide && akWearer.HasDetectionLOS(who)
+				EndIf
+				If reached
 					done.Add(who)
 					akWearer.DoCombatSpellApply(akCredit, who)
 				EndIf
@@ -196,7 +240,11 @@ Function Tag(Actor akWearer, Spell akCredit, float afReach, bool abTesting) glob
 	If !abTesting
 		Return
 	EndIf
-	Debug.Notification("Cherry line: " + done.Length + " enemies tagged")
+	string what = "Cherry line: "
+	If abBehind
+		what = "Cherry flares: "
+	EndIf
+	Debug.Notification(what + done.Length + " enemies tagged")
 	ActorValue health = Game.GetForm(0x000002D4) as ActorValue
 	float last = akWearer.GetValue(health)
 	float worst = 0.0
@@ -210,7 +258,7 @@ Function Tag(Actor akWearer, Spell akCredit, float afReach, bool abTesting) glob
 		last = now
 		looks += 1
 	EndWhile
-	Debug.Notification("Cherry line: biggest hit on you " + (worst as int))
+	Debug.Notification(what + "biggest hit on you " + (worst as int))
 EndFunction
 
 int Function Cherries()
