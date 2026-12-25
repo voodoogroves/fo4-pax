@@ -18,7 +18,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 2 | [Berserker](berserker/handoff.md) | T-60 | New layout built, not played | Play checklist, words, last looks (first person, frame rate, text) | [sheet](berserker/sheet.md) |
 | 3 | [Super T-45](super/handoff.md) | T-45 | New layout built, not played | Play checklist, words, disguise timing | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Built, played | Launcher | [sheet](cherrybomb/sheet.md) |
-| 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | New layout built, not played | Play checklist (the leap first), words | [sheet](bearowl/sheet.md) |
+| 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | New layout built, leap and sputter played | Rest of the play checklist, words | [sheet](bearowl/sheet.md) |
 | 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | Built, played | New layout | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | Built, played | New layout | [sheet](scrappy/sheet.md) |
 | 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |

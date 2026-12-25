@@ -135,7 +135,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 4 | **Kinetic Dynamo and Medic Pump: yes, both, played on Bulwark 2026-12-24.** Does Emergency Protocols work from a leg? It already works as a copy on Dark Whisperer's torso, with no script | Bulwark, Berserker, Dark Whisperer, Sapper, Pharos |
 | 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? Bulwark now needs only the second half: Guardian goes off on a block | Bulwark, Pharos |
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
-| 7 | Does the jump bonus work in power armor? It worked on our armor at 2.5 (`JumpHeightMult`) | Pack Pouncer |
+| 7 | **The jump bonus works in power armor: yes, played on Pack Pouncer 2026-12-24** (`JumpHeightMult` at 3) | Pack Pouncer |
 | 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
 | 9a | Longer throws: expected to work. Does the fuse go off in the air, does it stop with the torso off, and do mines go farther too? | Sapper |
 | 9b | Can a script find and highlight mines and explosive tanks nearby without costing frame rate? | Sapper |

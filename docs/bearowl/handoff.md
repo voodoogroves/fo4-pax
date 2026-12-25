@@ -3,14 +3,14 @@
 Phase: Prototype
 Updated: 2026-12-24. No active branch; everything built is in `main`.
 
-- **State:** the new layout in [`sheet.md`](sheet.md) is built, read back from the plugin and installed, **not played**. Models and look did not change.
+- **State:** the new layout in [`sheet.md`](sheet.md) is built and installed. **Played and working (2026-12-24):** the leap and the sputtering jetpack. The rest is not played. Models and look did not change.
 - **Files:** `build/bearowl.py` (`LEAP`, `HIDDEN`, `SLOT`), `papyrus/PAX/PouncerSputter.psc`, `models/writebearowl.py`
 - **What it should be:** [`sheet.md`](sheet.md).
 
 ## Next
 **No launch per change:** the checks are on the list in [`../play-session.md`](../play-session.md).
 
-1. The sheet's play checklist, in the one check session. The leap comes first: it is the suit's idea, and it is unproven in power armor.
+1. The rest of the sheet's play checklist, in the one check session: the landing blasts, the bite, save and reload.
 2. The descriptions in [`text.md`](text.md) are drafts for the owner.
 
 ## Know first

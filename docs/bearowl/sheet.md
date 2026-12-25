@@ -1,7 +1,7 @@
 # Pack Pouncer: build sheet
 
 **Job:** leap, land on it, punch, and it bleeds.
-**Frame:** X-01. **State:** new layout built, not played; locked. **Look:** Pack fur, feathers, blades and bird mask.
+**Frame:** X-01. **State:** new layout built, leap and sputter played; locked. **Look:** Pack fur, feathers, blades and bird mask.
 
 | Piece | The one thing it does | From |
 |---|---|---|
@@ -28,13 +28,14 @@ No tether: every piece works without the Pouncer torso.
 ## Gaps
 The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
 
-1. Does the jump bonus work in power armor at all? It worked on the assault suit, outside a frame.
-2. The sputter: is the jump seen, and do the flames light? Not played.
+1. ~~Does the jump bonus work in power armor at all?~~ **Yes, played 2026-12-24.** The stat was not reported.
+2. ~~The sputter: is the jump seen, and do the flames light?~~ **Yes, both, played 2026-12-24.**
 3. Turn the sputter's test message off for the release build (`TestMessages`).
 
 ## Play checklist
-- [ ] A jump is clearly higher, about 3 times; `player.getav JumpHeightMult` reads 3 with the torso on
-- [ ] The jetpack coughs a few flames at each jump, and nothing burns the rest of the time, also after a save and reload
+- [x] A jump is clearly higher (2026-12-24)
+- [x] The jetpack coughs a few flames at a jump (2026-12-24)
+- [ ] The flames still work, and nothing stays lit, after a save and reload
 - [ ] No fall damage from your own leap
 - [ ] The landing goes off after a leap, with both vents (about 100 damage before): fun or a nuisance? Does it beat punching? If so, one vent
 - [ ] A landing beside settlers does not turn them hostile
