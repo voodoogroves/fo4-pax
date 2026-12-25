@@ -32,7 +32,8 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 - [ ] Power attacks cost less with the torso on and not without
 - [ ] Hydraulic Bracers felt on both arms; carry weight goes up with each leg
 - [x] The shotguns fire on a block and on a gun bash (2026-12-24)
-- [ ] One shell each time; shooting and aiming do not set them off
+- [x] Shooting and aiming do not set them off (2026-12-24)
+- [ ] One shell each time
 - [ ] The headlamp works
 - [ ] Recipes craft; names and text read well
 - [ ] "Done means" list in the production spec
