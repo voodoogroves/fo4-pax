@@ -131,6 +131,18 @@ def hang(path, colour, scale, long_axis, tris, angle, z_top):
     return [put(p, colour, *axes, (scale,) * 3, at, anchor=anchor) for p in parts], at, d
 
 
+def gear(side, tris, anchor=0.115, buoy=0.36, radius=0.75, z=41.0):
+    """What hangs on one calf (tris: that leg's triangles): two pipes on the left; rope, anchor and buoy on the right."""
+    if side < 0:
+        return pipe(tris, 172, 25.0, 48.0, 1.15, 2.4) + pipe(tris, 200, 29.0, 44.0, 0.85, 1.9)
+    out = [wraps(tris, z, 4, radius, 0)]
+    for path, colour, k, axis, angle, drop in ((ANCHOR, IRON, anchor, 1, -8, -1.0), (BUOY, BUOY_C, buoy, 2, 42, 0.5)):
+        parts, at, d = hang(path, colour, k, axis, tris, angle, z - drop)
+        top, _ = skin(tris, z + 2.0, angle)
+        out += parts + [rope([(top[0] + d[0], top[1] + d[1], z + 2.5), (at[0], at[1], z + 1.5), (at[0], at[1], at[2] - 1.5)], radius * 0.7)]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=("rope", "boots", "both"))
@@ -149,16 +161,7 @@ def main():
         legs[side] = [tuple(q["verts"][i] for i in t) for q in qs for t in q["tris"]]
         if args.what == "boots":
             continue
-        if side < 0:
-            out += pipe(legs[side], 172, 25.0, 48.0, 1.15, 2.4) + pipe(legs[side], 200, 29.0, 44.0, 0.85, 1.9)
-            continue
-        z = 41.0
-        out.append(wraps(legs[side], z, 4, args.radius, 0))
-        for path, colour, k, axis, angle, drop in ((ANCHOR, IRON, args.anchor, 1, -8, -1.0), (BUOY, BUOY_C, args.buoy, 2, 42, 0.5)):
-            parts, at, d = hang(path, colour, k, axis, legs[side], angle, z - drop)
-            out += parts
-            top, _ = skin(legs[side], z + 2.0, angle)
-            out.append(rope([(top[0] + d[0], top[1] + d[1], z + 2.5), (at[0], at[1], z + 1.5), (at[0], at[1], at[2] - 1.5)], args.radius * 0.7))
+        out += gear(side, legs[side], args.anchor, args.buoy, args.radius)
     if args.what != "rope":
         for side, bone in ((-1, "LLeg_Foot"), (1, "RLeg_Foot")):
             feet = [p for b, n, p in ph["outfit"](bones) if b == bone]

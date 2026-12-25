@@ -87,6 +87,15 @@ def mount(name, colour, scale, t, roll, side, c, axis, solid, sink=0.3, thick=1.
     return [put(p, colour, across, hand, n, (scale * thick, scale, scale * thick), at, anchor=(0.0, ymid, lo[2])) for p in parts]
 
 
+def scopes(side, c, axis, solid, long_="manwell", thick=1.5):
+    """The sights of one forearm: the recon scope on the left; the long scope and the reflex sight on the right."""
+    if side < 0:
+        return mount("recon", SCOPE, 1.35, -13.0, 0, side, c, axis, solid)
+    k = {"manwell": 0.6, "hunting": 0.85, "lever": 1.25}[long_]
+    return (mount(long_, SCOPE, k, -13.0, -14, side, c, axis, solid, thick=thick)
+            + mount("reflex", REFLEX, 1.15, -15.0, 26, side, c, axis, solid))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("arm", choices=("left", "right"))
@@ -102,16 +111,14 @@ def main():
     solid = [p for _, p in arm]
     extra = []
     if side < 0:
-        extra += mount("recon", SCOPE, 1.35, -13.0, 0, side, c, axis, solid)
+        extra += scopes(side, c, axis, solid)
         name = "left"
     else:
         if args.frame:
             frame = ph["broadsider_frame"](cuff, [v for q, _ in solid for v in q["verts"]], pistons=True)
             extra += [(FRAME, p) for _, p in frame]
             solid = solid + [p for _, p in frame]
-        k = {"manwell": 0.6, "hunting": 0.85, "lever": 1.25}[args.long]
-        long_ = mount(args.long, SCOPE, k, -13.0, -14, side, c, axis, solid, thick=args.thick)
-        extra += long_ + mount("reflex", REFLEX, 1.15, -15.0, 26, side, c, axis, solid)
+        extra += scopes(side, c, axis, solid, args.long, args.thick)
         name = "right_%s%s" % (args.long, "_frame" if args.frame else "")
     cb["COLOURS"][:] = [("armor", (150, 112, 62)), ("scope", (60, 62, 68)), ("reflex", (70, 190, 160)), ("frame", (205, 200, 185)), ("lens", (90, 200, 255))]
     near = lambda q, tr: all(-32 < dot(sub(q["verts"][i], c), axis) < 8 for i in tr)

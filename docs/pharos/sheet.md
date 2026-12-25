@@ -2,7 +2,7 @@
 
 **Job:** a walking lighthouse: stay in the light and you are safe, come at it and you are blinded.
 **Frame:** T-51. **State:** concept; the beacon was tried as a test, no real armor pieces yet.
-**Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, the sentry launcher tubes on the back, diver tank low on the back, red and green lamps.
+**Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, the sentry launcher tubes on the back, diver tank low on the back, one red lamp on the left shoulder and one green on the right. The whole suit: `models/mockup_pharosfull.py`.
 
 Agreed with the owner, 2026-12-25. Nothing here is built.
 
@@ -24,6 +24,8 @@ Agreed with the owner, 2026-12-25. Nothing here is built.
 - **The beacon is for allies only.** The wearer gets the stagger and the arms.
 - **Sensors on the arms** (owner): the other arm mods are all heavy combat. Vanilla T-51 mods to copy: Recon `0x00183586` (enchantment `0x00185922`), Sensor Array `0x001CFEAE` (enchantment `0x0023841E`).
 - **Scopes on the forearms** (owner, 2026-12-25), on the outside, pointing from the elbow to the hand. Left: a small recon scope, so it carries Recon Sensors. Right: the pipe gun's glow reflex sight and the Manwell rifle's long scope, shrunk to 0.6 and 1.5 times as thick. They replace the cannon frame. Mockup only: `models/mockup_pharossights.py`. The Manwell is Creation Club (`ccsbjfo4002_manwellrifle`, in MO2's `overwrite`); list it in `compatibility.md` when it is built in.
+- **Beacon** (owner, 2026-12-25): lower than first drawn, and leaning forward like the launcher tubes (9.2 degrees, measured). Its top is about 43 units above the helmet. The pole stands behind the helmet and ends between the launcher housings. The in-game test still has the taller, upright one.
+- **Gauges and a valve** (owner likes them) on the front of the left forearm, with the recon scope rolled 15 degrees back to make room.
 - **Legs** (owner, 2026-12-25): right, rope wound round the calf with a ship's anchor (`setdressing/boats/anchorstatic.nif`) and a Far Harbor buoy (`buoyhangsm01.nif`) hanging from it; left, two round pipes. The script makes the rope and the pipes, so they stay round. Mockup only: `models/mockup_pharoslegs.py`.
 - **Gone:** the right forearm's cannon frame, the U-handles, diver's boots (only the ankles are separate parts, and the T-51's feet hide them), healing people nearby, courage, calm, enemies marked by the beacon, the ten-grenade volley, the tether.
 
@@ -40,6 +42,5 @@ Agreed with the owner, 2026-12-25. Nothing here is built.
 - Can the beacon flare as the flashbangs go off? (proposed)
 - The older cost, no stealth because a lighthouse cannot hide: keep it?
 - The lining.
-- The look: the tank and lamps (all mockups) mostly stay, unless something cooler and on theme turns up (owner, 2026-12-25). Swaps to look at (proposed): gauges on the left arm, a ship's bell.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md), first ideas only.
