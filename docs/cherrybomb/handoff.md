@@ -17,10 +17,10 @@ Updated: 2026-12-24. Branch `feature/cherry-launcher`, not merged.
 
 The shot: ten small cherry bombs straight up, in pairs: a trail behind a runner, a ring around someone standing.
 - **The ring:** does it land around you, near enough to hit what surrounds you? 
-- **The fuse:** 2.5 seconds after the drink (`Fuse`). Right length, right message?
+- **The fuse:** 1 second after the drink (`Fuse`; was 2.5, the owner found that too long, 2026-12-25). Built, not installed or played. Right message?
 - Knobs: `Flare` in the script, `FLARE_SPEED` in `build/cherrybomb.py`.
 - **XP:** each enemy in reach takes 1 damage from the wearer. Is that enough for a kill's XP? If not, try `Spell.RemoteCast`, which names an actor to blame.
-- **Enemies only** (built 2026-12-24, not played): "biggest hit on you" should be 0 in the ring. Do ghouls still get hurt? Are a companion and settlers unhurt, and do they stay friendly?
+- **Enemies only** (built 2026-12-24): the owner took no damage from the bombs (played 2026-12-25). Settlers not tested yet. Do ghouls still get hurt? Are a companion and settlers unhurt, and do they stay friendly?
 - The real trigger is back (the remote signal, weapon out). Does it fire every time with the weapon out, and never with it away? "Cherry, no shot" says why not.
 
 **First launch (2026-12-24): drinking fired nothing.** The exit save showed the script running on the torso with every form found, and most likely no launch: the drink signal did not arrive, or the weapon read as away. The next build counted Cherries to fire anyway and listed the signals.
@@ -32,6 +32,8 @@ The shot: ten small cherry bombs straight up, in pairs: a trail behind a runner,
 **Fourth launch (2026-12-24):** running, the flares land behind as wanted. Stopping dead cost about 28 health in one hit, with only the torso worn; the owner is fine with small hits. Standing, a line of blasts ahead felt odd, because the wearer may have turned by the time the fuse ran out: replaced by the ring.
 
 **Where it stands (2026-12-24, end of session):** the owner loves the flares behind a runner, but **you cannot see them, even in third person**, and that takes the shine off. They are sleeping on it: do not build further until they come back. The ring, and XP for kills, have not been reported on. Also asked: a Medic Pump that drinks a Nuka Cherry instead of using a Stimpak, and whether that would set off the launchers. Very likely yes: the vanilla `PA_MedicPumpScript` waits for a hit, and under 50% health calls `EquipItem(Stimpak)`, then waits 5 seconds *(source)*. The same call with a Cherry should send the signal the launchers listen for *(inferred)*; if not, our own script can launch directly.
+
+**Ideas from the owner, 2026-12-25 (not built):** the torso also drinks a Nuka Cherry by itself, like Medic Pump, on low health or AP, and any Cherry drunk fires the cluster. The helmet takes the radiation out of Nuka Cherry (in place of Optimized Servos). Vanilla Rad Scrubbers does not seem to cover Nuka drinks (`docs/sets/notes.md`), so that would be our own mod.
 
 ## Know first
 - **Clean save, newly crafted torso.** An old one keeps Kinetic Dynamo.
