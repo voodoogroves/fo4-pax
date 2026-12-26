@@ -5,7 +5,7 @@ Updated: 2026-12-25. Worktree: `work/wt-juggernaut`, branch `feature/juggernaut-
 
 - **First real build, played 2026-12-25:** "imposing and awesome" (owner). Right arm great, left arm not so much; the legs too big and clipping when running; the helmet lamp buried.
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
-- **Round 3 (built and installed, not played):** lamp on the chest, helmet back to its first size, gold only on trim.
+- **Round 3 (built, installs when the game closes; not played):** lamp on the chest, helmet back to its first size, gold only on trim.
 - **Round 2 (played):** the lamp looked weird on the forehead, the bigger helmet cut the cowl when turning, whole gold pieces too much. It was: calves forward and trimmed, racks further out, the game's own T-51 lamp as on Cherry Bomb (warm white, not red).
 - What round 1 changed: the left arm is the right one mirrored, for now; the leg shells are smaller (1.08 to 1.0) and squeezed on the inside, 4.5 from the middle instead of 0.8 (Berserker's, which run clean, keep 4 to 7); the sentry helmet is 12% bigger; a red lamp on its forehead.
 - **Paint:** aged ivory T-51 and faceplate, dark gray sentry and tank parts, old gold trim, first-person arms too.
