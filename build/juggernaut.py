@@ -7,7 +7,7 @@ Built so far, the ordinary mods only: the right arm's Reactive Plates (our copy 
 of its Lining F, as Berserker's once had) and the right leg's stagger reduction (the worn enchantment build/berserker.py makes: a right leg too, so never worn twice).
 The left arm's ram plate: a melee hit caught on a block (not a gun bash) lets off a sonic burst that staggers the enemies in front
 (papyrus/PAX/RamPlate.psc, on its worn enchantment; `ram`).
-The torso's countermeasures: under 35% health smoke, a stagger all round, 60% less damage for a while and a Stimpak (papyrus/PAX/Countermeasures.psc; `counter`).
+The torso's countermeasures: under 35% health smoke, a stagger all round, 25% less damage for a while and a Stimpak (papyrus/PAX/Countermeasures.psc; `counter`).
 Not built: the helmet's return fire.
 Ids: Juggernaut's block, 0x02000B00 to 0x02000B5F; never reused.
 """
@@ -23,8 +23,9 @@ from cherrybomb import mod_costs, vanilla
 TEXT = settext.read_text("juggernaut")
 NAMING, DENSE_LINING, REACTIVE_ARM = 0x02000B00, 0x02000B13, 0x02000B14
 RAM_EFFECT, RAM_ENCH, RAM_STAGGER, RAM_BURST = 0x02000B18, 0x02000B19, 0x02000B1A, 0x02000B1B
-COUNTER_EFFECT, COUNTER_ENCH, COUNTER_PERK = 0x02000B1C, 0x02000B1D, 0x02000B1E
-EMERGENCY, DAMAGE_TAKEN = 0x8427A, 0.4                     # PA_EmergencyProtocols, the perk that halves damage; what ours leaves of it
+COUNTER_EFFECT, COUNTER_ENCH, COUNTER_PERK, COUNTER_SMOKE = 0x02000B1C, 0x02000B1D, 0x02000B1E, 0x02000B1F
+PLUME = 0x36182                                            # FXSmokeStackSteamSmall
+EMERGENCY, DAMAGE_TAKEN = 0x8427A, 0.75                    # PA_EmergencyProtocols, the perk that halves damage; what ours leaves of it. 0.4 was too much on top of this much armor (owner, 2026-12-26)
 SONIC, SONIC_SOUND = 0xEA8F9, 0x101672                     # MirelurkKingSonicExplosion and its sound
 PERK_STAGGER, STAGGER_EFFECT, STAGGER_POWER = 0x1D33D6, 0x1A03FB, 4.0      # as Pharos's flash
 REACTIVE, ARM_LIKE = 0x1D031E, 0x17A5A6                    # PA_T51_Torso_Misc_Reactive; an arm mod, for its target keywords
@@ -100,7 +101,9 @@ def counter():
         words = {"EDID": b"PAXJuggernautCounterPerk\0", "FULL": b"Countermeasures\0", "DESC": b"\0", "EPFD": struct.pack("<f", DAMAGE_TAKEN)}
         perk.append(sub(tag, words.get(tag, data)))
     effect, worn = sentry.scripted(COUNTER_EFFECT, COUNTER_ENCH, "PAXJuggernautCounter", "PAX:Countermeasures", "Countermeasures")
-    return [("MGEF", [effect]), ("ENCH", [worn]), ("PERK", [record("PERK", COUNTER_PERK, b"".join(perk))])]
+    words = {"EDID": b"PAXJuggernautCounterSmoke\0", "MODL": b"PAX\\Effects\\JuggernautSmoke.nif\0"}      # models/writesmoke.py: lighter
+    smoke = b"".join(sub(t, words.get(t, d)) for t, d in vanilla("MSTT", PLUME) if t != "MODT")      # MODT lists the old model's textures
+    return [("MGEF", [effect]), ("ENCH", [worn]), ("PERK", [record("PERK", COUNTER_PERK, b"".join(perk))]), ("MSTT", [record("MSTT", COUNTER_SMOKE, smoke)])]
 
 
 def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, lining, worn_lining, misc, priced, worn, more_health):

@@ -1,9 +1,9 @@
 Scriptname PAX:Countermeasures extends ActiveMagicEffect
-{Juggernaut's torso: in a fight, when the wearer's health falls under Low, a ring of smoke goes up around them, every enemy near staggers once, they take 60% less damage
+{Juggernaut's torso: in a fight, when the wearer's health falls under Low, a ring of smoke goes up around them, every enemy near staggers once, they take 25% less damage
 for Lasts seconds (our own perk, build/juggernaut.py) and a Stimpak is used if they carry one. The sentry bot's overheat steam plays on the suit for as long as the
 protection lasts. At most once every Rest seconds. A stagger and not a throw, for the same reason as in PAX:RamPlate.
 Health is looked at a few times a second, not at each hit, so fire and poison count too. Runs while the torso is worn: an effect of its worn enchantment.
-Console, to see a smoke by itself (1 to 4): cgf "PAX:Countermeasures.Smoke" 2}
+Console, to see the smoke by itself, 1 ours or 2 the game's: cgf "PAX:Countermeasures.Smoke" 1}
 
 ; Settings (script constants: changing them needs only a recompile). 70 units are about a meter.
 bool Property Testing = true AutoReadOnly      ; messages, for the test
@@ -103,7 +103,7 @@ Function Launch()
 	If healed
 		wearer.EquipItem(stimpak, false, true)
 	EndIf
-	Hear(0x001C41BF)                           ; NPCRobotSentryBotOverheatEnter
+	Hear(0x001C5016)                           ; NPCRobotSentryBotOverheatExit: the burst of steam, the cue that it went off
 	If steam
 		steam.Play(wearer)
 	EndIf
@@ -136,7 +136,7 @@ Function Drop()
 	If steam
 		steam.Stop(wearer)
 	EndIf
-	Hear(0x001C5016)                           ; NPCRobotSentryBotOverheatExit
+	Hear(0x001C41BF)                           ; NPCRobotSentryBotOverheatEnter: machinery. Played the other way round first; the steam came too late (owner, 2026-12-26)
 	ObjectReference[] old = ring
 	ring = None
 	Clear(old)
@@ -197,16 +197,12 @@ int Function Shake()
 	Return caught.Length
 EndFunction
 
-; The smokes to choose from, all the game's own
+; Which smoke: ours, or the game's darker one it is made from
 Form Function Kind(int aiSmoke) global
 	If aiSmoke == 2
-		Return Game.GetForm(0x0010CBE0)        ; FXSteamVent01: short jets, up
-	ElseIf aiSmoke == 3
-		Return Game.GetForm(0x000E37A5)        ; SteamPipeAmbient02Constant: jets, outward
-	ElseIf aiSmoke == 4
-		Return Game.GetForm(0x000D5E82)        ; FXSmokeLargeClose01
+		Return Game.GetForm(0x00036182)        ; FXSmokeStackSteamSmall
 	EndIf
-	Return Game.GetForm(0x00036182)            ; FXSmokeStackSteamSmall: a plume
+	Return Game.GetFormFromFile(0x00000B1F, "PAX.esp")                             ; PAXJuggernautCounterSmoke: lighter (models/writesmoke.py)
 EndFunction
 
 ; Eight around someone, made hidden and shown together. Low, so that it does not blind the wearer
