@@ -1,7 +1,7 @@
 """T-51 juggernaut, whole suit. python3 -I full.py NAME [size=600] [leg=1.0] [arm=0.9] [bar=1] [lf=5.0 launcher forward] [ls=1.5 spread] [rise=21] [bary=-17] [barz=143] [bars=1.4]"""
 import runpy, sys, os
-H=os.path.expanduser("~/Repos/fo4-pax/"); J=H+"work/juggernaut/"; L=runpy.run_path(J+"lib.py"); F=runpy.run_path(J+"fast.py")
-name=sys.argv[1]; o=dict(size=600,leg=1.0,arm=.9,bar=1,lf=5.0,ls=1.5,rise=21,bary=-17,barz=143,bars=1.4,fix=0,out=2.0,rear=.72,ry=-17,rz=42,ua=1.15,ux=27,uy=-8,uz=111,tank=0,drum=0,rack=0,rk=.2,rx=25,rry=-7,sink=1.5,ankle=0,arms=0,ram=.62,rout=3,rslide=15,sh=.34,shw=.62,pod=.19,vent=0,vk=.62,vx=15.5,vy=-27,vz=106,flip=0,psink=3,pthick=2.2,pslide=16,armview=0,ramp=0); o.update({k:float(v) for k,v in (a.split("=") for a in sys.argv[2:])})
+J=os.path.dirname(os.path.abspath(__file__))+"/"; L=runpy.run_path(J+"lib.py"); H=L["REPO"]; SRC=H+"work/juggernaut/src/"; F=runpy.run_path(J+"fast.py")
+name=sys.argv[1]; o=dict(size=600,leg=1.0,arm=.9,bar=1,lf=5.0,ls=1.5,rise=21,bary=-17,barz=143,bars=1.4,fix=0,out=2.0,rear=.72,ry=-17,rz=42,ua=1.15,ux=27,uy=-8,uz=111,tank=0,drum=0,rack=0,rk=.2,rx=25,rry=-7,sink=1.5,ankle=0,arms=0,ram=.62,rout=3,rslide=15,sh=.34,shw=.62,pod=.19,vent=0,vk=.62,vx=15.5,vy=-27,vz=106,flip=0,psink=3,pthick=2.2,pslide=16,armview=0,ramp=0,dry=0); o.update({k:float(v) for k,v in (a.split("=") for a in sys.argv[2:])})
 SUIT,FR,HOOD,BELLY,BAR,HELM,LIMB,HOUSE,TUBE=range(1,10)
 cols=[(0,c) for c in ((110,120,128),(60,60,64),(232,140,40),(60,160,90),(50,110,220),(235,205,70),(190,95,45),(190,45,45),(205,210,215),(225,150,60),(150,110,190),(95,120,70),(70,170,180),(200,190,165))]
 def belly():
@@ -13,7 +13,7 @@ def belly():
     for _,(s,_) in b: s["verts"]=[(e(v[0]),v[1],v[2]) for v in s["verts"]]
     return b
 def limbs():
-    W=runpy.run_path(H+"models/writesentry.py"); g=W["sleeve_map"].__globals__; pl=g["place"]; meshes=os.path.expanduser("~/Games/pax-build/extracted/meshes/")
+    W=runpy.run_path(H+"models/writesentry.py"); g=W["sleeve_map"].__globals__; pl=g["place"]; [L["remember"](c) for c in (g["Nif"],pl["Nif"],g["mock"]["Nif"])]; meshes=os.path.expanduser("~/Games/pax-build/extracted/meshes/")
     g["SLEEVE_SHRINK"]=o["arm"]; g["ARMS"]={k:(v[0].replace("t60","t51"),)+v[1:] for k,v in g["ARMS"].items()}
     old=pl["posed"]; pl["posed"]=lambda p,b:[max((q for q in old(p,b)),key=lambda q:-min(v[2] for v in q["verts"]))]   # the shape that reaches the hand: the forearm
     bones=pl["skeleton"](L["PA"]+"skeleton.nif"); sk=pl["skeleton"](meshes+"actors/robot/characterassets/skeletonsentrybodypart.nif"); out=[]
@@ -25,7 +25,7 @@ def limbs():
         fn,nif=W["leg_map"](p); at=g["LEGS"][p][5]; k=o["leg"]
         for sh in nif.shapes(): out.append((LIMB,(dict(sh,verts=[tuple(at[a]+k*(q[a]-at[a]) for a in range(3)) for q in map(fn,sh["verts"])]),sh["tris"])))
     return out
-C=runpy.run_path(H+"models/mockup_cherrybomb.py"); la=C["shoulder_launchers"](rise=o["rise"],forward=o["lf"],spread=o["ls"]); la=[(HOUSE if i%4==0 else TUBE,p[1]) for i,p in enumerate(la) if i%4<2]
+C=runpy.run_path(H+"models/mockup_cherrybomb.py"); [L["remember"](c) for c in (C["Nif"],C["place"]["Nif"])]; la=C["shoulder_launchers"](rise=o["rise"],forward=o["lf"],spread=o["ls"]); la=[(HOUSE if i%4==0 else TUBE,p[1]) for i,p in enumerate(la) if i%4<2]
 kit=L["hood"](1.4,.9,(0,4.5,129.5),-18)+belly()+L["helmet"]()+limbs()+la
 if o["bar"]: kit+=L["bar"](o["bars"],.85,(0,o["bary"],o["barz"]),50)
 suit=L["t51"]()
@@ -56,4 +56,4 @@ if o["armview"]:
     if o["armview"]==2: raise SystemExit
 if o.get("ankle"):
     low=[(c,(sh,[t for t in tr if max(sh["verts"][i][2] for i in t)<48])) for c,(sh,tr) in suit+kit]; F["render"]([p for p in low if p[1][1]],420,L["OUT"]+name+"_ankle.png",cols)
-F["render"](suit+kit,int(o["size"]),L["OUT"]+name+".png",cols)
+if not o["dry"]: F["render"](suit+kit,int(o["size"]),L["OUT"]+name+".png",cols)

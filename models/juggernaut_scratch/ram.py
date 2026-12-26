@@ -22,10 +22,10 @@ def ram(kind,y0):
         c=mid(ts,tp[72]); base=[fb(ts,tp[72],c,(o["sh"],o["sh"]*.6,o["shw"]),((1,0,0),(0,-1,0),(0,0,1)))]
         base=lift([(dict(sh,verts=[(v[0],v[1]+d,v[2]) for v in sh["verts"]]),tr) for sh,tr in base for d in (0,.6,1.2,1.8,2.4)],y0)
     elif kind==2:                                                  # Liberty Prime's hatch
-        sh,=[s for s in L["Nif"](J+"src/meshes/actors/libertyprime/hatch/libertyprimehatch01.nif").shapes()][:1]; tr=sh["tris"]; pts=[(0,sh["verts"][i][1],sh["verts"][i][2]) for t in tr for i in t]
+        sh,=[s for s in L["Nif"](SRC+"meshes/actors/libertyprime/hatch/libertyprimehatch01.nif").shapes()][:1]; tr=sh["tris"]; pts=[(0,sh["verts"][i][1],sh["verts"][i][2]) for t in tr for i in t]
         a=L["M"]["axis_of"](pts); nn=(0,-a[2],a[1]); nn=nn if nn[1]>0 else tuple(-x for x in nn); c=mid(sh,tr); base=lift([fb(sh,tr,c,(.31,.31,.27),(a,nn,(1,0,0)))],y0)
     else:                                                          # the Brotherhood barricade plate, its bend toward the hand
-        sh=next(iter(L["Nif"](J+"src/meshes/architecture/airport/barricade/bosbarricadeplatebend02.nif").shapes())); tr=L["loose_parts"](sh)[0]; c=mid(sh,tr); s=1 if c[0]<0 else -1
+        sh=next(iter(L["Nif"](SRC+"meshes/architecture/airport/barricade/bosbarricadeplatebend02.nif").shapes())); tr=L["loose_parts"](sh)[0]; c=mid(sh,tr); s=1 if c[0]<0 else -1
         base=lift([fb(sh,tr,c,(.35,.3,.31),((-s,0,0),(0,-1,0),(0,0,1)))],y0-3)
     fp=[(1,p) for p in base]; face=lambda x,z:L["front"](fp,x,z); ex=[]; B=L["bounds"](fp); cx,cz=[sum(B[i])/2 for i in (0,2)]
     def rimpts(n,inset):
@@ -52,4 +52,5 @@ def ram(kind,y0):
                 x,z=cx+i*3.6+(j%2)*1.8,cz+j*3.6
                 if all(face(x+dx,z+dz) is not None for dx in (-2.9,2.9) for dz in (-2.9,2.9)): add(x,z,.55,.55,n=8,dome=True)
     org=along(-1,o["pslide"],0); wor=lambda v:tuple(org[a]+v[0]*u[a]+v[1]*out_[a]+v[2]*w[a] for a in range(3))
-    return [(TANK,(dict(sh,verts=[wor(v) for v in sh["verts"]]),tr)) for sh,tr in base]+[(RIV,(dict(sh,verts=[wor(v) for v in sh["verts"]]),tr)) for sh,tr in ex]
+    plate=[(TANK,(dict(sh,verts=[wor(v) for v in sh["verts"]]),tr)) for sh,tr in base]          # like: the part whose texture a made-up part wears
+    return plate+[(RIV,(dict(sh,verts=[wor(v) for v in sh["verts"]],like=plate[0]),tr)) for sh,tr in ex]

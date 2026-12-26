@@ -1,6 +1,6 @@
 # Juggernaut (working title): T-51 in sentry bot and tank armor
 
-Phase: Concept. Started 2026-12-25. Flat-colour mockups only: no game model, records or plugin, and nothing tried in game. Not in 1.0 (that is nine sets, `../decisions.md`, 2026-12-23). No sheet until the owner picks it up as a set.
+The mockups, reasons and numbers behind the suit. Prototype since 2026-12-25 (owner): where it stands is in [`handoff.md`](handoff.md), what it should be in [`sheet.md`](sheet.md). Not in 1.0 (that is nine sets, `../decisions.md`, 2026-12-23).
 
 **Intent (owner, 2026-12-25):** a juggernaut look. The most brutish suit: heavy armor and lots of defensive capability. The pre-war tank is a second inspiration.
 
@@ -8,7 +8,7 @@ Phase: Concept. Started 2026-12-25. Flat-colour mockups only: no game model, rec
 
 It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and neck bar set aside when Bulwark was made. That section keeps them for the Nuka-World sentry, which is paused; if both suits are ever made, they need to look different.
 
-- **Name: open.** Juggernaut is the working title. Also considered: Dreadnought (owner) and Ironclad (the assistant's favorite: an armored warship, all plate and rivets). Once it is picked, rename this folder, `models/juggernaut_scratch/` and the roadmap line.
+- **Name: open.** Juggernaut is the working title. Set aside for now (owner, 2026-12-25). Considered: Dreadnought ("just not hitting quite yet"), Ironclad ("the iron part is losing me"; it feels weaker beside Bulwark and Berserker), Testudo, Cataphract, Bastion, Barbican, Redoubt. Once it is picked, change `word` and the names in `text.md`; folders and ids can keep the old name, as other sets do.
 
 ## The look so far: mockup C9 (C8 with Liberty Prime's hatch as the ram plate)
 
@@ -104,6 +104,6 @@ Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on 
 
 ## Files
 
-- Scripts: `models/juggernaut_scratch/`. They run from `work/juggernaut/` (copy them there) and need the tank model and the two ram plate models above extracted to `work/juggernaut/src/` with baunpack.
+- Scripts: `models/juggernaut_scratch/`. Run them from there; `build/juggernaut-quick.sh` unpacks the tank and the hatch they need into `work/juggernaut/src/` (the barricade plate of `ramp=3` is not unpacked). The real models: `models/writejuggernaut.py`, which holds the same C9 settings.
 - Render C9: `python3 -I full.py jugg_C9 ramp=2 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28`. `ramp=1` or `3` gives the other two ram plates, and `armview=3` for the left arm alone. C8 is the same without `ramp`; C7 is also without `arms`, `vent` and what follows.
 - Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C8`, `ram_1` to `ram_3` for the arm alone, `jugg_C9` for the whole suit, `jugg_C9_frame` with the bolted frame; `src_*` are the source parts alone).
