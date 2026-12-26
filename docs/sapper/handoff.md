@@ -11,7 +11,7 @@ Updated: 2026-12-26. Rounds 1 to 3 are in `main` (PRs #120 to #123); worktree `w
 ## Next: one play
 1. **Fit:** pouches, straps and the extinguishers up close; hands against the thigh tools; crouching; the neck guard when turning the head; the sight in front of the eye.
 2. **Sight:** tanks, cars and mines each, and the frame rate on a street.
-3. **Handy, throws:** farther than without the torso? Does a grenade blow up in the air? Do mines and Molotovs go farther too?
+3. **Handy, throws:** played, they go farther, but the aiming arc does not follow; decision open ([`sheet.md`](sheet.md), "Open"). Still to see: does a grenade blow up in the air, do mines and Molotovs go farther too?
 4. **Handy, tools:** Pip-Boy damage of a Pipe Wrench with the torso on and off, and of a Nailgun.
 5. Dense, Optimized Bracers, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.
 
