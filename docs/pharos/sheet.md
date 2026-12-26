@@ -17,6 +17,7 @@ Agreed with the owner, 2026-12-25. Nothing here is built.
 **Numbers:** Lining E, a tier under Bulwark's F: it isn't a paper lighthouse. Starting guesses (proposed): beacon +50 / +50 within 14 m; flash at most every 10 seconds.
 
 ## Details
+- **The flash works** (played 2026-12-25): enemies stagger, settlers ignore it. The blast does nothing itself; its script has the player stagger each enemy caught. The owner finds the electric arcs a bit much.
 - **A bright flash** (owner, 2026-12-25). In the test: a warm white light reaching 20 m, and the screen part white for 0.6 seconds, weaker with distance.
 - **Lining E** (owner, 2026-12-25: "D or E"; E picked as the sturdier). By the pattern of the other tiers, +80 DR / +80 ER a piece; check it in the game files at the build.
 - **No stealth penalty of our own** (owner, 2026-12-25): the game already counts light when enemies try to spot you, so the beacon should be the cost. Not checked for our lamp.
@@ -41,7 +42,6 @@ Agreed with the owner, 2026-12-25. Nothing here is built.
 - Does the anchor clip the foot when walking? It hangs down to z 17.7, near the ankle.
 - The wide light needs the vanilla headlamp lights overridden in the test. A way that overrides nothing is needed.
 - Does Recon Sensors work from an arm? It should: vanilla's script only asks whether the player has the effect, four times a second while aiming (`AliasTargetingScopeScript`). In the test, not played.
-- Does the flash stagger, and leave settlers alone? The blast does nothing itself; its script has the player stagger each enemy caught. In the test, not played.
 - Can the beacon flare as the flashbangs go off? (proposed)
 - Does the beacon's light really make the wearer easier to spot? (test it when built)
 

@@ -63,7 +63,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 |---|---|---|
 | `discovery` | PAX Discovery Test (mod deleted 2026-12-13) | Hidden recipes, a tape unlocks one on pickup (passed) |
 | `bash` | PAX itself (`bash.sh --remove` takes it out) | Which signals a bash gives a script (played 2026-12-24: `HitFrame` with a gun out) |
-| `flash` | PAX itself (`flash.sh --remove` takes it out) | Pharos: the flash on a stand-in torso, Recon Sensors on a stand-in left arm (records in `build/pharos.py`; not played) |
+| `flash` | PAX itself (`flash.sh --remove` takes it out) | Pharos: the flash on a stand-in torso, Recon Sensors on a stand-in left arm (records in `build/pharos.py`; the flash played and works) |
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
 | `training` | PAX Training Test | The training menu tape (result not recorded) |
