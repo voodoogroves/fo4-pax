@@ -30,35 +30,58 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 
 **Tried and dropped:** no belly (waist too slim); the whole belly squeezed narrower (looks like three bulges); the tank's side pods on the thighs (hidden by the arms); tank treads on the shoulders (owner); the whole tank pod on each shoulder (thin from the front).
 
-## Armor and mods
+## Abilities: the layout (chat, 2026-12-25; two sessions compared and merged the same evening)
 
-- **Lining F on every piece, and extra armor health** (owner, 2026-12-25). F adds 100 DR and 100 ER per piece. How much health is open; Bulwark has +50%.
-- **Nothing on this suit increases offense** (owner, 2026-12-25): that is part of its balance. Kinetic Dynamo is dropped for it. Reactive Plates are out too (assistant): they reflect 50% of melee damage and do not reduce what the wearer takes.
-- **Layout under discussion** (assistant's proposal, not agreed):
+Planning only: nothing built, no records read for it. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not objected. All numbers are starting guesses.
 
-| Piece | Mod | Note |
+**Direction (owner):** defensive first. Avoid straight offense and watch offense by proxy. A porcupine and snapping turtle mix is fine.
+**The line (proposed):** the suit only hurts things that come at it or shoot it.
+
+| Piece | Effect | Whose |
 |---|---|---|
-| Torso | Smoke Screen, with the Stimpak | owner's idea, below |
-| Helmet | Targeting HUD | stock T-51 mod; the idea is to see enemies through the smoke, to check |
-| Left arm | Dense | explosions x0.5; a regular torso mod, untested on an arm |
-| Right arm | Asbestos Lining | no burning, less energy damage; a regular torso mod, untested here |
-| Left leg | **open** | Titan's was proposed; the owner is unsure because it is a legendary mod, and is thinking about others |
-| Right leg | Pneumatic | stagger one step down; Berserker's copy is built, not played |
+| Torso | **Countermeasures:** a ring of smoke around the wearer from the back tubes, less damage taken for a while, and a Stimpak | Owner |
+| Helmet | **Return fire** from the shoulder launchers | Effect: owner. On the helmet: proposed |
+| Left arm | **Ram plate:** a block shoves back what is in front | Owner's shove and the name agreed; the arm proposed |
+| Right arm | Reactive Plates | Owner is fine with them; the arm proposed |
+| Left leg | Dense (explosions x0.5) | Owner; the leg proposed |
+| Right leg | Stagger reduction (its home slot) | Owner |
+| Every piece | Lining F (100 DR and 100 ER each) and extra armor health | Owner; how much health is open. Proposed: a plain +100% (Bulwark has +50%) |
 
-- **More armor health:** Almost Unbreakable (4x durability) was proposed for every piece, but it is a legendary mod as well. The other way is a plain health bonus, as on Bulwark.
-
-## Abilities: ideas, nothing built
-
-- **Smoke Screen** (working name; owner, 2026-12-25). Below about 30 to 35% health (owner) it uses a Stimpak, the shoulder launchers fire, the shells burst into smoke and chaff, and damage is cut by X% for Y seconds: the smoke is the reason for the cut. It moves with the wearer (owner, for simplicity). It must not be Dark Whisperer's slow time.
-  - Starting numbers (assistant): below 35% health, 60% less damage, 10 seconds, 60 second cooldown. It cannot save the wearer from one hit that goes from above 35% to dead.
-  - Pieces to build from *(read, not tried for this)*: `papyrus/PAX/CherryLauncher.psc` checks health twice a second and fires shells from the launchers; Berserker's timed perk; the stock pump's script (`PA_MedicPumpScript`: reacts to a hit, then uses a Stimpak); stock Emergency Protocols (perk `0008427A`: damage x0.5 below 20% health); smoke from the artillery smoke grenade (`ArtillerySmokeFlareExplosion` `000A133A`).
-  - To check: a cloud that looks right without blinding the player or hurting the frame rate. Do not time the cooldown with `Utility.GetCurrentRealTime()`: it restarts at 0 each launch (`../sentry/handoff.md`).
-  - Maybe later (assistant): enemies lose their aim or lose track of the wearer.
-- **Two launchers, two jobs** (owner, 2026-12-25): the shoulder launchers are the defensive one (Smoke Screen, the damage cut); the back tubes can stagger, or push enemies back (the owner likes both).
-- **Back tubes: Concussion** (working name, assistant). No damage, which keeps the no-offense rule. Pharos is to stagger too, with flashbangs in front on a block or gun bash, so this one should differ: all round, close in, and it shoves.
-  - Proposed trigger (assistant, not agreed): being hit in melee, with a cooldown of about 20 seconds. The stock pump's script already reacts to a hit.
-  - Proposed effect (assistant): enemies within about 5 m are pushed back; big ones only stagger. To check: what pushes without ragdoll trouble, and how to skip friends.
+- **Which launcher does what** (owner, 2026-12-25, later the same day; swaps the first version): the shoulder launchers face forward, so they do the suppressive fire; the back tubes make the smoke cloud in a ring around the wearer. It also puts the smoke's tubes on the torso, the piece that holds the effect, and the return fire's launchers on the arms while the effect is on the helmet (open: what happens with other arms on).
+- **Countermeasures** (owner): go off at lower health than Medic Pump (50%) and higher than Emergency Protocols (20%). The owner said 30 to 35% with the Stimpak tied to the same trigger; proposed: 35%. It moves with the wearer (owner). Proposed numbers: 60% less damage, 10 seconds, 60 second cooldown. **No damage boost and no speed boost.** Replaces the "last stand" idea, and settles smoke over grenades.
+  - **Shove on the burst** (proposed): when the ring goes off, enemies within about 5 m stagger or get pushed back once. The owner likes the push back; this keeps it all round here, while the ram plate only shoves what is in front.
+  - It cannot save the wearer from one hit that goes from above 35% to dead. Leave the stock Medic Pump off: it would heal first, at 50%.
+  - Smoke to borrow *(read)*: the artillery smoke grenade, `ArtillerySmokeFlareExplosion` `000A133A`. It must not blind the player or hurt the frame rate.
+- **Return fire** (owner): a reaction to being shot. It picks the **farthest** shooter in range and fires a series, maybe 4 with a second or two between, to lock that one out. Not a lot of damage; limb damage and stagger.
+  - Proposed: gather who hit you for about 1 second, then pick; 1.5 s between missiles; about 20 s cooldown counted from the last missile, so a lone enemy or a boss is not locked down for good; small blast, hostile only, the Cherry Bomb way; stop if the target dies, no new target.
+  - Why the farthest: Reactive Plates and the shove deal with anyone close.
+  - Probably reacts only to shots that hit, not near misses. A runner at long range needs fast or slightly homing missiles. A flat shot from the shoulders should avoid most ceilings. Proposed: only answer shooters in front of the wearer, so missiles never leave backwards and flanking still works.
+  - Smoke ring (proposed): start from Cherry Bomb's standing shot, which goes straight up and bursts (`../cherrybomb/notes.md`). Indoors a low ceiling may catch it.
+- **Ram plate:** trigger, proposed: a block or a gun bash (`papyrus/PAX/Defend.psc`), because a gun cannot block. The shove does not need a shield (owner), and the name keeps it out of the "every shield arm is Braced" rule. A clean block already makes a melee attacker recoil (`../sentry/notes.md`), so the shove has to do more, like knocking back everyone in front (proposed).
+- **Reactive Plates** throw 50% of melee damage back; the description says nothing of taking less. No other PAX suit uses them.
+- **Fire resistance is not on this suit:** it stays with the Fire Suppression training (owner).
+- **Set aside when the sessions were merged (proposed):** the back tubes as a separate melee-hit blast (the ram plate and the burst cover it), Targeting HUD on the helmet (return fire takes the slot), Asbestos Lining (see fire resistance above). **Titan's:** the owner is unsure because it is a legendary mod; Almost Unbreakable is one too, so plain armor health replaces it. **Kinetic Dynamo:** dropped by the owner.
+- **Still missing: what the suit costs the wearer** (proposed: slower, or hungrier for fusion cores).
 - **The usual lineup rules, for reference:** special effects on the torso and helmet, ordinary mods on limbs (`../decisions.md`, 2026-12-24); a moved Medic Pump on the right leg (`../balance-pass.md`). This suit may break them. The shoulder launchers are part of the arm models.
+
+### Test first
+1. Can a script see who shot the wearer, and fire at that target from the shoulder launchers? **The model does not set the direction, the script does:** Scrappy's shotguns and Cherry Bomb's launchers place a hidden marker, turn it with `SetAngle`, and fire from it (`papyrus/PAX/TorsoVolley.psc`, `CherryLauncher.psc`, *(source)*). New here: turning the marker toward a chosen enemy, up and down included, and leading a moving one.
+2. Can a missile do high limb damage and stagger with little health damage?
+3. Can a block push back several enemies, and leave settlers alone?
+4. Does Reactive Plates work from an arm? Dense already switched on from Berserker's left leg (played, `../handoff-log.md`); the blast damage was not measured.
+
+## Arm look: ideas for the next mockup (proposed, 2026-12-25)
+
+The owner asked for a visual for the shove, maybe a sentry or tank piece as a bigger forearm wrap. Uneven arms, so each shows what it does. Picked from these notes, not from the models.
+
+| Arm | Wrap | On top |
+|---|---|---|
+| Left, ram plate | `sentryrearlegarmor.nif`, the saddle already on the calves, scaled up | The tank's blast shield, a second copy, flat along the outside |
+| Right, Reactive Plates | Bulwark's cuffs, as in C7 | The tank's side pod, scaled down: reads as bolt-on reactive armor |
+
+- Not a round buckler (Bulwark has the manhole cover) and not the wasteland leg plates (Berserker's forearms).
+- Check: hand and elbow clearance; the belly already cuts the arms at rest, so keep the plates outside and flat; whether the ram plate blocks the first-person view.
+- Fallback: cuffs on both arms, blast shield on the left only.
 
 ## To solve
 
