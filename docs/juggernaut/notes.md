@@ -30,12 +30,51 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 
 **Tried and dropped:** no belly (waist too slim); the whole belly squeezed narrower (looks like three bulges); the tank's side pods on the thighs (hidden by the arms); tank treads on the shoulders (owner); the whole tank pod on each shoulder (thin from the front).
 
-## Abilities: ideas only
+## Abilities: first layout (chat, 2026-12-25)
 
-- **Shoulder launchers go off at low health** (owner, 2026-12-25), like Medic Pump or an emergency escape, and maybe not on a block. What they fire is open: smoke or grenades (assistant).
-- **The back tubes** have no job yet. Cherry Bomb uses the same launchers for its Nuka Cherry volley, so they should do something different here (assistant).
-- **Last stand** (assistant, not agreed): below about 30% health all six shoulder tubes fire at once, smoke bursts around the wearer, enemies up close are staggered, and the wearer takes much less damage for a few seconds; then a cooldown.
+Planning only: nothing built, no records read for it. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not objected. All numbers are starting guesses.
+
+**Direction (owner):** defensive first. Avoid straight offense and watch offense by proxy. A porcupine and snapping turtle mix is fine.
+**The line (proposed):** the suit only hurts things that come at it or shoot it.
+
+| Piece | Effect | Whose |
+|---|---|---|
+| Torso | **Countermeasures:** smoke from the shoulder launchers, less damage taken for a while, and a Stimpak | Owner |
+| Helmet | **Return fire** from the back tubes | Effect: owner. On the helmet: proposed |
+| Left arm | **Ram plate:** a block shoves back what is in front | Owner's shove and the name agreed; the arm proposed |
+| Right arm | Reactive Plates | Owner is fine with them; the arm proposed |
+| Left leg | Dense | Owner; the leg proposed |
+| Right leg | Stagger reduction (its home slot) | Owner |
+
+- **Countermeasures** (owner): go off at lower health than Medic Pump (50%) and higher than Emergency Protocols (20%). Proposed: 35%. **No damage boost and no speed boost.** Replaces the "last stand" idea, and settles smoke over grenades.
+- **Return fire** (owner): a reaction to being shot. It picks the **farthest** shooter in range and fires a series, maybe 4 with a second or two between, to lock that one out. Not a lot of damage; limb damage and stagger.
+  - Proposed: gather who hit you for about 1 second, then pick; 1.5 s between missiles; about 20 s cooldown counted from the last missile, so a lone enemy or a boss is not locked down for good; small blast, hostile only, the Cherry Bomb way; stop if the target dies, no new target.
+  - Why the farthest: Reactive Plates and the shove deal with anyone close.
+  - Probably reacts only to shots that hit, not near misses. A runner at long range needs fast or slightly homing missiles. Cherry Bomb's tubes point up, so an arc would hit ceilings indoors; a flatter shot is safer.
+- **Ram plate:** the shove does not need a shield (owner), and the name keeps it out of the "every shield arm is Braced" rule. A clean block already makes a melee attacker recoil (`../sentry/notes.md`), so the shove has to do more, like knocking back everyone in front (proposed).
+- **Reactive Plates** throw 50% of melee damage back; the description says nothing of taking less. No other PAX suit uses them.
+- **Fire resistance is not on this suit:** it stays with the Fire Suppression training (owner).
+- **Spare:** higher health (owner's idea, not placed).
 - **The usual lineup rules, for reference:** special effects on the torso and helmet, ordinary mods on limbs (`../decisions.md`, 2026-12-24); a moved Medic Pump on the right leg (`../balance-pass.md`). This suit may break them. The shoulder launchers are part of the arm models.
+
+### Test first
+1. Can a script see who shot the wearer, and fire at a chosen target from the back tubes?
+2. Can a missile do high limb damage and stagger with little health damage?
+3. Can a block push back several enemies, and leave settlers alone?
+4. Do Dense and Reactive Plates work from these limbs?
+
+## Arm look: ideas for the next mockup (proposed, 2026-12-25)
+
+The owner asked for a visual for the shove, maybe a sentry or tank piece as a bigger forearm wrap. Uneven arms, so each shows what it does. Picked from these notes, not from the models.
+
+| Arm | Wrap | On top |
+|---|---|---|
+| Left, ram plate | `sentryrearlegarmor.nif`, the saddle already on the calves, scaled up | The tank's blast shield, a second copy, flat along the outside |
+| Right, Reactive Plates | Bulwark's cuffs, as in C7 | The tank's side pod, scaled down: reads as bolt-on reactive armor |
+
+- Not a round buckler (Bulwark has the manhole cover) and not the wasteland leg plates (Berserker's forearms).
+- Check: hand and elbow clearance; the belly already cuts the arms at rest, so keep the plates outside and flat; whether the ram plate blocks the first-person view.
+- Fallback: cuffs on both arms, blast shield on the left only.
 
 ## To solve
 
