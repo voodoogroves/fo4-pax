@@ -20,7 +20,7 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-C9 = ("twin=1 inner=4.5 trim=1.6 ry=-11 rx=27 barw=.75 ramp=2 fix=1 leg=1.0 rear=.62 rz=44.5 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28").split()      # docs/juggernaut/notes.md, "Files"
+C9 = ("twin=1 inner=4.5 trim=1.6 ry=-8 rx=27 barw=.75 ramp=2 fix=1 leg=1.0 rear=.62 rz=42 snug=.75 short=.65 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28").split()      # docs/juggernaut/notes.md, "Files"
 ws = runpy.run_path(os.path.join(HERE, "writesentry.py"))
 bowl = runpy.run_path(os.path.join(HERE, "writebowl.py"))
 save = bowl["save"]
@@ -40,7 +40,7 @@ PATCHES = {"arm": (20, ((30.8, -6.2, 125.8), (31.4, -7.8, 127.0))),             
                         (12.8, 11.2, 61.6), (15.2, -11.0, 35.9),                       # the arc over the kneecap; the line across the back of the shin
                         (17.4, 14.4, 8.2), (9.9, 11.5, 7.8))),                         # the lines over the toes and along the foot's inner side (FOOT)
            ("leg", 7): (18, ((13.8, 16.0, 59.8),)),                                   # the mockup's leg shell: the lip around the knee
-           ("leg", 10): (20, ((19.9, -17.6, 36.6),))}                                 # its calf piece: the arch at the back
+           ("leg", 10): (20, ((16.5, -5.8, -10.0),))}                                   # its calf piece: the arch at the back, from the piece's own middle
 PIECES = {"body": "Torso", "larm": "LeftArm", "rarm": "RightArm", "lleg": "LeftLeg", "rleg": "RightLeg", "helmet": "Helmet"}
 dot = lambda a, b: sum(x * y for x, y in zip(a, b))
 take = lambda a, b: tuple(x - y for x, y in zip(a, b))
@@ -76,7 +76,7 @@ def split(part, piece):
     """A mockup part as itself and its gold strips."""
     colour, (shape, tris) = part[0], part[1]
     if (piece[1:], colour) in PATCHES:
-        gold = {tris[n] for found in patches(shape["verts"], tris, *PATCHES[piece[1:], colour]) for n in found}
+        gold = {tris[n] for found in patches(shape.get("plain", shape["verts"]), tris, *PATCHES[piece[1:], colour]) for n in found}
     elif colour in GOLD_BANDS:
         way, bands = GOLD_BANDS[colour]
         along = [dot(way, (abs(v[0]) if colour == 11 else v[0] * (1 if sum(q[0] for q in shape["verts"]) > 0 else -1), v[1], v[2])) for v in shape["verts"]]

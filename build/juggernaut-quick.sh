@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Quick Juggernaut rebuild: the paint, the models and the plugin, then install. For when only Juggernaut changed; build.sh calls this with --models-only for the rest.
+# Quick Juggernaut rebuild: the paint, the models, the ram plate's script and the plugin, then install. For when only Juggernaut changed; build.sh calls this with --models-only for the rest.
 # Needs a finished build.sh run first (the T-51 and the sentry bot's parts sit in ~/Games/pax-build/extracted).
 # Usage: build/juggernaut-quick.sh [--no-install | --models-only]
 set -euo pipefail
@@ -18,7 +18,7 @@ from() {  # folder under work, file names: unpacked once, straight from the game
 	(cd "$dir" && "$BAUNPACK" "$DATA/Fallout4 - Meshes.ba2" -- "${need[@]}" > /dev/null)
 	for f in "${need[@]}"; do [ -f "$dir/$f" ] || { echo "FAIL: $f is not in the game's meshes" >&2; exit 1; }; done
 }
-from juggernaut/src meshes/setdressing/tank/tank.nif meshes/actors/libertyprime/hatch/libertyprimehatch01.nif
+from juggernaut/src meshes/setdressing/tank/tank.nif meshes/actors/libertyprime/hatch/libertyprimehatch01.nif meshes/effects/mirelurkkingexplosion.nif
 from cars meshes/actors/robot/parts/sentry{left,right}shoulderclustergrenadelauncher.nif
 # the paint's sources: each file from whichever archive has it, unpacked once
 PAINT="$REPO/work/juggernaut/paint"
@@ -44,13 +44,33 @@ for f in robosentryhelmet roboarmorassaultronhelm roboneckcuff; do
 done
 NEW="$(mktemp -d)"
 trap 'rm -rf "$NEW"' EXIT
-python3 -I "$REPO/models/writejuggernaut.py" "$MODS" "$NEW" > "$NEW/log" 2>&1 || { tail -5 "$NEW/log" >&2; exit 1; }
-python3 -I "$REPO/models/makejuggernaut.py" "$PAINT" "$NEW/paint" > "$NEW/log" 2>&1 || { tail -5 "$NEW/log" >&2; exit 1; }
-[ "${1:-}" = "--models-only" ] || python3 -I "$REPO/build/build_plugin.py" "$NEW/PAX.esp" > /dev/null
+# the parts do not need each other: made side by side
+JOBS=()
+run() {  # name, command: in the background, its words in a log
+	local name="$1"
+	shift
+	"$@" > "$NEW/$name.log" 2>&1 &
+	JOBS+=("$!:$name")
+}
+run models python3 -I "$REPO/models/writejuggernaut.py" "$MODS" "$NEW"
+run burst python3 -I "$REPO/models/writeburst.py" "$REPO/work/juggernaut/src/meshes/effects/mirelurkkingexplosion.nif" "$NEW/JuggernautRam.nif"
+run paint python3 -I "$REPO/models/makejuggernaut.py" "$PAINT" "$NEW/paint"
+if [ "${1:-}" != "--models-only" ]; then
+	run plugin python3 -I "$REPO/build/build_plugin.py" "$NEW/PAX.esp"
+	run script "$REPO/build/compile.sh" PAX:RamPlate
+fi
+failed=0
+for job in "${JOBS[@]}"; do
+	wait "${job%%:*}" || { echo "FAIL: ${job#*:}" >&2; tail -8 "$NEW/${job#*:}.log" >&2; failed=1; }
+done
+[ $failed = 0 ] || exit 1
 # everything is made: only now touch the mod
-mkdir -p "$MOD/Meshes/PAX/Armor"
+mkdir -p "$MOD/Meshes/PAX/"{Armor,Effects}
+mv "$NEW/JuggernautRam.nif" "$MOD/Meshes/PAX/Effects/"
 cp "$NEW"/Juggernaut*.nif "$MOD/Meshes/PAX/Armor/"
 cp -r "$NEW/paint/." "$MOD/"
 [ "${1:-}" = "--models-only" ] && { echo "Juggernaut's models are in $MOD"; exit 0; }
+mkdir -p "$MOD/Scripts/PAX"
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/RamPlate.pex" "$MOD/Scripts/PAX/"
 mv -f "$NEW/PAX.esp" "$MOD/PAX.esp"
 [ "${1:-}" = "--no-install" ] || "$REPO/build/install-mo2.sh"

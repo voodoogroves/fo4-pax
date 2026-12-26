@@ -5,7 +5,9 @@ docs/juggernaut/text.md) and one default combination of mods, locked the usual w
 nothing to swap at the workbench but paint. Every piece has twice the health of its T-51F version (`EXTRA_HP`).
 Built so far, the ordinary mods only: the right arm's Reactive Plates (our copy of the T-51 torso's mod with an arm's target keywords), the left leg's Dense (in our copy
 of its Lining F, as Berserker's once had) and the right leg's stagger reduction (the worn enchantment build/berserker.py makes: a right leg too, so never worn twice).
-Not built: the torso's countermeasures, the helmet's return fire, the left arm's ram plate.
+The left arm's ram plate: a melee hit caught on a block (not a gun bash) lets off a sonic burst that staggers the enemies in front
+(papyrus/PAX/RamPlate.psc, on its worn enchantment; `ram`).
+Not built: the torso's countermeasures, the helmet's return fire.
 Ids: Juggernaut's block, 0x02000B00 to 0x02000B5F; never reused.
 """
 import struct
@@ -19,6 +21,9 @@ from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("juggernaut")
 NAMING, DENSE_LINING, REACTIVE_ARM = 0x02000B00, 0x02000B13, 0x02000B14
+RAM_EFFECT, RAM_ENCH, RAM_STAGGER, RAM_BURST = 0x02000B18, 0x02000B19, 0x02000B1A, 0x02000B1B
+SONIC, SONIC_SOUND = 0xEA8F9, 0x101672                     # MirelurkKingSonicExplosion and its sound
+PERK_STAGGER, STAGGER_EFFECT, STAGGER_POWER = 0x1D33D6, 0x1A03FB, 4.0      # as Pharos's flash
 REACTIVE, ARM_LIKE = 0x1D031E, 0x17A5A6                    # PA_T51_Torso_Misc_Reactive; an arm mod, for its target keywords
 DENSE, DENSE_COST = 0x245B14, 0x245B10                     # the regular armor mod for a torso; its light metal version, the one with a recipe
 STAGGER_COST = 0x245AE7                                    # the same for Pneumatic
@@ -30,7 +35,7 @@ EXTRAS = {part: ((STEEL, 20 if part == "torso" else 10),) for part in settext.PA
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, its vanilla Lining F, the lining it wears, Misc mod, whose recipes the mods cost,
 # worn enchantment, added health: what the T-51 piece and its Lining F have together
 PIECES = (("torso", "PAXJuggernautTorso", 0x140C51, 0x1739BC, 0x02000B01, 0x02000B07, 0x02000B0D, "JuggernautTorso", 0x17D6FE, None, None, (), None, 320 + 300),
-          ("left arm", "PAXJuggernautArmLeft", 0x140C4C, 0x1739BE, 0x02000B02, 0x02000B08, 0x02000B0E, "JuggernautLeftArm", 0x17D6FA, None, None, (), None, 80 + 75),
+          ("left arm", "PAXJuggernautArmLeft", 0x140C4C, 0x1739BE, 0x02000B02, 0x02000B08, 0x02000B0E, "JuggernautLeftArm", 0x17D6FA, None, None, (), RAM_ENCH, 80 + 75),
           ("right arm", "PAXJuggernautArmRight", 0x140C4D, 0x1739C0, 0x02000B03, 0x02000B09, 0x02000B0F, "JuggernautRightArm", 0x17D6FA, None, REACTIVE_ARM, (REACTIVE,), None, 80 + 75),
           ("left leg", "PAXJuggernautLegLeft", 0x140C4F, 0x1739BF, 0x02000B04, 0x02000B0A, 0x02000B10, "JuggernautLeftLeg", LEG_LINING, DENSE_LINING, None, (DENSE_COST,), None, 80 + 75),
           ("right leg", "PAXJuggernautLegRight", 0x140C50, 0x1739C1, 0x02000B05, 0x02000B0B, 0x02000B11, "JuggernautRightLeg", LEG_LINING, None, None, (STAGGER_COST,), berserker.STAGGER_ENCH, 80 + 75),
@@ -53,6 +58,32 @@ def dense_lining():
     struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + 2)
     words = {"EDID": b"PAXJuggernautLiningDense\0", "FULL": b"Lining F, Dense\0", "DESC": b"Lining F armor with Dense plating: explosions hurt less.\0", "DATA": bytes(data)}
     return record("OMOD", DENSE_LINING, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", LEG_LINING)))
+
+
+def ram():
+    """The ram plate: its script on the arm's worn enchantment, the stagger, and the burst: the mirelurk king's sonic blast as a look only, no push, sound or screen effect."""
+    source = vanilla("SPEL", PERK_STAGGER)
+    if [struct.unpack("<I", d)[0] for t, d in source if t == "EFID"] != [STAGGER_EFFECT]:
+        raise SystemExit("FAIL: the stagger spell is not as expected")
+    words = {"EDID": b"PAXJuggernautRamStagger\0", "FULL": b"Ram Plate\0", "DESC": b"\0", "EFIT": struct.pack("<fII", STAGGER_POWER, 0, 0)}
+    burst = []
+    for tag, data in vanilla("EXPL", SONIC):
+        if tag == "MODT":                                  # lists the old model's textures
+            continue
+        if tag == "MNAM":                                  # its screen effect: on every block it would be too much
+            continue
+        if tag == "EDID":
+            data = b"PAXJuggernautRamBurst\0"
+        elif tag == "MODL":
+            data = b"PAX\\Effects\\JuggernautRam.nif\0"      # models/writeburst.py: smaller
+        elif tag == "DATA":                                # sound 4 (the script plays one), force 24, damage 28
+            if struct.unpack_from("<6I", data) != (0, SONIC_SOUND, 0, 0, 0, 0) or struct.unpack_from("<5f", data, 24) != (8.0, 0.0, 0.0, 64.0, 1024.0):
+                raise SystemExit("FAIL: the sonic blast is not laid out as expected")
+            data = bytes(28) + data[28:]
+        burst.append(sub(tag, data))
+    effect, worn = sentry.scripted(RAM_EFFECT, RAM_ENCH, "PAXJuggernautRam", "PAX:RamPlate", "Ram Plate")
+    return [("MGEF", [effect]), ("ENCH", [worn]), ("SPEL", [record("SPEL", RAM_STAGGER, b"".join(sub(t, words.get(t, d)) for t, d in source))]),
+            ("EXPL", [record("EXPL", RAM_BURST, b"".join(burst))])]
 
 
 def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, lining, worn_lining, misc, priced, worn, more_health):
@@ -108,5 +139,5 @@ def groups():
         text("EDID", "PAXJuggernautArmReactive"), text("FULL", "Reactive Plates"), text("DESC", "Reflects 50% of melee damage back on attacker."),
         sub("DATA", dict(vanilla("OMOD", REACTIVE))["DATA"]), sub("MNAM", dict(vanilla("OMOD", ARM_LIKE))["MNAM"])]))
     word = TEXT["general"]["word"]
-    return [("OMOD", [m[0] for m in made] + [reactive, dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+    return ram() + [("OMOD", [m[0] for m in made] + [reactive, dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("INNR", [naming(NAMING, "PAXJuggernautNaming", {"T-51": word, "T-51f": word}, mod_words=False)])]      # Lining F reads "T-51f"
