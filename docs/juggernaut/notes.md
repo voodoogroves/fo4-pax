@@ -51,7 +51,7 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
 - **Return fire** (owner): a reaction to being shot. It picks the **farthest** shooter in range and fires a series, maybe 4 with a second or two between, to lock that one out. Not a lot of damage; limb damage and stagger.
   - Proposed: gather who hit you for about 1 second, then pick; 1.5 s between missiles; about 20 s cooldown counted from the last missile, so a lone enemy or a boss is not locked down for good; small blast, hostile only, the Cherry Bomb way; stop if the target dies, no new target.
   - Why the farthest: Reactive Plates and the shove deal with anyone close.
-  - Probably reacts only to shots that hit, not near misses. A runner at long range needs fast or slightly homing missiles. The shoulder launchers fire flat, so ceilings are less of a problem than from the back tubes. Proposed: only answer shooters in front of the wearer, so missiles never leave backwards and flanking still works.
+  - Probably reacts only to shots that hit, not near misses. A runner at long range needs fast or slightly homing missiles. A flat shot from the shoulders should avoid most ceilings. Proposed: only answer shooters in front of the wearer, so missiles never leave backwards and flanking still works.
   - Smoke ring (proposed): start from Cherry Bomb's standing shot, which goes straight up and bursts (`../cherrybomb/notes.md`). Indoors a low ceiling may catch it.
 - **Ram plate:** the shove does not need a shield (owner), and the name keeps it out of the "every shield arm is Braced" rule. A clean block already makes a melee attacker recoil (`../sentry/notes.md`), so the shove has to do more, like knocking back everyone in front (proposed).
 - **Reactive Plates** throw 50% of melee damage back; the description says nothing of taking less. No other PAX suit uses them.
@@ -60,7 +60,7 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
 - **The usual lineup rules, for reference:** special effects on the torso and helmet, ordinary mods on limbs (`../decisions.md`, 2026-12-24); a moved Medic Pump on the right leg (`../balance-pass.md`). This suit may break them. The shoulder launchers are part of the arm models.
 
 ### Test first
-1. Can a script see who shot the wearer, and fire at a chosen target from the shoulder launchers?
+1. Can a script see who shot the wearer, and fire at that target from the shoulder launchers? **The model does not set the direction, the script does:** Scrappy's shotguns and Cherry Bomb's launchers place a hidden marker, turn it with `SetAngle`, and fire from it (`papyrus/PAX/TorsoVolley.psc`, `CherryLauncher.psc`, *(source)*). New here: turning the marker toward a chosen enemy, up and down included, and leading a moving one.
 2. Can a missile do high limb damage and stagger with little health damage?
 3. Can a block push back several enemies, and leave settlers alone?
 4. Do Dense and Reactive Plates work from these limbs?
