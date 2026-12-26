@@ -43,6 +43,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Explosive Vent | Offense | Vanilla | | |
 | Tesla | Offense | Ours, not designed | | **Open: did the owner mean legs too, or arms only?** |
 | Calibrated Shocks | Utility | Vanilla | | Carry more |
+| Kinetic Servos (owner) | Utility | Vanilla | | AP comes back faster while moving |
 | Kinetic Dynamo | Defense | Vanilla, moved | | Hits give AP |
 
 ## Right leg (own bonus: stagger reduction)
@@ -51,6 +52,18 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Explosive Vent | Offense | Vanilla | | |
 | Tesla | Offense | Ours, not designed | | As the left leg |
 | Calibrated Shocks | Utility | Vanilla | | |
+| Kinetic Servos (owner) | Utility | Vanilla | | AP comes back faster while moving |
+
+## Watch for over-stacking
+The owner's main rule for this list (2026-12-26): curate it, and look for stacks that go too far. Check every new row against this table.
+
+| Stack | Pieces | Worry | First answer (proposed) |
+|---|---|---|---|
+| AP: Core Assembly, Kinetic Servos twice, Kinetic Dynamo | Torso, legs | Endless power attacks with Optimized Bracers | Both legs are spent on it, since Dynamo and Servos share the left leg. Play it before changing anything |
+| Tesla on every piece | Torso, arms, legs | The same aura several times over | A different job per piece |
+| Two Explosive Vents and the 2x jump | Torso, legs | Landings beat every weapon | One vent only, if play shows it |
+| Damage cuts: Braced, countermeasures (25%), Dense, the Guard Stance training | Left arm, torso, left leg | Hard to kill already without mods | No more plain damage cuts on this list |
+| Two Hydraulic Bracers and Motion-Assist | Arms, torso | None: a vanilla suit can do it (owner) | Fine |
 
 ## Not on this suit
 - **Jet Pack** (owner).
