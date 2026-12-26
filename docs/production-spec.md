@@ -89,6 +89,7 @@ Neither exists yet:
 - Mock up first; the owner adjusts the picture; then one object per in-game round.
 - **Round parts stay round.** Move, rotate and scale by one number. To make a pipe longer, rebuild it along a longer center line; never stretch its points.
 - After two failed tries at the same thing, change the method.
+- **A helmet you can see into shows the wearer's own head, hair and all** (Cherry Bomb's bowl, Pharos's grille; `HELMET_SLOTS` in `build/cherrybomb.py`; both played). If hair pokes through somewhere and we do not want it, a hat or cowl like the Brotherhood's could go under the helmet. Later, and only if needed: the owner would rather not (2026-12-25).
 
 ## Decided against
 

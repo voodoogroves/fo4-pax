@@ -3,23 +3,16 @@
 Phase: Prototype
 Updated: 2026-12-25. Worktree: `work/wt-pharos`, branch `fix/pharos-beacon-check`.
 
-- **All six real pieces are in PAX and were played 2026-12-25.** They load, the paint shows, the lantern glows. The owner had five notes on the look (below) and none on the paint. Quick rebuild: `build/pharos-quick.sh`.
-- **Round 1 of fixes, played 2026-12-25:** the running lights "look good" (owner).
-- **Round 2, played 2026-12-25:** "light 360 looks good now" (owner). The light had been cut in half by the flashlight's mask (`notes.md`).
-- **Round 3, the legs, and the arms' scopes: played 2026-12-25,** "leg and arm look good" (owner). Pictures: `work/renders/pharos/real/r3_*.png`. All in `models/mockup_pharoslegs.py`.
-  - Left: the small pipe moved off a plate seam to the plain plate in front of the big one (`SMALL_PIPE`).
-  - Right: anchor and buoy lie against the leg, their lines hooked over the top turn and dropping straight to them (`rest`). The anchor's inner hooks go into the armor on purpose.
-- **Played earlier as stand-ins, and working:** the flash (enemies stagger, settlers ignore it), Recon Sensors from the arm.
-- **Mechanics played 2026-12-25 and working (owner):** the right arm's Perception, the legs' carry weight, the flash, Medic Pump.
-- **The beacon's boost works (played 2026-12-25):** a friend read 1 damage resistance without it, 51 lit and 51 after the next round.
-- **The head in the helmet:** the T-51's slots hid it; the helmet has its own addon now (`HELMET_SLOTS` in `build/pharos.py`). Played 2026-12-25: the face shows, but bald, because the hair was still hidden. Now the same slots as Cherry Bomb's bowl, hair free: installed, not played.
-- **Sneaking (owner, played 2026-12-25):** "you can crouch but there is no hiding - they find you near instantly". The light is the suit's cost, as planned; no penalty of our own needed.
-- **Flicker: played 2026-12-25,** "light looks good" (owner). The lantern's flame and halo (`flicker` in `models/writepharos.py`: `FLICKER_LOW`, `FLICKER_TIME`) and the light it casts (`FLICKER` in `build/pharos.py`). Each runs on its own, so they do not dip together.
+- **Done enough as a prototype (owner, 2026-12-25).** All six pieces are in PAX; the look and every effect were played and work: beacon light, flicker and +50 for friends, flash, Medic Pump, Recon Sensors, Perception, carry weight, the head and hair in the helmet. The light gives you away when you sneak, which is the suit's cost.
+- What was fixed on the way, round by round: [`handoff-log.md`](../handoff-log.md), 2026-12-25.
+- Quick rebuild: `build/pharos-quick.sh`.
 - `Testing` is on in all three scripts.
 
 ## Next
-1. **Play the helmet:** hair showing, and none of it through the metal? Also open: first-person arms.
-2. Then: the owner's pass over the words and the recipes' odd parts, `Testing` off.
+1. The owner's pass over the words ([`text.md`](text.md)) and the recipes' odd parts.
+2. Numbers still first guesses: the beacon's +50 / +50 and 14 m, 10 seconds between flashes.
+3. `Testing` off, for the release.
+4. Not looked at: first-person arms; whether the anchor cuts into the foot when walking.
 
 Knobs: the top of `build/pharos.py` (flash, light, `BEACON_RESIST`, `EXTRAS`), `Rest` in `PharosFlash.psc`, `Radius` in `PharosBeacon.psc`, `RAMP` in `models/makepharos.py` (paint).
 
