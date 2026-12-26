@@ -1,9 +1,9 @@
 """T-51 juggernaut, whole suit. python3 -I full.py NAME [size=600] [leg=1.0] [arm=0.9] [bar=1] [lf=5.0 launcher forward] [ls=1.5 spread] [rise=21] [bary=-17] [barz=143] [bars=1.4]"""
 import runpy, sys, os
 H=os.path.expanduser("~/Repos/fo4-pax/"); J=H+"work/juggernaut/"; L=runpy.run_path(J+"lib.py"); F=runpy.run_path(J+"fast.py")
-name=sys.argv[1]; o=dict(size=600,leg=1.0,arm=.9,bar=1,lf=5.0,ls=1.5,rise=21,bary=-17,barz=143,bars=1.4,fix=0,out=2.0,rear=.72,ry=-17,rz=42,ua=1.15,ux=27,uy=-8,uz=111,tank=0,drum=0,rack=0,rk=.2,rx=25,rry=-7,sink=1.5,ankle=0); o.update({k:float(v) for k,v in (a.split("=") for a in sys.argv[2:])})
+name=sys.argv[1]; o=dict(size=600,leg=1.0,arm=.9,bar=1,lf=5.0,ls=1.5,rise=21,bary=-17,barz=143,bars=1.4,fix=0,out=2.0,rear=.72,ry=-17,rz=42,ua=1.15,ux=27,uy=-8,uz=111,tank=0,drum=0,rack=0,rk=.2,rx=25,rry=-7,sink=1.5,ankle=0,arms=0,ram=.62,rout=3,rslide=15,sh=.34,shw=.62,pod=.19,vent=0,vk=.62,vx=15.5,vy=-27,vz=106,flip=0,psink=3,pthick=2.2,pslide=16,armview=0,ramp=0); o.update({k:float(v) for k,v in (a.split("=") for a in sys.argv[2:])})
 SUIT,FR,HOOD,BELLY,BAR,HELM,LIMB,HOUSE,TUBE=range(1,10)
-cols=[(0,c) for c in ((110,120,128),(60,60,64),(232,140,40),(60,160,90),(50,110,220),(235,205,70),(190,95,45),(190,45,45),(205,210,215),(225,150,60),(150,110,190),(95,120,70))]
+cols=[(0,c) for c in ((110,120,128),(60,60,64),(232,140,40),(60,160,90),(50,110,220),(235,205,70),(190,95,45),(190,45,45),(205,210,215),(225,150,60),(150,110,190),(95,120,70),(70,170,180),(200,190,165))]
 def belly():
     b=L["belly"](1.25,.8,(0,4.5,112)); knee,lim=11,18.5; m=max(abs(v[0]) for _,(s,_) in b for v in s["verts"]); r=(lim-knee)/(m-knee)
     def e(x):
@@ -47,6 +47,13 @@ for leg in ("lleg","rleg"):
             t+=1
             if y>f+.05: n+=1; w=max(w,y-f)
     print(leg,"front points under shell",t,"poking",n,"worst %.1f"%w)
+if o["armview"]:
+    lo=[] if o["armview"]==3 else [(c,(sh,[t for t in tr if max(sh["verts"][i][0] for i in t)<-11 and 60<min(sh["verts"][i][2] for i in t) and max(sh["verts"][i][2] for i in t)<150])) for c,(sh,tr) in suit+kit]
+    if lo: F["render"]([p for p in lo if p[1][1]],330,L["OUT"]+name+"_arm.png",cols)
+    if o["armview"]==3:
+        F["render"].__globals__["VIEWS"][2]=("front left",(1,-1,-.45),(0,0,1)); F["render"].__globals__["VIEWS"][5]=("back left",(1,1,-.3),(0,0,1))
+        F["render"]([(1,(q,q["tris"])) for q in [p[1][0] for p in L["t51"](("larm",),False)]]+sad+plates+[p for p in kit if p[0]==UPPER and side(p)<0],330,L["OUT"]+name+".png",cols); raise SystemExit
+    if o["armview"]==2: raise SystemExit
 if o.get("ankle"):
     low=[(c,(sh,[t for t in tr if max(sh["verts"][i][2] for i in t)<48])) for c,(sh,tr) in suit+kit]; F["render"]([p for p in low if p[1][1]],420,L["OUT"]+name+"_ankle.png",cols)
 F["render"](suit+kit,int(o["size"]),L["OUT"]+name+".png",cols)

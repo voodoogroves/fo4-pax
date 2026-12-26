@@ -8,7 +8,9 @@ Phase: Concept. Started 2026-12-25. Flat-colour mockups only: no game model, rec
 
 It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and neck bar set aside when Bulwark was made. That section keeps them for the Nuka-World sentry, which is paused; if both suits are ever made, they need to look different.
 
-## The look so far: mockup C7
+- **Name: open.** Juggernaut is the working title. Also considered: Dreadnought (owner) and Ironclad (the assistant's favorite: an armored warship, all plate and rivets). Once it is picked, rename this folder, `models/juggernaut_scratch/` and the roadmap line.
+
+## The look so far: mockup C9 (C8 with Liberty Prime's hatch as the ram plate)
 
 Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the part's box.
 
@@ -21,7 +23,9 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 | Back launchers | Cherry Bomb's, unchanged (`shoulder_launchers()` in `models/mockup_cherrybomb.py`) | housing and tube only |
 | Shoulder launchers | pre-war tank `setdressing/tank/tank.nif`: three racks, their brackets and the blast shield | scale 0.24, three across each shoulder, facing forward, shield behind, tilted 26 degrees with the T-51 shoulder, at X 25, Y -7 |
 | Upper arms | parts 1 and 3 of `armleftsentryarmor.nif` / `armrightsentryarmor.nif`: they lock into one dome | scale 1.15, (27, -8, 111) each side |
-| Forearms | Bulwark's cuffs (parts 2, 4, 5) | Bulwark's fit on the T-51 forearm, width 1.1 (Bulwark is 0.9) |
+| Right forearm | Bulwark's cuff (parts 2, 4, 5), and three of the tank's side pods as bolt-on reactive plates | cuff: Bulwark's fit, width 1.1 (Bulwark is 0.9); pods: scale 0.19, side by side along the outside |
+| Left forearm (ram plate) | the bot's back leg saddle, and Liberty Prime's hatch with bolts round the rim and dish | saddle: scale 0.62, closed side out, lobes toward the hand; hatch: along the outside, hinges at the elbow, dish out (`ramp=2`) |
+| Back vents | the two ribbed drums from the bot's upper back (loose parts 4 and 5, by size, of `torsosentrybot.nif`) | scale 0.74, (16.5, -28, 106) each side, between the launchers and the fuel drums; for the overheat steam |
 | Lower legs, front | Bulwark's `sentryleftlegarmor.nif` / `sentryrightlegarmor.nif` | Bulwark's fit, scale 1.08, 2 further out, inside flattened at 0.8 from the centre line |
 | Calves | `sentryrearlegarmor.nif`, the bot's back leg: a saddle with a lobe down each side | scale 0.66, (16.5, -17, 43), inside flattened the same way |
 | Lower back | the tank's fuel drums | scale 0.24, across, (0, -22.5, 94) |
@@ -30,7 +34,7 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 
 **Tried and dropped:** no belly (waist too slim); the whole belly squeezed narrower (looks like three bulges); the tank's side pods on the thighs (hidden by the arms); tank treads on the shoulders (owner); the whole tank pod on each shoulder (thin from the front).
 
-## Abilities: first layout (chat, 2026-12-25)
+## Abilities: the layout (chat, 2026-12-25; two sessions compared and merged the same evening)
 
 Planning only: nothing built, no records read for it. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not objected. All numbers are starting guesses.
 
@@ -43,39 +47,48 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
 | Helmet | **Return fire** from the shoulder launchers | Effect: owner. On the helmet: proposed |
 | Left arm | **Ram plate:** a block shoves back what is in front | Owner's shove and the name agreed; the arm proposed |
 | Right arm | Reactive Plates | Owner is fine with them; the arm proposed |
-| Left leg | Dense | Owner; the leg proposed |
+| Left leg | Dense (explosions x0.5) | Owner; the leg proposed |
 | Right leg | Stagger reduction (its home slot) | Owner |
+| Every piece | Lining F (100 DR and 100 ER each) and extra armor health | Owner; how much health is open. Proposed: a plain +100% (Bulwark has +50%) |
 
 - **Which launcher does what** (owner, 2026-12-25, later the same day; swaps the first version): the shoulder launchers face forward, so they do the suppressive fire; the back tubes make the smoke cloud in a ring around the wearer. It also puts the smoke's tubes on the torso, the piece that holds the effect, and the return fire's launchers on the arms while the effect is on the helmet (open: what happens with other arms on).
-- **Countermeasures** (owner): go off at lower health than Medic Pump (50%) and higher than Emergency Protocols (20%). Proposed: 35%. **No damage boost and no speed boost.** Replaces the "last stand" idea, and settles smoke over grenades.
-- **Return fire** (owner): a reaction to being shot. It picks the **farthest** shooter in range and fires a series, maybe 4 with a second or two between, to lock that one out. Not a lot of damage; limb damage and stagger.
+- **Countermeasures** (owner): go off at lower health than Medic Pump (50%) and higher than Emergency Protocols (20%). The owner said 30 to 35% with the Stimpak tied to the same trigger; proposed: 35%. It moves with the wearer (owner). Proposed numbers: 60% less damage, 10 seconds, 60 second cooldown. **No damage boost and no speed boost.** Replaces the "last stand" idea, and settles smoke over grenades.
+  - **Shove on the burst** (proposed): when the ring goes off, enemies within about 5 m stagger or get pushed back once. The owner likes the push back; this keeps it all round here, while the ram plate only shoves what is in front.
+  - It cannot save the wearer from one hit that goes from above 35% to dead. Leave the stock Medic Pump off: it would heal first, at 50%.
+  - Smoke to borrow *(read)*: the artillery smoke grenade, `ArtillerySmokeFlareExplosion` `000A133A`. It must not blind the player or hurt the frame rate.
+  - **Overheat steam** (owner, 2026-12-25): the sentry bot's overheat steam plays on the suit when the smoke fires; extra parts can go on the back to carry it if needed. Found *(read, not tried)*: `actors/createabot/characterassets/sentrybotoverheatparticles.nif` (art object `SentryBotOverHeatParticlesO` `000B6EE7`, visual effect `SentryBotOverHeatParticles` `000B6EE8`), with attach points named `Root`, `Spine1`, `LUpperArm` and `RUpperArm`; sounds `NPCRobotSentryBotOverheatEnter` `001C41BF`, loop `001C41C0`, `Exit` `001C5016`. Pack Pouncer plays a `VisualEffect` on the player the same way (`papyrus/PAX/PouncerSputter.psc`).
+  - Proposed: steam runs for as long as the damage cut lasts, so it shows when the protection ends.
+- **Return fire** (owner): a reaction to being shot. It picks the **farthest** shooter in range and fires a series of **four**, a second or two apart, to lock that one out. Very little damage, and stagger. **No limb damage** (owner, later on 2026-12-25; it was in the first version).
   - Proposed: gather who hit you for about 1 second, then pick; 1.5 s between missiles; about 20 s cooldown counted from the last missile, so a lone enemy or a boss is not locked down for good; small blast, hostile only, the Cherry Bomb way; stop if the target dies, no new target.
   - Why the farthest: Reactive Plates and the shove deal with anyone close.
   - Probably reacts only to shots that hit, not near misses. A runner at long range needs fast or slightly homing missiles. A flat shot from the shoulders should avoid most ceilings. Proposed: only answer shooters in front of the wearer, so missiles never leave backwards and flanking still works.
   - Smoke ring (proposed): start from Cherry Bomb's standing shot, which goes straight up and bursts (`../cherrybomb/notes.md`). Indoors a low ceiling may catch it.
-- **Ram plate:** the shove does not need a shield (owner), and the name keeps it out of the "every shield arm is Braced" rule. A clean block already makes a melee attacker recoil (`../sentry/notes.md`), so the shove has to do more, like knocking back everyone in front (proposed).
+- **Ram plate:** trigger, proposed: a block or a gun bash (`papyrus/PAX/Defend.psc`), because a gun cannot block. The shove does not need a shield (owner), and the name keeps it out of the "every shield arm is Braced" rule. A clean block already makes a melee attacker recoil (`../sentry/notes.md`), so the shove has to do more, like knocking back everyone in front (proposed).
 - **Reactive Plates** throw 50% of melee damage back; the description says nothing of taking less. No other PAX suit uses them.
 - **Fire resistance is not on this suit:** it stays with the Fire Suppression training (owner).
-- **Spare:** higher health (owner's idea, not placed).
+- **Set aside when the sessions were merged (proposed):** the back tubes as a separate melee-hit blast (the ram plate and the burst cover it), Targeting HUD on the helmet (return fire takes the slot), Asbestos Lining (see fire resistance above). **Titan's:** the owner is unsure because it is a legendary mod; Almost Unbreakable is one too, so plain armor health replaces it. **Kinetic Dynamo:** dropped by the owner.
+- **No added cost, and no slowdown** (owner, 2026-12-25): it is slower by absence. Other suits get more AP to sprint, or sprint faster; this one gets nothing for speed or AP. Keep it that way when filling slots.
 - **The usual lineup rules, for reference:** special effects on the torso and helmet, ordinary mods on limbs (`../decisions.md`, 2026-12-24); a moved Medic Pump on the right leg (`../balance-pass.md`). This suit may break them. The shoulder launchers are part of the arm models.
 
 ### Test first
 1. Can a script see who shot the wearer, and fire at that target from the shoulder launchers? **The model does not set the direction, the script does:** Scrappy's shotguns and Cherry Bomb's launchers place a hidden marker, turn it with `SetAngle`, and fire from it (`papyrus/PAX/TorsoVolley.psc`, `CherryLauncher.psc`, *(source)*). New here: turning the marker toward a chosen enemy, up and down included, and leading a moving one.
-2. Can a missile do high limb damage and stagger with little health damage?
+2. Can a missile stagger with very little health damage, and no extra limb damage?
 3. Can a block push back several enemies, and leave settlers alone?
-4. Do Dense and Reactive Plates work from these limbs?
+4. Does the overheat steam sit right on power armor? Its attach points are the bot's; the power armor skeleton may name or place them differently. If not, a copy with our own points.
+5. Does Reactive Plates work from an arm? Dense already switched on from Berserker's left leg (played, `../handoff-log.md`); the blast damage was not measured.
 
-## Arm look: ideas for the next mockup (proposed, 2026-12-25)
+## Arm look: built into C8, ram plate changed in C9 (2026-12-25)
 
-The owner asked for a visual for the shove, maybe a sentry or tank piece as a bigger forearm wrap. Uneven arms, so each shows what it does. Picked from these notes, not from the models.
-
-| Arm | Wrap | On top |
-|---|---|---|
-| Left, ram plate | `sentryrearlegarmor.nif`, the saddle already on the calves, scaled up | The tank's blast shield, a second copy, flat along the outside |
-| Right, Reactive Plates | Bulwark's cuffs, as in C7 | The tank's side pod, scaled down: reads as bolt-on reactive armor |
+Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on reactive plates on the right.
 
 - Not a round buckler (Bulwark has the manhole cover) and not the wasteland leg plates (Berserker's forearms).
-- Check: hand and elbow clearance; the belly already cuts the arms at rest, so keep the plates outside and flat; whether the ram plate blocks the first-person view.
+- Tried: the blast shield as it comes (a thin sheet that floated off the arm), and curved the other way (the saddle broke through it).
+- **Ram plate dressing: three tried, the hatch chosen (2026-12-25; the owner left the pick to the assistant).** The owner wants bolts and rivets all over it. `ramp=` in the render command:
+  - `1` bolted frame: the C8 slab with a rim, X ribs, hex bolts and a centre boss. Reads best from a distance, but reaches about 7 units further out than the others.
+  - `2` Liberty Prime's hatch (`actors/libertyprime/hatch/libertyprimehatch01.nif`): thick rim, hinges at the elbow, ringed dish, bolts round the rim. Sits closest to the arm. **Chosen.** Its round dish is a little like Bulwark's manhole cover; if that bothers, swap the dish for the X ribs of `1`.
+  - `3` Brotherhood barricade plate (`architecture/airport/barricade/bosbarricadeplatebend02.nif`): a full grid of rivets. The most rivets, but smaller and tilted off the arm.
+  - Rejected: the Yangtze submarine hatch (round, too like Bulwark's).
+- Check: hand and elbow clearance; the belly already cuts the arms at rest; whether the ram plate blocks the first-person view.
 - Fallback: cuffs on both arms, blast shield on the left only.
 
 ## To solve
@@ -85,11 +98,12 @@ The owner asked for a visual for the shove, maybe a sentry or tank piece as a bi
 - **Shoulder launchers:** may hit the cowl when the arms go up.
 - **Ankles:** the shared power armor frame stands out past the leg shell. The mockup tucks the T-51 shin in and swells the shell's lower front over the frame; the real model needs a clean version.
 - **Belly texture:** its flattened sides may stretch or bunch.
-- **Not done:** the lamp, first-person arms, paint. Idea (assistant): army green with a white star or number on the belly.
+- **Not done:** the lamp, first-person arms.
+- **Paint: on hold.** The owner is not sold on green.
 - **Frame:** the T-51 already carries Cherry Bomb, Sapper and Pharos.
 
 ## Files
 
-- Scripts: `models/juggernaut_scratch/`. They run from `work/juggernaut/` (copy them there) and need the tank model extracted to `work/juggernaut/src/` with baunpack.
-- Render: `python3 -I full.py jugg_C7 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 ankle=1`
-- Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C7`; `src_*` are the source parts alone).
+- Scripts: `models/juggernaut_scratch/`. They run from `work/juggernaut/` (copy them there) and need the tank model and the two ram plate models above extracted to `work/juggernaut/src/` with baunpack.
+- Render C9: `python3 -I full.py jugg_C9 ramp=2 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28`. `ramp=1` or `3` gives the other two ram plates, and `armview=3` for the left arm alone. C8 is the same without `ramp`; C7 is also without `arms`, `vent` and what follows.
+- Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C8`, `ram_1` to `ram_3` for the arm alone, `jugg_C9` for the whole suit, `jugg_C9_frame` with the bolted frame; `src_*` are the source parts alone).

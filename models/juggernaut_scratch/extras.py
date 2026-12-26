@@ -125,3 +125,44 @@ if o["rack"]:
                 oz-=o["sink"]
                 W.append((s*(rx+ox*math.cos(tilt)+oz*math.sin(tilt)),ry+oy,zm-ox*math.sin(tilt)+oz*math.cos(tilt)))
             kit.append((TANK,(dict(ts,verts=W),q)))
+VENT=13
+if o["arms"]:
+    import math
+    pl=L["place"]; BN=pl["skeleton"](L["PA"]+"skeleton.nif"); dot=lambda a,b:sum(x*y for x,y in zip(a,b))
+    nrm=lambda a:tuple(x/math.sqrt(dot(a,a)) for x in a); crs=lambda a,b:(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+    def axes(s):
+        n=("L" if s<0 else "R")+"Arm_ForeArm1"; e=pl["to_model"](BN[n],(0,0,0)); h=pl["to_model"](BN[n],(29,0,0)); u=nrm([a-b for a,b in zip(e,h)])
+        q=(s,0,0); d=dot(q,u); out_=nrm([a-d*b for a,b in zip(q,u)]); return e,u,out_,crs(u,out_)
+    def put(sh,tr,colour,c,at,ex,ey,ez,k):                     # part axes x,y,z laid along ex,ey,ez, scaled per axis
+        return (colour,(dict(sh,verts=[tuple(at[a]+k[0]*(v[0]-c[0])*ex[a]+k[1]*(v[1]-c[1])*ey[a]+k[2]*(v[2]-c[2])*ez[a] for a in range(3)) for v in sh["verts"]]),tr))
+    mid=lambda sh,tr:[sum(q)/2 for q in L["bounds"]([(1,(sh,tr))])]
+    along=lambda s,t,d:tuple(axes(s)[0][a]-t*axes(s)[1][a]+d*axes(s)[2][a] for a in range(3))
+    neg=lambda v:tuple(-x for x in v)
+    reach=lambda s,ps:max(dot([p-q for p,q in zip(v,axes(s)[0])],axes(s)[2]) for _,(sh,tr) in ps for t in tr for v in (sh["verts"][i] for i in t))
+    # left: the saddle in place of the cuff, closed side out, lobes toward the hand; the tank's blast shield on it
+    kit[:]=[p for p in kit if not (p[0]==LIMB and L["bounds"]([p])[0][1]<-15 and L["bounds"]([p])[2][0]>70)]
+    e,u,out_,w=axes(-1); k=o["ram"]; sad=[]
+    for sh in L["Nif"](L["S"]+"sentryrearlegarmor.nif").shapes():
+        P=L["loose_parts"](sh); big=max(P,key=len); sad.append(put(sh,big,LIMB,mid(sh,big),along(-1,o["rslide"],o["rout"]),w,neg(out_),u,(k,k,k*.85)))
+    kit+=sad; r=reach(-1,sad)
+    ts=next(iter(L["Nif"](J+"src/meshes/setdressing/tank/tank.nif").shapes())); tp=sorted(L["loose_parts"](ts),key=len,reverse=True)
+    f=-1 if o["flip"] else 1; ps=[]
+    for lift in [o["pthick"]*n/4 for n in range(5)]:           # layers: a slab, not a sheet
+        ps.append(put(ts,tp[72],TANK,mid(ts,tp[72]),along(-1,o["pslide"],r-o["psink"]+lift),u,tuple(f*x for x in out_),w,(o["sh"],o["sh"]*.6,o["shw"])))
+    if o["ramp"]: exec(open(J+"ram.py").read()); ps=ram(int(o["ramp"]),r-o["psink"])
+    kit+=ps; plates=ps
+    # right: Bulwark's cuff stays; three of the tank's side pods bolted on as reactive bricks
+    cuff=[p for p in kit if p[0]==LIMB and L["bounds"]([p])[0][0]>15 and L["bounds"]([p])[2][0]>70]
+    e,u,out_,w=axes(1); r=reach(1,cuff); k=o["pod"]
+    for off,dn in ((-7.5,-1.6),(0,0),(7.5,-1.6)):
+        at=tuple(q+off*w[a] for a,q in enumerate(along(1,17,r+dn+.6))); a_=math.radians(-off*3.2); oo=tuple(out_[a]*math.cos(a_)-w[a]*math.sin(a_) for a in range(3)); ww=tuple(w[a]*math.cos(a_)+out_[a]*math.sin(a_) for a in range(3))
+        kit.append(put(ts,tp[4],TANK,mid(ts,tp[4]),at,u,oo,ww,(k*.85,k,k*.72)))
+    arm=lambda s:[p for p in kit if p[0] in (LIMB,TANK) and s*sum(L["bounds"]([p])[0])>40 and L["bounds"]([p])[2][0]>60 and L["bounds"]([p])[2][1]<115]
+    for s,n in ((-1,"left"),(1,"right")): print("arm",n,"  ".join("%s %.1f..%.1f"%("XYZ"[a],*L["bounds"](arm(s))[a]) for a in range(3)))
+if o["vent"]:
+    for sh in L["Nif"](L["S"]+"torsosentrybot.nif").shapes():
+        if not sh["name"].startswith("TorsoSentryBot"): continue
+        P=sorted(L["loose_parts"](sh),key=len,reverse=True)
+        for q in (P[4],P[5]):
+            b=L["bounds"]([(1,(sh,q))]); c=[sum(x)/2 for x in b]; s=-1 if c[0]<0 else 1; k=o["vk"]
+            p=(VENT,(dict(sh,verts=[(s*o["vx"]+k*(v[0]-c[0]),o["vy"]+k*(v[1]-c[1]),o["vz"]+k*(v[2]-c[2])) for v in sh["verts"]]),q)); kit.append(p); print("vent","  ".join("%s %.1f..%.1f"%("XYZ"[a],*L["bounds"]([p])[a]) for a in range(3)))
