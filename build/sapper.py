@@ -7,11 +7,11 @@ nothing to swap at the workbench but paint, which cannot change the look (the mo
   - torso: Handy, one hidden perk with two entries (`handy`): more damage with the tools in `TOOLS`, and faster, so longer, throws. Its script
     (papyrus/PAX/SapperHandy.psc) only adds the Creation Club grenade pack's tools to `MORE_TOOLS` when that pack is there, so the pack is not required;
   - helmet: the hazard sight (papyrus/PAX/SapperSight.psc), which lights up everything in the list `hazards` makes;
-  - left arm: Dense, in our copy of its Lining C; right arm: Optimized Servos, our copy of the T-51 leg mod with an arm's target keywords (as Cherry Bomb's helmet);
+  - left arm: Dense, in our copy of its Lining C; right arm: the vanilla T-51 Optimized Bracers;
   - left leg: the vanilla T-51 Calibrated Shocks; right leg: the stagger reduction build/berserker.py makes.
 Recipes: the T-51 piece, the vanilla recipes of its lining and mods, and the tools it wears.
 Ids: 0x02000955 to 0x02000958 (the torso's, and the naming rules for all six), then Sapper's block, 0x020009E0 to 0x02000A1F; never reused.
-0x020009F0 (the left leg's Kinetic Dynamo until 2026-12-26) is retired.
+0x020009F0 (the left leg's Kinetic Dynamo until 2026-12-26) and 0x020009FA (Optimized Servos for an arm, a few minutes that day) are retired.
 """
 import struct
 
@@ -24,12 +24,11 @@ from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, script_eff
 from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("sapper")
-NAMING, DENSE_LINING, SERVOS_ARM = 0x02000958, 0x020009EF, 0x020009FA
+NAMING, DENSE_LINING = 0x02000958, 0x020009EF
 HANDY_PERK, HANDY_EFFECT, HANDY_SCRIPT, HANDY_ENCH, MORE_TOOLS = 0x020009F1, 0x020009F2, 0x020009F3, 0x020009F4, 0x020009F5
 SIGHT_EFFECT, SIGHT_ENCH, HAZARDS, SIGHT_LOOK = 0x020009F6, 0x020009F7, 0x020009F8, 0x020009F9
 LINING_ARM, LINING_LEG, LINING_TORSO, LINING_HELMET = 0x179D3B, 0x179D3E, 0x179D35, 0x179D38      # Lining C
-KINETIC, SERVOS, SHOCKS = 0x1D0331, 0x17A5B8, 0x17A5B2      # T-51 mods: Kinetic Dynamo (only for the torso's price), Optimized Servos, Calibrated Shocks
-ARM_LIKE = 0x17A5A6                                        # a T-51 arm mod, for its target keywords
+KINETIC, BRACERS, SHOCKS = 0x1D0331, 0x17A5A6, 0x17A5B2     # T-51 mods: Kinetic Dynamo (only for the torso's price), Optimized Bracers, Calibrated Shocks
 DENSE, DENSE_COST, STAGGER_COST = 0x245B14, 0x245B10, 0x245AE7      # as in build/juggernaut.py
 # Handy. The numbers are starting points (docs/sapper/notes.md).
 TOOL_DAMAGE, THROW_SPEED = 1.25, 1.4
@@ -48,7 +47,7 @@ EXTRAS = {"torso": ((cherrybomb.CONNECTING_ROD, 3), (EXTINGUISHER, 1)), "left ar
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, its vanilla Lining C, the lining it wears, Misc mod, whose recipes the mods cost, worn enchantment
 PIECES = (("torso", "PAXSapperTorso", 0x140C51, 0x1739BC, 0x02000955, 0x02000956, 0x02000957, "SapperTorso", LINING_TORSO, None, None, (KINETIC,), HANDY_ENCH),
           ("left arm", "PAXSapperArmLeft", 0x140C4C, 0x1739BE, 0x020009E0, 0x020009E1, 0x020009E2, "SapperLeftArm", LINING_ARM, DENSE_LINING, None, (DENSE_COST,), None),
-          ("right arm", "PAXSapperArmRight", 0x140C4D, 0x1739C0, 0x020009E3, 0x020009E4, 0x020009E5, "SapperRightArm", LINING_ARM, None, SERVOS_ARM, (SERVOS,), None),
+          ("right arm", "PAXSapperArmRight", 0x140C4D, 0x1739C0, 0x020009E3, 0x020009E4, 0x020009E5, "SapperRightArm", LINING_ARM, None, BRACERS, (BRACERS,), None),
           ("left leg", "PAXSapperLegLeft", 0x140C4F, 0x1739BF, 0x020009E6, 0x020009E7, 0x020009E8, "SapperLeftLeg", LINING_LEG, None, SHOCKS, (SHOCKS,), None),
           ("right leg", "PAXSapperLegRight", 0x140C50, 0x1739C1, 0x020009E9, 0x020009EA, 0x020009EB, "SapperRightLeg", LINING_LEG, None, None, (STAGGER_COST,), berserker.STAGGER_ENCH),
           ("helmet", "PAXSapperHelmet", 0x140C4E, 0x1739BD, 0x020009EC, 0x020009ED, 0x020009EE, "SapperHelmet", LINING_HELMET, None, None, (), SIGHT_ENCH))
@@ -163,9 +162,6 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
 def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     made = [piece(*p) for p in PIECES]
-    servos = record("OMOD", SERVOS_ARM, b"".join([
-        text("EDID", "PAXSapperArmServos"), text("FULL", "Optimized Servos"), text("DESC", "Reduces Action Point cost for sprinting."),
-        sub("DATA", dict(vanilla("OMOD", SERVOS))["DATA"]), sub("MNAM", dict(vanilla("OMOD", ARM_LIKE))["MNAM"])]))
     word = TEXT["general"]["word"]
-    return handy() + sight() + [("OMOD", [m[0] for m in made] + [servos, dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+    return handy() + sight() + [("OMOD", [m[0] for m in made] + [dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
                                 ("INNR", [naming(NAMING, "PAXSapperTorsoNaming", {"T-51": word, "T-51c": word}, mod_words=False)])]      # Lining C reads "T-51c"

@@ -23,8 +23,8 @@ abilities: Dense: explosions hurt less.
 
 ## right arm
 name: Sapper right arm
-description: Carries its own blowtorch, for doors that will not listen to reason. Sprinting costs fewer Action Points.
-abilities: Optimized Servos: sprinting costs fewer Action Points.
+description: Carries its own blowtorch, for doors that will not listen to reason. Power attacks cost fewer Action Points.
+abilities: Optimized Bracers: power attacks cost fewer Action Points.
 
 ## left leg
 name: Sapper left leg

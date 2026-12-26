@@ -13,7 +13,7 @@ Updated: 2026-12-26. Branch `feature/sapper-abilities`, worktree `work/wt-sapper
 2. **Sight:** does anything light up, and which of the three looks? It changes each time the helmet goes on. Tanks, cars and mines each, and the frame rate on a street.
 3. **Handy, throws:** farther than without the torso? Does a grenade blow up in the air? Do mines and Molotovs go farther too?
 4. **Handy, tools:** Pip-Boy damage of a Pipe Wrench with the torso on and off, and of a Nailgun.
-5. Dense, Optimized Servos, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.
+5. Dense, Optimized Bracers, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.
 
 Craft a new torso, right arm and left leg: ones made before the change keep, or lose, their old effect.
 

@@ -9,7 +9,7 @@
 | Torso | **Handy:** tools hit harder, throws go farther | Mr. Handy arm, heavy combat armor's neck protector, two pouches low on the chest, a small fire extinguisher across the lower back |
 | Helmet | **Hazard sight:** things that explode light up | The Railway Rifle's reflex sight over the right eye |
 | Left arm | Dense: explosions hurt less | Wrench, wire cutters (the smithing tongs, made small; the game has no cutters), screwdriver |
-| Right arm | Optimized Servos: cheaper sprinting (a leg mod, moved) | Blowtorch |
+| Right arm | Optimized Bracers: power attacks cost fewer Action Points | Blowtorch |
 | Left leg | Calibrated Shocks: carry more | Operator sledgehammer outside the thigh, pouch on the calf |
 | Right leg | Stagger reduction (Berserker's, a right leg too) | Operator wrench outside the thigh, pouch on the calf |
 
