@@ -6,7 +6,7 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 - **First real build, played 2026-12-25:** "imposing and awesome" (owner). Right arm great, left arm not so much; the legs too big and clipping when running; the helmet lamp buried.
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
 - **Round 3 (played: abilities and lamp work, the calf gap looked worse):** lamp on the chest, helmet back to its first size, gold only on trim, legs and feet included. "It looks really good" (owner, 2026-12-26).
-- **Round 4 (installed, played):** the ram plate works: a melee hit caught on a block lets off one small sonic burst with a behemoth's step for a sound, and everyone close in front staggers. How it got there: [`notes.md`](notes.md). The calves are tighter; no more work on them. Lamp and head turning are good (all owner, 2026-12-26).
+- **Round 4 (installed, played):** the ram plate works: a melee hit caught on a block lets off one small sonic burst with a behemoth's step for a sound, and everyone close in front staggers; a gun bash does nothing. How it got there: [`notes.md`](notes.md). The calves are tighter; no more work on them. Lamp and head turning are good (all owner, 2026-12-26).
 - **Round 2 (played):** the lamp looked weird on the forehead, the bigger helmet cut the cowl when turning, whole gold pieces too much. It was: calves forward and trimmed, racks further out, the game's own T-51 lamp as on Cherry Bomb (warm white, not red).
 - What round 1 changed: the left arm is the right one mirrored, for now; the leg shells are smaller (1.08 to 1.0) and squeezed on the inside, 4.5 from the middle instead of 0.8 (Berserker's, which run clean, keep 4 to 7); the sentry helmet is 12% bigger; a red lamp on its forehead.
 - **Paint:** aged ivory T-51 and faceplate, dark gray sentry and tank parts, old gold trim, first-person arms too.
@@ -15,7 +15,7 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 - The name is open; Juggernaut is the working title.
 
 ## Next
-1. Not reported yet: a gun bash (should do nothing), a settler or companion beside the enemies, the racks beside the neck.
+1. Not reported yet: a settler or companion beside the enemies, the racks beside the neck.
 2. Then countermeasures and return fire, one at a time ([`notes.md`](notes.md), "Test first").
 3. Paint: judge the trim in game, by day and indoors. `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 
