@@ -167,10 +167,22 @@ Function Shoot()
 	float x = target.GetPositionX()
 	float y = target.GetPositionY()
 	float passed = Utility.GetCurrentRealTime() - then
-	float flight = wearer.GetDistance(target) / MissileSpeed
 	If passed > 0.02
-		x += (x - oldX) / passed * flight
-		y += (y - oldY) / passed * flight
+		float speedX = (x - oldX) / passed
+		float speedY = (y - oldY) / passed
+		float overX = x - wearer.GetPositionX()
+		float overY = y - wearer.GetPositionY()
+		float overZ = target.GetPositionZ() - wearer.GetPositionZ()
+		float flight = 0.0
+		int i = 0
+		While i < 4                            ; the way there changes how long it takes, which changes the way there
+			float aheadX = overX + speedX * flight
+			float aheadY = overY + speedY * flight
+			flight = Math.sqrt(aheadX * aheadX + aheadY * aheadY + overZ * overZ) / MissileSpeed
+			i += 1
+		EndWhile
+		x += speedX * flight
+		y += speedY * flight
 	EndIf
 	float z = target.GetPositionZ() + target.GetHeight() * 0.6
 	; the launcher: 28 to one side of the wearer, 140 up, and clear of them toward the target
