@@ -37,4 +37,4 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 - **Super T-45's voice lines** ([`sets/notes.md`](sets/notes.md)).
 - **Moved out of PAX:** arm blades as fist weapons go to a separate weapon pack (owner, 2026-12-24; Rhodes `scratch/weapon-pack/handoff.md`). Notes: [`attachments/notes.md`](attachments/notes.md), last section.
 - **Training:** Suit Lockpick and Locksmith, Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
-- **Bigger things:** overclocks ([`overclocks/`](overclocks/notes.md)), shoulder launchers ([`secondary-weapons/`](secondary-weapons/notes.md)), the repair bot BARB1E ([`repair-bot/`](repair-bot/notes.md)), turret mines and moving parts ([`future/`](future/notes.md)).
+- **Bigger things:** the raider boss Kaiju and guns that fire at marked targets ([`kaiju/`](kaiju/notes.md)), overclocks ([`overclocks/`](overclocks/notes.md)), shoulder launchers ([`secondary-weapons/`](secondary-weapons/notes.md)), the repair bot BARB1E ([`repair-bot/`](repair-bot/notes.md)), turret mines and moving parts ([`future/`](future/notes.md)).
