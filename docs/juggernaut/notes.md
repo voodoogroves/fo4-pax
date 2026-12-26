@@ -59,6 +59,14 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 - **PAX Aegis slot:** mostly locked, holding the piece's own bonus; some pieces may get options there later.
 - **T-51 mod slot:** a curated list for each piece ([`mods.md`](mods.md)).
 
+**Marking and shooting, split in two (owner, 2026-12-26). Not built; today's return fire answers whoever shoots you by itself.**
+- **The launchers (owner):** in combat, every X seconds, they fire at marked targets. Nothing marked: "too bad", they stay quiet.
+- **What marks is separate (owner):** (a) Recon Sensors; (b) our own version that marks whoever hits you with a ranged attack; (c) a recon scope on your gun. The parts are loosely coupled: any marker works with any launcher.
+- **Proposed:** a new helmet comes with (b), so out of the box it plays as it does now; (a) or another helmet mod replaces it, and (c) works beside either. X stays 20 s. Among the marked: hostile, alive, in front, 6 to 85 m, the farthest first.
+- **How the game marks** *(read in its script sources, not tried)*: `ReconScopeScript` puts the target in the quest alias collection `ReconTargets` (`AddRef`) and takes it out after `ReconMarkerTime`, 4000 s by default, so a mark outlasts a fight. A `RefCollectionAlias` can be read by any script (`GetCount`, `GetAt`, `Find`), and `AddRef` from ours would be (b). No vanilla record has to change.
+- **Code (proposed):** `ReturnFire.psc` splits: its listening half becomes (b), its aiming and firing half the launchers. The later guns ([`../kaiju/notes.md`](../kaiju/notes.md)) would use the same second half.
+- **Test first:** (1) read `ReconTargets` after marking with Pharos or a recon scope; (2) `AddRef` from our script: does the marker show, and does it clear on death?
+
 **Seven points, one of each SPECIAL (owner):** one to operate the suit at all, and one per piece. A piece's point turns on its Juggernaut bonus and lets it take a curated mod. The points can be bought back, so the price is about seven level-ups.
 
 | Stat | Unlocks | Perk needed | Whose |
