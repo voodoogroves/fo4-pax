@@ -16,7 +16,7 @@
 
 **Material:** Military: +1 Strength, needs all six pieces on.
 
-Why: war paint, and it hits harder (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T60_Material_Military` `0x001979A8`. Not built.
+Why: war paint, and it hits harder (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T60_Material_Military` `0x001979A8`. Built 2026-12-26 (`build/materials.py`, `0x02000B66`), not played.
 
 No tether: every piece works without the Berserker torso. The helmet also has its red headlamp.
 
@@ -30,9 +30,9 @@ No tether: every piece works without the Berserker torso. The helmet also has it
 - **Shelved:** payback (hits build up, then burst and knock enemies back).
 
 ## Gaps
-One in the code, below. The new layout is **built 2026-12-24 and read back from the plugin.** What is left is the material and proof in game.
+None in the code: the new layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
 
-1. The material: build it, and close the paint slot.
+1. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
 

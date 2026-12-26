@@ -394,7 +394,7 @@ REPAIRED = (
     "PAXBerserkerArmRight", "PAXBerserkerLegLeft", "PAXBerserkerLegRight", "PAXBerserkerHelm", "PAXWhispTorso", "PAXWhispLArm", "PAXWhispRArm",
     "PAXWhispHelmet", "PAXWhispLLeg", "PAXWhispRLeg", "PAXPharosTorso", "PAXPharosArmLeft", "PAXPharosArmRight", "PAXPharosLegLeft", "PAXPharosLegRight",
     "PAXPharosHelmet", "PAXJuggernautTorso", "PAXJuggernautArmLeft", "PAXJuggernautArmRight", "PAXJuggernautLegLeft", "PAXJuggernautLegRight",
-    "PAXJuggernautHelmet",
+    "PAXJuggernautHelmet", "PAXSapperArmLeft", "PAXSapperArmRight", "PAXSapperLegLeft", "PAXSapperLegRight", "PAXSapperHelmet",
 )
 
 
@@ -455,6 +455,8 @@ def build(extra=()):
         else:
             groups.append((tag, records))
     parts = dict(groups)
+    import materials
+    materials.lock(parts)                                       # every suit's fixed material, and no paint slot (build/materials.py)
     parts["COBJ"][:0] = repairs(parts["ARMO"], parts["COBJ"])     # before the crafting recipes, so that a search finds them first
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups
     # The next free ID is above every record here. IDs are never reused: saves hold them.

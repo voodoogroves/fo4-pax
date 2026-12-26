@@ -11,7 +11,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Set | Built? | In 1.0 |
 |---|---|---|
 | Scrappy Raider, Super T-45, Cherry Bomb, Pack Pouncer, Dark Whisperer, Bulwark, Berserker | Yes | Yes |
-| Sapper | Torso only | Yes |
+| Sapper | Six pieces built, not played | Yes |
 | Pharos | Beacon test only | Yes |
 | Nuka-World sentry | Paused | No |
 
@@ -32,7 +32,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 ## After 1.0
 
 - **Suit ideas:** Devil X-02, Quantum X-01, Nuka-World T-51 ([`sets/notes.md`](sets/notes.md)); Warmonger Assaultron plates; Hellfire, Ultracite and Excavator frames; a slim Assaultron-style frame (its own project).
-- **Juggernaut** (working title), a brute T-51 in sentry bot and tank armor; a prototype since 2026-12-25 ([`juggernaut/handoff.md`](juggernaut/handoff.md)).
+- **Aegis** (was Juggernaut), a brute T-51 in sentry bot and tank armor; a prototype since 2026-12-25 ([`juggernaut/handoff.md`](juggernaut/handoff.md)).
 - **The Nuka-World sentry**, paused ([`nuka-sentry/notes.md`](nuka-sentry/notes.md)).
 - **Super T-45's voice lines** ([`sets/notes.md`](sets/notes.md)).
 - **Moved out of PAX:** arm blades as fist weapons go to a separate weapon pack (owner, 2026-12-24; Rhodes `scratch/weapon-pack/handoff.md`). Notes: [`attachments/notes.md`](attachments/notes.md), last section.

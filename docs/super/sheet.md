@@ -17,7 +17,7 @@
 
 **Material:** Lead Plating: +100 radiation resistance a piece, 600 for the set.
 
-Why: super mutants do not care about radiation (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Rad` `0x002057D9`. Not built.
+Why: super mutants do not care about radiation (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Rad` `0x002057D9`. Built 2026-12-26 (`build/materials.py`, `0x02000B61`), not played.
 
 No tether: only the disguise needs the rest of the set.
 
@@ -33,7 +33,7 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 
 1. Settle the 20 seconds.
 2. Turn the "PAX disguise" messages off for the release build (`TestMessages` in `SuperDisguise.psc`).
-3. The material: build it, and close the paint slot.
+3. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
 - [ ] Strength reads 16 with the full set in the suit

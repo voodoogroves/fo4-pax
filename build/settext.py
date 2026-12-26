@@ -7,7 +7,7 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 PARTS = ("torso", "left arm", "right arm", "left leg", "right leg", "helmet")
-KEYS = {"word", "word bladed", "word brick", "recipe", "name", "description", "abilities", "made from", "lining name", "lining description"}
+KEYS = {"word", "word bladed", "word brick", "recipe", "name", "description", "abilities", "made from", "lining name", "lining description", "material name", "material"}
 PLAIN = {"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u2026": "...", "\u00a0": " "}
 
 

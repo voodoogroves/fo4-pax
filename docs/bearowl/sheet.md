@@ -16,7 +16,7 @@
 
 **Material:** Hot Rod Shark: +1 Agility, needs all six pieces on.
 
-Why: a predator's paint (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Material_HotRod01` `0x001B39AF`. Not built.
+Why: a predator's paint (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Material_HotRod01` `0x001B39AF`. Built 2026-12-26 (`build/materials.py`, `0x02000B63`), not played.
 
 No tether: every piece works without the Pouncer torso.
 
@@ -35,7 +35,7 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 1. ~~Does the jump bonus work in power armor at all?~~ **Yes, played 2026-12-24.** The stat was not reported.
 2. ~~The sputter: is the jump seen, and do the flames light?~~ **Yes, both, played 2026-12-24.**
 3. Turn the sputter's test message off for the release build (`TestMessages`).
-4. The material: build it, and close the paint slot.
+4. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
 - [x] A jump is clearly higher (2026-12-24)

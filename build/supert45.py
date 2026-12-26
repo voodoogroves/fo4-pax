@@ -7,7 +7,7 @@ vanilla mods, locked the Cherry Bomb way (build/cherrybomb.py `piece`):
   - the torso's Misc slot holds Motion-Assist Servos (+2 Strength), a T-45 torso mod in its own slot; the others hold the null one (`SLOT`);
   - Lining C replaces Lining A (`LINING_C`); the left arm's is our copy that also carries vanilla's Braced (`with_braced` in sentry.py);
   - the worn enchantment holds +1 Strength on the right arm and both legs (`STRONG`) and, on every piece, the effect that counts it;
-  - every "ma_" keyword but T-45 and Material is stripped, so the workbench offers nothing to swap but paint.
+  - every "ma_" keyword but T-45 and Material is stripped, so the workbench offers nothing to swap but paint (which materials.py then takes away).
 The disguise needs all six pieces: PAX:SuperPiece counts each worn piece in a global, and the helmet's PAX:SuperHelmet adds the disguise
 ability (PAX:SuperDisguise) at six and takes it away below. The scripts find these records by number.
 Recipes sit on the PAX tab and use up the T-45 piece, a super mutant item, and the vanilla recipes of the piece's lining and mods.

@@ -92,6 +92,18 @@ python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT4
 python3 -I "$REPO/models/makecherry.py" "$MESHES" "$MOD"
 python3 -I "$REPO/models/makestraps.py" "$MESHES" "$MOD"
 python3 -I "$REPO/models/makechrome.py" "$MESHES" "$MOD"
+# The mockups these two suits are built from read their parts from the git-ignored work folder, so a fresh copy of the repo needs them unpacked.
+work_from() {  # folder under work, file names in the game's meshes: unpacked once
+	local dir="$REPO/work/$1" f need=()
+	shift
+	for f in "$@"; do [ -f "$dir/$f" ] || need+=("$f"); done
+	[ ${#need[@]} -eq 0 ] && return
+	mkdir -p "$dir"
+	(cd "$dir" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- "${need[@]}" > /dev/null)
+	for f in "${need[@]}"; do [ -f "$dir/$f" ] || { echo "FAIL: $f is not in the game's meshes" >&2; exit 1; }; done
+}
+work_from cars meshes/vehicles/automotive/sportscar01.nif meshes/actors/robot/parts/torsosentrybot.nif meshes/actors/robot/parts/sentry{left,right}shoulderclustergrenadelauncher.nif
+work_from sapper meshes/actors/robot/characterassets/mrhandy.nif meshes/actors/robot/parts/sawhand.nif
 CB="$MOD/Meshes/PAX/Armor"
 python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombTorso.nif"
 python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombLeftArm.nif" --piece larm
@@ -109,8 +121,8 @@ for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg; do
 done
 cp "$PA/pa_t51_body_1st.nif" "$CB/CherryBombTorso_1st.nif" 2>/dev/null || true
 
-# The Sapper T-51 torso: the Handy's pincer arm on the back plate. First person is the plain T-51's.
-python3 -I "$REPO/models/writesapper.py" "$MESHES" "$CB/SapperTorso.nif"
+# The Sapper T-51: the Handy's pincer arm on the back plate, a neck guard, and tools strapped on all six pieces.
+"$REPO/build/sapper-quick.sh" --models-only
 
 # Sentry on the T-60: sentry-bot arms, legs and chest plate, a manhole-cover shield. The helmet stays the T-60's. First person is the plain T-60's.
 SN="$MOD/Meshes/PAX/Armor"
@@ -188,6 +200,6 @@ python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 "$REPO/build/juggernaut-quick.sh" --models-only
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
-"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter,PharosFlash,PharosFlashHit,PharosBeacon,RamPlate,Countermeasures,ReturnFire,ReturnFireHit,SmokePuff}.pex "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff PAX:SapperHandy PAX:SapperSight
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter,PharosFlash,PharosFlashHit,PharosBeacon,RamPlate,Countermeasures,ReturnFire,ReturnFireHit,SmokePuff,SapperHandy,SapperSight}.pex "$MOD/Scripts/PAX/"
 echo "built $MOD"

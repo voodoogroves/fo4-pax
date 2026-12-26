@@ -11,11 +11,11 @@
 | Right arm (Bladed) | Hydraulic Bracers | Its own slot; no change |
 | Legs | Calibrated Shocks: carry more | Its own slot; no change |
 
-**Numbers:** welded plate lining. Full set about 1,750 health, 620 DR, 250 ER. The lowest protection of any set, on purpose.
+**Numbers:** welded plate lining. Full set about 1,925 health (worked out), 620 DR, 250 ER. The lowest protection of any set, on purpose.
 
 **Material:** Titanium Plating: +10% armor health a piece.
 
-Why: weak protection and a lot of health is already its job (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Raider_Material_Titanium` `0x001E2154`. Not built.
+Why: weak protection and a lot of health is already its job (owner, 2026-12-26). Raider armor has no paint slot in the game, so a mod cannot attach: the 10% is written straight on the pieces' health (torso 440, others 220 before the lining). The recipes pay for the vanilla plating. Built 2026-12-26, not played.
 
 No tether: every piece works without the Scrappy torso.
 
@@ -28,9 +28,9 @@ No tether: every piece works without the Scrappy torso.
 - **Recipes** follow the mods: the helmet now pays for Rusty Knuckles, the torso for Optimized Bracers, the right arm for one mod instead of two.
 
 ## Gaps
-The layout is **built 2026-12-24 and read back from the plugin.** What is left is the material and proof in game.
+The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
 
-1. The material: build it, and close the paint slot.
+1. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
 - [ ] No mod slots on any piece, paint included

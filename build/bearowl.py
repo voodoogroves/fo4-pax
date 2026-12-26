@@ -5,7 +5,7 @@ Each piece is a copy of a vanilla X-01 piece with our model (models/writebearowl
 ("X-01" reads the word in docs/bearowl/text.md) and a default combination of vanilla mods, locked the Cherry Bomb way:
   - a vanilla X-01 Misc mod sits in the slot on the arms (Hydraulic Bracers) and legs (Explosive Vent); the torso's and helmet's stay empty (`SLOT`);
   - Lining D replaces Lining A on the locked pieces (`LINING`);
-  - every "ma_" keyword but X-01 and Material is stripped, so the workbench offers nothing to swap but paint;
+  - every "ma_" keyword but X-01 and Material is stripped, so the workbench offers nothing to swap but paint (which materials.py then takes away);
   - what makes the suit special is on a worn enchantment: the torso's leap (`leap`), and Rusty Knuckles' bleed on the helmet (`HIDDEN`).
 What each piece does: docs/bearowl/sheet.md. Nothing is tethered.
 Recipes sit on the PAX tab and use up the matching X-01 piece, one Pack item and the summed vanilla recipes of every mod.

@@ -22,8 +22,8 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 1. **Six pieces**, each a copy of the vanilla frame's piece with our own model. The recipe uses up the vanilla piece. *Proven.*
 2. **One clear job**, said in one line at the top of its sheet. If two suits have the same line, one of them changes.
-3. **Every suit is locked.** Its mods, lining and material are fixed, and the workbench offers nothing to swap, paint included (owner, 2026-12-26). Every `ma_` keyword is stripped, Material too. *Mods and lining proven on Cherry Bomb and others. The paint slot is closed on Scrappy only; the rest still offer paint until their material is built.*
-   - **The material is an effect, not a look:** our own copy of a vanilla paint's effect, with no material swap and no name word, in place of `PA_Material_Null`. Each suit has its own; which one is in its sheet. Six-piece paints need the full set, as in vanilla.
+3. **Every suit is locked.** Its mods, lining and material are fixed, and the workbench offers nothing to swap, paint included (owner, 2026-12-26). Every `ma_` keyword is stripped, Material too. *Mods and lining proven on Cherry Bomb and others; the material and the closed paint slot are built, not played.*
+   - **The material is an effect, not a look:** our own copy of a vanilla paint's effect, with no material swap and no name word, in place of `PA_Material_Null`. `build/materials.py` does it for every suit at the end of the build. Raider armor has no paint slot, so Scrappy's is written on its health. Each suit has its own; which one is in its sheet. Six-piece paints need the full set, as in vanilla.
 4. **Each suit chooses whether its look is fixed**, and its sheet says so. To fix it, the model names our own materials, so a vanilla paint finds nothing to change. *Proven on Cherry Bomb.*
 5. **An effect sits on the piece where it makes sense** (a block effect on the blocking arm, a kill effect on the helmet). What makes a suit special goes on its torso and helmet; limbs hold ordinary mods. One thing per piece, and a thing can be several tools that serve one idea ([`balance-pass.md`](balance-pass.md)).
 

@@ -7,7 +7,7 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writeberserk
   - Lining F replaces the lining (the strongest, a starting point as in Bulwark); the Misc slot and the material are the null ones where the piece has no Misc mod;
   - our own effects sit on the worn enchantment (`WORN`): the helmet's war cry script, and the right leg's own copy of Pneumatic. The left leg
     carries Bulwark's leg version of the Kinetic Dynamo (`sentry.KINETIC_LEG`), which build/sentry.py makes;
-  - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint;
+  - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint (which materials.py then takes away);
 Nothing is tethered to the torso (dropped by the owner, 2026-12-24). What each piece does: docs/berserker/sheet.md.
 Recipes sit on the PAX tab and use up the matching T-60 piece, Lining F's vanilla recipe, the installed mods' recipes and the robot workbench price of the sentry plates it wears (`PLATES`).
 Names and descriptions: docs/berserker/text.md. Ids `0x020009B3` to `0x020009CA` (four a piece, in the order of PIECES), never reused;
@@ -132,7 +132,7 @@ def piece(vanilla_piece, model_mod, ids, edid, model):
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag == "INRD":
             body.append(u32("INRD", INNR_ID))
-        elif tag == "KWDA":                               # no mod-association keywords but T-60 and Material: nothing to swap but paint
+        elif tag == "KWDA":                               # no mod-association keywords but T-60 and Material: nothing to swap but paint (which materials.py then takes away)
             keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in sentry.MOD_KEYWORDS]
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]      # the count has to match the shortened list
         elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):

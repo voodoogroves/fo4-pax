@@ -16,7 +16,7 @@
 
 **Material:** Nightfall (ours): AP comes back faster at night, on each piece.
 
-Why: Photovoltaic with the clock flipped, the opposite of Pharos (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: a copy of `EnchPA_PhotovotaicCoating` `0x0007C712` with its hours turned round: 18:00 to 6:00 instead of 6:00 to 18:00. Not built.
+Why: Photovoltaic with the clock flipped, the opposite of Pharos (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: a copy of `EnchPA_PhotovotaicCoating` `0x0007C712` with its hours turned round: 18:00 to 6:00 instead of 6:00 to 18:00. Built 2026-12-26 (`build/materials.py`, `0x02000B64`), not played.
 
 No tether: every piece works without the Dark Whisperer torso.
 
@@ -30,9 +30,9 @@ No tether: every piece works without the Dark Whisperer torso.
 - **Recipes** did not change.
 
 ## Gaps
-The layout is **built 2026-12-24 and read back from the plugin.** What is left is the material and proof in game.
+The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
 
-1. The material: build it, and close the paint slot.
+1. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
 - [ ] A block sends the pulse with only the torso on; a second block within 30 seconds does not

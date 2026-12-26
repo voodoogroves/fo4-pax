@@ -40,7 +40,14 @@ History and findings. Where it disagrees with [`sheet.md`](sheet.md), the sheet 
 - Also on file: the Nuka-World T-51 ideas (Nuka radiation helmet mod, "Liquid Diet", Mr. Frosty propellers, Nuka boost); see Post-1.0.
 - Needs: Automatron (arms), Nuka-World (Operator parts), the grenade CC (nail gun, saw blade launcher).
 
-## Handy: longer throws, how to build it (2026-12-24, researched, not built)
+## Built 2026-12-26: what differs from the plans below (not played)
+- **Tools are matched with `GetIsID` (function 72), one condition per weapon, joined with OR.** Nuka-World's Scav magazine perk (`DLC04_PerkMagPerkScav02`) does exactly this on the same entry point, so it is no longer a question. `IsInList` is used only for the Creation Club tools: the torso's script adds them to a list when the pack is there, so the pack is not a master and not required.
+- **The sight's list starts from vanilla's own:** `terminalHackerTurretExplosives` (`0018BC50`: armed mines as their projectile records, trap bombs, a gas tank), which a hacked turret's script finds with `FindAllReferencesOfType`, the call the sight uses. The build adds everything whose destruction sets off a tank, gas or car explosion.
+- The glow is a vanilla effect shader, one of three: `PowerArmorTargetingHUDFXS`, `DetectLifeHostileFXS`, `DetectLifePATargetFXS`. Whether a shader shows on a tank, a car or a mine is not known.
+- The Railroad paint has a mod of its own with a bonus and a quest behind it. The suit does not use that mod, only its materials.
+- `writesapper.py` read Mr. Handy from a file unpacked by hand in `work/`; it now reads the build's own. The torso came out byte for byte the same.
+
+## Handy: longer throws, how to build it (2026-12-24, researched)
 
 **One hidden perk on the torso, no script, no F4SE.** The perk multiplies the speed of what you throw; faster means farther.
 
@@ -72,12 +79,12 @@ body += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((GRENADE_SPEED, 3, 1))
 - [ ] Farther than without the torso, from the same spot
 - [ ] Torso off: back to normal, also after save and reload
 - [ ] The fuse: does it blow up in the air before landing?
-- [ ] The aiming arc (Demolition Expert 2) still shows where it lands
+- [x] The aiming arc (Demolition Expert 2) still shows where it lands: **no** (played 2026-12-26). The perk only switches the arc on (entry point 133, set to 1); no game setting for it was found
 - [ ] Mines and Molotovs: farther too?
 
 If the entry does nothing, drop longer throws from Handy. A script that throws a faster copy is more work and more fragile than it is worth.
 
-## Handy: tool damage, how to build it (2026-12-24, researched, not built)
+## Handy: tool damage, how to build it (2026-12-24, researched)
 
 **A list of exact weapons, no script.** A second entry in Handy's perk: more attack damage (entry point 35, multiply, 3 condition tabs, as Scrappy's old arm perks), only when the weapon is on our list. Matching goes by the weapon's record, so mods and renaming do not matter.
 

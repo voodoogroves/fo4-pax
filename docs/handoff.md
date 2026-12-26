@@ -21,10 +21,10 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | New layout built, leap and sputter played | Rest of the play checklist, words | [sheet](bearowl/sheet.md) |
 | 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | New layout built, not played | Play checklist, words | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | New layout built, shotguns played | Play checklist, words | [sheet](scrappy/sheet.md) |
-| 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |
+| 8 | [Sapper](sapper/handoff.md) | T-51 | All six pieces built, not played | Fit rounds, the sight's look, words | [sheet](sapper/sheet.md) |
 | 9 | [Pharos](pharos/handoff.md) | T-51 | Prototype, done enough (owner): look and effects played and working | Words, `Testing` off | [sheet](pharos/sheet.md) |
 
-[Juggernaut](juggernaut/handoff.md) (working title, T-51) is a prototype and not in 1.0: six pieces built, not played ([sheet](juggernaut/sheet.md)).
+[Aegis](juggernaut/handoff.md) (T-51, was Juggernaut) is a prototype and not in 1.0: six pieces and three effects built, played and working ([sheet](juggernaut/sheet.md)).
 
 The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
 
@@ -35,7 +35,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
 2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
 3. **Reshaping the built suits is done**; all of it is in `main` and waits for the check session.
-4. **Build the materials** (agreed 2026-12-26, not built): one fixed effect per suit, paint slot closed ([`suits.md`](suits.md), [`production-spec.md`](production-spec.md) rule 3). No launch needed.
+4. **Materials:** built 2026-12-26 for all nine suits (`build/materials.py`), not played; their checks are in the check session.
 5. Fit Sapper in small rounds in game. Pharos: only the words are left ([handoff](pharos/handoff.md)).
 6. **The one check session** for everything: [`play-session.md`](play-session.md).
 
