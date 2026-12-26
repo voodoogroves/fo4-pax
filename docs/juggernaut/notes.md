@@ -105,7 +105,7 @@ Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on 
 - **Ankles:** the shared power armor frame stands out past the leg shell. The mockup tucks the T-51 shin in and swells the shell's lower front over the frame; the real model needs a clean version.
 - **Belly texture:** its flattened sides may stretch or bunch.
 - **Not done:** first-person arms.
-- **Paint: on hold.** The owner is not sold on green.
+- **Paint:** ivory with old gold picked 2026-12-25 out of four; round 1 is `models/makejuggernaut.py`: new T-51 palettes, the other textures recolored inside their compressed blocks, colors in `colors.py` ("ivory").
 - **Frame:** the T-51 already carries Cherry Bomb, Sapper and Pharos.
 
 ## Files

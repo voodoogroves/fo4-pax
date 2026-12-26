@@ -4,7 +4,7 @@
   python3 -I writejuggernaut.py MODS OUTDIR [--only torso,larm,...]
 
 MODS holds the vanilla pa_t51_*.nif. The mockup runs once, without drawing, and every part it placed goes to the piece and bone it belongs to (`home`); a change
-there changes the real suit. Each part keeps its own shader and textures (no paint yet: on hold). A part placed in one straight move carries its normals along;
+there changes the real suit. Each part keeps its own shader, in the suit's paint (makejuggernaut.py `swap`). A part placed in one straight move carries its normals along;
 a part that was bent (the belly's sides, the leg shells' flat insides, the notched neck bar) gets new ones from its own faces, smooth where the game's were.
 Parts the mockup made up (bolts, the neck bar's end discs) wear the texture of the part they sit on ("like"). The T-51's shin is tucked in behind the leg shell.
 The headlamp is the game's own T-51 lamp, as on Cherry Bomb: only its point moves, from the crown (buried under the cowl) to the forehead.
@@ -23,6 +23,7 @@ C9 = ("twin=1 inner=4.5 helm=1.12 trim=1.6 ry=-11 rx=27 barw=.75 ramp=2 fix=1 le
 ws = runpy.run_path(os.path.join(HERE, "writesentry.py"))
 bowl = runpy.run_path(os.path.join(HERE, "writebowl.py"))
 save = bowl["save"]
+swap = runpy.run_path(os.path.join(HERE, "makejuggernaut.py"))["swap"]
 Nif, block_of, shape_data, shape_block, sphere, ints, unit, cross, chop, place = (ws[k] for k in (
     "Nif", "block_of", "shape_data", "shape_block", "sphere", "ints", "unit", "cross", "chop", "place"))
 NODES, NODE_HEAD, SKINNED_FLAG, ROOT_MATERIAL = (ws[k] for k in ("NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL"))
@@ -283,7 +284,7 @@ def write(piece, model, out, parts, shins, bones):
     if len(root) != at + 4 + 4 * count:
         raise SystemExit("FAIL: the root node is not laid out as expected")
     blocks[0] = root[:at] + struct.pack("<I", count + len(added)) + root[at + 4:] + ints(*added)
-    save(base, blocks, names, strings, out)
+    save(base, blocks, names, swap(strings), out)
     check = Nif(out)
     if any(i not in changed and bytes(block_of(check, i)) != bytes(block_of(base, i)) for i in range(1, kept)):
         raise SystemExit("FAIL: a vanilla block changed")
@@ -291,6 +292,15 @@ def write(piece, model, out, parts, shins, bones):
     if [q["bones"] for q in back[len(vanilla):]] != [[b] for _, b in groups]:
         raise SystemExit("FAIL: the added shapes do not read back")
     print("%s: wrote %s, %d bytes; reads back" % (piece, out, os.path.getsize(out)))
+
+
+def first_person(model, out):
+    """The plain T-51's first-person arm, in the suit's paint."""
+    nif = Nif(model)
+    painted = swap(list(nif.strings))
+    if painted == list(nif.strings):
+        raise SystemExit("FAIL: %s has no material to paint" % model)
+    save(nif, [bytes(block_of(nif, i)) for i in range(len(nif.blocks))], [b[0] for b in nif.blocks], painted, out)
 
 
 def main():
@@ -310,6 +320,8 @@ def main():
     for piece in args.only.split(","):
         shins = [p[1][0] for p in m["suit"] if p[0] == m["SUIT"] and {"lleg": "LLeg", "rleg": "RLeg"}.get(piece, "-") in p[1][0]["name"]]
         write(piece, os.path.join(args.mods, "pa_t51_%s.nif" % piece), os.path.join(args.outdir, "Juggernaut%s.nif" % PIECES[piece]), parts[piece], shins, bones)
+        if piece in ("larm", "rarm"):
+            first_person(os.path.join(args.mods, "pa_t51_%s_1st.nif" % piece), os.path.join(args.outdir, "Juggernaut%s_1st.nif" % PIECES[piece]))
 
 
 if __name__ == "__main__":

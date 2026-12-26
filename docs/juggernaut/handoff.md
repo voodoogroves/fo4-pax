@@ -7,6 +7,7 @@ Updated: 2026-12-25. Worktree: `work/wt-juggernaut`, branch `feature/juggernaut-
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
 - **Round 2 (built and installed, not played):** calves forward and trimmed, racks further out, the game's own T-51 lamp as on Cherry Bomb (warm white, not red).
 - What round 1 changed: the left arm is the right one mirrored, for now; the leg shells are smaller (1.08 to 1.0) and squeezed on the inside, 4.5 from the middle instead of 0.8 (Berserker's, which run clean, keep 4 to 7); the sentry helmet is 12% bigger; a red lamp on its forehead.
+- **Paint round 1 (built and installed, not seen in game):** aged ivory T-51, dark gray sentry and tank parts, old gold launchers and helmet, first-person arms too.
 - **Effects built:** Reactive Plates (right arm), Dense (left leg), stagger reduction (right leg), Lining F and double health on every piece. The torso, helmet and left arm have none yet.
 - Quick rebuild: `build/juggernaut-quick.sh`.
 - The name is open; Juggernaut is the working title.
@@ -14,7 +15,7 @@ Updated: 2026-12-25. Worktree: `work/wt-juggernaut`, branch `feature/juggernaut-
 ## Next
 1. Play round 2: the calves, the racks beside the neck, the lamp (a new helmet has to be crafted for it).
 2. Fix what clips, then the effects one at a time: ram plate, countermeasures, return fire ([`notes.md`](notes.md), "Test first").
-3. Paint: four color ideas drawn (`models/juggernaut_scratch/colors.py`; ivory and old gold, battleship gray and hull red, ochre with black and white, gunmetal and brass); the owner picks.
+3. Paint: judge round 1 in game, by day and indoors: too bright, too clean, enough gold? `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 
 ## Know before touching the model
 - `models/writejuggernaut.py` runs the mockup (`models/juggernaut_scratch/full.py`) and builds whatever it placed: change a knob in `C9` and the real suit follows. `home()` says which bone each part rides on.

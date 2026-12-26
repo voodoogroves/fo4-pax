@@ -12,7 +12,7 @@ T = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 SIZE = 520
 GROUPS = {"t51": ("t51",), "cowl": ("sentryhead",), "belly": ("sentrytorsoarmor",), "legs": ("sentrylegarmor",), "arms": ("sentryarms",), "tubes": ("sentryshoulderlauncher",),
           "neck": ("sentrytorso",), "tank": ("tank1",), "helmet": ("robosentryhelmet", "roboarmorassaultronhelm", "roboneckcuff")}
-IVORY, DARK, TANK, GOLD = (178, 168, 142), (70, 72, 75), (58, 59, 61), (126, 98, 52)
+IVORY, DARK, TANK, GOLD = (178, 168, 142), (73, 72, 70), (58, 59, 61), (126, 98, 52)
 GRAY, RED = (104, 111, 115), (96, 42, 35)
 OCHRE, BLACK, WHITE = (148, 106, 40), (42, 41, 40), (178, 173, 158)
 METAL, BRASS = (66, 69, 74), (134, 106, 62)
@@ -22,21 +22,20 @@ SCHEMES = {"ivory": dict(t51=IVORY, cowl=DARK, belly=DARK, legs=DARK, arms=DARK,
            "brass": dict(t51=METAL, cowl=METAL, belly=METAL, legs=METAL, arms=METAL, tubes=BRASS, neck=BRASS, tank=TANK, helmet=BRASS)}
 
 
+def tone(c, to, middle, gain=1.15, most=1.45):
+    """One color of a texture in paint `to`: its light and dark kept (`middle` is the texture's usual brightness), rust and deep shade mostly left alone."""
+    r, g, b = c
+    top = max(c)
+    shade = min(most, (top / middle) ** 1.5)
+    rust = min(1.0, max(0.0, ((r - b) / (top + 1) - 0.42) * 5)) * (r > g > b)
+    keep = max(0.2, 0.85 * rust, 0.5 * max(0.0, 1 - top / (0.45 * middle)))
+    return bytes(min(255, int(gain * (keep * o + (1 - keep) * t * shade))) for o, t in zip(c, to))
+
+
 def recolor(img, to):
     light = sorted(max(img[i:i + 3]) for i in range(0, len(img), 3 * 37))
-    middle = max(30, light[len(light) // 2])
-    seen = {}
-
-    def one(c):
-        if c not in seen:
-            r, g, b = c
-            top = max(c)
-            shade = min(1.45, (top / middle) ** 1.5)
-            rust = min(1.0, max(0.0, ((r - b) / (top + 1) - 0.42) * 5)) * (r > g > b)
-            keep = max(0.2, 0.85 * rust, 0.5 * max(0.0, 1 - top / (0.45 * middle)))
-            seen[c] = bytes(min(255, int(1.15 * (keep * o + (1 - keep) * t * shade))) for o, t in zip(c, to))
-        return seen[c]
-    return b"".join(one(tuple(img[i:i + 3])) for i in range(0, len(img), 3))
+    middle, seen = max(30, light[len(light) // 2]), {}
+    return b"".join(seen[c] if c in seen else seen.setdefault(c, tone(c, to, middle)) for c in (tuple(img[i:i + 3]) for i in range(0, len(img), 3)))
 
 
 def main():

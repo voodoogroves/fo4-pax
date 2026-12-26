@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Quick Juggernaut rebuild: the models and the plugin, then install. For when only Juggernaut changed; build.sh calls this with --models-only for the rest.
+# Quick Juggernaut rebuild: the paint, the models and the plugin, then install. For when only Juggernaut changed; build.sh calls this with --models-only for the rest.
 # Needs a finished build.sh run first (the T-51 and the sentry bot's parts sit in ~/Games/pax-build/extracted).
 # Usage: build/juggernaut-quick.sh [--no-install | --models-only]
 set -euo pipefail
@@ -20,14 +20,37 @@ from() {  # folder under work, file names: unpacked once, straight from the game
 }
 from juggernaut/src meshes/setdressing/tank/tank.nif meshes/actors/libertyprime/hatch/libertyprimehatch01.nif
 from cars meshes/actors/robot/parts/sentry{left,right}shoulderclustergrenadelauncher.nif
+# the paint's sources: each file from whichever archive has it, unpacked once
+PAINT="$REPO/work/juggernaut/paint"
+ROBOT="$DATA/DLCRobot - "
+paint_from() {  # file, archives
+	local f="$1" a
+	shift
+	[ -f "$PAINT/$f" ] && return
+	mkdir -p "$PAINT"
+	for a in "$@"; do (cd "$PAINT" && "$BAUNPACK" "$a" -- "$f" > /dev/null 2>&1) || true; [ -f "$PAINT/$f" ] && return; done
+	echo "FAIL: $f is in none of the archives" >&2
+	exit 1
+}
+for f in actors/powerarmor/t51{arm,armg,body,helmet,leg}01 actors/robot/sentry/sentry{head,torsoarmor,torso,legarmor,arms,shoulderlauncher} setdressing/tank/tank1; do
+	paint_from "materials/$f.bgsm" "$DATA/Fallout4 - Materials.ba2"
+done
+for f in actors/powerarmor/{pa_palette,pat51_palette,t51body01} actors/sentrybot/{sentryhead,sentrytorso,sentrylegarmor,sentryarms,shoulderlauncher} setdressing/tank/tank1; do
+	paint_from "textures/${f}_d.dds" "$DATA/Fallout4 - Textures"*.ba2
+done
+for f in robosentryhelmet roboarmorassaultronhelm roboneckcuff; do
+	paint_from "materials/dlc01/armor/roboarmor/$f.bgsm" "${ROBOT}Main.ba2"
+	paint_from "textures/dlc01/armor/roboarmor/${f}_d.dds" "${ROBOT}Textures.ba2"
+done
 NEW="$(mktemp -d)"
 trap 'rm -rf "$NEW"' EXIT
 python3 -I "$REPO/models/writejuggernaut.py" "$MODS" "$NEW" > "$NEW/log" 2>&1 || { tail -5 "$NEW/log" >&2; exit 1; }
-for pair in larm:LeftArm rarm:RightArm; do cp "$MODS/pa_t51_${pair%%:*}_1st.nif" "$NEW/Juggernaut${pair##*:}_1st.nif"; done      # first person: the plain T-51's arms for now
+python3 -I "$REPO/models/makejuggernaut.py" "$PAINT" "$NEW/paint" > "$NEW/log" 2>&1 || { tail -5 "$NEW/log" >&2; exit 1; }
 [ "${1:-}" = "--models-only" ] || python3 -I "$REPO/build/build_plugin.py" "$NEW/PAX.esp" > /dev/null
 # everything is made: only now touch the mod
 mkdir -p "$MOD/Meshes/PAX/Armor"
 cp "$NEW"/Juggernaut*.nif "$MOD/Meshes/PAX/Armor/"
+cp -r "$NEW/paint/." "$MOD/"
 [ "${1:-}" = "--models-only" ] && { echo "Juggernaut's models are in $MOD"; exit 0; }
 mv -f "$NEW/PAX.esp" "$MOD/PAX.esp"
 [ "${1:-}" = "--no-install" ] || "$REPO/build/install-mo2.sh"
