@@ -27,13 +27,12 @@ COUNTER_EFFECT, COUNTER_ENCH, COUNTER_PERK, COUNTER_SMOKE = 0x02000B1C, 0x02000B
 PLUME = 0x36182                                            # FXSmokeStackSteamSmall
 EMERGENCY, DAMAGE_TAKEN = 0x8427A, 0.5                     # PA_EmergencyProtocols, the perk that halves damage; what ours leaves of it. 0.4 was too much, 0.75 too little against gunners (owner, 2026-12-26)
 RETURN_EFFECT, RETURN_ENCH = 0x02000B20, 0x02000B21       # B22 and B23 were the one straight launcher and its missile
-RETURN_BLASTS, RETURN_SMOKE = (0x02000B24, 0x02000B29), 0x02000B28
-RETURN_GUN, RETURN_SHOT = 0x02000B30, 0x02000B50           # the first of 22 each: two looks, eleven speeds
+RETURN_BLAST, RETURN_SMOKE = 0x02000B24, 0x02000B28
+RETURN_GUN, RETURN_SHOT = 0x02000B30, 0x02000B50           # the first of 11 each, by speed; B29, B3B to B45 and B5B to B65 were a second look
 RETURN_HURT, RETURN_HIT, RETURN_SPELL = 0x02000B25, 0x02000B26, 0x02000B27
 HAND_MISSILE, SMALL_BLAST = 0x216361, 0x216359             # SentryHandProjectileMissle, a small rocket that flies straight, and its ExplosionMissileShellSmallSentry
 RETURN_SPEEDS = [700.0 * 1.15 ** n for n in range(11)]     # Slowest, Faster and Bands in ReturnFire.psc have to match
 RETURN_GRAVITY, RETURN_REACH = 2.0, 300.0                  # as the sentry's cluster shells; pull in ReturnFire.psc goes with it
-RETURN_LOOKS = (b"Effects\\fxemptyexplosion01.nif\0", b"PAX\\Effects\\JuggernautRam.nif\0")      # smoke alone, or the ram's sonic burst and smoke: the owner picks
 GAS_SHELL, GAS_SOUND = b"Weapons\\Grenade\\GASGrenadeProjectile.nif\0", (0x2FFE1, 0x2FFE2)       # a canister with a white trail; the frenzy grenade's sounds
 RETURN_DAMAGE = 5.0                                        # a missile (proposed): "very little"
 SONIC, SONIC_SOUND = 0xEA8F9, 0x101672                     # MirelurkKingSonicExplosion and its sound
@@ -100,10 +99,13 @@ def ram():
             ("EXPL", [record("EXPL", RAM_BURST, b"".join(burst))])]
 
 
-def plume(form, edid):
-    """A plume of the countermeasures' smoke."""
+def plume(form, edid, script=None):
+    """A plume of the countermeasures' smoke, with a script or without."""
     words = {"EDID": edid.encode() + b"\0", "MODL": b"PAX\\Effects\\JuggernautSmoke.nif\0"}      # models/writesmoke.py: lighter
-    return record("MSTT", form, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("MSTT", PLUME) if t != "MODT"))      # MODT lists the old model's textures
+    body = [sub(t, words.get(t, d)) for t, d in vanilla("MSTT", PLUME) if t != "MODT"]      # MODT lists the old model's textures
+    if script:
+        body.insert(1, attached_script(script))            # after the EDID
+    return record("MSTT", form, b"".join(body))
 
 
 def counter():
@@ -120,7 +122,7 @@ def counter():
     return [("MGEF", [effect]), ("ENCH", [worn]), ("PERK", [record("PERK", COUNTER_PERK, b"".join(perk))]), ("MSTT", [plume(COUNTER_SMOKE, "PAXJuggernautCounterSmoke")])]
 
 
-def return_shot(edid, speed, blast):
+def return_shot(edid, speed):
     """The return fire's shell: the sentry's small missile as a smoke canister that falls."""
     shot = []
     for tag, data in vanilla("PROJ", HAND_MISSILE):
@@ -133,21 +135,21 @@ def return_shot(edid, speed, blast):
         elif tag == "DNAM":                                # gravity 4, speed 8, range 12, light 16, blast 32, sound 36
             if struct.unpack_from("<3f", data, 4) != (0.0, 2500.0, 15000.0) or struct.unpack_from("<2I", data, 32) != (SMALL_BLAST, 0x1D565):
                 raise SystemExit("FAIL: the small missile is not laid out as expected")
-            data = data[:4] + struct.pack("<2f", RETURN_GRAVITY, speed) + data[12:16] + bytes(4) + data[20:32] + struct.pack("<2I", blast, 0) + data[40:]      # no glow, no rocket noise
+            data = data[:4] + struct.pack("<2f", RETURN_GRAVITY, speed) + data[12:16] + bytes(4) + data[20:32] + struct.pack("<2I", RETURN_BLAST, 0) + data[40:]      # no glow, no rocket noise
         shot.append(sub(tag, data))
     return b"".join(shot)
 
 
-def return_blast(look):
-    """What a shell does where it lands: a look, smoke that ReturnFire.psc clears, and the enchantment that passes on enemies. No fire, light, debris or damage."""
+def return_blast():
+    """What a shell does where it lands: smoke that takes itself away (SmokePuff.psc), and the enchantment that passes on enemies. No fire, light, debris or damage."""
     blast = []
     for tag, data in vanilla("EXPL", SMALL_BLAST):
         if tag == "MODT":
             continue
         if tag == "EDID":
-            data = b"PAXJuggernautReturnBlast%d\0" % (look + 1)
+            data = b"PAXJuggernautReturnBlast\0"
         elif tag == "MODL":
-            data = RETURN_LOOKS[look]
+            data = b"Effects\\fxemptyexplosion01.nif\0"      # smoke alone: picked over the ram's burst (owner, 2026-12-26)
         elif tag == "MNAM":                                # the enchantment goes before it, as in vanilla's grenades
             blast.append(u32("EITM", RETURN_HURT))
         elif tag == "DATA":                                # light 0, sounds 4 and 8, debris 12, left behind 16, force 24, damage 28, inner 32, outer 36, stagger 60
@@ -163,18 +165,16 @@ def return_blast(look):
 
 def return_fire():
     """The return fire: its script on the helmet's worn enchantment, the launchers and shells it fires, and what the blast does: only what ReturnFireHit has the player do."""
-    guns, shots, blasts = [], [], []
-    for look, blast_id in enumerate(RETURN_BLASTS):
-        blasts.append(record("EXPL", blast_id, return_blast(look)))
-        for n, speed in enumerate(RETURN_SPEEDS):
-            at, name = look * len(RETURN_SPEEDS) + n, "PAXJuggernautReturn%d%02d" % (look + 1, n + 1)
-            shots.append(record("PROJ", RETURN_SHOT + at, return_shot(name, speed, blast_id)))
-            gun = []
-            for tag, data in fields_of(cherrybomb.shooter(RETURN_GUN + at, RETURN_SHOT + at, name)):
-                if tag == "DNAM":                          # its own damage, 67: a direct hit would count too, whoever it is
-                    data = data[:67] + bytes(2) + data[69:]
-                gun.append(sub(tag, data))
-            guns.append(record("WEAP", RETURN_GUN + at, b"".join(gun)))
+    guns, shots = [], []
+    for n, speed in enumerate(RETURN_SPEEDS):
+        name = "PAXJuggernautReturn%02d" % (n + 1)
+        shots.append(record("PROJ", RETURN_SHOT + n, return_shot(name, speed)))
+        gun = []
+        for tag, data in fields_of(cherrybomb.shooter(RETURN_GUN + n, RETURN_SHOT + n, name)):
+            if tag == "DNAM":                              # its own damage, 67: a direct hit would count too, whoever it is
+                data = data[:67] + bytes(2) + data[69:]
+            gun.append(sub(tag, data))
+        guns.append(record("WEAP", RETURN_GUN + n, b"".join(gun)))
     data = bytearray(dict(vanilla("MGEF", cherrybomb.DAMAGE_CONTACT))["DATA"])      # as pharos.hit
     if struct.unpack_from("<2I", data, 64) != (0, 0x2D4) or struct.unpack_from("<2I", data, 80) != (1, 1):
         raise SystemExit("FAIL: the damage effect is not laid out as expected")
@@ -189,8 +189,8 @@ def return_fire():
     words = {"EDID": b"PAXJuggernautReturnSpell\0", "FULL": b"Return Fire\0", "DESC": b"\0", "EFIT": struct.pack("<fII", STAGGER_POWER, 0, 0)}
     spell = b"".join(sub(t, words.get(t, d)) for t, d in vanilla("SPEL", PERK_STAGGER)) + u32("EFID", cherrybomb.DAMAGE_CONTACT) + sub("EFIT", struct.pack("<fII", RETURN_DAMAGE, 0, 0))
     effect, worn = sentry.scripted(RETURN_EFFECT, RETURN_ENCH, "PAXJuggernautReturn", "PAX:ReturnFire", "Return Fire")
-    return [("MGEF", [effect, hit]), ("ENCH", [worn, hurt]), ("SPEL", [record("SPEL", RETURN_SPELL, spell)]), ("EXPL", blasts),
-            ("WEAP", guns), ("PROJ", shots), ("MSTT", [plume(RETURN_SMOKE, "PAXJuggernautReturnSmoke")])]
+    return [("MGEF", [effect, hit]), ("ENCH", [worn, hurt]), ("SPEL", [record("SPEL", RETURN_SPELL, spell)]), ("EXPL", [record("EXPL", RETURN_BLAST, return_blast())]),
+            ("WEAP", guns), ("PROJ", shots), ("MSTT", [plume(RETURN_SMOKE, "PAXJuggernautReturnSmoke", "PAX:SmokePuff")])]
 
 
 def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, lining, worn_lining, misc, priced, worn, more_health):

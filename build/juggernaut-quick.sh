@@ -58,7 +58,7 @@ run smoke python3 -I "$REPO/models/writesmoke.py" "$REPO/work/juggernaut/src/mes
 run paint python3 -I "$REPO/models/makejuggernaut.py" "$PAINT" "$NEW/paint"
 if [ "${1:-}" != "--models-only" ]; then
 	run plugin python3 -I "$REPO/build/build_plugin.py" "$NEW/PAX.esp"
-	run script "$REPO/build/compile.sh" PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit
+	run script "$REPO/build/compile.sh" PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff
 fi
 failed=0
 for job in "${JOBS[@]}"; do
@@ -72,6 +72,6 @@ cp "$NEW"/Juggernaut*.nif "$MOD/Meshes/PAX/Armor/"
 cp -r "$NEW/paint/." "$MOD/"
 [ "${1:-}" = "--models-only" ] && { echo "Juggernaut's models are in $MOD"; exit 0; }
 mkdir -p "$MOD/Scripts/PAX"
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{RamPlate,Countermeasures,ReturnFire,ReturnFireHit}.pex "$MOD/Scripts/PAX/"
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{RamPlate,Countermeasures,ReturnFire,ReturnFireHit,SmokePuff}.pex "$MOD/Scripts/PAX/"
 mv -f "$NEW/PAX.esp" "$MOD/PAX.esp"
 [ "${1:-}" = "--no-install" ] || "$REPO/build/install-mo2.sh"
