@@ -1,7 +1,7 @@
 # Sapper: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Rounds 1 and 2 are in `main` (PRs #120 to #122); round 3 on `feature/sapper-fit`, worktree `work/wt-sapper`.
+Updated: 2026-12-26. Rounds 1 to 3 are in `main` (PRs #120 to #123); worktree `work/wt-sapper`.
 
 - **Played 2026-12-26, first look (owner):** the sight's look 2 is the one ("could barely see" 1 and 3): kept, the others removed, `Testing` off. The fit had faults, fixed in round 3.
 - **Look round 3, installed 2026-12-26, not played:** pouches right way up and flat on the armor; screwdriver and cutters on the left forearm, wrench on the right, all under leather straps; thigh tools between front and side; two extinguishers, higher, strapped; the blowtorch is gone (it looked strange and the wrench took its place).
