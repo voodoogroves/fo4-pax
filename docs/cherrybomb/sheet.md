@@ -15,6 +15,10 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 
 **Numbers:** Lining C. Fast and strong, but clearly below a top T-51.
 
+**Material:** Hot Rod Flames: +1 Agility, so more AP; needs all six pieces on.
+
+Why: a hot rod, and AP is its fuel. The owner chose this over the Atom Cats paint (cheaper sprinting, +1 Charisma) (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Material_HotRod03` `0x001B39B1`. Built 2026-12-26 (`build/materials.py`, `0x02000B62`), not played.
+
 **The launchers** (owner, 2026-12-24)**:** drinking a Nuka Cherry, warm or cold, weapon out or not, lights a 1 second fuse, because picking a favorite while sprinting is hard. One message: "Cherry Bomb!" as they launch (owner). Then the launchers fire. They start at once if you sprint, or when the fuse runs out.
 
 - **Run:** ten small cherry bombs go nearly straight up, in pairs, like a plane's flares, and come down behind you, on whoever is chasing.
@@ -28,12 +32,14 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 
 ## Gaps: the code does not match this yet
 1. Play the ring and the XP fix, tune, and turn `Testing` off in `CherryLauncher.psc`.
+2. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
 - [ ] The launcher questions in [`handoff.md`](handoff.md)
 - [ ] Weapon away: a drink, no shot
 - [ ] Another drink, such as Nuka-Cola: no shot
 - [ ] Take the torso off and drink: nothing fires
+- [ ] The material works: +1 Agility, so more AP; needs all six pieces on
 - [ ] "Done means" list in the production spec
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).

@@ -16,6 +16,10 @@ Agreed with the owner, 2026-12-25. All of it is built; what was played says so b
 
 **Numbers:** Lining E, a tier under Bulwark's F: it isn't a paper lighthouse. Starting guesses (proposed): beacon +50 / +50 within 14 m; flash at most every 10 seconds.
 
+**Material:** Photovoltaic: AP comes back faster in sunlight, outdoors, 6:00 to 18:00, on each piece.
+
+Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_APSunRegen` `0x00203A15`. Built 2026-12-26 (`build/materials.py`, `0x02000B68`), not played.
+
 ## Details
 - **The beacon's shelter:** every 5 seconds the helmet's script gives each friend within 14 m a spell of +50 / +50 that lasts 8, so it fades soon after they leave (`papyrus/PAX/PharosBeacon.psc`). Friends are whoever is not hostile, as for Bulwark's Guardian.
 - **Paint** (`models/makepharos.py`): the T-51 in bronze with verdigris in its hollows, matched to the Far Harbor diving suit, whose helmet and tank keep their own texture. The launchers and the lantern are tinted to match. A vanilla paint cannot change it.
@@ -41,6 +45,11 @@ Agreed with the owner, 2026-12-25. All of it is built; what was played says so b
 1. Nothing on the real pieces has been played.
 2. A flicker on the flame.
 3. The words and the recipes' odd parts (camera, light bulbs, lantern, lenses, copper, lead) are the assistant's first draft.
+4. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
+
+## Play checklist
+- [ ] The material works: AP comes back faster in sunlight, outdoors, 6:00 to 18:00, on each piece
+- [ ] The workbench offers nothing to swap, paint included
 
 ## Open
 - Does the anchor clip the foot when walking? It hangs down to z 17.7, near the ankle.

@@ -6,10 +6,13 @@ Edit the words after each colon. Keep every text on one line.
 - `abilities` is the plan in plain words. It does not show in the game. Change it and the next session updates the sheet and the code to match.
 - To see a change: close the game, then run `build/text-quick.sh`. Pieces you already crafted may keep their old text; craft a new one.
 - In `recipe`, leave `{part}` as it is; the build fills it in.
+- `material` is added to the end of the torso's description. `material name` is the name on that mod (a first draft by the assistant, 2026-12-26).
 
 ## general
 word: Pack Pouncer
 recipe: Uses up an X-01 {part} and a Pack item.
+material name: Shark Finish
+material: Wear all six pieces for +1 Agility.
 
 ## torso
 name: Pack Pouncer Torso

@@ -138,7 +138,7 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag == "INRD":
             body.append(u32("INRD", NAMING))
-        elif tag == "KWDA":                                # no mod-association keywords but T-51 and Material: nothing to swap but paint
+        elif tag == "KWDA":                                # no mod-association keywords but T-51 and Material: nothing to swap but paint (which materials.py then takes away)
             keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in cherrybomb.MOD_KEYWORDS]
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]
         elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):

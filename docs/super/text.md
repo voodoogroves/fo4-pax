@@ -7,10 +7,13 @@ Edit the words after each colon. Keep every text on one line.
 - To see a change: close the game, then run `build/text-quick.sh`. Pieces you already crafted may keep their old text; craft a new one.
 - In `recipe`, leave `{part}`, `{item}` and `{kind}` as they are; the build fills them in. `{item}` is each piece's `made from`.
 - `lining name` and `lining description` are the text on the left arm's lining mod.
+- `material` is added to the end of the torso's description. `material name` is the name on that mod (a first draft by the assistant, 2026-12-26).
 
 ## general
 word: Super
 recipe: Uses up a T-45 {part}, yours or one in the workshop, and {item}. Nothing from the {kind} carries over. Keep any you value out of both.
+material name: Lead Plating
+material: Lead plating: every piece keeps out radiation.
 
 ## torso
 name: Super T-45 Torso

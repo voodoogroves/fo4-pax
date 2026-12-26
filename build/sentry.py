@@ -9,7 +9,7 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.
   - our own effects sit on the worn enchantment (`WORN`): helmet block taunt, torso Guardian;
   - Lining F replaces the lining (`LINING_F`, our copies in `LINING_OWN`; the left arm's also carries vanilla's Braced, `BRACED`); the material is
     the plain null one;
-  - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint.
+  - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint (which materials.py then takes away).
 Nothing is tethered to the torso (dropped by the owner, 2026-12-24).
 Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, and `EXTRAS`.
 Ids `0x02000990` to `0x020009B2` and `0x02000A6B` to `0x02000A71`, never reused. Retired: `0x020009B1` (the resistance spell), `0x02000A60` to
@@ -187,7 +187,7 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag == "INRD":
             body.append(u32("INRD", INNR_ID))
-        elif tag == "KWDA":                               # no mod-association keywords but T-60 and Material: nothing to swap but paint
+        elif tag == "KWDA":                               # no mod-association keywords but T-60 and Material: nothing to swap but paint (which materials.py then takes away)
             keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in MOD_KEYWORDS]
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]      # the count has to match the shortened list
         elif tag == "DATA":                               # value, weight, health: the plating adds health

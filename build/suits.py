@@ -55,15 +55,16 @@ def page():
             if parts[left] == parts[right]:
                 parts[right] = "same"
         grid.append("| **%s** | %s |" % (name, " | ".join(parts)))
-        facts.append("| [%s](%s/sheet.md) | %s | %s | %s | %s | %d |" % (name, folder, field(sheet, "Frame", path).rstrip("."), field(sheet, "Job", path),
-                                                                   field(sheet, "Numbers", path), field(sheet, "State", path), gaps(sheet)))
+        material = field(sheet, "Material", path) if "**Material:**" in sheet else "none"      # Juggernaut has none
+        facts.append("| [%s](%s/sheet.md) | %s | %s | %s | %s | %s | %d |" % (name, folder, field(sheet, "Frame", path).rstrip("."), field(sheet, "Job", path),
+                                                                   field(sheet, "Numbers", path), material, field(sheet, "State", path), gaps(sheet)))
     return "\n".join(["# Every suit, side by side", "",
                       "Made by `build/suits.py` at every build. **Do not edit this page:** change the `abilities` lines in `<suit>/text.md` or the suit's `sheet.md`.", "",
                       "This is the plan, not proof of what is built: a suit with open gaps does not match it yet.", "",
                       "## What is on each piece", "",
                       LOCK + " works only with that suit's torso on: behind one effect it means that effect, in front it means everything on the piece. *Italics*: an idea, or undecided.", "",
                       "| Suit | Torso | Left arm | Right arm | Left leg | Right leg | Helmet |", "|---|---|---|---|---|---|---|"] + grid
-                     + ["", "## Job, armor and state", "", "| Suit | Frame | Job | Numbers | State | Open gaps |", "|---|---|---|---|---|---|"] + facts) + "\n"
+                     + ["", "## Job, armor and state", "", "| Suit | Frame | Job | Numbers | Material | State | Open gaps |", "|---|---|---|---|---|---|---|"] + facts) + "\n"
 
 
 def write():

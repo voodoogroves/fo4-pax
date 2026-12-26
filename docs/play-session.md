@@ -30,6 +30,7 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 |---|---|---|
 | All | Every recipe crafts; names and descriptions read well; first-person arms; frame rate | |
 | All | Effects work without the set's torso (except Super T-45's disguise) | |
+| All nine | The material's effect (each [sheet](suits.md)'s Material line), and no paint offered at the workbench | |
 | Bulwark | The play checklist in its [sheet](sentry/sheet.md) | |
 | Berserker | The play checklist in its [sheet](berserker/sheet.md) | |
 | Super T-45 | The play checklist in its [sheet](super/sheet.md) | |

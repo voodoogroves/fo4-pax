@@ -18,8 +18,17 @@
 **Lit up:** armed mines, trap bombs, gas, oxygen and fuel tanks, cars: 99 records from the base game and Nuka-World.
 **Recipes:** the T-51 piece, Lining C and the mods' vanilla recipes, and the tools the piece wears. The torso also asks for 3 connecting rods.
 
+**Material:** Railroad: +1 Perception, needs all six pieces on.
+
+Why: the T-51 was picked because only it has this paint. Explosive Shielding was the other choice; the planned Dense arm already covers blasts (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_Railroad` `0x0023AB91`. Built 2026-12-26 (`build/materials.py`, `0x02000B67`), not played.
+
 ## Gaps
 1. The effects are unplayed, but the sight lights up; the test card is in [`handoff.md`](handoff.md).
+2. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
+
+## Play checklist
+- [ ] The material works: +1 Perception, needs all six pieces on
+- [ ] The workbench offers nothing to swap, paint included
 
 ## Open
 - **Handy's longer throws (played 2026-12-26; the owner is thinking, they stay for now).** They work, but Demolition Expert 2's aiming arc still shows a normal throw. At 1.4 times the speed the grenade should land about twice as far as shown. Options:

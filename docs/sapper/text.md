@@ -6,10 +6,13 @@ Edit the words after each colon. Keep every text on one line.
 - `abilities` is the plan in plain words. It does not show in the game. Change it and the next session updates the sheet and the code to match.
 - To see a change: close the game, then run `build/text-quick.sh`. Pieces you already crafted may keep their old text; craft a new one.
 - These words are a first draft by the assistant (2026-12-26); the owner has not been over them yet.
+- `material` is added to the end of the torso's description. `material name` is the name on that mod (a first draft by the assistant, 2026-12-26).
 
 ## general
 word: Sapper
 recipe: Uses up the matching T-51 piece and the tools strapped to it, plus the parts for a Lining C and for any mod built in.
+material name: Railroad Finish
+material: Wear all six pieces for +1 Perception.
 
 ## torso
 name: Sapper torso

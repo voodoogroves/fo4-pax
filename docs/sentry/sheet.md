@@ -14,6 +14,10 @@
 
 **Numbers:** Lining F, health +50%. The defense is the armor itself; the taunt gives no resistance.
 
+**Material:** Minuteman: +1 Charisma, needs all six pieces on.
+
+Why: it protects the people. A small bonus on purpose: this is the toughest suit (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Minuteman` `0x0023AB90`. Built 2026-12-26 (`build/materials.py`, `0x02000B65`), not played.
+
 No tether: every piece works without the Bulwark torso.
 
 ## Details
@@ -34,6 +38,7 @@ The new layout is **built 2026-12-24 and read back from the plugin.** What is le
 4. Turn Guardian's test message off for the release build (`TestMessages` in `SentryGuardian.psc`).
 
 Test numbers are from [`../balance-pass.md`](../balance-pass.md), "To test before building on it": 3, how much Braced really blocks; 4, whether Kinetic Dynamo and Medic Pump work from a leg; 5, whether a script can heal allies nearby, settlers included (Guardian no longer needs the part about reacting to a hit).
+5. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
 - [x] The taunt works from the helmet in a real fight (2026-12-24)
@@ -45,6 +50,7 @@ Test numbers are from [`../balance-pass.md`](../balance-pass.md), "To test befor
 - [x] The left arm raises the blocking stat: 15 with it, 0 without (2026-12-24)
 - [x] Kinetic Dynamo gives AP when you are hit; Medic Pump uses a Stimpak when you are badly hurt (2026-12-24)
 - [ ] The helmet cap's rust-orange slivers are gone
+- [ ] The material works: +1 Charisma, needs all six pieces on
 - [ ] "Done means" list in the production spec
 
 ## Open

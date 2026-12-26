@@ -8,7 +8,7 @@ the matching name ("T-51" reads "Cherry Bomb") and a default combination of vani
     the torso keeps the null one, and its launchers run from its worn enchantment (`launcher`, papyrus/PAX/CherryLauncher.psc);
   - Lining C replaces Lining A (+40 DR and +40 ER a piece);
   - every "ma_" keyword except T-51 and Material is removed from the piece, so the workbench offers no Misc, lining or
-    model swap and keeps paint (the paint cannot change the cherry red).
+    model swap and keeps paint (the paint cannot change the cherry red; materials.py then takes it away).
 Recipes sit on the PAX tab and use up the matching T-51 piece, the vanilla recipes of its mod and Lining C, and one car part.
 Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece". Ids are fixed and never reused (the test mod's low digits, kept; the file's high byte moved from 01 to 02 when the Nuka-World master was added).
 """
@@ -171,7 +171,7 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
             body.append(u32("MODL", addon))
         elif addon and tag == "BOD2":
             body.append(sub("BOD2", struct.pack("<I", HELMET_SLOTS)))
-        elif tag == "KWDA":                     # no mod-association keywords but T-51 and Material: nothing to swap but paint
+        elif tag == "KWDA":                     # no mod-association keywords but T-51 and Material: nothing to swap but paint (which materials.py then takes away)
             keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in MOD_KEYWORDS]
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]      # the count has to match the shortened list
         elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
