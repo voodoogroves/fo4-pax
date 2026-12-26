@@ -10,7 +10,11 @@ It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and ne
 
 - **Name: open.** Juggernaut is the working title. Set aside for now (owner, 2026-12-25). Considered: Dreadnought ("just not hitting quite yet"), Ironclad ("the iron part is losing me"; it feels weaker beside Bulwark and Berserker), Testudo, Cataphract, Bastion, Barbican, Redoubt. Once it is picked, change `word` and the names in `text.md`; folders and ids can keep the old name, as other sets do.
 
-**Changed since C9 (round 1, 2026-12-25, after the first play):** left arm mirrored from the right (`twin=1`; the hatch ram plate stays in the scripts), legs 1.0 and calves 0.62 with the inside squeezed (`inner=4.5`), helmet 1.12 (`helm`), headlamp on the forehead. The table below is C9 itself; the settings in use are `C9` in `models/writejuggernaut.py`.
+**Changed since C9 (round 1, 2026-12-25, after the first play):** left arm mirrored from the right (`twin=1`; the hatch ram plate stays in the scripts), legs 1.0 and calves 0.62 with the inside squeezed (`inner=4.5`), helmet 1.12 (`helm`), headlamp on the forehead.
+
+**Round 2 (2026-12-25, after the second play):** calf saddles 6 forward and 1.5 up (`ry=-11 rz=44.5`: the gap behind the shin was about 20, now about 13), their inner wire handle gone and the inner box flush with its plate (`trim=1.6`), shoulder racks 2 further out (`rx=27`) and the neck bar shorter (`barw=.75`). **Lamp:** our red copy (own light, light node and model, the way Pharos does it) was never seen lit, cause unproven; the owner chose Cherry Bomb's way instead: the game's own T-51 lamp mod, untouched, with only the helmet's lamp point moved. It is warm white (power 5; the game's red one has 2). **Color ideas:** `models/juggernaut_scratch/colors.py` draws them.
+
+The table below is C9 itself; the settings in use are `C9` in `models/writejuggernaut.py`.
 
 ## The look so far: mockup C9 (C8 with Liberty Prime's hatch as the ram plate)
 
@@ -100,7 +104,7 @@ Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on 
 - **Shoulder launchers:** may hit the cowl when the arms go up.
 - **Ankles:** the shared power armor frame stands out past the leg shell. The mockup tucks the T-51 shin in and swells the shell's lower front over the frame; the real model needs a clean version.
 - **Belly texture:** its flattened sides may stretch or bunch.
-- **Not done:** the lamp, first-person arms.
+- **Not done:** first-person arms.
 - **Paint: on hold.** The owner is not sold on green.
 - **Frame:** the T-51 already carries Cherry Bomb, Sapper and Pharos.
 

@@ -47,7 +47,20 @@ if o["fix"]:
         V=[(sx*14.5,cy,cz)]+[(sx*14.5,cy+7*math.cos(a*math.pi/8),cz+7*math.sin(a*math.pi/8)) for a in range(16)]
         kit.append((BAR,({"verts":V,"like":next(p for p in kit if p[0]==BAR)},[(0,i,i%16+1) for i in range(1,17)])))
     for s in (-1,1):
-        r=o["rear"]; m=L["moved"](L["S"]+"sentryrearlegarmor.nif",r,0,0,0,(s*16.5,o["ry"],o["rz"]),colour=REAR,mirror=s>0); kit+=[clampin(p) for p in m]
+        r=o["rear"]; m=L["moved"](L["S"]+"sentryrearlegarmor.nif",r,0,0,0,(s*16.5,o["ry"],o["rz"]),colour=REAR,mirror=s>0)
+        if o["trim"]:                                      # the wire handle on the inside goes (the two touched, owner 2026-12-25); the box it sat on sinks into the plate
+            out=[]
+            for c,(sh,tr) in m:
+                keep=[]
+                for q in L["loose_parts"](dict(sh,tris=tr)):
+                    x=[s*sh["verts"][i][0] for t in q for i in t]
+                    if len(q)==28 and max(x)<8: continue
+                    if len(q)==118:
+                        ids={i for t in q for i in t}; sh=dict(sh,verts=[(v[0]+s*o["trim"],v[1],v[2]) if i in ids else v for i,v in enumerate(sh["verts"])])
+                    keep+=q
+                out.append((c,(sh,keep)))
+            m=out
+        kit+=[clampin(p) for p in m]
     for s,w in ((-1,"left"),(1,"right")):
         nif=L["Nif"](L["S"]+"arm%ssentryarmor.nif"%w); sh,=nif.shapes(); ps=L["loose_parts"](sh); c=L["bounds"]([(1,(sh,ps[0]+ps[2]))]); c=[sum(q)/2 for q in c]; at=(s*o["ux"],o["uy"],o["uz"]); k=o["ua"]
         kit.append((UPPER,(dict(sh,verts=[tuple(at[a]+k*(v[a]-c[a]) for a in range(3)) for v in sh["verts"]]),ps[0]+ps[2])))
