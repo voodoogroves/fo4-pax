@@ -92,6 +92,18 @@ python3 -I "$REPO/models/writesuper.py" "$MESHES" "$MOD/Meshes/PAX/Armor/SuperT4
 python3 -I "$REPO/models/makecherry.py" "$MESHES" "$MOD"
 python3 -I "$REPO/models/makestraps.py" "$MESHES" "$MOD"
 python3 -I "$REPO/models/makechrome.py" "$MESHES" "$MOD"
+# The mockups these two suits are built from read their parts from the git-ignored work folder, so a fresh copy of the repo needs them unpacked.
+work_from() {  # folder under work, file names in the game's meshes: unpacked once
+	local dir="$REPO/work/$1" f need=()
+	shift
+	for f in "$@"; do [ -f "$dir/$f" ] || need+=("$f"); done
+	[ ${#need[@]} -eq 0 ] && return
+	mkdir -p "$dir"
+	(cd "$dir" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- "${need[@]}" > /dev/null)
+	for f in "${need[@]}"; do [ -f "$dir/$f" ] || { echo "FAIL: $f is not in the game's meshes" >&2; exit 1; }; done
+}
+work_from cars meshes/vehicles/automotive/sportscar01.nif meshes/actors/robot/parts/torsosentrybot.nif meshes/actors/robot/parts/sentry{left,right}shoulderclustergrenadelauncher.nif
+work_from sapper meshes/actors/robot/characterassets/mrhandy.nif meshes/actors/robot/parts/sawhand.nif
 CB="$MOD/Meshes/PAX/Armor"
 python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombTorso.nif"
 python3 -I "$REPO/models/writecherrybomb.py" "$MESHES" "$CB/CherryBombLeftArm.nif" --piece larm
