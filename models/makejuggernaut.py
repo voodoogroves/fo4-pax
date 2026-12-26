@@ -6,7 +6,7 @@
 PAINTROOT holds the vanilla materials/ and textures/ (build/juggernaut-quick.sh unpacks them into work/juggernaut/paint). Writes OUTDIR/Materials/PAX/Juggernaut*.bgsm
 and OUTDIR/Textures/PAX/Juggernaut*.dds. The colors and the recolor itself are the picked picture's (juggernaut_scratch/colors.py, "ivory").
 The gold: the T-51's bolts and shoulder hinges have their own columns in its palette (BOLTS); the strips writejuggernaut.py cuts out (shoulder lip, upper arm strap,
-launcher collars) wear a second, all gold copy of their material (GILDED).
+launcher collars, knee and calf edges) wear a second, all gold copy of their material (GILDED).
 The T-51 gets new palettes (as makepharos.py; rubber stays as it is). The other textures are recolored inside their compressed blocks: only each block's two colors
 change, so size, detail and mip levels stay the game's. Other scripts load this with runpy for `swap`. The output is derived from game files: keep it out of every repo.
 """
@@ -28,7 +28,8 @@ TINTED = {SENTRY + "sentryhead": "cowl", SENTRY + "sentrytorsoarmor": "belly", S
           SENTRY + "sentryshoulderlauncher": "tubes", SENTRY + "sentrytorso": "neck", "setdressing/tank/tank1": "tank",
           ROBO + "robosentryhelmet": "face", ROBO + "roboarmorassaultronhelm": "helmet", ROBO + "roboneckcuff": "helmet"}
 BOLTS = range(61, 96)                                      # palette columns: only bolts and the shoulder hinges use them
-GILDED = ("t51armg01", SENTRY + "sentryarms", SENTRY + "sentryshoulderlauncher")
+GILDED = ("t51armg01", "t51leg01", SENTRY + "sentryarms", SENTRY + "sentryshoulderlauncher", SENTRY + "sentrylegarmor")
+GRIMY = 0.8                                               # the leg armor's edges are dark with grime: how light their gold stays
 ours = lambda material: "Juggernaut_%s" % os.path.basename(material)
 
 
@@ -71,12 +72,12 @@ def median(dds):
     return max(30, tops[len(tops) // 2])
 
 
-def tint(dds, to):
+def tint(dds, to, least=0.0):
     step, first, _ = blocks(dds)
     out, middle, seen = bytearray(dds), median(dds), {}
     for at in range(first, len(dds), step):
         c0, c1, picks = struct.unpack_from("<2HI", dds, at)
-        n0, n1 = (seen[c] if c in seen else seen.setdefault(c, pack(tone(rgb(c), to, middle, GAIN))) for c in (c0, c1))
+        n0, n1 = (seen[c] if c in seen else seen.setdefault(c, pack(tone(rgb(c), to, middle, GAIN, least=least))) for c in (c0, c1))
         if step == 8 and c0 > c1:                          # BC1 with four shades: the first color has to stay the larger one
             if n0 < n1:
                 n0, n1, picks = n1, n0, picks ^ 0x55555555
@@ -124,17 +125,19 @@ def main():
         bgsm = rd("materials/actors/powerarmor/%s.bgsm" % source)
         old = next(p for p in PALETTES if p.encode() in bgsm)
         put("Materials/PAX/%s.bgsm" % ours(source), renamed(bgsm, old, "PAX/Juggernaut%s.dds" % PALETTES[old]))
-    old = next(p for p in PALETTES if "PAT51" in p)        # the shoulders' own
-    put("Textures/PAX/JuggernautGold_palette.dds", palette(rd("textures/" + old), column, gold=True))
-    put("Materials/PAX/%s_gold.bgsm" % ours("t51armg01"), renamed(rd("materials/actors/powerarmor/t51armg01.bgsm"), old, "PAX/JuggernautGold_palette.dds"))
+    put("Textures/PAX/JuggernautGold_palette.dds", palette(rd("textures/" + next(p for p in PALETTES if "PAT51" in p)), column, gold=True))
+    for source in set(GILDED) & set(MATERIALS):
+        bgsm = rd("materials/actors/powerarmor/%s.bgsm" % source)
+        old = next(p for p in PALETTES if p.encode() in bgsm)
+        put("Materials/PAX/%s_gold.bgsm" % ours(source), renamed(bgsm, old, "PAX/JuggernautGold_palette.dds"))
     made = {}                                              # two materials can share a texture and a color
-    for material, group, end in [(m, g, "") for m, g in TINTED.items()] + [(m, "gold", "_gold") for m in GILDED[1:]]:
+    for material, group, end in [(m, g, "") for m, g in TINTED.items()] + [(m, "gold", "_gold") for m in GILDED if m in TINTED]:
         bgsm = rd("materials/%s.bgsm" % material)
         old = strings_of(bgsm)[0]
         look = (old.lower(), PAINT[group])
         if look not in made:
             made[look] = "PAX/%s%s_d.dds" % (ours(material), end)
-            put("Textures/" + made[look], tint(rd("textures/" + old.replace("\\", "/")), PAINT[group]))
+            put("Textures/" + made[look], tint(rd("textures/" + old.replace("\\", "/")), PAINT[group], GRIMY if end and "legarmor" in material else 0.0))
         put("Materials/PAX/%s%s.bgsm" % (ours(material), end), renamed(bgsm, old, made[look]))
     print("wrote the Juggernaut's %d palettes, %d materials and %d textures under %s; plate column %d" % (len(PALETTES) + 1, len(MATERIALS) + len(TINTED) + len(GILDED), len(made), out, column))
 

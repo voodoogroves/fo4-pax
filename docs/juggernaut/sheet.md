@@ -2,7 +2,7 @@
 
 **Job:** the most armored suit: it only hurts what comes at it or shoots at it.
 **Frame:** T-51. **State:** prototype; six pieces built with ordinary mods only; the first look played, no effect played yet. The name is a working title.
-**Look:** T-51 in sentry bot armor and pre-war tank parts, aged ivory T-51, dark gray sentry and tank parts, old gold only on trim: shoulder lips and hinges, upper arm straps, launcher collars, bolts (owner, 2026-12-25: whole gold pieces were too much), both arms alike, the plain T-51 lamp on the chest, still when the head turns (owner, 2026-12-25). Placements: [`notes.md`](notes.md), mockup C9.
+**Look:** T-51 in sentry bot armor and pre-war tank parts, aged ivory T-51, dark gray sentry and tank parts, old gold only on trim: shoulder lips and hinges, upper arm straps, launcher collars, knee openings, kneecaps, calf arches, bolts (owner, 2026-12-25: whole gold pieces were too much), both arms alike, the plain T-51 lamp on the chest, still when the head turns (owner, 2026-12-25). Placements: [`notes.md`](notes.md), mockup C9.
 
 **Numbers:** Lining F (100 DR / 100 ER a piece) and twice the armor health of a T-51F piece (torso 1240, others 310). The rest are starting guesses.
 

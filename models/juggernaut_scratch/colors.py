@@ -22,13 +22,16 @@ SCHEMES = {"ivory": dict(t51=IVORY, cowl=DARK, belly=DARK, legs=DARK, arms=DARK,
            "brass": dict(t51=METAL, cowl=METAL, belly=METAL, legs=METAL, arms=METAL, tubes=BRASS, neck=BRASS, tank=TANK, helmet=BRASS)}
 
 
-def tone(c, to, middle, gain=1.15, most=1.45):
-    """One color of a texture in paint `to`: its light and dark kept (`middle` is the texture's usual brightness), rust and deep shade mostly left alone."""
+def tone(c, to, middle, gain=1.15, most=1.45, least=0.0):
+    """One color of a texture in paint `to`: its light and dark kept (`middle` is the texture's usual brightness), rust and deep shade mostly left alone,
+    unless `least` says how light the paint stays even there."""
     r, g, b = c
     top = max(c)
-    shade = min(most, (top / middle) ** 1.5)
+    shade = max(least, min(most, (top / middle) ** 1.5))
     rust = min(1.0, max(0.0, ((r - b) / (top + 1) - 0.42) * 5)) * (r > g > b)
     keep = max(0.2, 0.85 * rust, 0.5 * max(0.0, 1 - top / (0.45 * middle)))
+    if least:
+        keep = min(keep, 0.25)
     return bytes(min(255, int(gain * (keep * o + (1 - keep) * t * shade))) for o, t in zip(c, to))
 
 
