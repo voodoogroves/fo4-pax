@@ -17,7 +17,7 @@ material: Wear all six pieces for +1 Perception.
 ## torso
 name: Sapper torso
 description: A blast collar in front, a Mr. Handy arm and two fire extinguishers behind. Tools like wrenches, sledgehammers and the Railway Rifle hit harder.
-abilities: Handy: 25% more damage with tools (Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle, and the Creation Club Nailgun and Saw Blade Launcher).
+abilities: Handy: 25% more damage with tools (Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle, and the Creation Club Nail Gun and Saw Blade Launcher).
 
 ## left arm
 name: Sapper left arm

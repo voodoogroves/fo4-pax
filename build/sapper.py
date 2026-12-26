@@ -33,7 +33,7 @@ DENSE, DENSE_COST, STAGGER_COST = 0x245B14, 0x245B10, 0x245AE7      # as in buil
 # Handy. The number is a starting point (docs/sapper/notes.md).
 TOOL_DAMAGE = 1.25
 ATTACK_DAMAGE = 35                                         # perk entry point
-GET_IS_ID, IS_IN_LIST = 72, 372                            # condition functions. Nuka-World's Scav magazine perk names its weapons with the first; the second is unproven
+GET_IS_ID, IS_IN_LIST = 72, 372                            # condition functions. Nuka-World's Scav magazine perk names its weapons with the first; the second works too (played 2026-12-26)
 TOOLS = {0x0D83BF: "PipeWrench", 0x185D25: "TireIron", 0x0FC9C3: "LeadPipe", 0x0E7AB9: "Sledgehammer", 0x144A6C: "AnchorHammer", 0x0FE268: "RailwayRifle",
          0x01046A29: "DLC04_Sledgehammer_Pack"}               # the Pack's, a record of its own in Nuka-World, our second master
 # The sight: vanilla's own list of armed mines, trap bombs and a gas tank, for hacked turrets; and everything breakable that goes off with one of these

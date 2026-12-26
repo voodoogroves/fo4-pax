@@ -12,7 +12,7 @@ Updated: 2026-12-26. Rounds 1 to 3 are in `main` (PRs #120 to #123); worktree `w
 ## Next: one play
 1. **Fit:** pouches, straps and the extinguishers up close; hands against the thigh tools; crouching; the neck guard when turning the head; the sight in front of the eye.
 2. **Sight:** tanks, cars and mines each, and the frame rate on a street.
-3. **Handy, tools:** Pipe Wrench and Sledgehammer played 2026-12-26, both go up. Left: the Pack's sledgehammer (added after that play) and the Nailgun (the untried list method).
+3. **Handy, tools:** played 2026-12-26 and working: Pipe Wrench, Sledgehammer, Saw Blade Launcher (97 to 121), Nail Gun (11 to 13). Left: the Pack's sledgehammer, added after that play.
 4. Railroad material: +1 Perception with all six pieces on.
 5. Dense, Optimized Bracers, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.
 

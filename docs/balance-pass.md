@@ -100,7 +100,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
 | 9a | Longer throws: worked, but the aiming arc did not follow; dropped 2026-12-26 | Sapper |
 | 9b | Can a script find and highlight mines and explosive tanks nearby without costing frame rate? | Sapper |
-| 9c | Does `IsInList` match a list of chosen weapons? If not, name each one in its own condition ([`sapper/notes.md`](sapper/notes.md), last section) | Sapper |
+| 9c | **`IsInList` matches a list of chosen weapons: yes, played 2026-12-26**, also when a script fills the list | Sapper |
 | 10 | Does the flash stagger without turning settlers hostile? | Pharos |
 | 10a | Do Recon Sensors mark enemies from an arm? | Pharos |
 | 11 | Bulwark's helmet with Pharos's or Dark Whisperer's torso: one block does both | All: it can now happen |
