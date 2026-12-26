@@ -14,7 +14,7 @@ recipe: Uses up the matching T-51 piece, plus steel and the parts for a Lining F
 ## torso
 name: Juggernaut torso
 description: A sentry bot's hood and belly over a T-51, with launchers and tank drums on the back. Hurt it badly enough and it blows smoke.
-abilities: Countermeasures: in a fight, under 35% health, a ring of smoke goes up, enemies within about 5 meters stagger, you take 25% less damage for 10 seconds, and a Stimpak is used if you carry one. At most every 20 seconds. Double armor health.
+abilities: Countermeasures: in a fight, under 35% health, a ring of smoke goes up, enemies within about 5 meters stagger, you take half damage for 10 seconds, and a Stimpak is used if you carry one. At most every 20 seconds; Stimpaks every 10 while you stay that low. Double armor health.
 
 ## left arm
 name: Juggernaut left arm
@@ -39,4 +39,4 @@ abilities: Stagger reduction, adds to the training's. Double armor health.
 ## helmet
 name: Juggernaut helmet
 description: A sentry bot's helmet, deep inside its own hood. Shoot at it and the shoulder launchers shoot back.
-abilities: Return fire: get shot from a distance, and the shoulder launchers send four missiles at the farthest shooter in front of you, a stagger each and very little damage. About 20 seconds between volleys. Double armor health.
+abilities: Return fire: get shot from a distance, and the shoulder launchers send three pairs of missiles at the feet of the farthest shooter in front of you, a stagger each and very little damage. About 20 seconds between volleys. Double armor health.

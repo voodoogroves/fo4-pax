@@ -7,8 +7,8 @@ Built so far, the ordinary mods only: the right arm's Reactive Plates (our copy 
 of its Lining F, as Berserker's once had) and the right leg's stagger reduction (the worn enchantment build/berserker.py makes: a right leg too, so never worn twice).
 The left arm's ram plate: a melee hit caught on a block (not a gun bash) lets off a sonic burst that staggers the enemies in front
 (papyrus/PAX/RamPlate.psc, on its worn enchantment; `ram`).
-The torso's countermeasures: under 35% health smoke, a stagger all round, 25% less damage for a while and a Stimpak (papyrus/PAX/Countermeasures.psc; `counter`).
-The helmet's return fire: four small missiles at the farthest shooter in front, a stagger and very little damage each (papyrus/PAX/ReturnFire.psc; `return_fire`).
+The torso's countermeasures: under 35% health smoke, a stagger all round, half damage for a while and a Stimpak (papyrus/PAX/Countermeasures.psc; `counter`).
+The helmet's return fire: three pairs of small missiles at the feet of the farthest shooter in front, a stagger and very little damage each (papyrus/PAX/ReturnFire.psc; `return_fire`).
 Ids: Juggernaut's block, 0x02000B00 to 0x02000B5F; never reused.
 """
 import struct
@@ -25,10 +25,11 @@ NAMING, DENSE_LINING, REACTIVE_ARM = 0x02000B00, 0x02000B13, 0x02000B14
 RAM_EFFECT, RAM_ENCH, RAM_STAGGER, RAM_BURST = 0x02000B18, 0x02000B19, 0x02000B1A, 0x02000B1B
 COUNTER_EFFECT, COUNTER_ENCH, COUNTER_PERK, COUNTER_SMOKE = 0x02000B1C, 0x02000B1D, 0x02000B1E, 0x02000B1F
 PLUME = 0x36182                                            # FXSmokeStackSteamSmall
-EMERGENCY, DAMAGE_TAKEN = 0x8427A, 0.75                    # PA_EmergencyProtocols, the perk that halves damage; what ours leaves of it. 0.4 was too much on top of this much armor (owner, 2026-12-26)
+EMERGENCY, DAMAGE_TAKEN = 0x8427A, 0.5                     # PA_EmergencyProtocols, the perk that halves damage; what ours leaves of it. 0.4 was too much, 0.75 too little against gunners (owner, 2026-12-26)
 RETURN_EFFECT, RETURN_ENCH, RETURN_GUN, RETURN_SHOT = 0x02000B20, 0x02000B21, 0x02000B22, 0x02000B23
 RETURN_BLAST, RETURN_HURT, RETURN_HIT, RETURN_SPELL = 0x02000B24, 0x02000B25, 0x02000B26, 0x02000B27
 HAND_MISSILE, SMALL_BLAST = 0x216361, 0x216359             # SentryHandProjectileMissle, a small rocket that flies straight, and its ExplosionMissileShellSmallSentry
+RETURN_SPEED, RETURN_REACH = 3500.0, 300.0                 # MissileSpeed in ReturnFire.psc has to match; vanilla 2500 and 200, which missed (played 2026-12-26)
 RETURN_DAMAGE = 5.0                                        # a missile (proposed): "very little"
 SONIC, SONIC_SOUND = 0xEA8F9, 0x101672                     # MirelurkKingSonicExplosion and its sound
 PERK_STAGGER, STAGGER_EFFECT, STAGGER_POWER = 0x1D33D6, 0x1A03FB, 4.0      # as Pharos's flash
@@ -121,7 +122,7 @@ def return_fire():
         elif tag == "DNAM":                                # gravity 4, speed 8, range 12, blast 32
             if struct.unpack_from("<3f", data, 4) != (0.0, 2500.0, 15000.0) or struct.unpack_from("<I", data, 32)[0] != SMALL_BLAST:
                 raise SystemExit("FAIL: the small missile is not laid out as expected")
-            data = data[:32] + struct.pack("<I", RETURN_BLAST) + data[36:]
+            data = data[:8] + struct.pack("<f", RETURN_SPEED) + data[12:32] + struct.pack("<I", RETURN_BLAST) + data[36:]
         shot.append(sub(tag, data))
     gun = []
     for tag, data in fields_of(cherrybomb.shooter(RETURN_GUN, RETURN_SHOT, "PAXJuggernautReturn")):
@@ -137,7 +138,7 @@ def return_fire():
         elif tag == "DATA":                                # force 24, damage 28, inner 32, outer 36, stagger 60
             if [round(x, 1) for x in struct.unpack_from("<4f", data, 24)] != [200.0, 30.0, 33.0, 200.0]:
                 raise SystemExit("FAIL: the small blast is not laid out as expected")
-            data = data[:24] + bytes(8) + data[32:60] + bytes(4) + data[64:]
+            data = data[:24] + bytes(8) + data[32:36] + struct.pack("<f", RETURN_REACH) + data[40:60] + bytes(4) + data[64:]
         blast.append(sub(tag, data))
     if not any(b[:4] == b"EITM" for b in blast):
         raise SystemExit("FAIL: the small blast has no place for the enchantment")

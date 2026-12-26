@@ -1,6 +1,7 @@
 Scriptname PAX:Countermeasures extends ActiveMagicEffect
-{Juggernaut's torso: in a fight, when the wearer's health falls under Low, a ring of smoke goes up around them, every enemy near staggers once, they take 25% less damage
-for Lasts seconds (our own perk, build/juggernaut.py) and a Stimpak is used if they carry one. The sentry bot's overheat steam plays on the suit for as long as the
+{Juggernaut's torso: in a fight, when the wearer's health falls under Low, a ring of smoke goes up around them, every enemy near staggers once, they take half damage
+for Lasts seconds (our own perk, build/juggernaut.py) and a Stimpak is used if they carry one. While they stay that low the Stimpaks keep coming, one every HealRest
+seconds, sooner than the rest: gunners downed the wearer in between (owner, 2026-12-26). The sentry bot's overheat steam plays on the suit for as long as the
 protection lasts. At most once every Rest seconds. A stagger and not a throw, for the same reason as in PAX:RamPlate.
 Health is looked at a few times a second, not at each hit, so fire and poison count too. Runs while the torso is worn: an effect of its worn enchantment.}
 
@@ -9,6 +10,7 @@ float Property Low = 0.35 AutoReadOnly         ; between Medic Pump (0.5) and Em
 float Property Lasts = 10.0 AutoReadOnly       ; seconds of protection, steam and smoke
 float Property Rest = 20.0 AutoReadOnly        ; seconds from one to the next, counted from the start. 60 was "huge": Medic Pump waits 5, Emergency Protocols not at all
                                                ; (owner, 2026-12-26). Not none: it would stagger everyone near over and over
+float Property HealRest = 10.0 AutoReadOnly    ; seconds from one Stimpak to the next; Medic Pump's is 5
 float Property Reach = 350.0 AutoReadOnly      ; the stagger: about 5 meters all round
 float Property Look = 0.25 AutoReadOnly        ; seconds between looks at the health
 float Property Follow = 1.5 AutoReadOnly       ; seconds between looks whether the smoke is still around the wearer
@@ -16,6 +18,7 @@ int Property LookTimer = 1 AutoReadOnly
 int Property EndTimer = 2 AutoReadOnly
 int Property RestTimer = 3 AutoReadOnly
 int Property FollowTimer = 4 AutoReadOnly
+int Property HealTimer = 5 AutoReadOnly
 
 Actor wearer
 Perk shield
@@ -30,6 +33,7 @@ float ringY
 bool active
 bool protected
 bool resting
+bool healed
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()
@@ -55,6 +59,7 @@ Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	active = false
 	CancelTimer(LookTimer)
 	CancelTimer(RestTimer)
+	CancelTimer(HealTimer)
 	Drop()
 EndEvent
 
@@ -63,14 +68,25 @@ Event OnTimer(int aiTimerID)
 		If !active
 			Return
 		EndIf
-		If !resting && wearer.GetValuePercentage(health) < Low && !wearer.IsDead() && wearer.IsInCombat() && wearer.IsInPowerArmor()
-			Launch()
+		If (!resting || !healed) && wearer.GetValuePercentage(health) < Low && !wearer.IsDead() && wearer.IsInCombat() && wearer.IsInPowerArmor()
+			bool launching = !resting
+			If launching
+				resting = true
+				protected = true
+				wearer.AddPerk(shield)         ; first: everything after this takes a few frames
+			EndIf
+			Heal()
+			If launching
+				Launch()
+			EndIf
 		EndIf
 		If active
 			StartTimer(Look, LookTimer)
 		EndIf
 	ElseIf aiTimerID == EndTimer
 		Drop()
+	ElseIf aiTimerID == HealTimer
+		healed = false
 	ElseIf aiTimerID == RestTimer
 		resting = false
 	ElseIf aiTimerID == FollowTimer && protected
@@ -85,15 +101,17 @@ Event OnTimer(int aiTimerID)
 	EndIf
 EndEvent
 
-Function Launch()
-	resting = true
-	protected = true
-	wearer.AddPerk(shield)                     ; first: everything after this takes a few frames
-	StartTimer(Lasts, EndTimer)
-	StartTimer(Rest, RestTimer)
-	If wearer.GetItemCount(stimpak) > 0
+Function Heal()
+	If !healed && wearer.GetItemCount(stimpak) > 0
+		healed = true
+		StartTimer(HealRest, HealTimer)
 		wearer.EquipItem(stimpak, false, true)
 	EndIf
+EndFunction
+
+Function Launch()
+	StartTimer(Lasts, EndTimer)
+	StartTimer(Rest, RestTimer)
 	Hear(0x001C5016)                           ; NPCRobotSentryBotOverheatExit: the burst of steam, the cue that it went off
 	If steam
 		steam.Play(wearer)
