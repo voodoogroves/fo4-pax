@@ -394,7 +394,7 @@ REPAIRED = (
     "PAXBerserkerArmRight", "PAXBerserkerLegLeft", "PAXBerserkerLegRight", "PAXBerserkerHelm", "PAXWhispTorso", "PAXWhispLArm", "PAXWhispRArm",
     "PAXWhispHelmet", "PAXWhispLLeg", "PAXWhispRLeg", "PAXPharosTorso", "PAXPharosArmLeft", "PAXPharosArmRight", "PAXPharosLegLeft", "PAXPharosLegRight",
     "PAXPharosHelmet", "PAXJuggernautTorso", "PAXJuggernautArmLeft", "PAXJuggernautArmRight", "PAXJuggernautLegLeft", "PAXJuggernautLegRight",
-    "PAXJuggernautHelmet",
+    "PAXJuggernautHelmet", "PAXSapperArmLeft", "PAXSapperArmRight", "PAXSapperLegLeft", "PAXSapperLegRight", "PAXSapperHelmet",
 )
 
 

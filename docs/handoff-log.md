@@ -2,6 +2,9 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-26: Sapper, the first whole build
+The older sheet (tethered ideas from 2026-12-13) was replaced by the balance pass's layout. Five new pieces, the neck guard, Handy and the hazard sight built and installed in one go; not played.
+
 ## 2026-12-25: Pharos, played and done enough as a prototype
 
 What its handoff said through the rounds of fixes. The hair in the helmet was played after this was written: "hair looks good" (owner).
