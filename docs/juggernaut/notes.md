@@ -10,6 +10,14 @@ It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and ne
 
 - **Name: open.** Juggernaut is the working title. Set aside for now (owner, 2026-12-25). Considered: Dreadnought ("just not hitting quite yet"), Ironclad ("the iron part is losing me"; it feels weaker beside Bulwark and Berserker), Testudo, Cataphract, Bastion, Barbican, Redoubt. Once it is picked, change `word` and the names in `text.md`; folders and ids can keep the old name, as other sets do.
 
+**Changed since C9 (round 1, 2026-12-25, after the first play):** left arm mirrored from the right (`twin=1`; the hatch ram plate stays in the scripts), legs 1.0 and calves 0.62 with the inside squeezed (`inner=4.5`), helmet 1.12 (`helm`), headlamp on the forehead.
+
+**Round 2 (2026-12-25, after the second play):** calf saddles 6 forward and 1.5 up (`ry=-11 rz=44.5`: the gap behind the shin was about 20, now about 13), their inner wire handle gone and the inner box flush with its plate (`trim=1.6`), shoulder racks 2 further out (`rx=27`) and the neck bar shorter (`barw=.75`). **Lamp:** our red copy (own light, light node and model, the way Pharos does it) was never seen lit, cause unproven; the owner chose Cherry Bomb's way instead: the game's own T-51 lamp mod, untouched, with only the helmet's lamp point moved. It is warm white (power 5; the game's red one has 2). **Color ideas:** `models/juggernaut_scratch/colors.py` draws them.
+
+**Round 3 (2026-12-25, after the third play):** the forehead lamp looked weird, so it hangs on the `Chest` bone at (0, 21.7, 121.5), the cowl's flat front; the helmet is back to 1.0 because at 1.12 it cut through the cowl when the head turned; gold only as trim (`GOLD_BANDS` and `PATCHES` in `writejuggernaut.py`), launchers gray, faceplate ivory. Legs (owner: "do a few things on the legs"): the lip around the knee opening, the arch at the back of the calf, and the T-51's own lines as on the shoulders: hip plate lip, kneecap arc, back of the shin, toes and sides of the foot. A gold dot on the kneecap was tried and dropped (owner: "not feeling the circle dot"). Left plain: the back's medallion (the launchers hide it). The shoulder's faces are in the game's model twice, one facing out and one in: move both.
+
+The table below is C9 itself; the settings in use are `C9` in `models/writejuggernaut.py`.
+
 ## The look so far: mockup C9 (C8 with Liberty Prime's hatch as the ram plate)
 
 Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the part's box.
@@ -98,8 +106,8 @@ Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on 
 - **Shoulder launchers:** may hit the cowl when the arms go up.
 - **Ankles:** the shared power armor frame stands out past the leg shell. The mockup tucks the T-51 shin in and swells the shell's lower front over the frame; the real model needs a clean version.
 - **Belly texture:** its flattened sides may stretch or bunch.
-- **Not done:** the lamp, first-person arms.
-- **Paint: on hold.** The owner is not sold on green.
+- **Not done:** first-person arms.
+- **Paint:** ivory with old gold picked 2026-12-25 out of four; round 1 is `models/makejuggernaut.py`: new T-51 palettes, the other textures recolored inside their compressed blocks, colors in `colors.py` ("ivory").
 - **Frame:** the T-51 already carries Cherry Bomb, Sapper and Pharos.
 
 ## Files

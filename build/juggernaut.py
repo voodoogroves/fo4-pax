@@ -23,6 +23,7 @@ REACTIVE, ARM_LIKE = 0x1D031E, 0x17A5A6                    # PA_T51_Torso_Misc_R
 DENSE, DENSE_COST = 0x245B14, 0x245B10                     # the regular armor mod for a torso; its light metal version, the one with a recipe
 STAGGER_COST = 0x245AE7                                    # the same for Pneumatic
 LEG_LINING = 0x17D6FB
+LAMP_MOD = 0x16B6E6                                        # the game's own T-51 headlamp, untouched, as on Cherry Bomb. Ids 0x02000B15 to 0x02000B17 (our red copy, never seen lit) are retired
 STEEL = sentry.STEEL
 EXTRAS = {part: ((STEEL, 20 if part == "torso" else 10),) for part in settext.PARTS}      # the plating (proposed)
 
@@ -59,7 +60,7 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
     words = TEXT[part]
     mod = record("OMOD", model_mod, b"".join([text("EDID", edid + "Model"), text("FULL", words["name"]), text("DESC", ""),
                                               text("MODL", "PAX\\Armor\\%s.nif" % model), sub("DATA", dict(vanilla("OMOD", vanilla_model))["DATA"])]))
-    included = [model_mod, worn_lining or lining, misc or sentry.MISC_NULL, sentry.MATERIAL_NULL]
+    included = [model_mod, worn_lining or lining, misc or sentry.MISC_NULL, sentry.MATERIAL_NULL] + ([LAMP_MOD] if part == "helmet" else [])
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False

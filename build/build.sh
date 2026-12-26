@@ -184,7 +184,7 @@ python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 
 # Pharos on the T-51: the diver helmet, beacon, launchers, scopes, gauges, rope and anchor, in bronze and verdigris.
 "$REPO/build/pharos-quick.sh" --models-only
-# Juggernaut on the T-51: sentry bot armor and tank parts, unpainted.
+# Juggernaut on the T-51: sentry bot armor and tank parts, in ivory, dark gray and old gold.
 "$REPO/build/juggernaut-quick.sh" --models-only
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"

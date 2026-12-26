@@ -1,8 +1,8 @@
 # Juggernaut: build sheet
 
 **Job:** the most armored suit: it only hurts what comes at it or shoots at it.
-**Frame:** T-51. **State:** prototype; six pieces built with ordinary mods only, nothing played. The name is a working title.
-**Look:** T-51 in sentry bot armor and pre-war tank parts, unpainted for now. Placements: [`notes.md`](notes.md), mockup C9.
+**Frame:** T-51. **State:** prototype; six pieces built with ordinary mods only; the first look played, no effect played yet. The name is a working title.
+**Look:** T-51 in sentry bot armor and pre-war tank parts, aged ivory T-51, dark gray sentry and tank parts, old gold only on trim: shoulder lips and hinges, upper arm straps, launcher collars, knee openings, the T-51's own trim lines on hips, knees, shins and feet, calf arches, bolts (owner, 2026-12-25: whole gold pieces were too much), both arms alike, the plain T-51 lamp on the chest, still when the head turns (owner, 2026-12-25). Placements: [`notes.md`](notes.md), mockup C9.
 
 **Numbers:** Lining F (100 DR / 100 ER a piece) and twice the armor health of a T-51F piece (torso 1240, others 310). The rest are starting guesses.
 
@@ -19,8 +19,8 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 
 ## Gaps
 1. The three special effects.
-2. Paint, on hold: the owner is not sold on green.
-3. First-person arms are the plain T-51's.
+2. Paint: ivory, dark gray and gold trim built; "looks really good" (owner, 2026-12-26).
+3. First-person arms are the plain T-51's, in the suit's paint.
 4. The words are a first draft, and the recipes' extra steel is a placeholder.
 
 ## Play checklist
@@ -30,4 +30,5 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 - [ ] Does the helmet turn freely inside the cowl?
 - [ ] Health in the Pip-Boy: torso 1240, others 310
 - [ ] Reactive Plates, Dense and the stagger reduction work
+- [ ] The lamp: seen on the chest, bright enough, does not turn with the head
 - [ ] Frame rate

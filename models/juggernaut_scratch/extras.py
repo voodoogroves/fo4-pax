@@ -2,7 +2,13 @@
 REAR,UPPER,TANK=10,11,12
 def side(p): return -1 if sum(L["bounds"]([p])[0])<0 else 1
 def clampin(p,lim=.8):
-    s=side(p); c,(sh,tr)=p; return (c,(dict(sh,verts=[(s*max(lim,s*v[0]),v[1],v[2]) for v in sh["verts"]]),tr))
+    s=side(p); c,(sh,tr)=p
+    if not o["inner"]: return (c,(dict(sh,verts=[(s*max(lim,s*v[0]),v[1],v[2]) for v in sh["verts"]]),tr))
+    # squeezed, not cut flat: the inner half is eased toward the leg's middle so the calf keeps `inner` from the centre line; at the knee the T-51 is closer in itself
+    mid=10.0; lo=min(s*sh["verts"][i][0] for t in tr for i in t); keep=lambda z: o["inner"]+(0.8-o["inner"])*min(1,max(0,(z-38)/14))
+    if lo>=o["inner"]: return p
+    fix=lambda x,z: x if x>=mid else max(keep(z),mid-(mid-x)*(mid-keep(z))/(mid-lo))
+    return (c,(dict(sh,verts=[(s*fix(s*v[0],v[2]),v[1],v[2]) for v in sh["verts"]]),tr))
 def sub(sh,tr):
     V=list(sh["verts"]); out=[]; mids=list(sh.get("mids",()))          # mids: the two points each new one lies between
     for a,b,c in tr:
@@ -41,7 +47,20 @@ if o["fix"]:
         V=[(sx*14.5,cy,cz)]+[(sx*14.5,cy+7*math.cos(a*math.pi/8),cz+7*math.sin(a*math.pi/8)) for a in range(16)]
         kit.append((BAR,({"verts":V,"like":next(p for p in kit if p[0]==BAR)},[(0,i,i%16+1) for i in range(1,17)])))
     for s in (-1,1):
-        r=o["rear"]; m=L["moved"](L["S"]+"sentryrearlegarmor.nif",r,0,0,0,(s*16.5,o["ry"],o["rz"]),colour=REAR,mirror=s>0); kit+=[clampin(p) for p in m]
+        r=o["rear"]; m=L["moved"](L["S"]+"sentryrearlegarmor.nif",r,0,0,0,(s*16.5,o["ry"],o["rz"]),colour=REAR,mirror=s>0)
+        if o["trim"]:                                      # the wire handle on the inside goes (the two touched, owner 2026-12-25); the box it sat on sinks into the plate
+            out=[]
+            for c,(sh,tr) in m:
+                keep=[]
+                for q in L["loose_parts"](dict(sh,tris=tr)):
+                    x=[s*sh["verts"][i][0] for t in q for i in t]
+                    if len(q)==28 and max(x)<8: continue
+                    if len(q)==118:
+                        ids={i for t in q for i in t}; sh=dict(sh,verts=[(v[0]+s*o["trim"],v[1],v[2]) if i in ids else v for i,v in enumerate(sh["verts"])])
+                    keep+=q
+                out.append((c,(sh,keep)))
+            m=out
+        kit+=[clampin(p) for p in m]
     for s,w in ((-1,"left"),(1,"right")):
         nif=L["Nif"](L["S"]+"arm%ssentryarmor.nif"%w); sh,=nif.shapes(); ps=L["loose_parts"](sh); c=L["bounds"]([(1,(sh,ps[0]+ps[2]))]); c=[sum(q)/2 for q in c]; at=(s*o["ux"],o["uy"],o["uz"]); k=o["ua"]
         kit.append((UPPER,(dict(sh,verts=[tuple(at[a]+k*(v[a]-c[a]) for a in range(3)) for v in sh["verts"]]),ps[0]+ps[2])))
@@ -163,6 +182,10 @@ if o["arms"]:
         kit.append(put(ts,tp[4],TANK,mid(ts,tp[4]),at,u,oo,ww,(k*.85,k,k*.72)))
     arm=lambda s:[p for p in kit if p[0] in (LIMB,TANK) and s*sum(L["bounds"]([p])[0])>40 and L["bounds"]([p])[2][0]>60 and L["bounds"]([p])[2][1]<115]
     for s,n in ((-1,"left"),(1,"right")): print("arm",n,"  ".join("%s %.1f..%.1f"%("XYZ"[a],*L["bounds"](arm(s))[a]) for a in range(3)))
+if o["twin"]:                                           # the left arm is the right one mirrored (owner, 2026-12-25)
+    onarm=lambda p,s: p[0] in (LIMB,TANK,14) and s*sum(L["bounds"]([p])[0])>30 and 140<sum(L["bounds"]([p])[2])<230
+    kit[:]=[p for p in kit if not onarm(p,-1)]
+    kit+=[(c,(dict(sh,verts=[(-v[0],v[1],v[2]) for v in sh["verts"]]),[(t[0],t[2],t[1]) for t in tr])) for c,(sh,tr) in [p for p in kit if onarm(p,1)]]
 if o["vent"]:
     for sh in L["Nif"](L["S"]+"torsosentrybot.nif").shapes():
         if not sh["name"].startswith("TorsoSentryBot"): continue
