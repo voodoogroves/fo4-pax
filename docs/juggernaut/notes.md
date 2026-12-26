@@ -97,5 +97,5 @@ Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on 
 ## Files
 
 - Scripts: `models/juggernaut_scratch/`. They run from `work/juggernaut/` (copy them there) and need the tank model extracted to `work/juggernaut/src/` with baunpack.
-- Render C8: `python3 -I full.py jugg_C8 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=4 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28`. C7 is the same without `arms`, `vent` and what follows.
+- Render C8: `python3 -I full.py jugg_C8 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28`. C7 is the same without `arms`, `vent` and what follows.
 - Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C8`; `src_*` are the source parts alone).
