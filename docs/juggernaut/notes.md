@@ -14,6 +14,8 @@ It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and ne
 
 **Round 2 (2026-12-25, after the second play):** calf saddles 6 forward and 1.5 up (`ry=-11 rz=44.5`: the gap behind the shin was about 20, now about 13), their inner wire handle gone and the inner box flush with its plate (`trim=1.6`), shoulder racks 2 further out (`rx=27`) and the neck bar shorter (`barw=.75`). **Lamp:** our red copy (own light, light node and model, the way Pharos does it) was never seen lit, cause unproven; the owner chose Cherry Bomb's way instead: the game's own T-51 lamp mod, untouched, with only the helmet's lamp point moved. It is warm white (power 5; the game's red one has 2). **Color ideas:** `models/juggernaut_scratch/colors.py` draws them.
 
+**Round 3 (2026-12-25, after the third play):** the forehead lamp looked weird, so it hangs on the `Chest` bone at (0, 21.7, 121.5), the cowl's flat front; the helmet is back to 1.0 because at 1.12 it cut through the cowl when the head turned; gold only as trim (`GOLD_BANDS` and `LIP` in `writejuggernaut.py`), launchers gray, faceplate ivory. The shoulder's faces are in the game's model twice, one facing out and one in: move both.
+
 The table below is C9 itself; the settings in use are `C9` in `models/writejuggernaut.py`.
 
 ## The look so far: mockup C9 (C8 with Liberty Prime's hatch as the ram plate)

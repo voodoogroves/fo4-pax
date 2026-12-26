@@ -7,8 +7,9 @@ MODS holds the vanilla pa_t51_*.nif. The mockup runs once, without drawing, and 
 there changes the real suit. Each part keeps its own shader, in the suit's paint (makejuggernaut.py `swap`). A part placed in one straight move carries its normals along;
 a part that was bent (the belly's sides, the leg shells' flat insides, the notched neck bar) gets new ones from its own faces, smooth where the game's were.
 Parts the mockup made up (bolts, the neck bar's end discs) wear the texture of the part they sit on ("like"). The T-51's shin is tucked in behind the leg shell.
-The headlamp is the game's own T-51 lamp, as on Cherry Bomb: only its point moves, from the crown (buried under the cowl) to the forehead.
-The vanilla blocks stay byte for byte, except the helmet's triangles (all out), its lamp point and the tucked shin points.
+The headlamp is the game's own T-51 lamp, as on Cherry Bomb: only its point moves, from the helmet's crown to the chest, where it does not turn with the head.
+The vanilla blocks stay byte for byte, except the helmet's triangles (all out), its lamp point, the tucked shin points and the shoulders' lips.
+The gold accents: GOLD_BANDS and LIP pick the triangles, which become shapes of their own in the gold copy of their material.
 The output is derived from game files: keep it out of every repo.
 """
 import argparse
@@ -19,16 +20,20 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-C9 = ("twin=1 inner=4.5 helm=1.12 trim=1.6 ry=-11 rx=27 barw=.75 ramp=2 fix=1 leg=1.0 rear=.62 rz=44.5 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28").split()      # docs/juggernaut/notes.md, "Files"
+C9 = ("twin=1 inner=4.5 trim=1.6 ry=-11 rx=27 barw=.75 ramp=2 fix=1 leg=1.0 rear=.62 rz=44.5 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28").split()      # docs/juggernaut/notes.md, "Files"
 ws = runpy.run_path(os.path.join(HERE, "writesentry.py"))
 bowl = runpy.run_path(os.path.join(HERE, "writebowl.py"))
 save = bowl["save"]
-swap = runpy.run_path(os.path.join(HERE, "makejuggernaut.py"))["swap"]
+swap, gilded = (runpy.run_path(os.path.join(HERE, "makejuggernaut.py"))[k] for k in ("swap", "gilded"))
 Nif, block_of, shape_data, shape_block, sphere, ints, unit, cross, chop, place = (ws[k] for k in (
     "Nif", "block_of", "shape_data", "shape_block", "sphere", "ints", "unit", "cross", "chop", "place"))
 NODES, NODE_HEAD, SKINNED_FLAG, ROOT_MATERIAL = (ws[k] for k in ("NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL"))
 VERTEX_COLOURS = 0x20                                      # shader flags 2
-LAMP = (0.0, 10.1, 147.3)                                 # the middle of the headlamp: on the sentry helmet's forehead, under the cowl's brow
+LAMP = (0.0, 21.7, 121.5)                                 # the middle of the headlamp: on the flat front of the cowl, on the chest
+# the mockup's part: directions (mirrored on the left) and the stretches along them that are gold
+GOLD_BANDS = {11: ((0.72, 0.01, -0.694), ((-57.7, -54.4),)),                      # the strap around the upper arm
+              8: ((-0.02, 0.43, 0.90), ((93.2, 100.8), (105.5, 114.0)))}             # the launchers' two collars
+LIP = ((30.8, -6.2, 125.8), (31.4, -7.8, 127.0))          # the middles of the shoulder's lower lip and its edge, each a smooth patch of its own
 PIECES = {"body": "Torso", "larm": "LeftArm", "rarm": "RightArm", "lleg": "LeftLeg", "rleg": "RightLeg", "helmet": "Helmet"}
 dot = lambda a, b: sum(x * y for x, y in zip(a, b))
 take = lambda a, b: tuple(x - y for x, y in zip(a, b))
@@ -58,6 +63,47 @@ def home(part, m):
     if colour in (m["LIMB"], m["TANK"], m["RIV"]) and 70 < z < 115:
         return side + "arm", word + "Arm_ForeArm1"
     raise SystemExit("FAIL: no home for a part of colour %d at x %.0f z %.0f" % (colour, x, z))
+
+
+def split(part):
+    """A mockup part as itself and its gold bands."""
+    colour, (shape, tris) = part[0], part[1]
+    if colour not in GOLD_BANDS:
+        return [part]
+    way, bands = GOLD_BANDS[colour]
+    along = [dot(way, (abs(v[0]) if colour == 11 else v[0] * (1 if sum(q[0] for q in shape["verts"]) > 0 else -1), v[1], v[2])) for v in shape["verts"]]
+    gold = {t for t in tris if any(all(lo <= along[i] <= hi for i in t) for lo, hi in bands)}
+    if not gold:
+        raise SystemExit("FAIL: no gold band on a part of colour %d" % colour)
+    return [(colour, (shape, [t for t in tris if t not in gold])), (colour, (dict(shape, gold=True), [t for t in tris if t in gold]))]
+
+
+def lip(shape):
+    """The triangles (indices) of the shoulder's lower lip: the smoothly joined patches whose middles are at LIP. The game has them twice, one facing out and one in."""
+    v, spot = shape["verts"], {}
+    weld = [spot.setdefault(tuple(round(c, 2) for c in p), n) for n, p in enumerate(v)]
+    tris = {n: t for n, t in enumerate(shape["tris"]) if len({weld[i] for i in t}) == 3}
+    normal = {n: unit(cross(take(v[t[1]], v[t[0]]), take(v[t[2]], v[t[0]]))) for n, t in tris.items()}
+    edges = {}
+    for n, t in tris.items():
+        for k in range(3):
+            edges.setdefault(frozenset((weld[t[k]], weld[t[k - 1]])), []).append(n)
+    todo, found = set(tris), set()
+    while todo:
+        patch, front = set(), [todo.pop()]
+        while front:
+            n = front.pop()
+            patch.add(n)
+            near = {m for k in range(3) for m in edges[frozenset((weld[tris[n][k]], weld[tris[n][k - 1]]))] if m in todo and dot(normal[n], normal[m]) > math.cos(math.radians(20))}
+            todo -= near
+            front += near
+        points = [v[i] for n in patch for i in tris[n]]
+        middle = [sum(p[k] for p in points) / len(points) for k in range(3)]
+        if min(math.dist((abs(middle[0]), middle[1], middle[2]), at) for at in LIP) < 0.5:
+            found |= patch
+    if not found:
+        raise SystemExit("FAIL: the shoulder's lip is not where expected")
+    return sorted(found)
 
 
 def solve(rows, rhs):
@@ -228,12 +274,18 @@ def write(piece, model, out, parts, shins, bones):
     if piece == "helmet":
         changed = {chop(blocks, names, s, range(len(s["tris"])), which=n) for n, s in enumerate(vanilla)}
         point = next(i for i, b in enumerate(blocks) if b"p-Headlamp" in b)
-        bowl["move_lamp"].__globals__["BONE"] = "HEAD"
-        blocks[point] = bowl["move_lamp"](blocks[point], place["to_bone"](bones["HEAD"], LAMP))
+        bowl["move_lamp"].__globals__["BONE"] = "Chest"
+        blocks[point] = bowl["move_lamp"](blocks[point], place["to_bone"](bones["Chest"], LAMP))
         changed.add(point)
     if piece in ("lleg", "rleg"):
         changed, count = tuck(blocks, names, vanilla, shins)
         print("   %d shin points tucked in" % count)
+    if piece in ("larm", "rarm"):
+        which, shoulder = next((n, s) for n, s in enumerate(vanilla) if s["bones"] == [piece[0].upper() + "_Pauldron"])
+        out_of = lip(shoulder)
+        changed.add(chop(blocks, names, shoulder, out_of, which=which))
+        parts = parts + [((0, (dict(shoulder, of=(base, shoulder["name"]), gold=True), [shoulder["tris"][n] for n in out_of])), shoulder["bones"][0])]
+        print("   %d triangles of the shoulder's lip in gold" % len(out_of))
     flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
 
     def string(s):
@@ -250,6 +302,8 @@ def write(piece, model, out, parts, shins, bones):
             v, t = made_up(shape, tris, bones[bone])
         shader = shape_data(src, name)["shader"]
         look = src.string(struct.unpack_from("<i", block_of(src, shader), 4)[0]).lower()
+        if shape.get("gold"):
+            look = gilded(look)
         g = groups.setdefault((look, bone), [src, name, shader, [], []])
         start = len(g[3])
         g[3] += v
@@ -266,7 +320,7 @@ def write(piece, model, out, parts, shins, bones):
         struct.pack_into("<i", shader, 40, first + 4)
         for spot in (4, ROOT_MATERIAL):
             old = struct.unpack_from("<i", shader, spot)[0]
-            struct.pack_into("<i", shader, spot, -1 if old < 0 else string(src.string(old)))
+            struct.pack_into("<i", shader, spot, -1 if old < 0 else string(look if spot == 4 and look.endswith("_gold.bgsm") else src.string(old)))
         f1, f2 = struct.unpack_from("<2I", shader, 16)
         struct.pack_into("<2I", shader, 16, f1 | SKINNED_FLAG, f2 & ~VERTEX_COLOURS)
         node = next(i for i in range(kept) if names[i] in NODES and base.av_object(i)[0] == bone)
@@ -316,7 +370,7 @@ def main():
     parts = {p: [] for p in PIECES}
     for part in m["kit"]:
         piece, bone = home(part, m)
-        parts[piece].append((part, bone))
+        parts[piece] += [(q, bone) for q in split(part)]
     for piece in args.only.split(","):
         shins = [p[1][0] for p in m["suit"] if p[0] == m["SUIT"] and {"lleg": "LLeg", "rleg": "RLeg"}.get(piece, "-") in p[1][0]["name"]]
         write(piece, os.path.join(args.mods, "pa_t51_%s.nif" % piece), os.path.join(args.outdir, "Juggernaut%s.nif" % PIECES[piece]), parts[piece], shins, bones)
