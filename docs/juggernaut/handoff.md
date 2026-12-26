@@ -1,7 +1,7 @@
 # Juggernaut: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; PR #113 (ram plate, calves) merged 2026-12-26; PR #114 (countermeasures) merged the same day; now on `feature/juggernaut-return-fire`.
+Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; PR #113 (ram plate, calves) merged 2026-12-26; PR #114 (countermeasures) merged the same day; PR #116 (return fire, stronger countermeasures) merged the same day. All three special effects are done.
 
 - **First real build, played 2026-12-25:** "imposing and awesome" (owner). Right arm great, left arm not so much; the legs too big and clipping when running; the helmet lamp buried.
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
@@ -16,7 +16,7 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 
 ## Next
 1. Not sure yet: a settler right beside the enemies when the ram plate goes off (settlers nearby were fine). The racks beside the neck look good (owner, 2026-12-26).
-2. Check that the return fire's smoke now goes by itself (`PAX:SmokePuff`), the 20 plumes left in the owner's save too. Half damage on the countermeasures seems right (owner, 2026-12-26, standing still under fire). The owner thinks energy resistance is "kinda bugged": to look into, together.
+2. The return fire's smoke clears by itself (owner, 2026-12-26). Half damage on the countermeasures seems right (owner, 2026-12-26, standing still under fire). The owner thinks energy resistance is "kinda bugged": to look into, together.
 3. Paint: judge the trim in game, by day and indoors. `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 
 **Test commands given to the owner:** melee raider `player.placeatme 19562 1`, grenades `player.additem eebed 10`, melee super mutant `player.placeatme edcd6 1`; compare with the leg on and off; pieces may need crafting again.
