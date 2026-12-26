@@ -18,8 +18,8 @@ abilities: Countermeasures (not built): under 35% health, a ring of smoke pushes
 
 ## left arm
 name: Juggernaut left arm
-description: Tank plates bolted over sentry bot armor. Block, and a sonic blast staggers everyone in front of you.
-abilities: Ram plate: every block with fists or a melee weapon lets off a sonic burst that staggers the enemies within about 3 meters in front of you and pushes them back a step. Not on a gun bash. Double armor health.
+description: Tank plates bolted over sentry bot armor. Block a hit, and a sonic blast staggers everyone in front of you.
+abilities: Ram plate: each melee hit you block, with fists or a melee weapon, lets off a sonic burst that staggers the enemies within about 3 meters in front of you and pushes them back a step. Not on a gun bash. Double armor health.
 
 ## right arm
 name: Juggernaut right arm
