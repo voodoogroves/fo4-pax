@@ -19,8 +19,8 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 
 ## Gaps
 1. The three special effects.
-2. Paint, on hold: the owner is not sold on green.
-3. First-person arms are the plain T-51's.
+2. Paint: ivory, dark gray and gold trim built; "looks really good" (owner, 2026-12-26).
+3. First-person arms are the plain T-51's, in the suit's paint.
 4. The words are a first draft, and the recipes' extra steel is a placeholder.
 
 ## Play checklist
