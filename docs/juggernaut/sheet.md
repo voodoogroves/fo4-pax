@@ -1,0 +1,33 @@
+# Juggernaut: build sheet
+
+**Job:** the most armored suit: it only hurts what comes at it or shoots at it.
+**Frame:** T-51. **State:** prototype; six pieces built with ordinary mods only, nothing played. The name is a working title.
+**Look:** T-51 in sentry bot armor and pre-war tank parts, unpainted for now. Placements: [`notes.md`](notes.md), mockup C9.
+
+**Numbers:** Lining F (100 DR / 100 ER a piece) and twice the armor health of a T-51F piece (torso 1240, others 310). The rest are starting guesses.
+
+| Piece | The one thing it does | Built |
+|---|---|---|
+| Torso | **Countermeasures:** under 35% health a ring of smoke, a push back, 60% less damage for 10 s, a Stimpak; every 60 s | No |
+| Helmet | **Return fire:** four stagger missiles from the shoulder launchers at the farthest shooter | No |
+| Left arm | **Ram plate:** a block or a gun bash shoves back everyone in front | No |
+| Right arm | Reactive Plates: half of melee damage goes back | Yes, not played |
+| Left leg | Dense: explosions do half damage | Yes, not played |
+| Right leg | Stagger reduction (Berserker's, which adds to the training's) | Yes, not played |
+
+A special case (owner, 2026-12-25): it may break some PAX rules and may not be in the default lineup. It is not in 1.0. Reasons and numbers: [`notes.md`](notes.md), "Abilities".
+
+## Gaps
+1. The three special effects.
+2. Paint, on hold: the owner is not sold on green.
+3. First-person arms are the plain T-51's.
+4. The words are a first draft, and the recipes' extra steel is a placeholder.
+
+## Play checklist
+- [ ] All six recipes craft; the pieces load and look like the picture
+- [ ] Walking, sprinting and crouching: do the leg shells cut into each other?
+- [ ] Arms at rest and raised: the belly's sides, and the shoulder launchers against the cowl
+- [ ] Does the helmet turn freely inside the cowl?
+- [ ] Health in the Pip-Boy: torso 1240, others 310
+- [ ] Reactive Plates, Dense and the stagger reduction work
+- [ ] Frame rate

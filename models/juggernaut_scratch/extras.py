@@ -4,11 +4,11 @@ def side(p): return -1 if sum(L["bounds"]([p])[0])<0 else 1
 def clampin(p,lim=.8):
     s=side(p); c,(sh,tr)=p; return (c,(dict(sh,verts=[(s*max(lim,s*v[0]),v[1],v[2]) for v in sh["verts"]]),tr))
 def sub(sh,tr):
-    V=list(sh["verts"]); out=[]
+    V=list(sh["verts"]); out=[]; mids=list(sh.get("mids",()))          # mids: the two points each new one lies between
     for a,b,c in tr:
-        n=len(V); V+= [tuple((V[i][k]+V[j][k])/2 for k in range(3)) for i,j in ((a,b),(b,c),(c,a))]
+        mids+=[(a,b),(b,c),(c,a)]; n=len(V); V+= [tuple((V[i][k]+V[j][k])/2 for k in range(3)) for i,j in ((a,b),(b,c),(c,a))]
         out+=[(a,n,n+2),(n,b,n+1),(n+2,n+1,c),(n,n+1,n+2)]
-    return dict(sh,verts=V),out
+    return dict(sh,verts=V,mids=mids),out
 if o["fix"]:
     k2=[]; shells={}
     for p in kit:
@@ -16,7 +16,6 @@ if o["fix"]:
             s=side(p); p=(LIMB,(dict(p[1][0],verts=[(v[0]+s*o["out"],v[1],v[2]) for v in p[1][0]["verts"]]),p[1][1])); p=clampin(p); shells[s]=p
         if p[0]==BAR:
             tubes=[q for q in kit if q[0]==TUBE]; sh,tr=p[1]
-            for _ in (1,2,3): sh,tr=sub(sh,tr)
             ax=[]
             for _,(t,tt) in tubes:
                 vs=[t["verts"][i] for q in tt for i in q]; zs=sorted(v[2] for v in vs); zm=zs[len(zs)//2]
@@ -27,6 +26,11 @@ if o["fix"]:
                     t=(c[2]-A[2])/((B_[2]-A[2]) or 1); x=A[0]+t*(B_[0]-A[0]); y=A[1]+t*(B_[1]-A[1])
                     if abs(c[0]-x)<5.6 and c[1]<y+5.6: return True
                 return False
+            def near(P):                                       # only what the tubes come close to is cut finer
+                xs=[sh["verts"][i][0] for i in P]; ys=[sh["verts"][i][1] for i in P]
+                return any(min(xs)-6<max(A[0],B_[0]) and max(xs)+6>min(A[0],B_[0]) and min(ys)-6<max(A[1],B_[1]) for A,B_ in ax)
+            for _ in (1,2,3):
+                far=[t for t in tr if not near(t)]; sh,cut=sub(sh,[t for t in tr if near(t)]); tr=far+cut
             p=(BAR,(sh,[t for t in tr if not hit(t)]))
         k2.append(p)
     kit[:]=k2
@@ -35,7 +39,7 @@ if o["fix"]:
     import math
     for sx in (-1,1):
         V=[(sx*14.5,cy,cz)]+[(sx*14.5,cy+7*math.cos(a*math.pi/8),cz+7*math.sin(a*math.pi/8)) for a in range(16)]
-        kit.append((BAR,({"verts":V},[(0,i,i%16+1) for i in range(1,17)])))
+        kit.append((BAR,({"verts":V,"like":next(p for p in kit if p[0]==BAR)},[(0,i,i%16+1) for i in range(1,17)])))
     for s in (-1,1):
         r=o["rear"]; m=L["moved"](L["S"]+"sentryrearlegarmor.nif",r,0,0,0,(s*16.5,o["ry"],o["rz"]),colour=REAR,mirror=s>0); kit+=[clampin(p) for p in m]
     for s,w in ((-1,"left"),(1,"right")):
@@ -87,7 +91,7 @@ if o["fix"]:
                 if f is not None and y>f: fp.append(y-f)
     print("frame points through the shell",len(fp),"worst %.1f"%max(fp or [0]))
 if o["tank"] or o["drum"] or o["rack"]:
-    ts=next(iter(L["Nif"](J+"src/meshes/setdressing/tank/tank.nif").shapes())); tp=sorted(L["loose_parts"](ts),key=len,reverse=True)
+    ts=next(iter(L["Nif"](SRC+"meshes/setdressing/tank/tank.nif").shapes())); tp=sorted(L["loose_parts"](ts),key=len,reverse=True)
     def bit(i,k,fn):
         b=L["bounds"]([(1,(ts,tp[i]))]); c=[sum(q)/2 for q in b]; return (TANK,(dict(ts,verts=[fn([k*(v[a]-c[a]) for a in range(3)]) for v in ts["verts"]]),tp[i]))
     if o["tank"]:
@@ -145,7 +149,7 @@ if o["arms"]:
     for sh in L["Nif"](L["S"]+"sentryrearlegarmor.nif").shapes():
         P=L["loose_parts"](sh); big=max(P,key=len); sad.append(put(sh,big,LIMB,mid(sh,big),along(-1,o["rslide"],o["rout"]),w,neg(out_),u,(k,k,k*.85)))
     kit+=sad; r=reach(-1,sad)
-    ts=next(iter(L["Nif"](J+"src/meshes/setdressing/tank/tank.nif").shapes())); tp=sorted(L["loose_parts"](ts),key=len,reverse=True)
+    ts=next(iter(L["Nif"](SRC+"meshes/setdressing/tank/tank.nif").shapes())); tp=sorted(L["loose_parts"](ts),key=len,reverse=True)
     f=-1 if o["flip"] else 1; ps=[]
     for lift in [o["pthick"]*n/4 for n in range(5)]:           # layers: a slab, not a sheet
         ps.append(put(ts,tp[72],TANK,mid(ts,tp[72]),along(-1,o["pslide"],r-o["psink"]+lift),u,tuple(f*x for x in out_),w,(o["sh"],o["sh"]*.6,o["shw"])))

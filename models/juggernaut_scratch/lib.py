@@ -1,9 +1,18 @@
 """Shared bits for the T-51 juggernaut mockups (sentry cowl, belly, neck bar, helmet)."""
 import os, runpy, math
-M = runpy.run_path(os.path.expanduser("~/Repos/fo4-pax/models/mockup_sentry.py"))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"
+M = runpy.run_path(REPO + "models/mockup_sentry.py")
+def remember(cls):
+    """Make every shape this reader gives say which file and shape it is ("of"), for the model writer."""
+    if getattr(cls, "remembers", False): return
+    plain = cls.shapes
+    def shapes(self):
+        for s in plain(self): yield dict(s, of=(self, s["name"]))
+    cls.shapes, cls.remembers = shapes, True
+remember(M["Nif"]); remember(M["place"]["Nif"])
 moved, render, COLOURS, Nif, loose_parts, place, PA, bounds, S = (M[k] for k in ("moved","render","COLOURS","Nif","loose_parts","place","PA","bounds","SENTRY"))
 HELM = os.path.expanduser("~/Games/pax-build/extracted/meshes/dlc01/armor/roboarmor/roboarmorsentryhelmet.nif")
-OUT = os.path.expanduser("~/Repos/fo4-pax/work/renders/juggernaut/")
+OUT = REPO + "work/renders/juggernaut/"
 def t51(pieces=("body","larm","rarm","lleg","rleg"), frame=True):
     bones = place["skeleton"](PA + "skeleton.nif"); out = []
     for n in pieces: out += [(1,(q,q["tris"])) for q in place["posed"](PA+"mods/pa_t51_%s.nif"%n, bones)]
@@ -13,7 +22,7 @@ def hoodprep(shapes):
     for s in shapes:
         if s["name"].startswith("HeadSentryType1:0"):
             big = max(loose_parts(s), key=len); used = sorted({i for t in big for i in t}); m = {o:n for n,o in enumerate(used)}
-            return [dict(s, verts=[s["verts"][i] for i in used], tris=[tuple(m[i] for i in t) for t in big])]
+            return [dict(s, ids=used, verts=[s["verts"][i] for i in used], tris=[tuple(m[i] for i in t) for t in big])]
     raise SystemExit("no hood")
 def hood(scale, sx, at, pitch=0, colour=3): return moved(S+"headsentrytype1.nif", scale, 0, pitch, 0, at, sx=sx, prep=hoodprep, colour=colour)
 def belly(scale, sx, at, pitch=0, colour=4): return moved(S+"sentryfrontarmor.nif", scale, 0, pitch, 0, at, sx=sx, colour=colour)

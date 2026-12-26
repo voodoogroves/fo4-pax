@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))      # run with -I, Python leaves this folder out
 import settext
 
-SUITS = ("sentry", "berserker", "super", "cherrybomb", "bearowl", "whisperer", "scrappy", "sapper", "pharos")      # the order of docs/handoff.md
+SUITS = ("sentry", "berserker", "super", "cherrybomb", "bearowl", "whisperer", "scrappy", "sapper", "pharos", "juggernaut")      # the order of docs/handoff.md
 PAGE = settext.DOCS / "suits.md"
 LOCK = "\U0001F512"
 WHOLE = r"\s*\b(?:Needs|(?:Both|All) need) the torso\."      # a sentence of its own: everything on the piece

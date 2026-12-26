@@ -1,6 +1,6 @@
 """Same picture as nifpreview.render, one process per view."""
 import runpy, os, math, struct, zlib, multiprocessing as mp
-N=runpy.run_path(os.path.expanduser("~/Repos/fo4-pax/models/nifpreview.py")); VIEWS=N["VIEWS"]; vb=N["view_basis"]
+N=runpy.run_path(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/nifpreview.py"); VIEWS=N["VIEWS"]; vb=N["view_basis"]
 def _view(v):
     parts,size,cols,centre,radius=_J; big=size*2; scale=big*.47/radius; B=vb(VIEWS[v][1],VIEWS[v][2])
     px=bytearray([245])*(big*big*3); dep=[math.inf]*(big*big)
