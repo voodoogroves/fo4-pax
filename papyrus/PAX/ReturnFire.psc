@@ -1,7 +1,9 @@
 Scriptname PAX:ReturnFire extends ActiveMagicEffect
 {Juggernaut's helmet: get shot, and the shoulder launchers answer. For Listen seconds it notes who is hitting the wearer from a distance, picks the farthest of them
 that is in front, and sends Volleys pairs of small missiles, one from each side, outer launchers first, to keep that one busy: a stagger each and very little damage
-(PAX:ReturnFireHit). They go for the feet: aimed at the chest, one at a time, nearly all flew past and burst far behind (played 2026-12-26). One of a pair goes where
+(PAX:ReturnFireHit). They go for the feet: aimed at the chest, one at a time, nearly all flew past and burst far behind (played 2026-12-26).
+They are lobbed like shells from a tube (owner, 2026-12-26). A projectile's speed is fixed in its record, so there are Bands launchers from slow to fast, and the slowest
+that reaches is used: it needs the highest arc. Indoors the fastest, nearly flat, for the ceilings. Each leaves smoke where it lands, which is cleared here. One of a pair goes where
 the target is, the other where they will be if they keep moving.
 It stops if they die and takes no new target; the next volley is Rest seconds after the last pair. Whoever is close is left to the ram plate and the Reactive
 Plates, and a shooter behind the wearer is not answered, so flanking still works.
@@ -17,13 +19,20 @@ float Property Rest = 20.0 AutoReadOnly        ; seconds, from the last pair
 float Property Nearest = 400.0 AutoReadOnly    ; about 6 meters: closer is not "shot from a distance"
 float Property Farthest = 6000.0 AutoReadOnly  ; about 85 meters
 float Property HalfAngle = 90.0 AutoReadOnly   ; degrees to each side of straight ahead
-float Property MissileSpeed = 3500.0 AutoReadOnly ; units a second, as build/juggernaut.py sets it
+int Property Bands = 11 AutoReadOnly           ; launchers from slow to fast; these four as build/juggernaut.py has them
+int Property Looks = 2 AutoReadOnly            ; ways to burst, one a volley, for the owner to pick from
+float Property Slowest = 700.0 AutoReadOnly    ; units a second
+float Property Faster = 1.15 AutoReadOnly      ; from one to the next
+float Property Steepest = 47.0 AutoReadOnly    ; degrees up
+float Property SmokeTime = 5.0 AutoReadOnly    ; seconds the smoke stays
 int Property ListenTimer = 1 AutoReadOnly
 int Property ShotTimer = 2 AutoReadOnly
 int Property RestTimer = 3 AutoReadOnly
+int Property SmokeTimer = 4 AutoReadOnly
 
 Actor wearer
-Weapon launcher
+Weapon[] launchers
+Form smoke
 Ammo shell
 Sound blast
 ObjectReference leftPoint
@@ -33,6 +42,15 @@ Actor target
 int left
 bool active
 bool listening
+int look = -1
+float pull = 1373.0                            ; how fast a missile falls, units a second squared: 2.0 (its record) x 9.81 m x 70. A guess until measured (Measure)
+float up                                       ; what Solve found: degrees up,
+int band                                       ; which launcher,
+float flight                                   ; and seconds in the air
+ObjectReference[] landed                       ; smoke, and when it was first seen
+float[] landedAt
+float lastLanding                              ; no smoke is looked for after this
+float[] shots                                  ; for Measure, six numbers a missile: start x, y, z, speed, degrees up, 1 once it has landed
 bool resting                                   ; from the choice of a target until the next volley may start
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
@@ -40,22 +58,32 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	wearer = akTarget
-	launcher = Game.GetFormFromFile(0x00000B22, "PAX.esp") as Weapon               ; PAXJuggernautReturn
+	launchers = new Weapon[0]
+	int i = 0
+	While i < Bands * Looks
+		launchers.Add(Game.GetFormFromFile(0x00000B30 + i, "PAX.esp") as Weapon)   ; PAXJuggernautReturn, look by look, slow to fast
+		i += 1
+	EndWhile
+	smoke = Game.GetFormFromFile(0x00000B28, "PAX.esp")                            ; PAXJuggernautReturnSmoke
 	shell = Game.GetForm(0x000CABA3) as Ammo                                       ; the ammo the sentry's launcher names
-	blast = Game.GetForm(0x0022D0F9) as Sound                                      ; WPNRobotSentryBotClusterLauncherFire
+	blast = Game.GetForm(0x00047E17) as Sound                                      ; WPNLauncherGrenadeFire2D, a tube's thump
 	Form marker = Game.GetForm(0x0000003B)                                         ; XMarker, invisible
-	If !launcher || !shell || !marker
+	If launchers.Find(None) >= 0 || !smoke || !shell || !marker
 		Debug.Notification("Return fire: something is missing")
 		Return
 	EndIf
 	active = true
 	shooters = new Actor[0]
+	landed = new ObjectReference[0]
+	landedAt = new float[0]
+	shots = new float[0]
 	leftPoint = wearer.PlaceAtMe(marker, 1, false, false)
 	rightPoint = wearer.PlaceAtMe(marker, 1, false, false)
 	If !active
 		RemovePoints()                         ; taken off while the points were being made
 		Return
 	EndIf
+	ClearSmoke(true)                           ; any left from before
 	RegisterForHitEvent(wearer)
 	If Testing
 		Debug.Notification("Return fire ready")
@@ -68,6 +96,8 @@ Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	CancelTimer(ListenTimer)
 	CancelTimer(ShotTimer)
 	CancelTimer(RestTimer)
+	CancelTimer(SmokeTimer)
+	ClearSmoke(true)
 	target = None
 	shooters = None
 	RemovePoints()
@@ -131,6 +161,11 @@ Function Choose()
 	shooters.Clear()
 	left = Volleys
 	If target
+		look = (look + 1) % Looks
+		shots.Clear()
+		If Testing
+			Debug.Notification("Return fire: look " + (look + 1))
+		EndIf
 		Shoot()
 	Else
 		Ready()
@@ -184,32 +219,30 @@ Function Shoot()
 	If passed > 0.02
 		float speedX = (x - oldX) / passed
 		float speedY = (y - oldY) / passed
-		float overX = x - wearer.GetPositionX()
-		float overY = y - wearer.GetPositionY()
-		float overZ = z - wearer.GetPositionZ()
-		float flight = 0.0
 		int i = 0
 		While i < 4                            ; the way there changes how long it takes, which changes the way there
-			float aheadX = overX + speedX * flight
-			float aheadY = overY + speedY * flight
-			flight = Math.sqrt(aheadX * aheadX + aheadY * aheadY + overZ * overZ) / MissileSpeed
+			Solve(nextX - wearer.GetPositionX(), nextY - wearer.GetPositionY(), z - wearer.GetPositionZ() - 140.0)
+			nextX = x + speedX * flight
+			nextY = y + speedY * flight
 			i += 1
 		EndWhile
-		nextX += speedX * flight
-		nextY += speedY * flight
 	EndIf
+	int leftBand
+	int rightBand
 	If left % 2 == 0                           ; the side that leads changes from pair to pair
-		Turn(leftPoint, -side, x, y, z)
-		Turn(rightPoint, side, nextX, nextY, z)
+		leftBand = Turn(leftPoint, -side, x, y, z)
+		rightBand = Turn(rightPoint, side, nextX, nextY, z)
 	Else
-		Turn(leftPoint, -side, nextX, nextY, z)
-		Turn(rightPoint, side, x, y, z)
+		leftBand = Turn(leftPoint, -side, nextX, nextY, z)
+		rightBand = Turn(rightPoint, side, x, y, z)
 	EndIf
 	If !active || !leftPoint || !rightPoint
 		Return
 	EndIf
-	launcher.Fire(leftPoint, shell)
-	launcher.Fire(rightPoint, shell)
+	launchers[look * Bands + leftBand].Fire(leftPoint, shell)
+	launchers[look * Bands + rightBand].Fire(rightPoint, shell)
+	lastLanding = Utility.GetCurrentRealTime() + flight + 2.0
+	StartTimer(0.5, SmokeTimer)
 	If blast
 		blast.Play(wearer)
 	EndIf
@@ -218,22 +251,130 @@ Function Shoot()
 	EndIf
 EndFunction
 
-; Put a point at a launcher (afSide from the wearer's middle, 140 up, and clear of them toward the target) and turn it at a spot
-Function Turn(ObjectReference akPoint, float afSide, float afX, float afY, float afZ)
+; How to lob one at a spot afFar away and afHigh above the launcher: sets up, band and flight
+Function Solve(float afX, float afY, float afHigh)
+	float far = Math.sqrt(afX * afX + afY * afY)
+	If far < 1.0
+		far = 1.0
+	EndIf
+	float speed = Slowest
+	band = 0
+	up = 90.0
+	If wearer.IsInInterior()
+		While band < Bands - 1
+			band += 1
+			speed *= Faster
+		EndWhile
+	EndIf
+	bool found = false
+	While !found
+		float square = speed * speed
+		float under = square * square - pull * (pull * far * far + 2.0 * afHigh * square)
+		If under >= 0.0
+			up = Math.atan((square - Math.sqrt(under)) / (pull * far))
+		EndIf
+		If up <= Steepest
+			found = true
+		ElseIf band == Bands - 1
+			up = 45.0                          ; out of reach: as far as it goes
+			found = true
+		Else
+			band += 1
+			speed *= Faster
+		EndIf
+	EndWhile
+	flight = far / (speed * Math.cos(up))
+EndFunction
+
+float Function SpeedOf(int aiBand)
+	float speed = Slowest
+	While aiBand > 0
+		speed *= Faster
+		aiBand -= 1
+	EndWhile
+	Return speed
+EndFunction
+
+; Put a point at a launcher (afSide from the wearer's middle, 140 up, and clear of them toward the target) and turn it to lob at a spot. Gives the launcher to use
+int Function Turn(ObjectReference akPoint, float afSide, float afX, float afY, float afZ)
 	If !akPoint
-		Return
+		Return 0
 	EndIf
 	float way = Heading(afX - wearer.GetPositionX(), afY - wearer.GetPositionY())
 	float offX = 60.0 * Math.sin(way) + afSide * Math.cos(way)
 	float offY = 60.0 * Math.cos(way) - afSide * Math.sin(way)
-	float overX = afX - wearer.GetPositionX() - offX
-	float overY = afY - wearer.GetPositionY() - offY
-	float down = wearer.GetPositionZ() + 140.0 - afZ
-	float flat = Math.sqrt(overX * overX + overY * overY)
+	float startX = wearer.GetPositionX() + offX
+	float startY = wearer.GetPositionY() + offY
+	float startZ = wearer.GetPositionZ() + 140.0
 	akPoint.MoveTo(wearer, offX, offY, 140.0, false)
-	If flat > 1.0
-		akPoint.SetAngle(Math.atan(down / flat), 0.0, Heading(overX, overY))        ; up is a negative angle
+	Solve(afX - startX, afY - startY, afZ - startZ)
+	akPoint.SetAngle(0.0 - up, 0.0, Heading(afX - startX, afY - startY))            ; up is a negative angle
+	If Testing
+		shots.Add(startX)
+		shots.Add(startY)
+		shots.Add(startZ)
+		shots.Add(SpeedOf(band))
+		shots.Add(up)
+		shots.Add(0.0)
 	EndIf
+	Return band
+EndFunction
+
+; Smoke that has come up since the last look is noted; what has stood SmokeTime goes, or all of it
+Function ClearSmoke(bool abAll)
+	If !smoke || !landed
+		Return
+	EndIf
+	float now = Utility.GetCurrentRealTime()
+	ObjectReference[] all = wearer.FindAllReferencesOfType(smoke, Farthest + 2000.0)
+	int i = 0
+	While all && i < all.Length
+		If landed.Find(all[i]) < 0
+			landed.Add(all[i])
+			landedAt.Add(now)
+			If Testing && !abAll
+				Measure(all[i])
+			EndIf
+		EndIf
+		i += 1
+	EndWhile
+	i = landed.Length - 1
+	While i >= 0
+		If abAll || now - landedAt[i] > SmokeTime || now < landedAt[i]              ; the clock starts again with the game
+			If landed[i]
+				landed[i].DisableNoWait(!abAll)
+				landed[i].Delete()
+			EndIf
+			landed.Remove(i)
+			landedAt.Remove(i)
+		EndIf
+		i -= 1
+	EndWhile
+EndFunction
+
+; For the test: a missile started there, at that angle and speed, and came down here, so this is how fast it fell. The next ones are aimed with it
+Function Measure(ObjectReference akSmoke)
+	int i = 0
+	While i + 5 < shots.Length
+		If shots[i + 5] == 0.0                 ; they land about in the order they went
+			shots[i + 5] = 1.0
+			float overX = akSmoke.GetPositionX() - shots[i]
+			float overY = akSmoke.GetPositionY() - shots[i + 1]
+			float far = Math.sqrt(overX * overX + overY * overY)
+			If far < 200.0
+				Return
+			EndIf
+			float flat = shots[i + 3] * Math.cos(shots[i + 4])
+			float fell = 2.0 * flat * flat * (far * Math.tan(shots[i + 4]) - akSmoke.GetPositionZ() + shots[i + 2]) / (far * far)
+			Debug.Trace("PAX return fire: pull " + fell + ", " + far + " away, " + shots[i + 4] + " up, speed " + shots[i + 3])
+			If fell > 300.0 && fell < 5000.0
+				pull = pull + (fell - pull) * 0.5
+			EndIf
+			Debug.Notification("Return fire: pull " + (fell as int) + ", now " + (pull as int))
+			Return
+		EndIf
+		i += 6
+	EndWhile
 EndFunction
 
 Event OnTimer(int aiTimerID)
@@ -244,6 +385,11 @@ Event OnTimer(int aiTimerID)
 		Choose()
 	ElseIf aiTimerID == ShotTimer
 		Shoot()
+	ElseIf aiTimerID == SmokeTimer
+		ClearSmoke(false)
+		If active && (landed.Length > 0 || Utility.GetCurrentRealTime() < lastLanding)
+			StartTimer(0.5, SmokeTimer)
+		EndIf
 	ElseIf aiTimerID == RestTimer
 		Ready()
 		If Testing
