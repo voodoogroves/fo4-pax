@@ -5,7 +5,8 @@ docs/juggernaut/text.md) and one default combination of mods, locked the usual w
 nothing to swap at the workbench but paint. Every piece has twice the health of its T-51F version (`EXTRA_HP`).
 Built so far, the ordinary mods only: the right arm's Reactive Plates (our copy of the T-51 torso's mod with an arm's target keywords), the left leg's Dense (in our copy
 of its Lining F, as Berserker's once had) and the right leg's stagger reduction (the worn enchantment build/berserker.py makes: a right leg too, so never worn twice).
-The left arm's ram plate: every block (not a gun bash) knocks back the enemies in front (papyrus/PAX/RamPlate.psc, on its worn enchantment); giants stagger (`ram`).
+The left arm's ram plate: every block (not a gun bash) lets off a sonic burst that staggers the enemies in front
+(papyrus/PAX/RamPlate.psc, on its worn enchantment; `ram`).
 Not built: the torso's countermeasures, the helmet's return fire.
 Ids: Juggernaut's block, 0x02000B00 to 0x02000B5F; never reused.
 """
@@ -20,7 +21,8 @@ from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("juggernaut")
 NAMING, DENSE_LINING, REACTIVE_ARM = 0x02000B00, 0x02000B13, 0x02000B14
-RAM_EFFECT, RAM_ENCH, RAM_STAGGER = 0x02000B18, 0x02000B19, 0x02000B1A
+RAM_EFFECT, RAM_ENCH, RAM_STAGGER, RAM_BURST = 0x02000B18, 0x02000B19, 0x02000B1A, 0x02000B1B
+SONIC, SONIC_SOUND = 0xEA8F9, 0x101672                     # MirelurkKingSonicExplosion and its sound
 PERK_STAGGER, STAGGER_EFFECT, STAGGER_POWER = 0x1D33D6, 0x1A03FB, 4.0      # as Pharos's flash
 REACTIVE, ARM_LIKE = 0x1D031E, 0x17A5A6                    # PA_T51_Torso_Misc_Reactive; an arm mod, for its target keywords
 DENSE, DENSE_COST = 0x245B14, 0x245B10                     # the regular armor mod for a torso; its light metal version, the one with a recipe
@@ -59,13 +61,25 @@ def dense_lining():
 
 
 def ram():
-    """The ram plate: its script on the arm's worn enchantment, and the stagger for whoever is too big to push."""
+    """The ram plate: its script on the arm's worn enchantment, the stagger, and the burst: the mirelurk king's sonic blast as a look only, no push, sound or screen effect."""
     source = vanilla("SPEL", PERK_STAGGER)
     if [struct.unpack("<I", d)[0] for t, d in source if t == "EFID"] != [STAGGER_EFFECT]:
         raise SystemExit("FAIL: the stagger spell is not as expected")
     words = {"EDID": b"PAXJuggernautRamStagger\0", "FULL": b"Ram Plate\0", "DESC": b"\0", "EFIT": struct.pack("<fII", STAGGER_POWER, 0, 0)}
+    burst = []
+    for tag, data in vanilla("EXPL", SONIC):
+        if tag == "MNAM":                                  # its screen effect: on every block it would be too much
+            continue
+        if tag == "EDID":
+            data = b"PAXJuggernautRamBurst\0"
+        elif tag == "DATA":                                # sound 4 (the script plays one), force 24, damage 28
+            if struct.unpack_from("<6I", data) != (0, SONIC_SOUND, 0, 0, 0, 0) or struct.unpack_from("<5f", data, 24) != (8.0, 0.0, 0.0, 64.0, 1024.0):
+                raise SystemExit("FAIL: the sonic blast is not laid out as expected")
+            data = bytes(28) + data[28:]
+        burst.append(sub(tag, data))
     effect, worn = sentry.scripted(RAM_EFFECT, RAM_ENCH, "PAXJuggernautRam", "PAX:RamPlate", "Ram Plate")
-    return [("MGEF", [effect]), ("ENCH", [worn]), ("SPEL", [record("SPEL", RAM_STAGGER, b"".join(sub(t, words.get(t, d)) for t, d in source))])]
+    return [("MGEF", [effect]), ("ENCH", [worn]), ("SPEL", [record("SPEL", RAM_STAGGER, b"".join(sub(t, words.get(t, d)) for t, d in source))]),
+            ("EXPL", [record("EXPL", RAM_BURST, b"".join(burst))])]
 
 
 def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, lining, worn_lining, misc, priced, worn, more_health):
