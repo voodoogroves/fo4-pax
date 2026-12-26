@@ -5,7 +5,7 @@ docs/juggernaut/text.md) and one default combination of mods, locked the usual w
 nothing to swap at the workbench but paint. Every piece has twice the health of its T-51F version (`EXTRA_HP`).
 Built so far, the ordinary mods only: the right arm's Reactive Plates (our copy of the T-51 torso's mod with an arm's target keywords), the left leg's Dense (in our copy
 of its Lining F, as Berserker's once had) and the right leg's stagger reduction (the worn enchantment build/berserker.py makes: a right leg too, so never worn twice).
-The left arm's ram plate: a block or a gun bash knocks back the enemies in front (papyrus/PAX/RamPlate.psc, on its worn enchantment); giants stagger (`ram`).
+The left arm's ram plate: every block (not a gun bash) knocks back the enemies in front (papyrus/PAX/RamPlate.psc, on its worn enchantment); giants stagger (`ram`).
 Not built: the torso's countermeasures, the helmet's return fire.
 Ids: Juggernaut's block, 0x02000B00 to 0x02000B5F; never reused.
 """

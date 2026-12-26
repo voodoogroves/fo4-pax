@@ -1,15 +1,14 @@
 Scriptname PAX:RamPlate extends PAX:Defend
-{Juggernaut's left arm: a block, or a bash with a gun (PAX:Defend), knocks back every enemy close in front, the way the game's Pain Train does it. No damage of its own.
-Giants are too heavy: they stagger. Only those hostile to the wearer are touched, so never settlers or companions. A block that reaches nobody costs no rest.
+{Juggernaut's left arm: every block with fists or a melee weapon (PAX:Defend) knocks back every enemy close in front, the way the game's Pain Train does it. No damage of its own.
+Giants are too heavy: they stagger. Only those hostile to the wearer are touched, so never settlers or companions. Not on a gun bash: that made it an attack, and could
+lock a boss down (owner, 2026-12-26). No cooldown (owner, same day).
 Runs while the arm is worn: an effect of its worn enchantment (build/juggernaut.py). People are found as in PAX:PharosBeacon.}
 
 ; Settings (script constants: changing them needs only a recompile). 70 units are about a meter.
 bool Property Testing = true AutoReadOnly      ; messages, for the test
 float Property Reach = 220.0 AutoReadOnly      ; about 3 meters
 float Property HalfAngle = 60.0 AutoReadOnly   ; degrees to each side of straight ahead
-float Property Force = 8.0 AutoReadOnly        ; Pain Train's is 9, the World Series bat's 10 to 15
-float Property Rest = 5.0 AutoReadOnly         ; seconds from one shove to the next
-int Property RestTimer = 2 AutoReadOnly        ; id 1 is Defend's
+float Property Force = 5.5 AutoReadOnly        ; 8 threw them too far (owner, 2026-12-26); meant for about half the distance. Pain Train's is 9
 
 Actor wearer
 Spell stagger
@@ -18,7 +17,7 @@ Keyword noStagger
 Keyword behemoth
 Keyword queen
 bool active
-bool resting
+bool busy
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()
@@ -44,7 +43,6 @@ EndEvent
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	active = false
 	Unwatch()
-	CancelTimer(RestTimer)
 EndEvent
 
 Function Gather(int aiKeyword, Actor[] caught)
@@ -64,10 +62,10 @@ Function Gather(int aiKeyword, Actor[] caught)
 EndFunction
 
 Function Defended()
-	If !active || resting
+	If !active || busy || HoldsGun()           ; with a gun out it is a bash, not a block
 		Return
 	EndIf
-	resting = true                             ; at once: the search takes a few frames, and a second block must not start another
+	busy = true                                ; the search takes a few frames, and a second block must not start another
 	Actor[] caught = new Actor[0]
 	Gather(0x00013794, caught)                 ; ActorTypeNPC: people, synths, ghouls
 	Gather(0x0006D7B6, caught)                 ; ActorTypeSuperMutant
@@ -76,10 +74,9 @@ Function Defended()
 	Gather(0x0002CB73, caught)                 ; ActorTypeRobot
 	Gather(0x0006B4F2, caught)                 ; ActorTypeFeralGhoul
 	If !active || caught.Length == 0
-		resting = false
+		busy = false
 		Return
 	EndIf
-	StartTimer(Rest, RestTimer)
 	If clang
 		clang.Play(wearer)
 	EndIf
@@ -96,12 +93,5 @@ Function Defended()
 	If Testing
 		Debug.Notification("Ram plate: " + caught.Length + " shoved")
 	EndIf
+	busy = false
 EndFunction
-
-Event OnTimer(int aiTimerID)
-	If aiTimerID == RestTimer
-		resting = false
-	Else
-		Parent.OnTimer(aiTimerID)
-	EndIf
-EndEvent
