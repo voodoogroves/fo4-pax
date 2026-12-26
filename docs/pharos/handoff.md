@@ -12,14 +12,13 @@ Updated: 2026-12-25. Worktree: `work/wt-pharos`, branch `fix/pharos-beacon-check
 - **Played earlier as stand-ins, and working:** the flash (enemies stagger, settlers ignore it), Recon Sensors from the arm.
 - **Mechanics played 2026-12-25 and working (owner):** the right arm's Perception, the legs' carry weight, the flash, Medic Pump.
 - **The beacon's boost works (played 2026-12-25):** a friend read 1 damage resistance without it, 51 lit and 51 after the next round.
-- **No head in the helmet (owner's screenshot): fixed in the build 2026-12-25, not played.** The helmet has its own addon now (`HELMET_SLOTS` in `build/pharos.py`) that leaves the face and beard free and hides the hair, as the diving suit's own helmet does. Nothing needs crafting again.
+- **The head in the helmet:** the T-51's slots hid it; the helmet has its own addon now (`HELMET_SLOTS` in `build/pharos.py`). Played 2026-12-25: the face shows, but bald, because the hair was still hidden. Now the same slots as Cherry Bomb's bowl, hair free: installed, not played.
 - **Sneaking (owner, played 2026-12-25):** "you can crouch but there is no hiding - they find you near instantly". The light is the suit's cost, as planned; no penalty of our own needed.
-- **Flicker: built and installed 2026-12-25, not played.** The lantern's flame and halo (`flicker` in `models/writepharos.py`: `FLICKER_LOW`, `FLICKER_TIME`) and the light it casts (`FLICKER` in `build/pharos.py`). Each runs on its own, so they do not dip together.
+- **Flicker: played 2026-12-25,** "light looks good" (owner). The lantern's flame and halo (`flicker` in `models/writepharos.py`: `FLICKER_LOW`, `FLICKER_TIME`) and the light it casts (`FLICKER` in `build/pharos.py`). Each runs on its own, so they do not dip together.
 - `Testing` is on in all three scripts.
 
 ## Next
-1. **Play the helmet:** a face behind the grille, nothing poking through? If the old look sticks, take the helmet off and put it back on. Also open: first-person arms.
-   Then the flicker: does the flame move, does the ground light, is it too much? No crash putting the torso on?
+1. **Play the helmet:** hair showing, and none of it through the metal? Also open: first-person arms.
 2. Then: the owner's pass over the words and the recipes' odd parts, `Testing` off.
 
 Knobs: the top of `build/pharos.py` (flash, light, `BEACON_RESIST`, `EXTRAS`), `Rest` in `PharosFlash.psc`, `Radius` in `PharosBeacon.psc`, `RAMP` in `models/makepharos.py` (paint).

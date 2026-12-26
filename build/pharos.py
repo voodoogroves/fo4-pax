@@ -31,9 +31,9 @@ BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x02000A2A, 0x02000A2B, 0x02000
 NAMING, SENSOR_ARM = 0x02000A34, 0x02000A44                 # one set of naming rules for all six; Sensor Array for an arm
 BEACON_EFFECT, BEACON_ENCH, BEACON_SPELL = 0x02000A45, 0x02000A46, 0x02000A47
 HELMET_ADDON, VANILLA_ADDON = 0x02000A48, 0x140C48
-# What the helmet covers: 30, 31 (hair), 46, 47, 49 (headband, eyes, mouth), 50, 52. Not 32 (face) or 48 (beard): the grille shows the wearer's face, as the
-# diving suit's own helmet does. With the T-51's slots there was no head in it (owner, 2026-12-25).
-HELMET_SLOTS = sum(1 << n - 30 for n in (30, 31, 46, 47, 49, 50, 52))
+# The helmet leaves the whole head free, hair too, as Cherry Bomb's bowl does: the grille shows it. With the T-51's slots there was no head in it, and with
+# only the hair hidden the wearer was bald (owner, both 2026-12-25).
+HELMET_SLOTS = cherrybomb.HELMET_SLOTS
 BEACON_INDEX = 3520                                        # the number in PharosLamp.nif's light node; vanilla's end at 283
 HEADLAMP_LIGHT, HEADLAMP_NODE, T51_LAMP, T51_TORSO = 0x13A141, 0x176D86, 0x16B6E6, 0x1739BC
 FLICKER = (0.333, 0.25, 0.5)                               # the light's: speed, strength, wobble. The game's candles use 0.333, 0.45, 0.5; ours reaches seven times as far
