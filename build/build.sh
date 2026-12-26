@@ -109,8 +109,8 @@ for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg; do
 done
 cp "$PA/pa_t51_body_1st.nif" "$CB/CherryBombTorso_1st.nif" 2>/dev/null || true
 
-# The Sapper T-51 torso: the Handy's pincer arm on the back plate. First person is the plain T-51's.
-python3 -I "$REPO/models/writesapper.py" "$MESHES" "$CB/SapperTorso.nif"
+# The Sapper T-51: the Handy's pincer arm on the back plate, a neck guard, and tools strapped on all six pieces.
+"$REPO/build/sapper-quick.sh" --models-only
 
 # Sentry on the T-60: sentry-bot arms, legs and chest plate, a manhole-cover shield. The helmet stays the T-60's. First person is the plain T-60's.
 SN="$MOD/Meshes/PAX/Armor"
@@ -188,6 +188,6 @@ python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 "$REPO/build/juggernaut-quick.sh" --models-only
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
-"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter,PharosFlash,PharosFlashHit,PharosBeacon,RamPlate,Countermeasures,ReturnFire,ReturnFireHit,SmokePuff}.pex "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff PAX:SapperHandy PAX:SapperSight
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter,PharosFlash,PharosFlashHit,PharosBeacon,RamPlate,Countermeasures,ReturnFire,ReturnFireHit,SmokePuff,SapperHandy,SapperSight}.pex "$MOD/Scripts/PAX/"
 echo "built $MOD"
