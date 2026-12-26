@@ -2,16 +2,16 @@
 
 **Job:** see what will blow up, set it off from far away, and shrug off the blast.
 **Frame:** T-51. **State:** all six pieces built, only the torso's arm played.
-**Look:** the game's black Railroad paint, fixed (the models name it, so no other paint changes it). Tidy, strapped-on tools, not junk. One Mr. Handy arm over the left shoulder. A bomb-suit neck guard.
+**Look:** the game's black Railroad paint, fixed (the models name it, so no other paint changes it). Tidy, strapped-on tools, not junk. One Mr. Handy arm over the left shoulder. A bomb-suit neck guard. Tools on a limb lie along its bone (owner, 2026-12-26).
 
 | Piece | Effect | Look |
 |---|---|---|
-| Torso | **Handy:** tools hit harder, throws go farther | Mr. Handy arm, heavy combat armor's neck protector |
+| Torso | **Handy:** tools hit harder, throws go farther | Mr. Handy arm, heavy combat armor's neck protector, two pouches low on the chest, a small fire extinguisher across the lower back |
 | Helmet | **Hazard sight:** things that explode light up | The Railway Rifle's reflex sight over the right eye |
-| Left arm | Dense: explosions hurt less | Wrench and screwdriver |
+| Left arm | Dense: explosions hurt less | Wrench, wire cutters (the smithing tongs, made small; the game has no cutters), screwdriver |
 | Right arm | Plain, open | Blowtorch |
-| Left leg | Kinetic Dynamo | Operator sledgehammer on the thigh, pouch on the calf |
-| Right leg | Stagger reduction (Berserker's, a right leg too) | Operator wrench on the thigh, pouch on the calf |
+| Left leg | Kinetic Dynamo | Operator sledgehammer outside the thigh, pouch on the calf |
+| Right leg | Stagger reduction (Berserker's, a right leg too) | Operator wrench outside the thigh, pouch on the calf |
 
 **Numbers:** all starting guesses. Lining C on every piece. Tools +25% damage. Throw speed 1.4 times. Sight 2000 units (about 28 m), at most 40 things lit, looks again every 2 s.
 **Tools:** Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle; the Creation Club Nailgun and Saw Blade Launcher if that pack is installed (it is not required).
