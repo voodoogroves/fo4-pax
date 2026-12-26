@@ -1,9 +1,12 @@
-"""Pharos's records (docs/pharos/sheet.md). Prototype: only the flash and the sensors, put into PAX by build/test/flash.sh; a normal build does not load this. Standard library.
+"""Pharos's records (docs/pharos/sheet.md). Prototype: only the flash, the sensors and the beacon's light, put into PAX by build/test/flash.sh; a normal build does not load this. Standard library.
 
 The flash: a block or a gun bash (papyrus/PAX/PharosFlash.psc, on Defend) sends a shell from each launcher tube. Each bursts about 5 m ahead, 30 degrees to its own
 side, in a white flash with no damage and no push. As with Cherry Bomb's flares, the blast carries an enchantment that only reaches those hostile to the player;
 its script (PharosFlashHit.psc) has the player stagger each one, so settlers and companions are left alone.
 Recon Sensors: vanilla only asks whether the player has the effect (AliasTargetingScopeScript), so the arm wears the vanilla enchantment as it is.
+The beacon's light: our own light, light node (ADDN) and lamp model, as each vanilla lamp color has its own, so no vanilla record changes. The lamp hangs on the
+helmet (a light node only works in a headlamp model) and shines from the lantern, whose pole is part of the torso (models/writepharos.py), between the launchers.
+The flash's model is ours too: models/writeflash.py, the pulse grenade's without the electricity.
 Ids: Pharos's block, 0x02000A20 to 0x02000A5F; never reused.
 """
 import struct
@@ -15,6 +18,10 @@ from cherrybomb import vanilla
 FLASH_EFFECT, FLASH_ENCH, FLASH_GUN, FLASH_SHOT = 0x02000A20, 0x02000A21, 0x02000A22, 0x02000A23
 FLASH_BLAST, BLAST_ENCH, HIT_EFFECT, STAGGER = 0x02000A24, 0x02000A25, 0x02000A26, 0x02000A27
 FLASH_LIGHT, FLASH_SCREEN = 0x02000A28, 0x02000A29
+BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x02000A2A, 0x02000A2B, 0x02000A2C, 0x02000A2D
+BEACON_INDEX = 3520                                        # the number in PharosLamp.nif's light node; vanilla's end at 283
+HEADLAMP_LIGHT, HEADLAMP_NODE, T51_LAMP, T51_TORSO = 0x13A141, 0x176D86, 0x16B6E6, 0x1739BC
+BEACON_RADIUS, AMBER = 1800, (255, 190, 100)               # as the wide lamp test, played 2026-12-23
 RECON_ENCH = 0x185922                                      # EnchReconScopeEquipped
 
 PULSE_BLAST, GRENADE_LIGHT, SCREEN = 0x15B07E, 0xD8F99, 0x64C26      # pulseGrenadeExplosion, ExplosionLightGrenadeWhite, ExplosionFlash
@@ -66,6 +73,8 @@ def blast():
     for tag, data in vanilla("EXPL", PULSE_BLAST):
         if tag == "EDID":
             data = b"PAXPharosFlashBlast\0"
+        elif tag == "MODL":
+            data = b"PAX\\Effects\\PharosFlash.nif\0"
         elif tag == "EITM":
             data = struct.pack("<I", BLAST_ENCH)
         elif tag == "MNAM":
@@ -105,6 +114,29 @@ def stagger():
         raise SystemExit("FAIL: the stagger spell is not as expected")
     words = {"EDID": b"PAXPharosStagger\0", "FULL": b"Pharos Flash\0", "DESC": b"\0", "EFIT": struct.pack("<fII", STAGGER_POWER, 0, 0)}
     return record("SPEL", STAGGER, b"".join(sub(t, words.get(t, d)) for t, d in source))
+
+
+def beacon():
+    """The beacon's light, its light node, and the lamp and torso model mods, as (tag, [records]) groups."""
+    light, node = [], []
+    for tag, data in vanilla("LIGH", HEADLAMP_LIGHT):
+        if tag == "EDID":
+            data = b"PAXPharosBeaconLight\0"
+        elif tag == "DATA":                                # radius, color, flags: a spotlight (0x4000) becomes a light all round (0x8000)
+            flags = struct.unpack_from("<I", data, 12)[0]
+            if struct.unpack_from("<I", data, 4)[0] != 1024 or not flags & 0x4000:
+                raise SystemExit("FAIL: the headlamp's light is not laid out as expected")
+            data = data[:4] + struct.pack("<I", BEACON_RADIUS) + bytes(AMBER) + data[11:12] + struct.pack("<I", flags & ~0x4000 | 0x8000) + data[16:]
+        light.append(sub(tag, data))
+    for tag, data in vanilla("ADDN", HEADLAMP_NODE):
+        data = {"EDID": b"PAXPharosBeaconNode\0", "DATA": struct.pack("<I", BEACON_INDEX), "LNAM": struct.pack("<I", BEACON_LIGHT)}.get(tag, data)
+        node.append(sub(tag, data))
+    mods = []
+    for own, source, edid, name, model in ((LAMP_MOD, T51_LAMP, "PAXPharosLamp", "Pharos Beacon", b"PharosLamp.nif"),
+                                           (TORSO_MOD, T51_TORSO, "PAXPharosTorsoModel", "Pharos Torso", b"PharosTorso.nif")):
+        words = {"EDID": edid.encode() + b"\0", "FULL": name.encode() + b"\0", "DESC": b"\0", "MODL": b"PAX\\Armor\\" + model + b"\0"}
+        mods.append(record("OMOD", own, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", source) if t != "MODT")))      # MODT lists the old model's textures
+    return [("LIGH", [record("LIGH", BEACON_LIGHT, b"".join(light))]), ("ADDN", [record("ADDN", BEACON_NODE, b"".join(node))]), ("OMOD", mods)]
 
 
 def flash():

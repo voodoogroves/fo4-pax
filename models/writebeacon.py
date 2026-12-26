@@ -11,6 +11,11 @@ With --arm, IN is a first-person power armor arm (pa_t51_larm_1st.nif): the game
 person, so the light goes on the arm's forearm bone node as a new value node there instead.
 With --move X,Y,Z (INDEX ignored), the model's own AddOnNode121 is shifted by that much in the lamp's frame (+Y is
 forward) and no second node is added: the lamp's light, whatever it is, comes from the new place.
+
+  python3 -I writebeacon.py IN.nif OUT.nif INDEX --own X,Y,Z HELMET.nif SKELETON.nif
+
+Pharos's own lamp: the model's one light node becomes AddOnNode<INDEX>, so our ADDN record's light is spawned and no vanilla record is
+touched, and it moves to X,Y,Z in suit space (the lamp hangs on the helmet's p-Headlamp point, on the HEAD bone, so it turns with the head).
 The output is derived from game files: keep it out of every repo.
 """
 import os
@@ -44,7 +49,41 @@ def write(nif, blocks, names, strings, out):
     return data
 
 
+def own_lamp(src, out, index, at, helmet, skeleton):
+    place = runpy.run_path(os.path.join(HERE, "writesapper.py"))["place"]
+    nif = Nif(src)
+    blocks = [bytes(block_of(nif, i)) for i in range(len(nif.blocks))]
+    names, strings = [b[0] for b in nif.blocks], list(nif.strings)
+    raw = bytes(block_of(Nif(helmet), 1))
+    w, qx, qy, qz, *t = struct.unpack_from("<7f", raw, raw.index(b"p-Headlamp") + 10)
+    turn = ((1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy - qz * w), 2 * (qx * qz + qy * w)),
+            (2 * (qx * qy + qz * w), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz - qx * w)),
+            (2 * (qx * qz - qy * w), 2 * (qy * qz + qx * w), 1 - 2 * (qx * qx + qy * qy)))
+    head = place["to_bone"](place["skeleton"](skeleton)["HEAD"], at)
+    want = tuple(sum(turn[r][c] * (head[r] - t[r]) for r in range(3)) for c in range(3))      # in the lamp's frame
+    node = next(i for i, n in enumerate(names) if n == "BSValueNode" and strings[struct.unpack_from("<i", blocks[i])[0]] == "AddOnNode121")
+    parent = next(i for i, n in enumerate(names) if n == "NiNode" and struct.pack("<Ii", 1, node) in blocks[i])
+    if any(abs(a - b) > 2e-3 for a, b in zip(struct.unpack_from("<9f", blocks[parent], 28), (1, 0, 0, 0, 1, 0, 0, 0, 1))):
+        raise SystemExit("FAIL: the node that holds the lamp's light is turned")      # upright: the places simply add up
+    base = struct.unpack_from("<3f", blocks[parent], 16) if strings[struct.unpack_from("<i", blocks[parent])[0]] == "Helper" else (0.0, 0.0, 0.0)
+    was = struct.unpack_from("<3f", blocks[node], 16)
+    new = bytearray(blocks[node])
+    strings.append("AddOnNode%d" % index)
+    struct.pack_into("<i", new, 0, len(strings) - 1)
+    struct.pack_into("<3f", new, 16, *(want[k] - base[k] for k in range(3)))
+    struct.pack_into("<I", new, len(new) - 5, index)
+    blocks[node] = bytes(new)
+    write(nif, blocks, names, strings, out)
+    check = Nif(out)
+    found = [(check.string(struct.unpack_from("<i", check.d, o)[0]), struct.unpack_from("<I", check.d, o + s - 5)[0]) for (k, o, s) in check.blocks if k == "BSValueNode"]
+    if found != [("AddOnNode%d" % index, index)]:
+        raise SystemExit("FAIL: reads back as %r" % found)
+    print("wrote %s; %r; light moved %r in the lamp's frame" % (out, found, tuple(round(want[k] - base[k] - was[k], 1) for k in range(3))))
+
+
 def main():
+    if len(sys.argv) == 8 and sys.argv[4] == "--own":
+        return own_lamp(sys.argv[1], sys.argv[2], int(sys.argv[3]), tuple(float(x) for x in sys.argv[5].split(",")), sys.argv[6], sys.argv[7])
     if len(sys.argv) not in (4, 5, 6):
         sys.exit(__doc__)
     src, out, index = sys.argv[1], sys.argv[2], int(sys.argv[3])

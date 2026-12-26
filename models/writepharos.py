@@ -13,6 +13,7 @@ that number and our light makes the game spawn it; build/test/build_beacon.py). 
 keep it out of every repo.
 """
 import argparse
+import math
 import os
 import runpy
 import struct
@@ -31,6 +32,7 @@ LIT = ("FogCondensorMesh:0", "FogCondensorMesh:1")
 
 
 HOUSING_PARTS = (0, 1, 5)      # lighthouse01.nif: lantern room, roof, inner column (all in "LighthouseGeometry:2 - ...")
+CUT = [None]                   # --cut: nothing of the pole below this height
 ALPHA = {}                     # shape tag -> (source nif, alpha block): copied with the shader
 
 
@@ -64,6 +66,8 @@ def pole_shapes(pole, bones, scale, foot, y, names=LIT, only=None, tag_as=None):
         data = shape_data(src, name)
         where, order, tris_out = {}, [], []
         for shape, tris in parts[name]:
+            if CUT[0] is not None:
+                tris = [t for t in tris if max(shape["verts"][i][2] for i in t) * scale + foot > CUT[0]]
             for t in tris:
                 for i in t:
                     if i not in where:
@@ -74,6 +78,8 @@ def pole_shapes(pole, bones, scale, foot, y, names=LIT, only=None, tag_as=None):
         for i, p in order:
             raw = data["vertices"][i]
             v = (p[0] * scale, p[1] * scale + y, p[2] * scale + foot)
+            if CUT[0] is not None:
+                v = (v[0], v[1], max(v[2], CUT[0]))
             p0 = place["to_bone"](bones[BODY_BONE], v)
             dj = lambda d, v=v, p0=p0: unit(sub(place["to_bone"](bones[BODY_BONE], tuple(v[a] + d[a] for a in range(3))), p0))
             bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
@@ -155,6 +161,8 @@ def main():
     ap.add_argument("--tubes-only", action="store_true", help="the torso gets the launcher tubes only (the beacon is on the helmet)")
     ap.add_argument("--no-effects", action="store_true", help="fault finding: leave out the flame and halo effect shapes")
     ap.add_argument("--glow", type=float, default=1.0, help="multiplier on the flame and halo shaders' emissive multiple")
+    ap.add_argument("--lean", type=float, default=0.0, help="torso only: lean the beacon forward this many degrees about its foot, as the launchers do")
+    ap.add_argument("--cut", type=float, help="torso only: end the pole at this height (before the lean)")
     ap.add_argument("--housing", help="lighthouse01.nif: put its lantern room round the flame")
     ap.add_argument("--housing-scale", type=float, default=0.038)
     ap.add_argument("--housing-base", type=float, default=198.0, help="z of the housing's floor")
@@ -184,8 +192,12 @@ def main():
     else:
         bones = place["skeleton"](os.path.join(pa, "skeleton.nif"))
         mock["PA"] = pa + "/"
-        y = mp["TANK_Y"] + 5.0                               # the launchers' own forward shift, as the mockup
+        y = args.y if args.y is not None else mp["TANK_Y"] + 5.0      # the launchers' own forward shift, as the mockup
         tube_v, tube_t, tube_src, tube_shader = launcher_shape(meshes, bones)
+        if args.lean:                                        # everything placed from here on is the beacon's
+            straight, c, n = place["to_bone"], math.cos(math.radians(args.lean)), math.sin(math.radians(args.lean))
+            place["to_bone"] = lambda bone, v: straight(bone, (v[0], y + (v[1] - y) * c + (v[2] - args.foot) * n, args.foot - (v[1] - y) * n + (v[2] - args.foot) * c))
+        CUT[0] = args.cut
         shapes_ = [("PAXPharosTubes", tube_v, tube_t, tube_src, tube_shader)] + ([] if args.tubes_only else pole_shapes(args.pole, bones, args.scale, args.foot, y))
     if args.housing and not args.tubes_only:
         hs = args.housing_scale
