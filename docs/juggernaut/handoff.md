@@ -14,6 +14,8 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 - Quick rebuild: `build/juggernaut-quick.sh`.
 - **Name: Aegis** (owner, 2026-12-26). Files, scripts and records keep `juggernaut`, as Bulwark's keep `sentry`.
 
+- **Round 5 (built 2026-12-26, not played):** back drums up beside the launchers, a tank port with a fusion core each side below, lamp 3 higher; the return fire's pairs fire 0.1 s apart (`Beat`). [`notes.md`](notes.md), "Round 5".
+
 ## Next
 1. Not sure yet: a settler right beside the enemies when the ram plate goes off (settlers nearby were fine). The racks beside the neck look good (owner, 2026-12-26).
 2. The return fire's smoke clears by itself (owner, 2026-12-26). Half damage on the countermeasures seems right (owner, 2026-12-26, standing still under fire). Energy resistance is a quirk of the game, not of PAX: nothing to do (owner, 2026-12-26).

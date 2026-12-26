@@ -202,3 +202,17 @@ if o["vent"]:
         for q in (P[4],P[5]):
             b=L["bounds"]([(1,(sh,q))]); c=[sum(x)/2 for x in b]; s=-1 if c[0]<0 else 1; k=o["vk"]
             p=(VENT,(dict(sh,verts=[(s*o["vx"]+k*(v[0]-c[0]),o["vy"]+k*(v[1]-c[1]),o["vz"]+k*(v[2]-c[2])) for v in sh["verts"]]),q)); kit.append(p); print("vent","  ".join("%s %.1f..%.1f"%("XYZ"[a],*L["bounds"]([p])[a]) for a in range(3)))
+
+if o["low"]:                                            # what fills the drums' first place, under the launchers: 1 small copies of them, 2 the tank's round ports with a fusion core in each, 3 the tank's canisters, upright
+    def bitat(sh,q,at,k,turn=lambda d:d):
+        c=[sum(x)/2 for x in L["bounds"]([(1,(sh,q))])]
+        kit.append((VENT,(dict(sh,verts=[tuple(at[a]+w for a,w in enumerate(turn([k*(v[a]-c[a]) for a in range(3)]))) for v in sh["verts"]]),q)))
+    bot={sh["name"]:sh for sh in L["Nif"](L["S"]+"torsosentrybot.nif").shapes()}; tank_=next(iter(L["Nif"](SRC+"meshes/setdressing/tank/tank.nif").shapes())); TP=sorted(L["loose_parts"](tank_),key=len,reverse=True)
+    for s in (-1,1):
+        at=(s*o["lx"],o["ly"],o["lz"]); k=o["lk"]
+        if o["low"]==1:
+            sh=next(v for n,v in bot.items() if n.startswith("TorsoSentryBot")); P=sorted(L["loose_parts"](sh),key=len,reverse=True)[4:6]
+            q=next(q for q in P if s*sum(L["bounds"]([(1,(sh,q))])[0])>0); bitat(sh,q,at,.42*k)
+        elif o["low"]==2:
+            core=next(v for n,v in bot.items() if n.startswith("FusionCore01")); bitat(tank_,TP[50],at,.58*k); bitat(core,core["tris"],(at[0],at[1]-4*k,at[2]),.95*k)
+        else: bitat(tank_,TP[18],at,.25*k,lambda d,s=s:(s*d[2],-d[1],d[0]))
