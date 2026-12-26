@@ -22,7 +22,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | New layout built, not played | Play checklist, words | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | New layout built, shotguns played | Play checklist, words | [sheet](scrappy/sheet.md) |
 | 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |
-| 9 | [Pharos](pharos/handoff.md) | T-51 | Prototype: all six pieces played once; lamps and light fixed and played; third round (legs) built, not played | Play the fixes, words | [sheet](pharos/sheet.md) |
+| 9 | [Pharos](pharos/handoff.md) | T-51 | Prototype: look and effects played and working; the face in the helmet built, not played | Play the helmet, words | [sheet](pharos/sheet.md) |
 
 The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
 
@@ -33,7 +33,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
 2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
 3. **Reshaping the built suits is done**; all of it is in `main` and waits for the check session.
-4. Fit Sapper in small rounds in game. Pharos: play the round of fixes ([handoff](pharos/handoff.md)).
+4. Fit Sapper in small rounds in game. Pharos: play the helmet, then the words ([handoff](pharos/handoff.md)).
 5. **The one check session** for everything: [`play-session.md`](play-session.md).
 
 ## Also in 1.0

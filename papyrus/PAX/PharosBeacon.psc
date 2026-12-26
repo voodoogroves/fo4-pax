@@ -50,36 +50,12 @@ Function Gather(int aiKeyword, Actor[] friends)
 	EndWhile
 EndFunction
 
-; For the test: one friend's damage resistance without the spell, with it, after a normal round (taken off and cast again at once), and cast again on top.
-; Good: 50 more, then the same. Third back at the first: taking it off also takes the new one. Fourth 100 more: it adds up unless it is taken off.
-string Function Measure(Actor akFriend, ActorValue akResist)
-	akFriend.DispelSpell(shelter)
-	Utility.Wait(1.0)
-	int without = akFriend.GetValue(akResist) as int
-	shelter.Cast(akFriend, akFriend)
-	Utility.Wait(1.0)
-	int lit = akFriend.GetValue(akResist) as int
-	akFriend.DispelSpell(shelter)
-	shelter.Cast(akFriend, akFriend)
-	Utility.Wait(1.0)
-	int nextRound = akFriend.GetValue(akResist) as int
-	shelter.Cast(akFriend, akFriend)
-	Utility.Wait(1.0)
-	int onTop = akFriend.GetValue(akResist) as int
-	Return " Armor: " + without + " without, " + lit + " lit, " + nextRound + " next round, " + onTop + " on top"
-EndFunction
-
 Function Shine()
 	Actor[] friends = new Actor[0]
 	Gather(0x00013794, friends)      ; ActorTypeNPC: people, synths, ghouls
 	Gather(0x00013795, friends)      ; ActorTypeCreature: Dogmeat, brahmin
 	Gather(0x0002CB73, friends)      ; ActorTypeRobot
 	Gather(0x0006D7B6, friends)      ; ActorTypeSuperMutant
-	ActorValue resist = Game.GetForm(0x000002E3) as ActorValue      ; DamageResist
-	string report = ""
-	If Testing && friends.Length > 0 && friends.Length != lastCount
-		report = Measure(friends[0], resist)
-	EndIf
 	int i = 0
 	While i < friends.Length
 		friends[i].DispelSpell(shelter)
@@ -87,7 +63,7 @@ Function Shine()
 		i += 1
 	EndWhile
 	If Testing && friends.Length != lastCount
-		Debug.Notification("Beacon: " + friends.Length + " friends." + report)
+		Debug.Notification("Beacon: " + friends.Length + " friends in the light")
 	EndIf
 	lastCount = friends.Length
 EndFunction

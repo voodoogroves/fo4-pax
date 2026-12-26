@@ -1,7 +1,7 @@
 # Pharos: build sheet
 
 **Job:** a walking lighthouse: stay in the light and you are safe, come at it and you are blinded.
-**Frame:** T-51. **State:** prototype; all six pieces built and played once (2026-12-25); a round of fixes to the look is built, not played.
+**Frame:** T-51. **State:** prototype; all six pieces built, their look and effects played (2026-12-25); the face in the helmet is built, not played.
 **Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, the sentry launcher tubes on the back, diver tank low on the back, a small red lamp in the middle of the left shoulder pad and a green one on the right. The whole suit: `models/mockup_pharosfull.py`.
 
 Agreed with the owner, 2026-12-25. All of it is built; what was played says so below.
