@@ -18,7 +18,7 @@ It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and ne
 
 **Round 4 (2026-12-26, after the fourth play):** the gap behind the calves looked worse (owner: moved "up" and not "in"). Measured: round 2 had moved the piece in and up, and 4 were still open behind the shin. Now `ry=-8 rz=42` (further in, lower; past about -6.5 the shin breaks through), `snug=.75` (the outer side of the calf piece and of the front shell come in together: with only the calf piece, the hollow just moves outward), `short=.65` (the U's two sides a third shorter, owner's idea; at .4 the shell's inside shows). The writer finds the arch's gold on the undistorted piece (`plain`), so these knobs can change freely.
 
-**Round 5 (2026-12-26, built, not played):** owner: the back drums looked too big for their place, and the lamp sat low. The two ribbed drums, same size, moved up beside the back launchers, behind the shoulders (`vx=26 vy=-25 vz=124`); where they were, the tank's round hexagonal port with a sentry bot's fusion core in it, one each side (`low=2`, picked from three; `1` is small drums, `3` the tank's canisters, the runner-up). The cores keep the game's own material. The lamp is 3 higher, at (0, 21.45, 124.5); the cowl's flat front ends at about 126. To check: a raised arm against the drums. **After the first look (owner, same day):** the ports and cores turned in toward the spine by 30 degrees, their outer ends up by 15, and 2 deeper into the back (`lin=30 lup=15 ly=-21`); the lamp 1.45 deeper into the cowl, at (0, 20.0, 124.5).
+**Round 5 (2026-12-26, built, not played):** owner: the back drums looked too big for their place, and the lamp sat low. The two ribbed drums, same size, moved up beside the back launchers, behind the shoulders (`vx=26 vy=-25 vz=124`); where they were, the tank's round hexagonal port with a sentry bot's fusion core in it, one each side (`low=2`, picked from three; `1` is small drums, `3` the tank's canisters, the runner-up). The cores keep the game's own material. The lamp is 3 higher, at (0, 21.45, 124.5); the cowl's flat front ends at about 126. To check: a raised arm against the drums. **After the first look (owner, same day):** the ports and cores face out by 30 degrees and down by 15 (their buried ends go in and up; the other way round was a misreading), and 2 deeper into the back (`lin=-30 lup=-15 ly=-21`); the lamp 1.45 deeper into the cowl, at (0, 20.0, 124.5).
 
 The table below is C9 itself; the settings in use are `C9` in `models/writejuggernaut.py`.
 
@@ -53,6 +53,11 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 **Its own system (owner):** a different thing from the PAX sets, maybe its own phase. An end-game suit you configure: a baseline of built-in abilities, plus your own choice of mod on each piece. The frame is an ordinary T-51 for now.
 
 **The base suit is a tank chassis (owner).** "Avoid offense" is a rule for the base only. Players choose offense or utility through the mods, power attacks or punching for example. The list: [`mods.md`](mods.md).
+
+**Slots, where it will likely end up (owner, 2026-12-26: "I think in the end"):**
+- **Material:** set, the player cannot change it. Which one is open.
+- **PAX Aegis slot:** mostly locked, holding the piece's own bonus; some pieces may get options there later.
+- **T-51 mod slot:** a curated list for each piece ([`mods.md`](mods.md)).
 
 **Seven points, one of each SPECIAL (owner):** one to operate the suit at all, and one per piece. A piece's point turns on its Juggernaut bonus and lets it take a curated mod. The points can be bought back, so the price is about seven level-ups.
 

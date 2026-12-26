@@ -214,7 +214,7 @@ if o["low"]:                                            # what fills the drums' 
             sh=next(v for n,v in bot.items() if n.startswith("TorsoSentryBot")); P=sorted(L["loose_parts"](sh),key=len,reverse=True)[4:6]
             q=next(q for q in P if s*sum(L["bounds"]([(1,(sh,q))])[0])>0); bitat(sh,q,at,.42*k)
         elif o["low"]==2:
-            # each port and its core turn as one: the outer end up by lup degrees, then in toward the spine by lin (owner, 2026-12-26)
+            # each port and its core turn as one: the outer end up by lup degrees, then in toward the spine by lin; below 0 is down and out (owner, 2026-12-26)
             import math
             u,w=math.radians(o["lup"]),math.radians(o["lin"])
             def aim(d,s=s):
