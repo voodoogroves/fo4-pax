@@ -15,7 +15,7 @@ forward) and no second node is added: the lamp's light, whatever it is, comes fr
   python3 -I writebeacon.py IN.nif OUT.nif INDEX --own X,Y,Z HELMET.nif SKELETON.nif
 
 Pharos's own lamp: the model's one light node becomes AddOnNode<INDEX>, so our ADDN record's light is spawned and no vanilla record is
-touched, and it moves to X,Y,Z in suit space (the lamp hangs on the helmet's p-Headlamp point, on the HEAD bone, so it turns with the head).
+touched, and it moves to X,Y,Z in suit space (the lamp hangs on the p-Headlamp point of HELMET, on whatever bone that names: HEAD in the game's own, Chest in Pharos's).
 The output is derived from game files: keep it out of every repo.
 """
 import os
@@ -56,21 +56,34 @@ def own_lamp(src, out, index, at, helmet, skeleton):
     names, strings = [b[0] for b in nif.blocks], list(nif.strings)
     raw = bytes(block_of(Nif(helmet), 1))
     w, qx, qy, qz, *t = struct.unpack_from("<7f", raw, raw.index(b"p-Headlamp") + 10)
+    size = next(n for n in range(1, 40) if struct.pack("<I", n) == raw[raw.index(b"p-Headlamp") - 8 - n:raw.index(b"p-Headlamp") - 4 - n])
+    bone = raw[raw.index(b"p-Headlamp") - 4 - size:raw.index(b"p-Headlamp") - 4].decode()
     turn = ((1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy - qz * w), 2 * (qx * qz + qy * w)),
             (2 * (qx * qy + qz * w), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz - qx * w)),
             (2 * (qx * qz - qy * w), 2 * (qy * qz + qx * w), 1 - 2 * (qx * qx + qy * qy)))
-    head = place["to_bone"](place["skeleton"](skeleton)["HEAD"], at)
+    head = place["to_bone"](place["skeleton"](skeleton)[bone], at)
     want = tuple(sum(turn[r][c] * (head[r] - t[r]) for r in range(3)) for c in range(3))      # in the lamp's frame
     node = next(i for i, n in enumerate(names) if n == "BSValueNode" and strings[struct.unpack_from("<i", blocks[i])[0]] == "AddOnNode121")
     parent = next(i for i, n in enumerate(names) if n == "NiNode" and struct.pack("<Ii", 1, node) in blocks[i])
     if any(abs(a - b) > 2e-3 for a, b in zip(struct.unpack_from("<9f", blocks[parent], 28), (1, 0, 0, 0, 1, 0, 0, 0, 1))):
         raise SystemExit("FAIL: the node that holds the lamp's light is turned")      # upright: the places simply add up
+    low = place["to_bone"](place["skeleton"](skeleton)[bone], (at[0], at[1], at[2] - 1.0))      # the light points along its node's own X: straight down
+    down = tuple(sum(turn[r][c] * (low[r] - head[r]) for r in range(3)) for c in range(3))
+    size = sum(x * x for x in down) ** 0.5
+    down = tuple(x / size for x in down)
+    side = (1.0, 0.0, 0.0) if abs(down[0]) < 0.9 else (0.0, 1.0, 0.0)
+    along = sum(a * b for a, b in zip(side, down))
+    side = tuple(a - along * b for a, b in zip(side, down))
+    size = sum(x * x for x in side) ** 0.5
+    side = tuple(x / size for x in side)
+    third = (down[1] * side[2] - down[2] * side[1], down[2] * side[0] - down[0] * side[2], down[0] * side[1] - down[1] * side[0])
     base = struct.unpack_from("<3f", blocks[parent], 16) if strings[struct.unpack_from("<i", blocks[parent])[0]] == "Helper" else (0.0, 0.0, 0.0)
     was = struct.unpack_from("<3f", blocks[node], 16)
     new = bytearray(blocks[node])
     strings.append("AddOnNode%d" % index)
     struct.pack_into("<i", new, 0, len(strings) - 1)
     struct.pack_into("<3f", new, 16, *(want[k] - base[k] for k in range(3)))
+    struct.pack_into("<9f", new, 28, *(axis[r] for r in range(3) for axis in (down, side, third)))
     struct.pack_into("<I", new, len(new) - 5, index)
     blocks[node] = bytes(new)
     shapes = list(nif.shapes())                              # the lamp's own housing shows nothing: it would stick out of the diver helmet, and the lantern is the lamp now
@@ -84,7 +97,7 @@ def own_lamp(src, out, index, at, helmet, skeleton):
     found = [(check.string(struct.unpack_from("<i", check.d, o)[0]), struct.unpack_from("<I", check.d, o + s - 5)[0]) for (k, o, s) in check.blocks if k == "BSValueNode"]
     if found != [("AddOnNode%d" % index, index)]:
         raise SystemExit("FAIL: reads back as %r" % found)
-    print("wrote %s; %r; light moved %r in the lamp's frame" % (out, found, tuple(round(want[k] - base[k] - was[k], 1) for k in range(3))))
+    print("wrote %s; %r; hangs on %s; light moved %r in the lamp's frame" % (out, found, bone, tuple(round(want[k] - base[k] - was[k], 1) for k in range(3))))
 
 
 def main():

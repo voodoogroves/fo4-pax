@@ -48,9 +48,14 @@ def hull(pts):
     return half(pts) + half(pts[::-1])
 
 
+LEVELS = {}          # hulls already worked out, by leg and height
+
+
 def skin(tris, z, angle):
     """The point of a rope pulled tight round the leg at level z, at this angle (0 = the wearer's right, 90 = front)."""
-    h = hull(section(tris, z))
+    if (id(tris), z) not in LEVELS:
+        LEVELS[id(tris), z] = hull(section(tris, z))
+    h = LEVELS[id(tris), z]
     c = tuple((min(p[k] for p in h) + max(p[k] for p in h)) / 2 for k in range(2))
     d = (math.cos(math.radians(angle)), math.sin(math.radians(angle)))
     best = 0.0
@@ -92,6 +97,101 @@ def wraps(tris, z0, turns, radius, start):
     return rope(path, radius)
 
 
+def lashed(tris, z0, turns, radius, angle):
+    """The rope round the calf, both its ends tied off (owner, 2026-12-25: they just stopped). Its two ends cross over the turns side by side at `angle`
+    and are tucked in behind them, one at the top and one at the bottom; a short band is pulled tight round the pair. Returns [rope, band]."""
+    pitch = radius * 1.95
+    top = turns * pitch
+    mean = sum(math.dist(skin(tris, z0 + top / 2, angle)[0], skin(tris, z0 + top / 2, angle + s)[0]) for s in (-6, 6)) / 12      # units along the skin in a degree
+
+    def spot(a, h, out):
+        """a: units round the leg from the knot, h: up from the first turn, out: off the skin."""
+        p, d = bed(tris, z0 + min(max(h, 0.0), top), angle + a / mean, radius)
+        return (p[0] + d[0] * out, p[1] + d[1] * out, z0 + h)
+    lie, over, w = radius * 0.8, radius * 2.6, radius * 1.05
+    down = [(-w, top + h, out) for h, out in tuck(radius, radius)[::-1]]      # from behind the top turn, over them all, into the first
+    down += [(-w, top * k, over) for k in (0.75, 0.5, 0.3)] + [(-w, 0.75 * pitch, over * 0.85), (-w * 0.6, 0.15 * pitch, lie * 1.2), (w, 0.0, lie)]
+    tail = [(-w, top, lie), (w * 0.6, top - 0.15 * pitch, over * 0.75), (w, top - 0.75 * pitch, over)]            # off the last turn, down over them all, in behind the first
+    tail += [(w, top * k, over) for k in (0.7, 0.5, 0.25)] + [(w, -h, out) for h, out in tuck(radius, radius)]
+    path = smooth([spot(*p) for p in down])
+    first, last = 1, int(turns * 30) - 1
+    for i in range(first, last + 1):
+        p, d = bed(tris, z0 + i / 30 * pitch, angle + i * 12, radius)
+        path.append((p[0] + d[0] * lie, p[1] + d[1] * lie, z0 + i / 30 * pitch))
+    path += smooth([spot(*p) for p in tail])
+    band = []
+    for i in range(int(2 * 16) + 1):                       # two turns round the pair, their ends hidden behind it
+        t = 2 * math.pi * (i / 16 - 0.25)
+        band.append(spot(w * 1.9 * math.cos(t), top / 2 + (i / 32 - 0.5) * pitch, over + radius * 1.75 * math.sin(t)))
+    return [rope(path, radius), rope(band, radius)]
+
+
+def bed(tris, z, angle, radius):
+    """`skin` for a rope of this thickness: it lies on the widest part of the leg it touches, not only on what is level with its middle."""
+    p, d = skin(tris, z, angle)
+    more = max((q[0] - p[0]) * d[0] + (q[1] - p[1]) * d[1] for q in (skin(tris, z + k * radius, angle)[0] for k in (-0.9, -0.45, 0, 0.45, 0.9)))
+    return (p[0] + d[0] * more, p[1] + d[1] * more, z), d
+
+
+def tuck(radius, own):
+    """A rope of thickness `own` curling round an outer turn of thickness `radius`, from in front of it to right behind it: (past the turn, off the skin)."""
+    far = radius + own * 0.95
+    return [(far * math.sin(math.radians(a)), radius * 0.8 + far * math.cos(math.radians(a))) for a in (0, 40, 80, 120, 160, 190)]
+
+
+def smooth(pts, steps=4):
+    """A soft curve through the points (Catmull-Rom)."""
+    out = []
+    for i in range(len(pts) - 1):
+        a, b, c, d = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, len(pts) - 1)]
+        for n in range(steps):
+            t = n / steps
+            out.append(tuple(0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3) for k in range(3)))
+    return out + [pts[-1]]
+
+
+def rest(parts, top, d, tris, deg, to, give=0.4):
+    """Hang these parts by `top`, their ring, from the point `to`: swung forward at the foot by deg, and leaning in against the leg: the foot goes out from
+    the ring only as far as it takes to lie on the armor (`give`: how deep it may press in). Returns the parts and the move."""
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    levels = {}
+
+    def inside(v):
+        """How deep a point is in the armor itself (not its hull)."""
+        z = round(v[2] * 2) / 2 + 0.013
+        if z not in levels:
+            pts = section(tris, z)
+            levels[z] = ([(min(p[k] for p in pts) + max(p[k] for p in pts)) / 2 for k in range(2)], list(zip(pts[::2], pts[1::2])), {})
+        mid, lines, reach = levels[z]
+        way = round(math.degrees(math.atan2(v[1] - mid[1], v[0] - mid[0])))
+        if way not in reach:
+            e, best = (math.cos(math.radians(way)), math.sin(math.radians(way))), 0.0
+            for p, q in lines:
+                f = (q[0] - p[0], q[1] - p[1])
+                den = e[0] * f[1] - e[1] * f[0]
+                if abs(den) > 1e-9:
+                    u = ((p[0] - mid[0]) * e[1] - (p[1] - mid[1]) * e[0]) / den
+                    if -1e-6 <= u <= 1 + 1e-6:
+                        best = max(best, ((p[0] - mid[0]) * f[1] - (p[1] - mid[1]) * f[0]) / den)
+            reach[way] = best
+        return reach[way] - math.dist(v[:2], mid)
+
+    def move(v, lean):
+        x, y, z = (v[k] - top[k] for k in range(3))
+        y, z = y * c - z * s, y * s + z * c
+        out = x * d[0] + y * d[1]
+        co, si = math.cos(math.radians(lean)), math.sin(math.radians(lean))
+        new, z = out * co - z * si, out * si + z * co
+        return (to[0] + x + (new - out) * d[0], to[1] + y + (new - out) * d[1], to[2] + z)
+    used = [p[0]["verts"][i] for _, p in parts for i in sorted({i for t in p[1] for i in t})]
+    used = [v for v in used if v[2] < top[2] - 2.0][::3]
+    lean = next((n / 2 for n in range(-20, 50) if max(inside(move(v, n / 2)) for v in used) <= give), None)
+    if lean is None:
+        raise SystemExit("FAIL: it does not fit against the leg")
+    print("   swung %.0f degrees, leaning out %.1f" % (deg, lean))
+    return [(colour, (dict(q, verts=[move(v, lean) for v in q["verts"]]), ts)) for colour, (q, ts) in parts]
+
+
 def pipe(tris, angle, z0, z1, radius, stand, bend=2.6):
     """A round pipe up the calf at this angle: out of the armor at z0, along it `stand` off the skin, back in at z1,
     with a collar at each end. Straight between its two bends, so it stays clear of the bulges."""
@@ -131,15 +231,30 @@ def hang(path, colour, scale, long_axis, tris, angle, z_top):
     return [put(p, colour, *axes, (scale,) * 3, at, anchor=anchor) for p in parts], at, d
 
 
+SMALL_PIPE = 143     # in front of the big one, on the plain plate (owner, 2026-12-25: at 200 it straddled a seam)
+PLUMB = 9.0        # degrees: standing, the calf leans forward about this much, and what hangs from it should not (owner, 2026-12-25; measured on the screenshot)
+
+
 def gear(side, tris, anchor=0.115, buoy=0.36, radius=0.75, z=41.0):
     """What hangs on one calf (tris: that leg's triangles): two pipes on the left; rope, anchor and buoy on the right."""
     if side < 0:
-        return pipe(tris, 172, 25.0, 48.0, 1.15, 2.4) + pipe(tris, 200, 29.0, 44.0, 0.85, 1.9)
-    out = [wraps(tris, z, 4, radius, 0)]
-    for path, colour, k, axis, angle, drop in ((ANCHOR, IRON, anchor, 1, -8, -1.0), (BUOY, BUOY_C, buoy, 2, 42, 0.5)):
-        parts, at, d = hang(path, colour, k, axis, tris, angle, z - drop)
-        top, _ = skin(tris, z + 2.0, angle)
-        out += parts + [rope([(top[0] + d[0], top[1] + d[1], z + 2.5), (at[0], at[1], z + 1.5), (at[0], at[1], at[2] - 1.5)], radius * 0.7)]
+        return pipe(tris, 172, 25.0, 48.0, 1.15, 2.4) + pipe(tris, SMALL_PIPE, 27.5, 39.5, 0.85, 1.9)
+    knot, pitch, thin = 17, radius * 1.95, radius * 0.7
+    out = lashed(tris, z, 4, radius, knot)
+    for path, colour, k, axis, angle, drop, give in ((ANCHOR, IRON, anchor, 1, -8, 1.4, 3.2), (BUOY, BUOY_C, buoy, 2, 42, 2.4, 0.4)):      # the anchor's inner hooks go into the armor, so its shank lies along the leg
+        parts, at, d = hang(path, colour, k, axis, tris, angle, z)
+        part = (angle - knot) % 360 / 360                  # the turns climb: how high the lowest and the highest one are here (there are only four, past the knot)
+        low, high = z + part * pitch, z + (3 + part) * pitch
+        over = radius * 1.8 + thin * 0.8
+        (p, e) = bed(tris, low, angle, radius)
+        spot = lambda h, off: (p[0] + e[0] * off, p[1] + e[1] * off, h)
+        ring = spot(low - radius - drop, over)             # straight below where the line comes over the turns
+        parts = rest(parts, (at[0], at[1], at[2] - 0.6), d, tris, PLUMB, ring, give)
+        line = []
+        for h, off in [(high + h, off) for h, off in tuck(radius, thin * 0.8)[::-1]] + [(low + (high - low) * f, over) for f in (0.66, 0.33, 0.0)]:
+            q, _ = bed(tris, min(h, high), angle, radius)
+            line.append(spot(h, (q[0] - p[0]) * e[0] + (q[1] - p[1]) * e[1] + off))      # all in one upright plane
+        out += parts + [rope(smooth(line + [ring]), thin)]
     return out
 
 

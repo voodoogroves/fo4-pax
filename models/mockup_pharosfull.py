@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mock up the whole Pharos suit (flat colours; no game model is written). Standard library only.
 
-  python3 -I mockup_pharosfull.py [OUT.png] [--pole 0.35] [--rise -15] [--lean DEG] [--lamp 1.6] [--no-tank] [--size 480]
+  python3 -I mockup_pharosfull.py [OUT.png] [--pole 0.35] [--rise -15] [--lean DEG] [--lamp 1.0] [--no-tank] [--size 480]
 
 T-51 with the diver helmet, launcher tubes, the beacon (the Fog Condenser's pole with the lighthouse's lantern room),
 diver tank and running lights of mockup_pharos.py, the scopes of mockup_pharossights.py and the legs of
@@ -24,6 +24,7 @@ place, PA, all_parts, Nif, put = (cb[k] for k in ("place", "PA", "all_parts", "N
 HOUSE = os.path.join(REPO, "work/pharos/housing/meshes/architecture/unique/lighthouse/lighthouse01.nif")
 HOUSE_SCALE, HOUSE_PARTS = 0.038, (0, 1, 5)              # as writepharos.py, played 2026-12-23
 POLE_END = 119.0                                         # the pole stops between the launcher housings
+LAMP_AT, LAMP_SIZE = (26.0, -6.0), 1.0                    # the running lights: out from the middle and front to back, on top of the pad
 XYZ = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
 PALETTE = [("bronze", (150, 112, 62)), ("frame", (62, 62, 66)), ("helmet", (176, 134, 66)), ("verdigris", (88, 158, 138)),
            ("flame", (255, 214, 90)), ("port", (225, 40, 36)), ("starboard", (40, 200, 80)), ("iron", (52, 56, 62)),
@@ -61,15 +62,41 @@ def tilt(part, deg, y, z):
 
 
 def one_lamp(side, bones, scale):
-    """The middle lamp of the Tesla cluster: its holder dark, its bulb in the side's colour, grown from its foot."""
-    parts = [p for _, p in ph["lamps"](side, bones=bones)]
-    box = lambda p: [(min(p[0]["verts"][i][k] for t in p[1] for i in t), max(p[0]["verts"][i][k] for t in p[1] for i in t)) for k in range(3)]
-    keep = [(p, b) for p, b in ((p, box(p)) for p in parts) if abs((b[1][0] + b[1][1]) / 2 + 1.1) < 2.5 and b[1][1] - b[1][0] < 7]
-    holder = max(keep, key=lambda q: len(q[0][1]))
-    b = holder[1]
-    foot = (min(b[0], key=abs), (b[1][0] + b[1][1]) / 2, b[2][0])
-    print("lamp", side, len(keep), "pieces, foot", [round(x, 1) for x in foot])
-    return [(N["iron"] if p is holder[0] else N["port" if side < 0 else "starboard"], put(p, 0, *XYZ, (scale,) * 3, (foot[0], foot[1], foot[2] - 2.5), anchor=foot)[1]) for p, _ in keep]
+    """A running light: a small dome in the side's colour in a copper collar (as the gauges' rims), seated on top of the shoulder pad at its middle.
+    The Tesla lamp it replaces stood off the end of the shoulder, forward (owner, 2026-12-25)."""
+    norm, cross = cb["norm"], cb["cross"]
+    x, y = side * LAMP_AT[0], LAMP_AT[1]
+    hits = []                                              # where a plumb line through (x, y) meets the pad
+    for q in place["posed"](PA + "mods/pa_t51_%s.nif" % ("larm" if side < 0 else "rarm"), bones):
+        for t in q["tris"]:
+            a, b, c = (q["verts"][i] for i in t)
+            u, v = [b[k] - a[k] for k in range(3)], [c[k] - a[k] for k in range(3)]
+            det = u[0] * v[1] - v[0] * u[1]
+            if abs(det) > 1e-9:
+                m, n = ((x - a[0]) * v[1] - v[0] * (y - a[1])) / det, (u[0] * (y - a[1]) - (x - a[0]) * u[1]) / det
+                if m >= 0 and n >= 0 and m + n <= 1:
+                    hits.append((a[2] + m * u[2] + n * v[2], cross(u, v)))
+    top, face = max(hits)
+    face = norm(tuple(k if face[2] > 0 else -k for k in face))
+    out = norm((face[0], face[1], face[2] + 1.0))          # halfway between the pad's own slope and upright
+    at = (x, y, top)
+    collar = ph["gauge"]("small", 2.4 * scale, at, (0.0, 1.0, 0.0), out, height=1.2 * scale)[1]
+    fore = norm(cross(out, (1.0, 0.0, 0.0)))
+    left = cross(fore, out)
+    sides, pts, normals, tris = 16, [], [], []
+    for r, h, nr, nh in [(1.0, 0.0, 1.0, 0.0), (1.0, 0.8, 1.0, 0.0)] + [(math.cos(i * math.pi / 10), 0.8 + math.sin(i * math.pi / 10), math.cos(i * math.pi / 10), math.sin(i * math.pi / 10)) for i in range(1, 6)]:
+        for i in range(sides):
+            ca, sa = math.cos(2 * math.pi * i / sides), math.sin(2 * math.pi * i / sides)
+            way = lambda e, f: tuple(e * (ca * left[k] + sa * fore[k]) + f * out[k] for k in range(3))
+            pts.append(tuple(at[k] + way(1.95 * scale * r, (0.9 + 1.95 * h) * scale)[k] for k in range(3)))
+            normals.append(norm(way(nr, nh)))
+    for i in range(0, len(pts) - sides, sides):
+        for j in range(sides):
+            a, b = i + j, i + (j + 1) % sides
+            tris += [(a, b, a + sides), (b, b + sides, a + sides)]
+    dome = {"verts": pts, "tris": tris, "weights": [], "bones": [], "made": ((ph["POLE"], "BrightFilament:0"), [(0.5, 0.5)] * len(pts), normals)}
+    print("lamp", side, "on the pad at", (x, y, round(top, 1)), "its slope", round(math.degrees(math.acos(face[2]))))
+    return [(N["iron"], collar), (N["port" if side < 0 else "starboard"], (dome, tris))]
 
 
 def arm_parts(side, bones):
@@ -77,11 +104,11 @@ def arm_parts(side, bones):
     arm, cuff, c, axis = sights["forearm"](side, bones)
     solid = [p for _, p in arm]
     if side > 0:
-        return solid, recolour(sights["scopes"](side, c, axis, solid), {sights["SCOPE"]: "iron", sights["REFLEX"]: "glow"})
-    big = ph["scaled"](cuff, 0, 1.3)[1]                  # gauges to the front, the scope rolled back to make room
+        return solid, recolour(sights["scopes"](side, c, axis, solid), {sights["SCOPE"]: "iron", sights["REFLEX"]: "glow", sights["FOOT"]: "helmet"})
+    big = ph["scaled"](cuff, 0, 1.3)[1]                  # gauges to the front, the scope beside them
     gauges = ph["arm_gauges"](big, 1.0, 1.0, 0.14, (-0.25, 1.0, 0.0), [v for q, _ in solid for v in q["verts"]])[0]
     return solid, (recolour(gauges, {ph["CHROME"]: "stone", ph["BRONZE"]: "helmet", ph["VANE"]: "verdigris"})
-                   + [(N["iron"], p) for _, p in sights["mount"]("recon", 1, 1.35, -13.0, -15, side, c, axis, solid)])
+                   + recolour(sights["scopes"](side, c, axis, solid), {sights["SCOPE"]: "iron", sights["FOOT"]: "helmet"}))
 
 
 def diver_head(bones, scale=1.35):
@@ -108,7 +135,7 @@ def main():
     ap.add_argument("--rise", type=float, default=-15.0)
     ap.add_argument("--lean", type=float)
     ap.add_argument("--no-tank", action="store_true")
-    ap.add_argument("--lamp", type=float, default=1.6, help="size of the running lights")
+    ap.add_argument("--lamp", type=float, default=LAMP_SIZE, help="size of the running lights")
     ap.add_argument("--size", type=int, default=480)
     args = ap.parse_args()
     bones = place["skeleton"](PA + "skeleton.nif")

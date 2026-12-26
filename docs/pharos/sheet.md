@@ -1,8 +1,8 @@
 # Pharos: build sheet
 
 **Job:** a walking lighthouse: stay in the light and you are safe, come at it and you are blinded.
-**Frame:** T-51. **State:** prototype; all six pieces built, not played. The flash, Recon Sensors and the light were played as stand-ins.
-**Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, the sentry launcher tubes on the back, diver tank low on the back, one red lamp on the left shoulder and one green on the right. The whole suit: `models/mockup_pharosfull.py`.
+**Frame:** T-51. **State:** prototype; all six pieces built and played once (2026-12-25); a round of fixes to the look is built, not played.
+**Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, the sentry launcher tubes on the back, diver tank low on the back, a small red lamp in the middle of the left shoulder pad and a green one on the right. The whole suit: `models/mockup_pharosfull.py`.
 
 Agreed with the owner, 2026-12-25. All of it is built; what was played says so below.
 
@@ -31,9 +31,9 @@ Agreed with the owner, 2026-12-25. All of it is built; what was played says so b
 - **Block or bash** (owner, 2026-12-24): `papyrus/PAX/Defend.psc`.
 - **The beacon is for allies only.** The wearer gets the stagger and the arms.
 - **Sensors on the arms** (owner): the other arm mods are all heavy combat. Vanilla T-51 mods to copy: Recon `0x00183586` (enchantment `0x00185922`), Sensor Array `0x001CFEAE` (enchantment `0x0023841E`).
-- **Scopes on the forearms** (owner, 2026-12-25), on the outside, pointing from the elbow to the hand. Left: a small recon scope, so it carries Recon Sensors. Right: the pipe gun's glow reflex sight and the Manwell rifle's long scope, shrunk to 0.6 and 1.5 times as thick. They replace the cannon frame. The Manwell is Creation Club, so it is a requirement ([`compatibility.md`](../compatibility.md)).
+- **Scopes on the forearms** (owner, 2026-12-25), on the outside, pointing from the elbow to the hand. Left: a small recon scope, so it carries Recon Sensors. Right: the pipe gun's glow reflex sight and the Manwell rifle's long scope, shrunk to 0.6 and 1.5 times as thick. They follow the arm's slope and stand on copper feet; the long scope is clamped at both ends, close beside the reflex sight (owner, 2026-12-25). They replace the cannon frame. The Manwell is Creation Club, so it is a requirement ([`compatibility.md`](../compatibility.md)).
 - **Beacon** (owner, 2026-12-25): lower than first drawn. **Upright** (owner, 2026-12-25: leaning with the launchers, it hung in front of them), with the launch tubes cut to 45% (owner, same day: "go with the short one"). The hose that hung in front of a launcher is trimmed off (owner). Its top is about 36 to 44 units above the helmet. The pole stands behind the helmet and ends between the launcher housings. **It is part of the torso, not the helmet:** the pole stands between the launchers with a unit or two to spare, so on the helmet it would cut into them as the head turns. The helmet holds only the light, because a light node works only in a headlamp model.
-- **Gauges and a valve** (owner likes them) on the front of the left forearm, with the recon scope rolled 15 degrees back to make room. Three real gauge faces from the game's machine kit in copper rims; the models first picked turned out to be knobs.
+- **Gauges and a valve** (owner likes them) on the front of the left forearm, with the recon scope close beside them (owner, 2026-12-25). Three real gauge faces from the game's machine kit in copper rims; the models first picked turned out to be knobs.
 - **Legs** (owner, 2026-12-25): right, rope wound round the calf with a ship's anchor (`setdressing/boats/anchorstatic.nif`) and a Far Harbor buoy (`buoyhangsm01.nif`) hanging from it; left, two round pipes. The script makes the rope and the pipes, so they stay round.
 - **Gone:** the right forearm's cannon frame, the U-handles, diver's boots (only the ankles are separate parts, and the T-51's feet hide them), healing people nearby, courage, calm, enemies marked by the beacon, the ten-grenade volley, the tether.
 

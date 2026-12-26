@@ -30,7 +30,8 @@ VERTEX_COLOURS, save = bowl["VERTEX_COLOURS"], bowl["save"]
 LIGHTING, EFFECT = "BSLightingShaderProperty", "BSEffectShaderProperty"
 ROPE_NIF = os.path.join(full["REPO"], "work/pharos/real/meshes/setdressing/habitat/raidercampropeknotlg.nif")
 BULB = {-1: (1.0, 0.06, 0.04), 1: (0.05, 1.0, 0.18)}      # the running lights: red on the left (port), green on the right (starboard)
-BULB_GLOW = 2.0
+BULB_GLOW = 0.5            # times the flame's own; 2.0 was far too bright in game (owner, 2026-12-25)
+LANTERN = (0.0, -27.0, 184.0)      # the middle of the beacon's flame, in suit space: the helmet lamp, whose light is the beacon's, hangs here
 # What each generated tube wears: the source model, its shape, how often the texture repeats per unit along the tube, and where it lies: along u or v, from and to
 # (rope: measured on the game's own knot; pipes: the rust and verdigris strip down the right side of the pole's texture)
 WRAP = {"rope": (ROPE_NIF, None, 0.052, "u", (0.0, 1.0)), "pipe": (ph["POLE"], "FogCondensorMesh:0", 0.035, "v", (0.825, 0.985))}
@@ -173,7 +174,7 @@ def items(piece, bones):
     word = "L" if side < 0 else "R"
     if piece in ("larm", "rarm"):
         _, mounted = full["arm_parts"](side, bones)
-        lamp = full["one_lamp"](side, bones, 1.6)
+        lamp = full["one_lamp"](side, bones, full["LAMP_SIZE"])
         return ([(p, word + "Arm_ForeArm1", None) for _, p in mounted]
                 + [(p, word + "_Pauldron", None if c == N["iron"] else side) for c, p in lamp])
     if piece in ("lleg", "rleg"):
@@ -214,6 +215,11 @@ def main():
     names, strings, kept = [b[0] for b in base.blocks], list(base.strings), len(base.blocks)
     vanilla = place["posed"](args.model, bones) if args.piece != "plain" else []
     changed = {chop(blocks, names, vanilla[n], gone, which=n) for n, gone in taken_out(args.piece, vanilla).items()}
+    if args.piece == "helmet":                             # the lamp's point leaves the head for the chest, so the light and its flare stay in the lantern whatever the head does
+        point = next(i for i, b in enumerate(blocks) if b"p-Headlamp" in b)
+        bowl["move_lamp"].__globals__["BONE"] = "Chest"
+        blocks[point] = bowl["move_lamp"](blocks[point], place["to_bone"](bones["Chest"], LANTERN))
+        changed.add(point)
     flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
 
     def string(s):
@@ -233,7 +239,7 @@ def main():
         elif "made" in part[0]:
             v, t = generated(part, bones[bone])
             path, name = part[0]["made"][0]
-            src, key = Nif(path), (path, bone, None)
+            src, key = Nif(path), (path, bone, bulb)
         else:
             v, t = carry(part, bones[bone])
             src, name = part[0]["of"]

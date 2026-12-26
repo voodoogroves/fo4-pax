@@ -23,8 +23,9 @@ S = os.path.join(REPO, "work/pharos/sights/meshes/")
 SIGHTS = {"recon": "weapons/reconscope/recon_pistol_scope.nif", "reflex": "weapons/handmade/scopes/pipereflexgow.nif",
           "hunting": "weapons/huntingrifle/huntingriflescope.nif", "lever": "dlc03/weapons/levergun/4570scope.nif",
           "manwell": "creationclub/ccsbjfo4002/manwellrifle/scope_1.nif"}   # Creation Club, in MO2's overwrite folder
+RECON_ROLL = 14                                          # toward the gauges (owner, 2026-12-25)
 WRIST, ELBOW = -25.0, -1.0                               # the forearm shell along the arm, as in broadsider_frame
-ARMOR, SCOPE, REFLEX, FRAME, LENS = 1, 2, 3, 4, 5
+ARMOR, SCOPE, REFLEX, FRAME, LENS, FOOT = 1, 2, 3, 4, 5, 6
 
 
 def dot(a, b): return sum(x * y for x, y in zip(a, b))
@@ -57,9 +58,47 @@ def forearm(side, bones):
     return arm, cuff, c, axis
 
 
-def mount(name, colour, scale, t, roll, side, c, axis, solid, sink=0.3, thick=1.0):
+FEET = {"manwell": ((-10.0, 1.7, 0.655, 1.4), (19.5, 1.7, 0.655, 1.4)),      # rings round the tube: where along the scope, the tube's middle height and radius (its own units), length
+        "recon": ((-4.0, 0.75, 0.0, 1.9), (0.9, 0.75, 0.0, 1.9))}           # plain blocks under the body, up to that height
+
+
+def foot(place, half, radius, middle, down, length):
+    """A mounting foot: a block from `down` (inside the arm) up to `middle`, and with a radius a ring round the tube there. place(x, y, z): across the
+    sight, along it toward the hand, up from the arm, in game units. "made" as in mockup_pharos.gauge: it wears the pole's copper, as the gauges' rims do."""
+    o = place(0.0, 0.0, 0.0)
+    way = lambda x, y, z: norm(sub(place(x, y, z), o))
+    pts, tris = [], []
+
+    def quad(corners, n):
+        k = len(pts)
+        for (x, y, z), uv in zip(corners, ((.03, .05), (.14, .05), (.14, .15), (.03, .15))):
+            pts.append((place(x, y, z), uv, way(*n)))
+        tris.extend([(k, k + 1, k + 2), (k, k + 2, k + 3)])
+    a, wide = length / 2, half * 1.35
+    top = middle - radius * 0.6 if radius else middle
+    quad([(-wide, -a, down), (-wide, a, down), (-half, a, top), (-half, -a, top)], (-1, 0, 0))
+    quad([(wide, -a, down), (wide, a, down), (half, a, top), (half, -a, top)], (1, 0, 0))
+    for e in (-a, a):
+        quad([(-wide, e, down), (wide, e, down), (half, e, top), (-half, e, top)], (0, e, 0))
+    quad([(-half, -a, top), (half, -a, top), (half, a, top), (-half, a, top)], (0, 0, 1))
+    if radius:
+        r, sides = radius * 1.3, 20
+        turn = [(math.cos(2 * math.pi * s / sides), math.sin(2 * math.pi * s / sides)) for s in range(sides + 1)]
+        for (c0, s0), (c1, s1) in zip(turn, turn[1:]):
+            k = len(pts)                                   # the band, smooth, then its two end faces
+            pts.extend((place(x * r, y, middle + z * r), uv, way(x, 0, z)) for x, z, y, uv in
+                       ((c0, s0, -a, (.03, .05)), (c0, s0, a, (.03, .15)), (c1, s1, a, (.05, .15)), (c1, s1, -a, (.05, .05))))
+            tris.extend([(k, k + 1, k + 2), (k, k + 2, k + 3)])
+            for e in (-a, a):
+                quad([(c0 * r, e, middle + s0 * r), (c1 * r, e, middle + s1 * r), (c1 * radius * .9, e, middle + s1 * radius * .9), (c0 * radius * .9, e, middle + s0 * radius * .9)], (0, e, 0))
+    return {"verts": [p[0] for p in pts], "tris": tris, "weights": [], "bones": [],
+            "made": ((ph["POLE"], "FogCondensorMesh:0"), [p[1] for p in pts], [p[2] for p in pts])}, tris
+
+
+def mount(name, colour, scale, t, roll, side, c, axis, solid, sink=0.3, thick=1.0, base=None):
     """One sight, its middle at t along the forearm (WRIST to ELBOW), roll degrees from straight outside toward the
-    front, seated on the highest point of `solid` (triangles) under it. thick: times wider and taller, same length."""
+    front, tilted to follow the arm (which narrows to the wrist) and seated on it. thick: times wider and taller, same length.
+    base: the height of the sight's own that rests on the arm (default its lowest point). Its feet (FEET) are colour FOOT."""
     out0 = (float(side), 0.0, 0.0)
     out0 = norm(sub(out0, tuple(dot(out0, axis) * a for a in axis)))
     fwd = cross(axis, out0)
@@ -67,32 +106,43 @@ def mount(name, colour, scale, t, roll, side, c, axis, solid, sink=0.3, thick=1.
     a = math.radians(roll)
     n = tuple(math.cos(a) * out0[k] + math.sin(a) * fwd[k] for k in range(3))
     hand = tuple(-x for x in axis)
-    across = cross(hand, n)
+    across = cross(hand, n)                               # tilting turns about this one
     parts = all_parts(Nif(S + SIGHTS[name]))
     vs = [s["verts"][i] for s, ts in parts for tr in ts for i in tr]
     lo, hi = [min(v[k] for v in vs) for k in range(3)], [max(v[k] for v in vs) for k in range(3)]
     ymid, half = (lo[1] + hi[1]) / 2, (hi[1] - lo[1]) / 2 * scale
-    foot = []
+    under = []
     for shape, tris in solid:                            # sample each triangle finely enough to meet the narrow foot
         for tr in tris:
             p = [sub(shape["verts"][i], c) for i in tr]
             for i in range(9):
                 for j in range(9 - i):
                     q = tuple((p[0][k] * i + p[1][k] * j + p[2][k] * (8 - i - j)) / 8 for k in range(3))
-                    if abs(dot(q, axis) - t) < half * 0.6 and abs(dot(q, across)) < 1.2 and dot(q, n) > 0:
-                        foot.append(dot(q, n))
-    seat = max(foot) - sink
+                    if WRIST + 3 < dot(q, axis) < ELBOW and abs(dot(q, axis) - t) < half + 1 and abs(dot(q, across)) < 1.2 and dot(q, n) > 0:
+                        under.append((dot(q, axis) - t, dot(q, n)))
+    ends = [max((h, x) for x, h in under if (x < 0) == low and abs(x) > half * 0.35) for low in (True, False)]
+    slope = (ends[1][0] - ends[0][0]) / (ends[1][1] - ends[0][1])
+    seat = max(h - slope * x for x, h in under) - sink
     at = tuple(c[k] + axis[k] * t + n[k] * seat for k in range(3))
-    print("%-8s scale %.2f  %.1f long  t %.1f  roll %.0f  seated %.1f from the arm's centre, top at %.1f" % (name, scale, 2 * half, t, roll, seat, seat + (hi[2] - lo[2]) * scale * thick))
-    return [put(p, colour, across, hand, n, (scale * thick, scale, scale * thick), at, anchor=(0.0, ymid, lo[2])) for p in parts]
+    hand = norm(tuple(hand[k] - slope * n[k] for k in range(3)))
+    n = cross(across, hand)
+    n = n if dot(n, at) > dot(n, c) else tuple(-x for x in n)
+    low = lo[2] if base is None else base
+    spot = lambda x, y, z: tuple(at[k] + across[k] * x + hand[k] * y + n[k] * z for k in range(3))
+    print("%-8s scale %.2f  %.1f long  t %.1f  roll %.0f  tilted %.1f  seated %.1f from the arm's centre" % (name, scale, 2 * half, t, roll, math.degrees(math.atan(slope)), seat))
+    feet = []
+    for y, z, radius, length in FEET.get(name, ()):
+        go = (y - ymid) * scale
+        feet.append((FOOT, foot(lambda x, v, h, go=go: spot(x, go + v, h), 0.62 if radius else 1.7, radius * scale * thick, (z - low) * scale * thick, -1.2, length)))
+    return [put(p, colour, across, hand, n, (scale * thick, scale, scale * thick), at, anchor=(0.0, ymid, low)) for p in parts] + feet
 
 
 def scopes(side, c, axis, solid, long_="manwell", thick=1.5):
     """The sights of one forearm: the recon scope on the left; the long scope and the reflex sight on the right."""
     if side < 0:
-        return mount("recon", SCOPE, 1.35, -13.0, 0, side, c, axis, solid)
+        return mount("recon", SCOPE, 1.35, -13.0, RECON_ROLL, side, c, axis, solid, base=0.52)
     k = {"manwell": 0.6, "hunting": 0.85, "lever": 1.25}[long_]
-    return (mount(long_, SCOPE, k, -13.0, -14, side, c, axis, solid, thick=thick)
+    return (mount(long_, SCOPE, k, -12.0, 2, side, c, axis, solid, thick=thick)
             + mount("reflex", REFLEX, 1.15, -15.0, 26, side, c, axis, solid))
 
 
@@ -120,7 +170,7 @@ def main():
             solid = solid + [p for _, p in frame]
         extra += scopes(side, c, axis, solid, args.long, args.thick)
         name = "right_%s%s" % (args.long, "_frame" if args.frame else "")
-    cb["COLOURS"][:] = [("armor", (150, 112, 62)), ("scope", (60, 62, 68)), ("reflex", (70, 190, 160)), ("frame", (205, 200, 185)), ("lens", (90, 200, 255))]
+    cb["COLOURS"][:] = [("armor", (150, 112, 62)), ("scope", (60, 62, 68)), ("reflex", (70, 190, 160)), ("frame", (205, 200, 185)), ("lens", (90, 200, 255)), ("foot", (190, 120, 60))]
     near = lambda q, tr: all(-32 < dot(sub(q["verts"][i], c), axis) < 8 for i in tr)
     arm = [(col, (q, [tr for tr in ts if near(q, tr)])) for col, (q, ts) in arm]
     s = float(side)

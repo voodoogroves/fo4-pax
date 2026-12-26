@@ -80,8 +80,8 @@ finish
 for pair in larm:LeftArm rarm:RightArm; do      # first person: the plain T-51's arms, in his paint
 	run "${pair##*:}1st" python3 -I "$SUIT" "$CHAR/mods/pa_t51_${pair%%:*}_1st.nif" "$NEW/Pharos${pair##*:}_1st.nif" plain
 done
-# the light, at the lantern's height but straight above the neck (suit space), so that turning the head does not move it; 3520 is BEACON_INDEX in build/pharos.py
-run lamp python3 -I "$REPO/models/writebeacon.py" "$CHAR/mods/pa_t51_headlamp.nif" "$NEW/PharosLamp.nif" 3520 --own 0,-3.5,188 "$CHAR/mods/pa_t51_helmet.nif" "$CHAR/skeleton.nif"
+# the light, in the middle of the lantern's flame (LANTERN in writepharossuit.py, which hangs the helmet's lamp point there, on the chest); 3520 is BEACON_INDEX in build/pharos.py
+run lamp python3 -I "$REPO/models/writebeacon.py" "$CHAR/mods/pa_t51_headlamp.nif" "$NEW/PharosLamp.nif" 3520 --own 0,-27,184 "$NEW/PharosHelmet.nif" "$CHAR/skeleton.nif"
 run paint python3 -I "$REPO/models/makepharos.py" "$W/paint" "$NEW/paint"
 run flash python3 -I "$REPO/models/writeflash.py" "$W/flash/meshes/effects/explosiongrenadeemp.nif" "$NEW/PharosFlash.nif"
 finish
