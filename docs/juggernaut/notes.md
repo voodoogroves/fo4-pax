@@ -53,7 +53,8 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
   - Starting numbers (assistant): below 35% health, 60% less damage, 10 seconds, 60 second cooldown. It cannot save the wearer from one hit that goes from above 35% to dead.
   - Pieces to build from *(read, not tried for this)*: `papyrus/PAX/CherryLauncher.psc` checks health twice a second and fires shells from the launchers; Berserker's timed perk; the stock pump's script (`PA_MedicPumpScript`: reacts to a hit, then uses a Stimpak); stock Emergency Protocols (perk `0008427A`: damage x0.5 below 20% health); smoke from the artillery smoke grenade (`ArtillerySmokeFlareExplosion` `000A133A`).
   - To check: a cloud that looks right without blinding the player or hurting the frame rate. Do not time the cooldown with `Utility.GetCurrentRealTime()`: it restarts at 0 each launch (`../sentry/handoff.md`).
-  - Maybe later (assistant): enemies lose their aim or lose track of the wearer; a small stagger up close.
+  - **Stagger** (owner, 2026-12-25: "wouldn't be bad either"): on the smoke burst, so enemies up close reel when the canisters go off (placement is the assistant's suggestion). No damage, which keeps the no-offense rule. Pharos's planned flashbangs also stagger, but on a block or gun bash.
+  - Maybe later (assistant): enemies lose their aim or lose track of the wearer.
 - **The back tubes** have no job yet. Cherry Bomb uses the same launchers for its Nuka Cherry volley, so they should do something different here (assistant). The owner is thinking about it; a mortar would break the no-offense rule.
 - **The usual lineup rules, for reference:** special effects on the torso and helmet, ordinary mods on limbs (`../decisions.md`, 2026-12-24); a moved Medic Pump on the right leg (`../balance-pass.md`). This suit may break them. The shoulder launchers are part of the arm models.
 
