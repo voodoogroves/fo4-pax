@@ -1,21 +1,21 @@
 # Juggernaut: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; next work on `feature/juggernaut-ram-plate`.
+Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; PR #113 (ram plate, calves) is open from `feature/juggernaut-ram-plate`.
 
 - **First real build, played 2026-12-25:** "imposing and awesome" (owner). Right arm great, left arm not so much; the legs too big and clipping when running; the helmet lamp buried.
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
 - **Round 3 (played: abilities and lamp work, the calf gap looked worse):** lamp on the chest, helmet back to its first size, gold only on trim, legs and feet included. "It looks really good" (owner, 2026-12-26).
-- **Round 4 (installed; the ram plate's throw was "wildly amusing" but locked enemies down; now a sonic burst and a big stagger, only when a melee hit is blocked, no cooldown. Sound good; the burst was too much, now one, half size, not played):** the ram plate, and tighter calves: the calf piece lower and further in, its U sides a third shorter, and the leg shell's outer side pulled in with it. Lamp and head turning are good (owner, 2026-12-26).
+- **Round 4 (installed, played):** the ram plate works: a melee hit caught on a block lets off one small sonic burst with a behemoth's step for a sound, and everyone close in front staggers. How it got there: [`notes.md`](notes.md). The calves are tighter; no more work on them. Lamp and head turning are good (all owner, 2026-12-26).
 - **Round 2 (played):** the lamp looked weird on the forehead, the bigger helmet cut the cowl when turning, whole gold pieces too much. It was: calves forward and trimmed, racks further out, the game's own T-51 lamp as on Cherry Bomb (warm white, not red).
 - What round 1 changed: the left arm is the right one mirrored, for now; the leg shells are smaller (1.08 to 1.0) and squeezed on the inside, 4.5 from the middle instead of 0.8 (Berserker's, which run clean, keep 4 to 7); the sentry helmet is 12% bigger; a red lamp on its forehead.
 - **Paint:** aged ivory T-51 and faceplate, dark gray sentry and tank parts, old gold trim, first-person arms too.
-- **Effects built, all confirmed in play (owner, 2026-12-26):** Reactive Plates (right arm), Dense (left leg: damage greatly reduced with the leg on), stagger reduction (right leg: fewer and smaller staggers with the leg on), double health on every piece. Lining F is on every piece too. The left arm's ram plate works (`papyrus/PAX/RamPlate.psc`; its settings are at the top). The torso and helmet have none yet.
+- **Effects built, all confirmed in play (owner, 2026-12-26):** Reactive Plates (right arm), Dense (left leg: damage greatly reduced with the leg on), stagger reduction (right leg: fewer and smaller staggers with the leg on), double health on every piece. Lining F is on every piece too. The left arm's ram plate works (`papyrus/PAX/RamPlate.psc`; its settings are at the top, the stagger's strength is `STAGGER_POWER` in `build/juggernaut.py`). The torso and helmet have none yet.
 - Quick rebuild: `build/juggernaut-quick.sh`.
 - The name is open; Juggernaut is the working title.
 
 ## Next
-1. The owner tests the sonic ram plate (which of the six sounds, the smaller burst, does the stagger push them back, nothing on a gun bash, whether tapping block keeps a boss down, a settler beside them). No more work on the calves (owner, 2026-12-26). Not commented on yet: the racks beside the neck.
+1. Not reported yet: a gun bash (should do nothing), a settler or companion beside the enemies, the racks beside the neck.
 2. Then countermeasures and return fire, one at a time ([`notes.md`](notes.md), "Test first").
 3. Paint: judge the trim in game, by day and indoors. `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 
