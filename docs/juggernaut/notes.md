@@ -52,7 +52,9 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
   - **Shove on the burst** (proposed): when the ring goes off, enemies within about 5 m stagger or get pushed back once. The owner likes the push back; this keeps it all round here, while the ram plate only shoves what is in front.
   - It cannot save the wearer from one hit that goes from above 35% to dead. Leave the stock Medic Pump off: it would heal first, at 50%.
   - Smoke to borrow *(read)*: the artillery smoke grenade, `ArtillerySmokeFlareExplosion` `000A133A`. It must not blind the player or hurt the frame rate.
-- **Return fire** (owner): a reaction to being shot. It picks the **farthest** shooter in range and fires a series, maybe 4 with a second or two between, to lock that one out. Not a lot of damage; limb damage and stagger.
+  - **Overheat steam** (owner, 2026-12-25): the sentry bot's overheat steam plays on the suit when the smoke fires; extra parts can go on the back to carry it if needed. Found *(read, not tried)*: `actors/createabot/characterassets/sentrybotoverheatparticles.nif` (art object `SentryBotOverHeatParticlesO` `000B6EE7`), with attach points named `Root`, `Spine1`, `LUpperArm` and `RUpperArm`; sounds `NPCRobotSentryBotOverheatEnter` `001C41BF`, loop `001C41C0`, `Exit` `001C5016`. Pack Pouncer plays a `VisualEffect` on the player the same way (`papyrus/PAX/PouncerSputter.psc`).
+  - Proposed: steam runs for as long as the damage cut lasts, so it shows when the protection ends.
+- **Return fire** (owner): a reaction to being shot. It picks the **farthest** shooter in range and fires a series of **four**, a second or two apart, to lock that one out. Very little damage, and stagger. **No limb damage** (owner, later on 2026-12-25; it was in the first version).
   - Proposed: gather who hit you for about 1 second, then pick; 1.5 s between missiles; about 20 s cooldown counted from the last missile, so a lone enemy or a boss is not locked down for good; small blast, hostile only, the Cherry Bomb way; stop if the target dies, no new target.
   - Why the farthest: Reactive Plates and the shove deal with anyone close.
   - Probably reacts only to shots that hit, not near misses. A runner at long range needs fast or slightly homing missiles. A flat shot from the shoulders should avoid most ceilings. Proposed: only answer shooters in front of the wearer, so missiles never leave backwards and flanking still works.
@@ -61,14 +63,15 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
 - **Reactive Plates** throw 50% of melee damage back; the description says nothing of taking less. No other PAX suit uses them.
 - **Fire resistance is not on this suit:** it stays with the Fire Suppression training (owner).
 - **Set aside when the sessions were merged (proposed):** the back tubes as a separate melee-hit blast (the ram plate and the burst cover it), Targeting HUD on the helmet (return fire takes the slot), Asbestos Lining (see fire resistance above). **Titan's:** the owner is unsure because it is a legendary mod; Almost Unbreakable is one too, so plain armor health replaces it. **Kinetic Dynamo:** dropped by the owner.
-- **Still missing: what the suit costs the wearer** (proposed: slower, or hungrier for fusion cores).
+- **No added cost, and no slowdown** (owner, 2026-12-25): it is slower by absence. Other suits get more AP to sprint, or sprint faster; this one gets nothing for speed or AP. Keep it that way when filling slots.
 - **The usual lineup rules, for reference:** special effects on the torso and helmet, ordinary mods on limbs (`../decisions.md`, 2026-12-24); a moved Medic Pump on the right leg (`../balance-pass.md`). This suit may break them. The shoulder launchers are part of the arm models.
 
 ### Test first
 1. Can a script see who shot the wearer, and fire at that target from the shoulder launchers? **The model does not set the direction, the script does:** Scrappy's shotguns and Cherry Bomb's launchers place a hidden marker, turn it with `SetAngle`, and fire from it (`papyrus/PAX/TorsoVolley.psc`, `CherryLauncher.psc`, *(source)*). New here: turning the marker toward a chosen enemy, up and down included, and leading a moving one.
-2. Can a missile do high limb damage and stagger with little health damage?
+2. Can a missile stagger with very little health damage, and no extra limb damage?
 3. Can a block push back several enemies, and leave settlers alone?
-4. Does Reactive Plates work from an arm? Dense already switched on from Berserker's left leg (played, `../handoff-log.md`); the blast damage was not measured.
+4. Does the overheat steam sit right on power armor? Its attach points are the bot's; the power armor skeleton may name or place them differently. If not, a copy with our own points.
+5. Does Reactive Plates work from an arm? Dense already switched on from Berserker's left leg (played, `../handoff-log.md`); the blast damage was not measured.
 
 ## Arm look: ideas for the next mockup (proposed, 2026-12-25)
 
