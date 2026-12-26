@@ -1,7 +1,7 @@
 # Juggernaut: build sheet
 
 **Job:** the most armored suit: it only hurts what comes at it or shoots at it.
-**Frame:** T-51. **State:** prototype; six pieces built with ordinary mods only; the first look played, no effect played yet. The name is a working title.
+**Frame:** T-51. **State:** prototype; six pieces built with ordinary mods only; the look and the ordinary mods played and working (owner, 2026-12-26). The name is a working title.
 **Look:** T-51 in sentry bot armor and pre-war tank parts, aged ivory T-51, dark gray sentry and tank parts, old gold only on trim: shoulder lips and hinges, upper arm straps, launcher collars, knee openings, the T-51's own trim lines on hips, knees, shins and feet, calf arches, bolts (owner, 2026-12-25: whole gold pieces were too much), both arms alike, the plain T-51 lamp on the chest, still when the head turns (owner, 2026-12-25). Placements: [`notes.md`](notes.md), mockup C9.
 
 **Numbers:** Lining F (100 DR / 100 ER a piece) and twice the armor health of a T-51F piece (torso 1240, others 310). The rest are starting guesses.
@@ -11,9 +11,9 @@
 | Torso | **Countermeasures:** under 35% health a ring of smoke, a push back, 60% less damage for 10 s, a Stimpak; every 60 s | No |
 | Helmet | **Return fire:** four stagger missiles from the shoulder launchers at the farthest shooter | No |
 | Left arm | **Ram plate:** a block or a gun bash shoves back everyone in front | No |
-| Right arm | Reactive Plates: half of melee damage goes back | Yes, not played |
-| Left leg | Dense: explosions do half damage | Yes, not played |
-| Right leg | Stagger reduction (Berserker's, which adds to the training's) | Yes, not played |
+| Right arm | Reactive Plates: half of melee damage goes back | Yes, works |
+| Left leg | Dense: explosions do half damage | Yes, works |
+| Right leg | Stagger reduction (Berserker's, which adds to the training's) | Yes, works |
 
 A special case (owner, 2026-12-25): it may break some PAX rules and may not be in the default lineup. It is not in 1.0. Reasons and numbers: [`notes.md`](notes.md), "Abilities".
 
@@ -28,7 +28,7 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 - [ ] Walking, sprinting and crouching: do the leg shells cut into each other?
 - [ ] Arms at rest and raised: the belly's sides, and the shoulder launchers against the cowl
 - [ ] Does the helmet turn freely inside the cowl?
-- [ ] Health in the Pip-Boy: torso 1240, others 310
-- [ ] Reactive Plates, Dense and the stagger reduction work
+- [x] Health in the Pip-Boy: torso 1240, others 310
+- [x] Reactive Plates, Dense and the stagger reduction work
 - [ ] The lamp: seen on the chest, bright enough, does not turn with the head
 - [ ] Frame rate

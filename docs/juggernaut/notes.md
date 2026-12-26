@@ -83,7 +83,7 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
 2. Can a missile stagger with very little health damage, and no extra limb damage?
 3. Can a block push back several enemies, and leave settlers alone?
 4. Does the overheat steam sit right on power armor? Its attach points are the bot's; the power armor skeleton may name or place them differently. If not, a copy with our own points.
-5. Does Reactive Plates work from an arm? Dense already switched on from Berserker's left leg (played, `../handoff-log.md`); the blast damage was not measured.
+5. ~~Does Reactive Plates work from an arm?~~ Yes (played, 2026-12-26). Dense also cuts grenade damage from the left leg, compared with the leg on and off.
 
 ## Arm look: built into C8, ram plate changed in C9 (2026-12-25)
 
