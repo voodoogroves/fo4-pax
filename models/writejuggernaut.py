@@ -30,12 +30,15 @@ Nif, block_of, shape_data, shape_block, sphere, ints, unit, cross, chop, place =
 NODES, NODE_HEAD, SKINNED_FLAG, ROOT_MATERIAL = (ws[k] for k in ("NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL"))
 VERTEX_COLOURS = 0x20                                      # shader flags 2
 LAMP = (0.0, 21.7, 121.5)                                 # the middle of the headlamp: on the flat front of the cowl, on the chest
+FOOT = (9.9, 11.5, 7.8), 17.4                              # the foot's inner line, and the X it is mirrored at: outside, no sharp edge ends it
 # the mockup's part: directions (mirrored on the left) and the stretches along them that are gold
 GOLD_BANDS = {11: ((0.72, 0.01, -0.694), ((-57.7, -54.4),)),                      # the strap around the upper arm
               8: ((-0.02, 0.43, 0.90), ((93.2, 100.8), (105.5, 114.0)))}             # the launchers' two collars
 # patches the game's own edges set off: how sharp an edge ends one (degrees), and each one's middle (on the right side)
 PATCHES = {"arm": (20, ((30.8, -6.2, 125.8), (31.4, -7.8, 127.0))),                   # the T-51's: the shoulder's lower lip and its edge
-           "leg": (20, ((12.8, 11.2, 61.6), (13.2, 10.9, 56.8))),                     # the arc over the kneecap and its hub
+           "leg": (20, ((15.6, 4.6, 90.5), (17.1, -7.5, 91.6),                         # the lip of the hip plate, front and back
+                        (12.8, 11.2, 61.6), (15.2, -11.0, 35.9),                       # the arc over the kneecap; the line across the back of the shin
+                        (17.4, 14.4, 8.2), (9.9, 11.5, 7.8))),                         # the lines over the toes and along the foot's inner side (FOOT)
            ("leg", 7): (18, ((13.8, 16.0, 59.8),)),                                   # the mockup's leg shell: the lip around the knee
            ("leg", 10): (20, ((19.9, -17.6, 36.6),))}                                 # its calf piece: the arch at the back
 PIECES = {"body": "Torso", "larm": "LeftArm", "rarm": "RightArm", "lleg": "LeftLeg", "rleg": "RightLeg", "helmet": "Helmet"}
@@ -291,6 +294,14 @@ def write(piece, model, out, parts, shins, bones):
     if piece[1:] in PATCHES:                               # the T-51's own strips: out of its shape, back in as one of ours
         which, own = max(enumerate(vanilla), key=lambda q: len(q[1]["tris"]))
         found = patches(own["verts"], own["tris"], *PATCHES[piece[1:]])
+        for at, mine in zip(PATCHES[piece[1:]][1], found):
+            if at == FOOT[0]:
+                v, across = own["verts"], 2 * math.copysign(FOOT[1], own["verts"][own["tris"][mine[0]][0]][0])
+                twin = [(across - v[i][0], v[i][1], v[i][2]) for n in mine for i in own["tris"][n]]
+                outer = [n for n, t in enumerate(own["tris"]) if len(set(t)) == 3 and all(min(math.dist(v[i], q) for q in twin) < 0.3 for i in t)]
+                if len(outer) != len(mine):
+                    raise SystemExit("FAIL: the foot's outer line does not match its inner one")
+                mine += outer
         changed = changed | {chop(blocks, names, own, sorted({n for mine in found for n in mine}), which=which)}
         for mine in found:
             held = {tuple(own["weights"][i]) for n in mine for i in own["tris"][n]}
