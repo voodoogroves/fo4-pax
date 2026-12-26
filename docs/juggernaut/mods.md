@@ -17,6 +17,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Motion-Assist Servos | Offense | Vanilla | | +2 Strength |
 | Tesla Coils (owner) | Offense | Vanilla | | The aura |
 | Core Assembly | Utility | Vanilla | | Faster AP |
+| Heavy jump, 2x (owner) | Utility | Ours, Pack Pouncer's way (`JumpHeightMult`, 3 there) | | On the torso like Pack Pouncer's leap (owner), so the two can never be worn together |
 | Better Stimpak | Defense | Ours, not designed | Medic | Makes the countermeasures' Stimpak stronger |
 
 ## Left arm (own bonus: ram plate)
@@ -50,7 +51,6 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Explosive Vent | Offense | Vanilla | | |
 | Tesla | Offense | Ours, not designed | | As the left leg |
 | Calibrated Shocks | Utility | Vanilla | | |
-| Heavy jump, 2x | Utility | Ours, Pack Pouncer's way (`JumpHeightMult`, 3 there) | | Owner: a small jump, legs or torso. Put here (assistant) so there is only ever one |
 
 ## Not on this suit
 - **Jet Pack** (owner).
