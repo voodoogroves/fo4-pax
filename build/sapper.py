@@ -11,7 +11,7 @@ nothing to swap at the workbench but paint, which cannot change the look (the mo
   - left leg: the vanilla T-51 Calibrated Shocks; right leg: the stagger reduction build/berserker.py makes.
 Recipes: the T-51 piece, the vanilla recipes of its lining and mods, and the tools it wears.
 Ids: 0x02000955 to 0x02000958 (the torso's, and the naming rules for all six), then Sapper's block, 0x020009E0 to 0x02000A1F; never reused.
-0x020009F0 (the left leg's Kinetic Dynamo until 2026-12-26) and 0x020009FA (Optimized Servos for an arm, a few minutes that day) are retired.
+0x020009F9 (which of the sight's three test looks), 0x020009F0 (the left leg's Kinetic Dynamo until 2026-12-26) and 0x020009FA (Optimized Servos for an arm, a few minutes that day) are retired.
 """
 import struct
 
@@ -26,7 +26,7 @@ from cherrybomb import mod_costs, vanilla
 TEXT = settext.read_text("sapper")
 NAMING, DENSE_LINING = 0x02000958, 0x020009EF
 HANDY_PERK, HANDY_EFFECT, HANDY_SCRIPT, HANDY_ENCH, MORE_TOOLS = 0x020009F1, 0x020009F2, 0x020009F3, 0x020009F4, 0x020009F5
-SIGHT_EFFECT, SIGHT_ENCH, HAZARDS, SIGHT_LOOK = 0x020009F6, 0x020009F7, 0x020009F8, 0x020009F9
+SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x020009F6, 0x020009F7, 0x020009F8
 LINING_ARM, LINING_LEG, LINING_TORSO, LINING_HELMET = 0x179D3B, 0x179D3E, 0x179D35, 0x179D38      # Lining C
 KINETIC, BRACERS, SHOCKS = 0x1D0331, 0x17A5A6, 0x17A5B2     # T-51 mods: Kinetic Dynamo (only for the torso's price), Optimized Bracers, Calibrated Shocks
 DENSE, DENSE_COST, STAGGER_COST = 0x245B14, 0x245B10, 0x245AE7      # as in build/juggernaut.py
@@ -39,9 +39,9 @@ TOOLS = {0x0D83BF: "PipeWrench", 0x185D25: "TireIron", 0x0FC9C3: "LeadPipe", 0x0
 VANILLA_HAZARDS = 0x18BC50                                 # terminalHackerTurretExplosives
 BLASTS = {"ExplosionTrapGas", "ExplosionGasCanister", "OxygenTankExplosion", "VaultOxygenTankExplosion", "BarrelTankExplosion", "BarrelTankExplosion02",
           "BarrelTankExplosion02Vert", "CarExplosion"}
-HAMMER, SCREWDRIVER, WRENCH_1, WRENCH_2, BLOWTORCH = 0x4D1F3, 0x4D1F4, 0x4D1F5, 0x4D1F6, 0x11DA0F
+HAMMER, SCREWDRIVER, WRENCH_1, WRENCH_2 = 0x4D1F3, 0x4D1F4, 0x4D1F5, 0x4D1F6
 TONGS, EXTINGUISHER = 0x1A0B15, 0x1F8F9                     # the tongs are its wire cutters
-EXTRAS = {"torso": ((cherrybomb.CONNECTING_ROD, 3), (EXTINGUISHER, 1)), "left arm": ((WRENCH_2, 1), (SCREWDRIVER, 1), (TONGS, 1)), "right arm": ((BLOWTORCH, 1),),
+EXTRAS = {"torso": ((cherrybomb.CONNECTING_ROD, 3), (EXTINGUISHER, 2)), "left arm": ((SCREWDRIVER, 1), (TONGS, 1)), "right arm": ((WRENCH_2, 1),),
           "left leg": ((HAMMER, 1),), "right leg": ((WRENCH_1, 1),), "helmet": ()}
 
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, its vanilla Lining C, the lining it wears, Misc mod, whose recipes the mods cost, worn enchantment
@@ -114,8 +114,7 @@ def hazards():
 
 def sight():
     effect, worn = sentry.scripted(SIGHT_EFFECT, SIGHT_ENCH, "PAXSapperSight", "PAX:SapperSight", "Hazard Sight")
-    look = record("GLOB", SIGHT_LOOK, b"".join([text("EDID", "PAXSapperSightLook"), sub("FNAM", b"f"), sub("FLTV", struct.pack("<f", 0.0))]))
-    return [("MGEF", [effect]), ("ENCH", [worn]), ("FLST", [form_list(HAZARDS, "PAXSapperHazards", hazards())]), ("GLOB", [look])]
+    return [("MGEF", [effect]), ("ENCH", [worn]), ("FLST", [form_list(HAZARDS, "PAXSapperHazards", hazards())])]
 
 
 def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, lining, worn_lining, misc, priced, worn):

@@ -13,17 +13,17 @@ recipe: Uses up the matching T-51 piece and the tools strapped to it, plus the p
 
 ## torso
 name: Sapper torso
-description: A blast collar in front, a Mr. Handy arm and a fire extinguisher behind. Tools like wrenches, sledgehammers and the Railway Rifle hit harder, and you throw grenades farther.
+description: A blast collar in front, a Mr. Handy arm and two fire extinguishers behind. Tools like wrenches, sledgehammers and the Railway Rifle hit harder, and you throw grenades farther.
 abilities: Handy: 25% more damage with tools (Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle, and the Creation Club Nailgun and Saw Blade Launcher), and longer throws.
 
 ## left arm
 name: Sapper left arm
-description: A wrench, a screwdriver, wire cutters and a lot of padding. Explosions hurt less.
+description: A screwdriver, wire cutters and a lot of padding. Explosions hurt less.
 abilities: Dense: explosions hurt less.
 
 ## right arm
 name: Sapper right arm
-description: Carries its own blowtorch, for doors that will not listen to reason. Power attacks cost fewer Action Points.
+description: A wrench, strapped where you can reach it. Power attacks cost fewer Action Points.
 abilities: Optimized Bracers: power attacks cost fewer Action Points.
 
 ## left leg

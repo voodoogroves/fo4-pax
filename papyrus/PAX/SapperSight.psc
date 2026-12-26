@@ -2,9 +2,9 @@ Scriptname PAX:SapperSight extends ActiveMagicEffect
 {Sapper's helmet, the hazard sight: everything nearby that can blow up is lit up (armed mines, trap bombs, gas, oxygen and fuel tanks, cars). What counts is the list
 PAXSapperHazards, which build/sapper.py reads from the game. Every Round seconds it looks again: new things are lit, and what is gone, blown up or out of range is put out.
 Runs while the helmet is worn in power armor: an effect of its worn enchantment.
-While Testing, each time the helmet goes on the next of three looks is used, and it says which, so they can be compared in one play.}
+The look is the game's own red "hostile" glow from Detect Life, picked by the owner in game over two fainter ones (2026-12-26).}
 
-bool Property Testing = true AutoReadOnly      ; messages, and a new look each time
+bool Property Testing = false AutoReadOnly     ; says how many things are lit
 float Property Radius = 2000.0 AutoReadOnly    ; game units: about 28 meters (proposed)
 float Property Round = 2.0 AutoReadOnly        ; seconds
 int Property Most = 40 AutoReadOnly            ; lit at once, for the frame rate
@@ -23,20 +23,10 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	EndIf
 	wearer = akTarget
 	hazards = Game.GetFormFromFile(0x000009F8, "PAX.esp") as FormList      ; PAXSapperHazards
-	GlobalVariable which = Game.GetFormFromFile(0x000009F9, "PAX.esp") as GlobalVariable      ; PAXSapperSightLook
-	If !hazards || !which
-		Debug.Notification("Hazard sight: its list is missing")
+	glow = Game.GetForm(0x0022517E) as EffectShader                        ; DetectLifeHostileFXS
+	If !hazards || !glow
+		Debug.Notification("Hazard sight: its list or its glow is missing")
 		Return
-	EndIf
-	int look = which.GetValueInt()
-	glow = PickLook(look)
-	If !glow
-		Debug.Notification("Hazard sight: look " + (look + 1) + " is missing")
-		Return
-	EndIf
-	If Testing
-		which.SetValueInt((look + 1) % 3)
-		Debug.Notification("Hazard sight: look " + (look + 1) + " of 3")
 	EndIf
 	lit = new ObjectReference[0]
 	lastCount = -1
@@ -44,15 +34,6 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	RegisterForRemoteEvent(wearer, "OnPlayerLoadGame")
 	StartTimer(1.0, RoundTimer)
 EndEvent
-
-EffectShader Function PickLook(int aiLook)
-	If aiLook == 1
-		Return Game.GetForm(0x0022517E) as EffectShader      ; DetectLifeHostileFXS
-	ElseIf aiLook == 2
-		Return Game.GetForm(0x00247A3F) as EffectShader      ; DetectLifePATargetFXS
-	EndIf
-	Return Game.GetForm(0x001E077C) as EffectShader          ; PowerArmorTargetingHUDFXS
-EndFunction
 
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	active = false
