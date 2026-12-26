@@ -1,7 +1,7 @@
 # Sapper: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Branch `feature/sapper-abilities`, worktree `work/wt-sapper`. The first build is in `main` (PR #120), look round 2 too (PR #121).
+Updated: 2026-12-26. All of it is in `main` (PRs #120 to #122); worktree `work/wt-sapper`.
 
 - **Built and installed 2026-12-26, not played:** all six pieces, look and effects ([`sheet.md`](sheet.md)). Only the torso's Mr. Handy arm was played before.
 - **Look round 2, installed 2026-12-26 (owner's notes):** tools along the limbs' bones, thigh tools outside, fire extinguisher on the lower back, two chest pouches, wire cutters.
