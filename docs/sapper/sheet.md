@@ -6,7 +6,7 @@
 
 | Piece | Effect | Look |
 |---|---|---|
-| Torso | **Handy:** tools hit harder, throws go farther | Mr. Handy arm, heavy combat armor's neck protector, two pouches low on the chest, two small fire extinguishers strapped across the lower back |
+| Torso | **Handy:** tools hit harder, throws go farther | Mr. Handy arm, heavy combat armor's neck protector, two pouches on the chest, two small fire extinguishers strapped across the lower back |
 | Helmet | **Hazard sight:** things that explode light up | The Railway Rifle's reflex sight over the right eye |
 | Left arm | Dense: explosions hurt less | Screwdriver and wire cutters (the smithing tongs, made small; the game has no cutters), strapped down |
 | Right arm | Optimized Bracers: power attacks cost fewer Action Points | Wrench, strapped down |

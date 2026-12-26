@@ -231,10 +231,10 @@ def kit(src, armor, bones):
         on[piece] += [(q, bone) for q in put(*args, **more)]
     # torso: the neck guard, bomb-suit style, round the helmet and off it
     add("body", "Chest", parts_of(src, COLLAR, (3,)), (0, -23.0, 131), (0, 0, 1), (0, 1, 0), 1.55, along="collar")
-    # two pouches low on the chest plate, on the wearer's right. The game's pouch has its flap at the low end: it goes on head down
+    # two pouches on the chest plate, clear of its lower edge, on the wearer's right. The game's pouch has its flap at the low end: it goes on head down
     pouch = parts_of(src, LEFT_LEG, (3,))
-    for x in (3.0, 10.5):
-        add("body", "Chest", pouch, (x, 14, 113), (0, 0, -1), (x * 0.02, 1, 0), 0.85, armor["body"], sink=0.3, level=True, rest=0.5)
+    for x in (4.0, 10.6):
+        add("body", "Chest", pouch, (x, 14, 118.5), (0, 0, -1), (x * 0.02, 1, 0), 0.85, armor["body"], sink=0.3, level=True, rest=0.5)
     # lower back: fire extinguishers lying across, valve to the right hand
     for z in TANKS[0]:
         add("body", "Pelvis_Armor", parts_of(src, EXTINGUISHER, None), (0, -16, z), (1, 0, 0), (0, -1, 0), TANKS[1], armor["body"], sink=0.6, along="collar", fit=False)
