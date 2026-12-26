@@ -31,13 +31,23 @@ def bar(scale, sx, at, pitch=50, colour=5):
     for v in V:
         d=(v[1]-A[1])*n[0]+(v[2]-A[2])*n[1]; mir.append((v[0],v[1]-2*d*n[0],v[2]-2*d*n[1]))
     return [(colour,(sh,tr)),(colour,(dict(sh,verts=mir),[(t[0],t[2],t[1]) for t in tr]))]
-def front(parts, x, z, far=True):
-    """Most forward y of the surface at (x,z), or None."""
-    best=None
-    for _,(sh,tr) in parts:
-        V=sh["verts"]
+_G={}
+def _grid(sh,tr,cell=3.0):
+    k=(id(sh),id(tr))
+    if k not in _G:
+        V=sh["verts"]; g={}
         for t in tr:
-            a,b,c=(V[i] for i in t); d=(b[2]-c[2])*(a[0]-c[0])+(c[0]-b[0])*(a[2]-c[2])
+            T=tuple(V[i] for i in t); xs=[p[0] for p in T]; zs=[p[2] for p in T]
+            for a in range(int(min(xs)//cell),int(max(xs)//cell)+1):
+                for b in range(int(min(zs)//cell),int(max(zs)//cell)+1): g.setdefault((a,b),[]).append(T)
+        _G[k]=(g,sh,tr)                      # sh and tr are kept so their ids stay theirs
+    return _G[k][0]
+def front(parts, x, z, cell=3.0):
+    """Most forward y of the surface at (x,z), or None. Triangles are looked up in a grid; shapes must not be edited after the first call."""
+    best=None; key=(int(x//cell),int(z//cell))
+    for _,(sh,tr) in parts:
+        for a,b,c in _grid(sh,tr).get(key,()):
+            d=(b[2]-c[2])*(a[0]-c[0])+(c[0]-b[0])*(a[2]-c[2])
             if abs(d)<1e-9: continue
             p=((b[2]-c[2])*(x-c[0])+(c[0]-b[0])*(z-c[2]))/d; q=((c[2]-a[2])*(x-c[0])+(a[0]-c[0])*(z-c[2]))/d
             if min(p,q,1-p-q)<0: continue

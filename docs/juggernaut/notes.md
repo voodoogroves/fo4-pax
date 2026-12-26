@@ -8,7 +8,7 @@ Phase: Concept. Started 2026-12-25. Flat-colour mockups only: no game model, rec
 
 It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and neck bar set aside when Bulwark was made. That section keeps them for the Nuka-World sentry, which is paused; if both suits are ever made, they need to look different.
 
-## The look so far: mockup C7
+## The look so far: mockup C8 (C7 plus new arms and back vents)
 
 Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the part's box.
 
@@ -21,7 +21,9 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 | Back launchers | Cherry Bomb's, unchanged (`shoulder_launchers()` in `models/mockup_cherrybomb.py`) | housing and tube only |
 | Shoulder launchers | pre-war tank `setdressing/tank/tank.nif`: three racks, their brackets and the blast shield | scale 0.24, three across each shoulder, facing forward, shield behind, tilted 26 degrees with the T-51 shoulder, at X 25, Y -7 |
 | Upper arms | parts 1 and 3 of `armleftsentryarmor.nif` / `armrightsentryarmor.nif`: they lock into one dome | scale 1.15, (27, -8, 111) each side |
-| Forearms | Bulwark's cuffs (parts 2, 4, 5) | Bulwark's fit on the T-51 forearm, width 1.1 (Bulwark is 0.9) |
+| Right forearm | Bulwark's cuff (parts 2, 4, 5), and three of the tank's side pods as bolt-on reactive plates | cuff: Bulwark's fit, width 1.1 (Bulwark is 0.9); pods: scale 0.19, side by side along the outside |
+| Left forearm (ram plate) | the bot's back leg saddle, and the tank's blast shield thickened into a slab | saddle: scale 0.62, closed side out, lobes toward the hand; slab: along the outside, about 31 long and 24 across |
+| Back vents | the two ribbed drums from the bot's upper back (loose parts 4 and 5, by size, of `torsosentrybot.nif`) | scale 0.74, (16.5, -28, 106) each side, between the launchers and the fuel drums; for the overheat steam |
 | Lower legs, front | Bulwark's `sentryleftlegarmor.nif` / `sentryrightlegarmor.nif` | Bulwark's fit, scale 1.08, 2 further out, inside flattened at 0.8 from the centre line |
 | Calves | `sentryrearlegarmor.nif`, the bot's back leg: a saddle with a lobe down each side | scale 0.66, (16.5, -17, 43), inside flattened the same way |
 | Lower back | the tank's fuel drums | scale 0.24, across, (0, -22.5, 94) |
@@ -52,7 +54,7 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
   - **Shove on the burst** (proposed): when the ring goes off, enemies within about 5 m stagger or get pushed back once. The owner likes the push back; this keeps it all round here, while the ram plate only shoves what is in front.
   - It cannot save the wearer from one hit that goes from above 35% to dead. Leave the stock Medic Pump off: it would heal first, at 50%.
   - Smoke to borrow *(read)*: the artillery smoke grenade, `ArtillerySmokeFlareExplosion` `000A133A`. It must not blind the player or hurt the frame rate.
-  - **Overheat steam** (owner, 2026-12-25): the sentry bot's overheat steam plays on the suit when the smoke fires; extra parts can go on the back to carry it if needed. Found *(read, not tried)*: `actors/createabot/characterassets/sentrybotoverheatparticles.nif` (art object `SentryBotOverHeatParticlesO` `000B6EE7`), with attach points named `Root`, `Spine1`, `LUpperArm` and `RUpperArm`; sounds `NPCRobotSentryBotOverheatEnter` `001C41BF`, loop `001C41C0`, `Exit` `001C5016`. Pack Pouncer plays a `VisualEffect` on the player the same way (`papyrus/PAX/PouncerSputter.psc`).
+  - **Overheat steam** (owner, 2026-12-25): the sentry bot's overheat steam plays on the suit when the smoke fires; extra parts can go on the back to carry it if needed. Found *(read, not tried)*: `actors/createabot/characterassets/sentrybotoverheatparticles.nif` (art object `SentryBotOverHeatParticlesO` `000B6EE7`, visual effect `SentryBotOverHeatParticles` `000B6EE8`), with attach points named `Root`, `Spine1`, `LUpperArm` and `RUpperArm`; sounds `NPCRobotSentryBotOverheatEnter` `001C41BF`, loop `001C41C0`, `Exit` `001C5016`. Pack Pouncer plays a `VisualEffect` on the player the same way (`papyrus/PAX/PouncerSputter.psc`).
   - Proposed: steam runs for as long as the damage cut lasts, so it shows when the protection ends.
 - **Return fire** (owner): a reaction to being shot. It picks the **farthest** shooter in range and fires a series of **four**, a second or two apart, to lock that one out. Very little damage, and stagger. **No limb damage** (owner, later on 2026-12-25; it was in the first version).
   - Proposed: gather who hit you for about 1 second, then pick; 1.5 s between missiles; about 20 s cooldown counted from the last missile, so a lone enemy or a boss is not locked down for good; small blast, hostile only, the Cherry Bomb way; stop if the target dies, no new target.
@@ -73,17 +75,13 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
 4. Does the overheat steam sit right on power armor? Its attach points are the bot's; the power armor skeleton may name or place them differently. If not, a copy with our own points.
 5. Does Reactive Plates work from an arm? Dense already switched on from Berserker's left leg (played, `../handoff-log.md`); the blast damage was not measured.
 
-## Arm look: ideas for the next mockup (proposed, 2026-12-25)
+## Arm look: built into C8 (2026-12-25)
 
-The owner asked for a visual for the shove, maybe a sentry or tank piece as a bigger forearm wrap. Uneven arms, so each shows what it does. Picked from these notes, not from the models.
-
-| Arm | Wrap | On top |
-|---|---|---|
-| Left, ram plate | `sentryrearlegarmor.nif`, the saddle already on the calves, scaled up | The tank's blast shield, a second copy, flat along the outside |
-| Right, Reactive Plates | Bulwark's cuffs, as in C7 | The tank's side pod, scaled down: reads as bolt-on reactive armor |
+Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on reactive plates on the right.
 
 - Not a round buckler (Bulwark has the manhole cover) and not the wasteland leg plates (Berserker's forearms).
-- Check: hand and elbow clearance; the belly already cuts the arms at rest, so keep the plates outside and flat; whether the ram plate blocks the first-person view.
+- Tried: the blast shield as it comes (a thin sheet that floated off the arm), and curved the other way (the saddle broke through it).
+- Check: hand and elbow clearance; the belly already cuts the arms at rest; whether the ram plate blocks the first-person view.
 - Fallback: cuffs on both arms, blast shield on the left only.
 
 ## To solve
@@ -99,5 +97,5 @@ The owner asked for a visual for the shove, maybe a sentry or tank piece as a bi
 ## Files
 
 - Scripts: `models/juggernaut_scratch/`. They run from `work/juggernaut/` (copy them there) and need the tank model extracted to `work/juggernaut/src/` with baunpack.
-- Render: `python3 -I full.py jugg_C7 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 ankle=1`
-- Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C7`; `src_*` are the source parts alone).
+- Render C8: `python3 -I full.py jugg_C8 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=4 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28`. C7 is the same without `arms`, `vent` and what follows.
+- Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C8`; `src_*` are the source parts alone).
