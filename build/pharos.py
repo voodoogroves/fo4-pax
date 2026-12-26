@@ -36,6 +36,7 @@ HELMET_ADDON, VANILLA_ADDON = 0x02000A48, 0x140C48
 HELMET_SLOTS = sum(1 << n - 30 for n in (30, 31, 46, 47, 49, 50, 52))
 BEACON_INDEX = 3520                                        # the number in PharosLamp.nif's light node; vanilla's end at 283
 HEADLAMP_LIGHT, HEADLAMP_NODE, T51_LAMP, T51_TORSO = 0x13A141, 0x176D86, 0x16B6E6, 0x1739BC
+FLICKER = (0.333, 0.25, 0.5)                               # the light's: speed, strength, wobble. The game's candles use 0.333, 0.45, 0.5; ours reaches seven times as far
 BEACON_RADIUS, AMBER = 1800, (255, 190, 100)               # as the wide lamp test, played 2026-12-23
 RECON_ENCH, MEDIC_ENCH = 0x185922, 0x7C716                 # EnchReconScopeEquipped, EnchPA_MedicPump
 RECON, SENSOR, SHOCKS, MEDIC = 0x183586, 0x1CFEAE, 0x17A5B2, 0x1D0328      # the T-51's own mods: what the recipes ask for, and the legs' mod
@@ -160,7 +161,7 @@ def beacon():
             flags = struct.unpack_from("<I", data, 12)[0]
             if struct.unpack_from("<I", data, 4)[0] != 1024 or not flags & 0x4000:
                 raise SystemExit("FAIL: the headlamp's light is not laid out as expected")
-            data = data[:4] + struct.pack("<I", BEACON_RADIUS) + bytes(AMBER) + data[11:12] + struct.pack("<I", flags & ~0x4000 | 0x8000) + data[16:20] + struct.pack("<f", 90.0) + data[24:]      # 90: the field of view nearly every all-round light has
+            data = data[:4] + struct.pack("<I", BEACON_RADIUS) + bytes(AMBER) + data[11:12] + struct.pack("<I", flags & ~0x4000 | 0x8000 | 0x8) + data[16:20] + struct.pack("<f", 90.0) + data[24:28] + struct.pack("<3f", *FLICKER) + data[40:]      # 90: the field of view nearly every all-round light has
         light.append(sub(tag, data))
     for tag, data in vanilla("ADDN", HEADLAMP_NODE):
         if tag in ("MODL", "MODT"):                        # the glow disc: it moved out of the lantern with the head (played 2026-12-25); the lantern has its own

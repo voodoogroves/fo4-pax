@@ -24,7 +24,7 @@ Agreed with the owner, 2026-12-25. All of it is built; what was played says so b
 - **The flash works** (played 2026-12-25): enemies stagger, settlers ignore it. The blast does nothing itself; its script has the player stagger each enemy caught. The owner found the electric arcs a bit much, so it now has its own model without them, in warm white (`models/writeflash.py`; played, "looks good").
 - **A bright flash** (owner, 2026-12-25). In the test: a warm white light reaching 20 m, and the screen part white for 0.6 seconds, weaker with distance.
 - **Lining E** (owner, 2026-12-25: "D or E"; E picked as the sturdier). +80 DR / +80 ER a piece (read from the game file).
-- **No stealth penalty of our own** (owner, 2026-12-25): the game already counts light when enemies try to spot you, so the beacon should be the cost. Not checked for our lamp.
+- **No stealth penalty of our own** (owner, 2026-12-25): the game already counts light when enemies try to spot you, so the beacon should be the cost. It is: "there is no hiding - they find you near instantly" (played, same day).
 - **Two flashbangs, not ten bombs** (owner): one from each tube, a bigger area than Cherry Bomb's, no damage or next to none. The stagger does the work, and it protects the wearer too.
 - **Where they burst** (owner: close, 30 to 45 degrees off straight ahead, one left and one right). Proposed: 30 degrees, about 5 m out, so the two overlap on whoever is in front.
 - **Enemies only, the Cherry Bomb way** (owner): the blast's enchantment lets only those hostile to the player through (`build/cherrybomb.py`). Settlers were unbothered by those bombs (played 2026-12-25). Here the effect is a stagger instead of 20 damage.
