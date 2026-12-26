@@ -27,6 +27,8 @@ RIGHT_LEG = "dlc04/clothes/operators/operators_lightarmor_legright_go.nif"    # 
 COLLAR = "armor/combatarmor/m_torso_heavy.nif"                                # the third is the neck protector
 WRENCH, DRIVER = "props/garage/wrenchgarage02.nif", "props/garage/screwdrivergarage01.nif"
 TORCH, SIGHT = "props/blowtorch.nif", "weapons/railwayrifle/reflexsight.nif"
+CUTTERS = "props/smithingtools/smithingtooltongs01.nif"                       # the game has no wire cutters; its smithing tongs, made small, pass for them
+EXTINGUISHER = "setdressing/building/fireextinguisher/fireextinguisher01.nif"
 
 # a model point as (side, up, out), where side is up x out, so nothing comes out as its own mirror image
 AXES = {"y": lambda v: (v[0], v[1], v[2]), "collar": lambda v: (-v[0], v[2], v[1]), "torch": lambda v: (v[1], v[2], v[0])}
@@ -81,24 +83,42 @@ def put(parts, at, up, out, scale, armor=None, sink=0.3, mirror=False, along="y"
     return [(3, (dict(s, verts=[move(v) for v in s["verts"]]), [(t[0], t[2], t[1]) for t in tris] if mirror else tris)) for s, tris in parts]
 
 
-def kit(src, armor):
-    """Every strapped part: {piece: [(part, bone)]}. armor: {piece: posed T-51 shapes}."""
+def limb(bones, upper, lower):
+    """The direction up a limb, from its lower joint to its upper one."""
+    top, end = [(0, 0, 0), (0, 0, 0)]
+    for t in bones[upper]:
+        top = place["apply"](t, top)
+    for t in bones[lower]:
+        end = place["apply"](t, end)
+    return unit(tuple(a - b for a, b in zip(top, end)))
+
+
+def kit(src, armor, bones):
+    """Every strapped part: {piece: [(part, bone)]}. armor: {piece: posed T-51 shapes}. Tools on a limb lie along its bone."""
     on = {p: [] for p in PIECES}
+    down = lambda v: tuple(-x for x in v)
 
     def add(piece, bone, *args, **more):
         on[piece] += [(q, bone) for q in put(*args, **more)]
     # torso: the neck guard, bomb-suit style, round the helmet and off it
     add("body", "Chest", parts_of(src, COLLAR, (3,)), (0, -23.0, 131), (0, 0, 1), (0, 1, 0), 1.55, along="collar")
-    # thighs: front and a little outside, clear of the hands
-    add("lleg", "LLeg_Thigh", parts_of(src, LEFT_LEG, (2, 4)), (-14.5, 8, 74), (0, 0, -1), (-0.45, 0.9, 0), 1.15, armor["lleg"], sink=4.0)
-    add("rleg", "RLeg_Thigh", parts_of(src, RIGHT_LEG, (2, 3, 4, 5)), (14.5, 8, 74), (0, 0, -1), (0.45, 0.9, 0), 1.15, armor["rleg"], sink=2.0)
-    # calves: a pouch outside each
-    for side, piece, bone in ((-1, "lleg", "LLeg_Calf"), (1, "rleg", "RLeg_Calf")):
-        add(piece, bone, parts_of(src, LEFT_LEG, (3,)), (side * 22, -1, 42), (0, 0, 1), (side, 0.0, 0.05), 1.3, armor[piece], sink=1.0, mirror=side > 0)
-    # forearms: a wrench and a screwdriver on the left, a blowtorch on the right
-    add("larm", "LArm_ForeArm1", parts_of(src, WRENCH, None), (-32, -2.5, 94), (0.33, -0.05, 0.94), (-0.94, 0.1, 0.33), 0.72, armor["larm"], sink=0.3)
-    add("larm", "LArm_ForeArm1", parts_of(src, DRIVER, None), (-32, -8.5, 94), (0.33, -0.05, 0.94), (-0.94, -0.1, 0.33), 0.72, armor["larm"], sink=0.5)
-    add("rarm", "RArm_ForeArm1", parts_of(src, TORCH, None), (32, -5, 95), (-0.33, -0.05, 0.94), (0.94, 0.0, 0.33), 0.6, armor["rarm"], sink=2.2, along="torch")
+    # two pouches low on the chest plate, on the wearer's right
+    for x in (3.0, 10.5):
+        add("body", "Chest", parts_of(src, LEFT_LEG, (3,)), (x, 14, 113), (0, 0, 1), (x * 0.02, 1, 0), 0.85, armor["body"], sink=2.0)
+    # lower back: a small fire extinguisher lying across, valve to the right hand
+    add("body", "Pelvis_Armor", parts_of(src, EXTINGUISHER, None), (0, -16, 89), (1, 0, 0), (0, -1, 0), 0.45, armor["body"], sink=2.2, along="collar")
+    for side, s in ((-1, "L"), (1, "R")):
+        leg, thigh, calf = s.lower() + "leg", s + "Leg_Thigh", s + "Leg_Calf"
+        # thighs, outside: a sledgehammer on the left, a pipe wrench on the right
+        tool = parts_of(src, LEFT_LEG, (2, 4)) if side < 0 else parts_of(src, RIGHT_LEG, (2, 3, 4, 5))
+        add(leg, thigh, tool, (side * 20, 1, 73), down(limb(bones, thigh, calf)), (side, 0.15, 0), 1.15, armor[leg], sink=6.0 if side < 0 else 3.2)
+        # calves: a pouch outside each
+        add(leg, calf, parts_of(src, LEFT_LEG, (3,)), (side * 22, -1, 42), limb(bones, calf, s + "Leg_Foot"), (side, 0.0, 0.05), 1.3, armor[leg], sink=1.0, mirror=side > 0)
+    # forearms: a wrench, cutters and screwdriver on the left, a blowtorch on the right
+    fore = limb(bones, "LArm_ForeArm1", "LArm_Hand")
+    for tool, y, size in ((WRENCH, 1.0, 0.72), (CUTTERS, -4.5, 0.64), (DRIVER, -10.5, 0.72)):
+        add("larm", "LArm_ForeArm1", parts_of(src, tool, None), (-32, y, 94), fore, (-0.94, 0.0, 0.33), size, armor["larm"], sink=0.4)
+    add("rarm", "RArm_ForeArm1", parts_of(src, TORCH, None), (32, -5, 95), limb(bones, "RArm_ForeArm1", "RArm_Hand"), (0.94, 0.0, 0.33), 0.6, armor["rarm"], sink=2.2, along="torch")
     # helmet: the Railway Rifle's own sight over the right eye
     add("helmet", "HEAD", parts_of(src, SIGHT, None), (6.5, 1.5, 150.8), (0, 0, 1), (0, 1, 0), 1.5, along="collar")
     return on
@@ -114,7 +134,7 @@ def main():
     pa = os.path.join(args.meshes, "meshes/actors/powerarmor/characterassets")
     bones = place["skeleton"](os.path.join(pa, "skeleton.nif"))
     model = lambda p: os.path.join(pa, "mods", "pa_t51_%s.nif" % p)
-    on = kit(os.path.join(args.src, "meshes"), {p: place["posed"](model(p), bones) for p in PIECES})
+    on = kit(os.path.join(args.src, "meshes"), {p: place["posed"](model(p), bones) for p in PIECES}, bones)
     for piece in args.only.split(","):
         base = os.path.join(args.outdir, "arm", "SapperTorso.nif") if piece == "body" else model(piece)
         write("hat" if piece == "helmet" else piece, base, os.path.join(args.outdir, "Sapper%s.nif" % PIECES[piece]), on[piece], [], bones)

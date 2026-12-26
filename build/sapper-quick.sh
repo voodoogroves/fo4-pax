@@ -20,7 +20,8 @@ from() {  # archive, file names: the tools' models, unpacked once
 }
 from "DLCNukaWorld - Main.ba2" meshes/dlc04/clothes/operators/operators_lightarmor_leg{left,right}_go.nif
 from "Fallout4 - Meshes.ba2" meshes/armor/combatarmor/m_torso_heavy.nif meshes/props/garage/{wrenchgarage02,screwdrivergarage01}.nif meshes/props/blowtorch.nif \
-	meshes/weapons/railwayrifle/reflexsight.nif
+	meshes/weapons/railwayrifle/reflexsight.nif meshes/props/smithingtools/smithingtooltongs01.nif \
+	meshes/setdressing/building/fireextinguisher/fireextinguisher01.nif
 NEW="$(mktemp -d)"
 trap 'rm -rf "$NEW"' EXIT
 mkdir "$NEW/arm"
