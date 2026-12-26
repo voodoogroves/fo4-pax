@@ -80,7 +80,7 @@ def rope(path, radius, sides=7, colour=None):
             for s in range(sides):
                 a, b = (i - 1) * sides + s, (i - 1) * sides + (s + 1) % sides
                 tris += [(a, b, a + sides), (b, b + sides, a + sides)]
-    return (colour or ROPE, ({"verts": verts, "tris": tris, "weights": [], "bones": []}, tris))
+    return (colour or ROPE, ({"verts": verts, "tris": tris, "weights": [], "bones": [], "tube": (path, radius, sides)}, tris))
 
 
 def wraps(tris, z0, turns, radius, start):

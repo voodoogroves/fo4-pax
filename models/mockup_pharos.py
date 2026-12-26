@@ -26,7 +26,7 @@ TESLA = os.path.join(REPO, "work/pharos/tesla/meshes/actors/dlc01/powerarmor/cha
 
 DIVER = os.path.join(REPO, "work/pharos/diver/meshes/dlc03/armor/divingsuit/mhelmet.nif")
 POLE = os.path.join(REPO, "work/pharos/src/meshes/dlc03/setdressing/quest/fogcondensor/fogcondensor01.nif")
-SKIP = {21, 27}          # the water and glow decals at the foot
+SKIP = {2, 21, 27}       # the hanging hose, which crossed a launcher (owner, 2026-12-25: trim it; its fitting, part 13, stays as a cap), and the water and glow decals at the foot
 
 
 def pole(scale, base_z, y):
@@ -63,7 +63,7 @@ def lamps(side, offset=(0.0, 0.0, 0.0), scale=1.0, bones=None):
     out = []
     for shape, tris in pieces:
         v = [tuple(c[k] + (p[k] - c[k]) * scale + offset[k] for k in range(3)) for p in shape["verts"]]
-        out.append((PORT if side < 0 else STARBOARD, ({"verts": v, "tris": tris, "weights": [], "bones": []}, tris)))
+        out.append((PORT if side < 0 else STARBOARD, ({"verts": v, "tris": tris, "weights": [], "bones": [], "of": shape.get("of")}, tris)))
     print("lamps", word, len(pieces), "pieces, centre", tuple(round(x, 1) for x in c))
     return out
 
@@ -108,7 +108,10 @@ def diver_fittings(c, scale, y_pole, foot, lamp_at, hose_r):
 
 OUTFIT = os.path.join(REPO, "work/pharos/diver/meshes/dlc03/armor/divingsuit/moutfit.nif")
 SRC = os.path.join(REPO, "work/pharos/src/meshes/")
-DIALS = ("setdressing/machinekit/machineparts/macconpaneldial%02d.nif", "setdressing/valves/valve01.nif")
+VALVE = "setdressing/valves/valve01.nif"
+# Gauge faces on the machine kit's texture (its own dial models are knobs, not gauges): middle and radius, in 2048ths
+FACES = {"pressure": (744.9, 1239.7, 55.5), "ammeter": (1330.3, 1394.8, 78.0), "small": (1363.0, 1966.2, 52.0)}
+FACE_NIF = os.path.join(SRC, "setdressing/machinekit/machineparts/macconpaneldial02.nif")
 
 
 def outfit(bones):
@@ -139,6 +142,30 @@ def scaled(part, colour, scale, shift=(0.0, 0.0, 0.0)):
     return (colour, ({"verts": v, "tris": tris, "weights": [], "bones": []}, tris))
 
 
+def gauge(face, radius, at, up, out, height=1.6, sides=24):
+    """A round gauge standing on `at`: a flat face from the machine kit's texture, `up` the way its figures stand, in a copper rim that wears the pole's texture.
+    "made" tells the writer what each part wears: the source model, its shape, and every point's texture place and normal."""
+    cross, norm = cb["cross"], cb["norm"]
+    up = norm(tuple(up[k] - sum(up[j] * out[j] for j in range(3)) * out[k] for k in range(3)))
+    right = cross(up, out)                                 # to the right of someone looking at the face
+    turn = [(math.cos(2 * math.pi * s / sides), math.sin(2 * math.pi * s / sides)) for s in range(sides + 1)]
+    spot = lambda x, y, z: tuple(at[k] + right[k] * x + up[k] * y + out[k] * z for k in range(3))
+    way = lambda x, y, z: norm(tuple(right[k] * x + up[k] * y + out[k] * z for k in range(3)))
+    cu, cv, cr = (x / 2048 for x in FACES[face])
+    dial = [(spot(0, 0, height), (cu, cv), out)] + [(spot(c * radius * .94, s * radius * .94, height), (cu + c * cr, cv - s * cr), out) for c, s in turn]
+    rim = []                                               # its profile from the arm up, over the edge and down to the face
+    for r0, z0, r1, z1, v in ((1.0, -1.5, 1.0, height + .1, .05), (1.0, height + .1, .95, height + .4, .16), (.95, height + .4, .88, height + .4, .18), (.88, height + .4, .86, height - .1, .20)):
+        a, b = z1 - z0, (r0 - r1) * radius                 # the normal: across the profile's line, outward
+        ln = math.hypot(a, b)
+        for r, z, w in ((r0, z0, v), (r1, z1, v + .015)):
+            rim += [(spot(c * radius * r, s * radius * r, z), (.02 + .13 * n / sides, w), way(c * a / ln, s * a / ln, b / ln)) for n, (c, s) in enumerate(turn)]
+    k = sides + 1
+    discs = [(0, n + 1, n + 2) for n in range(sides)]
+    walls = [t for p in range(4) for n in range(sides) for a in (2 * p * k + n,) for t in ((a, a + 1, a + k), (a + 1, a + k + 1, a + k))]
+    made = lambda pts, tris, wears: ({"verts": [p[0] for p in pts], "tris": tris, "weights": [], "bones": [], "made": (wears, [p[1] for p in pts], [p[2] for p in pts])}, tris)
+    return made(dial, discs, (FACE_NIF, "MacConPanelDial02:3")), made(rim, walls, (POLE, "FogCondensorMesh:0"))
+
+
 def arm_gauges(cuff, scale, dial_scale, valve_scale, out_dir, surface=None):
     """Gauges and a valve on the back of the left forearm cuff (the side you see when you look at the arm).
     out_dir: horizontal direction the gauges face (suit space)."""
@@ -164,10 +191,10 @@ def arm_gauges(cuff, scale, dial_scale, valve_scale, out_dir, surface=None):
         r = (max(h) if h else 0.0) * scale + lift
         return tuple(c[k] + axis[k] * t0 + side[k] * s + n[k] * r for k in range(3))
     out = []
-    for n_dial, t, s in ((6, -0.85, -2.0), (2, -0.62, 2.5), (4, -0.4, -2.0)):
-        part = all_parts(Nif(SRC + DIALS[0] % n_dial))[0]
-        out.append(put(part, CHROME, axis, side, n, (dial_scale,) * 3, at(t, s), anchor=(0.0, 0.0, 0.0)))
-    valve = all_parts(Nif(SRC + DIALS[1]))
+    for face, r, t, s in (("small", 1.8, -0.85, -2.0), ("ammeter", 3.4, -0.62, 2.5), ("pressure", 3.0, -0.4, -2.0)):
+        dial, rim = gauge(face, r * dial_scale, at(t, s), axis, n)
+        out += [(CHROME, dial), (BRONZE, rim)]
+    valve = all_parts(Nif(SRC + VALVE))
     for part in valve:
         out.append(put(part, VANE, axis, side, n, (valve_scale,) * 3, at(-0.22, 0.0), anchor=(0.0, 0.0, 0.0)))
     return out, at, axis, n

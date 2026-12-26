@@ -72,6 +72,35 @@ def one_lamp(side, bones, scale):
     return [(N["iron"] if p is holder[0] else N["port" if side < 0 else "starboard"], put(p, 0, *XYZ, (scale,) * 3, (foot[0], foot[1], foot[2] - 2.5), anchor=foot)[1]) for p, _ in keep]
 
 
+def arm_parts(side, bones):
+    """One forearm: the bare arm's parts, and what is mounted on it (gauges and recon scope left, long scope and reflex sight right)."""
+    arm, cuff, c, axis = sights["forearm"](side, bones)
+    solid = [p for _, p in arm]
+    if side > 0:
+        return solid, recolour(sights["scopes"](side, c, axis, solid), {sights["SCOPE"]: "iron", sights["REFLEX"]: "glow"})
+    big = ph["scaled"](cuff, 0, 1.3)[1]                  # gauges to the front, the scope rolled back to make room
+    gauges = ph["arm_gauges"](big, 1.0, 1.0, 0.14, (-0.25, 1.0, 0.0), [v for q, _ in solid for v in q["verts"]])[0]
+    return solid, (recolour(gauges, {ph["CHROME"]: "stone", ph["BRONZE"]: "helmet", ph["VANE"]: "verdigris"})
+                   + [(N["iron"], p) for _, p in sights["mount"]("recon", 1, 1.35, -13.0, -15, side, c, axis, solid)])
+
+
+def diver_head(bones, scale=1.35):
+    """The diver helmet on the suit, grown about its middle: its parts, and that middle."""
+    head = place["posed"](ph["DIVER"], bones)
+    pts = [v for q in head for v in q["verts"]]
+    mid = tuple(sum(v[k] for v in pts) / len(pts) for k in range(3))
+    return [(N["helmet"], (dict(q, verts=[tuple(mid[k] + (p[k] - mid[k]) * scale for k in range(3)) for p in q["verts"]]), q["tris"])) for q in head], mid
+
+
+def diver_tank(bones):
+    """The diver outfit's tank, low on the back."""
+    tank = next(q for b, n, q in ph["outfit"](bones) if b == "Chest_Rear_Skin" and n == 158)
+    tp, _ = ph["span"](tank)
+    trim = lambda a: (sorted(p[a] for p in tp)[len(tp) // 20], sorted(p[a] for p in tp)[-len(tp) // 20])
+    half = (trim(2)[1] - trim(2)[0]) / 2
+    return put(tank, N["helmet"], *XYZ, (1.0,) * 3, (0.0, -20.0, 95.5 - half), anchor=tuple(sum(trim(a)) / 2 for a in range(3)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?", default=os.path.join(REPO, "work/renders/pharos/pharos_full.png"))
@@ -92,21 +121,11 @@ def main():
             tris = [tuple(q["verts"][i] for i in t) for q in qs for t in q["tris"]]
             suit += recolour(legs["gear"](side, tris), {legs["ROPE"]: "rope", legs["IRON"]: "iron", legs["BUOY_C"]: "buoy", legs["PIPE"]: "verdigris"})
     for side in (-1, 1):
-        arm, cuff, c, axis = sights["forearm"](side, bones)
-        suit += [(N["bronze"], p) for _, p in arm]
-        solid = [p for _, p in arm]
-        if side < 0:                                     # gauges to the front, the scope rolled back to make room
-            big = ph["scaled"](cuff, 0, 1.3)[1]
-            gauges = ph["arm_gauges"](big, 1.0, 1.0, 0.14, (-0.25, 1.0, 0.0), [v for q, _ in solid for v in q["verts"]])[0]
-            suit += recolour(gauges, {ph["CHROME"]: "stone", ph["VANE"]: "verdigris"})
-            suit += [(N["iron"], p) for _, p in sights["mount"]("recon", 1, 1.35, -13.0, -15, side, c, axis, solid)]
-        else:
-            suit += recolour(sights["scopes"](side, c, axis, solid), {sights["SCOPE"]: "iron", sights["REFLEX"]: "glow"})
+        arm, mounted = arm_parts(side, bones)
+        suit += [(N["bronze"], p) for p in arm] + mounted
     suit += [(N["frame"], (q, q["tris"])) for q in place["posed"](PA + "frame.nif", bones)]
-    head = place["posed"](ph["DIVER"], bones)
-    pts = [v for q in head for v in q["verts"]]
-    mid = tuple(sum(v[k] for v in pts) / len(pts) for k in range(3))
-    suit += [(N["helmet"], (dict(q, verts=[tuple(mid[k] + (p[k] - mid[k]) * 1.35 for k in range(3)) for p in q["verts"]]), q["tris"])) for q in head]
+    head, mid = diver_head(bones)
+    suit += head
     y, foot = ph["TANK_Y"] + 5.0, 112.0 + args.rise
     base = {ph["BODY"]: "bronze", ph["CHROME"]: "verdigris", ph["FRAME"]: "frame", ph["LAMP"]: "flame", ph["BRONZE"]: "helmet",
             ph["FLAME"]: "flame", ph["VANE"]: "verdigris", ph["PORT"]: "port", ph["STARBOARD"]: "starboard"}
@@ -114,7 +133,7 @@ def main():
     suit += recolour(launchers, base)
     lean = tube_lean(launchers) if args.lean is None else args.lean
     slope = math.tan(math.radians(lean))
-    dome = [tuple(mid[k] + (p[k] - mid[k]) * 1.35 for k in range(3)) for p in pts]
+    dome = [v for _, (q, _) in head for v in q["verts"]]
     clear = min(v[1] - (v[2] - foot) * slope for v in dome if abs(v[0]) < 5.0) - 2.7      # the pole and its hose, 2.2, and a gap
     y = min(y, clear)
     beacon = [(c, (dict(q, verts=[(v[0], v[1], max(v[2], POLE_END)) for v in q["verts"]]), ts))      # cut short: the foot hung over the entry wheel
@@ -128,13 +147,9 @@ def main():
     for side in (-1, 1):
         suit += one_lamp(side, bones, args.lamp)
     if not args.no_tank:
-        tank = next(q for b, n, q in ph["outfit"](bones) if b == "Chest_Rear_Skin" and n == 158)
-        tp, _ = ph["span"](tank)
-        trim = lambda a: (sorted(p[a] for p in tp)[len(tp) // 20], sorted(p[a] for p in tp)[-len(tp) // 20])
-        half = (trim(2)[1] - trim(2)[0]) / 2
-        suit.append(put(tank, N["helmet"], *XYZ, (1.0,) * 3, (0.0, -20.0, 95.5 - half), anchor=tuple(sum(trim(a)) / 2 for a in range(3))))
+        suit.append(diver_tank(bones))
     zs = [s["verts"][i][2] for _, (s, ts) in suit for t in ts for i in t]
-    print("height %.0f, helmet top %.0f" % (max(zs), max(mid[2] + (p[2] - mid[2]) * 1.35 for p in pts)))
+    print("height %.0f, helmet top %.0f" % (max(zs), max(v[2] for v in dome)))
     cb["COLOURS"][:] = PALETTE
     up = (0, 0, 1)
     cb["nifpreview"]["VIEWS"][:] = [("front", (0, -1, 0), up), ("wearer's right", (-1, 0, 0), up), ("front right", (-1, -1.2, -0.25), up),
