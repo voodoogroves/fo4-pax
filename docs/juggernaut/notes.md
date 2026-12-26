@@ -44,6 +44,41 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 
 **Tried and dropped:** no belly (waist too slim); the whole belly squeezed narrower (looks like three bulges); the tank's side pods on the thighs (hidden by the arms); tank treads on the shoulders (owner); the whole tank pod on each shoulder (thin from the front).
 
+## The system (chat, 2026-12-26)
+
+Design only: none of it is built. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not objected.
+
+**Its own system (owner):** a different thing from the PAX sets, maybe its own phase. An end-game suit you configure: a baseline of built-in abilities, plus your own choice of mod on each piece. The frame is an ordinary T-51 for now.
+
+**The base suit is a tank chassis (owner).** "Avoid offense" is a rule for the base only. Players choose offense or utility through the mods, power attacks or punching for example. The list: [`mods.md`](mods.md).
+
+**Seven points, one of each SPECIAL (owner):** one to operate the suit at all, and one per piece. A piece's point turns on its Juggernaut bonus and lets it take a curated mod. The points can be bought back, so the price is about seven level-ups.
+
+| Stat | Unlocks | Perk needed | Whose |
+|---|---|---|---|
+| Intelligence 6 | **License**, first | Science! 4 | Owner: science; rank and stat proposed |
+| Strength 3 | Ram plate, left arm | Armorer 4 | Owner: Armorer at max; the piece proposed |
+| Perception 5 | Return fire, helmet | Demolition Expert 2 | Proposed |
+| Endurance 4 | Countermeasures, torso | Chem Resistant 1 | Owner offered this or Medic; Medic is on the mod list |
+| Charisma 2 | Stagger reduction, right leg | Lady Killer or Black Widow 3 | Owner; rank proposed |
+| Agility 6 | Dense, left leg | Moving Target 1 | Proposed |
+| Luck 2 | Reactive Plates, right arm | Scrounger 2 | Owner offered this or Better Criticals; rank proposed |
+
+- **Off-path perks on purpose (owner):** not what a power armor player takes anyway. Turned down as too common: Lone Wanderer, Local Leader. Turned down as a poor fit: Mysterious Stranger.
+- **Target (owner):** found around level 25, a player who focuses can finish by 50 or close to it, almost whatever they spent before.
+- **Estimate (assistant, three made-up characters found at 25, no bobbleheads, points not bought back):** crafter 43, sneaky gunner 48, melee bruiser 55. Never before 41, when Science! 4 opens. Perk levels are from a wiki; check them in game.
+- **Two tiers (proposed):** the base suit by about 50; the best mods, with perks like Intimidation and Ricochet that need a stat of 10, are the long tail to 60 and up.
+- **Without the license (owner):** many, most or all of the basic systems do not work. Proposed way: the bonuses check for the license perk, and one penalty covers the whole suit (very slow, no sprint, AP barely recovers), because a mod's own stats, such as armor rating, cannot check for a perk.
+- **Unlock order (proposed):** the license first, then pieces in any order; the tape shows the whole price when found; three or four pieces should already feel good.
+- **Bigger than other suits, maybe (owner):** upscale it if possible. Untested; doorways, first person and the entry animation are the risks.
+
+**Open**
+- What is found at 25: the suit itself, too heavy to drive, or only the tape?
+- Paying lowers the stat below what its perk asks for. Does the perk stay? (`../perks/notes.md` lists it as unchecked.)
+- Lady Killer and Black Widow are separate perks: the requirement has to accept either.
+- The five PAX trainings also cost SPECIAL, two of them Agility.
+- A perk for each mod.
+
 ## Abilities: the layout (chat, 2026-12-25; two sessions compared and merged the same evening)
 
 Planning only: nothing built, no records read for it. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not objected. All numbers are starting guesses.

@@ -17,6 +17,8 @@
 
 A special case (owner, 2026-12-25): it may break some PAX rules and may not be in the default lineup. It is not in 1.0. Reasons and numbers: [`notes.md`](notes.md), "Abilities".
 
+**Planned on top (owner, 2026-12-26), not built:** a license and one SPECIAL point per piece, and a choice of mod on each: [`notes.md`](notes.md), "The system", and [`mods.md`](mods.md).
+
 ## Gaps
 1. One special effect: return fire.
 2. Paint: ivory, dark gray and gold trim built; "looks really good" (owner, 2026-12-26).
