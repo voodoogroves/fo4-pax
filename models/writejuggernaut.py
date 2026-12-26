@@ -20,7 +20,7 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-C9 = ("twin=1 inner=4.5 trim=1.6 ry=-8 rx=27 barw=.75 ramp=2 fix=1 leg=1.0 rear=.62 rz=42 snug=.75 short=.65 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=26 vy=-25 vz=124 low=2 lin=-30 lup=-15 ly=-21").split()      # docs/juggernaut/notes.md, "Files"
+C9 = ("twin=1 inner=4.5 trim=1.6 ry=-8 rx=27 barw=.75 ramp=2 fix=1 leg=1.0 rear=.62 rz=42 snug=.75 short=.65 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=26 vy=-25 vz=124 low=2 lin=-30 lup=-15 ly=-21 lx=12.5").split()      # docs/juggernaut/notes.md, "Files"
 ws = runpy.run_path(os.path.join(HERE, "writesentry.py"))
 bowl = runpy.run_path(os.path.join(HERE, "writebowl.py"))
 save = bowl["save"]
