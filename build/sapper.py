@@ -4,7 +4,7 @@
 Each piece is a copy of a vanilla T-51 piece with our model (models/writesappersuit.py: PAX\\Armor\\Sapper*.nif), the matching name ("T-51" reads the word in
 docs/sapper/text.md) and one default combination of mods, locked the usual way (build/juggernaut.py): Lining C, one Misc mod or none, the null material, and
 nothing to swap at the workbench but paint, which cannot change the look (the model names the Railroad paint itself).
-  - torso: Handy, one hidden perk with two entries (`handy`): more damage with the tools in `TOOLS`, and faster, so longer, throws. Its script
+  - torso: Handy, one hidden perk (`handy`): more damage with the tools in `TOOLS`. Its script
     (papyrus/PAX/SapperHandy.psc) only adds the Creation Club grenade pack's tools to `MORE_TOOLS` when that pack is there, so the pack is not required;
   - helmet: the hazard sight (papyrus/PAX/SapperSight.psc), which lights up everything in the list `hazards` makes;
   - left arm: Dense, in our copy of its Lining C; right arm: the vanilla T-51 Optimized Bracers;
@@ -30,9 +30,9 @@ SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x020009F6, 0x020009F7, 0x020009F8
 LINING_ARM, LINING_LEG, LINING_TORSO, LINING_HELMET = 0x179D3B, 0x179D3E, 0x179D35, 0x179D38      # Lining C
 KINETIC, BRACERS, SHOCKS = 0x1D0331, 0x17A5A6, 0x17A5B2     # T-51 mods: Kinetic Dynamo (only for the torso's price), Optimized Bracers, Calibrated Shocks
 DENSE, DENSE_COST, STAGGER_COST = 0x245B14, 0x245B10, 0x245AE7      # as in build/juggernaut.py
-# Handy. The numbers are starting points (docs/sapper/notes.md).
-TOOL_DAMAGE, THROW_SPEED = 1.25, 1.4
-ATTACK_DAMAGE, GRENADE_SPEED = 35, 103                     # perk entry points
+# Handy. The number is a starting point (docs/sapper/notes.md).
+TOOL_DAMAGE = 1.25
+ATTACK_DAMAGE = 35                                         # perk entry point
 GET_IS_ID, IS_IN_LIST = 72, 372                            # condition functions. Nuka-World's Scav magazine perk names its weapons with the first; the second is unproven
 TOOLS = {0x0D83BF: "PipeWrench", 0x185D25: "TireIron", 0x0FC9C3: "LeadPipe", 0x0E7AB9: "Sledgehammer", 0x144A6C: "AnchorHammer", 0x0FE268: "RailwayRifle"}
 # The sight: vanilla's own list of armed mines, trap bombs and a gas tank, for hacked turrets; and everything breakable that goes off with one of these
@@ -79,9 +79,8 @@ def handy():
         [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((point, 3, tabs)))] + ([sub("PRKC", b"\x01")] + [sub("CTDA", c) for c in conditions] if conditions else [])
         + [sub("EPFT", b"\x01"), sub("EPFB", struct.pack("<H", number)), sub("EPFD", struct.pack("<f", value)), sub("PRKF", b"")])
     perk = record("PERK", HANDY_PERK, b"".join([
-        text("EDID", "PAXSapperHandyPerk"), text("FULL", "Handy"), text("DESC", "Tools hit harder and throws go farther."), sub("DATA", bytes((0, 0, 1, 0, 1))),
-        entry(ATTACK_DAMAGE, 3, 0, [check(GET_IS_ID, w) for w in TOOLS] + [check(IS_IN_LIST, MORE_TOOLS)], TOOL_DAMAGE),
-        entry(GRENADE_SPEED, 1, 1, [], THROW_SPEED)]))
+        text("EDID", "PAXSapperHandyPerk"), text("FULL", "Handy"), text("DESC", "Tools hit harder."), sub("DATA", bytes((0, 0, 1, 0, 1))),
+        entry(ATTACK_DAMAGE, 3, 0, [check(GET_IS_ID, w) for w in TOOLS] + [check(IS_IN_LIST, MORE_TOOLS)], TOOL_DAMAGE)]))
     data, old = dict(vanilla("MGEF", berserker.PNEUMATIC_EFFECT))["DATA"], struct.pack("<I", berserker.PNEUMATIC_PERK)
     if data.count(old) != 1:
         raise SystemExit("FAIL: the Pneumatic effect is not as expected")

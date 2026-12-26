@@ -59,7 +59,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on a block or gun bash; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on a block or gun bash, Optimized Bracers | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
-| **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws | Dense | Optimized Bracers | Calibrated Shocks | Stacking stagger reduction |
+| **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons | Dense | Optimized Bracers | Calibrated Shocks | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block or gun bash fires two flashbangs that stagger enemies, Medic Pump | Recon Sensors | Sensor Array (Perception) | Calibrated Shocks | Calibrated Shocks |
 
 Linings and looks are not changed by this pass. Each suit also has a fixed material (owner, 2026-12-26): see the Material column in [`suits.md`](suits.md).
@@ -98,7 +98,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
 | 7 | **The jump bonus works in power armor: yes, played on Pack Pouncer 2026-12-24** (`JumpHeightMult` at 3) | Pack Pouncer |
 | 8 | Do landing blasts (about 100 with two vents) beat punching, or hurt settlers and turn them hostile? If so, one vent | Pack Pouncer |
-| 9a | Longer throws: expected to work. Does the fuse go off in the air, does it stop with the torso off, and do mines go farther too? | Sapper |
+| 9a | Longer throws: worked, but the aiming arc did not follow; dropped 2026-12-26 | Sapper |
 | 9b | Can a script find and highlight mines and explosive tanks nearby without costing frame rate? | Sapper |
 | 9c | Does `IsInList` match a list of chosen weapons? If not, name each one in its own condition ([`sapper/notes.md`](sapper/notes.md), last section) | Sapper |
 | 10 | Does the flash stagger without turning settlers hostile? | Pharos |
@@ -109,7 +109,7 @@ Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launc
 
 ## Settled by the owner, 2026-12-24
 
-1. Sapper: tool damage on the torso, Dense on the left arm. Extended the same day: the torso's ability is **Handy** (tool damage, longer throws).
+1. Sapper: tool damage on the torso, Dense on the left arm. Extended the same day: the torso's ability is **Handy** (tool damage; its longer throws were dropped 2026-12-26).
 2. Scrappy: Optimized Bracers on the torso beside the shotguns (changed from the left leg the same day), the bleed on the helmet.
 3. PR #84: its legs change before it merges. Done: merged 2026-12-24 with Berserker's whole new layout.
 4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down. **Sapper changed 2026-12-26 (owner): Calibrated Shocks there, Optimized Bracers on the right arm.**

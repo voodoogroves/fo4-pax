@@ -47,7 +47,9 @@ History and findings. Where it disagrees with [`sheet.md`](sheet.md), the sheet 
 - The Railroad paint has a mod of its own with a bonus and a quest behind it. The suit does not use that mod, only its materials.
 - `writesapper.py` read Mr. Handy from a file unpacked by hand in `work/`; it now reads the build's own. The torso came out byte for byte the same.
 
-## Handy: longer throws, how to build it (2026-12-24, researched)
+## Handy: longer throws (researched 2026-12-24, **dropped by the owner 2026-12-26**)
+
+Built and played: the throws went farther, but the aiming arc still showed a normal one. Taken out; kept here so it is not tried again.
 
 **One hidden perk on the torso, no script, no F4SE.** The perk multiplies the speed of what you throw; faster means farther.
 
