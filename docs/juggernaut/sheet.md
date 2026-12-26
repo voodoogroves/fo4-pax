@@ -9,7 +9,7 @@
 | Piece | The one thing it does | Built |
 |---|---|---|
 | Torso | **Countermeasures:** in a fight, under 35% health: a ring of smoke, the sentry bot's overheat steam, a stagger all round (5 m), half damage for 10 s, a Stimpak; every 20 s, Stimpaks every 10 s while still that low | Yes, works; half damage is right (owner, 2026-12-26) |
-| Helmet | **Return fire:** shot from 6 m or more, three pairs of smoke canisters lobbed from the shoulder launchers, outer ones first, 0.75 s apart (the two of a pair 0.1 s apart, each with its own thump: built 2026-12-26, not played), at the feet of the farthest shooter in front: a big stagger and 5 damage each; 20 s after the last pair it can go again | Yes, works |
+| Helmet | **Return fire:** shot from 6 m or more, three pairs of smoke canisters lobbed from the shoulder launchers, outer ones first, 0.75 s apart (the two of a pair 0.1 s apart, each with its own thump: built 2026-12-26, sound not confirmed), at the feet of the farthest shooter in front: a big stagger and 5 damage each; 20 s after the last pair it can go again | Yes, works |
 | Left arm | **Ram plate:** each melee hit caught on a block lets off a sonic burst: a big stagger for every enemy within 3 m in front (60 degrees to each side), no damage, no cooldown. Not a throw: getting up again took so long it locked two super mutants down (owner, 2026-12-26). Not on a gun bash: too strong, and it makes the suit offensive (owner, 2026-12-26) | Yes, works |
 | Right arm | Reactive Plates: half of melee damage goes back | Yes, works |
 | Left leg | Dense: explosions do half damage | Yes, works |
@@ -20,7 +20,7 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 **Planned on top (owner, 2026-12-26), not built:** a license and one SPECIAL point per piece, and a choice of mod on each: [`notes.md`](notes.md), "The system", and [`mods.md`](mods.md).
 
 ## Gaps
-1. Return fire is not played yet.
+1. The double thump at 0.1 s: the owner has not said how it sounds.
 2. Paint: ivory, dark gray and gold trim built; "looks really good" (owner, 2026-12-26).
 3. First-person arms are the plain T-51's, in the suit's paint.
 4. The words are a first draft, and the recipes' extra steel is a placeholder.
@@ -37,4 +37,6 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 - [x] Countermeasures: smoke, steam, stagger, less damage and a Stimpak; the smoke keeps up with the wearer
 - [ ] Countermeasures come back after 20 s
 - [ ] Return fire: goes off when shot, hits the farthest shooter (standing, running, above, below), leaves settlers alone, looks right from the shoulders
+- [x] Round 5: the back drums, the fusion cores and their ports, the lamp's new place
+- [ ] Raised arms against the back drums; the double thump
 - [ ] Frame rate
