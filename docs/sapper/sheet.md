@@ -22,6 +22,10 @@
 1. The effects are unplayed, but the sight lights up; the test card is in [`handoff.md`](handoff.md).
 
 ## Open
+- **Handy's longer throws (played 2026-12-26; the owner is thinking, they stay for now).** They work, but Demolition Expert 2's aiming arc still shows a normal throw. At 1.4 times the speed the grenade should land about twice as far as shown. Options:
+  - A, proposed: 25% bigger blasts instead (Demolition Expert 3's effect, entry point 100); the arc is right again. To check: does it stack with that perk, and does it cover mines?
+  - B: a smaller boost, 1.15 times the speed, about a third farther; the arc is a bit short.
+  - C: keep it as it is.
 - Should cars light up? A street has many.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).

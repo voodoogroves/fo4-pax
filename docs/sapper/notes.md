@@ -79,7 +79,7 @@ body += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((GRENADE_SPEED, 3, 1))
 - [ ] Farther than without the torso, from the same spot
 - [ ] Torso off: back to normal, also after save and reload
 - [ ] The fuse: does it blow up in the air before landing?
-- [ ] The aiming arc (Demolition Expert 2) still shows where it lands
+- [x] The aiming arc (Demolition Expert 2) still shows where it lands: **no** (played 2026-12-26). The perk only switches the arc on (entry point 133, set to 1); no game setting for it was found
 - [ ] Mines and Molotovs: farther too?
 
 If the entry does nothing, drop longer throws from Handy. A script that throws a faster copy is more work and more fragile than it is worth.
