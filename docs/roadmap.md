@@ -31,6 +31,8 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 
 ## After 1.0
 
+**Capstones (owner, 2026-12-26):** Aegis (Juggernaut below) and [Kaiju](kaiju/notes.md) are the late rewards on top of PAX, not part of the first group of sets.
+
 - **Suit ideas:** Devil X-02, Quantum X-01, Nuka-World T-51 ([`sets/notes.md`](sets/notes.md)); Warmonger Assaultron plates; Hellfire, Ultracite and Excavator frames; a slim Assaultron-style frame (its own project).
 - **Aegis** (was Juggernaut), a brute T-51 in sentry bot and tank armor; a prototype since 2026-12-25 ([`juggernaut/handoff.md`](juggernaut/handoff.md)).
 - **The Nuka-World sentry**, paused ([`nuka-sentry/notes.md`](nuka-sentry/notes.md)).
