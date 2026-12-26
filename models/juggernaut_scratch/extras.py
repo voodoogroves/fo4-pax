@@ -149,7 +149,8 @@ if o["arms"]:
     f=-1 if o["flip"] else 1; ps=[]
     for lift in [o["pthick"]*n/4 for n in range(5)]:           # layers: a slab, not a sheet
         ps.append(put(ts,tp[72],TANK,mid(ts,tp[72]),along(-1,o["pslide"],r-o["psink"]+lift),u,tuple(f*x for x in out_),w,(o["sh"],o["sh"]*.6,o["shw"])))
-    kit+=ps
+    if o["ramp"]: exec(open(J+"ram.py").read()); ps=ram(int(o["ramp"]),r-o["psink"])
+    kit+=ps; plates=ps
     # right: Bulwark's cuff stays; three of the tank's side pods bolted on as reactive bricks
     cuff=[p for p in kit if p[0]==LIMB and L["bounds"]([p])[0][0]>15 and L["bounds"]([p])[2][0]>70]
     e,u,out_,w=axes(1); r=reach(1,cuff); k=o["pod"]

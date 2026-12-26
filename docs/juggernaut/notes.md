@@ -81,6 +81,11 @@ Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on 
 
 - Not a round buckler (Bulwark has the manhole cover) and not the wasteland leg plates (Berserker's forearms).
 - Tried: the blast shield as it comes (a thin sheet that floated off the arm), and curved the other way (the saddle broke through it).
+- **Ram plate dressing: three tried, the owner has not picked (2026-12-25).** The owner wants bolts and rivets all over it. `ramp=` in the render command:
+  - `1` bolted frame: the C8 slab with a rim, X ribs, hex bolts and a centre boss. Reads best from a distance, but reaches about 7 units further out than the others.
+  - `2` Liberty Prime's hatch (`actors/libertyprime/hatch/libertyprimehatch01.nif`): thick rim, hinges at the elbow, ringed dish, bolts round the rim. Sits closest to the arm. Recommended (assistant). Its round dish is a little like Bulwark's manhole cover.
+  - `3` Brotherhood barricade plate (`architecture/airport/barricade/bosbarricadeplatebend02.nif`): a full grid of rivets. The most rivets, but smaller and tilted off the arm.
+  - Rejected: the Yangtze submarine hatch (round, too like Bulwark's).
 - Check: hand and elbow clearance; the belly already cuts the arms at rest; whether the ram plate blocks the first-person view.
 - Fallback: cuffs on both arms, blast shield on the left only.
 
@@ -96,6 +101,6 @@ Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on 
 
 ## Files
 
-- Scripts: `models/juggernaut_scratch/`. They run from `work/juggernaut/` (copy them there) and need the tank model extracted to `work/juggernaut/src/` with baunpack.
-- Render C8: `python3 -I full.py jugg_C8 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28`. C7 is the same without `arms`, `vent` and what follows.
-- Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C8`; `src_*` are the source parts alone).
+- Scripts: `models/juggernaut_scratch/`. They run from `work/juggernaut/` (copy them there) and need the tank model and the two ram plate models above extracted to `work/juggernaut/src/` with baunpack.
+- Render C8: `python3 -I full.py jugg_C8 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28`. Add `ramp=1`, `2` or `3` for a dressed ram plate, and `armview=3` for the left arm alone. C7 is the same without `arms`, `vent` and what follows.
+- Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C8`, `ram_1` to `ram_3` for the arm alone, `jugg_C9_frame` and `jugg_C9_hatch` for the whole suit; `src_*` are the source parts alone).
