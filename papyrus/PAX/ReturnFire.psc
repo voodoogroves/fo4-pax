@@ -14,7 +14,7 @@ Runs while the helmet is worn: an effect of its worn enchantment (build/juggerna
 float Property Listen = 1.0 AutoReadOnly       ; seconds
 int Property Volleys = 3 AutoReadOnly          ; one for each launcher on a shoulder
 float Property Gap = 0.75 AutoReadOnly         ; seconds from one pair to the next
-float Property Beat = 0.05 AutoReadOnly        ; seconds between the two of a pair, so they are felt as two (owner, 2026-12-26)
+float Property Beat = 0.1 AutoReadOnly         ; seconds between the two of a pair, so they are felt as two (owner, 2026-12-26; 0.05 first)
 float Property Rest = 20.0 AutoReadOnly        ; seconds, from the last pair
 float Property Nearest = 400.0 AutoReadOnly    ; about 6 meters: closer is not "shot from a distance"
 float Property Farthest = 6000.0 AutoReadOnly  ; about 85 meters
