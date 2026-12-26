@@ -1,0 +1,72 @@
+# Kaiju: a raider boss, his suit, and guns that fire at marked targets
+
+**Future idea (owner, 2026-12-26). Not in the first release. Nothing is built or tested, and today's Aegis does not change.** From a chat on the phone.
+
+**(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read on a wiki, forum or mod page, not checked in the game files.
+
+## In short
+- A boss wears an overdone raider suit: like Aegis, but raider, with shoulder guns such as drum-fed auto pipe rifles (owner).
+- You take the suit off his body, and he carries a tape that teaches you to craft the guns (owner).
+- The tape plus a SPECIAL point also lets you refit Aegis (owner).
+- In your hands the guns fire at targets you have **marked**, and keep firing (owner).
+
+## The boss
+- **Name (owner):** he calls his suit something like the Monster or Kaiju. Kaiju for the suit, and other raiders call *him* the Monster (proposed).
+- **Story (owner):** he had other ideas and expanded on Paxton's. His tape is recorded over one of Paxton's (proposed).
+- **Who he shoots (proposed):** whoever he is fighting. He needs no marks; `GetCombatTarget()` has worked for us (Alexandria `fo4-papyrus`).
+- **Fair fight (proposed):** a blown-out loudspeaker roars and the drums rattle before each burst; the drums run dry and the reload is your opening; breaking his torso piece stops the guns.
+- **Look and entrance (proposed):** a jagged ridge of scrap down the back with the drums between the plates; he walks up out of the water.
+
+## The guns
+One area, one slow and direct, one fast (owner).
+
+| | Aegis, after the tape | Kaiju |
+|---|---|---|
+| **Area** | Suppression, the base (owner) | 40mm grenades (owner) |
+| **Slow, direct** | Laser (owner's gun; one heavy beam is proposed) | Single-shot guns (owner: "maybe"); pipe rifles proposed |
+| **Fast** | Ion Gun (owner's gun) | Auto pipes (owner) |
+
+- **Feel (owner):** periodic, slower, bigger hits; possibly faster ones too, at lower damage.
+- **Ion Gun:** Creation Club. Automatic, burns fusion cores, can be modded into a rifle *(web)*. Its pack would become a requirement. Which pack, and its record: look on the Deck.
+- **Burning fusion cores is the cost (owner).** The suit runs on them too. Yardstick: 500 shots a core *(web)*.
+- **40mm:** Creation Club grenade pack, `ccsbjfo4003-grenade.esl`. See [`../secondary-weapons/notes.md`](../secondary-weapons/notes.md).
+- **Bursts of three to five (proposed),** not true full auto: scripts are too slow. A longer sound covers it.
+- One gun at a time (proposed).
+
+## Marking
+- **Owner:** needs recon sensors or a recon scope; once something is marked, the gun keeps shooting it. In this future version the helmet works only on marked targets.
+- **Built into the refit (proposed).** Each Aegis piece takes one mod, and Recon Sensors are on the helmet's list ([`../juggernaut/mods.md`](../juggernaut/mods.md)), so a gun there would leave no room for them.
+- **Rules (proposed):** hold fire while sneaking, so you can mark a whole camp and then stand up; stop when the target is dead or out of sight; never fire at someone no longer hostile.
+- **How the game marks** *(web, one modder's account)*: quest `ReconScopeQuest` keeps marked enemies in the alias collection `ReconTargets`, which gives them the keyword `reconMarkedEnemy`. While you aim down sights a script casts the marking spell every 0.25 s. https://forums.nexusmods.com/topic/12093313-red-diamond-recon-marker-mesh-and-texture
+- Known here: Recon Sensors work from an arm; `AliasTargetingScopeScript` only asks whether the player has the effect ([`../pharos/sheet.md`](../pharos/sheet.md)).
+
+## Aegis, before and after
+- **Before the tape:** exactly as now. Suppression answers whoever shoots you.
+- **After the tape and the SPECIAL (owner):** the helmet can be refitted with suppression, the laser or the Ion Gun, and fires only at marked targets.
+- Not refitting keeps the automatic suppression (proposed).
+- **Price:** the helmet already costs one Perception point in [`../juggernaut/notes.md`](../juggernaut/notes.md), "The system". One more for the guns (proposed).
+
+## What we can reuse
+- **Aiming:** `papyrus/PAX/ReturnFire.psc` picks a target, leads it and fires from the shoulders. Swap "who shot me" for "who is marked".
+- **Guns on a raider torso:** Scrappy's shotguns, `papyrus/PAX/TorsoVolley.psc`.
+- Both stop unless the wearer is the player, so a boss needs that opened up.
+
+## Test first
+1. Mark an enemy with Pharos. Can a small script see it, by the keyword or the `ReconTargets` collection? Everything on the player's side depends on this.
+2. Can a plain raider wearing one gun fire it at you, and does the damage count as his?
+3. Does breaking his torso piece end its effect?
+4. Can a script drain part of a fusion core? If not: one spare core for a set number of shots (proposed).
+5. What can be taken from a dead wearer? Expected: the pieces, not the frame. A broken torso would need repair.
+
+## Open
+- Do the raider guns fit Aegis too, or only Kaiju?
+- Does the looted suit fire at once, or only after the tape and the SPECIAL?
+- Which SPECIAL stat?
+- Where does he live?
+
+## Other ways to fire without a hotkey (all proposed, none picked)
+- **Favorites button:** a reusable item on the favorites wheel fires the launcher, and a script gives it back. Could unstick the X-01 backpack launcher.
+- **Designator:** a held tool; the suit's launchers hit where you shoot. Nexus 99411 works this way *(web)*.
+- **Siege stance:** crouch and stay still to shell what you aim at. Clashes with "hold fire while sneaking".
+- **Stored swings:** melee hits build a charge that a power attack releases. Would suit the weapon pack's mace or wrench.
+- **Drop-off guns:** a small turret or a drone. See [`../future/notes.md`](../future/notes.md).

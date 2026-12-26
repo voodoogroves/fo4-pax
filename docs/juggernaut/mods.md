@@ -80,6 +80,7 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 - **Fire or electric** (owner, 2026-12-26): the same aura build could come in fire as well as Tesla. Proposed: the torso's mod picks the element and the other pieces boost whichever it is, so the list needs no second set of rows and nobody runs both auras. Not designed. To check: fire on settlers, and whether the wearer's own fire can hurt them.
 - **Stranger in power armor** (owner): once this is unlocked, the Mysterious Stranger turns up in a suit. As the reward for all seven points, or as a late mod. Would be our own stranger, since PAX overrides no vanilla record. Untested.
 - **Builds it should allow:** punching, power attacks (owner), Tesla, jump and landing blasts, pure wall.
+- **Guns on the helmet, much later** (owner, 2026-12-26): a raider boss's tape and a SPECIAL point let the helmet take a laser or the Ion Gun, firing only at marked targets. A future idea; nothing here changes for it: [`../kaiju/notes.md`](../kaiju/notes.md).
 
 ## Test first
 1. Is the Tesla aura safe near settlers?
