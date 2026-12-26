@@ -8,6 +8,8 @@ Phase: Concept. Started 2026-12-25. Flat-colour mockups only: no game model, rec
 
 It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and neck bar set aside when Bulwark was made. That section keeps them for the Nuka-World sentry, which is paused; if both suits are ever made, they need to look different.
 
+- **Name: open.** Juggernaut is the working title. Also considered: Dreadnought (owner) and Ironclad (the assistant's favorite: an armored warship, all plate and rivets). Once it is picked, rename this folder, `models/juggernaut_scratch/` and the roadmap line.
+
 ## The look so far: mockup C9 (C8 with Liberty Prime's hatch as the ram plate)
 
 Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the part's box.
