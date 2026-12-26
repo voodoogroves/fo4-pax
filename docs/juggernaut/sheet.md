@@ -20,7 +20,7 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 **Planned on top (owner, 2026-12-26), not built:** a license and one SPECIAL point per piece, and a choice of mod on each: [`notes.md`](notes.md), "The system", and [`mods.md`](mods.md).
 
 ## Gaps
-1. Return fire is not played yet.
+1. Round 5 (back, lamp, double thump) is not played yet.
 2. Paint: ivory, dark gray and gold trim built; "looks really good" (owner, 2026-12-26).
 3. First-person arms are the plain T-51's, in the suit's paint.
 4. The words are a first draft, and the recipes' extra steel is a placeholder.
@@ -37,4 +37,5 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 - [x] Countermeasures: smoke, steam, stagger, less damage and a Stimpak; the smoke keeps up with the wearer
 - [ ] Countermeasures come back after 20 s
 - [ ] Return fire: goes off when shot, hits the farthest shooter (standing, running, above, below), leaves settlers alone, looks right from the shoulders
+- [ ] Round 5: raised arms against the back drums; the fusion cores and their ports; the lamp's new height; the double thump
 - [ ] Frame rate
