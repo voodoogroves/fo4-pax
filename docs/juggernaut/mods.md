@@ -17,7 +17,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Motion-Assist Servos | Offense | Vanilla | | +2 Strength |
 | Tesla Coils (owner) | Offense | Vanilla | | The aura |
 | Core Assembly | Utility | Vanilla | | Faster AP |
-| Heavy jump, 2x (owner) | Utility | Ours, Pack Pouncer's way (`JumpHeightMult`, 3 there) | | On the torso like Pack Pouncer's leap (owner), so the two can never be worn together |
+| Heavy jump, 2x (owner) | Utility | Ours, Pack Pouncer's way (`JumpHeightMult`, 3 there) | | On the torso like Pack Pouncer's leap (owner), so the two can never be worn together. **Played with the stat set by hand (owner, 2026-12-26): 3 sets off the power armor landing, 2 does not** |
 | Better Stimpak | Defense | Ours, not designed | Medic | Makes the countermeasures' Stimpak stronger |
 
 ## Left arm (own bonus: ram plate)
@@ -61,7 +61,7 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 |---|---|---|---|
 | AP: Core Assembly, Kinetic Servos twice, Kinetic Dynamo | Torso, legs | Endless power attacks with Optimized Bracers | Both legs are spent on it, since Dynamo and Servos share the left leg. Play it before changing anything |
 | Tesla on every piece | Torso, arms, legs | The same aura several times over | A different job per piece |
-| Two Explosive Vents and the 2x jump | Torso, legs | Landings beat every weapon | One vent only, if play shows it |
+| Two Explosive Vents and the 2x jump | Torso, legs | None: a jump at 2 does not set off the landing (owner, played 2026-12-26), so the vents still need a real drop | Keep both vents; keep the jump at 2, below 3 |
 | Damage cuts: Braced, countermeasures (25%), Dense, the Guard Stance training | Left arm, torso, left leg | Hard to kill already without mods | No more plain damage cuts on this list |
 | Two Hydraulic Bracers and Motion-Assist | Arms, torso | None: a vanilla suit can do it (owner) | Fine |
 
@@ -78,6 +78,6 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 
 ## Test first
 1. Is the Tesla aura safe near settlers?
-2. Do two Explosive Vents and a 2x jump make landings too strong?
+2. Does the jump effect set `JumpHeightMult` or add to it? Compare `player.getav JumpHeightMult` with Pack Pouncer's torso on and off. If it adds to a normal value of 1, use 1 here to land on 2.
 
 Two Hydraulic Bracers with Motion-Assist are fine: a vanilla suit can already do that (owner).
