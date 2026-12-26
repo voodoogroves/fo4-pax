@@ -27,7 +27,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Optimized Bracers | Offense | Vanilla | | Cheaper power attacks |
 | Tesla (owner) | Offense | Vanilla Tesla Bracers, to confirm | | Punches shock |
 | Sensor Array | Utility | Vanilla, moved | | More Perception |
-| Braced | Defense | Regular armor | | |
+| Braced | Defense | Regular armor | | **Only if a shield is added** (owner, 2026-12-26); the ram plate is not one |
 
 ## Right arm (own bonus: Reactive Plates)
 | Mod | Direction | From | Perk to ask for | Notes |
@@ -41,7 +41,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
 | Explosive Vent | Offense | Vanilla | | |
-| Tesla | Offense | Ours, not designed | | **Open: did the owner mean legs too, or arms only?** |
+| Tesla | Offense | Ours, not designed | | The X-02 has Tesla legs (below); whether to follow it is open |
 | Calibrated Shocks | Utility | Vanilla | | Carry more |
 | Kinetic Servos (owner) | Utility | Vanilla | | AP comes back faster while moving |
 | Kinetic Dynamo | Defense | Vanilla, moved | | Hits give AP |
@@ -50,7 +50,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
 | Explosive Vent | Offense | Vanilla | | |
-| Tesla | Offense | Ours, not designed | | As the left leg |
+| Tesla | Offense | As the left leg | | |
 | Calibrated Shocks | Utility | Vanilla | | |
 | Kinetic Servos (owner) | Utility | Vanilla | | AP comes back faster while moving |
 
@@ -60,7 +60,7 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 | Stack | Pieces | Worry | First answer (proposed) |
 |---|---|---|---|
 | AP: Core Assembly, Kinetic Servos twice, Kinetic Dynamo | Torso, legs | Endless power attacks with Optimized Bracers | Both legs are spent on it, since Dynamo and Servos share the left leg. Play it before changing anything |
-| Tesla on every piece | Torso, arms, legs | The same aura several times over | A different job per piece |
+| Tesla on every piece | Torso, arms, legs, maybe helmet | A strong aura | One aura that the other pieces boost, the X-02's way; it uses up every mod |
 | Two Explosive Vents and the 2x jump | Torso, legs | None: a jump at 2 does not set off the landing (owner, played 2026-12-26), so the vents still need a real drop | Keep both vents; keep the jump at 2, below 3 |
 | Damage cuts: Braced, countermeasures (25%), Dense, the Guard Stance training | Left arm, torso, left leg | Hard to kill already without mods | No more plain damage cuts on this list |
 | Two Hydraulic Bracers and Motion-Assist | Arms, torso | None: a vanilla suit can do it (owner) | Fine |
@@ -72,7 +72,10 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 - **The PAX suits' signature effects**, like the taunt and the frenzy pulse (proposed), or a finished Juggernaut beats each suit at its own job.
 
 ## Ideas
-- **Tesla as its own build** (proposed): a different job per piece instead of the same aura again. Torso: the aura. Arms: punches shock. Legs: the aura reaches farther, or slows. No PAX suit uses Tesla.
+- **Tesla as its own build** (proposed): follow the X-02. One aura, on the torso, and the other pieces make it stronger, so it is never the same aura twice. No PAX suit uses Tesla. Where the game's own Tesla suits put it (from wikis, not read in the game files):
+  - **X-02 (Creation Club): every piece**, in a Tesla slot of its own beside the ordinary mod. Torso: Tesla Coils, or Devil's Inferno (the aura, 5% faster movement, AP back when hit). Arms: Tesla Bracers (punches shock, stronger aura). Helmet and legs: a stronger aura, nothing else.
+  - **Tesla T-60 (Automatron): torso and both arms only.** 5% more energy weapon damage a piece.
+  - On the Juggernaut it takes the piece's one mod, so a full set costs every other choice. With no torso coils, a Tesla leg or helmet would do nothing.
 - **Stranger in power armor** (owner): once this is unlocked, the Mysterious Stranger turns up in a suit. As the reward for all seven points, or as a late mod. Would be our own stranger, since PAX overrides no vanilla record. Untested.
 - **Builds it should allow:** punching, power attacks (owner), Tesla, jump and landing blasts, pure wall.
 
