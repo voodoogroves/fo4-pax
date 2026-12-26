@@ -59,7 +59,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on a block or gun bash; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
 | **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on a block or gun bash, Optimized Bracers | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
-| **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
+| **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws | Dense | Optimized Servos | Calibrated Shocks | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block or gun bash fires two flashbangs that stagger enemies, Medic Pump | Recon Sensors | Sensor Array (Perception) | Calibrated Shocks | Calibrated Shocks |
 
 Linings and looks are not changed by this pass.
@@ -112,4 +112,4 @@ Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launc
 1. Sapper: tool damage on the torso, Dense on the left arm. Extended the same day: the torso's ability is **Handy** (tool damage, longer throws).
 2. Scrappy: Optimized Bracers on the torso beside the shotguns (changed from the left leg the same day), the bleed on the helmet.
 3. PR #84: its legs change before it merges. Done: merged 2026-12-24 with Berserker's whole new layout.
-4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down.
+4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down. **Sapper changed 2026-12-26 (owner): Calibrated Shocks there, Optimized Servos on the right arm.**

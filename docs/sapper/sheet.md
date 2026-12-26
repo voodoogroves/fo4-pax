@@ -9,8 +9,8 @@
 | Torso | **Handy:** tools hit harder, throws go farther | Mr. Handy arm, heavy combat armor's neck protector, two pouches low on the chest, a small fire extinguisher across the lower back |
 | Helmet | **Hazard sight:** things that explode light up | The Railway Rifle's reflex sight over the right eye |
 | Left arm | Dense: explosions hurt less | Wrench, wire cutters (the smithing tongs, made small; the game has no cutters), screwdriver |
-| Right arm | Plain, open | Blowtorch |
-| Left leg | Kinetic Dynamo | Operator sledgehammer outside the thigh, pouch on the calf |
+| Right arm | Optimized Servos: cheaper sprinting (a leg mod, moved) | Blowtorch |
+| Left leg | Calibrated Shocks: carry more | Operator sledgehammer outside the thigh, pouch on the calf |
 | Right leg | Stagger reduction (Berserker's, a right leg too) | Operator wrench outside the thigh, pouch on the calf |
 
 **Numbers:** all starting guesses. Lining C on every piece. Tools +25% damage. Throw speed 1.4 times. Sight 2000 units (about 28 m), at most 40 things lit, looks again every 2 s.
@@ -23,7 +23,6 @@
 2. The sight has three looks for the test; keep one, then turn `Testing` off in `papyrus/PAX/SapperSight.psc`.
 
 ## Open
-- The right arm's effect.
 - Should cars light up? A street has many.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).
