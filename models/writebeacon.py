@@ -67,12 +67,23 @@ def own_lamp(src, out, index, at, helmet, skeleton):
     parent = next(i for i, n in enumerate(names) if n == "NiNode" and struct.pack("<Ii", 1, node) in blocks[i])
     if any(abs(a - b) > 2e-3 for a, b in zip(struct.unpack_from("<9f", blocks[parent], 28), (1, 0, 0, 0, 1, 0, 0, 0, 1))):
         raise SystemExit("FAIL: the node that holds the lamp's light is turned")      # upright: the places simply add up
+    low = place["to_bone"](place["skeleton"](skeleton)[bone], (at[0], at[1], at[2] - 1.0))      # the light points along its node's own X: straight down
+    down = tuple(sum(turn[r][c] * (low[r] - head[r]) for r in range(3)) for c in range(3))
+    size = sum(x * x for x in down) ** 0.5
+    down = tuple(x / size for x in down)
+    side = (1.0, 0.0, 0.0) if abs(down[0]) < 0.9 else (0.0, 1.0, 0.0)
+    along = sum(a * b for a, b in zip(side, down))
+    side = tuple(a - along * b for a, b in zip(side, down))
+    size = sum(x * x for x in side) ** 0.5
+    side = tuple(x / size for x in side)
+    third = (down[1] * side[2] - down[2] * side[1], down[2] * side[0] - down[0] * side[2], down[0] * side[1] - down[1] * side[0])
     base = struct.unpack_from("<3f", blocks[parent], 16) if strings[struct.unpack_from("<i", blocks[parent])[0]] == "Helper" else (0.0, 0.0, 0.0)
     was = struct.unpack_from("<3f", blocks[node], 16)
     new = bytearray(blocks[node])
     strings.append("AddOnNode%d" % index)
     struct.pack_into("<i", new, 0, len(strings) - 1)
     struct.pack_into("<3f", new, 16, *(want[k] - base[k] for k in range(3)))
+    struct.pack_into("<9f", new, 28, *(axis[r] for r in range(3) for axis in (down, side, third)))
     struct.pack_into("<I", new, len(new) - 5, index)
     blocks[node] = bytes(new)
     shapes = list(nif.shapes())                              # the lamp's own housing shows nothing: it would stick out of the diver helmet, and the lantern is the lamp now

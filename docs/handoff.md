@@ -22,7 +22,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | New layout built, not played | Play checklist, words | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | New layout built, shotguns played | Play checklist, words | [sheet](scrappy/sheet.md) |
 | 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |
-| 9 | [Pharos](pharos/handoff.md) | T-51 | Prototype: all six pieces played once; fixes to lamps, light and sights built, not played | Play the fixes, words | [sheet](pharos/sheet.md) |
+| 9 | [Pharos](pharos/handoff.md) | T-51 | Prototype: all six pieces played once; second round of fixes (light, rope, anchor) built, not played | Play the fixes, words | [sheet](pharos/sheet.md) |
 
 The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
 

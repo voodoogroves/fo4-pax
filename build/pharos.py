@@ -148,13 +148,15 @@ def beacon():
     """The beacon's light, its light node, and the lamp and torso model mods, as (tag, [records]) groups."""
     light, node = [], []
     for tag, data in vanilla("LIGH", HEADLAMP_LIGHT):
+        if tag == "NAM0":                                  # the flashlight's mask (gobo): made for a spotlight, it cut the all-round light in half (played 2026-12-25)
+            continue
         if tag == "EDID":
             data = b"PAXPharosBeaconLight\0"
         elif tag == "DATA":                                # radius, color, flags: a spotlight (0x4000) becomes a light all round (0x8000)
             flags = struct.unpack_from("<I", data, 12)[0]
             if struct.unpack_from("<I", data, 4)[0] != 1024 or not flags & 0x4000:
                 raise SystemExit("FAIL: the headlamp's light is not laid out as expected")
-            data = data[:4] + struct.pack("<I", BEACON_RADIUS) + bytes(AMBER) + data[11:12] + struct.pack("<I", flags & ~0x4000 | 0x8000) + data[16:]
+            data = data[:4] + struct.pack("<I", BEACON_RADIUS) + bytes(AMBER) + data[11:12] + struct.pack("<I", flags & ~0x4000 | 0x8000) + data[16:20] + struct.pack("<f", 90.0) + data[24:]      # 90: the field of view nearly every all-round light has
         light.append(sub(tag, data))
     for tag, data in vanilla("ADDN", HEADLAMP_NODE):
         if tag in ("MODL", "MODT"):                        # the glow disc: it moved out of the lantern with the head (played 2026-12-25); the lantern has its own
