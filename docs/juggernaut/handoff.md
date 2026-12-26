@@ -16,7 +16,7 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 
 ## Next
 1. Not sure yet: a settler right beside the enemies when the ram plate goes off (settlers nearby were fine). The racks beside the neck look good (owner, 2026-12-26).
-2. The return fire's smoke clears by itself (owner, 2026-12-26). Half damage on the countermeasures seems right (owner, 2026-12-26, standing still under fire). The owner thinks energy resistance is "kinda bugged": to look into, together.
+2. The return fire's smoke clears by itself (owner, 2026-12-26). Half damage on the countermeasures seems right (owner, 2026-12-26, standing still under fire). Energy resistance is a quirk of the game, not of PAX: nothing to do (owner, 2026-12-26).
 3. Paint: judge the trim in game, by day and indoors. `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 4. **Design in progress, no build until the owner says so:** the seven-point unlock system ([`notes.md`](notes.md), "The system") and the mod list the owner edits ([`mods.md`](mods.md)).
 
