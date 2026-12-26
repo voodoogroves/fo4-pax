@@ -24,7 +24,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |
 | 9 | [Pharos](pharos/handoff.md) | T-51 | Prototype, done enough (owner): look and effects played and working | Words, `Testing` off | [sheet](pharos/sheet.md) |
 
-[Juggernaut](juggernaut/handoff.md) (working title, T-51) is a prototype and not in 1.0: six pieces built, not played ([sheet](juggernaut/sheet.md)).
+[Aegis](juggernaut/handoff.md) (T-51, was Juggernaut) is a prototype and not in 1.0: six pieces and three effects built, played and working ([sheet](juggernaut/sheet.md)).
 
 The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
 
