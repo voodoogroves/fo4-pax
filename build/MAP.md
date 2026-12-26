@@ -80,3 +80,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 ## Papyrus (`papyrus/PAX/`)
 
 Live: `SapperHandy` (adds the Creation Club tools to Handy's list), `SapperSight` (the hazard sight), `Defend` (the shared "blocked, or bashed with a gun" trigger that `TorsoVolley` and `WhispererPulse` extend), `CherryLauncher` (Cherry Bomb's launchers, fired by drinking a Nuka Cherry), `TorsoVolley` (the Scrappy torso's volley on block), `SuperPiece` (counts worn Super T45 pieces), `SuperHelmet` (hands out the disguise at six), `SuperDisguise` (the faction disguise), `SentryTaunt` (Bulwark's block taunt), `SentryGuardian` (Bulwark's heal for friends on a block), `BerserkerRoar` (the melee-kill war cry), `PouncerSputter` (Pack Pouncer's coughing jetpack at a jump, looks only), `WhispererPulse`, `WhispererReach`, `WhispererRoar`, `PharosFlash` and `PharosFlashHit` (the flashbangs), `PharosBeacon` (resistance for friends nearby). Test only: `BashTest`, `LampTest`, `LightTest` and their helpers (Pharos), `DiscoveryTape`, `DiscoveryTest`, `SuperMeter`, `SuperTest`, `TrainingTest`, and the terminal fragments in `papyrus/Fragments/`. Compile with `build/compile.sh PAX:Name`.
+
+## PAX-Weapons, a separate plugin
+
+`build/weapons/weapons.sh` builds and installs it: `models/writeblades.py` (the arm blade models) and `build/weapons/build_weapons.py` (the records). Its ids are its own (`0x800` to `0x803` weapons, `0x810` to `0x813` recipes; next `0x804` and `0x814`) and share nothing with PAX's. State: `docs/weapons/handoff.md`.

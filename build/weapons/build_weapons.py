@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Build PAX-Weapons.esp, a light plugin of its own: held weapons for power armor wearers. Standard library.
+Prototype: stats are the vanilla weapon's, recipes are one steel at the chemistry station.
+
+  python3 -I build/weapons/build_weapons.py OUT.esp
+
+How the fists work (WaFists, read; in game 2026-12-26): a gauntlet copy with animation type 1 equips in power armor,
+and its unarmed keywords keep the punches and the left-arm block.
+Ids, never renumbered once played: 0x800 to 0x803 weapons, 0x810 to 0x813 their recipes.
+"""
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import esp  # noqa: E402
+from build_plugin import CHEMLAB, GAME, RECIPE_UTILITY, STEEL, group, record, sub, text, u32  # noqa: E402
+
+OWN = 0x01000000                                # one master: Fallout4.esm
+GAUNTLET, MACHETE, SLEDGE = "DeathclawGauntlet", "Machete", "Sledgehammer"
+CAN_UNARMED_BLOCK, GAUNTLET_MODS, NULL_MODS = 0x00230326, 0x00187A07, 0x001C9E79
+TYPE_AT = 54                                    # DNAM: 0 hand to hand (refused in the suit), 1 one-handed sword
+LIGHT = 0x200
+NO_HASHES = struct.pack("<I", 4) + bytes(16)
+
+# id, editor id, name, vanilla base, model (None: the vanilla one), keywords added
+WEAPONS = [
+    (0x800, "PAXW_AssaultronArmBlades", "Assaultron Arm Blades", GAUNTLET, "PAXWeapons\\AssaultronArmBlade.nif", ()),
+    (0x801, "PAXW_ShishkebabArmBlade", "Shishkebab Arm Blade", GAUNTLET, "PAXWeapons\\ShishkebabArmBlade.nif", ()),
+    (0x802, "PAXW_TestMachete", "Block Test Machete", MACHETE, None, (CAN_UNARMED_BLOCK,)),
+    (0x803, "PAXW_TestSledge", "Block Test Sledgehammer", SLEDGE, None, (CAN_UNARMED_BLOCK,)),
+]
+
+
+def template(fields):
+    """The base's first template combination (its default parts), with a plain name."""
+    first = next(v for k, v in fields if k == "OBTS")
+    return [u32("OBTE", 1), sub("OBTF", b""), text("FULL", "Default"), sub("OBTS", first), sub("STOP", b"")]
+
+
+def weapon(own, edid, name, fields, model, extra):
+    body, keys, in_template = [], [], False
+    for tag, value in fields:
+        if tag == "KWDA":
+            keys = list(struct.unpack("<%dI" % (len(value) // 4), value))
+    if model:                                   # no gauntlet mods on our models
+        keys = [k for k in keys if k not in (GAUNTLET_MODS, NULL_MODS)]
+    keys += [k for k in extra if k not in keys]
+    for tag, value in fields:
+        if tag in ("OBTE", "OBTF", "OBTS", "STOP") or (in_template and tag == "FULL"):
+            if tag == "OBTE" and not model:
+                body += template(fields)
+            in_template = tag != "STOP"
+        elif tag == "EDID":
+            body.append(text("EDID", edid))
+        elif tag == "FULL":
+            body.append(text("FULL", name))
+        elif tag == "DESC":
+            body.append(text("DESC", ""))
+        elif tag == "KSIZ":
+            body.append(u32("KSIZ", len(keys)))
+        elif tag == "KWDA":
+            body.append(sub("KWDA", struct.pack("<%dI" % len(keys), *keys)))
+        elif model and tag in ("MODL", "MOD4"):
+            body.append(text(tag, model))
+        elif model and tag in ("MODT", "MO4T"):
+            body.append(sub(tag, NO_HASHES))
+        elif model and tag == "APPR":
+            continue
+        elif model and tag == "DNAM":
+            body.append(sub("DNAM", value[:TYPE_AT] + b"\x01" + value[TYPE_AT + 1:]))
+        else:
+            body.append(sub(tag, value))
+    return record("WEAP", OWN | own, b"".join(body))
+
+
+def recipe(own, edid, makes):
+    return record("COBJ", OWN | own, b"".join([
+        text("EDID", edid), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", ""),
+        u32("CNAM", OWN | makes), u32("BNAM", CHEMLAB), u32("FNAM", RECIPE_UTILITY), sub("INTV", struct.pack("<2H", 1, 0))]))
+
+
+def build():
+    base = {}
+    for tag, formid, fields in esp.records(str(GAME), {"WEAP"}):
+        if esp.edid(fields) in (GAUNTLET, MACHETE, SLEDGE):
+            base[esp.edid(fields)] = fields
+    if len(base) != 3:
+        raise SystemExit("vanilla records missing, found only %s" % sorted(base))
+    guns = [weapon(own, edid, name, base[kind], model, extra) for own, edid, name, kind, model, extra in WEAPONS]
+    made = [recipe(own + 0x10, "co_" + edid, own) for own, edid, *_ in WEAPONS]
+    header = record("TES4", 0, b"".join([
+        sub("HEDR", struct.pack("<fiI", 1.0, len(guns) + len(made) + 2, 0x820)), text("CNAM", "voodoogroves"),
+        text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), LIGHT)
+    return header + group("WEAP", guns) + group("COBJ", made)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    Path(sys.argv[1]).write_bytes(build())
+    for tag, formid, fields in esp.records(sys.argv[1]):
+        d = dict(fields)
+        print(tag, "%08X" % formid, esp.edid(fields), "type %d" % d["DNAM"][TYPE_AT] if tag == "WEAP" else "")
