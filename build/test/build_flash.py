@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build PAX.esp with Pharos's flash and sensors in it: the whole normal plugin, build/pharos.py's records, and three stand-in pieces:
-a torso with the launchers and the beacon that wears the flash, a plain T-51 left arm that wears Recon Sensors, and a plain T-51 helmet whose lamp is the beacon's light. Each costs 1 steel on the PAX tab. Game-derived output: keep it out of git.
+"""Build PAX.esp with Pharos's flash and sensors in it: the whole normal plugin, build/pharos.py's records, and stand-in pieces:
+a torso with the launchers and the beacon that wears the flash (and a second one with short launch tubes, to compare), a plain T-51 left arm that wears Recon Sensors, and a plain T-51 helmet whose lamp is the beacon's light. Each costs 1 steel on the PAX tab. Game-derived output: keep it out of git.
 In PAX itself, so there is no second test mod to tick. The pieces hold the ids the real ones will keep.
 
   python3 -I build/test/build_flash.py OUT.esp
@@ -21,7 +21,9 @@ PIECES = ((0x140C51, 0x02000A30, 0x02000A31, "PAXPharosTorso", "Pharos Torso", "
            pharos.FLASH_ENCH, (pharos.T51_TORSO, pharos.TORSO_MOD)),
           (0x140C4C, 0x02000A32, 0x02000A33, "PAXPharosArmLeft", "Pharos Left Arm", "TEST: Recon Sensors. Sighted aiming marks enemies.", pharos.RECON_ENCH, None),
           (0x140C4E, 0x02000A35, 0x02000A36, "PAXPharosHelmet", "Pharos Helmet", "TEST: the lamp lights the beacon on the Pharos torso.", None,
-           (pharos.T51_LAMP, pharos.LAMP_MOD)))
+           (pharos.T51_LAMP, pharos.LAMP_MOD)),
+          (0x140C51, 0x02000A37, 0x02000A38, "PAXPharosTorsoShort", "Pharos Torso Short", "TEST: as the Pharos Torso, with short launch tubes.",
+           pharos.FLASH_ENCH, (pharos.T51_TORSO, pharos.TORSO_SHORT)))
 
 
 def piece(source, armor, recipe, edid, name, about, worn, swap):

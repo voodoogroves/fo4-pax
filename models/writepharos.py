@@ -36,6 +36,27 @@ CUT = [None]                   # --cut: nothing of the pole below this height
 ALPHA = {}                     # shape tag -> (source nif, alpha block): copied with the shader
 
 
+def shorter_tubes(meshes, share):
+    """Launchers whose tubes keep this share of the length that shows above their housings: squeezed along the tube, so they stay round."""
+    whole = mock["shoulder_launchers"]
+    whole.__globals__["LAUNCHER"] = os.path.join(meshes, sap["LAUNCHER"])      # launcher_shape sets it on the function it calls, which is ours now
+
+    def launchers(*args, frames=None, **more):
+        found = []
+        out = whole(*args, frames=found, **more)
+        for f in found:
+            axis, base = tuple(b[2] for b in f["b"]), f["base"]
+            along = lambda v: sum((v[k] - base[k]) * axis[k] for k in range(3))
+            housing, (tube, tris) = f["parts"][1], f["parts"][2]
+            top = max(along(housing[0]["verts"][i]) for t in housing[1] for i in t)
+            cut = lambda v: tuple(v[k] - axis[k] * max(0.0, along(v) - top) * (1 - share) for k in range(3))
+            f["parts"][2] = (dict(tube, verts=[cut(v) for v in tube["verts"]]), tris)
+        if frames is not None:
+            frames += found
+        return out
+    return launchers
+
+
 def static_block(name, flags, vertices, tris, shader, alpha):
     """A BSTriShape in the lamp model's own frame (no skin), same layout as writeclaw.shape_block's but with the static vertex."""
     pk = lambda v: bytes(max(0, min(255, round((x + 1) * 127.5))) for x in v)
@@ -162,6 +183,7 @@ def main():
     ap.add_argument("--no-effects", action="store_true", help="fault finding: leave out the flame and halo effect shapes")
     ap.add_argument("--glow", type=float, default=1.0, help="multiplier on the flame and halo shaders' emissive multiple")
     ap.add_argument("--lean", type=float, default=0.0, help="torso only: lean the beacon forward this many degrees about its foot, as the launchers do")
+    ap.add_argument("--tubes", type=float, default=1.0, help="torso only: the share of the launch tubes' showing length to keep")
     ap.add_argument("--cut", type=float, help="torso only: end the pole at this height (before the lean)")
     ap.add_argument("--housing", help="lighthouse01.nif: put its lantern room round the flame")
     ap.add_argument("--housing-scale", type=float, default=0.038)
@@ -193,6 +215,8 @@ def main():
         bones = place["skeleton"](os.path.join(pa, "skeleton.nif"))
         mock["PA"] = pa + "/"
         y = args.y if args.y is not None else mp["TANK_Y"] + 5.0      # the launchers' own forward shift, as the mockup
+        if args.tubes != 1.0:
+            mock["shoulder_launchers"] = shorter_tubes(meshes, args.tubes)
         tube_v, tube_t, tube_src, tube_shader = launcher_shape(meshes, bones)
         if args.lean:                                        # everything placed from here on is the beacon's
             straight, c, n = place["to_bone"], math.cos(math.radians(args.lean)), math.sin(math.radians(args.lean))

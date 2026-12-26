@@ -19,6 +19,7 @@ FLASH_EFFECT, FLASH_ENCH, FLASH_GUN, FLASH_SHOT = 0x02000A20, 0x02000A21, 0x0200
 FLASH_BLAST, BLAST_ENCH, HIT_EFFECT, STAGGER = 0x02000A24, 0x02000A25, 0x02000A26, 0x02000A27
 FLASH_LIGHT, FLASH_SCREEN = 0x02000A28, 0x02000A29
 BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x02000A2A, 0x02000A2B, 0x02000A2C, 0x02000A2D
+TORSO_SHORT = 0x02000A2E                                   # the same torso with shorter launch tubes, to compare
 BEACON_INDEX = 3520                                        # the number in PharosLamp.nif's light node; vanilla's end at 283
 HEADLAMP_LIGHT, HEADLAMP_NODE, T51_LAMP, T51_TORSO = 0x13A141, 0x176D86, 0x16B6E6, 0x1739BC
 BEACON_RADIUS, AMBER = 1800, (255, 190, 100)               # as the wide lamp test, played 2026-12-23
@@ -129,11 +130,14 @@ def beacon():
             data = data[:4] + struct.pack("<I", BEACON_RADIUS) + bytes(AMBER) + data[11:12] + struct.pack("<I", flags & ~0x4000 | 0x8000) + data[16:]
         light.append(sub(tag, data))
     for tag, data in vanilla("ADDN", HEADLAMP_NODE):
+        if tag in ("MODL", "MODT"):                        # the glow disc: it moved out of the lantern with the head (played 2026-12-25); the lantern has its own
+            continue
         data = {"EDID": b"PAXPharosBeaconNode\0", "DATA": struct.pack("<I", BEACON_INDEX), "LNAM": struct.pack("<I", BEACON_LIGHT)}.get(tag, data)
         node.append(sub(tag, data))
     mods = []
     for own, source, edid, name, model in ((LAMP_MOD, T51_LAMP, "PAXPharosLamp", "Pharos Beacon", b"PharosLamp.nif"),
-                                           (TORSO_MOD, T51_TORSO, "PAXPharosTorsoModel", "Pharos Torso", b"PharosTorso.nif")):
+                                           (TORSO_MOD, T51_TORSO, "PAXPharosTorsoModel", "Pharos Torso", b"PharosTorso.nif"),
+                                           (TORSO_SHORT, T51_TORSO, "PAXPharosTorsoShortModel", "Pharos Torso, Short", b"PharosTorsoShort.nif")):
         words = {"EDID": edid.encode() + b"\0", "FULL": name.encode() + b"\0", "DESC": b"\0", "MODL": b"PAX\\Armor\\" + model + b"\0"}
         mods.append(record("OMOD", own, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", source) if t != "MODT")))      # MODT lists the old model's textures
     return [("LIGH", [record("LIGH", BEACON_LIGHT, b"".join(light))]), ("ADDN", [record("ADDN", BEACON_NODE, b"".join(node))]), ("OMOD", mods)]
