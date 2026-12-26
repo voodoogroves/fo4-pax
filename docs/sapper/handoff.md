@@ -1,7 +1,7 @@
 # Sapper: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Branch `feature/sapper-look-2`, worktree `work/wt-sapper`. The first build is in `main` (PR #120).
+Updated: 2026-12-26. All of it is in `main` (PRs #120 to #122); worktree `work/wt-sapper`.
 
 - **Built and installed 2026-12-26, not played:** all six pieces, look and effects ([`sheet.md`](sheet.md)). Only the torso's Mr. Handy arm was played before.
 - **Look round 2, installed 2026-12-26 (owner's notes):** tools along the limbs' bones, thigh tools outside, fire extinguisher on the lower back, two chest pouches, wire cutters.
@@ -13,8 +13,8 @@ Updated: 2026-12-26. Branch `feature/sapper-look-2`, worktree `work/wt-sapper`. 
 2. **Sight:** does anything light up, and which of the three looks? It changes each time the helmet goes on. Tanks, cars and mines each, and the frame rate on a street.
 3. **Handy, throws:** farther than without the torso? Does a grenade blow up in the air? Do mines and Molotovs go farther too?
 4. **Handy, tools:** Pip-Boy damage of a Pipe Wrench with the torso on and off, and of a Nailgun.
-5. Dense, Kinetic Dynamo and stagger work the same way on other suits; look only if something seems off.
+5. Dense, Optimized Bracers, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.
 
-Craft a new torso: one made before today keeps its old effect.
+Craft a new torso, right arm and left leg: ones made before the change keep, or lose, their old effect.
 
-New ids: next free in Sapper's block is `0x020009FA`.
+New ids: next free in Sapper's block is `0x020009FB`.

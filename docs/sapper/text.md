@@ -23,13 +23,13 @@ abilities: Dense: explosions hurt less.
 
 ## right arm
 name: Sapper right arm
-description: Carries its own blowtorch, for doors that will not listen to reason.
-abilities: Plain. Still open.
+description: Carries its own blowtorch, for doors that will not listen to reason. Power attacks cost fewer Action Points.
+abilities: Optimized Bracers: power attacks cost fewer Action Points.
 
 ## left leg
 name: Sapper left leg
-description: A sledgehammer on the thigh and a pouch on the calf. Taking damage recharges Action Points.
-abilities: Kinetic Dynamo: taking damage recharges Action Points.
+description: A sledgehammer on the thigh and a pouch on the calf. You can carry more.
+abilities: Calibrated Shocks: carry more.
 
 ## right leg
 name: Sapper right leg
