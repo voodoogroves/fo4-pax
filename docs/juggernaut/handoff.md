@@ -1,7 +1,7 @@
 # Juggernaut: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, branch `feature/juggernaut-round-1`.
+Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; start the next work on a new branch from `main`.
 
 - **First real build, played 2026-12-25:** "imposing and awesome" (owner). Right arm great, left arm not so much; the legs too big and clipping when running; the helmet lamp buried.
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
@@ -15,8 +15,10 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, branch `feature/juggernaut-
 
 ## Next
 1. The owner tests the three built abilities (Reactive Plates, Dense, stagger reduction) on 2026-12-26, with the chest lamp and turning the head. Not commented on yet: the calves and the racks beside the neck.
-2. Fix what clips, then the effects one at a time: ram plate, countermeasures, return fire ([`notes.md`](notes.md), "Test first").
+2. Fix what clips, then the effects one at a time: ram plate first (proposed, the simplest), countermeasures, return fire ([`notes.md`](notes.md), "Test first").
 3. Paint: judge the trim in game, by day and indoors. `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
+
+**Test commands given to the owner:** melee raider `player.placeatme 19562 1`, grenades `player.additem eebed 10`, melee super mutant `player.placeatme edcd6 1`; compare with the leg on and off; pieces may need crafting again.
 
 ## Know before touching the model
 - `models/writejuggernaut.py` runs the mockup (`models/juggernaut_scratch/full.py`) and builds whatever it placed: change a knob in `C9` and the real suit follows. `home()` says which bone each part rides on.
