@@ -15,6 +15,7 @@ keep it out of every repo.
 import argparse
 import math
 import os
+import random
 import runpy
 import struct
 
@@ -27,6 +28,22 @@ BODY, BODY_BONE, NODES, NODE_HEAD = sap["BODY"], sap["BODY_BONE"], sap["NODES"],
 SKINNED_FLAG, ROOT_MATERIAL, sphere, ints = sap["SKINNED_FLAG"], sap["ROOT_MATERIAL"], sap["sphere"], sap["ints"]
 shape_block, mock, launcher_shape = sap["shape_block"], sap["mock"], sap["launcher_shape"]
 mock["shoulder_launchers"] = mp["cb"]["shoulder_launchers"]
+FLICKER_TIME, FLICKER_LOW = 5.0, 0.6                       # the flame's flicker: seconds before it repeats, and how dim its deepest dip is (1 = no flicker)
+
+
+def flicker(level):
+    """A candle's brightness over FLICKER_TIME, around `level`: (time, brightness), quick and uneven, with a deeper dip now and then; ends as it starts."""
+    r = random.Random(3520)                                # always the same one, so a rebuild gives the same file
+    keys, t = [(0.0, level)], 0.0
+    while True:
+        t += r.uniform(0.07, 0.2)
+        if t > FLICKER_TIME - 0.1:
+            break
+        dip = r.random() < 0.13
+        keys.append((t, level * (r.uniform(FLICKER_LOW, FLICKER_LOW + 0.12) if dip else r.uniform(0.82, 1.12))))
+    return keys + [(FLICKER_TIME, level)]
+
+
 FLAME = (1.0, 0.68, 0.22)                                  # the flame's unlit colour
 LIT = ("FogCondensorMesh:0", "FogCondensorMesh:1")
 
@@ -298,7 +315,8 @@ def main():
         f1, f2 = struct.unpack_from("<2I", eff, 12)
         struct.pack_into("<2I", eff, 12, f1 | SKINNED_FLAG, f2 & ~sap["hat"]["VERTEX_COLOURS"])
         struct.pack_into("<4f", eff, 44 + ln + 16, *FLAME, 1.0)                # the emissive colour the animation used to supply
-        struct.pack_into("<f", eff, 44 + ln + 32, struct.unpack_from("<f", eff, 44 + ln + 32)[0] * args.glow)
+        level = struct.unpack_from("<f", eff, 44 + ln + 32)[0] * args.glow
+        struct.pack_into("<f", eff, 44 + ln + 32, level)
         if static:
             struct.pack_into("<2I", eff, 12, f1 & ~SKINNED_FLAG, f2 & ~sap["hat"]["VERTEX_COLOURS"])
         first = len(blocks)
@@ -314,6 +332,12 @@ def main():
             alpha = bytearray(block_of(pole_nif, alpha_ref))
             struct.pack_into("<i", alpha, 0, -1)                               # its name is a string number in the pole's table: none here
             new.append(("NiAlphaProperty", bytes(alpha)))
+        if not static:                                                         # the flicker, as the T-60 Tesla armor animates its coils: a loop (72) that runs by itself
+            keys, at_eff, at_loop = flicker(level), first + 3, first + len(new)
+            new[3] = (new[3][0], new[3][1][:8] + ints(at_loop) + new[3][1][12:])
+            new += [("BSEffectShaderPropertyFloatController", struct.pack("<iHffffiiI", -1, 72, 1.0, 0.0, 0.0, FLICKER_TIME, at_eff, at_loop + 1, 0)),      # 0: the glow's strength
+                    ("NiFloatInterpolator", struct.pack("<fi", -3.4028234663852886e+38, at_loop + 2)),
+                    ("NiFloatData", struct.pack("<2I", len(keys), 1) + b"".join(struct.pack("<2f", *k) for k in keys))]
         for kind, b_ in new:
             names.append(kind)
             blocks.append(b_)

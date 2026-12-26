@@ -30,8 +30,13 @@ FLASH_LIGHT, FLASH_SCREEN = 0x02000A28, 0x02000A29
 BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x02000A2A, 0x02000A2B, 0x02000A2C, 0x02000A2D
 NAMING, SENSOR_ARM = 0x02000A34, 0x02000A44                 # one set of naming rules for all six; Sensor Array for an arm
 BEACON_EFFECT, BEACON_ENCH, BEACON_SPELL = 0x02000A45, 0x02000A46, 0x02000A47
+HELMET_ADDON, VANILLA_ADDON = 0x02000A48, 0x140C48
+# The helmet leaves the whole head free, hair too, as Cherry Bomb's bowl does: the grille shows it. With the T-51's slots there was no head in it, and with
+# only the hair hidden the wearer was bald (owner, both 2026-12-25).
+HELMET_SLOTS = cherrybomb.HELMET_SLOTS
 BEACON_INDEX = 3520                                        # the number in PharosLamp.nif's light node; vanilla's end at 283
 HEADLAMP_LIGHT, HEADLAMP_NODE, T51_LAMP, T51_TORSO = 0x13A141, 0x176D86, 0x16B6E6, 0x1739BC
+FLICKER = (0.333, 0.25, 0.5)                               # the light's: speed, strength, wobble. The game's candles use 0.333, 0.45, 0.5; ours reaches seven times as far
 BEACON_RADIUS, AMBER = 1800, (255, 190, 100)               # as the wide lamp test, played 2026-12-23
 RECON_ENCH, MEDIC_ENCH = 0x185922, 0x7C716                 # EnchReconScopeEquipped, EnchPA_MedicPump
 RECON, SENSOR, SHOCKS, MEDIC = 0x183586, 0x1CFEAE, 0x17A5B2, 0x1D0328      # the T-51's own mods: what the recipes ask for, and the legs' mod
@@ -156,7 +161,7 @@ def beacon():
             flags = struct.unpack_from("<I", data, 12)[0]
             if struct.unpack_from("<I", data, 4)[0] != 1024 or not flags & 0x4000:
                 raise SystemExit("FAIL: the headlamp's light is not laid out as expected")
-            data = data[:4] + struct.pack("<I", BEACON_RADIUS) + bytes(AMBER) + data[11:12] + struct.pack("<I", flags & ~0x4000 | 0x8000) + data[16:20] + struct.pack("<f", 90.0) + data[24:]      # 90: the field of view nearly every all-round light has
+            data = data[:4] + struct.pack("<I", BEACON_RADIUS) + bytes(AMBER) + data[11:12] + struct.pack("<I", flags & ~0x4000 | 0x8000 | 0x8) + data[16:20] + struct.pack("<f", 90.0) + data[24:28] + struct.pack("<3f", *FLICKER) + data[40:]      # 90: the field of view nearly every all-round light has
         light.append(sub(tag, data))
     for tag, data in vanilla("ADDN", HEADLAMP_NODE):
         if tag in ("MODL", "MODT"):                        # the glow disc: it moved out of the lantern with the head (played 2026-12-25); the lantern has its own
@@ -204,6 +209,12 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
         elif tag == "KWDA":                                # no mod-association keywords but T-51 and Material: nothing to swap but paint
             keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in cherrybomb.MOD_KEYWORDS]
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]
+        elif part == "helmet" and tag == "BOD2":
+            body.append(sub(tag, struct.pack("<I", HELMET_SLOTS) + data[4:]))
+        elif part == "helmet" and tag == "MODL":           # the addon the game wears it by; no other piece shares ours
+            if data != struct.pack("<I", VANILLA_ADDON):
+                raise SystemExit("FAIL: the T-51 helmet's addon is not as expected")
+            body.append(u32(tag, HELMET_ADDON))
         elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
             body.append(sub(tag, data))
     if worn:
@@ -226,9 +237,11 @@ def groups():
     made = [piece(*p) for p in PIECES]
     sensor = record("OMOD", SENSOR_ARM, b"".join([text("EDID", "PAXPharosArmSensor"), text("FULL", "Sensor Array"), text("DESC", "Increases Perception."),
                                                   sub("DATA", dict(vanilla("OMOD", SENSOR))["DATA"]), sub("MNAM", dict(vanilla("OMOD", ARM_LIKE))["MNAM"])]))
+    addon = record("ARMA", HELMET_ADDON, b"".join(sub(t, {"EDID": b"PAXPharosHelmetAddon\0", "BOD2": struct.pack("<I", HELMET_SLOTS) + d[4:]}.get(t, d))
+                                                  for t, d in vanilla("ARMA", VANILLA_ADDON)))
     word = TEXT["general"]["word"]
     return flash() + beacon() + shelter() + [
-        ("OMOD", [m[0] for m in made] + [sensor]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+        ("OMOD", [m[0] for m in made] + [sensor]), ("ARMO", [m[1] for m in made]), ("ARMA", [addon]), ("COBJ", [m[2] for m in made]),
         ("INNR", [naming(NAMING, "PAXPharosNaming", {"T-51": word, "T-51e": word}, mod_words=False)])]      # Lining E reads "T-51e"
 
 

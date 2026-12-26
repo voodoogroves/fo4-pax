@@ -56,21 +56,14 @@ Function Shine()
 	Gather(0x00013795, friends)      ; ActorTypeCreature: Dogmeat, brahmin
 	Gather(0x0002CB73, friends)      ; ActorTypeRobot
 	Gather(0x0006D7B6, friends)      ; ActorTypeSuperMutant
-	ActorValue resist = Game.GetForm(0x000002E3) as ActorValue      ; DamageResist
-	string report = ""
 	int i = 0
 	While i < friends.Length
-		float before = friends[i].GetValue(resist)
 		friends[i].DispelSpell(shelter)
 		shelter.Cast(friends[i], friends[i])
-		If Testing && i == 0 && friends.Length != lastCount
-			Utility.Wait(0.5)
-			report = " First one's damage resistance: " + before as int + " before, " + friends[i].GetValue(resist) as int + " now."
-		EndIf
 		i += 1
 	EndWhile
 	If Testing && friends.Length != lastCount
-		Debug.Notification("Beacon: " + friends.Length + " friends in the light." + report)
+		Debug.Notification("Beacon: " + friends.Length + " friends in the light")
 	EndIf
 	lastCount = friends.Length
 EndFunction
