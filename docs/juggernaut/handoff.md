@@ -5,17 +5,18 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 
 - **First real build, played 2026-12-25:** "imposing and awesome" (owner). Right arm great, left arm not so much; the legs too big and clipping when running; the helmet lamp buried.
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
-- **Round 3 (installed; abilities played and working, lamp not commented on):** lamp on the chest, helmet back to its first size, gold only on trim, legs and feet included. "It looks really good" (owner, 2026-12-26).
+- **Round 3 (played: abilities and lamp work, the calf gap looked worse):** lamp on the chest, helmet back to its first size, gold only on trim, legs and feet included. "It looks really good" (owner, 2026-12-26).
+- **Round 4 (built, not played; installs once the game is closed: `build/install-mo2.sh`):** the ram plate, and tighter calves: the calf piece lower and further in, its U sides a third shorter, and the leg shell's outer side pulled in with it. Lamp and head turning are good (owner, 2026-12-26).
 - **Round 2 (played):** the lamp looked weird on the forehead, the bigger helmet cut the cowl when turning, whole gold pieces too much. It was: calves forward and trimmed, racks further out, the game's own T-51 lamp as on Cherry Bomb (warm white, not red).
 - What round 1 changed: the left arm is the right one mirrored, for now; the leg shells are smaller (1.08 to 1.0) and squeezed on the inside, 4.5 from the middle instead of 0.8 (Berserker's, which run clean, keep 4 to 7); the sentry helmet is 12% bigger; a red lamp on its forehead.
 - **Paint:** aged ivory T-51 and faceplate, dark gray sentry and tank parts, old gold trim, first-person arms too.
-- **Effects built, all confirmed in play (owner, 2026-12-26):** Reactive Plates (right arm), Dense (left leg: damage greatly reduced with the leg on), stagger reduction (right leg: fewer and smaller staggers with the leg on), double health on every piece. Lining F is on every piece too. The torso, helmet and left arm have none yet.
+- **Effects built, all confirmed in play (owner, 2026-12-26):** Reactive Plates (right arm), Dense (left leg: damage greatly reduced with the leg on), stagger reduction (right leg: fewer and smaller staggers with the leg on), double health on every piece. Lining F is on every piece too. The left arm's ram plate is built, not played (`papyrus/PAX/RamPlate.psc`; its settings are at the top). The torso and helmet have none yet.
 - Quick rebuild: `build/juggernaut-quick.sh`.
 - The name is open; Juggernaut is the working title.
 
 ## Next
-1. Not commented on yet: the chest lamp, turning the head in the cowl, the calves, the racks beside the neck.
-2. The effects one at a time: ram plate first (proposed, the simplest), countermeasures, return fire ([`notes.md`](notes.md), "Test first").
+1. The owner tests the ram plate (several enemies at once, a settler beside them, a gun bash, a giant) and the calves. Not commented on yet: the racks beside the neck.
+2. Then countermeasures and return fire, one at a time ([`notes.md`](notes.md), "Test first").
 3. Paint: judge the trim in game, by day and indoors. `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 
 **Test commands given to the owner:** melee raider `player.placeatme 19562 1`, grenades `player.additem eebed 10`, melee super mutant `player.placeatme edcd6 1`; compare with the leg on and off; pieces may need crafting again.

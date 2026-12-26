@@ -18,8 +18,8 @@ abilities: Countermeasures (not built): under 35% health, a ring of smoke pushes
 
 ## left arm
 name: Juggernaut left arm
-description: Tank plates bolted over sentry bot armor. Made to put between you and them.
-abilities: Ram plate (not built): a block or a gun bash shoves back everyone in front of you. Double armor health.
+description: Tank plates bolted over sentry bot armor. Block or bash and everyone in front of you goes flying.
+abilities: Ram plate: a block or a gun bash knocks back every enemy within about 3 meters in front of you; giants stagger. At most every 5 seconds. Double armor health.
 
 ## right arm
 name: Juggernaut right arm

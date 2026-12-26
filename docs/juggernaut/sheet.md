@@ -10,7 +10,7 @@
 |---|---|---|
 | Torso | **Countermeasures:** under 35% health a ring of smoke, a push back, 60% less damage for 10 s, a Stimpak; every 60 s | No |
 | Helmet | **Return fire:** four stagger missiles from the shoulder launchers at the farthest shooter | No |
-| Left arm | **Ram plate:** a block or a gun bash shoves back everyone in front | No |
+| Left arm | **Ram plate:** a block or a gun bash knocks back every enemy within 3 m in front (60 degrees to each side), no damage; giants stagger; every 5 s | Yes, not played |
 | Right arm | Reactive Plates: half of melee damage goes back | Yes, works |
 | Left leg | Dense: explosions do half damage | Yes, works |
 | Right leg | Stagger reduction (Berserker's, which adds to the training's) | Yes, works |
@@ -18,7 +18,7 @@
 A special case (owner, 2026-12-25): it may break some PAX rules and may not be in the default lineup. It is not in 1.0. Reasons and numbers: [`notes.md`](notes.md), "Abilities".
 
 ## Gaps
-1. The three special effects.
+1. Two special effects: countermeasures and return fire.
 2. Paint: ivory, dark gray and gold trim built; "looks really good" (owner, 2026-12-26).
 3. First-person arms are the plain T-51's, in the suit's paint.
 4. The words are a first draft, and the recipes' extra steel is a placeholder.
@@ -27,8 +27,9 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 - [ ] All six recipes craft; the pieces load and look like the picture
 - [ ] Walking, sprinting and crouching: do the leg shells cut into each other?
 - [ ] Arms at rest and raised: the belly's sides, and the shoulder launchers against the cowl
-- [ ] Does the helmet turn freely inside the cowl?
+- [x] Does the helmet turn freely inside the cowl?
 - [x] Health in the Pip-Boy: torso 1240, others 310
 - [x] Reactive Plates, Dense and the stagger reduction work
-- [ ] The lamp: seen on the chest, bright enough, does not turn with the head
+- [x] The lamp: seen on the chest, bright enough, does not turn with the head
+- [ ] Ram plate: a block and a gun bash each knock back several enemies; settlers and companions untouched; a behemoth staggers
 - [ ] Frame rate

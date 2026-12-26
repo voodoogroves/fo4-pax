@@ -1,7 +1,7 @@
 """T-51 juggernaut, whole suit. python3 -I full.py NAME [size=600] [leg=1.0] [arm=0.9] [bar=1] [lf=5.0 launcher forward] [ls=1.5 spread] [rise=21] [bary=-17] [barz=143] [bars=1.4]"""
 import runpy, sys, os
 J=os.path.dirname(os.path.abspath(__file__))+"/"; L=runpy.run_path(J+"lib.py"); H=L["REPO"]; SRC=H+"work/juggernaut/src/"; F=runpy.run_path(J+"fast.py")
-name=sys.argv[1]; o=dict(size=600,leg=1.0,arm=.9,bar=1,lf=5.0,ls=1.5,rise=21,bary=-17,barz=143,bars=1.4,fix=0,out=2.0,rear=.72,ry=-17,rz=42,ua=1.15,ux=27,uy=-8,uz=111,tank=0,drum=0,rack=0,rk=.2,rx=25,rry=-7,sink=1.5,ankle=0,arms=0,ram=.62,rout=3,rslide=15,sh=.34,shw=.62,pod=.19,vent=0,vk=.62,vx=15.5,vy=-27,vz=106,flip=0,psink=3,pthick=2.2,pslide=16,armview=0,ramp=0,dry=0,helm=1.0,inner=0,twin=0,trim=0,barw=.85); o.update({k:float(v) for k,v in (a.split("=") for a in sys.argv[2:])})
+name=sys.argv[1]; o=dict(size=600,leg=1.0,arm=.9,bar=1,lf=5.0,ls=1.5,rise=21,bary=-17,barz=143,bars=1.4,fix=0,out=2.0,rear=.72,ry=-17,rz=42,ua=1.15,ux=27,uy=-8,uz=111,tank=0,drum=0,rack=0,rk=.2,rx=25,rry=-7,sink=1.5,ankle=0,arms=0,ram=.62,rout=3,rslide=15,sh=.34,shw=.62,pod=.19,vent=0,vk=.62,vx=15.5,vy=-27,vz=106,flip=0,psink=3,pthick=2.2,pslide=16,armview=0,ramp=0,dry=0,helm=1.0,inner=0,twin=0,trim=0,barw=.85,snug=0,short=0); o.update({k:float(v) for k,v in (a.split("=") for a in sys.argv[2:])})
 SUIT,FR,HOOD,BELLY,BAR,HELM,LIMB,HOUSE,TUBE=range(1,10)
 cols=[(0,c) for c in ((110,120,128),(60,60,64),(232,140,40),(60,160,90),(50,110,220),(235,205,70),(190,95,45),(190,45,45),(205,210,215),(225,150,60),(150,110,190),(95,120,70),(70,170,180),(200,190,165))]
 def belly():

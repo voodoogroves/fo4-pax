@@ -9,6 +9,11 @@ def clampin(p,lim=.8):
     if lo>=o["inner"]: return p
     fix=lambda x,z: x if x>=mid else max(keep(z),mid-(mid-x)*(mid-keep(z))/(mid-lo))
     return (c,(dict(sh,verts=[(s*fix(s*v[0],v[2]),v[1],v[2]) for v in sh["verts"]]),tr))
+def snugin(p,s):
+    # the leg shell's and the calf piece's outer side come in toward the shin together, so no hollow shows from behind (owner, 2026-12-26); nothing at the knee
+    if not o["snug"]: return p
+    c,(sh,tr)=p; k=lambda z: 1-(1-o["snug"])*min(1,max(0,(60-z)/12))
+    return (c,(dict(sh,verts=[(s*(16.5+(s*x-16.5)*k(z)) if s*x>16.5 else x,y,z) for x,y,z in sh["verts"]]),tr))
 def sub(sh,tr):
     V=list(sh["verts"]); out=[]; mids=list(sh.get("mids",()))          # mids: the two points each new one lies between
     for a,b,c in tr:
@@ -19,7 +24,7 @@ if o["fix"]:
     k2=[]; shells={}
     for p in kit:
         if p[0]==LIMB and L["bounds"]([p])[2][1]<85:
-            s=side(p); p=(LIMB,(dict(p[1][0],verts=[(v[0]+s*o["out"],v[1],v[2]) for v in p[1][0]["verts"]]),p[1][1])); p=clampin(p); shells[s]=p
+            s=side(p); p=(LIMB,(dict(p[1][0],verts=[(v[0]+s*o["out"],v[1],v[2]) for v in p[1][0]["verts"]]),p[1][1])); p=clampin(snugin(p,s)); shells[s]=p
         if p[0]==BAR:
             tubes=[q for q in kit if q[0]==TUBE]; sh,tr=p[1]
             ax=[]
@@ -60,7 +65,11 @@ if o["fix"]:
                     keep+=q
                 out.append((c,(sh,keep)))
             m=out
-        kit+=[clampin(p) for p in m]
+        for _,(sh,tr) in m: sh["plain"]=[(x,y-o["ry"],z-o["rz"]) for x,y,z in sh["verts"]]      # as the game has it, for the writer's gold
+        if o["short"]:                                     # the U's two sides end higher (owner, 2026-12-26); the arch between them stays
+            top=o["rz"]-8
+            for _,(sh,tr) in m: sh["verts"]=[(x,y,top-(top-z)*o["short"] if z<top else z) for x,y,z in sh["verts"]]
+        kit+=[clampin(snugin(p,s)) for p in m]
     for s,w in ((-1,"left"),(1,"right")):
         nif=L["Nif"](L["S"]+"arm%ssentryarmor.nif"%w); sh,=nif.shapes(); ps=L["loose_parts"](sh); c=L["bounds"]([(1,(sh,ps[0]+ps[2]))]); c=[sum(q)/2 for q in c]; at=(s*o["ux"],o["uy"],o["uz"]); k=o["ua"]
         kit.append((UPPER,(dict(sh,verts=[tuple(at[a]+k*(v[a]-c[a]) for a in range(3)) for v in sh["verts"]]),ps[0]+ps[2])))
