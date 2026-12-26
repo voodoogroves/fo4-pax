@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Quick Juggernaut rebuild: the paint, the models, the ram plate's script and the plugin, then install. For when only Juggernaut changed; build.sh calls this with --models-only for the rest.
+# Quick Juggernaut rebuild: the paint, the models, the scripts and the plugin, then install. For when only Juggernaut changed; build.sh calls this with --models-only for the rest.
 # Needs a finished build.sh run first (the T-51 and the sentry bot's parts sit in ~/Games/pax-build/extracted).
 # Usage: build/juggernaut-quick.sh [--no-install | --models-only]
 set -euo pipefail
@@ -57,7 +57,7 @@ run burst python3 -I "$REPO/models/writeburst.py" "$REPO/work/juggernaut/src/mes
 run paint python3 -I "$REPO/models/makejuggernaut.py" "$PAINT" "$NEW/paint"
 if [ "${1:-}" != "--models-only" ]; then
 	run plugin python3 -I "$REPO/build/build_plugin.py" "$NEW/PAX.esp"
-	run script "$REPO/build/compile.sh" PAX:RamPlate
+	run script "$REPO/build/compile.sh" PAX:RamPlate PAX:Countermeasures
 fi
 failed=0
 for job in "${JOBS[@]}"; do
@@ -71,6 +71,6 @@ cp "$NEW"/Juggernaut*.nif "$MOD/Meshes/PAX/Armor/"
 cp -r "$NEW/paint/." "$MOD/"
 [ "${1:-}" = "--models-only" ] && { echo "Juggernaut's models are in $MOD"; exit 0; }
 mkdir -p "$MOD/Scripts/PAX"
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/RamPlate.pex" "$MOD/Scripts/PAX/"
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{RamPlate,Countermeasures}.pex "$MOD/Scripts/PAX/"
 mv -f "$NEW/PAX.esp" "$MOD/PAX.esp"
 [ "${1:-}" = "--no-install" ] || "$REPO/build/install-mo2.sh"
