@@ -9,7 +9,7 @@
 | Piece | The one thing it does | Built |
 |---|---|---|
 | Torso | **Countermeasures:** in a fight, under 35% health: a ring of smoke, the sentry bot's overheat steam, a stagger all round (5 m), 25% less damage for 10 s, a Stimpak; every 20 s | Yes, works |
-| Helmet | **Return fire:** four stagger missiles from the shoulder launchers at the farthest shooter | No |
+| Helmet | **Return fire:** shot from 6 m or more, four small missiles from the shoulder launchers, 1.5 s apart, at the farthest shooter in front: a big stagger and 5 damage each; 20 s after the last one it can go again | Yes, not played |
 | Left arm | **Ram plate:** each melee hit caught on a block lets off a sonic burst: a big stagger for every enemy within 3 m in front (60 degrees to each side), no damage, no cooldown. Not a throw: getting up again took so long it locked two super mutants down (owner, 2026-12-26). Not on a gun bash: too strong, and it makes the suit offensive (owner, 2026-12-26) | Yes, works |
 | Right arm | Reactive Plates: half of melee damage goes back | Yes, works |
 | Left leg | Dense: explosions do half damage | Yes, works |
@@ -18,7 +18,7 @@
 A special case (owner, 2026-12-25): it may break some PAX rules and may not be in the default lineup. It is not in 1.0. Reasons and numbers: [`notes.md`](notes.md), "Abilities".
 
 ## Gaps
-1. One special effect: return fire.
+1. Return fire is not played yet.
 2. Paint: ivory, dark gray and gold trim built; "looks really good" (owner, 2026-12-26).
 3. First-person arms are the plain T-51's, in the suit's paint.
 4. The words are a first draft, and the recipes' extra steel is a placeholder.
@@ -34,4 +34,5 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 - [ ] Ram plate: a blocked hit staggers several enemies; raising the block alone, or a gun bash, none; a boss is not kept down; settlers and companions untouched; a behemoth staggers
 - [x] Countermeasures: smoke, steam, stagger, less damage and a Stimpak; the smoke keeps up with the wearer
 - [ ] Countermeasures come back after 20 s
+- [ ] Return fire: goes off when shot, hits the farthest shooter (standing, running, above, below), leaves settlers alone, looks right from the shoulders
 - [ ] Frame rate

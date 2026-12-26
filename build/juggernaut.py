@@ -8,7 +8,7 @@ of its Lining F, as Berserker's once had) and the right leg's stagger reduction 
 The left arm's ram plate: a melee hit caught on a block (not a gun bash) lets off a sonic burst that staggers the enemies in front
 (papyrus/PAX/RamPlate.psc, on its worn enchantment; `ram`).
 The torso's countermeasures: under 35% health smoke, a stagger all round, 25% less damage for a while and a Stimpak (papyrus/PAX/Countermeasures.psc; `counter`).
-Not built: the helmet's return fire.
+The helmet's return fire: four small missiles at the farthest shooter in front, a stagger and very little damage each (papyrus/PAX/ReturnFire.psc; `return_fire`).
 Ids: Juggernaut's block, 0x02000B00 to 0x02000B5F; never reused.
 """
 import struct
@@ -17,7 +17,7 @@ import berserker
 import cherrybomb
 import sentry
 import settext
-from build_plugin import CHEMLAB, PAX_CATEGORY, naming, record, sub, text, u32
+from build_plugin import CHEMLAB, PAX_CATEGORY, attached_script, fields_of, naming, record, sub, text, u32
 from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("juggernaut")
@@ -26,6 +26,10 @@ RAM_EFFECT, RAM_ENCH, RAM_STAGGER, RAM_BURST = 0x02000B18, 0x02000B19, 0x02000B1
 COUNTER_EFFECT, COUNTER_ENCH, COUNTER_PERK, COUNTER_SMOKE = 0x02000B1C, 0x02000B1D, 0x02000B1E, 0x02000B1F
 PLUME = 0x36182                                            # FXSmokeStackSteamSmall
 EMERGENCY, DAMAGE_TAKEN = 0x8427A, 0.75                    # PA_EmergencyProtocols, the perk that halves damage; what ours leaves of it. 0.4 was too much on top of this much armor (owner, 2026-12-26)
+RETURN_EFFECT, RETURN_ENCH, RETURN_GUN, RETURN_SHOT = 0x02000B20, 0x02000B21, 0x02000B22, 0x02000B23
+RETURN_BLAST, RETURN_HURT, RETURN_HIT, RETURN_SPELL = 0x02000B24, 0x02000B25, 0x02000B26, 0x02000B27
+HAND_MISSILE, SMALL_BLAST = 0x216361, 0x216359             # SentryHandProjectileMissle, a small rocket that flies straight, and its ExplosionMissileShellSmallSentry
+RETURN_DAMAGE = 5.0                                        # a missile (proposed): "very little"
 SONIC, SONIC_SOUND = 0xEA8F9, 0x101672                     # MirelurkKingSonicExplosion and its sound
 PERK_STAGGER, STAGGER_EFFECT, STAGGER_POWER = 0x1D33D6, 0x1A03FB, 4.0      # as Pharos's flash
 REACTIVE, ARM_LIKE = 0x1D031E, 0x17A5A6                    # PA_T51_Torso_Misc_Reactive; an arm mod, for its target keywords
@@ -43,7 +47,7 @@ PIECES = (("torso", "PAXJuggernautTorso", 0x140C51, 0x1739BC, 0x02000B01, 0x0200
           ("right arm", "PAXJuggernautArmRight", 0x140C4D, 0x1739C0, 0x02000B03, 0x02000B09, 0x02000B0F, "JuggernautRightArm", 0x17D6FA, None, REACTIVE_ARM, (REACTIVE,), None, 80 + 75),
           ("left leg", "PAXJuggernautLegLeft", 0x140C4F, 0x1739BF, 0x02000B04, 0x02000B0A, 0x02000B10, "JuggernautLeftLeg", LEG_LINING, DENSE_LINING, None, (DENSE_COST,), None, 80 + 75),
           ("right leg", "PAXJuggernautLegRight", 0x140C50, 0x1739C1, 0x02000B05, 0x02000B0B, 0x02000B11, "JuggernautRightLeg", LEG_LINING, None, None, (STAGGER_COST,), berserker.STAGGER_ENCH, 80 + 75),
-          ("helmet", "PAXJuggernautHelmet", 0x140C4E, 0x1739BD, 0x02000B06, 0x02000B0C, 0x02000B12, "JuggernautHelmet", 0x17D6F9, None, None, (), None, 80 + 75))
+          ("helmet", "PAXJuggernautHelmet", 0x140C4E, 0x1739BD, 0x02000B06, 0x02000B0C, 0x02000B12, "JuggernautHelmet", 0x17D6F9, None, None, (), RETURN_ENCH, 80 + 75))
 
 
 def lining_health(lining):
@@ -106,6 +110,55 @@ def counter():
     return [("MGEF", [effect]), ("ENCH", [worn]), ("PERK", [record("PERK", COUNTER_PERK, b"".join(perk))]), ("MSTT", [record("MSTT", COUNTER_SMOKE, smoke)])]
 
 
+def return_fire():
+    """The return fire: its script on the helmet's worn enchantment, the launcher and missile it fires, and what the blast does: only what ReturnFireHit has the player do."""
+    shot = []
+    for tag, data in vanilla("PROJ", HAND_MISSILE):
+        if tag in ("DEST", "DSTD", "DSTF"):                # it cannot be shot down: the vanilla blast for that would hurt anyone
+            continue
+        if tag == "EDID":
+            data = b"PAXJuggernautReturnShot\0"
+        elif tag == "DNAM":                                # gravity 4, speed 8, range 12, blast 32
+            if struct.unpack_from("<3f", data, 4) != (0.0, 2500.0, 15000.0) or struct.unpack_from("<I", data, 32)[0] != SMALL_BLAST:
+                raise SystemExit("FAIL: the small missile is not laid out as expected")
+            data = data[:32] + struct.pack("<I", RETURN_BLAST) + data[36:]
+        shot.append(sub(tag, data))
+    gun = []
+    for tag, data in fields_of(cherrybomb.shooter(RETURN_GUN, RETURN_SHOT, "PAXJuggernautReturn")):
+        if tag == "DNAM":                                  # its own damage, 67: a direct hit would count too, whoever it is
+            data = data[:67] + bytes(2) + data[69:]
+        gun.append(sub(tag, data))
+    blast = []
+    for tag, data in vanilla("EXPL", SMALL_BLAST):
+        if tag == "EDID":
+            data = b"PAXJuggernautReturnBlast\0"
+        elif tag == "MNAM":                                # the enchantment goes before it, as in vanilla's grenades
+            blast.append(u32("EITM", RETURN_HURT))
+        elif tag == "DATA":                                # force 24, damage 28, inner 32, outer 36, stagger 60
+            if [round(x, 1) for x in struct.unpack_from("<4f", data, 24)] != [200.0, 30.0, 33.0, 200.0]:
+                raise SystemExit("FAIL: the small blast is not laid out as expected")
+            data = data[:24] + bytes(8) + data[32:60] + bytes(4) + data[64:]
+        blast.append(sub(tag, data))
+    if not any(b[:4] == b"EITM" for b in blast):
+        raise SystemExit("FAIL: the small blast has no place for the enchantment")
+    data = bytearray(dict(vanilla("MGEF", cherrybomb.DAMAGE_CONTACT))["DATA"])      # as pharos.hit
+    if struct.unpack_from("<2I", data, 64) != (0, 0x2D4) or struct.unpack_from("<2I", data, 80) != (1, 1):
+        raise SystemExit("FAIL: the damage effect is not laid out as expected")
+    struct.pack_into("<I", data, 0, 0xE00)
+    struct.pack_into("<2I", data, 64, 1, 0xFFFFFFFF)
+    hit = record("MGEF", RETURN_HIT, b"".join([
+        text("EDID", "PAXJuggernautReturnHitEffect"), attached_script("PAX:ReturnFireHit"), text("FULL", "Return Fire"),
+        sub("DATA", bytes(data)), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    hurt = record("ENCH", RETURN_HURT, b"".join([
+        text("EDID", "PAXJuggernautReturnHit"), sub("OBND", bytes(12)), sub("ENIT", dict(vanilla("ENCH", cherrybomb.GRENADE_ENCH))["ENIT"]),
+        u32("EFID", RETURN_HIT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0)), sub("CTDA", cherrybomb.HOSTILE_TO_PLAYER)]))
+    words = {"EDID": b"PAXJuggernautReturnSpell\0", "FULL": b"Return Fire\0", "DESC": b"\0", "EFIT": struct.pack("<fII", STAGGER_POWER, 0, 0)}
+    spell = b"".join(sub(t, words.get(t, d)) for t, d in vanilla("SPEL", PERK_STAGGER)) + u32("EFID", cherrybomb.DAMAGE_CONTACT) + sub("EFIT", struct.pack("<fII", RETURN_DAMAGE, 0, 0))
+    effect, worn = sentry.scripted(RETURN_EFFECT, RETURN_ENCH, "PAXJuggernautReturn", "PAX:ReturnFire", "Return Fire")
+    return [("MGEF", [effect, hit]), ("ENCH", [worn, hurt]), ("SPEL", [record("SPEL", RETURN_SPELL, spell)]), ("EXPL", [record("EXPL", RETURN_BLAST, b"".join(blast))]),
+            ("WEAP", [record("WEAP", RETURN_GUN, b"".join(gun))]), ("PROJ", [record("PROJ", RETURN_SHOT, b"".join(shot))])]
+
+
 def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, lining, worn_lining, misc, priced, worn, more_health):
     """One piece: its model mod, the armor and its recipe."""
     words = TEXT[part]
@@ -159,5 +212,5 @@ def groups():
         text("EDID", "PAXJuggernautArmReactive"), text("FULL", "Reactive Plates"), text("DESC", "Reflects 50% of melee damage back on attacker."),
         sub("DATA", dict(vanilla("OMOD", REACTIVE))["DATA"]), sub("MNAM", dict(vanilla("OMOD", ARM_LIKE))["MNAM"])]))
     word = TEXT["general"]["word"]
-    return ram() + counter() + [("OMOD", [m[0] for m in made] + [reactive, dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+    return ram() + counter() + return_fire() + [("OMOD", [m[0] for m in made] + [reactive, dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("INNR", [naming(NAMING, "PAXJuggernautNaming", {"T-51": word, "T-51f": word}, mod_words=False)])]      # Lining F reads "T-51f"

@@ -38,5 +38,5 @@ abilities: Stagger reduction, adds to the training's. Double armor health.
 
 ## helmet
 name: Juggernaut helmet
-description: A sentry bot's helmet, deep inside its own hood.
-abilities: Return fire (not built): get shot, and the shoulder launchers send four missiles at the farthest shooter, a stagger each and very little damage. About 20 seconds between volleys. Double armor health.
+description: A sentry bot's helmet, deep inside its own hood. Shoot at it and the shoulder launchers shoot back.
+abilities: Return fire: get shot from a distance, and the shoulder launchers send four missiles at the farthest shooter in front of you, a stagger each and very little damage. About 20 seconds between volleys. Double armor health.
