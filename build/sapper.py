@@ -34,7 +34,8 @@ DENSE, DENSE_COST, STAGGER_COST = 0x245B14, 0x245B10, 0x245AE7      # as in buil
 TOOL_DAMAGE = 1.25
 ATTACK_DAMAGE = 35                                         # perk entry point
 GET_IS_ID, IS_IN_LIST = 72, 372                            # condition functions. Nuka-World's Scav magazine perk names its weapons with the first; the second is unproven
-TOOLS = {0x0D83BF: "PipeWrench", 0x185D25: "TireIron", 0x0FC9C3: "LeadPipe", 0x0E7AB9: "Sledgehammer", 0x144A6C: "AnchorHammer", 0x0FE268: "RailwayRifle"}
+TOOLS = {0x0D83BF: "PipeWrench", 0x185D25: "TireIron", 0x0FC9C3: "LeadPipe", 0x0E7AB9: "Sledgehammer", 0x144A6C: "AnchorHammer", 0x0FE268: "RailwayRifle",
+         0x01046A29: "DLC04_Sledgehammer_Pack"}               # the Pack's, a record of its own in Nuka-World, our second master
 # The sight: vanilla's own list of armed mines, trap bombs and a gas tank, for hacked turrets; and everything breakable that goes off with one of these
 VANILLA_HAZARDS = 0x18BC50                                 # terminalHackerTurretExplosives
 BLASTS = {"ExplosionTrapGas", "ExplosionGasCanister", "OxygenTankExplosion", "VaultOxygenTankExplosion", "BarrelTankExplosion", "BarrelTankExplosion02",
@@ -71,7 +72,8 @@ def form_list(form, edid, forms):
 
 def handy():
     """The torso's perk, the effect that applies it, the script effect, and the worn enchantment that holds both; the list the script adds to."""
-    names = {i: dict(f).get("EDID", b"").rstrip(b"\0").decode() for _, i, f in esp.records(str(GAME), {"WEAP"}) if i in TOOLS}
+    names = {i: dict(f).get("EDID", b"").rstrip(b"\0").decode() for path in (GAME, GAME.parent / "DLCNukaWorld.esm")
+             for _, i, f in esp.records(str(path), {"WEAP"}) if i in TOOLS}
     if names != TOOLS:
         raise SystemExit("FAIL: the tools are not the weapons expected: %s" % names)
     check = lambda function, form: struct.pack("<B3xfH2xIIIIi", 1, 1.0, function, form, 0, 0, 0, -1)      # 1: OR with the next

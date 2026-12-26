@@ -98,6 +98,7 @@ If the entry does nothing, drop longer throws from Handy. A script that throws a
 | Weapon | From | On the list |
 |---|---|---|
 | Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Railway Rifle | Base game | Yes |
+| The Pack's sledgehammer (`DLC04_Sledgehammer_Pack`, `01046A29`): a record of its own, missed at first, found in play 2026-12-26 | Nuka-World | Yes |
 | Anchor Hammer (check which file it is in) | See the tool list above | Yes |
 | Nailgun, Saw Blade Launcher | Creation Club grenade pack, `ccsbjfo4003-grenade.esl` | Yes |
 | Ripper | Base game | No (owner) |

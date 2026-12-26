@@ -14,7 +14,7 @@
 | Right leg | Stagger reduction (Berserker's, a right leg too) | Operator wrench between the front and side of the thigh, pouch on the calf |
 
 **Numbers:** all starting guesses. Lining C on every piece. Tools +25% damage. Sight 2000 units (about 28 m), at most 40 things lit, looks again every 2 s.
-**Tools:** Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle; the Creation Club Nailgun and Saw Blade Launcher if that pack is installed (it is not required).
+**Tools:** Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer (the Pack's too), Anchor Hammer, Railway Rifle; the Creation Club Nailgun and Saw Blade Launcher if that pack is installed (it is not required).
 **Lit up:** armed mines, trap bombs, gas, oxygen and fuel tanks, cars: 99 records from the base game and Nuka-World.
 **Recipes:** the T-51 piece, Lining C and the mods' vanilla recipes, and the tools the piece wears. The torso also asks for 3 connecting rods.
 
