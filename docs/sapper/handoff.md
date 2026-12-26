@@ -1,16 +1,16 @@
 # Sapper: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. All of it is in `main` (PRs #120 to #122); worktree `work/wt-sapper`.
+Updated: 2026-12-26. Rounds 1 and 2 are in `main` (PRs #120 to #122); round 3 on `feature/sapper-fit`, worktree `work/wt-sapper`.
 
-- **Built and installed 2026-12-26, not played:** all six pieces, look and effects ([`sheet.md`](sheet.md)). Only the torso's Mr. Handy arm was played before.
-- **Look round 2, installed 2026-12-26 (owner's notes):** tools along the limbs' bones, thigh tools outside, fire extinguisher on the lower back, two chest pouches, wire cutters.
+- **Played 2026-12-26, first look (owner):** the sight's look 2 is the one ("could barely see" 1 and 3): kept, the others removed, `Testing` off. The fit had faults, fixed in round 3.
+- **Look round 3, installed 2026-12-26, not played:** pouches right way up and flat on the armor; screwdriver and cutters on the left forearm, wrench on the right, all under leather straps; thigh tools between front and side; two extinguishers, higher, strapped; the blowtorch is gone (it looked strange and the wrench took its place).
 - Quick rebuild: `build/sapper-quick.sh`. Records: `build/sapper.py`. Models: `models/writesappersuit.py`; every strapped part is one line in `kit`.
-- Picture: `work/renders/sapper/suit_6.png`; `work/sapper/look.sh NAME` draws a new one.
+- Picture: `work/renders/sapper/suit_9.png` and `suit_9_close.png`; `work/sapper/look.sh NAME` draws a new one.
 
 ## Next: one play
-1. **Fit:** neck guard against the helmet when turning the head; hands against the thigh tools, standing and running; the extinguisher and thigh tools when crouching; the sight in front of the eye.
-2. **Sight:** does anything light up, and which of the three looks? It changes each time the helmet goes on. Tanks, cars and mines each, and the frame rate on a street.
+1. **Fit:** pouches, straps and the extinguishers up close; hands against the thigh tools; crouching; the neck guard when turning the head; the sight in front of the eye.
+2. **Sight:** tanks, cars and mines each, and the frame rate on a street.
 3. **Handy, throws:** farther than without the torso? Does a grenade blow up in the air? Do mines and Molotovs go farther too?
 4. **Handy, tools:** Pip-Boy damage of a Pipe Wrench with the torso on and off, and of a Nailgun.
 5. Dense, Optimized Bracers, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.

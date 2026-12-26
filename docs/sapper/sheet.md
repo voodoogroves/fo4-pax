@@ -6,12 +6,12 @@
 
 | Piece | Effect | Look |
 |---|---|---|
-| Torso | **Handy:** tools hit harder, throws go farther | Mr. Handy arm, heavy combat armor's neck protector, two pouches low on the chest, a small fire extinguisher across the lower back |
+| Torso | **Handy:** tools hit harder, throws go farther | Mr. Handy arm, heavy combat armor's neck protector, two pouches low on the chest, two small fire extinguishers strapped across the lower back |
 | Helmet | **Hazard sight:** things that explode light up | The Railway Rifle's reflex sight over the right eye |
-| Left arm | Dense: explosions hurt less | Wrench, wire cutters (the smithing tongs, made small; the game has no cutters), screwdriver |
-| Right arm | Optimized Bracers: power attacks cost fewer Action Points | Blowtorch |
-| Left leg | Calibrated Shocks: carry more | Operator sledgehammer outside the thigh, pouch on the calf |
-| Right leg | Stagger reduction (Berserker's, a right leg too) | Operator wrench outside the thigh, pouch on the calf |
+| Left arm | Dense: explosions hurt less | Screwdriver and wire cutters (the smithing tongs, made small; the game has no cutters), strapped down |
+| Right arm | Optimized Bracers: power attacks cost fewer Action Points | Wrench, strapped down |
+| Left leg | Calibrated Shocks: carry more | Operator sledgehammer between the front and side of the thigh, pouch on the calf |
+| Right leg | Stagger reduction (Berserker's, a right leg too) | Operator wrench between the front and side of the thigh, pouch on the calf |
 
 **Numbers:** all starting guesses. Lining C on every piece. Tools +25% damage. Throw speed 1.4 times. Sight 2000 units (about 28 m), at most 40 things lit, looks again every 2 s.
 **Tools:** Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle; the Creation Club Nailgun and Saw Blade Launcher if that pack is installed (it is not required).
@@ -19,8 +19,7 @@
 **Recipes:** the T-51 piece, Lining C and the mods' vanilla recipes, and the tools the piece wears. The torso also asks for 3 connecting rods.
 
 ## Gaps
-1. Everything but the torso's arm is unplayed; the test card is in [`handoff.md`](handoff.md).
-2. The sight has three looks for the test; keep one, then turn `Testing` off in `papyrus/PAX/SapperSight.psc`.
+1. The effects are unplayed, but the sight lights up; the test card is in [`handoff.md`](handoff.md).
 
 ## Open
 - Should cars light up? A street has many.

@@ -2,6 +2,9 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-26: Sapper, look round 3
+From the first play: pouches were upside down and floating, tools not flat and not held by anything, thigh tools too far round, the blowtorch strange, the sight's look 2 best. `put` in `models/writesappersuit.py` now tilts a part to the armor's slope, and `strap` makes leather bands.
+
 ## 2026-12-26: Sapper, two abilities changed (owner)
 Right arm: Optimized Bracers (was plain). Left leg: Calibrated Shocks instead of Kinetic Dynamo. Not played.
 
