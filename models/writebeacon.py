@@ -15,7 +15,7 @@ forward) and no second node is added: the lamp's light, whatever it is, comes fr
   python3 -I writebeacon.py IN.nif OUT.nif INDEX --own X,Y,Z HELMET.nif SKELETON.nif
 
 Pharos's own lamp: the model's one light node becomes AddOnNode<INDEX>, so our ADDN record's light is spawned and no vanilla record is
-touched, and it moves to X,Y,Z in suit space (the lamp hangs on the helmet's p-Headlamp point, on the HEAD bone, so it turns with the head).
+touched, and it moves to X,Y,Z in suit space (the lamp hangs on the p-Headlamp point of HELMET, on whatever bone that names: HEAD in the game's own, Chest in Pharos's).
 The output is derived from game files: keep it out of every repo.
 """
 import os
@@ -56,10 +56,12 @@ def own_lamp(src, out, index, at, helmet, skeleton):
     names, strings = [b[0] for b in nif.blocks], list(nif.strings)
     raw = bytes(block_of(Nif(helmet), 1))
     w, qx, qy, qz, *t = struct.unpack_from("<7f", raw, raw.index(b"p-Headlamp") + 10)
+    size = next(n for n in range(1, 40) if struct.pack("<I", n) == raw[raw.index(b"p-Headlamp") - 8 - n:raw.index(b"p-Headlamp") - 4 - n])
+    bone = raw[raw.index(b"p-Headlamp") - 4 - size:raw.index(b"p-Headlamp") - 4].decode()
     turn = ((1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy - qz * w), 2 * (qx * qz + qy * w)),
             (2 * (qx * qy + qz * w), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz - qx * w)),
             (2 * (qx * qz - qy * w), 2 * (qy * qz + qx * w), 1 - 2 * (qx * qx + qy * qy)))
-    head = place["to_bone"](place["skeleton"](skeleton)["HEAD"], at)
+    head = place["to_bone"](place["skeleton"](skeleton)[bone], at)
     want = tuple(sum(turn[r][c] * (head[r] - t[r]) for r in range(3)) for c in range(3))      # in the lamp's frame
     node = next(i for i, n in enumerate(names) if n == "BSValueNode" and strings[struct.unpack_from("<i", blocks[i])[0]] == "AddOnNode121")
     parent = next(i for i, n in enumerate(names) if n == "NiNode" and struct.pack("<Ii", 1, node) in blocks[i])
@@ -84,7 +86,7 @@ def own_lamp(src, out, index, at, helmet, skeleton):
     found = [(check.string(struct.unpack_from("<i", check.d, o)[0]), struct.unpack_from("<I", check.d, o + s - 5)[0]) for (k, o, s) in check.blocks if k == "BSValueNode"]
     if found != [("AddOnNode%d" % index, index)]:
         raise SystemExit("FAIL: reads back as %r" % found)
-    print("wrote %s; %r; light moved %r in the lamp's frame" % (out, found, tuple(round(want[k] - base[k] - was[k], 1) for k in range(3))))
+    print("wrote %s; %r; hangs on %s; light moved %r in the lamp's frame" % (out, found, bone, tuple(round(want[k] - base[k] - was[k], 1) for k in range(3))))
 
 
 def main():
