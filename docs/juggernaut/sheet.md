@@ -8,7 +8,7 @@
 
 | Piece | The one thing it does | Built |
 |---|---|---|
-| Torso | **Countermeasures:** in a fight, under 35% health: a ring of smoke, the sentry bot's overheat steam, a stagger all round (5 m), 25% less damage for 10 s, a Stimpak; every 60 s | Yes, works; lighter smoke not played |
+| Torso | **Countermeasures:** in a fight, under 35% health: a ring of smoke, the sentry bot's overheat steam, a stagger all round (5 m), 25% less damage for 10 s, a Stimpak; every 20 s | Yes, works |
 | Helmet | **Return fire:** four stagger missiles from the shoulder launchers at the farthest shooter | No |
 | Left arm | **Ram plate:** each melee hit caught on a block lets off a sonic burst: a big stagger for every enemy within 3 m in front (60 degrees to each side), no damage, no cooldown. Not a throw: getting up again took so long it locked two super mutants down (owner, 2026-12-26). Not on a gun bash: too strong, and it makes the suit offensive (owner, 2026-12-26) | Yes, works |
 | Right arm | Reactive Plates: half of melee damage goes back | Yes, works |
@@ -32,5 +32,6 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 - [x] Reactive Plates, Dense and the stagger reduction work
 - [x] The lamp: seen on the chest, bright enough, does not turn with the head
 - [ ] Ram plate: a blocked hit staggers several enemies; raising the block alone, or a gun bash, none; a boss is not kept down; settlers and companions untouched; a behemoth staggers
-- [ ] Countermeasures: smoke, steam, stagger, less damage and a Stimpak; ends after 10 s, back after 60; does the smoke blind the wearer?
+- [x] Countermeasures: smoke, steam, stagger, less damage and a Stimpak; the smoke keeps up with the wearer
+- [ ] Countermeasures come back after 20 s
 - [ ] Frame rate

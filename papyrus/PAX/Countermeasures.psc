@@ -2,16 +2,14 @@ Scriptname PAX:Countermeasures extends ActiveMagicEffect
 {Juggernaut's torso: in a fight, when the wearer's health falls under Low, a ring of smoke goes up around them, every enemy near staggers once, they take 25% less damage
 for Lasts seconds (our own perk, build/juggernaut.py) and a Stimpak is used if they carry one. The sentry bot's overheat steam plays on the suit for as long as the
 protection lasts. At most once every Rest seconds. A stagger and not a throw, for the same reason as in PAX:RamPlate.
-Health is looked at a few times a second, not at each hit, so fire and poison count too. Runs while the torso is worn: an effect of its worn enchantment.
-Console, to see the smoke by itself, 1 ours or 2 the game's: cgf "PAX:Countermeasures.Smoke" 1}
+Health is looked at a few times a second, not at each hit, so fire and poison count too. Runs while the torso is worn: an effect of its worn enchantment.}
 
 ; Settings (script constants: changing them needs only a recompile). 70 units are about a meter.
-bool Property Testing = true AutoReadOnly      ; messages, for the test
 float Property Low = 0.35 AutoReadOnly         ; between Medic Pump (0.5) and Emergency Protocols (0.2)
 float Property Lasts = 10.0 AutoReadOnly       ; seconds of protection, steam and smoke
-float Property Rest = 60.0 AutoReadOnly        ; seconds from one to the next, counted from the start
+float Property Rest = 20.0 AutoReadOnly        ; seconds from one to the next, counted from the start. 60 was "huge": Medic Pump waits 5, Emergency Protocols not at all
+                                               ; (owner, 2026-12-26). Not none: it would stagger everyone near over and over
 float Property Reach = 350.0 AutoReadOnly      ; the stagger: about 5 meters all round
-int Property Smokes = 1 AutoReadOnly           ; which smoke, see Kind
 float Property Look = 0.25 AutoReadOnly        ; seconds between looks at the health
 float Property Follow = 1.5 AutoReadOnly       ; seconds between looks whether the smoke is still around the wearer
 int Property LookTimer = 1 AutoReadOnly
@@ -51,9 +49,6 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	wearer.RemovePerk(shield)                  ; should one ever be left over
 	active = true
 	StartTimer(Look, LookTimer)
-	If Testing
-		Debug.Notification("Countermeasures ready")
-	EndIf
 EndEvent
 
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
@@ -78,9 +73,6 @@ Event OnTimer(int aiTimerID)
 		Drop()
 	ElseIf aiTimerID == RestTimer
 		resting = false
-		If Testing && active
-			Debug.Notification("Countermeasures ready")
-		EndIf
 	ElseIf aiTimerID == FollowTimer && protected
 		If Math.Abs(wearer.GetPositionX() - ringX) + Math.Abs(wearer.GetPositionY() - ringY) > 100.0
 			ObjectReference[] old = ring
@@ -99,28 +91,20 @@ Function Launch()
 	wearer.AddPerk(shield)                     ; first: everything after this takes a few frames
 	StartTimer(Lasts, EndTimer)
 	StartTimer(Rest, RestTimer)
-	bool healed = wearer.GetItemCount(stimpak) > 0
-	If healed
+	If wearer.GetItemCount(stimpak) > 0
 		wearer.EquipItem(stimpak, false, true)
 	EndIf
 	Hear(0x001C5016)                           ; NPCRobotSentryBotOverheatExit: the burst of steam, the cue that it went off
 	If steam
 		steam.Play(wearer)
 	EndIf
-	int count = Shake()
+	Shake()
 	Raise()
 	If protected && steam
 		wearer.PlaySubGraphAnimation("stage3")      ; the full steam, as the bot's own script asks for it; not sooner, the effect has to be there first
 	EndIf
 	If protected
 		StartTimer(Follow, FollowTimer)
-	EndIf
-	If Testing
-		string used = "no Stimpak"
-		If healed
-			used = "Stimpak used"
-		EndIf
-		Debug.Notification("Countermeasures: " + count + " staggered, " + used)
 	EndIf
 EndFunction
 
@@ -140,9 +124,6 @@ Function Drop()
 	ObjectReference[] old = ring
 	ring = None
 	Clear(old)
-	If Testing
-		Debug.Notification("Countermeasures over")
-	EndIf
 EndFunction
 
 Function Hear(int aiSound)
@@ -155,7 +136,7 @@ EndFunction
 Function Raise()
 	ringX = wearer.GetPositionX()
 	ringY = wearer.GetPositionY()
-	ObjectReference[] laid = Lay(wearer, Smokes)
+	ObjectReference[] laid = Lay(wearer)
 	If protected
 		ring = laid
 	Else
@@ -179,7 +160,7 @@ Function Gather(int aiKeyword, Actor[] caught)
 	EndWhile
 EndFunction
 
-int Function Shake()
+Function Shake()
 	Actor[] caught = new Actor[0]
 	Gather(0x00013794, caught)                 ; ActorTypeNPC: people, synths, ghouls
 	Gather(0x0006D7B6, caught)                 ; ActorTypeSuperMutant
@@ -194,21 +175,12 @@ int Function Shake()
 		EndIf
 		i += 1
 	EndWhile
-	Return caught.Length
-EndFunction
-
-; Which smoke: ours, or the game's darker one it is made from
-Form Function Kind(int aiSmoke) global
-	If aiSmoke == 2
-		Return Game.GetForm(0x00036182)        ; FXSmokeStackSteamSmall
-	EndIf
-	Return Game.GetFormFromFile(0x00000B1F, "PAX.esp")                             ; PAXJuggernautCounterSmoke: lighter (models/writesmoke.py)
 EndFunction
 
 ; Eight around someone, made hidden and shown together. Low, so that it does not blind the wearer
-ObjectReference[] Function Lay(Actor akAround, int aiSmoke) global
+ObjectReference[] Function Lay(Actor akAround) global
 	ObjectReference[] laid = new ObjectReference[0]
-	Form smoke = Kind(aiSmoke)
+	Form smoke = Game.GetFormFromFile(0x00000B1F, "PAX.esp")                       ; PAXJuggernautCounterSmoke (models/writesmoke.py)
 	If !smoke
 		Return laid
 	EndIf
@@ -241,11 +213,4 @@ Function Clear(ObjectReference[] akOld) global
 		EndIf
 		i += 1
 	EndWhile
-EndFunction
-
-Function Smoke(int aiSmoke) global
-	Debug.Notification("Smoke " + aiSmoke)
-	ObjectReference[] laid = Lay(Game.GetPlayer(), aiSmoke)
-	Utility.Wait(8.0)
-	Clear(laid)
 EndFunction
