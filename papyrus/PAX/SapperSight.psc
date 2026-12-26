@@ -5,7 +5,7 @@ Runs while the helmet is worn in power armor: an effect of its worn enchantment.
 The look is the game's own red "hostile" glow from Detect Life, picked by the owner in game over two fainter ones (2026-12-26).}
 
 bool Property Testing = false AutoReadOnly     ; says how many things are lit
-float Property Radius = 5000.0 AutoReadOnly    ; game units: about 70 meters (2000 was too short in play, 2026-12-26)
+float Property Radius = 7000.0 AutoReadOnly    ; game units: about 100 meters (2000 was too short in play, 2026-12-26)
 float Property Close = 1500.0 AutoReadOnly     ; what is this near is lit first, and takes a far thing's place when Most are lit
 float Property Round = 2.0 AutoReadOnly        ; seconds
 int Property Most = 40 AutoReadOnly            ; lit at once, for the frame rate

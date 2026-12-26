@@ -42,4 +42,4 @@ abilities: Stagger reduction, one step down. Adds to the training's.
 ## helmet
 name: Sapper helmet
 description: The Railway Rifle's sight, bolted over one eye. Mines, tanks and anything else about to blow up light up.
-abilities: Hazard sight: armed mines, trap bombs, gas, oxygen and fuel tanks and cars within about 70 meters light up.
+abilities: Hazard sight: armed mines, trap bombs, gas, oxygen and fuel tanks and cars within about 100 meters light up.

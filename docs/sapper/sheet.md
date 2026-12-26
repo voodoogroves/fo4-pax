@@ -13,7 +13,7 @@
 | Left leg | Calibrated Shocks: carry more | Operator sledgehammer between the front and side of the thigh, pouch on the calf |
 | Right leg | Stagger reduction (Berserker's, a right leg too) | Operator wrench between the front and side of the thigh, pouch on the calf |
 
-**Numbers:** all starting guesses. Lining C on every piece. Tools +25% damage. Sight 5000 units (about 70 m; 2000 was too short in play), at most 40 things lit, nearest 21 m first, looks again every 2 s.
+**Numbers:** all starting guesses. Lining C on every piece. Tools +25% damage. Sight 7000 units (about 100 m; 2000 was too short in play), at most 40 things lit, nearest 21 m first, looks again every 2 s.
 **Tools:** Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer (the Pack's too), Anchor Hammer, Railway Rifle; the Creation Club Nail Gun and Saw Blade Launcher if that pack is installed (it is not required).
 **Lit up:** armed mines, trap bombs, gas, oxygen and fuel tanks, cars: 99 records from the base game and Nuka-World.
 **Recipes:** the T-51 piece, Lining C and the mods' vanilla recipes, and the tools the piece wears. The torso also asks for 3 connecting rods.

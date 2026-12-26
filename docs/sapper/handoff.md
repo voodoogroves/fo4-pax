@@ -11,7 +11,7 @@ Updated: 2026-12-26. Rounds 1 to 3 are in `main` (PRs #120 to #123); worktree `w
 
 ## Next: one play
 1. **Fit:** the chest pouches in the middle, over the logo (installed 2026-12-26, not played; `work/renders/sapper/suit_11_chest.png`); straps and the extinguishers up close; hands against the thigh tools; crouching; the neck guard when turning the head; the sight in front of the eye.
-2. **Sight:** cars light up (played). Range raised from 28 to 70 m, near things first; installed 2026-12-26, not played. Still to see: a tank, a mine, the frame rate on a street.
+2. **Sight:** cars light up (played). Range raised from 28 to 100 m, near things first; installed 2026-12-26, not played. Still to see: a tank, a mine, the frame rate on a street.
 3. ~~Handy~~: played 2026-12-26, all working: Pipe Wrench, both Sledgehammers, Saw Blade Launcher (97 to 121), Nail Gun (11 to 13).
 4. Railroad material: +1 Perception with all six pieces on.
 5. Dense, Optimized Bracers, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.
