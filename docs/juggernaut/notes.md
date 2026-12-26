@@ -8,7 +8,7 @@ Phase: Concept. Started 2026-12-25. Flat-colour mockups only: no game model, rec
 
 It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and neck bar set aside when Bulwark was made. That section keeps them for the Nuka-World sentry, which is paused; if both suits are ever made, they need to look different.
 
-## The look so far: mockup C8 (C7 plus new arms and back vents)
+## The look so far: mockup C9 (C8 with Liberty Prime's hatch as the ram plate)
 
 Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the part's box.
 
@@ -22,7 +22,7 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 | Shoulder launchers | pre-war tank `setdressing/tank/tank.nif`: three racks, their brackets and the blast shield | scale 0.24, three across each shoulder, facing forward, shield behind, tilted 26 degrees with the T-51 shoulder, at X 25, Y -7 |
 | Upper arms | parts 1 and 3 of `armleftsentryarmor.nif` / `armrightsentryarmor.nif`: they lock into one dome | scale 1.15, (27, -8, 111) each side |
 | Right forearm | Bulwark's cuff (parts 2, 4, 5), and three of the tank's side pods as bolt-on reactive plates | cuff: Bulwark's fit, width 1.1 (Bulwark is 0.9); pods: scale 0.19, side by side along the outside |
-| Left forearm (ram plate) | the bot's back leg saddle, and the tank's blast shield thickened into a slab | saddle: scale 0.62, closed side out, lobes toward the hand; slab: along the outside, about 31 long and 24 across |
+| Left forearm (ram plate) | the bot's back leg saddle, and Liberty Prime's hatch with bolts round the rim and dish | saddle: scale 0.62, closed side out, lobes toward the hand; hatch: along the outside, hinges at the elbow, dish out (`ramp=2`) |
 | Back vents | the two ribbed drums from the bot's upper back (loose parts 4 and 5, by size, of `torsosentrybot.nif`) | scale 0.74, (16.5, -28, 106) each side, between the launchers and the fuel drums; for the overheat steam |
 | Lower legs, front | Bulwark's `sentryleftlegarmor.nif` / `sentryrightlegarmor.nif` | Bulwark's fit, scale 1.08, 2 further out, inside flattened at 0.8 from the centre line |
 | Calves | `sentryrearlegarmor.nif`, the bot's back leg: a saddle with a lobe down each side | scale 0.66, (16.5, -17, 43), inside flattened the same way |
@@ -75,15 +75,15 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
 4. Does the overheat steam sit right on power armor? Its attach points are the bot's; the power armor skeleton may name or place them differently. If not, a copy with our own points.
 5. Does Reactive Plates work from an arm? Dense already switched on from Berserker's left leg (played, `../handoff-log.md`); the blast damage was not measured.
 
-## Arm look: built into C8 (2026-12-25)
+## Arm look: built into C8, ram plate changed in C9 (2026-12-25)
 
 Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on reactive plates on the right.
 
 - Not a round buckler (Bulwark has the manhole cover) and not the wasteland leg plates (Berserker's forearms).
 - Tried: the blast shield as it comes (a thin sheet that floated off the arm), and curved the other way (the saddle broke through it).
-- **Ram plate dressing: three tried, the owner has not picked (2026-12-25).** The owner wants bolts and rivets all over it. `ramp=` in the render command:
+- **Ram plate dressing: three tried, the hatch chosen (2026-12-25; the owner left the pick to the assistant).** The owner wants bolts and rivets all over it. `ramp=` in the render command:
   - `1` bolted frame: the C8 slab with a rim, X ribs, hex bolts and a centre boss. Reads best from a distance, but reaches about 7 units further out than the others.
-  - `2` Liberty Prime's hatch (`actors/libertyprime/hatch/libertyprimehatch01.nif`): thick rim, hinges at the elbow, ringed dish, bolts round the rim. Sits closest to the arm. Recommended (assistant). Its round dish is a little like Bulwark's manhole cover.
+  - `2` Liberty Prime's hatch (`actors/libertyprime/hatch/libertyprimehatch01.nif`): thick rim, hinges at the elbow, ringed dish, bolts round the rim. Sits closest to the arm. **Chosen.** Its round dish is a little like Bulwark's manhole cover; if that bothers, swap the dish for the X ribs of `1`.
   - `3` Brotherhood barricade plate (`architecture/airport/barricade/bosbarricadeplatebend02.nif`): a full grid of rivets. The most rivets, but smaller and tilted off the arm.
   - Rejected: the Yangtze submarine hatch (round, too like Bulwark's).
 - Check: hand and elbow clearance; the belly already cuts the arms at rest; whether the ram plate blocks the first-person view.
@@ -96,11 +96,12 @@ Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on 
 - **Shoulder launchers:** may hit the cowl when the arms go up.
 - **Ankles:** the shared power armor frame stands out past the leg shell. The mockup tucks the T-51 shin in and swells the shell's lower front over the frame; the real model needs a clean version.
 - **Belly texture:** its flattened sides may stretch or bunch.
-- **Not done:** the lamp, first-person arms, paint. Idea (assistant): army green with a white star or number on the belly.
+- **Not done:** the lamp, first-person arms.
+- **Paint: on hold.** The owner is not sold on green.
 - **Frame:** the T-51 already carries Cherry Bomb, Sapper and Pharos.
 
 ## Files
 
 - Scripts: `models/juggernaut_scratch/`. They run from `work/juggernaut/` (copy them there) and need the tank model and the two ram plate models above extracted to `work/juggernaut/src/` with baunpack.
-- Render C8: `python3 -I full.py jugg_C8 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28`. Add `ramp=1`, `2` or `3` for a dressed ram plate, and `armview=3` for the left arm alone. C7 is the same without `arms`, `vent` and what follows.
-- Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C8`, `ram_1` to `ram_3` for the arm alone, `jugg_C9_frame` and `jugg_C9_hatch` for the whole suit; `src_*` are the source parts alone).
+- Render C9: `python3 -I full.py jugg_C9 ramp=2 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28`. `ramp=1` or `3` gives the other two ram plates, and `armview=3` for the left arm alone. C8 is the same without `ramp`; C7 is also without `arms`, `vent` and what follows.
+- Pictures, on the Deck only: `work/renders/juggernaut/` (`jugg_A` to `jugg_C8`, `ram_1` to `ram_3` for the arm alone, `jugg_C9` for the whole suit, `jugg_C9_frame` with the bolted frame; `src_*` are the source parts alone).
