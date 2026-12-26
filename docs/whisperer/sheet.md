@@ -14,6 +14,10 @@
 
 **Numbers:** Lining C. Shadowed and Muffled 5 a piece.
 
+**Material:** Nightfall (ours): AP comes back faster at night, on each piece.
+
+Why: Photovoltaic with the clock flipped, the opposite of Pharos (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: a copy of `EnchPA_PhotovotaicCoating` `0x0007C712` with its hours turned round: 18:00 to 6:00 instead of 6:00 to 18:00. Not built.
+
 No tether: every piece works without the Dark Whisperer torso.
 
 ## Details
@@ -26,7 +30,9 @@ No tether: every piece works without the Dark Whisperer torso.
 - **Recipes** did not change.
 
 ## Gaps
-The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
+The layout is **built 2026-12-24 and read back from the plugin.** What is left is the material and proof in game.
+
+1. The material: build it, and close the paint slot.
 
 ## Play checklist
 - [ ] A block sends the pulse with only the torso on; a second block within 30 seconds does not
@@ -38,6 +44,7 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 - [ ] Pulse and roar both work after a save, quitting the game and a relaunch
 - [ ] The arms do nothing but stealth
 - [ ] Recipes craft; leg frame rate; text reads well
+- [ ] The material works: AP comes back faster at night, on each piece
 - [ ] "Done means" list in the production spec
 
 ## Open, none urgent

@@ -14,6 +14,10 @@
 
 **Numbers:** Lining D, +60 DR / +60 ER a piece.
 
+**Material:** Hot Rod Shark: +1 Agility, needs all six pieces on.
+
+Why: a predator's paint (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Material_HotRod01` `0x001B39AF`. Not built.
+
 No tether: every piece works without the Pouncer torso.
 
 ## Details
@@ -31,6 +35,7 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 1. ~~Does the jump bonus work in power armor at all?~~ **Yes, played 2026-12-24.** The stat was not reported.
 2. ~~The sputter: is the jump seen, and do the flames light?~~ **Yes, both, played 2026-12-24.**
 3. Turn the sputter's test message off for the release build (`TestMessages`).
+4. The material: build it, and close the paint slot.
 
 ## Play checklist
 - [x] A jump is clearly higher (2026-12-24)
@@ -41,7 +46,8 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 - [ ] A landing beside settlers does not turn them hostile
 - [ ] Punches bleed with the helmet on and not without; a gun or blade does not
 - [ ] Detect Life, the jetpack and Kinetic Dynamo are gone
-- [ ] A vanilla paint does not change the look
+- [ ] The workbench offers nothing to swap, paint included
+- [ ] The material works: +1 Agility, needs all six pieces on
 - [ ] "Done means" list in the production spec
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).

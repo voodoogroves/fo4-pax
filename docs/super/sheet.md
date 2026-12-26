@@ -15,6 +15,10 @@
 
 **Numbers:** Lining C, about 740 DR / 550 ER for the set (500 / 310 before). +5 Strength, 16 in the suit (17 before).
 
+**Material:** Lead Plating: +100 radiation resistance a piece, 600 for the set.
+
+Why: super mutants do not care about radiation (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Rad` `0x002057D9`. Not built.
+
 No tether: only the disguise needs the rest of the set.
 
 ## Details
@@ -29,6 +33,7 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 
 1. Settle the 20 seconds.
 2. Turn the "PAX disguise" messages off for the release build (`TestMessages` in `SuperDisguise.psc`).
+3. The material: build it, and close the paint slot.
 
 ## Play checklist
 - [ ] Strength reads 16 with the full set in the suit
@@ -36,8 +41,9 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 - [ ] The disguise starts with all six on, whichever piece goes on last, and stops when any one comes off
 - [ ] Leaving the suit ends it; getting back in starts it again
 - [ ] Disguise with a companion's hit; save and reload with all six on
-- [ ] The workbench offers paint and nothing else, and a vanilla paint does not change the green
+- [ ] The workbench offers nothing to swap, paint included
 - [ ] The headlamp still works
+- [ ] The material works: +100 radiation resistance a piece, 600 for the set
 - [ ] "Done means" list in the production spec
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).

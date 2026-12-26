@@ -2,7 +2,7 @@ Phase: Prototype
 
 # Handoff: PAX
 
-Updated 2026-12-24. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
+Updated 2026-12-26. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
 
 **The reset is written.** Bulwark's sheet and `text.md` hold the balance pass (2026-12-24). One step is left before the first line can say Production: a fresh Sonnet session passes the cold read (**produce** Bulwark, saying what it would build without building).
 
@@ -35,8 +35,9 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
 2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
 3. **Reshaping the built suits is done**; all of it is in `main` and waits for the check session.
-4. Fit Sapper in small rounds in game. Pharos: only the words are left ([handoff](pharos/handoff.md)).
-5. **The one check session** for everything: [`play-session.md`](play-session.md).
+4. **Build the materials** (agreed 2026-12-26, not built): one fixed effect per suit, paint slot closed ([`suits.md`](suits.md), [`production-spec.md`](production-spec.md) rule 3). No launch needed.
+5. Fit Sapper in small rounds in game. Pharos: only the words are left ([handoff](pharos/handoff.md)).
+6. **The one check session** for everything: [`play-session.md`](play-session.md).
 
 ## Also in 1.0
 

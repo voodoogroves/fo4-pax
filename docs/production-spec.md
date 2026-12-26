@@ -22,7 +22,8 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 1. **Six pieces**, each a copy of the vanilla frame's piece with our own model. The recipe uses up the vanilla piece. *Proven.*
 2. **One clear job**, said in one line at the top of its sheet. If two suits have the same line, one of them changes.
-3. **Every suit is locked.** Its mods and lining are fixed, and the workbench offers nothing to swap but paint. Every `ma_` keyword is stripped except the frame's and Material. *Proven on Cherry Bomb and others. Super T-45 is locked but not played. Scrappy also gives up paint.*
+3. **Every suit is locked.** Its mods, lining and material are fixed, and the workbench offers nothing to swap, paint included (owner, 2026-12-26). Every `ma_` keyword is stripped, Material too. *Mods and lining proven on Cherry Bomb and others. The paint slot is closed on Scrappy only; the rest still offer paint until their material is built.*
+   - **The material is an effect, not a look:** our own copy of a vanilla paint's effect, with no material swap and no name word, in place of `PA_Material_Null`. Each suit has its own; which one is in its sheet. Six-piece paints need the full set, as in vanilla.
 4. **Each suit chooses whether its look is fixed**, and its sheet says so. To fix it, the model names our own materials, so a vanilla paint finds nothing to change. *Proven on Cherry Bomb.*
 5. **An effect sits on the piece where it makes sense** (a block effect on the blocking arm, a kill effect on the helmet). What makes a suit special goes on its torso and helmet; limbs hold ordinary mods. One thing per piece, and a thing can be several tools that serve one idea ([`balance-pass.md`](balance-pass.md)).
 
@@ -70,7 +71,7 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 - [ ] Played on a clean save with newly crafted pieces, in the one check session ([`play-session.md`](play-session.md))
 - [ ] Every recipe crafted once in game, in that same session
 - [ ] The old torso tether is gone: every effect works without the set's torso (except Super T-45's disguise)
-- [ ] If the look is fixed, a vanilla paint does not change it
+- [ ] The material's effect works, and the workbench offers no paint
 - [ ] First-person arms looked at
 - [ ] Frame rate acceptable on the Deck
 - [ ] On-screen test messages off

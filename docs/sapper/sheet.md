@@ -17,9 +17,14 @@ Only the torso's row is built. The rest is the owner's 2026-12-13 brainstorm, no
 
 **Numbers:** Lining C on the torso. Nothing else is set.
 
+**Material:** Railroad: +1 Perception, needs all six pieces on.
+
+Why: the T-51 was picked because only it has this paint. Explosive Shielding was the other choice; the planned Dense arm already covers blasts (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_Railroad` `0x0023AB91`. Not built.
+
 ## Gaps
 1. Five pieces to design and build: arms, legs, helmet (and the neck guard).
 2. The torso's recipe item is a placeholder (3 connecting rods).
+3. The material: build it, and close the paint slot.
 
 ## Open
 - The effects, before any are built.

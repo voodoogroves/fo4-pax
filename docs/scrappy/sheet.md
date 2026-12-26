@@ -13,6 +13,10 @@
 
 **Numbers:** welded plate lining. Full set about 1,750 health, 620 DR, 250 ER. The lowest protection of any set, on purpose.
 
+**Material:** Titanium Plating: +10% armor health a piece.
+
+Why: weak protection and a lot of health is already its job (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Raider_Material_Titanium` `0x001E2154`. Not built.
+
 No tether: every piece works without the Scrappy torso.
 
 ## Details
@@ -24,7 +28,9 @@ No tether: every piece works without the Scrappy torso.
 - **Recipes** follow the mods: the helmet now pays for Rusty Knuckles, the torso for Optimized Bracers, the right arm for one mod instead of two.
 
 ## Gaps
-The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
+The layout is **built 2026-12-24 and read back from the plugin.** What is left is the material and proof in game.
+
+1. The material: build it, and close the paint slot.
 
 ## Play checklist
 - [ ] No mod slots on any piece, paint included
@@ -36,6 +42,7 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 - [ ] One shell each time
 - [ ] The headlamp works
 - [ ] Recipes craft; names and text read well
+- [ ] The material works: +10% armor health a piece
 - [ ] "Done means" list in the production spec
 
 ## Open

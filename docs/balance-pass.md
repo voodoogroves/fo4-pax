@@ -62,7 +62,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons, longer throws | Dense | Plain, open | Kinetic Dynamo | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block or gun bash fires two flashbangs that stagger enemies, Medic Pump | Recon Sensors | Sensor Array (Perception) | Calibrated Shocks | Calibrated Shocks |
 
-Linings and looks are not changed by this pass.
+Linings and looks are not changed by this pass. Each suit also has a fixed material (owner, 2026-12-26): see the Material column in [`suits.md`](suits.md).
 
 ### Sapper
 
