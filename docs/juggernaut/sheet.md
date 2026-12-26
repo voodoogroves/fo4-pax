@@ -10,7 +10,7 @@
 |---|---|---|
 | Torso | **Countermeasures:** under 35% health a ring of smoke, a push back, 60% less damage for 10 s, a Stimpak; every 60 s | No |
 | Helmet | **Return fire:** four stagger missiles from the shoulder launchers at the farthest shooter | No |
-| Left arm | **Ram plate:** every block lets off a sonic burst: a big stagger for every enemy within 3 m in front (60 degrees to each side), no damage, no cooldown. Not a throw: getting up again took so long it locked two super mutants down (owner, 2026-12-26). Not on a gun bash: too strong, and it makes the suit offensive (owner, 2026-12-26) | Yes; the throw worked, the sonic version not played |
+| Left arm | **Ram plate:** every block lets off a sonic burst: a big stagger for every enemy within 3 m in front (60 degrees to each side), no damage, no cooldown. Not a throw: getting up again took so long it locked two super mutants down (owner, 2026-12-26). Not on a gun bash: too strong, and it makes the suit offensive (owner, 2026-12-26) | Yes; sound liked, the smaller burst not played |
 | Right arm | Reactive Plates: half of melee damage goes back | Yes, works |
 | Left leg | Dense: explosions do half damage | Yes, works |
 | Right leg | Stagger reduction (Berserker's, which adds to the training's) | Yes, works |

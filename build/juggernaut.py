@@ -68,10 +68,14 @@ def ram():
     words = {"EDID": b"PAXJuggernautRamStagger\0", "FULL": b"Ram Plate\0", "DESC": b"\0", "EFIT": struct.pack("<fII", STAGGER_POWER, 0, 0)}
     burst = []
     for tag, data in vanilla("EXPL", SONIC):
+        if tag == "MODT":                                  # lists the old model's textures
+            continue
         if tag == "MNAM":                                  # its screen effect: on every block it would be too much
             continue
         if tag == "EDID":
             data = b"PAXJuggernautRamBurst\0"
+        elif tag == "MODL":
+            data = b"PAX\\Effects\\JuggernautRam.nif\0"      # models/writeburst.py: smaller
         elif tag == "DATA":                                # sound 4 (the script plays one), force 24, damage 28
             if struct.unpack_from("<6I", data) != (0, SONIC_SOUND, 0, 0, 0, 0) or struct.unpack_from("<5f", data, 24) != (8.0, 0.0, 0.0, 64.0, 1024.0):
                 raise SystemExit("FAIL: the sonic blast is not laid out as expected")
