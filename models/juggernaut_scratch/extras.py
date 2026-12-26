@@ -214,5 +214,11 @@ if o["low"]:                                            # what fills the drums' 
             sh=next(v for n,v in bot.items() if n.startswith("TorsoSentryBot")); P=sorted(L["loose_parts"](sh),key=len,reverse=True)[4:6]
             q=next(q for q in P if s*sum(L["bounds"]([(1,(sh,q))])[0])>0); bitat(sh,q,at,.42*k)
         elif o["low"]==2:
-            core=next(v for n,v in bot.items() if n.startswith("FusionCore01")); bitat(tank_,TP[50],at,.58*k); bitat(core,core["tris"],(at[0],at[1]-4*k,at[2]),.95*k)
+            # each port and its core turn as one: the outer end up by lup degrees, then in toward the spine by lin (owner, 2026-12-26)
+            import math
+            u,w=math.radians(o["lup"]),math.radians(o["lin"])
+            def aim(d,s=s):
+                x,y,z=d[0],d[1]*math.cos(u)+d[2]*math.sin(u),d[2]*math.cos(u)-d[1]*math.sin(u)
+                return (x*math.cos(w)+s*y*math.sin(w),y*math.cos(w)-s*x*math.sin(w),z)
+            core=next(v for n,v in bot.items() if n.startswith("FusionCore01")); bitat(tank_,TP[50],at,.58*k,aim); bitat(core,core["tris"],at,.95*k,lambda d:aim((d[0],d[1]-4*k,d[2])))
         else: bitat(tank_,TP[18],at,.25*k,lambda d,s=s:(s*d[2],-d[1],d[0]))
