@@ -11,7 +11,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Set | Built? | In 1.0 |
 |---|---|---|
 | Scrappy Raider, Super T-45, Cherry Bomb, Pack Pouncer, Dark Whisperer, Bulwark, Berserker | Yes | Yes |
-| Sapper | Torso only | Yes |
+| Sapper | Six pieces built, not played | Yes |
 | Pharos | Beacon test only | Yes |
 | Nuka-World sentry | Paused | No |
 

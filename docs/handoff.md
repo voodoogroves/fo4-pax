@@ -21,7 +21,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | New layout built, leap and sputter played | Rest of the play checklist, words | [sheet](bearowl/sheet.md) |
 | 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | New layout built, not played | Play checklist, words | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | New layout built, shotguns played | Play checklist, words | [sheet](scrappy/sheet.md) |
-| 8 | [Sapper](sapper/handoff.md) | T-51 | Torso only | Five pieces, effects | [sheet](sapper/sheet.md) |
+| 8 | [Sapper](sapper/handoff.md) | T-51 | All six pieces built, not played | Fit rounds, the sight's look, words, right arm | [sheet](sapper/sheet.md) |
 | 9 | [Pharos](pharos/handoff.md) | T-51 | Prototype, done enough (owner): look and effects played and working | Words, `Testing` off | [sheet](pharos/sheet.md) |
 
 [Aegis](juggernaut/handoff.md) (T-51, was Juggernaut) is a prototype and not in 1.0: six pieces and three effects built, played and working ([sheet](juggernaut/sheet.md)).
