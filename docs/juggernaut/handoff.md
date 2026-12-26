@@ -18,6 +18,7 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 1. Not sure yet: a settler right beside the enemies when the ram plate goes off (settlers nearby were fine). The racks beside the neck look good (owner, 2026-12-26).
 2. Countermeasures are done but for the 20 second cooldown, not played. Then return fire ([`notes.md`](notes.md), "Test first").
 3. Paint: judge the trim in game, by day and indoors. `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
+4. **Design in progress, no build until the owner says so:** the seven-point unlock system ([`notes.md`](notes.md), "The system") and the mod list the owner edits ([`mods.md`](mods.md)).
 
 **Test commands given to the owner:** melee raider `player.placeatme 19562 1`, grenades `player.additem eebed 10`, melee super mutant `player.placeatme edcd6 1`; compare with the leg on and off; pieces may need crafting again.
 
