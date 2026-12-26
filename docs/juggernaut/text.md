@@ -18,7 +18,7 @@ abilities: Countermeasures (not built): under 35% health, a ring of smoke pushes
 
 ## left arm
 name: Juggernaut left arm
-description: Liberty Prime's hatch, bolted to your forearm.
+description: Tank plates bolted over sentry bot armor. Made to put between you and them.
 abilities: Ram plate (not built): a block or a gun bash shoves back everyone in front of you. Double armor health.
 
 ## right arm

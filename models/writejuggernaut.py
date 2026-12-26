@@ -7,7 +7,8 @@ MODS holds the vanilla pa_t51_*.nif. The mockup runs once, without drawing, and 
 there changes the real suit. Each part keeps its own shader and textures (no paint yet: on hold). A part placed in one straight move carries its normals along;
 a part that was bent (the belly's sides, the leg shells' flat insides, the notched neck bar) gets new ones from its own faces, smooth where the game's were.
 Parts the mockup made up (bolts, the neck bar's end discs) wear the texture of the part they sit on ("like"). The T-51's shin is tucked in behind the leg shell.
-The vanilla blocks stay byte for byte, except the helmet's triangles (all out) and the tucked shin points.
+The headlamp: the T-51's red one, moved from the crown (buried under the cowl) to the forehead, with our own light node (JuggernautLamp.nif).
+The vanilla blocks stay byte for byte, except the helmet's triangles (all out), its lamp point and the tucked shin points.
 The output is derived from game files: keep it out of every repo.
 """
 import argparse
@@ -18,13 +19,15 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-C9 = ("ramp=2 fix=1 leg=1.08 rear=.66 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28").split()      # docs/juggernaut/notes.md, "Files"
+C9 = ("twin=1 inner=4.5 helm=1.12 ramp=2 fix=1 leg=1.0 rear=.62 rz=43 arm=1.1 drum=1 rack=2 rk=.24 arms=1 vent=1 flip=1 psink=1 sh=.31 shw=.82 vk=.74 vx=16.5 vy=-28").split()      # docs/juggernaut/notes.md, "Files"
 ws = runpy.run_path(os.path.join(HERE, "writesentry.py"))
-save = runpy.run_path(os.path.join(HERE, "writebowl.py"))["save"]
+bowl = runpy.run_path(os.path.join(HERE, "writebowl.py"))
+save = bowl["save"]
 Nif, block_of, shape_data, shape_block, sphere, ints, unit, cross, chop, place = (ws[k] for k in (
     "Nif", "block_of", "shape_data", "shape_block", "sphere", "ints", "unit", "cross", "chop", "place"))
 NODES, NODE_HEAD, SKINNED_FLAG, ROOT_MATERIAL = (ws[k] for k in ("NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL"))
 VERTEX_COLOURS = 0x20                                      # shader flags 2
+LAMP, LAMP_INDEX = (0.0, 9.6, 147.6), 3521                # the middle of the headlamp: on the sentry helmet's forehead, under the cowl's brow; the light node's number (build/juggernaut.py)
 PIECES = {"body": "Torso", "larm": "LeftArm", "rarm": "RightArm", "lleg": "LeftLeg", "rleg": "RightLeg", "helmet": "Helmet"}
 dot = lambda a, b: sum(x * y for x, y in zip(a, b))
 take = lambda a, b: tuple(x - y for x, y in zip(a, b))
@@ -223,6 +226,10 @@ def write(piece, model, out, parts, shins, bones):
     changed = set()
     if piece == "helmet":
         changed = {chop(blocks, names, s, range(len(s["tris"])), which=n) for n, s in enumerate(vanilla)}
+        point = next(i for i, b in enumerate(blocks) if b"p-Headlamp" in b)
+        bowl["move_lamp"].__globals__["BONE"] = "HEAD"
+        blocks[point] = bowl["move_lamp"](blocks[point], place["to_bone"](bones["HEAD"], LAMP))
+        changed.add(point)
     if piece in ("lleg", "rleg"):
         changed, count = tuck(blocks, names, vanilla, shins)
         print("   %d shin points tucked in" % count)
@@ -286,6 +293,25 @@ def write(piece, model, out, parts, shins, bones):
     print("%s: wrote %s, %d bytes; reads back" % (piece, out, os.path.getsize(out)))
 
 
+def lamp(model, out):
+    """The T-51's red headlamp with its light node renumbered, so that our own light and no vanilla one hangs on it."""
+    nif = Nif(model)
+    blocks, names, strings = [bytes(block_of(nif, i)) for i in range(len(nif.blocks))], [b[0] for b in nif.blocks], list(nif.strings)
+    node, = [i for i, n in enumerate(names) if n == "BSValueNode"]
+    b = bytearray(blocks[node])
+    old = strings[struct.unpack_from("<i", b)[0]]
+    if old != "AddOnNode%d" % struct.unpack_from("<I", b, len(b) - 5)[0]:
+        raise SystemExit("FAIL: the lamp's light node is not laid out as expected")
+    strings[strings.index(old)] = "AddOnNode%d" % LAMP_INDEX
+    struct.pack_into("<I", b, len(b) - 5, LAMP_INDEX)
+    blocks[node] = bytes(b)
+    save(nif, blocks, names, strings, out)
+    check = Nif(out)
+    if check.string(struct.unpack_from("<i", block_of(check, node))[0]) != "AddOnNode%d" % LAMP_INDEX:
+        raise SystemExit("FAIL: the lamp does not read back")
+    print("lamp: wrote %s; %s is now number %d" % (out, old, LAMP_INDEX))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mods")
@@ -300,6 +326,8 @@ def main():
     for part in m["kit"]:
         piece, bone = home(part, m)
         parts[piece].append((part, bone))
+    if "helmet" in args.only.split(","):
+        lamp(os.path.join(args.mods, "pa_t51_helmetlampred.nif"), os.path.join(args.outdir, "JuggernautLamp.nif"))
     for piece in args.only.split(","):
         shins = [p[1][0] for p in m["suit"] if p[0] == m["SUIT"] and {"lleg": "LLeg", "rleg": "RLeg"}.get(piece, "-") in p[1][0]["name"]]
         write(piece, os.path.join(args.mods, "pa_t51_%s.nif" % piece), os.path.join(args.outdir, "Juggernaut%s.nif" % PIECES[piece]), parts[piece], shins, bones)

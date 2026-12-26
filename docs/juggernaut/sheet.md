@@ -1,8 +1,8 @@
 # Juggernaut: build sheet
 
 **Job:** the most armored suit: it only hurts what comes at it or shoots at it.
-**Frame:** T-51. **State:** prototype; six pieces built with ordinary mods only, nothing played. The name is a working title.
-**Look:** T-51 in sentry bot armor and pre-war tank parts, unpainted for now. Placements: [`notes.md`](notes.md), mockup C9.
+**Frame:** T-51. **State:** prototype; six pieces built with ordinary mods only; the first look played, no effect played yet. The name is a working title.
+**Look:** T-51 in sentry bot armor and pre-war tank parts, unpainted for now, both arms alike, a red lamp on the helmet's forehead. Placements: [`notes.md`](notes.md), mockup C9.
 
 **Numbers:** Lining F (100 DR / 100 ER a piece) and twice the armor health of a T-51F piece (torso 1240, others 310). The rest are starting guesses.
 
@@ -30,4 +30,5 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 - [ ] Does the helmet turn freely inside the cowl?
 - [ ] Health in the Pip-Boy: torso 1240, others 310
 - [ ] Reactive Plates, Dense and the stagger reduction work
+- [ ] The red lamp: seen on the forehead, bright enough, follows the look
 - [ ] Frame rate

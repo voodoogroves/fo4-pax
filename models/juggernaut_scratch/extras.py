@@ -2,7 +2,13 @@
 REAR,UPPER,TANK=10,11,12
 def side(p): return -1 if sum(L["bounds"]([p])[0])<0 else 1
 def clampin(p,lim=.8):
-    s=side(p); c,(sh,tr)=p; return (c,(dict(sh,verts=[(s*max(lim,s*v[0]),v[1],v[2]) for v in sh["verts"]]),tr))
+    s=side(p); c,(sh,tr)=p
+    if not o["inner"]: return (c,(dict(sh,verts=[(s*max(lim,s*v[0]),v[1],v[2]) for v in sh["verts"]]),tr))
+    # squeezed, not cut flat: the inner half is eased toward the leg's middle so the calf keeps `inner` from the centre line; at the knee the T-51 is closer in itself
+    mid=10.0; lo=min(s*sh["verts"][i][0] for t in tr for i in t); keep=lambda z: o["inner"]+(0.8-o["inner"])*min(1,max(0,(z-38)/14))
+    if lo>=o["inner"]: return p
+    fix=lambda x,z: x if x>=mid else max(keep(z),mid-(mid-x)*(mid-keep(z))/(mid-lo))
+    return (c,(dict(sh,verts=[(s*fix(s*v[0],v[2]),v[1],v[2]) for v in sh["verts"]]),tr))
 def sub(sh,tr):
     V=list(sh["verts"]); out=[]; mids=list(sh.get("mids",()))          # mids: the two points each new one lies between
     for a,b,c in tr:
@@ -163,6 +169,10 @@ if o["arms"]:
         kit.append(put(ts,tp[4],TANK,mid(ts,tp[4]),at,u,oo,ww,(k*.85,k,k*.72)))
     arm=lambda s:[p for p in kit if p[0] in (LIMB,TANK) and s*sum(L["bounds"]([p])[0])>40 and L["bounds"]([p])[2][0]>60 and L["bounds"]([p])[2][1]<115]
     for s,n in ((-1,"left"),(1,"right")): print("arm",n,"  ".join("%s %.1f..%.1f"%("XYZ"[a],*L["bounds"](arm(s))[a]) for a in range(3)))
+if o["twin"]:                                           # the left arm is the right one mirrored (owner, 2026-12-25)
+    onarm=lambda p,s: p[0] in (LIMB,TANK,14) and s*sum(L["bounds"]([p])[0])>30 and 140<sum(L["bounds"]([p])[2])<230
+    kit[:]=[p for p in kit if not onarm(p,-1)]
+    kit+=[(c,(dict(sh,verts=[(-v[0],v[1],v[2]) for v in sh["verts"]]),[(t[0],t[2],t[1]) for t in tr])) for c,(sh,tr) in [p for p in kit if onarm(p,1)]]
 if o["vent"]:
     for sh in L["Nif"](L["S"]+"torsosentrybot.nif").shapes():
         if not sh["name"].startswith("TorsoSentryBot"): continue

@@ -23,6 +23,10 @@ REACTIVE, ARM_LIKE = 0x1D031E, 0x17A5A6                    # PA_T51_Torso_Misc_R
 DENSE, DENSE_COST = 0x245B14, 0x245B10                     # the regular armor mod for a torso; its light metal version, the one with a recipe
 STAGGER_COST = 0x245AE7                                    # the same for Pneumatic
 LEG_LINING = 0x17D6FB
+# The headlamp: the T-51's red tactical lamp with our own light, light node (ADDN) and model, as Pharos's beacon, so no vanilla record changes
+LAMP_LIGHT, LAMP_NODE, LAMP_MOD, LAMP_INDEX = 0x02000B15, 0x02000B16, 0x02000B17, 3521      # the index is the one in JuggernautLamp.nif; Pharos has 3520
+RED_LIGHT, RED_NODE, RED_LAMP = 0x19CC42, 0x1A30A4, 0x19DB68
+LAMP_POWER, LAMP_REACH = 5.0, 1536                         # vanilla's red has 2 and 1024, its bright white one 4 and 1024
 STEEL = sentry.STEEL
 EXTRAS = {part: ((STEEL, 20 if part == "torso" else 10),) for part in settext.PARTS}      # the plating (proposed)
 
@@ -59,7 +63,7 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
     words = TEXT[part]
     mod = record("OMOD", model_mod, b"".join([text("EDID", edid + "Model"), text("FULL", words["name"]), text("DESC", ""),
                                               text("MODL", "PAX\\Armor\\%s.nif" % model), sub("DATA", dict(vanilla("OMOD", vanilla_model))["DATA"])]))
-    included = [model_mod, worn_lining or lining, misc or sentry.MISC_NULL, sentry.MATERIAL_NULL]
+    included = [model_mod, worn_lining or lining, misc or sentry.MISC_NULL, sentry.MATERIAL_NULL] + ([LAMP_MOD] if part == "helmet" else [])
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
     body, named = [], False
@@ -100,6 +104,22 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
     return mod, record("ARMO", armor, b"".join(body)), cobj
 
 
+def lamp():
+    """The headlamp's light, light node and mod, as (tag, [records]) groups."""
+    light = []
+    for tag, data in vanilla("LIGH", RED_LIGHT):
+        if tag == "DATA":                                  # radius at 4, color at 8
+            if struct.unpack_from("<I", data, 4)[0] != 1024 or tuple(data[8:11]) != (239, 104, 65):
+                raise SystemExit("FAIL: the red headlamp's light is not laid out as expected")
+            data = data[:4] + struct.pack("<I", LAMP_REACH) + data[8:]
+        light.append(sub(tag, {"EDID": b"PAXJuggernautLampLight\0", "FNAM": struct.pack("<f", LAMP_POWER)}.get(tag, data)))
+    node = {"EDID": b"PAXJuggernautLampNode\0", "DATA": struct.pack("<I", LAMP_INDEX), "LNAM": struct.pack("<I", LAMP_LIGHT)}
+    words = {"EDID": b"PAXJuggernautLamp\0", "MODL": b"PAX\\Armor\\JuggernautLamp.nif\0"}
+    return [("LIGH", [record("LIGH", LAMP_LIGHT, b"".join(light))]),
+            ("ADDN", [record("ADDN", LAMP_NODE, b"".join(sub(t, node.get(t, d)) for t, d in vanilla("ADDN", RED_NODE)))]),
+            ("OMOD", [record("OMOD", LAMP_MOD, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", RED_LAMP) if t not in ("MODT", "LNAM")))])]      # LNAM: the vanilla mod's loose item
+
+
 def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     made = [piece(*p) for p in PIECES]
@@ -107,5 +127,5 @@ def groups():
         text("EDID", "PAXJuggernautArmReactive"), text("FULL", "Reactive Plates"), text("DESC", "Reflects 50% of melee damage back on attacker."),
         sub("DATA", dict(vanilla("OMOD", REACTIVE))["DATA"]), sub("MNAM", dict(vanilla("OMOD", ARM_LIKE))["MNAM"])]))
     word = TEXT["general"]["word"]
-    return [("OMOD", [m[0] for m in made] + [reactive, dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+    return lamp() + [("OMOD", [m[0] for m in made] + [reactive, dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("INNR", [naming(NAMING, "PAXJuggernautNaming", {"T-51": word, "T-51f": word}, mod_words=False)])]      # Lining F reads "T-51f"

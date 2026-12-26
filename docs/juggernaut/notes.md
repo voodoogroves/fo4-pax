@@ -10,6 +10,8 @@ It started from "combo A" (`../sentry/notes.md`), the sentry helmet, hood and ne
 
 - **Name: open.** Juggernaut is the working title. Set aside for now (owner, 2026-12-25). Considered: Dreadnought ("just not hitting quite yet"), Ironclad ("the iron part is losing me"; it feels weaker beside Bulwark and Berserker), Testudo, Cataphract, Bastion, Barbican, Redoubt. Once it is picked, change `word` and the names in `text.md`; folders and ids can keep the old name, as other sets do.
 
+**Changed since C9 (round 1, 2026-12-25, after the first play):** left arm mirrored from the right (`twin=1`; the hatch ram plate stays in the scripts), legs 1.0 and calves 0.62 with the inside squeezed (`inner=4.5`), helmet 1.12 (`helm`), headlamp on the forehead. The table below is C9 itself; the settings in use are `C9` in `models/writejuggernaut.py`.
+
 ## The look so far: mockup C9 (C8 with Liberty Prime's hatch as the ram plate)
 
 Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the part's box.
