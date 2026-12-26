@@ -59,7 +59,7 @@ def put(part, colour, bx, by, bz, scale, at, anchor=None):
     for v in shape["verts"]:
         d = [(v[k] - o[k]) * scale[k] for k in range(3)]
         out.append(tuple(at[a] + d[0] * bx[a] + d[1] * by[a] + d[2] * bz[a] for a in range(3)))
-    return (colour, ({"verts": out, "tris": tris, "weights": [], "bones": []}, tris))
+    return (colour, ({"verts": out, "tris": tris, "weights": [], "bones": [], "of": shape.get("of")}, tris))      # of: the game shape, for a writer
 
 
 def frame_back(tilt):

@@ -14,7 +14,7 @@ How any PAX suit is built. What is special about one suit is in its sheet (`docs
 | Bulwark | T-60 | `sentry` | `PAXSentry*` |
 | Berserker | T-60 | `berserker` | `PAXBerserker*` |
 | Sapper | T-51 | `sapper` | `PAXSapper*` |
-| Pharos | T-51 | `pharos`, no script yet | none yet |
+| Pharos | T-51 | `pharos` | `PAXPharos*` |
 
 Folders and ids keep their old names on purpose. Several sets may share a frame.
 

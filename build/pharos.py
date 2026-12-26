@@ -1,29 +1,56 @@
-"""Pharos's records (docs/pharos/sheet.md). Prototype: only the flash, the sensors and the beacon's light, put into PAX by build/test/flash.sh; a normal build does not load this. Standard library.
+"""The Pharos T-51 set's records, for build_plugin.py: six craftable pieces, their locked mods, effects and recipes (docs/pharos/sheet.md). Standard library.
 
-The flash: a block or a gun bash (papyrus/PAX/PharosFlash.psc, on Defend) sends a shell from each launcher tube. Each bursts about 5 m ahead, 30 degrees to its own
+Each piece is a copy of a vanilla T-51 piece with our model (models/writepharossuit.py: PAX\\Armor\\Pharos*.nif), the matching name ("T-51" reads "Pharos") and one
+default combination of mods, locked the usual way (build/berserker.py): Lining E, one Misc mod, the null material, and nothing to swap at the workbench but paint.
+
+The torso's flash: a block or a gun bash (papyrus/PAX/PharosFlash.psc, on Defend) sends a shell from each launcher tube. Each bursts about 5 m ahead, 30 degrees to its own
 side, in a white flash with no damage and no push. As with Cherry Bomb's flares, the blast carries an enchantment that only reaches those hostile to the player;
-its script (PharosFlashHit.psc) has the player stagger each one, so settlers and companions are left alone.
-Recon Sensors: vanilla only asks whether the player has the effect (AliasTargetingScopeScript), so the arm wears the vanilla enchantment as it is.
+its script (PharosFlashHit.psc) has the player stagger each one, so settlers and companions are left alone. The same worn enchantment holds the Medic Pump's effect.
+The helmet's beacon: every few seconds PharosBeacon.psc gives everyone near who is not hostile a short resistance spell, so it lasts as long as they stay near.
 The beacon's light: our own light, light node (ADDN) and lamp model, as each vanilla lamp color has its own, so no vanilla record changes. The lamp hangs on the
 helmet (a light node only works in a headlamp model) and shines from the lantern, whose pole is part of the torso (models/writepharos.py), between the launchers.
+Recon Sensors: vanilla only asks whether the player has the effect (AliasTargetingScopeScript), so the left arm wears the vanilla enchantment as it is.
+Sensor Array is a plain Perception mod for helmets: the right arm has our copy with an arm's target keywords. Both legs hold the vanilla Calibrated Shocks.
 The flash's model is ours too: models/writeflash.py, the pulse grenade's without the electricity.
-Ids: Pharos's block, 0x02000A20 to 0x02000A5F; never reused.
+Ids: Pharos's block, 0x02000A20 to 0x02000A5F; never reused. Retired: 0x02000A2E, 0x02000A37 and 0x02000A38 (the torso test's second length).
 """
 import struct
 
 import cherrybomb
-from build_plugin import attached_script, record, script_effect, sub, text, u32
-from cherrybomb import vanilla
+import sentry
+import settext
+from build_plugin import CHEMLAB, PAX_CATEGORY, attached_script, naming, record, script_effect, sub, text, u32
+from cherrybomb import mod_costs, vanilla
+
+TEXT = settext.read_text("pharos")
 
 FLASH_EFFECT, FLASH_ENCH, FLASH_GUN, FLASH_SHOT = 0x02000A20, 0x02000A21, 0x02000A22, 0x02000A23
 FLASH_BLAST, BLAST_ENCH, HIT_EFFECT, STAGGER = 0x02000A24, 0x02000A25, 0x02000A26, 0x02000A27
 FLASH_LIGHT, FLASH_SCREEN = 0x02000A28, 0x02000A29
 BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x02000A2A, 0x02000A2B, 0x02000A2C, 0x02000A2D
-TORSO_SHORT = 0x02000A2E                                   # the same torso with shorter launch tubes, to compare
+NAMING, SENSOR_ARM = 0x02000A34, 0x02000A44                 # one set of naming rules for all six; Sensor Array for an arm
+BEACON_EFFECT, BEACON_ENCH, BEACON_SPELL = 0x02000A45, 0x02000A46, 0x02000A47
 BEACON_INDEX = 3520                                        # the number in PharosLamp.nif's light node; vanilla's end at 283
 HEADLAMP_LIGHT, HEADLAMP_NODE, T51_LAMP, T51_TORSO = 0x13A141, 0x176D86, 0x16B6E6, 0x1739BC
 BEACON_RADIUS, AMBER = 1800, (255, 190, 100)               # as the wide lamp test, played 2026-12-23
-RECON_ENCH = 0x185922                                      # EnchReconScopeEquipped
+RECON_ENCH, MEDIC_ENCH = 0x185922, 0x7C716                 # EnchReconScopeEquipped, EnchPA_MedicPump
+RECON, SENSOR, SHOCKS, MEDIC = 0x183586, 0x1CFEAE, 0x17A5B2, 0x1D0328      # the T-51's own mods: what the recipes ask for, and the legs' mod
+ARM_LIKE = 0x17A5A6                                        # an arm mod, for its target keywords
+BEACON_RESIST, BEACON_SECONDS = 50.0, 8                    # damage and energy each (proposed); lasts a little longer than the script's 5 seconds between rounds
+RESIST_DAMAGE, RESIST_ENERGY, PLAIN_SPELL = 0x36940, 0x22699F, 0x1FE6AE      # FortifyDamageResist, FortifyResistEnergyFood; the spell whose settings Berserker's cry copies too
+
+# section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, Lining E (+80 damage, +80 energy), Misc mod, whose recipe the mod costs, worn enchantment
+PIECES = (("torso", "PAXPharosTorso", 0x140C51, T51_TORSO, TORSO_MOD, 0x02000A30, 0x02000A31, "PharosTorso", 0x179D37, None, MEDIC, FLASH_ENCH),
+          ("left arm", "PAXPharosArmLeft", 0x140C4C, 0x1739BE, 0x02000A3F, 0x02000A32, 0x02000A33, "PharosLeftArm", 0x179D3D, None, RECON, RECON_ENCH),
+          ("right arm", "PAXPharosArmRight", 0x140C4D, 0x1739C0, 0x02000A40, 0x02000A39, 0x02000A3A, "PharosRightArm", 0x179D3D, SENSOR_ARM, SENSOR, None),
+          ("left leg", "PAXPharosLegLeft", 0x140C4F, 0x1739BF, 0x02000A41, 0x02000A3B, 0x02000A3C, "PharosLeftLeg", 0x179D40, SHOCKS, SHOCKS, None),
+          ("right leg", "PAXPharosLegRight", 0x140C50, 0x1739C1, 0x02000A42, 0x02000A3D, 0x02000A3E, "PharosRightLeg", 0x179D40, SHOCKS, SHOCKS, None),
+          ("helmet", "PAXPharosHelmet", 0x140C4E, 0x1739BD, 0x02000A43, 0x02000A35, 0x02000A36, "PharosHelmet", 0x179D3A, None, None, BEACON_ENCH))
+LANTERN, LIGHT_BULB, CAMERA, MAGNIFIER, MICROSCOPE = 0x96A21, 0x5A0D3, 0x59A83, 0x11DA13, 0x59AEB
+COPPER, LEAD = 0x1fa9c, 0x1faad                             # components
+# The odd parts (proposed): a camera flash for each tube, a lantern for the beacon, lenses for the arms, copper pipe and lead for the anchor
+EXTRAS = {"torso": ((CAMERA, 2), (LIGHT_BULB, 3)), "helmet": ((LANTERN, 1), (cherrybomb.NUCLEAR, 3)), "left arm": ((MAGNIFIER, 1),), "right arm": ((MICROSCOPE, 1),),
+          "left leg": ((COPPER, 5),), "right leg": ((LEAD, 5),)}
 
 PULSE_BLAST, GRENADE_LIGHT, SCREEN = 0x15B07E, 0xD8F99, 0x64C26      # pulseGrenadeExplosion, ExplosionLightGrenadeWhite, ExplosionFlash
 PERK_STAGGER, STAGGER_EFFECT = 0x1D33D6, 0x1A03FB
@@ -134,13 +161,73 @@ def beacon():
             continue
         data = {"EDID": b"PAXPharosBeaconNode\0", "DATA": struct.pack("<I", BEACON_INDEX), "LNAM": struct.pack("<I", BEACON_LIGHT)}.get(tag, data)
         node.append(sub(tag, data))
-    mods = []
-    for own, source, edid, name, model in ((LAMP_MOD, T51_LAMP, "PAXPharosLamp", "Pharos Beacon", b"PharosLamp.nif"),
-                                           (TORSO_MOD, T51_TORSO, "PAXPharosTorsoModel", "Pharos Torso", b"PharosTorso.nif"),
-                                           (TORSO_SHORT, T51_TORSO, "PAXPharosTorsoShortModel", "Pharos Torso, Short", b"PharosTorsoShort.nif")):
-        words = {"EDID": edid.encode() + b"\0", "FULL": name.encode() + b"\0", "DESC": b"\0", "MODL": b"PAX\\Armor\\" + model + b"\0"}
-        mods.append(record("OMOD", own, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", source) if t != "MODT")))      # MODT lists the old model's textures
-    return [("LIGH", [record("LIGH", BEACON_LIGHT, b"".join(light))]), ("ADDN", [record("ADDN", BEACON_NODE, b"".join(node))]), ("OMOD", mods)]
+    words = {"EDID": b"PAXPharosLamp\0", "FULL": b"Pharos Beacon\0", "DESC": b"\0", "MODL": b"PAX\\Armor\\PharosLamp.nif\0"}
+    lamp = record("OMOD", LAMP_MOD, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", T51_LAMP) if t != "MODT"))      # MODT lists the old model's textures
+    return [("LIGH", [record("LIGH", BEACON_LIGHT, b"".join(light))]), ("ADDN", [record("ADDN", BEACON_NODE, b"".join(node))]), ("OMOD", [lamp])]
+
+
+def shelter():
+    """What the beacon does for friends: its script on the helmet's worn enchantment, and the spell the script gives them."""
+    for effect, value in ((RESIST_DAMAGE, 0x2E3), (RESIST_ENERGY, 0x2EB)):
+        if struct.unpack_from("<I", dict(vanilla("MGEF", effect))["DATA"], 68)[0] != value:
+            raise SystemExit("FAIL: a resistance effect is not as expected")
+    effect, worn = sentry.scripted(BEACON_EFFECT, BEACON_ENCH, "PAXPharosBeacon", "PAX:PharosBeacon", "Pharos Beacon")
+    spell = record("SPEL", BEACON_SPELL, b"".join([
+        text("EDID", "PAXPharosShelter"), sub("OBND", bytes(12)), text("FULL", "Pharos Beacon"), sub("SPIT", dict(vanilla("SPEL", PLAIN_SPELL))["SPIT"])]
+        + [d for e in (RESIST_DAMAGE, RESIST_ENERGY) for d in (u32("EFID", e), sub("EFIT", struct.pack("<fII", BEACON_RESIST, 0, BEACON_SECONDS)))]))
+    return [("MGEF", [effect]), ("ENCH", [worn]), ("SPEL", [spell])]
+
+
+def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, lining, misc, priced, worn):
+    """One piece: its model mod, the armor and its recipe."""
+    words = TEXT[part]
+    mod = record("OMOD", model_mod, b"".join([text("EDID", edid + "Model"), text("FULL", words["name"]), text("DESC", ""),
+                                              text("MODL", "PAX\\Armor\\%s.nif" % model), sub("DATA", dict(vanilla("OMOD", vanilla_model))["DATA"])]))
+    included = [model_mod, lining, misc or sentry.MISC_NULL, sentry.MATERIAL_NULL] + ([LAMP_MOD] if part == "helmet" else [])
+    combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
+                   + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
+    body, named = [], False
+    for tag, data in vanilla("ARMO", source):
+        if tag == "EITM":
+            raise SystemExit("FAIL: the vanilla piece for %s already wears an enchantment" % edid)
+        if tag == "FULL" and not named:                    # later ones name the lining choices
+            named = True
+            body.append(text("FULL", words["name"]))
+        elif tag in ("EDID", "DESC"):
+            body.append(text(tag, edid if tag == "EDID" else words["description"]))
+        elif tag == "OBTE":
+            body += [u32("OBTE", 1), sub("OBTS", combination)]
+        elif tag == "INRD":
+            body.append(u32("INRD", NAMING))
+        elif tag == "KWDA":                                # no mod-association keywords but T-51 and Material: nothing to swap but paint
+            keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in cherrybomb.MOD_KEYWORDS]
+            body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]
+        elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
+            body.append(sub(tag, data))
+    if worn:
+        body.append(u32("EITM", worn))
+    total, perks = mod_costs({lining} | ({priced} if priced else set()))
+    for item, n in EXTRAS[part]:
+        total[item] = total.get(item, 0) + n
+    checks = sentry.perk_checks(perks, edid)
+    if len(checks) > 2:
+        raise SystemExit("FAIL: %s asks for %d perks, the station lists two" % (edid, len(checks)))
+    cobj = record("COBJ", recipe, b"".join([
+        text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in [(source, 1)] + sorted(total.items()))),
+        text("DESC", TEXT["general"]["recipe"]), u32("CNAM", armor), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
+        + [sub("CTDA", d) for d in checks]))
+    return mod, record("ARMO", armor, b"".join(body)), cobj
+
+
+def groups():
+    """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
+    made = [piece(*p) for p in PIECES]
+    sensor = record("OMOD", SENSOR_ARM, b"".join([text("EDID", "PAXPharosArmSensor"), text("FULL", "Sensor Array"), text("DESC", "Increases Perception."),
+                                                  sub("DATA", dict(vanilla("OMOD", SENSOR))["DATA"]), sub("MNAM", dict(vanilla("OMOD", ARM_LIKE))["MNAM"])]))
+    word = TEXT["general"]["word"]
+    return flash() + beacon() + shelter() + [
+        ("OMOD", [m[0] for m in made] + [sensor]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+        ("INNR", [naming(NAMING, "PAXPharosNaming", {"T-51": word, "T-51e": word}, mod_words=False)])]      # Lining E reads "T-51e"
 
 
 def flash():
@@ -148,7 +235,8 @@ def flash():
     effect, blast_ench = hit()
     worn = record("ENCH", FLASH_ENCH, b"".join([
         text("EDID", "PAXPharosFlashEnch"), sub("OBND", bytes(12)), text("FULL", "Pharos Flash"),
-        sub("ENIT", dict(vanilla("ENCH", cherrybomb.WORN_ENIT))["ENIT"]), u32("EFID", FLASH_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
+        sub("ENIT", dict(vanilla("ENCH", cherrybomb.WORN_ENIT))["ENIT"]), u32("EFID", FLASH_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]
+        + [sub(t, d) for t, d in vanilla("ENCH", MEDIC_ENCH) if t in ("EFID", "EFIT", "CTDA")]))      # a piece has one worn enchantment, so the Medic Pump shares it
     shell = cherrybomb.missile(FLASH_SHOT, "PAXPharosFlash", cherrybomb.CLUSTER, b"CherryFlare.nif", (2.5, 1700.0, cherrybomb.CLUSTER_BURST),
                                0.0, SHOT_SPEED, FLASH_BLAST, SHOT_FUSE)
     return [("LIGH", [flash_light()]), ("IMAD", [screen_flash()]), ("EXPL", [blast()]), ("SPEL", [stagger()]),

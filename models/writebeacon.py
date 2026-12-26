@@ -73,8 +73,14 @@ def own_lamp(src, out, index, at, helmet, skeleton):
     struct.pack_into("<3f", new, 16, *(want[k] - base[k] for k in range(3)))
     struct.pack_into("<I", new, len(new) - 5, index)
     blocks[node] = bytes(new)
+    shapes = list(nif.shapes())                              # the lamp's own housing shows nothing: it would stick out of the diver helmet, and the lantern is the lamp now
+    chop = runpy.run_path(os.path.join(HERE, "writesentry.py"))["chop"]
+    for n, shape in enumerate(shapes):
+        chop(blocks, names, shape, range(len(shape["tris"])), which=n)
     write(nif, blocks, names, strings, out)
     check = Nif(out)
+    if any(len(set(t)) > 1 for q in check.shapes() for t in q["tris"]):
+        raise SystemExit("FAIL: the lamp's housing still shows")
     found = [(check.string(struct.unpack_from("<i", check.d, o)[0]), struct.unpack_from("<I", check.d, o + s - 5)[0]) for (k, o, s) in check.blocks if k == "BSValueNode"]
     if found != [("AddOnNode%d" % index, index)]:
         raise SystemExit("FAIL: reads back as %r" % found)

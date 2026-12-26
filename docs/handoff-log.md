@@ -2,6 +2,17 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-25: Pharos, from stand-ins to real pieces
+
+What its handoff said before the six real pieces were built. `build/test/flash.sh` and `build_flash.py`, named here, are gone; ids `0x02000A2E`, `0x02000A37` and `0x02000A38` (the second torso length) are retired.
+
+- **Built as a test, played 2026-12-23:** the beacon: a wide amber light, and a pole with a lantern housing and flame behind the head. No crash. MO2 mod **"PAX Wide Lamp Test"**; tick only that one. Built by `build/test/widelamp.sh`.
+- **Mockups only:** scopes on both forearms (`models/mockup_pharossights.py`); rope, anchor and buoy on the right leg, pipes on the left (`models/mockup_pharoslegs.py`); the whole suit (`models/mockup_pharosfull.py`, picture in `work/renders/pharos/pharos_full2.png`).
+- **Flash and Recon Sensors: played 2026-12-25, both work.** Enemies stagger, settlers ignore it, and the version without the electricity "looks good" (owner). Recon Sensors mark enemies from the arm. In PAX itself (`build/test/flash.sh`; `--remove` takes it out, and any normal PAX build drops it). Stand-ins, 1 steel each on the PAX tab: Pharos Torso (flash), Pharos Left Arm (Recon Sensors) and, in round 2, Pharos Helmet. Records in `build/pharos.py`, scripts `PharosFlash` and `PharosFlashHit` (`Testing` is on). Ids `0x02000A20` to `0x02000A2E` and `0x02000A30` to `0x02000A38`.
+- **Beacon: round 2 played 2026-12-25.** Our own light works and lights the area, with nothing vanilla overridden. The glow slid out of the lantern as the head turned, and the leaning beacon hung in front of the launchers.
+- **Beacon: round 3 built and installed 2026-12-25, not played.** The beacon stands upright. No glow disc on the light (the lantern has its own glow, on the torso), and the light sits above the neck. Two torsos to compare: Pharos Torso (full launch tubes) and Pharos Torso Short (tubes cut to 45%, beacon 8 lower; assistant's pick). Pictures: `work/renders/pharos/beacon/`.
+- **No real armor pieces yet.**
+
 ## 2026-12-25: Pharos goes back to Concept
 
 The owner said it is still a concept, and its effects were agreed again ([`pharos/sheet.md`](pharos/sheet.md)). Its handoff said Prototype, with these next steps: ask what the beacon test showed; color (bronze and verdigris), then the flicker; the real helmet and torso as their own pieces. Dropped from the sheet: slow healing, courage and a little protection from the torso, a volley on block, a helmet that marks enemies, a right arm that calms weak enemies, and the tether. Dropped from the balance pass: plain arms and left leg, Medic Pump on the right leg.

@@ -1,24 +1,24 @@
 # Pharos: handoff
 
 Phase: Prototype
-Updated: 2026-12-25. The beacon test (PR #60) and the agreed concept (PR #103) are in `main`. Worktree: `work/wt-pharos`, branch `feature/pharos-prototype`.
+Updated: 2026-12-25. Worktree: `work/wt-pharos`, branch `feature/pharos-prototype`, PR #104 (open).
 
-- **Built as a test, played 2026-12-23:** the beacon: a wide amber light, and a pole with a lantern housing and flame behind the head. No crash. MO2 mod **"PAX Wide Lamp Test"**; tick only that one. Built by `build/test/widelamp.sh`.
-- **Mockups only:** scopes on both forearms (`models/mockup_pharossights.py`); rope, anchor and buoy on the right leg, pipes on the left (`models/mockup_pharoslegs.py`); the whole suit (`models/mockup_pharosfull.py`, picture in `work/renders/pharos/pharos_full2.png`).
-- **Flash and Recon Sensors: played 2026-12-25, both work.** Enemies stagger, settlers ignore it, and the version without the electricity "looks good" (owner). Recon Sensors mark enemies from the arm. In PAX itself (`build/test/flash.sh`; `--remove` takes it out, and any normal PAX build drops it). Stand-ins, 1 steel each on the PAX tab: Pharos Torso (flash), Pharos Left Arm (Recon Sensors) and, in round 2, Pharos Helmet. Records in `build/pharos.py`, scripts `PharosFlash` and `PharosFlashHit` (`Testing` is on). Ids `0x02000A20` to `0x02000A2E` and `0x02000A30` to `0x02000A38`.
-- **Beacon: round 2 played 2026-12-25.** Our own light works and lights the area, with nothing vanilla overridden. The glow slid out of the lantern as the head turned, and the leaning beacon hung in front of the launchers.
-- **Beacon: round 3 built and installed 2026-12-25, not played.** The beacon stands upright. No glow disc on the light (the lantern has its own glow, on the torso), and the light sits above the neck. Two torsos to compare: Pharos Torso (full launch tubes) and Pharos Torso Short (tubes cut to 45%, beacon 8 lower; assistant's pick). Pictures: `work/renders/pharos/beacon/`.
-- **No real armor pieces yet.**
+- **All six real pieces are built and installed in PAX, not played.** They are in the normal plugin now (`build/pharos.py`), with real recipes on the PAX tab, Lining E and every agreed effect. Quick rebuild: `build/pharos-quick.sh`. Pictures drawn from the installed files: `work/renders/pharos/real/`.
+- **Played 2026-12-25 as stand-ins, and working:** the flash (enemies stagger, settlers ignore it), Recon Sensors from the arm, the beacon's own light.
+- **New and never played:** the models and paint, the beacon's shelter for friends, Medic Pump beside the flash, Sensor Array on an arm, the gauges, the running lights.
+- **Settled by the owner 2026-12-25:** the short launch tubes, and the hanging hose trimmed off the beacon (its fitting stays as a cap).
+- `Testing` is on in all three scripts.
 
 ## Next
-The owner approved the effects, look, Lining E and stealth, and moved Pharos to Prototype on 2026-12-25: [`sheet.md`](sheet.md).
+1. **Play it.** Craft all six new (a stand-in keeps its old lining and mods; the "Torso Short" stand-in is gone). Look for:
+   - Does the glow stay in the lantern as the head turns? (never confirmed)
+   - Bronze and verdigris: too orange, too green, too shiny?
+   - "Beacon: N friends in the light", with a resistance number that goes up by 50 and does not keep climbing.
+   - Does the anchor clip the foot when walking? What shows through the helmet's grille? First-person arms?
+   - Perception +2 from the right arm, carry weight +50 a leg, a Stimpak used when low.
+2. Then: a flicker on the flame, whether the beacon's light makes the wearer easier to spot, the owner's pass over the words and the recipes' odd parts, `Testing` off.
 
-1. **Play round 3's beacon:** does the glow stay in the lantern as the head turns, and which torso, long or short tubes?
-2. **Then the six real pieces**, with colors (bronze and verdigris; the pole and lantern still have their own), the rest of the effects, and the real recipes. The losing torso goes: retire its ids.
-
-Flash knobs, if wanted: the constants at the top of `build/pharos.py` (light, white-out, radius, stagger) and `Rest` in `PharosFlash.psc`.
-
-Never answered from the 2026-12-23 beacon test: does the light stay in the housing as the head turns, what shows with the lamp off, and how is first person?
+Knobs: the top of `build/pharos.py` (flash, light, `BEACON_RESIST`, `EXTRAS`), `Rest` in `PharosFlash.psc`, `Radius` in `PharosBeacon.psc`, `RAMP` in `models/makepharos.py` (paint).
 
 ## Know before touching the model
 - Unskinned shapes in the headlamp model crash the game.

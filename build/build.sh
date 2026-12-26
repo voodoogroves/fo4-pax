@@ -182,7 +182,10 @@ python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_rarm_1st.nif" "$WH/RightA
 for v in G H K; do python3 -I "$REPO/models/writeaura.py" "$AURA" "$WH/AuraParticles$v.nif" $v; done
 python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 
+# Pharos on the T-51: the diver helmet, beacon, launchers, scopes, gauges, rope and anchor, in bronze and verdigris.
+"$REPO/build/pharos-quick.sh" --models-only
+
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
-"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter}.pex "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter,PharosFlash,PharosFlashHit,PharosBeacon}.pex "$MOD/Scripts/PAX/"
 echo "built $MOD"
