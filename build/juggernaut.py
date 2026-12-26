@@ -7,7 +7,8 @@ Built so far, the ordinary mods only: the right arm's Reactive Plates (our copy 
 of its Lining F, as Berserker's once had) and the right leg's stagger reduction (the worn enchantment build/berserker.py makes: a right leg too, so never worn twice).
 The left arm's ram plate: a melee hit caught on a block (not a gun bash) lets off a sonic burst that staggers the enemies in front
 (papyrus/PAX/RamPlate.psc, on its worn enchantment; `ram`).
-Not built: the torso's countermeasures, the helmet's return fire.
+The torso's countermeasures: under 35% health smoke, a stagger all round, 25% less damage for a while and a Stimpak (papyrus/PAX/Countermeasures.psc; `counter`).
+Not built: the helmet's return fire.
 Ids: Juggernaut's block, 0x02000B00 to 0x02000B5F; never reused.
 """
 import struct
@@ -22,6 +23,9 @@ from cherrybomb import mod_costs, vanilla
 TEXT = settext.read_text("juggernaut")
 NAMING, DENSE_LINING, REACTIVE_ARM = 0x02000B00, 0x02000B13, 0x02000B14
 RAM_EFFECT, RAM_ENCH, RAM_STAGGER, RAM_BURST = 0x02000B18, 0x02000B19, 0x02000B1A, 0x02000B1B
+COUNTER_EFFECT, COUNTER_ENCH, COUNTER_PERK, COUNTER_SMOKE = 0x02000B1C, 0x02000B1D, 0x02000B1E, 0x02000B1F
+PLUME = 0x36182                                            # FXSmokeStackSteamSmall
+EMERGENCY, DAMAGE_TAKEN = 0x8427A, 0.75                    # PA_EmergencyProtocols, the perk that halves damage; what ours leaves of it. 0.4 was too much on top of this much armor (owner, 2026-12-26)
 SONIC, SONIC_SOUND = 0xEA8F9, 0x101672                     # MirelurkKingSonicExplosion and its sound
 PERK_STAGGER, STAGGER_EFFECT, STAGGER_POWER = 0x1D33D6, 0x1A03FB, 4.0      # as Pharos's flash
 REACTIVE, ARM_LIKE = 0x1D031E, 0x17A5A6                    # PA_T51_Torso_Misc_Reactive; an arm mod, for its target keywords
@@ -34,7 +38,7 @@ EXTRAS = {part: ((STEEL, 20 if part == "torso" else 10),) for part in settext.PA
 
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, its vanilla Lining F, the lining it wears, Misc mod, whose recipes the mods cost,
 # worn enchantment, added health: what the T-51 piece and its Lining F have together
-PIECES = (("torso", "PAXJuggernautTorso", 0x140C51, 0x1739BC, 0x02000B01, 0x02000B07, 0x02000B0D, "JuggernautTorso", 0x17D6FE, None, None, (), None, 320 + 300),
+PIECES = (("torso", "PAXJuggernautTorso", 0x140C51, 0x1739BC, 0x02000B01, 0x02000B07, 0x02000B0D, "JuggernautTorso", 0x17D6FE, None, None, (), COUNTER_ENCH, 320 + 300),
           ("left arm", "PAXJuggernautArmLeft", 0x140C4C, 0x1739BE, 0x02000B02, 0x02000B08, 0x02000B0E, "JuggernautLeftArm", 0x17D6FA, None, None, (), RAM_ENCH, 80 + 75),
           ("right arm", "PAXJuggernautArmRight", 0x140C4D, 0x1739C0, 0x02000B03, 0x02000B09, 0x02000B0F, "JuggernautRightArm", 0x17D6FA, None, REACTIVE_ARM, (REACTIVE,), None, 80 + 75),
           ("left leg", "PAXJuggernautLegLeft", 0x140C4F, 0x1739BF, 0x02000B04, 0x02000B0A, 0x02000B10, "JuggernautLeftLeg", LEG_LINING, DENSE_LINING, None, (DENSE_COST,), None, 80 + 75),
@@ -84,6 +88,22 @@ def ram():
     effect, worn = sentry.scripted(RAM_EFFECT, RAM_ENCH, "PAXJuggernautRam", "PAX:RamPlate", "Ram Plate")
     return [("MGEF", [effect]), ("ENCH", [worn]), ("SPEL", [record("SPEL", RAM_STAGGER, b"".join(sub(t, words.get(t, d)) for t, d in source))]),
             ("EXPL", [record("EXPL", RAM_BURST, b"".join(burst))])]
+
+
+def counter():
+    """The countermeasures: their script on the torso's worn enchantment, and the perk it gives for a while: Emergency Protocols' without its health condition."""
+    perk = []
+    for tag, data in vanilla("PERK", EMERGENCY):
+        if tag in ("PRKC", "CTDA"):
+            continue
+        if tag == "EPFD" and data != struct.pack("<f", 0.5):
+            raise SystemExit("FAIL: Emergency Protocols is not as expected")
+        words = {"EDID": b"PAXJuggernautCounterPerk\0", "FULL": b"Countermeasures\0", "DESC": b"\0", "EPFD": struct.pack("<f", DAMAGE_TAKEN)}
+        perk.append(sub(tag, words.get(tag, data)))
+    effect, worn = sentry.scripted(COUNTER_EFFECT, COUNTER_ENCH, "PAXJuggernautCounter", "PAX:Countermeasures", "Countermeasures")
+    words = {"EDID": b"PAXJuggernautCounterSmoke\0", "MODL": b"PAX\\Effects\\JuggernautSmoke.nif\0"}      # models/writesmoke.py: lighter
+    smoke = b"".join(sub(t, words.get(t, d)) for t, d in vanilla("MSTT", PLUME) if t != "MODT")      # MODT lists the old model's textures
+    return [("MGEF", [effect]), ("ENCH", [worn]), ("PERK", [record("PERK", COUNTER_PERK, b"".join(perk))]), ("MSTT", [record("MSTT", COUNTER_SMOKE, smoke)])]
 
 
 def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, lining, worn_lining, misc, priced, worn, more_health):
@@ -139,5 +159,5 @@ def groups():
         text("EDID", "PAXJuggernautArmReactive"), text("FULL", "Reactive Plates"), text("DESC", "Reflects 50% of melee damage back on attacker."),
         sub("DATA", dict(vanilla("OMOD", REACTIVE))["DATA"]), sub("MNAM", dict(vanilla("OMOD", ARM_LIKE))["MNAM"])]))
     word = TEXT["general"]["word"]
-    return ram() + [("OMOD", [m[0] for m in made] + [reactive, dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
+    return ram() + counter() + [("OMOD", [m[0] for m in made] + [reactive, dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("INNR", [naming(NAMING, "PAXJuggernautNaming", {"T-51": word, "T-51f": word}, mod_words=False)])]      # Lining F reads "T-51f"

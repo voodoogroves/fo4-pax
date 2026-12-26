@@ -13,8 +13,8 @@ recipe: Uses up the matching T-51 piece, plus steel and the parts for a Lining F
 
 ## torso
 name: Juggernaut torso
-description: A sentry bot's hood and belly over a T-51, with launchers and tank drums on the back. Takes a beating.
-abilities: Countermeasures (not built): under 35% health, a ring of smoke pushes enemies back, you take 60% less damage for 10 seconds, and a Stimpak is used. At most every 60 seconds. Double armor health.
+description: A sentry bot's hood and belly over a T-51, with launchers and tank drums on the back. Hurt it badly enough and it blows smoke.
+abilities: Countermeasures: in a fight, under 35% health, a ring of smoke goes up, enemies within about 5 meters stagger, you take 25% less damage for 10 seconds, and a Stimpak is used if you carry one. At most every 20 seconds. Double armor health.
 
 ## left arm
 name: Juggernaut left arm

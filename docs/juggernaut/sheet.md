@@ -8,7 +8,7 @@
 
 | Piece | The one thing it does | Built |
 |---|---|---|
-| Torso | **Countermeasures:** under 35% health a ring of smoke, a push back, 60% less damage for 10 s, a Stimpak; every 60 s | No |
+| Torso | **Countermeasures:** in a fight, under 35% health: a ring of smoke, the sentry bot's overheat steam, a stagger all round (5 m), 25% less damage for 10 s, a Stimpak; every 20 s | Yes, works |
 | Helmet | **Return fire:** four stagger missiles from the shoulder launchers at the farthest shooter | No |
 | Left arm | **Ram plate:** each melee hit caught on a block lets off a sonic burst: a big stagger for every enemy within 3 m in front (60 degrees to each side), no damage, no cooldown. Not a throw: getting up again took so long it locked two super mutants down (owner, 2026-12-26). Not on a gun bash: too strong, and it makes the suit offensive (owner, 2026-12-26) | Yes, works |
 | Right arm | Reactive Plates: half of melee damage goes back | Yes, works |
@@ -18,7 +18,7 @@
 A special case (owner, 2026-12-25): it may break some PAX rules and may not be in the default lineup. It is not in 1.0. Reasons and numbers: [`notes.md`](notes.md), "Abilities".
 
 ## Gaps
-1. Two special effects: countermeasures and return fire.
+1. One special effect: return fire.
 2. Paint: ivory, dark gray and gold trim built; "looks really good" (owner, 2026-12-26).
 3. First-person arms are the plain T-51's, in the suit's paint.
 4. The words are a first draft, and the recipes' extra steel is a placeholder.
@@ -32,4 +32,6 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 - [x] Reactive Plates, Dense and the stagger reduction work
 - [x] The lamp: seen on the chest, bright enough, does not turn with the head
 - [ ] Ram plate: a blocked hit staggers several enemies; raising the block alone, or a gun bash, none; a boss is not kept down; settlers and companions untouched; a behemoth staggers
+- [x] Countermeasures: smoke, steam, stagger, less damage and a Stimpak; the smoke keeps up with the wearer
+- [ ] Countermeasures come back after 20 s
 - [ ] Frame rate
