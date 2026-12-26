@@ -150,28 +150,46 @@ def smooth(pts, steps=4):
     return out + [pts[-1]]
 
 
-def plumb(parts, top, d, tris, deg):
-    """Swing what hangs from `top` forward at its foot by this much, and keep it as clear of the leg as it was."""
+def rest(parts, top, d, tris, deg, to, give=0.4):
+    """Hang these parts by `top`, their ring, from the point `to`: swung forward at the foot by deg, and leaning in against the leg: the foot goes out from
+    the ring only as far as it takes to lie on the armor (`give`: how deep it may press in). Returns the parts and the move."""
     c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
-    swing = lambda v: (v[0], top[1] + (v[1] - top[1]) * c - (v[2] - top[2]) * s, top[2] + (v[1] - top[1]) * s + (v[2] - top[2]) * c)
-    rings = {}
+    levels = {}
 
     def inside(v):
-        z = round(v[2] * 2) / 2
-        if z not in rings:
-            h = hull(section(tris, z))
-            mid = tuple((min(p[k] for p in h) + max(p[k] for p in h)) / 2 for k in range(2))
-            rings[z] = (mid, [math.dist(skin(tris, z, a)[0][:2], mid) for a in range(0, 360, 5)])
-        mid, reach = rings[z]
-        a = math.degrees(math.atan2(v[1] - mid[1], v[0] - mid[0])) % 360 / 5
-        i = int(a) % 72
-        return reach[i] + (reach[(i + 1) % 72] - reach[i]) * (a - int(a)) - math.dist(v[:2], mid)
-    used = [[p[0]["verts"][i] for i in {i for t in p[1] for i in t}] for _, p in parts]
-    before, after = max(inside(v) for vs in used for v in vs), max(inside(swing(v)) for vs in used for v in vs)
-    push = max(0.0, after - before)
-    print("   swung %.0f degrees, pushed out %.1f" % (deg, push))
-    move = lambda v: tuple(x + push * y for x, y in zip(swing(v), (d[0], d[1], 0.0)))
-    return [(colour, (dict(s0, verts=[move(v) for v in s0["verts"]]), ts)) for colour, (s0, ts) in parts], move
+        """How deep a point is in the armor itself (not its hull)."""
+        z = round(v[2] * 2) / 2 + 0.013
+        if z not in levels:
+            pts = section(tris, z)
+            levels[z] = ([(min(p[k] for p in pts) + max(p[k] for p in pts)) / 2 for k in range(2)], list(zip(pts[::2], pts[1::2])), {})
+        mid, lines, reach = levels[z]
+        way = round(math.degrees(math.atan2(v[1] - mid[1], v[0] - mid[0])))
+        if way not in reach:
+            e, best = (math.cos(math.radians(way)), math.sin(math.radians(way))), 0.0
+            for p, q in lines:
+                f = (q[0] - p[0], q[1] - p[1])
+                den = e[0] * f[1] - e[1] * f[0]
+                if abs(den) > 1e-9:
+                    u = ((p[0] - mid[0]) * e[1] - (p[1] - mid[1]) * e[0]) / den
+                    if -1e-6 <= u <= 1 + 1e-6:
+                        best = max(best, ((p[0] - mid[0]) * f[1] - (p[1] - mid[1]) * f[0]) / den)
+            reach[way] = best
+        return reach[way] - math.dist(v[:2], mid)
+
+    def move(v, lean):
+        x, y, z = (v[k] - top[k] for k in range(3))
+        y, z = y * c - z * s, y * s + z * c
+        out = x * d[0] + y * d[1]
+        co, si = math.cos(math.radians(lean)), math.sin(math.radians(lean))
+        new, z = out * co - z * si, out * si + z * co
+        return (to[0] + x + (new - out) * d[0], to[1] + y + (new - out) * d[1], to[2] + z)
+    used = [p[0]["verts"][i] for _, p in parts for i in sorted({i for t in p[1] for i in t})]
+    used = [v for v in used if v[2] < top[2] - 2.0][::3]
+    lean = next((n / 2 for n in range(-20, 50) if max(inside(move(v, n / 2)) for v in used) <= give), None)
+    if lean is None:
+        raise SystemExit("FAIL: it does not fit against the leg")
+    print("   swung %.0f degrees, leaning out %.1f" % (deg, lean))
+    return [(colour, (dict(q, verts=[move(v, lean) for v in q["verts"]]), ts)) for colour, (q, ts) in parts]
 
 
 def pipe(tris, angle, z0, z1, radius, stand, bend=2.6):
@@ -213,25 +231,29 @@ def hang(path, colour, scale, long_axis, tris, angle, z_top):
     return [put(p, colour, *axes, (scale,) * 3, at, anchor=anchor) for p in parts], at, d
 
 
+SMALL_PIPE = 143     # in front of the big one, on the plain plate (owner, 2026-12-25: at 200 it straddled a seam)
 PLUMB = 9.0        # degrees: standing, the calf leans forward about this much, and what hangs from it should not (owner, 2026-12-25; measured on the screenshot)
 
 
 def gear(side, tris, anchor=0.115, buoy=0.36, radius=0.75, z=41.0):
     """What hangs on one calf (tris: that leg's triangles): two pipes on the left; rope, anchor and buoy on the right."""
     if side < 0:
-        return pipe(tris, 172, 25.0, 48.0, 1.15, 2.4) + pipe(tris, 200, 29.0, 44.0, 0.85, 1.9)
-    out = lashed(tris, z, 4, radius, 17)
-    high = z + 4 * radius * 1.95
-    for path, colour, k, axis, angle, drop in ((ANCHOR, IRON, anchor, 1, -8, -1.0), (BUOY, BUOY_C, buoy, 2, 42, 0.5)):
-        parts, at, d = hang(path, colour, k, axis, tris, angle, z - drop)
-        parts, move = plumb(parts, at, d, tris, PLUMB)
-        ring, h0 = move((at[0], at[1], at[2] - 1.5)), hull(section(tris, z))
-        mid = [(min(q[k] for q in h0) + max(q[k] for q in h0)) / 2 for k in range(2)]
-        above = math.degrees(math.atan2(ring[1] - mid[1], ring[0] - mid[0]))      # straight above its ring
-        thin, line = radius * 0.7, []                      # its line: from behind the top turn, over them all, down to its ring
-        for h, off in [(high + h, off) for h, off in tuck(radius, thin)[::-1]] + [(z + 3.0, radius * 2.5), (z + 0.6, radius * 2.5)]:
-            p, e = bed(tris, min(h, high), above, radius)
-            line.append((p[0] + e[0] * off, p[1] + e[1] * off, h))
+        return pipe(tris, 172, 25.0, 48.0, 1.15, 2.4) + pipe(tris, SMALL_PIPE, 27.5, 39.5, 0.85, 1.9)
+    knot, pitch, thin = 17, radius * 1.95, radius * 0.7
+    out = lashed(tris, z, 4, radius, knot)
+    for path, colour, k, axis, angle, drop, give in ((ANCHOR, IRON, anchor, 1, -8, 1.4, 3.2), (BUOY, BUOY_C, buoy, 2, 42, 2.4, 0.4)):      # the anchor's inner hooks go into the armor, so its shank lies along the leg
+        parts, at, d = hang(path, colour, k, axis, tris, angle, z)
+        part = (angle - knot) % 360 / 360                  # the turns climb: how high the lowest and the highest one are here (there are only four, past the knot)
+        low, high = z + part * pitch, z + (3 + part) * pitch
+        over = radius * 1.8 + thin * 0.8
+        (p, e) = bed(tris, low, angle, radius)
+        spot = lambda h, off: (p[0] + e[0] * off, p[1] + e[1] * off, h)
+        ring = spot(low - radius - drop, over)             # straight below where the line comes over the turns
+        parts = rest(parts, (at[0], at[1], at[2] - 0.6), d, tris, PLUMB, ring, give)
+        line = []
+        for h, off in [(high + h, off) for h, off in tuck(radius, thin * 0.8)[::-1]] + [(low + (high - low) * f, over) for f in (0.66, 0.33, 0.0)]:
+            q, _ = bed(tris, min(h, high), angle, radius)
+            line.append(spot(h, (q[0] - p[0]) * e[0] + (q[1] - p[1]) * e[1] + off))      # all in one upright plane
         out += parts + [rope(smooth(line + [ring]), thin)]
     return out
 

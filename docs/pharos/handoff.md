@@ -5,17 +5,17 @@ Updated: 2026-12-25. Worktree: `work/wt-pharos`, branch `fix/pharos-round-1`.
 
 - **All six real pieces are in PAX and were played 2026-12-25.** They load, the paint shows, the lantern glows. The owner had five notes on the look (below) and none on the paint. Quick rebuild: `build/pharos-quick.sh`.
 - **Round 1 of fixes, played 2026-12-25:** the running lights "look good" (owner). The sights on both forearms were not commented on.
-- **Round 2: built and installed 2026-12-25, not played.** Nothing needs crafting again. Pictures: `work/renders/pharos/real/r1_*.png`.
-  - The light was cut in half by a hard edge (the "shadow"): it still wore the flashlight's mask, made for a spotlight. Mask removed, and the light points straight down, so if a cut remains it is level with the lantern.
-  - The rope's ends cross over the turns, are bound together and tucked in behind (`lashed` in `models/mockup_pharoslegs.py`); the anchor's and buoy's lines are tucked over the top turn.
-  - Anchor and buoy swung 9 degrees, to hang straight while standing (`PLUMB`, same file).
+- **Round 2, played 2026-12-25:** "light 360 looks good now" (owner). The light had been cut in half by the flashlight's mask (`notes.md`).
+- **Round 3, the legs: built 2026-12-25, not played.** Models only, nothing needs crafting again. Pictures: `work/renders/pharos/real/r3_*.png`. All in `models/mockup_pharoslegs.py`.
+  - Left: the small pipe moved off a plate seam to the plain plate in front of the big one (`SMALL_PIPE`).
+  - Right: anchor and buoy lie against the leg, their lines hooked over the top turn and dropping straight to them (`rest`). The anchor's inner hooks go into the armor on purpose.
 - **Played earlier as stand-ins, and working:** the flash (enemies stagger, settlers ignore it), Recon Sensors from the arm.
 - `Testing` is on in all three scripts.
 
 ## Next
-1. **Play round 2.** Still open:
-   - Does the light shine all round, with no hard edge, from every side? Does it stay in the lantern as the head turns?
-   - Do the anchor and buoy hang straight? Too far or not far enough: `PLUMB`.
+1. **Play round 3.** Still open:
+   - Do the anchor and buoy look tied on, and hang straight while standing (`PLUMB`)?
+   - The scopes on both forearms: not commented on yet.
    - "Beacon: N friends in the light", with a resistance number that goes up by 50 and does not keep climbing.
    - Does the anchor clip the foot when walking? What shows through the helmet's grille? First-person arms?
    - Perception +2 from the right arm, carry weight +50 a leg, a Stimpak used when low.
