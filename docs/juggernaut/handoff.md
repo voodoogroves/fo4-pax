@@ -1,7 +1,7 @@
 # Juggernaut: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; PR #113 (ram plate, calves) merged 2026-12-26; next work on `feature/juggernaut-countermeasures`.
+Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; PR #113 (ram plate, calves) merged 2026-12-26; PR #114 (countermeasures) merged the same day; PR #116 (return fire, stronger countermeasures) merged the same day. All three special effects are done.
 
 - **First real build, played 2026-12-25:** "imposing and awesome" (owner). Right arm great, left arm not so much; the legs too big and clipping when running; the helmet lamp buried.
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
@@ -10,13 +10,13 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 - **Round 2 (played):** the lamp looked weird on the forehead, the bigger helmet cut the cowl when turning, whole gold pieces too much. It was: calves forward and trimmed, racks further out, the game's own T-51 lamp as on Cherry Bomb (warm white, not red).
 - What round 1 changed: the left arm is the right one mirrored, for now; the leg shells are smaller (1.08 to 1.0) and squeezed on the inside, 4.5 from the middle instead of 0.8 (Berserker's, which run clean, keep 4 to 7); the sentry helmet is 12% bigger; a red lamp on its forehead.
 - **Paint:** aged ivory T-51 and faceplate, dark gray sentry and tank parts, old gold trim, first-person arms too.
-- **Effects built, all confirmed in play (owner, 2026-12-26):** Reactive Plates (right arm), Dense (left leg: damage greatly reduced with the leg on), stagger reduction (right leg: fewer and smaller staggers with the leg on), double health on every piece. Lining F is on every piece too. The left arm's ram plate works (`papyrus/PAX/RamPlate.psc`; its settings are at the top, the stagger's strength is `STAGGER_POWER` in `build/juggernaut.py`). The torso's countermeasures work, played and liked (`papyrus/PAX/Countermeasures.psc`, settings at the top). The helmet has none yet.
+- **Effects built, all confirmed in play (owner, 2026-12-26):** Reactive Plates (right arm), Dense (left leg: damage greatly reduced with the leg on), stagger reduction (right leg: fewer and smaller staggers with the leg on), double health on every piece. Lining F is on every piece too. The left arm's ram plate works (`papyrus/PAX/RamPlate.psc`; its settings are at the top, the stagger's strength is `STAGGER_POWER` in `build/juggernaut.py`). The torso's countermeasures work, played and liked (`papyrus/PAX/Countermeasures.psc`, settings at the top). The helmet's return fire works: lobbed smoke canisters, smoke alone where they land (owner, 2026-12-26) (`papyrus/PAX/ReturnFire.psc`, settings at the top; `RETURN_DAMAGE` in `build/juggernaut.py`).
 - Quick rebuild: `build/juggernaut-quick.sh`.
 - The name is open; Juggernaut is the working title.
 
 ## Next
 1. Not sure yet: a settler right beside the enemies when the ram plate goes off (settlers nearby were fine). The racks beside the neck look good (owner, 2026-12-26).
-2. Countermeasures are done but for the 20 second cooldown, not played. Then return fire ([`notes.md`](notes.md), "Test first").
+2. The return fire's smoke clears by itself (owner, 2026-12-26). Half damage on the countermeasures seems right (owner, 2026-12-26, standing still under fire). The owner thinks energy resistance is "kinda bugged": to look into, together.
 3. Paint: judge the trim in game, by day and indoors. `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 4. **Design in progress, no build until the owner says so:** the seven-point unlock system ([`notes.md`](notes.md), "The system") and the mod list the owner edits ([`mods.md`](mods.md)).
 
