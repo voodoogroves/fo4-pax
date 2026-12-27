@@ -44,6 +44,7 @@ All in `build/test/build_kaiju.py`, no script of ours. Lining F on every piece.
 **Play checklist**
 - [ ] Aura: hurts enemies close by in a fight; settlers and companions untouched
 - [ ] Right arm: a punched human loses health to both poison and bleed
+- [ ] Right arm: more punches restart the 5 seconds and do not stack (owner: it should not stack)
 - [ ] Left arm: a punched enemy gets the recon marker, and it clears when they die
 - [ ] Legs, rebar, Medic Pump and the HUD work
 - [ ] The poisoned look still shows on the torso
