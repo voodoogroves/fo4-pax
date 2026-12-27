@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Mock up Kaiju, the raider boss's T-45 (flat colours; no game model is written). Standard library only.
 
-  python3 -I mockup_kaiju.py NAME [horn=20] [style=0] [lean=42] [gun=1.25] [size=600] [close=0]
+  python3 -I mockup_kaiju.py NAME [horn=24] [style=1] [lean=42] [gun=1.25] [size=600] [close=0]
 
-style: 0 horns sweep out and curl up, 1 out and curl forward, 2 out and curl down.  close=1 draws only what is above z 95.
+style: horns 0 curl up, 1 forward and up (the owner's pick), 2 down.  fan: the size of the Gorgon's blades (0 = off).  fins: size of the scrap fins.
+The Gorgon is Automatron's Assaultron variant; her back plate is assaultronwastelandreararmor_08, two halves with three blades each.
+Shoulders: the Hag's left arm (assaultronwastelandarmleftarmor_09) on his left, the Gorgon's (_10, mirrored) on his right; hag=, gorgon= and
+tilt= set their sizes and how far they lean out. Calves: sentryrearlegwastelandarmor_01, one a leg, calf= its size.
+The shin plates are from sentryarmleftwastelandarmor_09 (both: baunpack "DLCRobot - Main.ba2" into work/kaiju/src).  close=1 draws only what is above z 95.
 Gomora is the reference: crescent horns, a nose horn, two rows of spines. Needs the Whisperer's horn models in work/whisperer and
 the pipe gun parts in work/kaiju/src (baunpack "Fallout4 - Meshes.ba2" -- the four names in GUN). Pictures go to work/renders/kaiju.
 Coordinates: X to the wearer's right, Y forward, Z up. The spines, studs, claws and belly plate are generated here, not game parts.
@@ -21,11 +25,11 @@ add, sub, mul, norm, cross = (W[k] for k in ("add", "sub", "mul", "norm", "cross
 GUN = MAIN + "/work/kaiju/src/meshes/weapons/handmade/"
 BIG = MAIN + "/work/whisperer/meshes/actors/dlc04/brahmiluff/lbrahmiluffhorns01.nif"
 SMALL = MAIN + "/work/whisperer/meshes/actors/brahmin/characterassets/brahminhorns01l.nif"
-SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE = range(1, 11)
+SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE = range(1, 12)
 COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
-                         (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60))]
+                         (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60), (170, 176, 186))]
 
-o = dict(horn=20.0, style=0, lean=42.0, gun=1.25, size=600, close=0)
+o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=0.75, fins=0.72, hag=1.1, gorgon=1.05, tilt=38, calf=0.58)
 name = sys.argv[1]
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
 rnd = random.Random(45)
@@ -102,10 +106,36 @@ def back(x, z):
     return -y if y is not None else None
 
 
+def pieces(path):
+    q = next(iter(Nif(path).shapes()))
+    return q, sorted(L["loose_parts"](q), key=len, reverse=True)
+
+
+def middle(q, tris):
+    ids = {i for t in tris for i in t}
+    return tuple(sum(q["verts"][i][k] for i in ids) / len(ids) for k in range(3))
+
+
+def refit(q, tris, pivot, src, dst, at, scale):
+    """Turn tris from the frame src (two directions, the second squared up to the first) to the frame dst, pivot landing on at."""
+    def square(a, b):
+        a = norm(a); c = norm(cross(a, b)); return a, cross(c, a), c
+    A, B = square(*src), square(*dst)
+    ids = sorted({i for t in tris for i in t}); m = {v: n for n, v in enumerate(ids)}
+    dot = lambda a, b: sum(x * y for x, y in zip(a, b))
+    verts = []
+    for i in ids:
+        d = sub(q["verts"][i], pivot); w = [dot(d, a) * scale for a in A]
+        verts.append(add(at, tuple(sum(w[j] * B[j][k] for j in range(3)) for k in range(3))))
+    return verts, [tuple(m[i] for i in t) for t in tris]
+
+
+ROBOT = MAIN + "/work/kaiju/src/meshes/actors/dlc01/robot/parts/"
+
 # 1. the crescent and the nose horn
 style = int(o["style"])
-out = [(1, -.05, .45), (1, .1, .3), (1, 0, .5)][style]
-tip = [(0, -.1, 1), (0, 1, .5), (.2, .3, -1)][style]
+out = [(1, -.05, .45), (1, .08, .42), (1, 0, .5)][style]
+tip = [(0, -.1, 1), (0, 1, 1.15), (.2, .3, -1)][style]
 v, t = W["horn_on"](BIG, "horn0", (8.0, -4.0, 148.5), out, tip, o["horn"], 1.0)
 both(HORN, v, t)
 v, t = W["tusk"](SMALL, (0, 8.0, 142.5), (0, .62, .78), 8.5, "horn0", (0, 1, 0))
@@ -117,10 +147,66 @@ for z, length, width, x in ((139, 11, 8, 8.5), (131.5, 18, 10, 10), (122.5, 22, 
     y = back(x, z)
     y = -24 if y is None else y
     rise = .55 if z > 100 else .2
+    length *= o["fins"] if o["fan"] and z > 100 else 1
     o_ = norm((math.sin(lean), -math.cos(lean), rise))
     up = norm(sub((0, 0, 1), mul(o_, o_[2])))
     both(SPINE, *spine((x, y + 1.5, z), o_, up, length, width))
     both(REBAR, *tube([(x - 1.0, y + 1.5, z - width * .3), add((x - 1.0, y + 1.5, z - width * .3), mul(o_, length * .62))], [.55, .45]))
+
+# 2b. the Gorgon's back plate, one half a side: loose parts 4, 5, 6 are the blades of one half, 13 its plate, 21 to 23 the clips
+if o["fan"]:
+    q, ps = pieces(ROBOT + "assaultron/assaultronwastelandreararmor_08.nif")
+    blades = [ps[i] for i in (3, 4, 5)]
+    root = middle(q, ps[12])
+    grow = sub(middle(q, [t for b in blades for t in b]), root)
+    across = sub(middle(q, blades[0]), middle(q, blades[2]))
+    half = [t for i in (3, 4, 5, 12, 20, 21, 22) for t in ps[i]]
+    v, t = refit(q, half, root, (grow, across), ((.72, -.42, .55), (.5, -.6, -1)), (17.5, -30.5, 121.0), o["fan"])
+    both(BLADE, v, t)
+
+# 2c. spiked plates on the shins, corrugated plates on the thighs, chain link between them
+legs = [p for p in suit if "Leg" in p[1][0]["name"]]
+q, ps = pieces(ROBOT + "sentrybot/sentryarmleftwastelandarmor_09.nif")
+plate = max((g for g in ps[1:5]), key=lambda g: -abs(len(g) - len(ps[3])))
+c = middle(q, plate)
+spikes = [g for g in ps if len(g) <= 12 and math.dist(middle(q, g), c) < 16]
+n_ = (0, 0, 0)
+for a, b, d in ([q["verts"][i] for i in t] for t in plate):          # both faces cancel, so add them all the same way round
+    m_ = cross(sub(b, a), sub(d, a))
+    n_ = add(n_, mul(m_, 1 if sum(x * y for x, y in zip(m_, n_)) >= 0 else -1))
+if sum(x * y for x, y in zip(n_, sub(middle(q, [t for g in spikes for t in g]), c))) < 0:
+    n_ = mul(n_, -1)
+_, long = W["principal"]([q["verts"][i] for i in {i for t in plate for i in t}])
+v, t = refit(q, plate + [t for g in spikes for t in g], c, (long, n_), ((.09, .05, 1), (.1, 1, 0)), (18.5, (front(legs, 18.5, 30) or 8) + 1.8, 31), .62)
+both(PLATE, v, t)
+N, M = 33, 8
+rows = [58 + 20.0 * j / (M - 1) for j in range(M)]
+tops = [sorted(y for y in (front(legs, 12.5 + k, z) for k in range(10)) if y is not None)[-2] for z in rows]
+slope = (tops[-1] - tops[0]) / 20.0
+base = max(y - slope * (z - 58) for y, z in zip(tops, rows))
+verts = [(x, base + slope * (z - 58) + .8 - .05 * (x - 17) ** 2 + .5 * math.cos(i * math.pi / 2), z)
+         for z in rows for i in range(N) for x in [10.5 + 13.0 * i / (N - 1)]]
+both(PLATE, verts, [q_ for j in range(M - 1) for i in range(N - 1) for a in [j * N + i] for q_ in ((a, a + 1, a + N + 1), (a, a + N + 1, a + N))])
+
+# 2d. shoulders: the Hag's bands and blades on the left, the Gorgon's spiked plate on the right (part numbers less one)
+def shoulder(name, chosen, pivot, at, size, flip):
+    q, ps = pieces(ROBOT + "assaultron/" + name)
+    a = math.radians(o["tilt"])
+    v, t = refit(q, [t for i in chosen for t in ps[i]], pivot, ((0, 0, 1), (1, 0, 0)), ((-math.sin(a), 0, math.cos(a)), (math.cos(a), 0, math.sin(a))), at, size)
+    if flip:
+        v, t = [(-x, y, z) for x, y, z in v], [(a, c, b) for a, b, c in t]
+    put(BLADE, v, t)
+
+
+shoulder("assaultronwastelandarmleftarmor_09.nif", (1, 2, 8, 9, 10, 13, 14), (-33, -3.6, 107), (-33.5, -7, 131), o["hag"], False)
+shoulder("assaultronwastelandarmleftarmor_10.nif", (1, 3, 6, 7, 8, 9, 11, 12, 13, 14), (-29, -1, 109), (-31.5, -7, 131), o["gorgon"], True)
+
+# 2e. the sentry's rear leg plates down the calves, stood upright
+q, ps = pieces(ROBOT + "sentrybot/sentryrearlegwastelandarmor_01.nif")
+calf = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in legs]
+rear_y = max(y for y in (front(calf, 18 + dx, z) for dx in (-3, 0, 3) for z in (28, 34, 40, 46)) if y is not None)
+v, t = refit(q, [t for g in ps for t in g], (0, -56, 43), ((0, 18, 24), (1, 0, 0)), ((0, .06, 1), (1, 0, 0)), (18.0, -rear_y + 1.0, 36), o["calf"])
+both(PLATE, v, t)
 
 # 3. a pipe gun on each shoulder, in a rebar cradle, fed from a drum between the spine rows
 g, at = o["gun"], (21.5, -19.0, 146.8)
@@ -128,10 +214,25 @@ flat = lambda p: p
 part(GUN + "recievers/piperifle.nif", at, g, flat, lambda n: "BoxMag" not in n and "Casing" not in n)
 part(GUN + "barrels/piperiflefinnedbarrel.nif", add(at, (0, 26.38 * g, 1.02 * g)), g, flat)
 for y in (-13.0, 3.0):
-    both(REBAR, *tube(curve((15.5, y, 137), (17.5, y, 147.5), (21.5, y, 143.6)), [.6] * 9))
-    both(REBAR, *tube(curve((27.5, y, 135), (27.0, y, 147.5), (21.5, y, 143.6)), [.6] * 9))
+    both(FRAME, *tube([(16.0, y, 143.2), (27.0, y, 143.2)], [1.5, 1.5], 4))
+    both(REBAR, *tube(curve((15.5, y, 137), (17.5, y, 147.5), (21.5, y, 143.6)), [1.0] * 9))
+    both(REBAR, *tube(curve((27.5, y, 135), (27.0, y, 147.5), (21.5, y, 143.6)), [1.0] * 9))
 part(GUN + "magazines/piperifledrummag.nif", (1.0, -34.0, 133.5), 1.05, flat, lambda n: "45" not in n, DRUM)
 both(DRUM, *tube(curve((4.5, -34, 134.5), (10, -36, 152), (20.8, -15.0, 147.4), 14), [1.0] * 15, 6))
+
+top = [(c, (dict(s, verts=[(x, z, y) for x, y, z in s["verts"]]), t)) for c, (s, t) in suit if "Arm" in s["name"]]
+for way in (1, -1):                                   # chain link: crossing wires laid over the shoulder plate
+    for k in range(-14, 15):
+        run = []
+        for i in range(25):
+            x, y = 22 + 16 * i / 24, -7 + way * (k * 2.6 + (i - 12) * .67)
+            h = front(top, x, y + .01) if -17 < y < 3 else None
+            if h is None or h < 118:
+                if len(run) > 1: both(FRAME, *tube(run, [.22] * len(run), 4))
+                run = []
+            else:
+                run.append((x, y, h + .7))
+        if len(run) > 1: both(FRAME, *tube(run, [.22] * len(run), 4))
 
 # 4. the core, left in plain sight between the rows
 put(CORE, *tube([(0, -24, 111.7), (0, -32.5, 111.7)], [2.4, 2.4], 14))

@@ -16,7 +16,13 @@
 - **Back (owner): two rows of spines, finning out slightly.** Scrap steel fins on rebar, tallest at the shoulder blades (proposed).
 - **Helmet (owner): the horns dropped from the Dark Whisperer's helmet.** The Brahmiluff pair as the crescent, a small brahmin horn on the nose (proposed). The Whisperer still wears the same pair on its shoulders.
 - **Shoulders (owner): pipe guns.** One automatic pipe rifle a side in a rebar cradle, fed from drums between the spine rows (proposed).
-- **Raider bits (owner):** wire mesh, chain link, rebar, corrugated steel. In the mockup so far: corrugated belly, rebar studs. Not yet: mesh, chain link, anything on the legs.
+- **Raider bits (owner):** wire mesh, chain link, rebar, corrugated steel. In the mockup so far: corrugated belly, rebar studs. Chain link on the shoulders, corrugated plates on the thighs.
+- **Robot parts (owner's ideas; fit and sizes proposed), all from Automatron:**
+  - Back: the Gorgon's rear plate, `assaultronwastelandreararmor_08`, split into its two halves, three curved blades a side, beside smaller scrap fins.
+  - Left shoulder: the Hag's left arm, `assaultronwastelandarmleftarmor_09` (bands and three curved blades). Right shoulder: the Gorgon's left arm, `_10`, mirrored (plate with cone spikes). Which tier is on which side was read from their records.
+  - Calves: `sentryrearlegwastelandarmor_01`, one a leg. Shins (proposed): the spiked plate of `sentryarmleftwastelandarmor_09`.
+- **Horns (owner):** forward, and pointing up a bit more than the first try.
+- **Known problems in the mockup:** the T-45 shoulder pokes through the Gorgon plate; the back blades pass close behind the arms and shoulders, so check them with the arms moving.
 - **Claws with venom (owner):** a poison attack. Drawn as three rebar talons over each fist and a jar on the forearm (proposed).
 - **Mods (owner):** two a piece like Aegis, one from a curated list for the frame and one of ours.
 - **Order (owner):** Aegis cannot be upgraded until Kaiju is beaten and his holotape taken. Tape and placement come later.
