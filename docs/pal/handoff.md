@@ -1,7 +1,7 @@
 # Settlement PAL: handoff
 
 Phase: Prototype (Construction PAL, first fit; Security and Medic PAL are concept)
-Updated: 2026-12-27. Branch `feature/pal`, not pushed. Direction and look: [`notes.md`](notes.md). Construction PAL: [`sheet`](construction/sheet.md), [`words`](construction/text.md).
+Updated: 2026-12-27. Merged to `main` 2026-12-27 (branch `feature/pal`). Direction and look: [`notes.md`](notes.md). Construction PAL: [`sheet`](construction/sheet.md), [`words`](construction/text.md).
 
 - **A mod of its own (owner, 2026-12-27):** plugin `PAL.esp`, MO2 mod `PAL`, base game only, works without PAX and shares its build tools. Moved out of PAX the same day (it was "Buddy" there, never released); the look, models and numbers did not change, and `PAX.esp` is byte for byte its records from before. Pieces crafted as "Buddy" are gone from saves. **Not played as PAL yet**: craft them again, in the "PAL" tab of the Chemistry Station.
 
