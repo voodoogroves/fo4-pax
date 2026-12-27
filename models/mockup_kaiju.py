@@ -13,8 +13,9 @@ Lower legs, forearms and belly: the sentry's Wasteland plates through Aegis's ow
 belly), which works because they share the factory plates' bones and coordinates. shell=, cuff=, front= pick the plate number (0 = none),
 fin= the size of Carnage's left leg (plate 03, a half barrel with a studded fin over the knee; 0 = plate shell= on both legs), belt= the spiked
 waist band's, barbs=1 adds plate 10's spikes to the chest. The robots, read in their records: Carnage chest 06, left leg 03; Ahab 10 all over;
-the Butcher 05 to 08 (Berserker's source). cuffsize=, bellysize= the sizes. With shell=0 the shins get a plate of their own:
-the shin plates are from sentryarmleftwastelandarmor_09 (both: baunpack "DLCRobot - Main.ba2" into work/kaiju/src).  close=1 draws only what is above z 95, low=1 only the legs.
+the Butcher 05 to 08 (Berserker's source). cuffsize=, bellysize= the sizes, chestz= the chest plate's height, chestw= its width (.8 = Aegis's). With shell=0 the shins get a plate of their own:
+the shin plates are from sentryarmleftwastelandarmor_09 (both: baunpack "DLCRobot - Main.ba2" into work/kaiju/src).  close=1 draws only what is above z 95, low=1 only the legs. tex=1 draws the game's own textures (texfast.py;
+unpack them into work/kaiju/src first, the list is in docs/kaiju/notes.md); parts made up here stay flat.
 Gomora is the reference: crescent horns, a nose horn, two rows of spines. Needs the Whisperer's horn models in work/whisperer and
 the pipe gun parts in work/kaiju/src (baunpack "Fallout4 - Meshes.ba2" -- the four names in GUN). Pictures go to work/renders/kaiju.
 Coordinates: X to the wearer's right, Y forward, Z up. The spines, studs, claws and belly plate are generated here, not game parts.
@@ -36,20 +37,38 @@ SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE = range(1
 COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
                          (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60), (170, 176, 186))]
 
-o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, barbs=1, fin=0.9, belt=0.8, low=0)
+o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0)
 name = sys.argv[1]
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
 rnd = random.Random(45)
 kit = []
 
 
-def put(colour, verts, tris):
-    kit.append((colour, ({"verts": verts, "tris": tris, "name": "", "weights": [], "bones": []}, tris)))
+if o["tex"]:
+    T = runpy.run_path(os.path.join(HERE, "texfast.py"))
+    BRUSH = T["paint"]([MAIN + "/work/kaiju/src", os.path.expanduser("~/Games/pax-build/extracted")])
+    # the receiver names no material, and its bare texture is gray numbers that need the palette in the pipe rifle's own material
+    BRUSH.made["textures\\weapons\\handmade\\piperifle\\piperifle_d.dds"] = BRUSH.read("materials/weapons/handmade/piperifle/piperifle.bgsm", None, -1)
+    for reader in (Nif, place["Nif"], W["Nif"]):
+        T["coat"](reader, BRUSH)
 
 
-def both(colour, verts, tris):
-    put(colour, verts, tris)
-    put(colour, [(-x, y, z) for x, y, z in verts], [(a, c, b) for a, b, c in tris])
+def skin(q, tris=None):
+    """A shape's texture and coordinates, for put(); with tris, only their vertices, in the order refit() and the horns keep them."""
+    if "uv" not in q:
+        return {}
+    ids = range(len(q["verts"])) if tris is None else sorted({i for t in tris for i in t})
+    return {"uv": [q["uv"][i] for i in ids], "paint": q["paint"]}
+
+
+def put(colour, verts, tris, coat={}):
+    assert not coat or len(coat["uv"]) == len(verts)
+    kit.append((colour, (dict({"verts": verts, "tris": tris, "name": "", "weights": [], "bones": []}, **coat), tris)))
+
+
+def both(colour, verts, tris, coat={}):
+    put(colour, verts, tris, coat)
+    put(colour, [(-x, y, z) for x, y, z in verts], [(a, c, b) for a, b, c in tris], coat)
 
 
 def tube(points, radii, sides=8):
@@ -98,7 +117,7 @@ def part(path, at, scale, turn=lambda v: v, only=None, colour=GUNC, twice=True):
         if only and not only(s["name"]):
             continue
         v = [add(at, mul(turn(p), scale)) for p in s["verts"]]
-        (both if twice else put)(colour, v, s["tris"])
+        (both if twice else put)(colour, v, s["tris"], skin(s))
 
 
 bones = place["skeleton"](PA + "skeleton.nif")
@@ -140,13 +159,18 @@ def refit(q, tris, pivot, src, dst, at, scale):
 ROBOT = MAIN + "/work/kaiju/src/meshes/actors/dlc01/robot/parts/"
 
 # 1. the crescent and the nose horn
+def horn_skin(path):
+    q, ps = pieces(path)
+    return skin(q, ps[0])
+
+
 style = int(o["style"])
 out = [(1, -.05, .45), (1, .08, .42), (1, 0, .5)][style]
 tip = [(0, -.1, 1), (0, 1, 1.15), (.2, .3, -1)][style]
 v, t = W["horn_on"](BIG, "horn0", (8.0, -4.0, 148.5), out, tip, o["horn"], 1.0)
-both(HORN, v, t)
+both(HORN, v, t, horn_skin(BIG))
 v, t = W["tusk"](SMALL, (0, 8.0, 142.5), (0, .62, .78), 8.5, "horn0", (0, 1, 0))
-put(HORN, v, t)
+put(HORN, v, t, horn_skin(SMALL))
 
 # 2. two rows of spines, tallest at the shoulder blades, each leaning out
 lean = math.radians(o["lean"])
@@ -191,7 +215,7 @@ if o["fan"]:
         v = [(x, y + dy, z) for x, y, z in v]
         print("gorgon %s: seam z %.1f..%.1f at x %.1f; reach x %.1f, y %.1f..%.1f, z %.1f..%.1f" % ((label, mid_z - 14.7 * size, mid_z + 14.7 * size, line,
               max(p[0] for p in v)) + tuple(f(p[k] for p in v) for k in (1, 2) for f in (min, max))))
-        both(BLADE, v, t)
+        both(BLADE, v, t, skin(q, half))
 
     fan("inner", o["line"], o["fanz"], o["sweep"], o["up"], o["fan"])
     if o["line2"]:
@@ -229,7 +253,7 @@ def shoulder(name, chosen, pivot, at, size, flip):
     v, t = refit(q, [t for i in chosen for t in ps[i]], pivot, ((0, 0, 1), (1, 0, 0)), ((-math.sin(a), 0, math.cos(a)), (math.cos(a), 0, math.sin(a))), at, size)
     if flip:
         v, t = [(-x, y, z) for x, y, z in v], [(a, c, b) for a, b, c in t]
-    put(BLADE, v, t)
+    put(BLADE, v, t, skin(q, [t for i in chosen for t in ps[i]]))
 
 
 shoulder("assaultronwastelandarmleftarmor_09.nif", (1, 2, 8, 9, 10, 13, 14), (-33, -3.6, 107), (-33.5, -7, 131), o["hag"], False)
@@ -240,11 +264,13 @@ q, ps = pieces(ROBOT + "sentrybot/sentryrearlegwastelandarmor_01.nif")
 calf = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in legs]
 rear_y = max(y for y in (front(calf, 18 + dx, z) for dx in (-3, 0, 3) for z in (28, 34, 40, 46)) if y is not None)
 v, t = refit(q, [t for g in ps for t in g], (0, -56, 43), ((0, 18, 24), (1, 0, 0)), ((0, .06, 1), (1, 0, 0)), (18.0, -rear_y + 1.0, 36), o["calf"])
-both(PLATE, v, t)
+both(PLATE, v, t, skin(q, [t for g in ps for t in g]))
 
 # 2f. the sentry's Wasteland plates, fitted the way Aegis's factory ones are
 S = runpy.run_path(os.path.join(HERE, "writesentry.py"))
 G = S["sleeve_map"].__globals__
+if o["tex"]:
+    T["coat"](G["place"]["Nif"], BRUSH)
 pl, meshes = G["place"], os.path.expanduser("~/Games/pax-build/extracted/meshes/")
 sbones = pl["skeleton"](meshes + "actors/robot/characterassets/skeletonsentrybodypart.nif")
 SENTRY = ROBOT + "sentrybot/"
@@ -265,7 +291,7 @@ if o["shell"]:                                          # the lower legs: Aegis'
         if side == "left" and o["fin"]:
             q, ps = pieces(SENTRY + "sentryleftlegwastelandarmor_03.nif")
             v, t = refit(q, [t for g in ps for t in g], (-43.5, 45.0, 24.0), ((.45, -.45, .77), (-.6, .6, .5)), ((.02, -.05, 1), (-.25, 1, 0)), (-18.5, 3.0, 32.0), o["fin"])
-            put(BLADE, v, t)
+            put(BLADE, v, t, skin(q, [t for g in ps for t in g]))
             continue
         base = SENTRY + "sentry%slegwastelandarmor_05.nif" % other      # plates 08 and 10 are 05 with more welded on, in the same place
         wide = (.65, 1.0, .75)
@@ -275,7 +301,7 @@ if o["shell"]:                                          # the lower legs: Aegis'
         for sh in Nif(SENTRY + "sentry%slegwastelandarmor_%02d.nif" % (other, o["shell"])).shapes():
             lo, hi = ([f(p[k] for p in q0["verts"]) for k in range(3)] for f in (min, max))
             mid = [(l + h) / 2 for l, h in zip(lo, hi)]
-            put(PLATE, [move(tuple(mid[k] + wide_[k] * (p[k] - mid[k]) for k in range(3))) for wide_ in [(wide[0], wide[2], wide[1])] for p in sh["verts"]], sh["tris"])
+            put(PLATE, [move(tuple(mid[k] + wide_[k] * (p[k] - mid[k]) for k in range(3))) for wide_ in [(wide[0], wide[2], wide[1])] for p in sh["verts"]], sh["tris"], skin(sh))
             print(side, "leg", [[round(c, 1) for c in q] for q in L["bounds"]([kit[-1]])])
 if o["cuff"]:
     G["SLEEVE_SHRINK"] = o["cuffsize"]
@@ -287,16 +313,17 @@ if o["cuff"]:
         tb = bones[G["ARMS"][piece][1] + "Arm_ForeArm1"]
         for sh in Nif(SENTRY + "sentryarm%swastelandarmor_%02d.nif" % (word, o["cuff"])).shapes():
             keep = [t for g in L["loose_parts"](sh) if on_bone(sh, g, "forearm") for t in g]
-            put(BLADE, [pl["to_model"](tb, fn(p)) for p in sh["verts"]], keep)
+            put(BLADE, [pl["to_model"](tb, fn(p)) for p in sh["verts"]], keep, skin(sh))
     pl["posed"] = old
 if o["front"]:
-    L["belly"](o["bellysize"], .8, (0, 1.5, 112))
+    L["belly"](o["bellysize"], o["chestw"], (0, 1.5, o["chestz"]))
     move = L["moved"].last_move
+    print("torso front by height", [(z, round(front(torso, .01, z + .01) or 0, 1)) for z in range(84, 142, 4)])
     for n, chosen in ((o["front"], None), (10, range(19, 30)) if o["barbs"] else (0, None)):
         for sh in pl["posed"](SENTRY + "sentrywastelandfrontarmor_%02d.nif" % n, sbones) if n else ():
             v = [move(p) for p in sh["verts"]]          # plate 10's cage of ribs climbs over his face: keep what stays under the chin
             gs = sorted(L["loose_parts"](sh), key=len, reverse=True)
-            put(BLADE, v, [t for k, g in enumerate(gs) if (chosen is None or k in chosen) and max(v[i][2] for t in g for i in t) < 134 for t in g])
+            put(BLADE, v, [t for k, g in enumerate(gs) if (chosen is None or k in chosen) and max(v[i][2] for t in g for i in t) < 22 + o["chestz"] for t in g], skin(sh))
             print("front %d" % n, [[round(c, 1) for c in q] for q in L["bounds"]([kit[-1]])])
 if o["belt"]:                                           # the waist band: one plate over each of the robot's three legs, of which only the front one suits hips
     q, ps = pieces(SENTRY + "sentrywaistwastelandarmor_03.nif")
@@ -305,7 +332,7 @@ if o["belt"]:                                           # the waist band: one pl
     mid = [(l + h) / 2 for l, h in zip(lo, hi)]
     print("belt as posed", [[round(c) for c in q] for q in (lo, hi)])
     put(PLATE, [(o["belt"] * (x - mid[0]), 1.0 + o["belt"] * (y - mid[1]), 86 + o["belt"] * (z - mid[2])) for x, y, z in P["verts"]],
-        [t for g in L["loose_parts"](P) if middle(P, g)[2] > mid[2] for t in g])
+        [t for g in L["loose_parts"](P) if middle(P, g)[2] > mid[2] for t in g], skin(P))
     print("belt", [[round(c, 1) for c in q] for q in L["bounds"]([kit[-1]])])
 
 # 3. a pipe gun on each shoulder, in a rebar cradle, fed from a drum between the spine rows
@@ -373,6 +400,10 @@ if o["low"]:
 if o["close"]:
     parts = [(c, (s, [t for t in tr if min(s["verts"][i][2] for i in t) > 95])) for c, (s, tr) in parts]
     parts = [p for p in parts if p[1][1]]
+if o["tex"]:                                            # beside real textures the parts made up here wear dull steel and rust
+    F = T
+    for c, rgb in ((REBAR, (104, 66, 46)), (PLATE, (118, 104, 92)), (DRUM, (92, 78, 52)), (FRAME, (62, 60, 60)), (VENOM, (104, 170, 60)), (SPINE, (110, 80, 62))):
+        COLS[c - 1] = (0, rgb)
 views = F["render"].__globals__["VIEWS"]
 views[2] = ("back left, above", (1, 1, -.45), (0, 0, 1))
 views[5] = ("front right, above", (-1, -1, -.3), (0, 0, 1))

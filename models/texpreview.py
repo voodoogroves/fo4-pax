@@ -68,9 +68,14 @@ class Paint:
             n = struct.unpack_from("<I", nif.d, at + 36)[0]
             return tuple(min(255, max(0, int(255 * c))) for c in struct.unpack_from("<3f", nif.d, at + 44 + n + 16))
         key = nif.string(struct.unpack_from("<i", nif.d, at + 4)[0]).lower().replace("\\", "/")
-        if key not in self.made:
-            self.made[key] = self.read(key, nif, struct.unpack_from("<i", nif.d, at + 40)[0])
-        return self.made[key]
+        textures = struct.unpack_from("<i", nif.d, at + 40)[0]
+        mark = key
+        if not key and textures >= 0:                      # no material: remember it by its texture, or all such shapes would share the first one's
+            nif.p = nif.blocks[textures][1]
+            mark = [nif._sized() for _ in range(nif._u("I"))][0].lower()
+        if mark not in self.made:
+            self.made[mark] = self.read(key, nif, textures)
+        return self.made[mark]
 
     def read(self, key, nif, textures):
         names = []
