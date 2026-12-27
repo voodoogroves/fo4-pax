@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Mock up Kaiju, the raider boss's T-45 (flat colours; no game model is written). Standard library only.
+
+  python3 -I mockup_kaiju.py NAME [horn=20] [style=0] [lean=42] [gun=1.25] [size=600] [close=0]
+
+style: 0 horns sweep out and curl up, 1 out and curl forward, 2 out and curl down.  close=1 draws only what is above z 95.
+Gomora is the reference: crescent horns, a nose horn, two rows of spines. Needs the Whisperer's horn models in work/whisperer and
+the pipe gun parts in work/kaiju/src (baunpack "Fallout4 - Meshes.ba2" -- the four names in GUN). Pictures go to work/renders/kaiju.
+Coordinates: X to the wearer's right, Y forward, Z up. The spines, studs, claws and belly plate are generated here, not game parts.
+"""
+import math, os, random, runpy, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+MAIN = REPO.split("/work/wt-")[0]                    # a worktree has no work/ of its own
+L = runpy.run_path(os.path.join(HERE, "juggernaut_scratch/lib.py"))
+F = runpy.run_path(os.path.join(HERE, "juggernaut_scratch/fast.py"))
+W = runpy.run_path(os.path.join(HERE, "mockup_whisperer.py"))
+Nif, PA, place, front = L["Nif"], L["PA"], L["place"], L["front"]
+add, sub, mul, norm, cross = (W[k] for k in ("add", "sub", "mul", "norm", "cross"))
+GUN = MAIN + "/work/kaiju/src/meshes/weapons/handmade/"
+BIG = MAIN + "/work/whisperer/meshes/actors/dlc04/brahmiluff/lbrahmiluffhorns01.nif"
+SMALL = MAIN + "/work/whisperer/meshes/actors/brahmin/characterassets/brahminhorns01l.nif"
+SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE = range(1, 11)
+COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
+                         (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60))]
+
+o = dict(horn=20.0, style=0, lean=42.0, gun=1.25, size=600, close=0)
+name = sys.argv[1]
+o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
+rnd = random.Random(45)
+kit = []
+
+
+def put(colour, verts, tris):
+    kit.append((colour, ({"verts": verts, "tris": tris, "name": "", "weights": [], "bones": []}, tris)))
+
+
+def both(colour, verts, tris):
+    put(colour, verts, tris)
+    put(colour, [(-x, y, z) for x, y, z in verts], [(a, c, b) for a, b, c in tris])
+
+
+def tube(points, radii, sides=8):
+    """A round bar along `points`, one radius per point; a radius near 0 makes a tip."""
+    verts, tris = [], []
+    for i, p in enumerate(points):
+        d = norm(sub(points[min(i + 1, len(points) - 1)], points[max(i - 1, 0)]))
+        u = norm(cross(d, (0.3, 1, 0.2) if abs(d[1]) < 0.9 else (1, 0, 0)))
+        v = cross(d, u)
+        for k in range(sides):
+            a = 2 * math.pi * k / sides
+            verts.append(add(p, add(mul(u, radii[i] * math.cos(a)), mul(v, radii[i] * math.sin(a)))))
+    for i in range(len(points) - 1):
+        for k in range(sides):
+            a, b = i * sides + k, i * sides + (k + 1) % sides
+            tris += [(a, b, b + sides), (a, b + sides, a + sides)]
+    for ring in (0, len(points) - 1):
+        tris += [(ring * sides, ring * sides + k, ring * sides + k + 1) for k in range(1, sides - 1)]
+    return verts, tris
+
+
+def curve(a, mid, b, n=8):
+    """Points on a bend from a to b that is pulled toward mid."""
+    return [tuple((1 - t) ** 2 * a[k] + 2 * t * (1 - t) * mid[k] + t * t * b[k] for k in range(3)) for t in (i / n for i in range(n + 1))]
+
+
+def spine(root, out, up, length, width, thick=0.7):
+    """A cut-steel fin: a jagged blade with its base along `up`, growing along `out`."""
+    side = norm(cross(out, up))
+    edge = [(0, -.5), (0, .5), (.3, .46), (.34, .34), (.62, .34), (.66, .22), (1.0, .16), (.72, -.02), (.68, -.14), (.4, -.2), (.36, -.34)]
+    edge = [(a + (rnd.uniform(-.03, .03) if 0 < a < 1 else 0), b) for a, b in edge]
+    pts = [add(root, add(mul(out, a * length), mul(up, b * width))) for a, b in edge]
+    n = len(pts)
+    verts = [add(p, mul(side, thick / 2)) for p in pts] + [sub(p, mul(side, thick / 2)) for p in pts]
+    mid = add(root, add(mul(out, .33 * length), mul(up, .02 * width)))
+    verts += [add(mid, mul(side, thick / 2)), sub(mid, mul(side, thick / 2))]
+    tris = []
+    for i in range(n):
+        j = (i + 1) % n
+        tris += [(i, j, 2 * n), (n + j, n + i, 2 * n + 1), (i, n + i, n + j), (i, n + j, j)]
+    return verts, tris
+
+
+def part(path, at, scale, turn=lambda v: v, only=None, colour=GUNC, twice=True):
+    for s in Nif(path).shapes():
+        if only and not only(s["name"]):
+            continue
+        v = [add(at, mul(turn(p), scale)) for p in s["verts"]]
+        (both if twice else put)(colour, v, s["tris"])
+
+
+bones = place["skeleton"](PA + "skeleton.nif")
+suit = [(SUIT, (q, q["tris"])) for n in ("body", "helmet", "larm", "rarm", "lleg", "rleg") for q in place["posed"](PA + "mods/pa_t45_%s.nif" % n, bones)]
+suit += [(FRAME, (q, q["tris"])) for q in place["posed"](PA + "frame.nif", bones)]
+torso = [p for p in suit if "Body" in p[1][0]["name"]]
+rear = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in suit if "Body" in s["name"] or "Frame" in s["name"]]
+
+
+def back(x, z):
+    y = front(rear, x + .01, z + .01)
+    return -y if y is not None else None
+
+
+# 1. the crescent and the nose horn
+style = int(o["style"])
+out = [(1, -.05, .45), (1, .1, .3), (1, 0, .5)][style]
+tip = [(0, -.1, 1), (0, 1, .5), (.2, .3, -1)][style]
+v, t = W["horn_on"](BIG, "horn0", (8.0, -4.0, 148.5), out, tip, o["horn"], 1.0)
+both(HORN, v, t)
+v, t = W["tusk"](SMALL, (0, 8.0, 142.5), (0, .62, .78), 8.5, "horn0", (0, 1, 0))
+put(HORN, v, t)
+
+# 2. two rows of spines, tallest at the shoulder blades, each leaning out
+lean = math.radians(o["lean"])
+for z, length, width, x in ((139, 11, 8, 8.5), (131.5, 18, 10, 10), (122.5, 22, 11, 10.5), (113, 18.5, 10.5, 10), (104.5, 14, 9, 8.5), (97, 10, 7.5, 7), (90.5, 7, 6, 6)):
+    y = back(x, z)
+    y = -24 if y is None else y
+    rise = .55 if z > 100 else .2
+    o_ = norm((math.sin(lean), -math.cos(lean), rise))
+    up = norm(sub((0, 0, 1), mul(o_, o_[2])))
+    both(SPINE, *spine((x, y + 1.5, z), o_, up, length, width))
+    both(REBAR, *tube([(x - 1.0, y + 1.5, z - width * .3), add((x - 1.0, y + 1.5, z - width * .3), mul(o_, length * .62))], [.55, .45]))
+
+# 3. a pipe gun on each shoulder, in a rebar cradle, fed from a drum between the spine rows
+g, at = o["gun"], (21.5, -19.0, 146.8)
+flat = lambda p: p
+part(GUN + "recievers/piperifle.nif", at, g, flat, lambda n: "BoxMag" not in n and "Casing" not in n)
+part(GUN + "barrels/piperiflefinnedbarrel.nif", add(at, (0, 26.38 * g, 1.02 * g)), g, flat)
+for y in (-13.0, 3.0):
+    both(REBAR, *tube(curve((15.5, y, 137), (17.5, y, 147.5), (21.5, y, 143.6)), [.6] * 9))
+    both(REBAR, *tube(curve((27.5, y, 135), (27.0, y, 147.5), (21.5, y, 143.6)), [.6] * 9))
+part(GUN + "magazines/piperifledrummag.nif", (1.0, -34.0, 133.5), 1.05, flat, lambda n: "45" not in n, DRUM)
+both(DRUM, *tube(curve((4.5, -34, 134.5), (10, -36, 152), (20.8, -15.0, 147.4), 14), [1.0] * 15, 6))
+
+# 4. the core, left in plain sight between the rows
+put(CORE, *tube([(0, -24, 111.7), (0, -32.5, 111.7)], [2.4, 2.4], 14))
+
+# 5. rough hide: a corrugated belly plate and rebar studs up the chest
+N, M = 45, 9
+verts = []
+for j in range(M):
+    z = 91 + 16.0 * j / (M - 1)
+    for i in range(N):
+        x = -11.5 + 23.0 * i / (N - 1)
+        verts.append((x, 15.9 - .045 * x * x + .55 * math.cos(i * math.pi / 2), z))
+put(PLATE, verts, [q for j in range(M - 1) for i in range(N - 1) for a in [j * N + i] for q in ((a, a + 1, a + N + 1), (a, a + N + 1, a + N))])
+for z, xs in ((94, (3, 8)), (99, (0, 5.5, 10)), (104, (3, 8)), (112, (4, 8)), (118, (2.5, 7)), (124, (4.5, 8))):
+    for x in xs:
+        y = 15.9 - .045 * x * x if z < 107 else front(torso, x + .01, z + .01) or 14
+        both(REBAR, *tube([(x, y - .5, z), (x * 1.04, y + 2.8, z + .6)], [.9, .15], 6))
+
+# 6. venom claws: three bent rebar talons past each fist, fed by a jar on the forearm
+for dx, dy in ((2.6, 4.6), (4.2, 0.6), (2.6, -3.4)):
+    a, b = (36.0 + dx, -4.5 + dy, 96), (35.0 + dx * .5, 1.5 + dy, 69)
+    both(REBAR, *tube(curve(a, (42.0 + dx, -1 + dy, 82), b), [1.1, 1.1, 1.05, 1.0, .9, .8, .6, .4, .08]))
+    both(VENOM, *tube(curve((38.4 + dx * .75, 0.6 + dy, 77), (37.6 + dx * .6, 1.2 + dy, 73), b, 3), [.98, .8, .5, .1]))
+both(VENOM, *tube([(40.2, -9.5, 98), (37.4, -9.5, 107)], [2.3, 2.3], 12))
+both(FRAME, *tube([(40.6, -9.5, 96.6), (40.2, -9.5, 98)], [2.6, 2.6], 12))
+both(FRAME, *tube([(37.4, -9.5, 107), (37.0, -9.5, 108.4)], [2.6, 2.6], 12))
+
+for label, c in (("horns", HORN), ("spines", SPINE), ("guns", GUNC), ("drums", DRUM)):
+    b = L["bounds"]([p for p in kit if p[0] == c])
+    print(label, "  ".join("%s %.1f..%.1f" % ("XYZ"[a], b[0][a] if len(b) == 2 else b[a][0], b[1][a] if len(b) == 2 else b[a][1]) for a in range(3)))
+parts = suit + kit
+if o["close"]:
+    parts = [(c, (s, [t for t in tr if min(s["verts"][i][2] for i in t) > 95])) for c, (s, tr) in parts]
+    parts = [p for p in parts if p[1][1]]
+views = F["render"].__globals__["VIEWS"]
+views[2] = ("back left, above", (1, 1, -.45), (0, 0, 1))
+views[5] = ("front right, above", (-1, -1, -.3), (0, 0, 1))
+os.makedirs(MAIN + "/work/renders/kaiju", exist_ok=True)
+path = MAIN + "/work/renders/kaiju/%s.png" % name
+F["render"](parts, int(o["size"]), path, COLS)
+print(path)

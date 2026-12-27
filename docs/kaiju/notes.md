@@ -10,12 +10,30 @@
 - The tape plus a SPECIAL point also lets you refit Aegis (owner).
 - In your hands the guns fire at targets you have **marked**, and keep firing (owner).
 
+## The suit (chat, 2026-12-26; mockup only, nothing built)
+- **Frame: T-45 (proposed; the owner went on with it).** An advanced frame raidered up, so it stands with the end-game suits; the numbers are ours to set on any frame. Bulwark and Berserker are on the T-60, Scrappy on the Raider.
+- **Reference (owner): Gomora**, the Ultraman kaiju (said as "gamora"; not Gamera the turtle).
+- **Back (owner): two rows of spines, finning out slightly.** Scrap steel fins on rebar, tallest at the shoulder blades (proposed).
+- **Helmet (owner): the horns dropped from the Dark Whisperer's helmet.** The Brahmiluff pair as the crescent, a small brahmin horn on the nose (proposed). The Whisperer still wears the same pair on its shoulders.
+- **Shoulders (owner): pipe guns.** One automatic pipe rifle a side in a rebar cradle, fed from drums between the spine rows (proposed).
+- **Raider bits (owner):** wire mesh, chain link, rebar, corrugated steel. In the mockup so far: corrugated belly, rebar studs. Not yet: mesh, chain link, anything on the legs.
+- **Claws with venom (owner):** a poison attack. Drawn as three rebar talons over each fist and a jar on the forearm (proposed).
+- **Mods (owner):** two a piece like Aegis, one from a curated list for the frame and one of ours.
+- **Order (owner):** Aegis cannot be upgraded until Kaiju is beaten and his holotape taken. Tape and placement come later.
+- **Mockup:** `models/mockup_kaiju.py` (knobs in its docstring), pictures in `work/renders/kaiju/` on the Deck. Horns curling down run into the guns; up and forward are clear of them at rest. Not checked: the head turning, arms raised.
+
+## The fight (chat, 2026-12-26; nothing tested)
+- **His weakness is the fusion core (owner):** no extra one for now. It sits in plain sight between the spine rows (proposed).
+- **Rear defense (owner): melee him from behind and you are staggered or knocked down.** Proposed: "Tail Lash", a warning rattle, then a stagger in a cone behind him, about 5 s apart, from the ram plate's script turned round. Stagger, not a throw: the ram plate's throw locked enemies down.
+- **Radscorpions (owner): he keeps them, "because he's insane".** They do the burrowing, not him.
+- **Core, read in the records:** the weak spot is the body part `Wheel` in `PowerArmorBodyPartData` `0001D322`, shared by every suit, so do not edit it. A no-steal core exists: ammo `AmmoFusionCoreNoSteal` `001BBFCA`, keyword `001BBFC8`, mod `001BBFC9`; used by locked-core Brotherhood paladin furniture `001BBFCC`. Whether it also stops the core being shot is not known.
+- **Second phase (proposed):** he climbs out when the core goes. From memory, not checked.
+
 ## The boss
 - **Name (owner):** he calls his suit something like the Monster or Kaiju. Kaiju for the suit, and other raiders call *him* the Monster (proposed).
 - **Story (owner):** he had other ideas and expanded on Paxton's. His tape is recorded over one of Paxton's (proposed).
 - **Who he shoots (proposed):** whoever he is fighting. He needs no marks; `GetCombatTarget()` has worked for us (Alexandria `fo4-papyrus`).
-- **Fair fight (proposed):** a blown-out loudspeaker roars and the drums rattle before each burst; the drums run dry and the reload is your opening; breaking his torso piece stops the guns.
-- **Look and entrance (proposed):** a jagged ridge of scrap down the back with the drums between the plates; he walks up out of the water.
+- **Fair fight (proposed):** a blown-out loudspeaker roars and the drums rattle before each burst; the drums run dry and the reload is your opening.
 
 ## The guns
 One area, one slow and direct, one fast (owner).
@@ -56,7 +74,7 @@ One area, one slow and direct, one fast (owner).
 ## Test first
 1. Mark an enemy with Pharos. Can a small script see it, by the keyword or the `ReconTargets` collection? Everything on the player's side depends on this.
 2. Can a plain raider wearing one gun fire it at you, and does the damage count as his?
-3. Does breaking his torso piece end its effect?
+3. Shoot the core of a raider wearing the no-steal core: does it still go, after how many shots, does he climb out, and do the pieces survive the blast?
 4. Can a script drain part of a fusion core? If not: one spare core for a set number of shots (proposed).
 5. What can be taken from a dead wearer? Expected: the pieces, not the frame. A broken torso would need repair.
 
