@@ -17,9 +17,11 @@ import esp  # noqa: E402
 from build_plugin import CHEMLAB, GAME, RECIPE_UTILITY, STEEL, group, record, sub, text, u32  # noqa: E402
 
 OWN = 0x01000000                                # one master: Fallout4.esm
-GAUNTLET, MACHETE, SLEDGE = "DeathclawGauntlet", "Machete", "Sledgehammer"
+GAUNTLET, MACHETE, SLEDGE, SHISHKEBAB = "DeathclawGauntlet", "Machete", "Sledgehammer", "Shishkebab"
 CAN_UNARMED_BLOCK, GAUNTLET_MODS, NULL_MODS = 0x00230326, 0x00187A07, 0x001C9E79
 TYPE_AT = 54                                    # DNAM: 0 hand to hand (refused in the suit), 1 one-handed sword
+SOUNDS_AT = (73, 89)                            # DNAM: the attack sound and the idle loop
+BURNS = {0x801}                                 # takes the vanilla Shishkebab's extra damage (13, energy) and its sounds
 LIGHT = 0x200
 NO_HASHES = struct.pack("<I", 4) + bytes(16)
 
@@ -38,7 +40,8 @@ def template(fields):
     return [u32("OBTE", 1), sub("OBTF", b""), text("FULL", "Default"), sub("OBTS", first), sub("STOP", b"")]
 
 
-def weapon(own, edid, name, fields, model, extra):
+def weapon(own, edid, name, fields, model, extra, fire=None):
+    """fire: the fields of a weapon whose added damage and burning sounds this one takes."""
     body, keys, in_template = [], [], False
     for tag, value in fields:
         if tag == "KWDA":
@@ -68,9 +71,15 @@ def weapon(own, edid, name, fields, model, extra):
         elif model and tag == "APPR":
             continue
         elif model and tag == "DNAM":
-            body.append(sub("DNAM", value[:TYPE_AT] + b"\x01" + value[TYPE_AT + 1:]))
+            value = bytearray(value)
+            value[TYPE_AT] = 1
+            for at in SOUNDS_AT if fire else ():
+                value[at:at + 4] = fire["DNAM"][at:at + 4]
+            body.append(sub("DNAM", bytes(value)))
         else:
             body.append(sub(tag, value))
+    if fire:                                    # last in the record, as in the vanilla weapon
+        body.append(sub("DAMA", fire["DAMA"]))
     return record("WEAP", OWN | own, b"".join(body))
 
 
@@ -83,11 +92,12 @@ def recipe(own, edid, makes):
 def build():
     base = {}
     for tag, formid, fields in esp.records(str(GAME), {"WEAP"}):
-        if esp.edid(fields) in (GAUNTLET, MACHETE, SLEDGE):
+        if esp.edid(fields) in (GAUNTLET, MACHETE, SLEDGE, SHISHKEBAB):
             base[esp.edid(fields)] = fields
-    if len(base) != 3:
+    if len(base) != 4:
         raise SystemExit("vanilla records missing, found only %s" % sorted(base))
-    guns = [weapon(own, edid, name, base[kind], model, extra) for own, edid, name, kind, model, extra in WEAPONS]
+    fire = dict(base[SHISHKEBAB])
+    guns = [weapon(own, edid, name, base[kind], model, extra, fire if own in BURNS else None) for own, edid, name, kind, model, extra in WEAPONS]
     made = [recipe(own + 0x10, "co_" + edid, own) for own, edid, *_ in WEAPONS]
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, len(guns) + len(made) + 2, 0x820)), text("CNAM", "voodoogroves"),
