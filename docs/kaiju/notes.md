@@ -42,12 +42,24 @@
 - **Real textures:** `tex=1`, drawn by `models/texfast.py`. The robot plates use one material, `wastelandrobotkit.bgsm`: dark olive and rust. Unpacked into `work/kaiju/src`: that, `brahmiluffhorns`, `brahmin_d`, the T-45's and `paframe01`'s, `pa_palette_d`, `pipegunpalette_d`, the pipe rifle's receiver, drum and barrels, `shared/black01_d`. Rebar, chain, corrugated plates, claws and jars are made up here and stay flat. No shine is drawn, so steel looks darker than it will in the game.
 - **Mockup:** `models/mockup_kaiju.py` (knobs in its docstring), pictures in `work/renders/kaiju/` on the Deck. Horns curling down run into the guns; up and forward are clear of them at rest. Not checked: the head turning, arms raised.
 
-## Test suit (built and installed 2026-12-26, looks only, not played)
+## Test suit (looks only; second build installed 2026-12-26, not played yet)
 - `build/test/kaiju.sh` makes everything and installs the MO2 mod **PAX Kaiju Test** (`PAXKaijuTest.esp`, only Fallout4.esm as master, its own ids). It does not touch `PAX.esp`. Six pieces, one steel each, on a KAIJU TEST tab at the Chemistry Station. Vanilla T-45 stats, no effects.
 - Models: `models/writekaiju.py` runs the mockup and puts each part on the bone its `on(...)` names. Paint: `models/makekaiju.py`, 1024 and uncompressed, about 30 MB; compress before a release.
 - Bones: guns, cradles and shoulder plates ride the pauldrons; the feed tubes ride the back, so a tube may part from its gun when an arm goes up. Claws, jars and elbows ride the forearms.
-- First person shows the plain T-45 arms in his paint: no cuffs, claws or jars yet.
+- First person shows the plain T-45 arms in his paint: no cuffs yet.
 - **Look at:** walking (tires and toe blades against the other leg), looking down (collar and mask), arms raised (guns, tubes, back blades), third-person camera against the 55 degree blades, sitting or entering the frame.
+
+### First play (owner, 2026-12-26)
+Where this differs from the lists above, this is newer. The second build has all of it.
+- **The four Gorgon fins "look fantastic".** Leave them alone.
+- **Horns** hung out over the forehead and cut into the guns: moved back on the head, a little higher (`hornx= horny= hornz=`).
+- **Guns** sat on top of their rings and were long: lowered so they slide through two hoops a side, the receiver's middle squeezed to about a third (`gunz=`, `short=`).
+- **Chest tire** had the chest plate showing through it (owner: bring it forward or drop it). Now bent to the plate's own shape (`lugs()`), the bar under it taken off.
+- **Venom claws and jars:** off for now (`claws=1` brings them back).
+- **Arm cuffs** stood about 8 beside the forearm. Aegis's fit is for a closed sleeve; this one is a half tube. Drawn in round the arm (`on_arm()`).
+- **Left leg:** the shin blade did not sit right on the tires. Now the heavy trapper armor's own shin, blade and bolts together (`tires=2`; 1 is the stack of tires, 0 Carnage's leg).
+- **Thighs:** the corrugated plates did not read as anything; tire lugs instead (`thigh=1`).
+- **Seen in the screenshots:** the rust shone like chrome. The plates' shine texture is turned down (`duller()` in `makekaiju.py`: strength .4, gloss .6, both guesses).
 
 ## The fight (chat, 2026-12-26; nothing tested)
 - **His weakness is the fusion core (owner):** no extra one for now. It sits in plain sight between the spine rows (proposed).

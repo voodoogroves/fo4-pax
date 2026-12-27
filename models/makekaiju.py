@@ -38,6 +38,21 @@ def dds(rgb, n):
     return head + struct.pack("<5I", 87, 3, 0, 1, 0) + b"".join(levels)
 
 
+def duller(shine, strength, gloss):
+    """A BC5 shine texture with both its channels turned down (strength, gloss: 1 = as it was)."""
+    if shine[84:88] != b"DX10" or struct.unpack_from("<I", shine, 128)[0] != 83:
+        raise SystemExit("FAIL: the shine texture is not BC5")
+    out = bytearray(shine)
+    for at in range(148, len(out), 8):
+        k = strength if (at - 148) % 16 == 0 else gloss
+        a, b = out[at], out[at + 1]
+        x, y = int(a * k), int(b * k)
+        if a > b and x <= y:                               # which end is larger says how the block is read
+            x = y + 1
+        out[at], out[at + 1] = x, y
+    return bytes(out)
+
+
 def material(bgsm, names, strings_of):
     """A material with other textures: names maps a slot (0 color, 1 bumps, 2 shine, 3 palette) to its new texture."""
     old = strings_of(bgsm)
@@ -68,7 +83,7 @@ def main():
     kids = []
     for key, name in PAINTED.items():                      # one process a texture
         bgsm = open(brush.files["materials/%s.bgsm" % key], "rb").read()
-        put("Materials/PAX/%s.bgsm" % name, material(bgsm, {0: "PAX/%s_d.dds" % name, 3: ""}, T["strings_of"]))
+        put("Materials/PAX/%s.bgsm" % name, material(bgsm, {0: "PAX/%s_d.dds" % name, 3: ""} | ({2: "PAX/KaijuPlates_s.dds"} if name == "KaijuPlates" else {}), T["strings_of"]))
         pid = os.fork()
         if pid == 0:
             ok = 1
@@ -78,19 +93,21 @@ def main():
             finally:
                 os._exit(ok)
         kids.append((pid, name))
+    shine = T["strings_of"](open(brush.files["materials/actors/robot/wastelandrobotkit.bgsm"], "rb").read())[2].lower().replace("\\", "/")
+    put("Textures/PAX/KaijuPlates_s.dds", duller(open(brush.files["textures/" + shine], "rb").read(), .4, .6))      # as the game has it, the rust shone like chrome
     n = P["wear"].__globals__["N"] = 512
     big, fine = P["noise"](45, ((6, 1), (13, .6), (29, .35))), P["noise"](7, ((37, 1), (83, .8), (190, .6)))
     put("Textures/PAX/KaijuRust_d.dds", dds(P["paint"](bytes((50, 50, 50)) * (n * n), big, fine, False, .9), n))
     put("Textures/PAX/KaijuVenom_d.dds", dds(b"".join(bytes((int(60 + 50 * a), int(120 + 70 * a), int(24 + 30 * b))) for a, b in zip(big, fine)), n))
     put("Textures/PAX/KaijuFlat_n.dds", dds(bytes((128, 128, 255)) * 16, 4))
-    put("Textures/PAX/KaijuDull_s.dds", dds(bytes((60, 70, 0)) * 16, 4))
+    put("Textures/PAX/KaijuDull_s.dds", dds(bytes((25, 45, 0)) * 16, 4))
     plate = open(brush.files["materials/actors/robot/wastelandrobotkit.bgsm"], "rb").read()
     for name in ("KaijuRust", "KaijuVenom"):
         put("Materials/PAX/%s.bgsm" % name, material(plate, {0: "PAX/%s_d.dds" % name, 1: "PAX/KaijuFlat_n.dds", 2: "PAX/KaijuDull_s.dds", 3: ""}, T["strings_of"]))
     for pid, name in kids:
         if os.waitpid(pid, 0)[1]:
             raise SystemExit("FAIL: painting %s" % name)
-    print("wrote %d materials and %d textures under %s" % (len(PAINTED) + 2, len(PAINTED) + 4, out))
+    print("wrote %d materials and %d textures under %s" % (len(PAINTED) + 2, len(PAINTED) + 5, out))
 
 
 if __name__ == "__main__":
