@@ -5,6 +5,7 @@ Updated: 2026-12-27. Branch `feature/pal`, not pushed. Direction and look: [`not
 
 - **A mod of its own (owner, 2026-12-27):** plugin `PAL.esp`, MO2 mod `PAL`, base game only, works without PAX and shares its build tools. Moved out of PAX the same day (it was "Buddy" there, never released); the look, models and numbers did not change, and `PAX.esp` is byte for byte its records from before. Pieces crafted as "Buddy" are gone from saves. **Not played as PAL yet**: craft them again, in the "PAL" tab of the Chemistry Station.
 
+- **Numbers, installed 2026-12-27, not played:** a normal Raider II ([sheet](construction/sheet.md)).
 - **Mods and paint, installed 2026-12-27, not played:** two station mods and +1 Strength for the full set; what and why in the [sheet](construction/sheet.md), how in `build/pal.py` (`ADDS`, `PAINT`). A piece crafted before this lacks the mods' keywords until crafted anew (expected, not tested).
 - **Look approved for a first fit** (owner, 2026-12-27: "let's go ahead and work on this one model first"): picture `work/renders/buddy/v9_dome.png`.
 - **Built and installed 2026-12-27:** six pieces, twelve paints, records, in the MO2 mod `PAX` at first. No effects.
@@ -24,8 +25,7 @@ Updated: 2026-12-27. Branch `feature/pal`, not pushed. Direction and look: [`not
 ## Next
 1. The owner tries it on: the checklist in [the sheet](construction/sheet.md).
 2. Fix the fit, one thing per round.
-3. Numbers and costs of his own (Scrappy's now).
-4. Later: Security and Medic PAL; what ties it to PAX in the story.
+3. Later: Security and Medic PAL; what ties it to PAX in the story.
 
 ## Know before touching it
 - Records and ids: `build/pal.py` (own ids read `01xxxxxx`). Its `check` stops the build on an id from outside the base game and the mod. Do not bring in DLC files or PAX ones.

@@ -2,7 +2,7 @@
 
 **Job:** the settlement's everyday suit: cheap Protectron parts on a power armor frame. (Direction: owner, 2026-12-27.)
 **Frame:** Raider. **State:** prototype; look played as Buddy, mods and paint bonus not played.
-**Numbers:** Scrappy's health, armor and lining, as stand-ins.
+**Numbers:** a normal Raider II, Welded Plate on (owner, 2026-12-27): torso 200 health, 220 armor, 100 energy; helmet 100 / 120 / 50; each arm and leg 100 / 70 / 25. Scrappy has the same armor and 2.5 times the health.
 
 Look and why: [`../notes.md`](../notes.md). Words: [`text.md`](text.md). First of the PAL mod; Security and Medic come after this one works.
 
@@ -12,7 +12,7 @@ Look and why: [`../notes.md`](../notes.md). Words: [`text.md`](text.md). First o
 
 ## Gaps
 1. ~~What each piece does.~~ Decided, above.
-2. Numbers, repair cost and recipe: stand-ins (the Raider piece and steel).
+2. ~~Numbers.~~ Decided, above. Recipe: the Raider piece, steel and the Welded Plate's aluminum, no perk.
 3. First-person arms are the plain raider's in clean steel, without tires or vice grip.
 4. The two orange lights and the headlamps glow but cast no light; the one real beam is the game's T-51 headlamp, from the tractor lamp on the center line below the glass.
 5. ~~The dome's glass needed Nuka-World.~~ It is our own now; every file and record used is the base game's or ours (checked 2026-12-27).

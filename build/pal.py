@@ -5,7 +5,7 @@
 
 A mod of its own that works without PAX (docs/decisions.md, 2026-12-27); it only shares PAX's build tools. A light plugin with one master, Fallout4.esm,
 so its own ids read 01xxxxxx. No DLC record or file may get in: `check` stops the build on an id from anywhere else.
-First fit: our models (models/writepal.py), Scrappy's health, armor and lining as stand-ins.
+Our models (models/writepal.py) on a plain Raider II (owner, 2026-12-27): the vanilla pieces' own health, armor and energy, with Welded Plate on. `normal` stops the build if they differ.
 He is sold plain and takes two mods at the power armor station and no others (owner, 2026-12-27; `ADDS`): our own copies of the Raider ones, without the perk,
 because unlocking the vanilla slot would offer the whole Raider list.
 The locked mods, recipe and record layout are Scrappy's (`crafted_leg` in build_plugin.py).
@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))      # run with -I, Python leaves this folder out
 import settext
-from build_plugin import ARM, HELM, LIMB, TORSO, crafted_leg, fields_of, group, naming, record, repairs, sub, text, u32
+from build_plugin import ARM, ENERGY, HELM, LIMB, TORSO, crafted_leg, fields_of, group, naming, record, repairs, sub, text, u32
 from build_plugin import english_strings
 from cherrybomb import HELMET_SLOTS, vanilla
 
@@ -129,13 +129,23 @@ def told(part):
     return dict(words, description=words["description"] + " " + TEXT["general"]["material"]) if part == "torso" else words
 
 
+def normal(piece, numbers):
+    """Scrappy's numbers (build_plugin.py) with the vanilla piece's own health; armor and energy are vanilla's already, which is checked."""
+    d = dict(vanilla("ARMO", piece))
+    health = struct.unpack("<IfI", d["DATA"])[2]
+    armor, energy = struct.unpack_from("<H", d["FNAM"])[0], dict(struct.iter_unpack("<II", d["DAMA"]))[ENERGY]
+    if (armor, energy) != numbers[1:3]:
+        raise SystemExit("FAIL: %08X has armor %d and energy %d in the game, not %s" % (piece, armor, energy, numbers[1:3]))
+    return (health,) + numbers[1:]
+
+
 def groups():
     """The plugin's records as (tag, [records]) groups."""
     made = []
     for n, (part, model, edid, piece, mod, numbers, kept) in enumerate(PIECES):
         at = FIRST + 3 * n
         made.append(crafted_leg((at, at + 1, at + 2), piece, mod, "PAL\\Construction\\%s.nif" % model, tuple("%s%s%s" % (EDID, edid, end) for end in ("Model", "", "Recipe")),
-                                "pal " + part, (), numbers, kept, words=told(part), names=NAMING, warning=TEXT["general"]["recipe"], category=CATEGORY))
+                                "pal " + part, (), normal(piece, numbers), kept, words=told(part), names=NAMING, warning=TEXT["general"]["recipe"], category=CATEGORY))
     omods, armors, recipes = (list(x) for x in zip(*made))
     armors[-1], addon = see_through(armors[-1])
     extra, keys = adds()
