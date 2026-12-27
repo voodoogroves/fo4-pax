@@ -1,0 +1,37 @@
+# Advanced training: names and descriptions
+
+Edit the words after each colon. Keep every text on one line.
+
+- `word` is the tape's name in your inventory. `name` is the training's name on the tape and in the Pip-Boy. `description` shows in both places.
+- The build adds the cost and the perk it needs after the description on the tape ("Costs 1 Agility. Needs Adamantium Skeleton 1."), so leave them out here.
+- `abilities` is the plan in plain words. It does not show in the game.
+- To see a change: close the game, then run `build/text-quick.sh`.
+- All words here are a first draft by the assistant, 2026-12-27.
+
+## general
+word: PAX Field Notes
+
+## stability compensators
+name: Stability Compensators
+description: You've learned to ride out a hit. In power armor, incoming staggers drop one step.
+abilities: Incoming stagger one step down, like Pneumatic. Adds to a suit's own.
+
+## crushing blows
+name: Crushing Blows
+description: You know where armor is thin, and you have the weight to use it. In power armor, melee and punches ignore 10% of armor.
+abilities: Melee and unarmed attacks ignore 10% of the target's armor, like one Weighted arm.
+
+## guard stance
+name: Guard Stance
+description: Feet planted, plates to the front. In power armor, hits that push through your block hurt less.
+abilities: +15 to blocking, like Braced. Adds to a shield arm.
+
+## servo control
+name: Servo Control
+description: You've stopped fighting the servos. In power armor, your scope is 4% steadier.
+abilities: Scope sway 4% steadier, like two Stabilized arms.
+
+## fire suppression
+name: Fire Suppression
+description: Vent, seal, smother, repeat. In power armor, being on fire or standing in it doesn't burn you.
+abilities: No damage from burning or from fire on the ground. A flamer's direct hit still hurts.
