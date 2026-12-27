@@ -24,7 +24,7 @@ collar=1 the same lugs under his chin, hips=1 the trapper's tread belt on the hi
 elbow= the size of the trapper's finned shell down the back of each upper arm (0: off), crest= the same on the back's two canisters and
 a spiked plate between them, tail= the size of the stub of a tail on the lower back, roll=1 the bedroll there instead (use tail=0),
 shin= the right shin's plate shrunk toward the knee so its tips clear the floor, shinturn= turned to the front, padturn= padout= the right shoulder's plate
-turned back and moved out, clear of the gun, eyes=1 lit lenses in the eye sockets.
+turned back and moved out, clear of the gun, eyes=1 lit reptile eyes in the sockets.
 dry=1 places everything and draws nothing: writekaiju.py reads `kit` and takes each part's bone from the `on(...)` before it. (Far Harbor's trapper armor, dlc03/armor/trappera.)
 Gomora is the reference: crescent horns, a nose horn, two rows of spines. Needs the Whisperer's horn models in work/whisperer and
 the pipe gun parts in work/kaiju/src (baunpack "Fallout4 - Meshes.ba2" -- the four names in GUN). Pictures go to work/renders/kaiju.
@@ -43,10 +43,10 @@ add, sub, mul, norm, cross = (W[k] for k in ("add", "sub", "mul", "norm", "cross
 GUN = MAIN + "/work/kaiju/src/meshes/weapons/handmade/"
 BIG = MAIN + "/work/whisperer/meshes/actors/dlc04/brahmiluff/lbrahmiluffhorns01.nif"
 SMALL = MAIN + "/work/whisperer/meshes/actors/brahmin/characterassets/brahminhorns01l.nif"
-SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE, EYE, EYE_HOT = range(1, 14)
+SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE, EYE, EYE_HOT, EYE_SLIT = range(1, 15)
 COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
                          (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60), (170, 176, 186))]
-COLS += [(0, (90, 255, 50)), (0, (200, 255, 150))]                 # the eyes
+COLS += [(0, (255, 230, 10)), (0, (255, 255, 128)), (0, (5, 3, 0))]                 # the eyes
 
 o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8, tires=2, collar=1, thigh=1, claws=0, hornx=5.5, horny=-8.0, hornz=149.5, gunx=24.0, gunz=140.5, short=.35, hips=1, elbow=.88, crest=.8, roll=0, tail=1.0, shin=.88, shinturn=16, padturn=18, padout=2.0, eyes=1, dry=0)
 name = sys.argv[1]
@@ -587,7 +587,7 @@ for z, xs in ((94, (3, 8)), (99, (0, 5.5, 10)), (104, (3, 8)), (112, (4, 8)), (1
         y = 15.9 - .045 * x * x if z < 107 else front(torso, x + .01, z + .01) or 14
         both(REBAR, *tube([(x, y - .5, z), (x * 1.04, y + 2.8, z + .6)], [.9, .15], 6))
 
-# 5b. lit eyes: a lens in each socket and a brighter slit in front of it; the socket's floor measured off the helmet, the rim stands proud of it
+# 5b. lit eyes: a lens in each socket, a brighter middle and a reptile's upright slit in front of it; the socket's floor measured off the helmet, the rim stands proud of it
 on("HEAD")
 if o["eyes"]:
     floor_ = lambda x, z: 5.0 - .35 * (x - 2) - .0625 * (x - 2) * (x - 4) - .5 * (z - 145.2)
@@ -595,6 +595,9 @@ if o["eyes"]:
                                 (EYE_HOT, .42, ((2.3, 145.25, 145.5), (3.2, 145.1, 145.85), (4.3, 145.15, 146.1), (5.2, 145.4, 146.25), (5.8, 145.75, 146.15)))):
         both(colour_, [(x, floor_(x, a + (b - a) * k / 3) + off, a + (b - a) * k / 3) for x, a, b in line_ for k in range(4)],
              [t for i in range(len(line_) - 1) for k in range(3) for n in [4 * i + k] for t in ((n, n + 1, n + 5), (n, n + 5, n + 4))])
+    steps = [k / 8 for k in range(-8, 9)]                  # a little past the lens's edges at top and bottom, .7 wide in the middle
+    slit = [(3.95 + side * .35 * (1 - t * t), 145.53 + 1.05 * t) for t in steps for side in (-1, 1)]
+    both(EYE_SLIT, [(x, floor_(x, z) + .54, z) for x, z in slit], [t for k in range(len(steps) - 1) for n in [2 * k] for t in ((n, n + 1, n + 3), (n, n + 3, n + 2))])
 
 # 6. venom claws: three bent rebar talons past each fist, fed by a jar on the forearm
 on("Arm_ForeArm1")

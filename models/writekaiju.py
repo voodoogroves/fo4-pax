@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write Kaiju's six pieces, the helmet once per eye colour: the T-45 models with every part of the mockup (mockup_kaiju.py) added as skinned shapes. Standard library.
+"""Write Kaiju's six pieces: the T-45 models with every part of the mockup (mockup_kaiju.py) added as skinned shapes. Standard library.
 
   python3 -I writekaiju.py MODS OUTDIR [knob=value ...]      # knobs go to the mockup, e.g. tires=0
 
@@ -23,7 +23,7 @@ PAINTED = runpy.run_path(os.path.join(HERE, "makekaiju.py"))["PAINTED"]
 plain_data = jug["shape_data"]
 PIECES = {"body": "Torso", "larm": "LeftArm", "rarm": "RightArm", "lleg": "LeftLeg", "rleg": "RightLeg", "helmet": "Helmet"}
 GLOW = runpy.run_path(os.path.join(HERE, "writehat.py"))["glow_shader"]      # the lit bulb proved in the game on the training hat
-EYES = {"": ((.25, 1.0, .08), (.7, 1.0, .4)), "Yellow": ((1.0, .9, .04), (1.0, 1.0, .5))}      # helmet variant: the lens, the slit in it
+EYES = (1.0, .9, .04), (1.0, 1.0, .5), (.01, .006, 0)      # the lens, its bright middle, the slit
 RUST, VENOM = "materials\\PAX\\KaijuRust.bgsm", "materials\\PAX\\KaijuVenom.bgsm"
 GUNMETAL = "materials\\weapons\\handmade\\piperifle\\piperifle.bgsm"      # the receiver names no material; this one holds its palette
 TILE = 1 / 28                                              # how much of the rust sheet a made-up face shows per unit
@@ -129,7 +129,7 @@ def made(shape, tris, chain, sheet):
     return out, faces
 
 
-def write(piece, model, out, parts, bones, template, eyes=EYES[""]):
+def write(piece, model, out, parts, bones, template):
     base = Nif(model)
     blocks, names = [bytes(block_of(base, i)) for i in range(len(base.blocks))], [b[0] for b in base.blocks]
     strings, kept, vanilla = list(base.strings), len(base.blocks), place["posed"](model, bones)
@@ -153,9 +153,9 @@ def write(piece, model, out, parts, bones, template, eyes=EYES[""]):
         else:
             src, shader = template
             look = mark = VENOM if colour == 9 else RUST
-            if colour in (12, 13):
+            if colour in (12, 13, 14):
                 look, mark = "", "eye %d" % (colour - 12)
-            v, t = made(shape, tris, bones[bone], colour in (8, 12, 13))
+            v, t = made(shape, tris, bones[bone], colour in (8, 12, 13, 14))
         g = groups.setdefault((mark, bone), [src, shader, look, [], []])
         start = len(g[3])
         g[3] += v
@@ -168,7 +168,7 @@ def write(piece, model, out, parts, bones, template, eyes=EYES[""]):
                 ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
                 ("BSSkin::BoneData", struct.pack("<I17f", 1, *sphere([v[0] for v in verts]), 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1))]
         if mark.startswith("eye "):
-            GLOW.__globals__["GLOW"] = eyes[int(mark[-1])]
+            GLOW.__globals__["GLOW"] = EYES[int(mark[-1])]
             for kind, block in body + [("BSEffectShaderProperty", GLOW(string("")))]:
                 names.append(kind)
                 blocks.append(block)
@@ -226,9 +226,8 @@ def main():
             piece, bone = home(shape, tris)
             parts[piece].append(((colour, shape, tris), bone))
     for piece, name in PIECES.items():
-        for variant, eyes in EYES.items() if piece == "helmet" else [("", EYES[""])]:
-            write(piece, os.path.join(mods, "pa_t45_%s.nif" % piece), os.path.join(outdir, "Kaiju%s%s.nif" % (name, variant)), parts[piece], bones,
-                  (plate[0], shape_data(*plate)["shader"]), eyes)
+        write(piece, os.path.join(mods, "pa_t45_%s.nif" % piece), os.path.join(outdir, "Kaiju%s.nif" % name), parts[piece], bones,
+              (plate[0], shape_data(*plate)["shader"]))
         if piece in ("larm", "rarm"):                      # first person: the plain T-45's arm in his paint
             nif = Nif(os.path.join(mods, "pa_t45_%s_1st.nif" % piece))
             save(nif, [bytes(block_of(nif, i)) for i in range(len(nif.blocks))], [b[0] for b in nif.blocks], swap(list(nif.strings)),
