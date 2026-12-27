@@ -1,6 +1,6 @@
 # Kaiju: a raider boss, his suit, and guns that fire at marked targets
 
-**Future idea (owner, 2026-12-26). Not in the first release. Nothing is built or tested, and today's Aegis does not change.** From a chat on the phone.
+**Future idea (owner, 2026-12-26). Not in the first release. Only a looks-only test suit is built ("Test suit" below), not played yet; today's Aegis does not change.** From a chat on the phone.
 
 **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read on a wiki, forum or mod page, not checked in the game files.
 
@@ -10,7 +10,7 @@
 - The tape plus a SPECIAL point also lets you refit Aegis (owner).
 - In your hands the guns fire at targets you have **marked**, and keep firing (owner).
 
-## The suit (chat, 2026-12-26; mockup only, nothing built)
+## The suit (chat, 2026-12-26; mockup, and a test suit made from it)
 - **Frame: T-45 (proposed; the owner went on with it).** An advanced frame raidered up, so it stands with the end-game suits; the numbers are ours to set on any frame. Bulwark and Berserker are on the T-60, Scrappy on the Raider.
 - **Reference (owner): Gomora**, the Ultraman kaiju (said as "gamora"; not Gamera the turtle).
 - **Back (owner): two rows of spines, finning out slightly.** Now the Gorgon's blades, below. The scrap steel fins on rebar are dropped for now; other scrap and flair comes later (owner, 2026-12-26).
@@ -28,6 +28,7 @@
   - **Tires (owner, 2026-12-26):** steal from Far Harbor's trapper armor (`DLCCoast - Main.ba2`, `meshes/dlc03/armor/trappera/`) for the left leg and as accents. Its torso (`moutift_torso.nif`, spelled so) has a collar of tire lugs with rebar through it (loose part 2, rebar 28 and 30 to 33) and a tread belt (15, 16); its left leg has a rusty shin blade (part 1); its texture brings its own rust and flaked blue paint.
   - **Left leg (which parts: proposed):** three loose tires (`setdressing/tires/tire01.nif`, squeezed to clear the other leg) round the shin, the trapper's blade down the front, lugs on the knee. No calf plate on this leg: no room. Replaces Carnage's leg, which the owner was not a fan of because it mirrors the chest (`tires=0` brings it back).
   - **Accents (proposed):** the lug collar under his chin, on top of the chest plate; tread on the hips.
+  - **Elbows and bedroll (owner: "go nuts - elbows? whatever"; which parts proposed):** the trapper's finned shoulder shell on each elbow, pointing back and out; the bedroll from the back of the trapper's chest piece across his lower back.
   - **To settle:** the trapper parts draw their texture from Far Harbor's files, so the finished suit would need that DLC (as the robot plates need Automatron) unless we repaint them with a base-game texture. The loose tire is base game.
   - Left leg before the tires: Carnage's, `sentryleftlegwastelandarmor_03`, a half barrel with a studded fin over the knee. Right leg (proposed): plate 10, slabs with blades at the toe.
   - Forearms (proposed): the cuffs of `sentryarm{left,right}wastelandarmor_10`. Calves: `sentryrearlegwastelandarmor_01`. Hips (proposed): the front band of `sentrywaistwastelandarmor_03`.
@@ -40,6 +41,13 @@
 - **Paint (owner, 2026-12-26): rust and detritus.** The T-45 underneath is army green gone rusty ("maybe he found an army piece"), the rest bolted on top. Mockup: `models/kaijupaint.py`, small rust spots on the green (`rust=.12`), the plates mostly brown rust with some dark steel (`crust=.8`), grime over both (the amounts are proposed). Bright orange rust and more of it on the green looked like camouflage. For the game: the green can be a palette, as on the Super T-45 (`makegreen.py`); the rust and grime need textures of their own.
 - **Real textures:** `tex=1`, drawn by `models/texfast.py`. The robot plates use one material, `wastelandrobotkit.bgsm`: dark olive and rust. Unpacked into `work/kaiju/src`: that, `brahmiluffhorns`, `brahmin_d`, the T-45's and `paframe01`'s, `pa_palette_d`, `pipegunpalette_d`, the pipe rifle's receiver, drum and barrels, `shared/black01_d`. Rebar, chain, corrugated plates, claws and jars are made up here and stay flat. No shine is drawn, so steel looks darker than it will in the game.
 - **Mockup:** `models/mockup_kaiju.py` (knobs in its docstring), pictures in `work/renders/kaiju/` on the Deck. Horns curling down run into the guns; up and forward are clear of them at rest. Not checked: the head turning, arms raised.
+
+## Test suit (built 2026-12-26, looks only, not played)
+- `build/test/kaiju.sh` makes everything and installs the MO2 mod **PAX Kaiju Test** (`PAXKaijuTest.esp`, only Fallout4.esm as master, its own ids). It does not touch `PAX.esp`. Six pieces, one steel each, on a KAIJU TEST tab at the Chemistry Station. Vanilla T-45 stats, no effects.
+- Models: `models/writekaiju.py` runs the mockup and puts each part on the bone its `on(...)` names. Paint: `models/makekaiju.py`, 1024 and uncompressed, about 30 MB; compress before a release.
+- Bones: guns, cradles and shoulder plates ride the pauldrons; the feed tubes ride the back, so a tube may part from its gun when an arm goes up. Claws, jars and elbows ride the forearms.
+- First person shows the plain T-45 arms in his paint: no cuffs, claws or jars yet.
+- **Look at:** walking (tires and toe blades against the other leg), looking down (collar and mask), arms raised (guns, tubes, back blades), third-person camera against the 55 degree blades, sitting or entering the frame.
 
 ## The fight (chat, 2026-12-26; nothing tested)
 - **His weakness is the fusion core (owner):** no extra one for now. It sits in plain sight between the spine rows (proposed).

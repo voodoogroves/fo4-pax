@@ -18,7 +18,9 @@ the shin plates are from sentryarmleftwastelandarmor_09 (both: baunpack "DLCRobo
 unpack them into work/kaiju/src first, the list is in docs/kaiju/notes.md); parts made up here stay flat. paint=1 is his
 own paint (kaijupaint.py: rust= on the green T-45, crust= on the plates), 0 the game's.
 tires=1: the left shin in a stack of tires with the trapper armor's shin blade, and its tire lugs on the knee (0: Carnage's leg);
-collar=1 the same lugs under his chin, hips=1 the trapper's tread belt on the hips. (Far Harbor's trapper armor, dlc03/armor/trappera.)
+collar=1 the same lugs under his chin, hips=1 the trapper's tread belt on the hips,
+elbow= the size of the trapper's finned shoulder shell on each elbow (0: off), elbowyaw= how far it points back, roll=1 the bedroll across the lower back.
+dry=1 places everything and draws nothing: writekaiju.py reads `kit` and takes each part's bone from the `on(...)` before it. (Far Harbor's trapper armor, dlc03/armor/trappera.)
 Gomora is the reference: crescent horns, a nose horn, two rows of spines. Needs the Whisperer's horn models in work/whisperer and
 the pipe gun parts in work/kaiju/src (baunpack "Fallout4 - Meshes.ba2" -- the four names in GUN). Pictures go to work/renders/kaiju.
 Coordinates: X to the wearer's right, Y forward, Z up. The spines, studs, claws and belly plate are generated here, not game parts.
@@ -40,7 +42,7 @@ SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE = range(1
 COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
                          (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60), (170, 176, 186))]
 
-o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8, tires=1, collar=1, collary=24.5, hips=1)
+o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8, tires=1, collar=1, collary=24.5, hips=1, elbow=1.05, elbowyaw=48, roll=1, dry=0)
 name = sys.argv[1]
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
 rnd = random.Random(45)
@@ -60,15 +62,22 @@ if o["tex"]:
 
 def skin(q, tris=None):
     """A shape's texture and coordinates, for put(); with tris, only their vertices, in the order refit() and the horns keep them."""
-    if "uv" not in q:
-        return {}
     ids = range(len(q["verts"])) if tris is None else sorted({i for t in tris for i in t})
-    return {"uv": [q["uv"][i] for i in ids], "paint": q["paint"]}
+    out = {"of": q["of"], "ids": list(ids)}                # where it came from, for writekaiju.py
+    return dict(out, uv=[q["uv"][i] for i in ids], paint=q["paint"]) if "uv" in q else out
+
+
+WHERE = [None]
+
+
+def on(bone):
+    """The bone the parts placed from here on ride (writekaiju.py's names; the side comes from where the part is)."""
+    WHERE[0] = bone
 
 
 def put(colour, verts, tris, coat={}):
-    assert not coat or len(coat["uv"]) == len(verts)
-    kit.append((colour, (dict({"verts": verts, "tris": tris, "name": "", "weights": [], "bones": []}, **coat), tris)))
+    assert not coat or len(coat["ids"]) == len(verts)
+    kit.append((colour, (dict({"on": WHERE[0], "verts": verts, "tris": tris, "name": "", "weights": [], "bones": []}, **coat), tris)))
 
 
 def both(colour, verts, tris, coat={}):
@@ -169,6 +178,7 @@ def horn_skin(path):
     return skin(q, ps[0])
 
 
+on("HEAD")
 style = int(o["style"])
 out = [(1, -.05, .45), (1, .08, .42), (1, 0, .5)][style]
 tip = [(0, -.1, 1), (0, 1, 1.15), (.2, .3, -1)][style]
@@ -178,6 +188,7 @@ v, t = W["tusk"](SMALL, (0, 8.0, 142.5), (0, .62, .78), 8.5, "horn0", (0, 1, 0))
 put(HORN, v, t, horn_skin(SMALL))
 
 # 2. two rows of spines, tallest at the shoulder blades, each leaning out
+on("Tank_Armor")
 lean = math.radians(o["lean"])
 for z, length, width, x in ((139, 11, 8, 8.5), (131.5, 18, 10, 10), (122.5, 22, 11, 10.5), (113, 18.5, 10.5, 10), (104.5, 14, 9, 8.5), (97, 10, 7.5, 7), (90.5, 7, 6, 6)):
     if not o["fins"]:
@@ -227,6 +238,7 @@ if o["fan"]:
         fan("outer", o["line2"], o["fanz2"], o["sweep2"], o["up2"], o["fan"])
 
 # 2c. spiked plates on the shins, corrugated plates on the thighs, chain link between them
+on("Leg_Thigh")
 legs = [p for p in suit if "Leg" in p[1][0]["name"]]
 q, ps = pieces(ROBOT + "sentrybot/sentryarmleftwastelandarmor_09.nif")
 plate = max((g for g in ps[1:5]), key=lambda g: -abs(len(g) - len(ps[3])))
@@ -252,6 +264,9 @@ verts = [(x, base + slope * (z - 58) + .8 - .05 * (x - 17) ** 2 + .5 * math.cos(
 both(PLATE, verts, [q_ for j in range(M - 1) for i in range(N - 1) for a in [j * N + i] for q_ in ((a, a + 1, a + N + 1), (a, a + N + 1, a + N))])
 
 # 2d. shoulders: the Hag's bands and blades on the left, the Gorgon's spiked plate on the right (part numbers less one)
+on("Pauldron")
+
+
 def shoulder(name, chosen, pivot, at, size, flip):
     q, ps = pieces(ROBOT + "assaultron/" + name)
     a = math.radians(o["tilt"])
@@ -265,6 +280,7 @@ shoulder("assaultronwastelandarmleftarmor_09.nif", (1, 2, 8, 9, 10, 13, 14), (-3
 shoulder("assaultronwastelandarmleftarmor_10.nif", (1, 3, 6, 7, 8, 9, 11, 12, 13, 14), (-29, -1, 109), (-33.5, -7, 131), o["gorgon"], True)
 
 # 2e. the sentry's rear leg plates down the calves, stood upright
+on("Leg_Calf")
 q, ps = pieces(ROBOT + "sentrybot/sentryrearlegwastelandarmor_01.nif")
 calf = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in legs]
 rear_y = max(y for y in (front(calf, 18 + dx, z) for dx in (-3, 0, 3) for z in (28, 34, 40, 46)) if y is not None)
@@ -274,6 +290,7 @@ v, t = refit(q, [t for g in ps for t in g], (0, -56, 43), ((0, 18, 24), (1, 0, 0
 # 2f. the sentry's Wasteland plates, fitted the way Aegis's factory ones are
 S = runpy.run_path(os.path.join(HERE, "writesentry.py"))
 G = S["sleeve_map"].__globals__
+L["remember"](G["place"]["Nif"])
 if o["tex"]:
     T["coat"](G["place"]["Nif"], BRUSH)
 pl, meshes = G["place"], os.path.expanduser("~/Games/pax-build/extracted/meshes/")
@@ -310,6 +327,7 @@ if o["shell"]:                                          # the lower legs: Aegis'
             mid = [(l + h) / 2 for l, h in zip(lo, hi)]
             put(PLATE, [move(tuple(mid[k] + wide_[k] * (p[k] - mid[k]) for k in range(3))) for wide_ in [(wide[0], wide[2], wide[1])] for p in sh["verts"]], sh["tris"], skin(sh))
             print(side, "leg", [[round(c, 1) for c in q] for q in L["bounds"]([kit[-1]])])
+on("Arm_ForeArm1")
 if o["cuff"]:
     G["SLEEVE_SHRINK"] = o["cuffsize"]
     G["ARMS"] = {k: (v[0].replace("t60", "t45"),) + v[1:] for k, v in G["ARMS"].items()}
@@ -322,6 +340,7 @@ if o["cuff"]:
             keep = [t for g in L["loose_parts"](sh) if on_bone(sh, g, "forearm") for t in g]
             put(BLADE, [pl["to_model"](tb, fn(p)) for p in sh["verts"]], keep, skin(sh))
     pl["posed"] = old
+on("Chest")
 if o["front"]:
     L["belly"](o["bellysize"], o["chestw"], (0, 1.5, o["chestz"]))
     move = L["moved"].last_move
@@ -332,6 +351,7 @@ if o["front"]:
             gs = sorted(L["loose_parts"](sh), key=len, reverse=True)
             put(BLADE, v, [t for k, g in enumerate(gs) if (chosen is None or k in chosen) and max(v[i][2] for t in g for i in t) < 22 + o["chestz"] for t in g], skin(sh))
             print("front %d" % n, [[round(c, 1) for c in q] for q in L["bounds"]([kit[-1]])])
+on("Pelvis")
 if o["belt"]:                                           # the waist band: one plate over each of the robot's three legs, of which only the front one suits hips
     q, ps = pieces(SENTRY + "sentrywaistwastelandarmor_03.nif")
     P = pl["posed"](SENTRY + "sentrywaistwastelandarmor_03.nif", sbones)[0]
@@ -361,18 +381,31 @@ def scrap(path, chosen, pivot, at, scale, yaw=0.0, pitch=0.0, flip=False):
 
 TRAP, TIRE = MAIN + "/work/kaiju/src/meshes/dlc03/armor/trappera/", MAIN + "/work/kaiju/src/meshes/setdressing/tires/tire01.nif"
 LUGS, LUG_PIVOT = (2, 28, 30, 31, 32, 33), (.5, 17, -15)    # the torso's collar of tire lugs and the rebar through it; pivot at its front middle
+on("Leg_Calf")
 if o["tires"]:
     for z, size, dx, dy in ((14.5, 1.0, 0, 0), (25.3, 1.04, -.5, .5), (36.0, .97, .3, -.4)):
         scrap(TIRE, None, (0, 0, 0), (-17.0 + dx, -3.5 + dy, z), (.64 * size, .78 * size, .76))
     scrap(TRAP + "moutift_leftleg.nif", (1,), (-13.5, 8, -95), (-17.5, 17.0, 26.0), (1.15, 1.15, 1.1))
     scrap(TRAP + "moutift_torso.nif", LUGS, LUG_PIVOT, (-15.0, 18.5, 49.0), (.78, .8, .85))
+on("Chest")
 if o["collar"]:
     scrap(TRAP + "moutift_torso.nif", LUGS, LUG_PIVOT, (0, o["collary"], 128.0), (1.35, 1.2, .95), pitch=18)
+on("Pelvis")
 if o["hips"]:
     for flip in (False, True):
         scrap(TRAP + "moutift_torso.nif", (16,), (10, 2, -40), (19.5, -1.0, 84.0), (1.5, 1.6, 1.3), flip=flip)
 
+on("Arm_ForeArm1")
+if o["elbow"]:
+    for flip in (False, True):
+        scrap(TRAP + "moutfit_leftarm.nif", (0, 2, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20), (-23, -3, -18), (-29.5, -14.5, 110.0), (o["elbow"],) * 3,
+              yaw=o["elbowyaw"], flip=flip)
+on("Pelvis")
+if o["roll"]:
+    scrap(TRAP + "moutift_torso.nif", (1,), (.5, -10, -12), (0, -17.5, 86.0), (1.0, 1.0, .9))
+
 # 3. a pipe gun on each shoulder, in a rebar cradle, fed from a drum between the spine rows
+on("Pauldron")
 g, at = o["gun"], (21.5, -19.0, 146.8)
 flat = lambda p: p
 part(GUN + "recievers/piperifle.nif", at, g, flat, lambda n: "BoxMag" not in n and "Casing" not in n)
@@ -381,9 +414,11 @@ for y in (-13.0, 3.0):
     both(FRAME, *tube([(16.0, y, 143.2), (27.0, y, 143.2)], [1.5, 1.5], 4))
     both(REBAR, *tube(curve((15.5, y, 137), (17.5, y, 147.5), (21.5, y, 143.6)), [1.0] * 9))
     both(REBAR, *tube(curve((27.5, y, 135), (27.0, y, 147.5), (21.5, y, 143.6)), [1.0] * 9))
+on("Tank_Armor")
 part(GUN + "magazines/piperifledrummag.nif", (1.0, -34.0, 133.5), 1.05, flat, lambda n: "45" not in n, DRUM)
 both(DRUM, *tube(curve((4.5, -34, 134.5), (10, -36, 152), (20.8, -15.0, 147.4), 14), [1.0] * 15, 6))
 
+on("Pauldron")
 top = [(c, (dict(s, verts=[(x, z, y) for x, y, z in s["verts"]]), t)) for c, (s, t) in suit if "Arm" in s["name"]]
 for way in (1, -1):                                   # chain link: crossing wires laid over the shoulder plate
     for k in range(-14, 15):
@@ -399,8 +434,10 @@ for way in (1, -1):                                   # chain link: crossing wir
         if len(run) > 1: both(FRAME, *tube(run, [.22] * len(run), 4))
 
 # 4. the core, left in plain sight between the rows
+on("")                                                  # the frame has a real one
 put(CORE, *tube([(0, -24, 111.7), (0, -32.5, 111.7)], [2.4, 2.4], 14))
 
+on("Chest")
 # 5. rough hide: a corrugated belly plate and rebar studs up the chest
 N, M = 45, 9
 verts = []
@@ -417,6 +454,7 @@ for z, xs in ((94, (3, 8)), (99, (0, 5.5, 10)), (104, (3, 8)), (112, (4, 8)), (1
         both(REBAR, *tube([(x, y - .5, z), (x * 1.04, y + 2.8, z + .6)], [.9, .15], 6))
 
 # 6. venom claws: three bent rebar talons past each fist, fed by a jar on the forearm
+on("Arm_ForeArm1")
 for dx, dy in ((2.6, 4.6), (4.2, 0.6), (2.6, -3.4)):
     a, b = (36.0 + dx, -4.5 + dy, 96), (35.0 + dx * .5, 1.5 + dy, 69)
     both(REBAR, *tube(curve(a, (42.0 + dx, -1 + dy, 82), b), [1.1, 1.1, 1.05, 1.0, .9, .8, .6, .4, .08]))
@@ -430,21 +468,22 @@ for label, c in (("horns", HORN), ("spines", SPINE), ("guns", GUNC), ("drums", D
         continue
     b = L["bounds"]([p for p in kit if p[0] == c])
     print(label, "  ".join("%s %.1f..%.1f" % ("XYZ"[a], b[0][a] if len(b) == 2 else b[a][0], b[1][a] if len(b) == 2 else b[a][1]) for a in range(3)))
-parts = suit + kit
-if o["low"]:
-    parts = [(c, (s, [t for t in tr if max(s["verts"][i][2] for i in t) < 80])) for c, (s, tr) in parts]
-    parts = [p for p in parts if p[1][1]]
-if o["close"]:
-    parts = [(c, (s, [t for t in tr if min(s["verts"][i][2] for i in t) > 95])) for c, (s, tr) in parts]
-    parts = [p for p in parts if p[1][1]]
-if o["tex"]:                                            # beside real textures the parts made up here wear dull steel and rust
-    F = T
-    for c, rgb in ((REBAR, (104, 66, 46)), (PLATE, (104, 68, 48) if o["paint"] else (118, 104, 92)), (DRUM, (92, 78, 52)), (FRAME, (62, 60, 60)), (VENOM, (104, 170, 60)), (SPINE, (110, 80, 62))):
-        COLS[c - 1] = (0, rgb)
-views = F["render"].__globals__["VIEWS"]
-views[2] = ("back left, above", (1, 1, -.45), (0, 0, 1))
-views[5] = ("front right, above", (-1, -1, -.3), (0, 0, 1))
-os.makedirs(MAIN + "/work/renders/kaiju", exist_ok=True)
-path = MAIN + "/work/renders/kaiju/%s.png" % name
-F["render"](parts, int(o["size"]), path, COLS)
-print(path)
+if not o["dry"]:
+    parts = suit + kit
+    if o["low"]:
+        parts = [(c, (s, [t for t in tr if max(s["verts"][i][2] for i in t) < 80])) for c, (s, tr) in parts]
+        parts = [p for p in parts if p[1][1]]
+    if o["close"]:
+        parts = [(c, (s, [t for t in tr if min(s["verts"][i][2] for i in t) > 95])) for c, (s, tr) in parts]
+        parts = [p for p in parts if p[1][1]]
+    if o["tex"]:                                            # beside real textures the parts made up here wear dull steel and rust
+        F = T
+        for c, rgb in ((REBAR, (104, 66, 46)), (PLATE, (104, 68, 48) if o["paint"] else (118, 104, 92)), (DRUM, (92, 78, 52)), (FRAME, (62, 60, 60)), (VENOM, (104, 170, 60)), (SPINE, (110, 80, 62))):
+            COLS[c - 1] = (0, rgb)
+    views = F["render"].__globals__["VIEWS"]
+    views[2] = ("back left, above", (1, 1, -.45), (0, 0, 1))
+    views[5] = ("front right, above", (-1, -1, -.3), (0, 0, 1))
+    os.makedirs(MAIN + "/work/renders/kaiju", exist_ok=True)
+    path = MAIN + "/work/renders/kaiju/%s.png" % name
+    F["render"](parts, int(o["size"]), path, COLS)
+    print(path)
