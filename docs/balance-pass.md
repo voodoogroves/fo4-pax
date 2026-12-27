@@ -78,7 +78,7 @@ Every suit's section has moved to its sheet.
 | Servo Control | Stabilized | 4% steadier scope | Agility | Sniper 1 |
 | Fire Suppression | Asbestos Lined, in spirit | Less or no burning | Luck | Refractor 1 |
 
-**Built 2026-12-27, not played** (`build/training.py`). Guard Stance is +15, as Braced. Fire Suppression stops burning and fire on the ground; a flamer's direct hit still hurts, and the scripted rocket exhausts still kill. Fire that only Far Harbor or Automatron adds is covered only where it uses the game's fire keyword.
+**Built and partly played 2026-12-27** (`build/training.py`): all five can be learned from the tape, Guard Stance reads 15 in power armor, and Fire Suppression "seems to work" (owner). Stagger, armor and scope are not checked. Guard Stance is +15, as Braced. Fire Suppression stops burning and fire on the ground; a flamer's direct hit still hurts, and the scripted rocket exhausts still kill. Fire that only Far Harbor or Automatron adds is covered only where it uses the game's fire keyword.
 
 The owner agreed the list. Guard Stance's stat and Fire Suppression's requirement were first proposed there.
 
