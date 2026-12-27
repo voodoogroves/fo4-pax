@@ -19,7 +19,9 @@
 - **Raider bits (owner):** wire mesh, chain link, rebar, corrugated steel. In the mockup so far: chain link on the shoulders (mostly hidden), corrugated plates on the thighs.
 - **Bulk (owner): "don't hold back", bulky like Aegis.**
 - **Robot parts (which parts: owner, unless marked; fit and sizes proposed), all from Automatron.** Which robot wears what was read from their records in `DLCRobot.esm`.
-  - Back: the Gorgon's rear plate, `assaultronwastelandreararmor_08`, split into its two halves, three curved blades a side, at the game's own size or bigger, their straight edges upright just outside the drums, 9.3 from the middle (owner's line, 2026-12-26). The straight edge is the seam where the halves met, hub at the bottom, so the blades fan up and out. They stand 55 degrees off his back like fins (proposed; 25 lies flatter; `sweep=`).
+  - Back: the Gorgon's rear plate, `assaultronwastelandreararmor_08`, split into its two halves, three curved blades each. **Two halves a side (owner, 2026-12-26):** an inner pair 55 degrees off his back, 8.3 from the middle and lower; an outer pair at 25 degrees, 13 from the middle and 8 higher (the owner's angles and order; exact distances proposed). The straight seam edge stands upright.
+  - **Which way up:** on the Gorgon the hub is on top and the blades hang down with the tips curling forward (posed on its skeleton). Proposed for Kaiju: blades up, tips still forward, which needs a mirrored copy; it also leaves the core clear, where hanging blades cross it. The owner has not picked yet (`up=`, `up2=`; 0 is the Gorgon's way).
+  - **Watch:** the inner blades reach about 79 behind the middle; check the third-person camera.
   - Left shoulder: the Hag's left arm, `assaultronwastelandarmleftarmor_09`. Right shoulder: the Gorgon's left arm, `_10`, mirrored.
   - Chest: the Sentry Bot Carnage's, `sentrywastelandfrontarmor_06`, with plate 10's spikes (proposed). **Berserker's chest is the same plate 06**, smaller and tilted 45 degrees.
   - Left leg: Carnage's, `sentryleftlegwastelandarmor_03`, a half barrel with a studded fin over the knee. Right leg (proposed): plate 10, slabs with blades at the toe.
