@@ -4,7 +4,7 @@
   python3 -I build/test/build_kaiju.py OUT.esp
 
 Six copies of the vanilla T-45 pieces with our models (models/writekaiju.py), Lining F, a mod in the Misc slot (`MISC`) and an effect of his own (`WORN`, docs/kaiju/abilities.md).
-Not built: the shoulder guns. The left arm marks with the game's own recon effect, so there is no script of ours. The slots are not locked.
+The left arm marks with the game's own recon effect; the helmet's shoulder guns fire at whoever is marked (papyrus/PAX/KaijuGuns.psc). The slots are not locked.
 Each costs one steel on a "KAIJU TEST" tab at the Chemistry Station. Its own plugin with only Fallout4.esm as master, so it leaves PAX.esp alone;
 the trapper and robot parts need Far Harbor and Automatron for their textures. Game-derived output: keep it out of git.
 """
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build_plugin import CHEMLAB, UNARMED, HAS_KEYWORD, condition, group, naming, record, sub, text, u32  # noqa: E402
+from build_plugin import CHEMLAB, UNARMED, HAS_KEYWORD, condition, group, naming, record, script_effect, sub, text, u32  # noqa: E402
 from cherrybomb import includes, vanilla  # noqa: E402
 from supert45 import LINING_A, MISC_NULL, OMODS, PIECES as T45  # noqa: E402
 
@@ -42,14 +42,16 @@ POISON, BLEED = 0x856FA, 0x2387E2                          # the effects of the 
 VENOM = ((POISON, 10.0, 5), (BLEED, 3.0, 5))               # a second, seconds. 10 and 3: owner, 2026-12-27; how long is proposed
 IGNORED_ARMOR = 0.90                                       # what is left of the target's armor
 RECON = 0xA07F5                                            # ReconScopeEffect: puts the target in ReconTargets for its script's 4000 s
+GUNS_EFFECT, GUNS_WORN, GUN = 0x01000862, 0x01000863, 0x01000864      # the script asks for GUN by number
+TURRET_GUN, GUN_DAMAGE = 0xBB6C0, 10                       # TurretTripodMachineGunMkI: 10 a shot, as a pipe gun's 13 with the rapid automatic receiver (-25%)
 KNUCKLES, PNEUMATIC, ADD_PERK = 0x14615A, 0x245AFE, 0x245AFF
-WORN = {"torso": HAZE_WORN, "left arm": MARK_WORN, "right arm": VENOM_WORN, "right leg": STAGGER_WORN}
+WORN = {"torso": HAZE_WORN, "left arm": MARK_WORN, "right arm": VENOM_WORN, "right leg": STAGGER_WORN, "helmet": GUNS_WORN}
 DOES = {"torso": "Poisons enemies close by in a fight. Welded Rebar hurts melee attackers.",
         "left arm": "Punches ignore some armor and mark who they hit. Hydraulic Bracers.",
         "right arm": "Punches poison and bleed. Hydraulic Bracers.",
         "left leg": "Dense: explosions hurt less. Explosive Vent.",
         "right leg": "Stagger reduction. Medic Pump.",
-        "helmet": "Targeting HUD: living things glow. No guns yet."}
+        "helmet": "Targeting HUD: living things glow. The shoulder guns fire at marked enemies."}
 
 
 def swapped(data, at, old, new):
@@ -61,7 +63,7 @@ def swapped(data, at, old, new):
 
 def copy(kind, source, form, edid, name, change):
     """A vanilla record under our id; change(tag, data) returns the new data."""
-    words = {"EDID": edid.encode() + b"\0", "FULL": name.encode() + b"\0"}
+    words = {"EDID": edid.encode() + b"\0", "FULL": name.encode() + b"\0", "DESC": b"\0"}      # the master's texts are string table numbers
     return record(kind, form, b"".join(sub(t, words[t] if t in words else change(t, d)) for t, d in vanilla(kind, source)))
 
 
@@ -119,6 +121,17 @@ def limbs():
                ("MGEF", [mark_effect()]),
                ("PERK", [punch_perk(VENOM_PERK, venom, "Venom", VENOM_SPELL), punch_perk(MARK_PERK, mark, "Marking Punch", MARK_SPELL, IGNORED_ARMOR),
                          copy("PERK", PNEUMATIC, STAGGER_PERK, stagger + "Perk", "Pneumatic", lambda t, d: d)])])
+
+
+def guns():
+    """The shoulder guns: their script on the helmet's worn enchantment, and what it fires, the machine gun turret's gun."""
+    damage = struct.unpack_from("<H", dict(vanilla("WEAP", TURRET_GUN))["DNAM"], 67)[0]
+    if damage != GUN_DAMAGE:
+        raise SystemExit("FAIL: the turret's gun does %d damage" % damage)
+    worn = record("ENCH", GUNS_WORN, b"".join([text("EDID", "PAXKaijuTestGunsEnch"), sub("OBND", bytes(12)), text("FULL", "Shoulder Guns"),
+                                               sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", GUNS_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
+    return [("MGEF", [script_effect(GUNS_EFFECT, "PAXKaijuTestGunsEffect", "PAX:KaijuGuns", "Shoulder Guns")]), ("ENCH", [worn]),
+            ("WEAP", [copy("WEAP", TURRET_GUN, GUN, "PAXKaijuTestGun", "Kaiju Shoulder Gun", lambda t, d: d)])]
 
 
 def mods():
@@ -196,7 +209,7 @@ def build():
     tab = record("KYWD", TAB, b"".join([text("EDID", "PAXKaijuTestTab"), u32("CNAM", 0x00FFFFFF), u32("TNAM", 9), text("FULL", "KAIJU TEST")]))
     merged = {}
     for tag, records in [("KYWD", [tab]), ("ARMO", armors), ("COBJ", recipes), ("OMOD", list(omods) + mods()), ("MGEF", [effect]), ("ENCH", [worn]),
-                         ("INNR", [naming(NAMING, "PAXKaijuTestNaming", {"T-45": "Kaiju", "T-45f": "Kaiju"}, mod_words=False)])] + aura() + limbs():      # Lining F reads "T-45f"
+                         ("INNR", [naming(NAMING, "PAXKaijuTestNaming", {"T-45": "Kaiju", "T-45f": "Kaiju"}, mod_words=False)])] + aura() + limbs() + guns():      # Lining F reads "T-45f"
         merged.setdefault(tag, []).extend(records)
     groups = list(merged.items())
     count = sum(len(r) for _, r in groups) + len(groups)
