@@ -32,9 +32,24 @@ WRENCH, DRIVER = "props/garage/wrenchgarage02.nif", "props/garage/screwdrivergar
 SIGHT = "weapons/railwayrifle/reflexsight.nif"
 CUTTERS = "props/smithingtools/smithingtooltongs01.nif"                       # the game has no wire cutters; its smithing tongs, made small, pass for them
 EXTINGUISHER = "setdressing/building/fireextinguisher/fireextinguisher01.nif"
+SATCHELS = "actors/dlc01/robot/parts/"                                        # Automatron's robot bags, all in one canvas material (needs the DLC, as PAX does)
+SATCHEL, SMALL = SATCHELS + "protectron/protectronsatchelwaistarmor_01.nif", SATCHELS + "handy/handysatchelfrontarmor.nif"      # 1: the satchel. 3 and 4: a medium and a small pouch
+AMMO_BAG = "props/militaryammobag.nif"
 
 # a model point as (side, up, out), where side is up x out, so nothing comes out as its own mirror image
 AXES = {"y": lambda v: (v[0], v[1], v[2]), "collar": lambda v: (-v[0], v[2], v[1])}
+
+
+def tilted(up, out):
+    """For a part that lies at an angle in its own file: which way is up and out there (measured from its flat sides)."""
+    out = unit(out)
+    up = unit(tuple(u - dot(up, out) * o for u, o in zip(up, out)))
+    side = cross(up, out)
+    return lambda v: (dot(v, side), dot(v, up), dot(v, out))
+
+
+AXES.update(satchel=tilted((0.96, 0.21, -0.2), (-0.2, 0.97, -0.1)), medium=tilted((0.21, -0.17, 0.96), (-0.98, 0.15, 0.16)), small=tilted((-0.13, -0.23, 0.97), (-0.8, 0.6, -0.05)))
+LAMP, LAMP_BONE = (18.0, 9.5, 124.5), "R_Pauldron"                            # the headlamp's middle: on the round hub at the front of the right shoulder (owner, 2026-12-27)
 
 TANKS = ((88.5, 95.0), 0.45)                                                  # the extinguishers on the lower back: how high each, and their size
 
@@ -231,10 +246,10 @@ def kit(src, armor, bones):
         on[piece] += [(q, bone) for q in put(*args, **more)]
     # torso: the neck guard, bomb-suit style, round the helmet and off it
     add("body", "Chest", parts_of(src, COLLAR, (3,)), (0, -23.0, 131), (0, 0, 1), (0, 1, 0), 1.55, along="collar")
-    # two pouches side by side in the middle of the chest plate, over the Railroad's logo (owner, 2026-12-26). The game's pouch has its flap at the low end: it goes on head down
+    # two pouches at the bottom of the chest plate on the wearer's right, the Railroad's logo in sight (owner, 2026-12-27). The game's pouch has its flap at the low end: it goes on head down
     pouch = parts_of(src, LEFT_LEG, (3,))
-    for x in (-2.45, 2.45):
-        add("body", "Chest", pouch, (x, 14, 122.0), (0, 0, -1), (x * 0.02, 1, 0), 0.85, armor["body"], sink=0.3, level=True, rest=0.5)
+    for x in (4.0, 10.6):
+        add("body", "Chest", pouch, (x, 14, 118.5), (0, 0, -1), (x * 0.02, 1, 0), 0.85, armor["body"], sink=0.3, level=True, rest=0.5)
     # lower back: fire extinguishers lying across, valve to the right hand
     for z in TANKS[0]:
         add("body", "Pelvis_Armor", parts_of(src, EXTINGUISHER, None), (0, -16, z), (1, 0, 0), (0, -1, 0), TANKS[1], armor["body"], sink=0.6, along="collar", fit=False)
@@ -246,6 +261,14 @@ def kit(src, armor, bones):
         on[piece].append((strap(leather, under, at, up, out, half), bone))
     for x in (-5.0, 4.5):
         bind("body", "Pelvis_Armor", (x, -16, sum(TANKS[0]) / len(TANKS[0])), (1, 0, 0), (0, -1, 0), 8.0, below=97.5)     # not onto the back plate, which moves on its own
+    # the belt line: a leather belt, and on it a flat ammo bag on the wearer's left, a medium and a small pouch on the right
+    bind("body", "Pelvis_Armor", (0, 14, 95.2), (0, 0, 1), (0, 1, 0), 11.0)
+    for name, which, x, z, lean, size, along in ((AMMO_BAG, None, -5.8, 92.3, -0.05, 0.5, "y"), (SMALL, (3,), 3.2, 92.4, 0.0, 0.6, "medium"), (SMALL, (4,), 8.6, 93.0, 0.15, 0.6, "small")):
+        add("body", "Pelvis_Armor", parts_of(src, name, which), (x, 14, z), (0, 0, 1), (lean, 1, 0), size, armor["body"], sink=0.1, along=along, rest=0.6)
+    # middle of the back, over the round port: a satchel, held by two bands
+    add("body", "Tank_Armor", parts_of(src, SATCHEL, (1,)), (0, -26, 109), (0, 0, 1), (0, -1, 0), 0.6, armor["body"], sink=0.6, along="satchel", fit=False)
+    for x in (-4.6, 4.6):
+        bind("body", "Tank_Armor", (x, -30, 109), (1, 0, 0), (0, -1, 0), 7.5)
     for side, s in ((-1, "L"), (1, "R")):
         leg, thigh, calf = s.lower() + "leg", s + "Leg_Thigh", s + "Leg_Calf"
         # thighs, between the front and the outside: a sledgehammer on the left, a pipe wrench on the right
@@ -264,7 +287,33 @@ def kit(src, armor, bones):
             bind(arm, bone, middle, fore, out, 7.5 if len(tools) > 1 else 5.0)
     # helmet: the Railway Rifle's own sight over the right eye
     add("helmet", "HEAD", parts_of(src, SIGHT, None), (6.5, 1.5, 150.8), (0, 0, 1), (0, 1, 0), 1.5, along="collar")
+    # the lamp's band, on the shoulder. It is part of the helmet, as the lamp is: the lamp hangs on a bone the helmet's model has to use
+    on["helmet"].append((strap(leather, armor["rarm"], (LAMP[0], LAMP[1] - 2, LAMP[2]), (0, 0, 1), (0, 1, 0), 4.5), LAMP_BONE))
     return on
+
+
+def shoulder_lamp(meshes, out, bones):
+    """The T-51 helmet with the shoulder's bone added and the headlamp's point hung on it. The shoulder's bone is turned as the head's, so the lamp still faces forward."""
+    helmet, arm = (Nif(os.path.join(meshes, "mods", "pa_t51_%s.nif" % p)) for p in ("helmet", "rarm"))
+    block_of, names, strings = jugg["write"].__globals__["block_of"], [b[0] for b in helmet.blocks], list(helmet.strings)
+    blocks = [bytes(block_of(helmet, i)) for i in range(len(names))]
+    node = next(i for i, b in enumerate(arm.blocks) if b[0] == "NiNode" and arm.av_object(i)[0] == LAMP_BONE)
+    if struct.unpack("<i", bytes(block_of(arm, node))[-4:])[0] != 0:
+        raise SystemExit("FAIL: the shoulder's node has children")
+    at = jugg["write"].__globals__["NODE_HEAD"] + 4 * struct.unpack_from("<I", blocks[0], 4)[0]
+    count = struct.unpack_from("<I", blocks[0], at)[0]
+    if len(blocks[0]) != at + 4 + 4 * count:
+        raise SystemExit("FAIL: the helmet's root is not laid out as expected")
+    blocks[0] = blocks[0][:at] + struct.pack("<I", count + 1) + blocks[0][at + 4:] + struct.pack("<i", len(blocks))
+    strings.append(LAMP_BONE)
+    blocks.append(struct.pack("<i", len(strings) - 1) + bytes(block_of(arm, node))[4:])
+    names.append("NiNode")
+    bowl = jugg["write"].__globals__["bowl"]
+    bowl["move_lamp"].__globals__["BONE"] = LAMP_BONE
+    point = next(i for i, b in enumerate(blocks) if b"p-Headlamp" in b)
+    blocks[point] = bowl["move_lamp"](blocks[point], place["to_bone"](bones[LAMP_BONE], LAMP))
+    jugg["write"].__globals__["save"](helmet, blocks, names, strings, out)
+    return out
 
 
 def main():
@@ -279,7 +328,7 @@ def main():
     model = lambda p: os.path.join(pa, "mods", "pa_t51_%s.nif" % p)
     on = kit(os.path.join(args.src, "meshes"), {p: place["posed"](model(p), bones) for p in PIECES}, bones)
     for piece in args.only.split(","):
-        base = os.path.join(args.outdir, "arm", "SapperTorso.nif") if piece == "body" else model(piece)
+        base = os.path.join(args.outdir, "arm", "SapperTorso.nif") if piece == "body" else shoulder_lamp(pa, os.path.join(args.outdir, "arm", "SapperHelmet.nif"), bones) if piece == "helmet" else model(piece)
         write("hat" if piece == "helmet" else piece, base, os.path.join(args.outdir, "Sapper%s.nif" % PIECES[piece]), on[piece], [], bones)
         if piece in ("larm", "rarm"):
             jugg["first_person"](os.path.join(pa, "mods", "pa_t51_%s_1st.nif" % piece), os.path.join(args.outdir, "Sapper%s_1st.nif" % PIECES[piece]))
