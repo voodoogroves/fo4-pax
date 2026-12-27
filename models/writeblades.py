@@ -37,8 +37,8 @@ ARM = ((8.4, -0.2, -2.0, 2.9), (11.5, -0.25, -1.4, 3.0), (14.6, -0.4, -0.7, 3.2)
 ASLT_BED, ASLT_LEAN = (-6.0, -7.2), 5.0
 HINGE = 10.0                                    # the lean turns about this X, at the bed's under face
 # The Shishkebab's jaws. The gauntlet's claws leave Y -5.6 to 1.5 free and clear the suit's fist in game; the suit's open
-# hand is Y -5 to 6 without the thumb. Blades 8 out clear both.
-JAW_SIZE, JAW_BACK, JAW_APART, JAW_Z = 0.68, 8.0, 8.0, -1.5    # scale, where they start (toward the elbow), Y out, height
+# hand is Y -5 to 6 without the thumb. Blades 8 out on the thumb's side and 7.2 on the other clear both.
+JAW_SIZE, JAW_BACK, JAW_APART, JAW_Z = 0.68, 8.0, {1: 8.0, -1: 7.2}, -1.5    # scale, where they start (toward the elbow), Y out, height
 JAW_SHORT = 0.5                                 # length kept of the blade past the pipes
 JAW_CURL, JAW_CURL_FROM = 0.008, -6.0           # the blades' extra curve inward, from this X on
 JAW_ROLL = 90.0                                 # engine, tank and pipes: turned to stand on top of the blade
@@ -218,20 +218,27 @@ def shishkebab(meshes):
     # The blade and the two clamps around it stay flat; everything else is engine, tank and pipes.
     flat = [p for p in kept if p is blade or (span(p, 1)[0] > 17 and span(p, 0)[0] < -1)]
     mesh = Mesh((0.0, 0.0), 0.0)
-    for side in (-1, 1):
+    # The can and its bands carry lettering, so on the mirrored side they are turned instead, about their own middle.
+    can = [p for p in kept if span(p, 0)[0] > 2 and span(p, 0)[1] > 7]
+    can_middle = sum(span(max(can, key=len), 2)) / 2
+    for side in (-1, 1):                        # the little finger's side mirrors the thumb's: valves face away from the hand
         for p in kept:
             used = sorted({i for t in p for i in t})
             index = {old: n for n, old in enumerate(used)}
             roll = math.radians(0 if any(p is f for f in flat) else JAW_ROLL)
             c, r = math.cos(roll), math.sin(roll)
 
+            hand = side if any(p is q for q in can) else 1
+
             def frame(v):                       # source direction to (along the fingers, inward, up)
-                a, b = v[0], side * v[2]
+                a, b = v[0], hand * v[2]
                 return v[1], c * a - r * b, r * a + c * b
 
             made = []
             for i in used:
                 at, uv, *dirs = verts[i]
+                if hand < 0:
+                    at = (at[0], at[1], at[2] - 2 * can_middle)
                 ahead, inward, up = (JAW_SIZE * k for k in frame(at))
                 long = 32 * JAW_SIZE            # past the pipes the blade is shortened
                 x = JAW_BACK - (ahead if ahead < long else long + JAW_SHORT * (ahead - long))
@@ -244,21 +251,23 @@ def shishkebab(meshes):
                     f, n, u = frame(d)
                     f, n = cb * f - sb * n, sb * f + cb * n
                     turned.append((-f, -side * n, -u))
-                made.append(((x, MIDDLE + side * (JAW_APART - inward), JAW_Z - up), uv, *turned))
-            mesh.add(made, [tuple(index[i] for i in t) for t in p])
+                made.append(((x, MIDDLE + side * (JAW_APART[side] - inward), JAW_Z - up), uv, *turned))
+            mesh.add(made, [tuple(index[i] for i in (t if side * hand > 0 else t[::-1])) for t in p])
     mesh.bracer(steel)
     for x in (8.9, 12.6):                        # two clamp bands
         y, z, q = (sum(f * s[k] for f, s in zip(blend(x + 0.7), ARM)) for k in (1, 2, 3))
         mesh.bracer(steel, ((x, y, z, q), (x + 1.4, y, z, q)), grow=0.35)
     for side in (-1, 1):                        # a rail from the cuff, out of the sleeve, to the blade's root
-        path_y = ((13.6, 1.6, 3.2), (11.0, 2.0, 4.2), (7.6, 5.6, 7.4), (5.0, 6.9, 9.1), (-1.6, 6.9, 9.1))
+        out = JAW_APART[side]
+        path_y = ((13.6, 1.6, 3.2), (11.0, 2.0, 4.2), (7.6, out - 2.4, out - 0.6), (5.0, out - 1.1, out + 1.1),
+                  (-1.6, out - 1.1, out + 1.1))
         ends = [[(x, MIDDLE + side * y, z) for y, z in ((y0, JAW_Z - 1.0), (y1, JAW_Z - 1.0), (y1, JAW_Z + 0.9), (y0, JAW_Z + 0.9))]
                 for x, y0, y1 in path_y]
         for piece in zip(ends, ends[1:]):       # straight pieces: loft tells outside from inside by the middle
             mesh.loft(list(piece), steel)
         for x in (3.6, -0.4):                   # bolts on the rail's outside
             mesh.loft([[(x + 0.6 * math.cos(math.tau * k / 6), MIDDLE + side * y, JAW_Z + 0.6 * math.sin(math.tau * k / 6))
-                        for k in range(6)] for y in (9.0, 9.6)], steel)
+                        for k in range(6)] for y in (out + 1.0, out + 1.6)], steel)
     return mesh, material(path, name)
 
 
