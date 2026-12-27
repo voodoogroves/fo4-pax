@@ -1,6 +1,6 @@
 # Kaiju: abilities, the fight, the story and where it happens
 
-**Future idea, after the first release. Nothing here is built or tested.** From a chat on the phone, 2026-12-26 evening. Where this and [`notes.md`](notes.md) differ, this is newer. **The look is not covered here:** the Deck session has it.
+**After the first release. The suit's effects are built for the player, all but the guns, and not played yet ("Built", below). The boss, the fight and the places are ideas.** From a chat on the phone, 2026-12-26 evening. Where this and [`notes.md`](notes.md) differ, this is newer. **The look is not covered here:** the Deck session has it.
 
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki, not checked in the game files.
 
@@ -26,6 +26,27 @@
 - **Changed late on 2026-12-26 (owner):** the aura took a torso slot, so Medic Pump moved to the right leg, its home slot in [`../balance-pass.md`](../balance-pass.md); it works from there on Bulwark (played 2026-12-24). Explosive Vent moved to the left leg, and Kinetic Dynamo is out.
 - **The aura:** only its look is built ([`notes.md`](notes.md)). Proposed: keep it weak, since the right arm's punch is poison too. How it works, its reach and its damage are open.
 - Welded Rebar fits only Raider torsos in the game; Berserker has our copy for a T-60.
+
+## Built, 2026-12-27 (test mod, not played)
+All in `build/test/build_kaiju.py`, no script of ours. Lining F on every piece.
+
+| Effect | How | Numbers |
+|---|---|---|
+| Aura | The Tesla Coils' records copied, energy swapped for poison. Their conditions stay: hostile, in combat | 5 a hit (owner); size 10 as vanilla. How often it hits was not found in the records |
+| Venom punch, right arm | On-hit spell, any unarmed attack, either hand | 3 poison and 3 bleed a second (owner), for 5 s (proposed) |
+| Marking punch, left arm | On-hit spell with the game's own `ReconScopeEffect`, delivered by touch | Marks as a recon scope does; ignores 10% of armor |
+| Legs, rebar, HUD | Dense in the lining, Explosive Vent; our Pneumatic copy, Medic Pump; Welded Rebar; Targeting HUD | Vanilla |
+
+- **Why poison and bleed (owner):** a threat, but not better than the other suits. One poison resist legendary (25) blunts the poison, so the bleed is the fallback.
+- **Poison resistance** follows a curve like armor's: the game has `fPoisonDamageFactor` 0.15 and `fPoisonArmorDmgReductionExp` 0.365 *(read)*, and the owner looked it up too. By that, 25 leaves about 0.7 of 3 and 1.4 of 5 *(calculated)*.
+- **Immune or nearly, by race record:** Protectrons 999, Assaultrons and some turrets 488. Deathclaws, mirelurk kings and queens 250.
+
+**Play checklist**
+- [ ] Aura: hurts enemies close by in a fight; settlers and companions untouched
+- [ ] Right arm: a punched human loses health to both poison and bleed
+- [ ] Left arm: a punched enemy gets the recon marker, and it clears when they die
+- [ ] Legs, rebar, Medic Pump and the HUD work
+- [ ] The poisoned look still shows on the torso
 
 ## How the guns fire
 - **Him (owner):** at whoever he is fighting, then a cooldown, then again. No marks: as far as we know marking is player-only.
@@ -68,6 +89,6 @@ Proposed: he has been hunting for Aegis and is camped nearly on top of it.
 
 ## Open
 - How many tapes unlock the message?
-- The aura: reach, damage, and whether it runs all the time or only in a fight.
+- The aura's reach, once played (damage 5, only in a fight).
 - The SPECIAL cost, and whether his guns fit Aegis ([`notes.md`](notes.md)).
 - Pax: he or she?

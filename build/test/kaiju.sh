@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Kaiju's looks-only test suit and copy it into the MO2 mod "PAX Kaiju Test". Close the game first.
+# Build Kaiju's test suit and copy it into the MO2 mod "PAX Kaiju Test". Close the game first.
 # Needs a finished build.sh run (the T-45 models) and the parts in work/kaiju/src (docs/kaiju/notes.md, "Test suit").
 # Usage: build/test/kaiju.sh [--no-install] [knob=value ...]      knobs go to the mockup, e.g. tires=0
 # Environment overrides: PAX_BUILD, MO2
