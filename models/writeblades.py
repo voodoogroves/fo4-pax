@@ -25,6 +25,8 @@ np = runpy.run_path(os.path.join(HERE, "nifpreview.py"))
 Nif, loose_parts = np["Nif"], np["loose_parts"]
 LAYOUT = 0x0001B00000430205                     # position, uv, normal, tangent as halves and bytes: 20 bytes
 MIDDLE = (0.3, -1.0)                            # the suit wrist's axis, in Y and Z
+# The Shishkebab's jaws: size, where they start (toward the elbow), half their spacing there, and how far each opens out.
+JAW_SIZE, JAW_BACK, JAW_APART, JAW_OPEN = 0.68, 19.0, 5.6, -6.0
 
 
 def turn(m, v):
@@ -149,7 +151,8 @@ def assaultron(meshes):
 
 
 def shishkebab(meshes):
-    """The Shishkebab's blade, tank and pipes, strapped to the forearm with bands. No flames."""
+    """Two Shishkebabs turned to face each other, like mandibles: the tips close in and each tank and
+    its pipes lie between the blades. On bands. No flames."""
     path, name = os.path.join(meshes, "weapons/shishkebab/shishkebab.nif"), "Shishkebab_02:0"
     verts, parts = source(path, name)
     span = lambda p, k: (min(verts[i][0][k] for t in p for i in t), max(verts[i][0][k] for t in p for i in t))
@@ -158,11 +161,16 @@ def shishkebab(meshes):
     tank = max((p for p in parts if span(p, 1)[0] > 1), key=len)
     steel = verts[tank[0][0]][1]
     mesh = Mesh()
-    onto = (0, -1, 0, 0, 0, 1, -1, 0, 0)        # blade toward the fingers, tank away from the arm
-    mesh.carry(verts, kept, onto, 0.85, (20.5, 0.3, -11.6))
+    for side in (-1, 1):                        # blade toward the fingers, laid flat, tank to the middle
+        a = math.radians(side * JAW_OPEN)
+        c, s = math.cos(a), math.sin(a)
+        flat = (0, -1, 0, -side, 0, 0, 0, 0, -side)
+        onto = tuple(sum(m * flat[3 * k + j] for k, m in enumerate(row)) for row in ((c, -s, 0), (s, c, 0), (0, 0, 1))
+                     for j in range(3))
+        mesh.carry(verts, kept, onto, JAW_SIZE, (JAW_BACK, MIDDLE[0] + side * JAW_APART, -13.4))
     for x in (9.0, 17.5):
         mesh.arc(x, x + 2.6, 10.0, 10.8, -100, 100, steel, steps=16, texel=0.002)
-    mesh.arc(9.0, 20.1, 9.9, 11.2, -17, 17, steel, steps=3, texel=0.002)
+    mesh.arc(9.0, 20.1, 9.9, 11.2, -38, 38, steel, steps=6, texel=0.002)
     mesh.arc(10.0, 12.2, 4.6, 5.4, 0, 360, steel, steps=18, texel=0.002)
     for a in (-50, 50):
         mesh.arc(10.3, 11.9, 5.2, 10.2, a - 6, a + 6, steel, steps=1, texel=0.002)

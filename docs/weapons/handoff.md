@@ -11,11 +11,13 @@ Test build installed 2026-12-26 as the MO2 mod `PAX-Weapons`, **not played**. Ev
 | Id | Weapon | What it tests |
 |---|---|---|
 | `0x800` | Assaultron Arm Blades | Position, left-arm block, punches. Three of the robot's own blade hands on a steel shell |
-| `0x801` | Shishkebab Arm Blade | The same. Its own blade, tank and pipes on bands. No flames and no fire damage yet |
+| `0x801` | Shishkebab Arm Blade | The same. Two blades facing each other like mandibles, tanks and pipes between them, on bands. No flames and no fire damage yet |
 | `0x802` | Block Test Machete | Does `CanUnarmedBlockKeyword` alone give a plain weapon the left-arm block? |
 | `0x803` | Block Test Sledgehammer | The same, two-handed |
 
 Both blades have the Deathclaw Gauntlet's stats and no workbench mods.
+
+**Owner, 2026-12-26:** the Assaultron blades look OK, and being oversized on a bare arm is fine. The Shishkebab should be two blades, like a mandible, sized down if too long (done: 0.68 size, tips level with the Assaultron's; `JAW_` values in `models/writeblades.py`).
 
 ## How it is built
 
