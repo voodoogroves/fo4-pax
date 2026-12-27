@@ -16,13 +16,15 @@
 | Piece | Slot 1: his own | Slot 2: the mod |
 |---|---|---|
 | Helmet | Shoulder guns (owner) | Targeting HUD: living things glow (owner) |
-| Torso | Welded Rebar (owner, "?") | Medic Pump (owner, "?") |
+| Torso | Poison aura: a Tesla coil, but poison (owner) | Welded Rebar (owner) |
 | Left arm | Armor penetration, and marks who you hit (owner; which arm is proposed) | Hydraulic Bracers (owner) |
 | Right arm | Poison (owner; which arm is proposed) | Hydraulic Bracers (owner) |
-| Left leg | Dense (owner; which leg follows Aegis) | Kinetic Dynamo (proposed) |
-| Right leg | Stagger reduction (owner; which leg follows Aegis) | Explosive Vent (proposed) |
+| Left leg | Dense (owner; which leg follows Aegis) | Explosive Vent (owner) |
+| Right leg | Stagger reduction (owner; which leg follows Aegis) | Medic Pump (owner) |
 
 - **Already built once:** Scrappy's old bladed and brick arms had poison (3 for 10 s) and armor penetration (10%) on punches, and both worked in play. They count on every unarmed attack, not per hand. See [`../attachments/notes.md`](../attachments/notes.md).
+- **Changed late on 2026-12-26 (owner):** the aura took a torso slot, so Medic Pump moved to the right leg, its home slot in [`../balance-pass.md`](../balance-pass.md); it works from there on Bulwark (played 2026-12-24). Explosive Vent moved to the left leg, and Kinetic Dynamo is out.
+- **The aura:** only its look is built ([`notes.md`](notes.md)). Proposed: keep it weak, since the right arm's punch is poison too. How it works, its reach and its damage are open.
 - Welded Rebar fits only Raider torsos in the game; Berserker has our copy for a T-60.
 
 ## How the guns fire
@@ -33,9 +35,11 @@
 - **How:** the old poison arm's perk put a spell on whoever was punched. The same, with a script that adds them to `ReconTargets`. Aegis needs the same test: [`../juggernaut/notes.md`](../juggernaut/notes.md), "Marking and shooting".
 
 ## The fight
-- **Breaking a piece stops its effects (owner).** Helmet: the guns. Torso: the healing. Right arm: the poison.
+- **Breaking a piece stops its effects (owner).** Helmet: the guns. Torso: the aura and the rebar. Right leg: the healing. Right arm: the poison punch.
 - **Ten Stimpaks (owner)** for the Medic Pump. You loot what he did not use.
 - He has to fight bare-handed, or the arms do nothing.
+- Getting close hurts: the aura and the rebar both punish melee.
+- **Robots are his weak spot (proposed):** they should be immune to poison (check), and his highlight shows only living things.
 - Proposed:
   - About 10 s between Stimpaks, so damage can beat the healing. May need our own copy of the pump.
   - A last phase when they run out: a roar, no more healing, faster guns.
@@ -64,5 +68,6 @@ Proposed: he has been hunting for Aegis and is camped nearly on top of it.
 
 ## Open
 - How many tapes unlock the message?
+- The aura: reach, damage, and whether it runs all the time or only in a fight.
 - The SPECIAL cost, and whether his guns fit Aegis ([`notes.md`](notes.md)).
 - Pax: he or she?
