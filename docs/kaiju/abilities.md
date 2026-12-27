@@ -33,12 +33,12 @@ All in `build/test/build_kaiju.py`, no script of ours. Lining F on every piece.
 | Effect | How | Numbers |
 |---|---|---|
 | Aura | The Tesla Coils' records copied, energy swapped for poison. Their conditions stay: hostile, in combat | 5 a hit (owner); size 10 as vanilla. How often it hits was not found in the records |
-| Venom punch, right arm | On-hit spell, any unarmed attack, either hand | 3 poison and 3 bleed a second (owner), for 5 s (proposed) |
+| Venom punch, right arm | On-hit spell, any unarmed attack, either hand | 10 poison and 3 bleed a second (owner), for 5 s (proposed) |
 | Marking punch, left arm | On-hit spell with the game's own `ReconScopeEffect`, delivered by touch | Marks as a recon scope does; ignores 10% of armor |
 | Legs, rebar, HUD | Dense in the lining, Explosive Vent; our Pneumatic copy, Medic Pump; Welded Rebar; Targeting HUD | Vanilla |
 
-- **Why poison and bleed (owner):** a threat, but not better than the other suits. One poison resist legendary (25) blunts the poison, so the bleed is the fallback.
-- **Poison resistance** follows a curve like armor's: the game has `fPoisonDamageFactor` 0.15 and `fPoisonArmorDmgReductionExp` 0.365 *(read)*, and the owner looked it up too. By that, 25 leaves about 0.7 of 3 and 1.4 of 5 *(calculated)*.
+- **Why poison and bleed (owner):** a threat, and one poison resist legendary (25) blunts the poison, so the bleed is the fallback. 10 because the bigger poison creatures do that, "and we're a bigger poison creature"; 3 was the first number, never played.
+- **Poison resistance** follows a curve like armor's: the game has `fPoisonDamageFactor` 0.15 and `fPoisonArmorDmgReductionExp` 0.365 *(read)*, and the owner looked it up too. By that, 25 leaves about 3.6 of the punch's 10 and 1.4 of the aura's 5 *(calculated)*.
 - **Immune or nearly, by race record:** Protectrons 999, Assaultrons and some turrets 488. Deathclaws, mirelurk kings and queens 250.
 
 **Play checklist**
