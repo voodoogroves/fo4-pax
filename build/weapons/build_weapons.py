@@ -12,7 +12,8 @@ That alone made them invisible in game: an animation entry needs every keyword o
 list WeaponTypeUnarmed too. So two additive races (as Automatron's DLC01PowerArmorRaceAdditiveSubGraphData) repeat those
 entries with ARM_BLADE, a keyword of our own, in its place. Same files, so the shipped animation data still fits.
 Ids, never renumbered once played: 0x800 to 0x803 weapons, 0x810 to 0x813 their recipes, 0x820 the keyword,
-0x821 and 0x822 the races.
+0x821 and 0x822 the races, 0x830 the mods' target keyword, 0x831 and 0x832 the mods, 0x833 and 0x834 their loose items,
+0x835 and 0x836 their recipes.
 """
 import struct
 import sys
@@ -35,6 +36,14 @@ ARM_BLADE = OWN | 0x820
 RACES = [(0x821, "PAXW_PowerArmorAdditiveSubGraphData", "PowerArmorRace"),
          (0x822, "PAXW_HumanAdditiveSubGraphData", "HumanRaceSubGraphData")]
 ANIMATIONS = ("SAKD", "STKD", "SGNM", "SAPT", "SRAF")   # one entry: actor and weapon keywords, behavior, folders, flags
+TARGET, UPGRADE_SLOT = OWN | 0x830, 0x0005524C  # our blades' keyword (mods look for it); ap_melee_MeleeMod
+# id, name, description, vanilla mod whose properties it copies, {property: new number}. The loose item is id + 2, the recipe
+# id + 4. Properties: 28 damage (a share of the base), 77 the energy damage (its amount is the second number).
+MODS = [
+    (0x831, "Electrified", "Deals energy damage and shocks the target.", "mod_melee_Baton_Shock", {77: 20.0}),
+    (0x832, "Serrated", "Improved damage. Targets bleed.", "mod_melee_Switchblade_Serrated", {28: 0.25}),
+]
+LOOSE = "miscmod_mod_melee_Baton_Shock"
 LIGHT = 0x200
 NO_HASHES = struct.pack("<I", 4) + bytes(16)
 
@@ -58,12 +67,12 @@ def weapon(own, edid, name, fields, model, extra, fire=None):
     for tag, value in fields:
         if tag == "KWDA":
             keys = list(struct.unpack("<%dI" % (len(value) // 4), value))
-    if model:                                   # no gauntlet mods on our models
-        keys = [MELEE_1H if k == UNARMED else k for k in keys if k not in (GAUNTLET_MODS, NULL_MODS)] + [ARM_BLADE]
+    if model:                                   # no gauntlet mods on our models; the vanilla "No Upgrade" stays
+        keys = [MELEE_1H if k == UNARMED else k for k in keys if k != GAUNTLET_MODS] + [ARM_BLADE, TARGET]
     keys += [k for k in extra if k not in keys]
     for tag, value in fields:
         if tag in ("OBTE", "OBTF", "OBTS", "STOP") or (in_template and tag == "FULL"):
-            if tag == "OBTE" and not model:
+            if tag == "OBTE":
                 body += template(fields)
             in_template = tag != "STOP"
         elif tag == "EDID":
@@ -80,8 +89,8 @@ def weapon(own, edid, name, fields, model, extra, fire=None):
             body.append(text(tag, model))
         elif model and tag in ("MODT", "MO4T"):
             body.append(sub(tag, NO_HASHES))
-        elif model and tag == "APPR":
-            continue
+        elif model and tag == "APPR":           # the upgrade slot, without the legendary one
+            body.append(u32("APPR", UPGRADE_SLOT))
         elif fire and tag == "INAM":
             body.append(sub("INAM", fire["INAM"]))
         elif model and tag == "DNAM":
@@ -96,6 +105,28 @@ def weapon(own, edid, name, fields, model, extra, fire=None):
     if fire:                                    # last in the record, as in the vanilla weapon
         body.append(sub("DAMA", fire["DAMA"]))
     return record("WEAP", OWN | own, b"".join(body))
+
+
+def upgrade(own, name, desc, fields, numbers, loose):
+    """A workbench mod with a vanilla mod's properties, its loose item (without one it is not listed) and its recipe."""
+    edid = "PAXW_mod_ArmBlades_" + name
+    data = bytearray(dict(fields)["DATA"])
+    count, left = struct.unpack_from("<I", data, 4)[0], dict(numbers)
+    for at in range(len(data) - 24 * count, len(data), 24):
+        prop = struct.unpack_from("<H", data, at + 8)[0]
+        if prop in left:
+            struct.pack_into("<f", data, at + (16 if prop == 77 else 12), left.pop(prop))
+    if left:
+        raise SystemExit("%s: properties %s not in the vanilla mod" % (name, sorted(left)))
+    mod = record("OMOD", OWN | own, b"".join([
+        text("EDID", edid), text("FULL", name), text("DESC", desc), sub("DATA", bytes(data)), u32("MNAM", TARGET),
+        u32("LNAM", OWN | own + 2)]))
+    names = {"EDID": "miscmod_" + edid, "FULL": "Arm Blades: " + name}
+    item = record("MISC", OWN | own + 2, b"".join(text(t, names[t]) if t in names else sub(t, v) for t, v in loose))
+    made = record("COBJ", OWN | own + 4, b"".join([
+        text("EDID", "co_" + edid), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", ""),
+        u32("CNAM", OWN | own), sub("INTV", struct.pack("<2H", 1, 0))]))
+    return mod, item, made
 
 
 def animations(own, edid, target, fields, keys):
@@ -142,19 +173,32 @@ def build():
     fire = dict(base[SHISHKEBAB])
     guns = [weapon(own, edid, name, base[kind], model, extra, fire if own in BURNS else None) for own, edid, name, kind, model, extra in WEAPONS]
     made = [recipe(own + 0x10, "co_" + edid, own) for own, edid, *_ in WEAPONS]
-    races, words = {}, None
-    for tag, formid, fields in esp.records(str(GAME), {"RACE", "KYWD"}):
+    races, words, slots, parts = {}, None, None, {}
+    wanted = {LOOSE, *(source for *_, source, _ in MODS)}
+    for tag, formid, fields in esp.records(str(GAME), {"RACE", "KYWD", "OMOD", "MISC"}):
+        if tag in ("OMOD", "MISC"):
+            if esp.edid(fields) in wanted:
+                parts[esp.edid(fields)] = fields
+            continue
         if tag == "RACE" and esp.edid(fields) in [race for *_, race in RACES]:
             races[esp.edid(fields)] = formid, fields
         elif esp.edid(fields) == "AnimsUnarmed":
             words = fields
+        elif esp.edid(fields) == "ma_Baton":
+            slots = fields
     keys = set(struct.unpack("<%dI" % (len(dict(base[GAUNTLET])["KWDA"]) // 4), dict(base[GAUNTLET])["KWDA"]))
-    keyword = record("KYWD", ARM_BLADE, b"".join(text(t, "PAXW_AnimsArmBlade") if t == "EDID" else sub(t, v) for t, v in words))
+    keywords = [record("KYWD", own, b"".join(text(t, edid) if t == "EDID" else sub(t, v) for t, v in source))
+                for own, edid, source in ((ARM_BLADE, "PAXW_AnimsArmBlade", words), (TARGET, "PAXW_ma_ArmBlades", slots))]
+    mods, items, fitted = zip(*(upgrade(own, name, desc, parts[source], numbers, parts[LOOSE])
+                                for own, name, desc, source, numbers in MODS))
+    made += fitted
     added = [animations(own, edid, *races[race], keys) for own, edid, race in RACES]
+    groups = [("KYWD", keywords), ("RACE", added), ("MISC", items), ("WEAP", guns), ("COBJ", made), ("OMOD", mods)]
+    count = sum(len(records) + 1 for _, records in groups)
     header = record("TES4", 0, b"".join([
-        sub("HEDR", struct.pack("<fiI", 1.0, len(guns) + len(made) + 1 + len(added) + 4, 0x823)), text("CNAM", "voodoogroves"),
+        sub("HEDR", struct.pack("<fiI", 1.0, count, 0x837)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), LIGHT)
-    return header + group("KYWD", [keyword]) + group("RACE", added) + group("WEAP", guns) + group("COBJ", made)
+    return header + b"".join(group(tag, records) for tag, records in groups)
 
 
 if __name__ == "__main__":
