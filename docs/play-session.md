@@ -31,9 +31,9 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | All | Every recipe crafts; names and descriptions read well; first-person arms; frame rate | |
 | All | Names read `<Set> <Piece>` at the station and in the inventory: no frame, no mod word such as "Kinetic" in front | |
 | All | Repairing a damaged piece costs the same as its base model (the records match, 2026-12-27; look at one per frame) | |
-| Training | Setup: `cgf "PAX:Training.Give"`, then `cgf "PAX:Training.GiveNeeds"` for the five perks. Each page: Confirm takes the right stat, the perk shows in the Pip-Boy; without the needed perk, no Confirm and the page says why | |
-| Training | Guard Stance: `player.getav ArmorBlockPercent` is 15 higher in power armor, and adds to Bulwark's arm | |
-| Training | Fire Suppression: standing in fire and burning after a molotov do no damage in power armor, and do on foot. Do the flames still show? | |
+| Training | Setup: `cgf "PAX:Training.Give"`, then `cgf "PAX:Training.GiveNeeds"` for the five perks. Each page: Confirm takes the right stat, the perk shows in the Pip-Boy; without the needed perk, no Confirm and the page says why | All five learned, 2026-12-27. Not reported: the wording of the pages |
+| Training | Guard Stance: `player.getav ArmorBlockPercent` is 15 higher in power armor, and adds to Bulwark's arm | 15 in power armor, 2026-12-27. Not tried with Bulwark's arm |
+| Training | Fire Suppression: standing in fire and burning after a molotov do no damage in power armor, and do on foot. Do the flames still show? | "Seems to work" (owner, 2026-12-27). Not reported: whether flames still show |
 | Training | Stability Compensators: fewer or smaller staggers from a live enemy. Crushing Blows (10%) and Servo Control (4%) are too small to judge by eye: only check that nothing breaks | |
 | Aegis, Kaiju | Not on the PAX tab in a normal game; there after `set PAXShowSingleSets to 1` | |
 | All | Effects work without the set's torso (except Super T-45's disguise) | |
