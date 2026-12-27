@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_discovery import condition, copy  # noqa: E402
-from build_plugin import APPLY_ON_HIT, ATTACK_DAMAGE, UNARMED, group, record, sub, text, u32  # noqa: E402,F401
+from build_plugin import ATTACK_DAMAGE, UNARMED, group, record, sub, text, u32  # noqa: E402,F401
 from build_plugin import HAS_KEYWORD  # noqa: E402
 from build_plugin import condition as keyword_condition  # noqa: E402
 
