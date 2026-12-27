@@ -2,7 +2,11 @@
 
 Phase: Concept. Brainstorm, owner and assistant, 2026-12-27. Nothing built. "Buddy" is a working name; the owner has not picked one.
 
-**Job (proposed):** your scout: they walk ahead, and you see who is friend and who is not.
+**Direction (owner, 2026-12-27):** it drifted away from "the ultimate companion armor", and that is fine. Buddy is now Protectron parts on a power armor frame: a cheap suit made by and for settlements and settlers. Once this one works, a series of about three by reskin and small tweaks: **worker** (this one), **guard**, and maybe a **specialist** (medical?). The sections on companions below still hold for settlers, but the layout was drawn up for the companion idea and needs another look.
+
+**The series is already painted in the game** (file names read, heads drawn): police, medic and fireman Protectrons each have a head (`actors/robot/parts/headarmorprotectron{police,medic,fireman}.nif`) and paint for armor, arms and hands (`materials/actors/createabot/protectron{armor,arms,hands}{police,medic,fireman}.bgsm`). Those heads are closed at the front, so to show a face they need the plain head's glass. The medic's hands are defibrillators (`handleftprotectrondefib.nif`), the worker's could be claws or the nail gun.
+
+**Job (first idea, for the companion suit):** your scout: they walk ahead, and you see who is friend and who is not.
 
 **Why:** no PAX suit is good on a companion (owner). They are tuned for the player, and an AI never uses much of what they do.
 
@@ -81,6 +85,7 @@ Proposed: the Raider frame, with more armor health to make up for the 3x wear on
 - Also drawn: Protectron shin guards as gauntlets, hubcaps on the knees, leather brown thigh plates. Lights (second mockup): the tractor's own headlamps, two on the shoulders and two on the chest; a green one on the back replaced the lantern, then moved (fourth mockup) (the owner was unsure of the lantern and wanted more lights, 2026-12-27).
 - Third mockup (owner, 2026-12-27: shoulders lower, no hubcaps, yellow on the legs, small tires on the forearms): the fenders sit 8 units lower; the plain Protectron's upper leg guard (`legleftarmorprotectronupper.nif`) in work yellow makes the knee caps and toe caps; two Fusion Flea tires (cut out of `fusionflea01.nif`, hub removed) go round each forearm in place of the gauntlets; the raider's left leg is mirrored so both legs match.
 - Fourth mockup (owner, 2026-12-27): nothing goes on the middle of the back, the frame's entry valve is there (x +-7, z 102 to 116, `PAFrame01`) and shows through the shell. The green lamp moved off it. The construction shell's two roll bars (332 triangles each, hips to shoulders) are out: they would cross the way in. Open: the shell's back half covers the frame's hatch, so it has to be cut from the front and move with the hatch.
+- Lifter claws (owner's idea, 2026-12-27): the Protectron's claw hand (`handleftprotectronclaw.nif`), drawn as `claw=1` in place of the hands and `claw=2` on the outside of the forearms. Proposed: in place of the hands; the other looks strapped on and makes the arms very wide. Open: the hands belong to the frame's mesh, so whether an arm piece can hide them, and how a held gun looks in a claw, are both unchecked.
 - **To solve:** the raider's legs differ, so the left hubcap sinks into the knee; shoulders and shell need arm clearance; head turning inside the dome; hair and hats behind the glass (Cherry Bomb's bowl shows the wearer's head in game).
 
 ## Set aside

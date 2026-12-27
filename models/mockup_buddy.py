@@ -23,7 +23,7 @@ Nif = L["Nif"]
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
 o = dict(size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
-         fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, lantern=0, lamp=1.25, lampx=31, lampz=131, low=.95, lowx=17, lowz=101, tail=.8, tailx=32, tailz=127, lx=0, lz=108, cap=0, capz=61, chest=0)
+         fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, claw=0, lantern=0, lamp=1.25, lampx=31, lampz=131, low=.95, lowx=17, lowz=101, tail=.8, tailx=32, tailz=127, lx=0, lz=108, cap=0, capz=61, chest=0)
 name = sys.argv[1]
 if "head=1" not in sys.argv:
     o["shellz"], o["chest"] = 19, 1                                        # the eyebot has no dome to line up: the shell rides higher and closes up to the chin
@@ -122,7 +122,9 @@ for n in ("body", "larm", "rarm", "lleg", "rleg"):
             if n == "lleg" and o["mirror"]:
                 put(q, [(t[0], t[2], t[1]) for t in g], lambda p: (-p[0], p[1], p[2]), leather if "Thigh_Armor" in b else steel)
 for q in place["posed"](PA + "frame.nif", bones):
-    put(q, q["tris"], same)
+    for g in loose(q):
+        if o["claw"] != 1 or not any(w in bone(q, g) for w in ("Hand", "Finger", "Thumb")):
+            put(q, g, same)
 suit = list(kit)
 
 # the shell and, made to sit in it, the dome: both take the same move
@@ -248,6 +250,20 @@ for q in Nif(SRC + "/meshes/vehicles/automotive/fusionflea01.nif").shapes():
                 x, y, z = (elbow[a] + along[a] * t + out[a] * u + fore[a] * v for a in range(3))
                 return (x if side < 0 else -x), y, z
             put(q, g, move)
+
+# lifter claws, the Protectron's own: claw=1 in place of the hands, claw=2 on the outside of the forearms with the hands free
+if o["claw"]:
+    k, start, off = (1.0, 24, 1) if o["claw"] == 1 else (.95, 13, 15)
+    for q in Nif(SRC + "/meshes/actors/robot/parts/handleftprotectronclaw.nif").shapes():
+        for g in loose(q):
+            if len(g) < 40:                                 # cut hoses
+                continue
+            for side in (-1, 1):
+                def move(p):
+                    t, u, v = (p[2] + 26.4) * k + start, (p[0] - 78.3) * k + off, (p[1] - 7.5) * k + 1
+                    x, y, z = (elbow[a] + along[a] * t + out[a] * u + fore[a] * v for a in range(3))
+                    return (x if side < 0 else -x), y, z
+                put(q, g, move, work if len(g) > 300 else steel)
 
 # the lights
 behind = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in kit]
