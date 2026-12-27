@@ -4,7 +4,8 @@
   python3 -I mockup_buddy.py NAME [knob=value ...]      # knobs: the dict `o` below
 
 Raider frame under a construction Protectron's shell, a tractor's rear fenders for shoulders, Automatron's eyebot helmet, tires round both shins
-(first tried on Kaiju's left leg), hubcaps on the knees, Protectron shin guards as gauntlets, a lantern on the back.
+(first tried on Kaiju's left leg), hubcaps on the knees, Protectron shin guards as gauntlets, the tractor's headlamps on shoulders and chest
+and one with a green lens on the back (it took the place of a lantern: lantern=.75 tail=0 brings that back).
 Maintained, not rusty (owner, 2026-12-27): the raider's rust is turned to bare steel, the tractor's red to the shell's work yellow.
 Sources are unpacked in the main checkout: work/buddy/src and work/kaiju/src (tires). Pictures go to work/renders/buddy: keep them out of every repo.
 Coordinates: X to the wearer's right, Y forward, Z up.
@@ -22,7 +23,7 @@ Nif = L["Nif"]
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
 o = dict(size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=1, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
-         fender=.38, fx=31, fy=-6, fz=137, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=.72, lantern=.75, lx=0, lz=108, cap=1.0, capz=61, chest=0)
+         fender=.38, fx=31, fy=-6, fz=137, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=.72, lantern=0, lamp=1.25, lampx=31, lampz=139, low=.95, lowx=17, lowz=101, tail=1.1, tailz=112, lx=0, lz=108, cap=1.0, capz=61, chest=0)
 name = sys.argv[1]
 if "head=1" not in sys.argv:
     o["shellz"], o["chest"] = 19, 1                                        # the eyebot has no dome to line up: the shell rides higher and closes up to the chin
@@ -210,24 +211,53 @@ for q in Nif(SRC + "/meshes/actors/robot/parts/legleftarmorprotectronlow.nif").s
             return (x if side < 0 else -x), y, z
         put(q, q["tris"], move, steel)
 
-# the lantern, hung on the back on a bracket
-behind = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in kit]
-y = -max(ray(behind, o["lx"] + d, o["lz"] + e) or 0 for d in (-4, 0, 4) for e in (0, 8, 16)) - 6.4 * o["lantern"]
-for q in Nif(SRC + "/meshes/setdressing/lightfixtures/lantern01.nif").shapes():
-    k = o["lantern"]
-    put(q, q["tris"], lambda p: (o["lx"] + p[0] * k, y + p[1] * k, o["lz"] + p[2] * k), None, 4)
-# its flame, and the hook it hangs from
 def ball(at, r, colour, n=10):
     v = [(at[0] + r * math.sin(math.pi * i / n) * math.cos(2 * math.pi * j / n), at[1] + r * math.sin(math.pi * i / n) * math.sin(2 * math.pi * j / n), at[2] + 1.5 * r * math.cos(math.pi * i / n)) for i in range(n + 1) for j in range(n)]
     t = [x for i in range(n) for j in range(n) for a, b in [(i * n + j, i * n + (j + 1) % n)] for x in ((a, b, b + n), (a, b + n, a + n))]
     kit.append((colour, ({"verts": v, "tris": t, "name": ""}, t)))
 
 
-ball((o["lx"], y, o["lz"] + 9 * o["lantern"]), 5.6 * o["lantern"], 5)
-for i in range(12):
-    a = math.pi * i / 11
-    ball((o["lx"], y + 5 + 5 * math.cos(a + math.pi), o["lz"] + 27 * o["lantern"] + 4 * math.sin(a)), .8, 4, 6)
-print("lantern y %.1f" % y)
+# the lights
+behind = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in kit]
+ahead = list(kit)
+
+
+def headlamp(x, z, k, lens, back=False):
+    """One of the tractor's headlamps, set on whatever is there; its lens is drawn lit."""
+    y = max(ray(behind if back else ahead, x + d, z + e) or -99 for d in (-3, 0, 3) for e in (-3, 0, 3))
+    way = -1 if back else 1
+    for q in Nif(SRC + "/meshes/setdressing/vehicles/tractor/tractor01.nif").shapes():
+        if not q["name"].startswith("Tractor01:1"):
+            continue
+        g = sorted(loose(q), key=len, reverse=True)[5]
+        b = box(q, g)
+        glass = [t for t in g if min(q["verts"][i][0] for i in t) > 47.8]
+        def move(p):
+            return x - way * (p[1] - sum(b[1]) / 2) * k, way * (y - 1.5 + (p[0] - b[0][0]) * k), z + (p[2] - sum(b[2]) / 2) * k
+        put(q, [t for t in g if t not in glass], move, steel)
+        put(q, glass, move, None, lens)
+    print("lamp x %.0f y %.1f z %.0f" % (x, way * y, z))
+
+
+for side in (-1, 1):
+    if o["lamp"]:
+        headlamp(side * o["lampx"], o["lampz"], o["lamp"], 6)
+    if o["low"]:
+        headlamp(side * o["lowx"], o["lowz"], o["low"], 6)
+if o["tail"]:
+    headlamp(0, o["tailz"], o["tail"], 5, True)
+
+if o["lantern"]:                                            # hung on the back on a bracket, with its flame and hook
+    behind = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in kit]
+    y = -max(ray(behind, o["lx"] + d, o["lz"] + e) or 0 for d in (-4, 0, 4) for e in (0, 8, 16)) - 6.4 * o["lantern"]
+    for q in Nif(SRC + "/meshes/setdressing/lightfixtures/lantern01.nif").shapes():
+        k = o["lantern"]
+        put(q, q["tris"], lambda p: (o["lx"] + p[0] * k, y + p[1] * k, o["lz"] + p[2] * k), None, 4)
+    ball((o["lx"], y, o["lz"] + 9 * o["lantern"]), 5.6 * o["lantern"], 5)
+    for i in range(12):
+        a = math.pi * i / 11
+        ball((o["lx"], y + 5 + 5 * math.cos(a + math.pi), o["lz"] + 27 * o["lantern"] + 4 * math.sin(a)), .8, 4, 6)
+    print("lantern y %.1f" % y)
 
 parts = kit
 if o["close"]:
@@ -239,7 +269,7 @@ V[:] = [("front", (0, -1, 0), up), ("wearer's right", (-1, 0, 0), up), ("front r
         ("back", (0, 1, 0), up), ("wearer's left", (1, 0, 0), up), ("back left", (1, 1.2, -.25), up)]
 os.makedirs(MAIN + "/work/renders/buddy", exist_ok=True)
 path = MAIN + "/work/renders/buddy/%s.png" % name
-COLS = [(0, c) for c in ((150, 150, 146), (196, 226, 226), (196, 146, 116), (58, 56, 52), (110, 235, 90))]
+COLS = [(0, c) for c in ((150, 150, 146), (196, 226, 226), (196, 146, 116), (58, 56, 52), (110, 235, 90), (255, 240, 185))]
 if GLASS:                                                  # the renderer has no see-through: one picture with the glass, one without, mixed
     glass = {id(kit[i][1][0]) for i in GLASS}
     T["render"](parts, int(o["size"]), path + ".a.png", COLS)
