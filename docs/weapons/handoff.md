@@ -15,7 +15,7 @@ Test build in the MO2 mod `PAX-Weapons`. **Played 2026-12-26: the arm blades blo
 | `0x802` | Block Test Machete | Does `CanUnarmedBlockKeyword` alone give a plain weapon the left-arm block? **No** |
 | `0x803` | Block Test Sledgehammer | The same, two-handed. **No** |
 
-Both blades have the Deathclaw Gauntlet's stats and no workbench mods. The Shishkebab adds the vanilla one's 13 extra damage, which the game records as energy, not fire, and its attack and idle burning sounds (2026-12-26, not played). **The owner tunes all numbers later.** Its hits still use the gauntlet's impact set.
+Both blades have the Deathclaw Gauntlet's stats and no workbench mods. The Shishkebab adds the vanilla one's 13 extra damage, which the game records as energy, not fire, and its attack and idle burning sounds (2026-12-26, not played). **The owner tunes all numbers later.** Its hits use the vanilla Shishkebab's impact set.
 
 **Owner, 2026-12-26:** the Assaultron blades look OK, and being oversized on a bare arm is fine. The Shishkebab should be two blades, like a mandible, sized down if too long.
 
@@ -37,4 +37,5 @@ Both blades have the Deathclaw Gauntlet's stats and no workbench mods. The Shish
 
 1. Play the slim bracer and the new Shishkebab: does anything clip at the wrist or through the suit's hand? Then a bare arm.
 2. Parked by the owner (2026-12-26), for mace, axe and wrench: unarmed keywords (left-arm block, but they punch), or an animation keyword of our own (normal swings with the unarmed block, untested), or leave the right-arm parry. The two test weapons can go once that is settled.
-3. Look at the flames in game (visible, size, gone when the weapon is put away). Then real recipes and stats.
+3. Look at the flames in game (visible, size, gone when the weapon is put away). Then recipes.
+4. **Damage and balance, next talk (owner, 2026-12-26):** line up with a Deathclaw Gauntlet with the extra claw, but do not eclipse it. Base values read from the records, before perks: gauntlet 25; with the extra claw about 31 (+25%) and a 25% chance to **disarm** (`EnchModDisarm`; no bleed or stagger in that mod); vanilla Shishkebab 13 + 13 energy, Extra Flame Jets doubles the energy part; Power Fist 20. **Ours now: Shishkebab Arm Blade 25 + 13 energy = 38, already above the extra claw;** Assaultron 25.

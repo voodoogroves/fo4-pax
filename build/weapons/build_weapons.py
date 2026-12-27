@@ -21,7 +21,7 @@ GAUNTLET, MACHETE, SLEDGE, SHISHKEBAB = "DeathclawGauntlet", "Machete", "Sledgeh
 CAN_UNARMED_BLOCK, GAUNTLET_MODS, NULL_MODS = 0x00230326, 0x00187A07, 0x001C9E79
 TYPE_AT = 54                                    # DNAM: 0 hand to hand (refused in the suit), 1 one-handed sword
 SOUNDS_AT = (73, 89)                            # DNAM: the attack sound and the idle loop
-BURNS = {0x801}                                 # takes the vanilla Shishkebab's extra damage (13, energy) and its sounds
+BURNS = {0x801}                                 # takes the vanilla Shishkebab's extra damage (13, energy), sounds and hit effects
 LIGHT = 0x200
 NO_HASHES = struct.pack("<I", 4) + bytes(16)
 
@@ -41,7 +41,7 @@ def template(fields):
 
 
 def weapon(own, edid, name, fields, model, extra, fire=None):
-    """fire: the fields of a weapon whose added damage and burning sounds this one takes."""
+    """fire: the fields of a weapon whose added damage, burning sounds and hit effects this one takes."""
     body, keys, in_template = [], [], False
     for tag, value in fields:
         if tag == "KWDA":
@@ -70,6 +70,8 @@ def weapon(own, edid, name, fields, model, extra, fire=None):
             body.append(sub(tag, NO_HASHES))
         elif model and tag == "APPR":
             continue
+        elif fire and tag == "INAM":
+            body.append(sub("INAM", fire["INAM"]))
         elif model and tag == "DNAM":
             value = bytearray(value)
             value[TYPE_AT] = 1
