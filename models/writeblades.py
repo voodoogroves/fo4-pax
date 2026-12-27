@@ -33,16 +33,15 @@ MIDDLE = 0.0                                    # the middle of the bed, in Y
 ARM = ((8.4, -0.2, -2.0, 2.9), (11.5, -0.25, -1.4, 3.0), (14.6, -0.4, -0.7, 3.2))
 # The bed under the blades, its under and upper face in Z, and the degrees blades and bed lean down to the hand.
 # The Assaultron's pistons sink into the suit's arm and the blades come out of it, which also brings them close to a bare
-# arm; more lean would cut into the suit's hand. The Shishkebab's is a low plate just over the back of the suit's hand.
-SHISH_BED = (-6.4, -7.2)
+# arm; more lean would cut into the suit's hand.
 ASLT_BED, ASLT_LEAN = (-6.0, -7.2), 5.0
 HINGE = 10.0                                    # the lean turns about this X, at the bed's under face
 # The Shishkebab's jaws. The gauntlet's claws leave Y -5.6 to 1.5 free and clear the suit's fist in game; the suit's open
 # hand is Y -5 to 6 without the thumb. Blades 8 out clear both.
-JAW_SIZE, JAW_BACK, JAW_APART, JAW_Z = 0.68, 10.5, 8.0, -1.5   # scale, where they start (toward the elbow), Y out, height
-JAW_SHORT = 0.65                                # length kept of the blade past the pipes
+JAW_SIZE, JAW_BACK, JAW_APART, JAW_Z = 0.68, 8.0, 8.0, -1.5    # scale, where they start (toward the elbow), Y out, height
+JAW_SHORT = 0.5                                 # length kept of the blade past the pipes
 JAW_CURL, JAW_CURL_FROM = 0.008, -6.0           # the blades' extra curve inward, from this X on
-JAW_ROLL, JAW_LIFT = 30.0, (2.1, 5.75)          # engine and tank: turned up, and moved inward and up onto the plate
+JAW_ROLL = 90.0                                 # engine, tank and pipes: turned to stand on top of the blade
 
 
 def turn(m, v):
@@ -205,18 +204,20 @@ def assaultron(meshes):
 
 def shishkebab(meshes):
     """Two Shishkebabs as mandibles, one on each side of the hand like the claws of the Deathclaw Gauntlet, but curving in.
-    Tanks and engines ride on a low plate over the back of the hand; their pipes run down to the blades. No flames."""
+    Each tank and engine stands on its own blade; a rail on each side joins it to the cuff, and nothing crosses the back
+    of the hand. No flames."""
     path, name = os.path.join(meshes, "weapons/shishkebab/shishkebab.nif"), "Shishkebab_02:0"
     verts, parts = source(path, name)
     span = lambda p, k: (min(verts[i][0][k] for t in p for i in t), max(verts[i][0][k] for t in p for i in t))
     # Left behind: the hand grip, the long trigger lever beside it and the lever's linkage.
-    kept = [p for p in parts if span(p, 1)[1] > 2 and span(p, 1)[0] > -3.0 and not (span(p, 1)[0] > 10 and span(p, 0)[0] < -2.7)]
+    kept = [p for p in parts if span(p, 1)[1] > 2 and span(p, 1)[0] > -3.0 and not (span(p, 1)[0] > 10 and span(p, 0)[0] < -2.7)
+            and span(p, 0)[1] > -2.3]
     tank = max((p for p in parts if span(p, 1)[0] > 1), key=len)
     steel = verts[tank[0][0]][1]
     blade = max(kept, key=lambda p: span(p, 1)[1])
     # The blade and the two clamps around it stay flat; everything else is engine, tank and pipes.
     flat = [p for p in kept if p is blade or (span(p, 1)[0] > 17 and span(p, 0)[0] < -1)]
-    mesh = Mesh(SHISH_BED, 0.0)
+    mesh = Mesh((0.0, 0.0), 0.0)
     for side in (-1, 1):
         for p in kept:
             used = sorted({i for t in p for i in t})
@@ -234,10 +235,6 @@ def shishkebab(meshes):
                 ahead, inward, up = (JAW_SIZE * k for k in frame(at))
                 long = 32 * JAW_SIZE            # past the pipes the blade is shortened
                 x = JAW_BACK - (ahead if ahead < long else long + JAW_SHORT * (ahead - long))
-                if roll:                        # on the plate at the back, down at the blade in front
-                    f = min(1, max(0, (at[1] - 13) / 9))
-                    lift = 1 - f * f * (3 - 2 * f)
-                    inward, up = inward + lift * JAW_LIFT[0], up + lift * JAW_LIFT[1]
                 past = max(0, JAW_CURL_FROM - x)
                 inward += JAW_CURL * past * past
                 bend = math.atan(2 * JAW_CURL * past)
@@ -253,22 +250,15 @@ def shishkebab(meshes):
     for x in (8.9, 12.6):                        # two clamp bands
         y, z, q = (sum(f * s[k] for f, s in zip(blend(x + 0.7), ARM)) for k in (1, 2, 3))
         mesh.bracer(steel, ((x, y, z, q), (x + 1.4, y, z, q)), grow=0.35)
-    low, high = mesh.bed
-    mesh.slab(steel, ((-2.6, 9.0, 14.4, 2.2), (low, 8.0, 14.0, 3.4)), 0.5)
-    mesh.slab(steel, ((low, 0.5, 7.6, 5.6), (high, 0.5, 7.6, 5.6)), 0.8)
-    mesh.slab(steel, ((low, 7.0, 14.0, 3.5), (high - 0.01, 7.0, 14.0, 3.5)), 0.5)      # its tail, inside the suit's sleeve
-    for side in (-1, 1):                        # an arm from the plate down to a clamp on each blade's root
-        at = lambda y, z, x0, x1: [(x0, MIDDLE + side * y[0], z[0]), (x1, MIDDLE + side * y[0], z[0]),
-                                   (x1, MIDDLE + side * y[1], z[1]), (x0, MIDDLE + side * y[1], z[1])]
-        mesh.loft([at((4.6, 4.6), (low, high), 0.7, 5.2), at((7.2, 7.8), (low + 0.4, high + 0.1), 0.7, 5.2)], steel)
-        mesh.loft([at((7.2, 7.8), (low + 0.4, high + 0.1), 0.7, 5.2), at((8.4, 9.3), (-4.6, -5.0), 0.5, 4.8)], steel)
-        mesh.loft([at((8.4, 9.3), (-4.6, -5.0), 0.5, 4.8), at((8.2, 9.3), (JAW_Z, JAW_Z), 0.0, 4.4)], steel)
-        mesh.loft([[(x, MIDDLE + side * y, z) for y, z in ((6.8, JAW_Z - 1.0), (9.4, JAW_Z - 1.0), (9.4, JAW_Z + 0.9), (6.8, JAW_Z + 0.9))]
-                   for x in (-0.2, 4.6)], steel)
-    for x in (9.8, 12.6):                        # bolts on the tail
-        for y in (-2.4, 2.4):
-            mesh.loft([[(x + 0.6 * math.cos(math.tau * k / 6), y + 0.6 * math.sin(math.tau * k / 6), z)
-                        for k in range(6)] for z in (high + 0.1, high - 0.5)], steel)
+    for side in (-1, 1):                        # a rail from the cuff, out of the sleeve, to the blade's root
+        path_y = ((13.6, 1.6, 3.2), (11.0, 2.0, 4.2), (7.6, 5.6, 7.4), (5.0, 6.9, 9.1), (-1.6, 6.9, 9.1))
+        ends = [[(x, MIDDLE + side * y, z) for y, z in ((y0, JAW_Z - 1.0), (y1, JAW_Z - 1.0), (y1, JAW_Z + 0.9), (y0, JAW_Z + 0.9))]
+                for x, y0, y1 in path_y]
+        for piece in zip(ends, ends[1:]):       # straight pieces: loft tells outside from inside by the middle
+            mesh.loft(list(piece), steel)
+        for x in (3.6, -0.4):                   # bolts on the rail's outside
+            mesh.loft([[(x + 0.6 * math.cos(math.tau * k / 6), MIDDLE + side * y, JAW_Z + 0.6 * math.sin(math.tau * k / 6))
+                        for k in range(6)] for y in (9.0, 9.6)], steel)
     return mesh, material(path, name)
 
 
