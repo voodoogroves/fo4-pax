@@ -16,8 +16,8 @@ material: Wear all six pieces for +1 Perception.
 
 ## torso
 name: Sapper torso
-description: A blast collar in front, a Mr. Handy arm and two fire extinguishers behind. Tools like wrenches, sledgehammers and the Railway Rifle hit harder, and you throw grenades farther.
-abilities: Handy: 25% more damage with tools (Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle, and the Creation Club Nailgun and Saw Blade Launcher), and longer throws.
+description: A blast collar in front, a Mr. Handy arm and two fire extinguishers behind. Tools like wrenches, sledgehammers and the Railway Rifle hit harder.
+abilities: Handy: 25% more damage with tools (Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle, and the Creation Club Nail Gun and Saw Blade Launcher).
 
 ## left arm
 name: Sapper left arm
@@ -42,4 +42,4 @@ abilities: Stagger reduction, one step down. Adds to the training's.
 ## helmet
 name: Sapper helmet
 description: The Railway Rifle's sight, bolted over one eye. Mines, tanks and anything else about to blow up light up.
-abilities: Hazard sight: armed mines, trap bombs, gas, oxygen and fuel tanks and cars within about 28 meters light up.
+abilities: Hazard sight: armed mines, trap bombs, gas, oxygen and fuel tanks and cars within about 100 meters light up.

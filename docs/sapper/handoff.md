@@ -1,20 +1,18 @@
 # Sapper: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Rounds 1 to 3 are in `main` (PRs #120 to #123); worktree `work/wt-sapper`.
+Updated: 2026-12-26. All in `main` (PRs #120 to #123, #131) and installed; worktree `work/wt-sapper`.
 
-- **Played 2026-12-26, first look (owner):** the sight's look 2 is the one ("could barely see" 1 and 3): kept, the others removed, `Testing` off. The fit had faults, fixed in round 3.
-- **Look round 3, installed 2026-12-26, not played:** pouches right way up and flat on the armor; screwdriver and cutters on the left forearm, wrench on the right, all under leather straps; thigh tools between front and side; two extinguishers, higher, strapped; the blowtorch is gone (it looked strange and the wrench took its place).
+- **Played and good (owner):** Handy, +25% damage on every tool tried; the sight's glow (look 2), and cars light up; the sight at 100 m; the whole fit, chest pouches over the logo included; the Railroad material's +1 Perception.
+- Longer throws are dropped ([`notes.md`](notes.md) says why).
 - Quick rebuild: `build/sapper-quick.sh`. Records: `build/sapper.py`. Models: `models/writesappersuit.py`; every strapped part is one line in `kit`.
-- Picture: `work/renders/sapper/suit_10.png` and `suit_9_close.png`; `work/sapper/look.sh NAME` draws a new one.
+- Pictures: `work/renders/sapper/suit_10.png` (whole suit, before the pouches moved), `suit_11_chest.png` (the pouches now).
 
-## Next: one play
-1. **Fit:** pouches, straps and the extinguishers up close; hands against the thigh tools; crouching; the neck guard when turning the head; the sight in front of the eye.
-2. **Sight:** tanks, cars and mines each, and the frame rate on a street.
-3. **Handy, throws:** played, they go farther, but the aiming arc does not follow; decision open ([`sheet.md`](sheet.md), "Open"). Still to see: does a grenade blow up in the air, do mines and Molotovs go farther too?
-4. **Handy, tools:** Pip-Boy damage of a Pipe Wrench with the torso on and off, and of a Nailgun.
-5. Dense, Optimized Bracers, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.
+## Left to check
+Nothing that blocks. Look only if something seems off: Dense, Optimized Bracers, Calibrated Shocks and stagger (the same as on other suits), and whether tanks and mines light up as cars do (not reported one by one).
 
-Craft a new torso, right arm and left leg: ones made before the change keep, or lose, their old effect.
+## Open for the owner
+- Should cars light up? A street has many.
+- The words in [`text.md`](text.md) are a first draft.
 
-New ids: next free in Sapper's block is `0x020009FB`.
+Pieces made before 2026-12-26 keep, or lose, their old effect: craft new ones. New ids: next free in Sapper's block is `0x020009FB`.
