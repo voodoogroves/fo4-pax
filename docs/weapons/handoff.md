@@ -6,7 +6,7 @@ Updated 2026-12-26. Held weapons for power armor wearers. A plugin of its own, `
 
 ## State
 
-Test build installed 2026-12-26 as the MO2 mod `PAX-Weapons`, **not played**. Every weapon costs one steel at the chemistry station, Utility tab.
+Test build in the MO2 mod `PAX-Weapons`. **Played 2026-12-26: the arm blades block with the left arm** *(in game, owner)*. The machete and Sledgehammer tests are still open, and the new mount has not been seen in game. Every weapon costs one steel at the chemistry station, Utility tab.
 
 | Id | Weapon | What it tests |
 |---|---|---|
@@ -29,6 +29,6 @@ Both blades have the Deathclaw Gauntlet's stats and no workbench mods.
 
 ## Next
 
-1. Play it: block, punch, position in the suit, on a bare arm and in first person.
+1. Play the new mount: position in the suit, on a bare arm and in first person.
 2. If the machete blocks with the left arm, the mace, axe and wrench can use the keyword with their normal swings.
 3. Fit rounds, then flames and fire damage, real recipes and stats.
