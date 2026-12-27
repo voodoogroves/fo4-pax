@@ -8,6 +8,7 @@ Raider frame under a construction Protectron's shell, a tractor's rear fenders f
 and two with orange lenses on the backs of the fenders (they took the place of a lantern: lantern=.75 tail=0 brings that back).
 Maintained, not rusty (owner, 2026-12-27): the raider's rust is turned to bare steel, the tractor's red to the shell's work yellow.
 Sources are unpacked in the main checkout: work/buddy/src and work/kaiju/src (tires). Pictures go to work/renders/buddy: keep them out of every repo.
+models/writebuddy.py makes the game models from this file (dry=1: nothing is drawn): every part says which bone it rides on ("on") and how it is painted ("how").
 Coordinates: X to the wearer's right, Y forward, Z up.
 """
 import math, os, runpy, subprocess, sys
@@ -22,13 +23,15 @@ BRUSH = T["paint"]([SRC, KAIJU, os.path.expanduser("~/Games/pax-build/extracted"
 Nif = L["Nif"]
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
-o = dict(size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
+o = dict(dry=0, res=0, hatch=-9, size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
          fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, claw=3, vice=.95, vt=7, vu=3, vv=.5, lantern=0, lamp=1.25, lampx=31, lampz=131, low=.95, lowx=17, lowz=101, tail=.8, tailx=32, tailz=127, lx=0, lz=108, cap=0, capz=61, chest=0)
 name = sys.argv[1]
 if "head=1" not in sys.argv:
     o["shellz"], o["chest"] = 19, 1                                        # the eyebot has no dome to line up: the shell rides higher and closes up to the chin
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
 kit, made = [], {}
+if o["res"]:                                                # the game's textures are painted finer than the picture's
+    BRUSH.read.__func__.__globals__["pixels"] = lambda path, size=int(o["res"]), height=None, plain=BRUSH.read.__func__.__globals__["pixels"]: plain(path, size, height)
 
 
 def tint(tex, how):
@@ -81,18 +84,23 @@ def work(r, g, b):
     return 214 * l, 164 * l, 74 * l
 
 
-def put(q, tris, move, how=None, flat=None):
-    s = dict(q, verts=[move(p) for p in q["verts"]])
+def put(q, tris, move, how=None, flat=None, on="Chest"):
+    s = dict(q, verts=[move(p) for p in q["verts"]], ids=range(len(q["verts"])), on=on, how=how.__name__ if how else "", lit=flat)
     if "paint" in s and how:
         s["paint"] = tint(s["paint"], how)
     if flat:
         s.pop("paint", None)
-    kit.append((flat or 1, (s, tris)))
+    if tris:
+        kit.append((flat or 1, (s, tris)))
 
 
 def box(q, tris):
     vs = [q["verts"][i] for t in tris for i in t]
     return [(min(v[a] for v in vs), max(v[a] for v in vs)) for a in range(3)]
+
+
+def limb(side, name):
+    return "LR"[side > 0] + name
 
 
 def bone(q, tris):
@@ -116,15 +124,15 @@ for n in ("body", "larm", "rarm", "lleg", "rleg"):
             if "Pauldron" in b or "Calf_Armor" in b or "ForeArm_Armor" in b or (b == "Chest" and (len(g) < 400 or not o["chest"])) or (b == "Tank_Armor" and top > 146) or ("Toe" in b and len(g) < 100) or (b == "Pelvis" and box(q, g)[1][1] > 20):
                 continue
             if b == "Chest":                                # behind the shell's collar, cut level under the chin
-                put(q, [t for t in g if max(q["verts"][i][2] for i in t) < 134], lambda p: (p[0], p[1] - 9, p[2]), steel)
+                put(q, [t for t in g if max(q["verts"][i][2] for i in t) < 134], lambda p: (p[0], p[1] - 9, p[2]), steel, on=b)
                 continue
-            put(q, g, same, leather if "Thigh_Armor" in b or "UpperArm_Armor" in b else steel)
+            put(q, g, same, leather if "Thigh_Armor" in b or "UpperArm_Armor" in b else steel, on=b)
             if n == "lleg" and o["mirror"]:
-                put(q, [(t[0], t[2], t[1]) for t in g], lambda p: (-p[0], p[1], p[2]), leather if "Thigh_Armor" in b else steel)
+                put(q, [(t[0], t[2], t[1]) for t in g], lambda p: (-p[0], p[1], p[2]), leather if "Thigh_Armor" in b else steel, on="R" + b[1:])
 for q in place["posed"](PA + "frame.nif", bones):
     for g in loose(q):
         if o["claw"] != 1 or not any(w in bone(q, g) for w in ("Hand", "Finger", "Thumb")):
-            put(q, g, same)
+            put(q, g, same, on=None)                         # the frame: the game draws it itself
 suit = list(kit)
 
 # the shell and, made to sit in it, the dome: both take the same move
@@ -137,18 +145,20 @@ ROBOT, GLASS = SRC + "/meshes/actors/robot/parts/", []
 for q in Nif(ROBOT + "frontarmorprotectronconstruction.nif").shapes():
     for g in loose(q):
         if o["posts"] or len(g) not in (332, 20):              # its two roll bars, hips to shoulders, and their clips: they would cross the way in
-            put(q, g, shell, clean)
+            back = [t for t in g if sum(shell(q["verts"][i])[1] for i in t) / 3 < o["hatch"]]      # opens with the frame's hatch, as the raider's back plate does
+            put(q, [t for t in g if t not in back], shell, clean)
+            put(q, back, shell, clean, on="Tank_Armor")
 if o["head"]:
     # version 2: the hollowed-out Protectron dome, the wearer's own head behind its glass
     for q in Nif(SRC + "/meshes/actors/protectron/protectron.nif").shapes():
         if q["name"] == "ProtectronHead":
             hood, g = sorted(loose(q), key=len, reverse=True)[:2]      # the construction robot's own hood is a closed cone: this is the plain one's
-            put(q, hood, shell, work)
+            put(q, hood, shell, work, on="dome")
             print("glass", [[round(c, 1) for c in r] for r in box(q, g)])
-            put(q, g, shell, None, 2)
+            put(q, g, shell, None, 2, on="dome")
             GLASS.append(len(kit) - 1)
     for q in Nif(SRC + "/meshes/basemalehead.nif").shapes():
-        put(q, q["tris"], lambda p: (p[0], p[1] - 1.5, p[2] + 140.65), None, 3)
+        put(q, q["tris"], lambda p: (p[0], p[1] - 1.5, p[2] + 140.65), None, 3, on=None)
         print("head", [[round(c, 1) for c in r] for r in box(*kit[-1][1])])
 else:
     # version 1: the eyebot helmet, its long aerials drawn in toward their roots
@@ -161,7 +171,7 @@ else:
             far = max(math.dist(q["verts"][i], root) for i in ids)
             s = o["whip"] if far > 17 and len(g) < 100 else 1
             k = o["helm"]
-            put(q, g, lambda p: tuple(k * (r + s * (c - r)) + a for c, r, a in zip(p, root, (0, o["helmy"], o["helmz"]))), steel)
+            put(q, g, lambda p: tuple(k * (r + s * (c - r)) + a for c, r, a in zip(p, root, (0, o["helmy"], o["helmz"]))), steel, on="dome")
 
 # the shoulders
 for q in Nif(SRC + "/meshes/setdressing/vehicles/tractor/tractor01.nif").shapes():
@@ -178,14 +188,14 @@ for q in Nif(SRC + "/meshes/setdressing/vehicles/tractor/tractor01.nif").shapes(
             u, v, w = u * o["fender"], -v * turn * o["fender"], w * o["fender"]          # v now points away from the body
             v, w = v * math.cos(a) + w * math.sin(a), w * math.cos(a) - v * math.sin(a)
             return side * (o["fx"] + v), o["fy"] + u, o["fz"] + w
-        put(q, g, move, yellow)
+        put(q, g, move, yellow, on=limb(side, "_Pauldron"))
 
 # tires round both shins, as Kaiju's first left leg had them
 for q in Nif(KAIJU + "/meshes/setdressing/tires/tire01.nif").shapes():
     for z, k in ((14.5, 1.0), (25.3, 1.04), (36.0, .97))[:int(o["tires"])]:
         for side in (-1, 1):
             f = o["tire"] * k
-            put(q, q["tris"], lambda p: (side * (17.0 + p[0] * f), -3.5 + p[1] * f * 1.22, z + p[2] * f * 1.19))
+            put(q, q["tris"], lambda p: (side * (17.0 + p[0] * f), -3.5 + p[1] * f * 1.22, z + p[2] * f * 1.19), on=limb(side, "Leg_Calf"))
 
 
 def ray(parts, x, z):
@@ -200,10 +210,10 @@ for q in Nif(SRC + "/meshes/actors/robot/parts/legleftarmorprotectronupper.nif")
         if o["knee"]:
             k = o["knee"]
             y = max(ray(legs, side * (15 + d), o["kneez"] + e) or -9 for d in (-3, 0, 3) for e in (-3, 0, 3))
-            put(q, q["tris"], lambda p: (side * (15 + (p[1] - sum(b[1]) / 2) * k), y + 2 + (p[2] - b[2][1]) * k, o["kneez"] + (p[0] - sum(b[0]) / 2) * k), work)
+            put(q, q["tris"], lambda p: (side * (15 + (p[1] - sum(b[1]) / 2) * k), y + 2 + (p[2] - b[2][1]) * k, o["kneez"] + (p[0] - sum(b[0]) / 2) * k), work, on=limb(side, "Leg_Calf"))
         if o["toe"]:
             k = o["toe"]
-            put(q, q["tris"], lambda p: (side * (18 + (p[1] - sum(b[1]) / 2) * k), o["toey"] + (p[0] - sum(b[0]) / 2) * k, o["toez"] + (p[2] - b[2][1]) * k), work)
+            put(q, q["tris"], lambda p: (side * (18 + (p[1] - sum(b[1]) / 2) * k), o["toey"] + (p[0] - sum(b[0]) / 2) * k, o["toez"] + (p[2] - b[2][1]) * k), work, on=limb(side, "Leg_Toe1"))
 
 # hubcaps for knees (turned down by the owner; cap=1 brings them back)
 for q in Nif(SRC + "/meshes/vehicles/automotive/automotivehubcap01.nif").shapes() if o["cap"] else ():
@@ -215,7 +225,7 @@ for q in Nif(SRC + "/meshes/vehicles/automotive/automotivehubcap01.nif").shapes(
     for side in (-1, 1):
         y = max(ray(legs, side * (15 + d), o["capz"] + e) or -9 for d in (-3, 0, 3) for e in (-3, 0, 3))
         f = 14 * o["cap"] / wide
-        put(q, q["tris"], lambda p: (side * 15 + (p[A] - sum(b[A]) / 2) * f, y - .5 + (p[thin] - b[thin][0]) * f, o["capz"] + (p[B] - sum(b[B]) / 2) * f), steel)
+        put(q, q["tris"], lambda p: (side * 15 + (p[A] - sum(b[A]) / 2) * f, y - .5 + (p[thin] - b[thin][0]) * f, o["capz"] + (p[B] - sum(b[B]) / 2) * f), steel, on=limb(side, "Leg_Calf"))
 
 # gauntlets: the Protectron's shin guard along the forearm, its flare toward the hand
 elbow, along, out, fore = (-23.8, -8.8, 106.5), (-.4236, .2898, -.8583), (-.8967, 0, .4425), (.1283, .9571, .2599)
@@ -227,7 +237,7 @@ for q in Nif(SRC + "/meshes/actors/robot/parts/legleftarmorprotectronlow.nif").s
             t, u, v = (b[2][1] - p[2]) * k, (p[0] - sum(b[0]) / 2) * k, (p[1] - sum(b[1]) / 2) * k
             x, y, z = (elbow[a] + along[a] * (t + 2) + out[a] * (u + 3) + fore[a] * (v + 3) for a in range(3))
             return (x if side < 0 else -x), y, z
-        put(q, q["tris"], move, steel)
+        put(q, q["tris"], move, steel, on=limb(side, "Arm_ForeArm1"))
 
 def ball(at, r, colour, n=10):
     v = [(at[0] + r * math.sin(math.pi * i / n) * math.cos(2 * math.pi * j / n), at[1] + r * math.sin(math.pi * i / n) * math.sin(2 * math.pi * j / n), at[2] + 1.5 * r * math.cos(math.pi * i / n)) for i in range(n + 1) for j in range(n)]
@@ -249,7 +259,7 @@ for q in Nif(SRC + "/meshes/vehicles/automotive/fusionflea01.nif").shapes():
                 t, u, v = (p[1] - mid[1]) * k + o["wt"] + n * o["wstep"], (p[0] - mid[0]) * k + o["wu"], (p[2] - mid[2]) * k + o["wv"]
                 x, y, z = (elbow[a] + along[a] * t + out[a] * u + fore[a] * v for a in range(3))
                 return (x if side < 0 else -x), y, z
-            put(q, g, move)
+            put(q, g, move, on=limb(side, "Arm_ForeArm1"))
 
 # lift-assist: the construction Protectron's vice grip on the back of the wrist, its two blades either side of the wearer's own hand
 if o["claw"] == 3:
@@ -263,7 +273,7 @@ if o["claw"] == 3:
                     t, u, v = (p[2] + 26.4) * k + o["vt"], (p[1] - 7.5) * k + o["vu"], (p[0] - 78) * k + o["vv"]
                     x, y, z = (elbow[a] + along[a] * t + out[a] * u + fore[a] * v for a in range(3))
                     return (x if side < 0 else -x), y, z
-                put(q, g, move, work if len(g) in (184, 56) else steel)
+                put(q, g, move, work if len(g) in (184, 56) else steel, on=limb(side, "Arm_ForeArm1"))
 
 # turned down, they cover or crowd the hands. Lifter claws, the Protectron's own: claw=1 in place of the hands, claw=2 on the outside of the forearms with the hands free
 if o["claw"] in (1, 2):
@@ -277,14 +287,14 @@ if o["claw"] in (1, 2):
                     t, u, v = (p[2] + 26.4) * k + start, (p[0] - 78.3) * k + off, (p[1] - 7.5) * k + 1
                     x, y, z = (elbow[a] + along[a] * t + out[a] * u + fore[a] * v for a in range(3))
                     return (x if side < 0 else -x), y, z
-                put(q, g, move, work if len(g) > 300 else steel)
+                put(q, g, move, work if len(g) > 300 else steel, on=limb(side, "Arm_ForeArm1"))
 
 # the lights
 behind = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in kit]
 ahead = list(kit)
 
 
-def headlamp(x, z, k, lens, back=False):
+def headlamp(x, z, k, lens, back=False, on="Chest"):
     """One of the tractor's headlamps, set on whatever is there; its lens is drawn lit."""
     y = max(ray(behind if back else ahead, x + d, z + e) or -99 for d in (-3, 0, 3) for e in (-3, 0, 3))
     way = -1 if back else 1
@@ -296,19 +306,19 @@ def headlamp(x, z, k, lens, back=False):
         glass = [t for t in g if min(q["verts"][i][0] for i in t) > 47.8]
         def move(p):
             return x - way * (p[1] - sum(b[1]) / 2) * k, way * (y - 1.5 + (p[0] - b[0][0]) * k), z + (p[2] - sum(b[2]) / 2) * k
-        put(q, [t for t in g if t not in glass], move, steel)
-        put(q, glass, move, None, lens)
+        put(q, [t for t in g if t not in glass], move, steel, on=on)
+        put(q, glass, move, None, lens, on=on)
     print("lamp x %.0f y %.1f z %.0f" % (x, way * y, z))
 
 
 for side in (-1, 1):
     if o["lamp"]:
-        headlamp(side * o["lampx"], o["lampz"], o["lamp"], 6)
+        headlamp(side * o["lampx"], o["lampz"], o["lamp"], 6, on=limb(side, "_Pauldron"))
     if o["low"]:
         headlamp(side * o["lowx"], o["lowz"], o["low"], 6)
 if o["tail"]:                                               # never on the middle of the back: the frame's entry valve is there (x +-7, z 102 to 116)
     for side in (-1, 1):
-        headlamp(side * o["tailx"], o["tailz"], o["tail"], 7, True)
+        headlamp(side * o["tailx"], o["tailz"], o["tail"], 7, True, limb(side, "_Pauldron"))
 
 if o["lantern"]:                                            # hung on the back on a bracket, with its flame and hook
     behind = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in kit]
@@ -322,23 +332,28 @@ if o["lantern"]:                                            # hung on the back o
         ball((o["lx"], y + 5 + 5 * math.cos(a + math.pi), o["lz"] + 27 * o["lantern"] + 4 * math.sin(a)), .8, 4, 6)
     print("lantern y %.1f" % y)
 
-parts = kit
-if o["close"]:
-    parts = [(c, (s, [t for t in tr if min(s["verts"][i][2] for i in t) > 88])) for c, (s, tr) in kit]
-    parts = [p for p in parts if p[1][1]]
-V = T["render"].__globals__["VIEWS"]
-up = (0, 0, 1)
-V[:] = [("front", (0, -1, 0), up), ("wearer's right", (-1, 0, 0), up), ("front right", (-1, -1.2, -.25), up),
-        ("back", (0, 1, 0), up), ("wearer's left", (1, 0, 0), up), ("back left", (1, 1.2, -.25), up)]
-os.makedirs(MAIN + "/work/renders/buddy", exist_ok=True)
-path = MAIN + "/work/renders/buddy/%s.png" % name
-COLS = [(0, c) for c in ((150, 150, 146), (196, 226, 226), (196, 146, 116), (58, 56, 52), (110, 235, 90), (255, 240, 185), (255, 140, 20))]
-if GLASS:                                                  # the renderer has no see-through: one picture with the glass, one without, mixed
-    glass = {id(kit[i][1][0]) for i in GLASS}
-    T["render"](parts, int(o["size"]), path + ".a.png", COLS)
-    T["render"]([(c, (s, [(t[0],) * 3 for t in tr] if id(s) in glass else tr)) for c, (s, tr) in parts], int(o["size"]), path + ".b.png", COLS)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path + ".a.png", "-i", path + ".b.png", "-filter_complex", "blend=all_expr=A*.28+B*.72", path], check=True)
-    os.remove(path + ".a.png"), os.remove(path + ".b.png")
-else:
-    T["render"](parts, int(o["size"]), path, COLS)
-print(path)
+def draw():
+    parts = kit
+    if o["close"]:
+        parts = [(c, (s, [t for t in tr if min(s["verts"][i][2] for i in t) > 88])) for c, (s, tr) in kit]
+        parts = [p for p in parts if p[1][1]]
+    V = T["render"].__globals__["VIEWS"]
+    up = (0, 0, 1)
+    V[:] = [("front", (0, -1, 0), up), ("wearer's right", (-1, 0, 0), up), ("front right", (-1, -1.2, -.25), up),
+            ("back", (0, 1, 0), up), ("wearer's left", (1, 0, 0), up), ("back left", (1, 1.2, -.25), up)]
+    os.makedirs(MAIN + "/work/renders/buddy", exist_ok=True)
+    path = MAIN + "/work/renders/buddy/%s.png" % name
+    COLS = [(0, c) for c in ((150, 150, 146), (196, 226, 226), (196, 146, 116), (58, 56, 52), (110, 235, 90), (255, 240, 185), (255, 140, 20))]
+    if GLASS:                                                  # the renderer has no see-through: one picture with the glass, one without, mixed
+        glass = {id(kit[i][1][0]) for i in GLASS}
+        T["render"](parts, int(o["size"]), path + ".a.png", COLS)
+        T["render"]([(c, (s, [(t[0],) * 3 for t in tr] if id(s) in glass else tr)) for c, (s, tr) in parts], int(o["size"]), path + ".b.png", COLS)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path + ".a.png", "-i", path + ".b.png", "-filter_complex", "blend=all_expr=A*.28+B*.72", path], check=True)
+        os.remove(path + ".a.png"), os.remove(path + ".b.png")
+    else:
+        T["render"](parts, int(o["size"]), path, COLS)
+    print(path)
+
+
+if not o["dry"]:
+    draw()

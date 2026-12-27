@@ -1,10 +1,12 @@
 # Buddy suit: notes
 
-Phase: Concept. Brainstorm, owner and assistant, 2026-12-27. Nothing built. "Buddy" is a working name; the owner has not picked one.
+Phase: the worker is a prototype ([`handoff.md`](handoff.md)); the rest is concept. Brainstorm, owner and assistant, 2026-12-27. "Buddy" is a working name; the owner has not picked one.
 
 **Direction (owner, 2026-12-27):** it drifted away from "the ultimate companion armor", and that is fine. Buddy is now Protectron parts on a power armor frame: a cheap suit made by and for settlements and settlers. Once this one works, a series of about three by reskin and small tweaks: **worker** (this one), **guard**, and maybe a **specialist** (medical?). The sections on companions below still hold for settlers, but the layout was drawn up for the companion idea and needs another look.
 
 **The series is already painted in the game** (file names read, heads drawn): police, medic and fireman Protectrons each have a head (`actors/robot/parts/headarmorprotectron{police,medic,fireman}.nif`) and paint for armor, arms and hands (`materials/actors/createabot/protectron{armor,arms,hands}{police,medic,fireman}.bgsm`). Those heads are closed at the front, so to show a face they need the plain head's glass. The medic's hands are defibrillators (`handleftprotectrondefib.nif`).
+
+**How the three differ (owner, 2026-12-27):** mostly the same suit, with some differences. Most settlements wear the worker; the others are rare. The **guard**: no lift-assist, fewer lights, maybe a bit more armor bulk, the police Protectron's light blue with a little white. The worker is built first.
 
 **Job (first idea, for the companion suit):** your scout: they walk ahead, and you see who is friend and who is not.
 

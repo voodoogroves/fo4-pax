@@ -208,8 +208,9 @@ LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our m
 RECIPE_WARNING = SCRAPPY["general"]["recipe"]
 
 
-def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_mods=()):
-    """A new leg, torso, arm or helmet, its model mod and its recipe."""
+def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_mods=(), words=None, names=None, warning=None):
+    """A new leg, torso, arm or helmet, its model mod and its recipe. words, names, warning: another Raider suit's texts, naming rules and recipe text (build/buddy.py)."""
+    words = words or SCRAPPY[SCRAPPY_PART[name]]
     own_mod, own, own_recipe = ids
     health_, armor_, energy_, lining, weld_recipe, steel = stats
     def vanilla(kind, wanted):
@@ -233,11 +234,11 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
             keys = [k for (k,) in struct.iter_unpack("<I", data) if k not in MOD_KEYWORDS or k == RAIDER_SUIT]
             body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
         elif tag == "FULL":
-            body.append(text("FULL", SCRAPPY[SCRAPPY_PART[name]]["name"]))     # `name` itself is only our key
+            body.append(text("FULL", words["name"]))     # `name` itself is only our key
             if name in BUNDLE:                      # the mods that cannot sit in a slot
                 body.append(u32("EITM", BUNDLE[name]))
         elif tag == "DESC":
-            body.append(text("DESC", SCRAPPY[SCRAPPY_PART[name]]["description"]))
+            body.append(text("DESC", words["description"]))
         elif tag == "DATA":
             value, weight, health = struct.unpack("<IfI", data)
             body.append(sub(tag, struct.pack("<IfI", value, weight, health_)))
@@ -248,8 +249,8 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
             body.append(sub(tag, b"".join(struct.pack("<II", kind, energy_
                                                       if kind == ENERGY else amount) for kind, amount in pairs)))
         elif tag == "INRD":
-            body.append(u32("INRD", BLADED_NAMING if "Bladed" in name else
-                            BRICK_NAMING if "Brick" in name else OWN_NAMING))
+            body.append(u32("INRD", names or (BLADED_NAMING if "Bladed" in name else
+                            BRICK_NAMING if "Brick" in name else OWN_NAMING)))
         elif tag == "OBTE":
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag != "OBTS":
@@ -269,7 +270,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
         cost[item] = cost.get(item, 0) + n
     recipe = record("COBJ", own_recipe, b"".join([
         text("EDID", edids[2]), sub("FVPA", b"".join(struct.pack("<2I", *c) for c in cost.items())),
-        text("DESC", RECIPE_WARNING), u32("CNAM", own),
+        text("DESC", warning or RECIPE_WARNING), u32("CNAM", own),
         u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
     return omod, armo, recipe
 COPPER, LEATHER, CLOTH = 0x0001FA9C, 0x0001FAAE, 0x001223C7        # components
@@ -398,6 +399,7 @@ REPAIRED = (
 )
 REPAIR_IDS = {name: FIRST_REPAIR + n for n, name in enumerate(REPAIRED)}
 REPAIR_IDS.update({"PAXKaiju" + part: 0x02000BC0 + n for n, part in enumerate(("Torso", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Helmet"))})      # the last four ids above are too few: his own block
+REPAIR_IDS.update({"PAXBuddy" + part: 0x02000C20 + n for n, part in enumerate(("Torso", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Helmet"))})
 
 
 def fields_of(rec):
@@ -448,8 +450,8 @@ def build(extra=()):
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
               ("COBJ", leg_recipes + backups()),
               ("OMOD", leg_mods), ("INNR", names)]
-    import berserker, cherrybomb, juggernaut, kaiju, pharos, sapper, sentry, supert45, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
-    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
+    import berserker, buddy, cherrybomb, juggernaut, kaiju, pharos, sapper, sentry, supert45, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
+    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + buddy.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
                                                                   ("MGEF", [r for r in bundles if r[:4] == b"MGEF"]), *extra]:
         found = next((g for g in groups if g[0] == tag), None)
         if found:
