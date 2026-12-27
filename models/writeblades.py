@@ -30,8 +30,12 @@ LAYOUT = 0x0001B00000430205                     # position, uv, normal, tangent 
 MIDDLE = 0.0                                    # the middle of the bed, in Y
 # The bare forearm the bracer closes around: (X, middle Y, middle Z, bracer's outer radius).
 ARM = ((8.5, -0.2, -2.0, 3.9), (13.0, -0.3, -1.1, 4.0), (18.0, -0.6, 0.2, 4.4), (22.0, -0.6, 1.2, 4.9))
-BED = (-9.2, -10.4)                             # the bed's under and upper face, in Z
-LEAN, HINGE = 7.5, (10.0, BED[0])               # degrees the blades and bed lean down to the hand, about this X and Z
+# The bed under the blades, its under and upper face in Z, and the degrees blades and bed lean down to the hand.
+# The Shishkebab rides on top of the armor, so its tanks show. The Assaultron's pistons sink into the suit's arm and
+# the blades come out of it, which also brings them close to a bare arm; more lean would cut into the suit's hand.
+SHISH_BED, SHISH_LEAN = (-9.2, -10.4), 7.5
+ASLT_BED, ASLT_LEAN = (-6.0, -7.2), 5.0
+HINGE = 10.0                                    # the lean turns about this X, at the bed's under face
 # The Shishkebab's jaws: size, where they start (toward the elbow), half their spacing there, and how far each opens out.
 JAW_SIZE, JAW_BACK, JAW_APART, JAW_OPEN = 0.68, 19.0, 5.6, -6.0
 
@@ -40,9 +44,9 @@ def turn(m, v):
     return tuple(sum(m[3 * i + j] * v[j] for j in range(3)) for i in range(3))
 
 
-def lean(v, at=(0.0, 0.0)):
+def lean(v, degrees, at=(0.0, 0.0)):
     """Turn a direction, or a point about at (X, Z), so that the tips come down toward the hand."""
-    c, s = math.cos(math.radians(LEAN)), math.sin(math.radians(LEAN))
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
     x, z = v[0] - at[0], v[2] - at[1]
     return (at[0] + c * x + s * z, v[1], at[1] + c * z - s * x)
 
@@ -92,7 +96,8 @@ def material(path, name):
 
 
 class Mesh:
-    def __init__(self):
+    def __init__(self, bed, degrees):
+        self.bed, self.degrees, self.hinge = bed, degrees, (HINGE, bed[0])
         self.verts, self.tris, self.groups = [], [], []
 
     def add(self, verts, tris):
@@ -105,8 +110,8 @@ class Mesh:
         """Source triangles, turned (matrix is a rotation), scaled, moved and leaned with the bed."""
         used = sorted({i for t in tris for i in t})
         index = {old: n for n, old in enumerate(used)}
-        self.add([(lean(tuple(scale * c + s for c, s in zip(turn(matrix, verts[i][0]), shift)), HINGE), verts[i][1],
-                   *(lean(turn(matrix, d)) for d in verts[i][2:])) for i in used],
+        self.add([(lean(tuple(scale * c + s for c, s in zip(turn(matrix, verts[i][0]), shift)), self.degrees, self.hinge), verts[i][1],
+                   *(lean(turn(matrix, d), self.degrees) for d in verts[i][2:])) for i in used],
                  [tuple(index[i] for i in t) for t in tris])
 
     def face(self, points, out, uv, texel=0.002):
@@ -123,7 +128,7 @@ class Mesh:
 
     def loft(self, rings, uv):
         """A closed solid through convex rings of equal point counts. Whatever is at the bed or above leans."""
-        rings = [[lean(p, HINGE) if p[2] <= BED[0] else p for p in r] for r in rings]
+        rings = [[lean(p, self.degrees, self.hinge) if p[2] <= self.bed[0] else p for p in r] for r in rings]
         whole = [p for r in rings for p in r]
         middle = [sum(p[k] for p in whole) / len(whole) for k in range(3)]
         away = lambda q: [sum(p[k] for p in q) / len(q) - middle[k] for k in range(3)]
@@ -179,17 +184,18 @@ def assaultron(meshes):
     verts, parts = source(path, "HandRightMeshBlade:0")
     everything = [t for p in parts for t in p]
     steel = verts[parts[4][0][0]][1]             # a spot on the collar
-    mesh = Mesh()
+    mesh = Mesh(ASLT_BED, ASLT_LEAN)
     onto = (0, 0, 1, 1, 0, 0, 0, 1, 0)          # the robot hand's down becomes the fingers' way, teeth to the palm
-    for y, z, back in ((-4.4, -12.1, 17.6), (0.0, -12.5, 16.4), (4.4, -12.1, 17.6)):
+    for y, z, back in ((-4.4, -9.0, 17.6), (0.0, -9.3, 16.4), (4.4, -9.0, 17.6)):
         mesh.carry(verts, everything, onto, 0.62, (back, y, z))
     mesh.bracer(steel)
     for k in (0, 3):                             # raised rims
         x, y, z, r = ARM[k]
         d = 1.4 if k == 0 else -1.4
         mesh.bracer(steel, tuple(sorted(((x - 0.1 * d, y, z, r), (x + d, y, z, r)))), grow=0.5)
-    mesh.slab(steel, ((-3.0, 8.8, 20.6, 3.0), (-6.0, 9.6, 19.8, 3.4), (BED[0], 8.8, 20.6, 5.4)), 1.6)
-    mesh.slab(steel, ((BED[0], 8.2, 21.2, 6.3), (BED[1], 8.6, 20.8, 5.9)), 2.2)
+    low, high = mesh.bed
+    mesh.slab(steel, ((-2.6, 8.8, 20.6, 3.6), (low, 8.8, 20.6, 5.4)), 1.6)
+    mesh.slab(steel, ((low, 8.2, 21.2, 6.3), (high, 8.6, 20.8, 5.9)), 2.2)
     return mesh, material(path, "HandRightMeshBlade:0")
 
 
@@ -204,7 +210,7 @@ def shishkebab(meshes):
     kept = [t for p in parts if span(p, 1)[1] > 2 and span(p, 1)[0] > -3.0 for t in p]
     tank = max((p for p in parts if span(p, 1)[0] > 1), key=len)
     steel = verts[tank[0][0]][1]
-    mesh = Mesh()
+    mesh = Mesh(SHISH_BED, SHISH_LEAN)
     for side in (-1, 1):                        # blade toward the fingers, laid flat, tank to the middle
         a = math.radians(side * JAW_OPEN)
         c, s = math.cos(a), math.sin(a)
@@ -216,12 +222,12 @@ def shishkebab(meshes):
     for x in (9.3, 18.6):                        # two clamp bands
         y, z, q = (sum(f * s[k] for f, s in zip(blend(x + 0.9), ARM)) for k in (1, 2, 3))
         mesh.bracer(steel, ((x, y, z, q), (x + 1.8, y, z, q)), grow=0.6)
-    mesh.slab(steel, ((-2.6, 9.2, 20.4, 3.3), (BED[0], 9.2, 20.4, 4.2)), 0.5)
-    mesh.slab(steel, ((BED[0], 8.4, 21.0, 6.9), (BED[1], 8.4, 21.0, 6.9)), 0.8)
+    mesh.slab(steel, ((-2.6, 9.2, 20.4, 3.3), (mesh.bed[0], 9.2, 20.4, 4.2)), 0.5)
+    mesh.slab(steel, ((mesh.bed[0], 8.4, 21.0, 6.9), (mesh.bed[1], 8.4, 21.0, 6.9)), 0.8)
     for x in (9.8, 19.6):                        # bolts at the bed's corners
         for y in (-5.7, 5.7):
             mesh.loft([[(x + 0.65 * math.cos(math.tau * k / 6), y + 0.65 * math.sin(math.tau * k / 6), z)
-                        for k in range(6)] for z in (BED[1] + 0.1, BED[1] - 0.6)], steel)
+                        for k in range(6)] for z in (mesh.bed[1] + 0.1, mesh.bed[1] - 0.6)], steel)
     return mesh, material(path, name)
 
 
