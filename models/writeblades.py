@@ -9,9 +9,12 @@ MESHES holds, extracted from "Fallout4 - Meshes.ba2":
   weapons/shishkebab/shishkebab.nif
 
 A model hangs on the WEAPON bone and lies in its space, as the vanilla gauntlet does: fingers
-toward -X, wrist near X 7, elbow +X, thumb +Y, back of the hand -Z, palm +Z. The suit's arm
-reaches Z -10 there and a bare arm Z -4, so the shell sits on the suit and an inner cuff, hidden
-inside the suit, holds it on a bare arm. The Shishkebab has no flames yet. The output is derived
+toward -X, wrist near X 7, elbow +X, thumb +Y, back of the hand -Z, palm +Z.
+
+The mount fits the human arm, not the suit: a bracer close around the forearm, hidden inside any
+suit, and a solid block that comes out through the armor to a bed under the blades. The backs of
+the suits' arms differ (Z -8.3 on the T-51 to -10.7 on the Raider), so a ring that clears one
+floats on another; the block has no gap on any. The Shishkebab has no flames yet. The output is derived
 from game files: keep it out of every repo.
 """
 import math
@@ -24,7 +27,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 np = runpy.run_path(os.path.join(HERE, "nifpreview.py"))
 Nif, loose_parts = np["Nif"], np["loose_parts"]
 LAYOUT = 0x0001B00000430205                     # position, uv, normal, tangent as halves and bytes: 20 bytes
-MIDDLE = (0.3, -1.0)                            # the suit wrist's axis, in Y and Z
+MIDDLE = 0.0                                    # the middle of the bed, in Y
+# The bare forearm the bracer closes around: (X, middle Y, middle Z, bracer's outer radius).
+ARM = ((8.5, -0.2, -2.0, 3.9), (13.0, -0.3, -1.1, 4.0), (18.0, -0.6, 0.2, 4.4), (22.0, -0.6, 1.2, 4.9))
+BED = (-9.2, -10.4)                             # the bed's under and upper face, in Z
 # The Shishkebab's jaws: size, where they start (toward the elbow), half their spacing there, and how far each opens out.
 JAW_SIZE, JAW_BACK, JAW_APART, JAW_OPEN = 0.68, 19.0, 5.6, -6.0
 
@@ -95,64 +101,93 @@ class Mesh:
                    *(turn(matrix, d) for d in verts[i][2:])) for i in used],
                  [tuple(index[i] for i in t) for t in tris])
 
-    def arc(self, x0, x1, inner, outer, a0, a1, uv, steps=14, texel=0.004, taper=1.0):
-        """A curved plate around the wrist's axis. Angles in degrees from the back of the hand,
-        positive toward the thumb. taper scales the radii at x1. Every face has its own corners."""
-        def at(x, r, a):
-            r *= 1 + (taper - 1) * (x - x0) / (x1 - x0)
-            a = math.radians(a)
-            return (x, MIDDLE[0] + r * math.sin(a), MIDDLE[1] - r * math.cos(a))
+    def face(self, points, out, uv, texel=0.002):
+        """A flat convex face with its own corners, turned to look along out."""
+        a, b, c = points[:3]
+        n = unit(cross([b[k] - a[k] for k in range(3)], [c[k] - a[k] for k in range(3)]))
+        if sum(n[k] * out[k] for k in range(3)) < 0:
+            n, points = tuple(-c for c in n), points[::-1]
+        t = unit([points[1][k] - points[0][k] for k in range(3)])
+        b = cross(n, t)
+        side = [[sum((p[k] - points[0][k]) * d[k] for k in range(3)) for d in (t, b)] for p in points]
+        self.add([(p, (uv[0] + texel * s, uv[1] + texel * r), n, t, b) for p, (s, r) in zip(points, side)],
+                 [(0, i, i + 1) for i in range(1, len(points) - 1)])
 
-        def quad(points, out):
-            a, b, c = points[:3]
-            n = unit(cross([b[k] - a[k] for k in range(3)], [c[k] - a[k] for k in range(3)]))
-            order = (0, 1, 2, 3)
-            if sum(n[k] * out[k] for k in range(3)) < 0:
-                n, order = tuple(-c for c in n), (3, 2, 1, 0)
-            points = [points[i] for i in order]
-            t = unit([points[1][k] - points[0][k] for k in range(3)])
-            b = cross(n, t)
-            side = [[sum((p[k] - points[0][k]) * d[k] for k in range(3)) for d in (t, b)] for p in points]
-            self.add([(p, (uv[0] + texel * s, uv[1] + texel * r), n, t, b) for p, (s, r) in zip(points, side)],
-                     [(0, 1, 2), (0, 2, 3)])
-        full = a1 - a0 >= 360
+    def loft(self, rings, uv):
+        """A closed solid through convex rings of equal point counts."""
+        whole = [p for r in rings for p in r]
+        middle = [sum(p[k] for p in whole) / len(whole) for k in range(3)]
+        away = lambda q: [sum(p[k] for p in q) / len(q) - middle[k] for k in range(3)]
+        for a, b in zip(rings, rings[1:]):
+            for i in range(len(a)):
+                j = (i + 1) % len(a)
+                q = [a[i], a[j], b[j], b[i]]
+                self.face(q, away(q), uv)
+        for r in (rings[0], rings[-1]):
+            self.face(list(r), away(r), uv)
+
+    def bracer(self, uv, sections=ARM, wall=0.7, grow=0.0, steps=18):
+        """A closed sleeve around the bare forearm."""
+        def ring(s, less):
+            x, y, z, r = s
+            return [(x, y + (r + grow - less) * math.sin(math.tau * k / steps),
+                     z - (r + grow - less) * math.cos(math.tau * k / steps)) for k in range(steps)]
+        outer, inner = [ring(s, 0) for s in sections], [ring(s, wall + grow) for s in sections]
         for k in range(steps):
-            p, q = a0 + (a1 - a0) * k / steps, a0 + (a1 - a0) * (k + 1) / steps
-            m = math.radians((p + q) / 2)
-            away = (0, math.sin(m), -math.cos(m))
-            quad([at(x0, outer, p), at(x1, outer, p), at(x1, outer, q), at(x0, outer, q)], away)
-            quad([at(x0, inner, p), at(x1, inner, p), at(x1, inner, q), at(x0, inner, q)], [-c for c in away])
-            for x, s in ((x0, -1), (x1, 1)):
-                quad([at(x, inner, p), at(x, outer, p), at(x, outer, q), at(x, inner, q)], (s, 0, 0))
-        if not full:
-            for a, s in ((a0, -1), (a1, 1)):
-                m = math.radians(a)
-                quad([at(x0, inner, a), at(x1, inner, a), at(x1, outer, a), at(x0, outer, a)],
-                     (0, s * math.cos(m), s * math.sin(m)))
+            j, m = (k + 1) % steps, math.tau * (k + 0.5) / steps
+            out = (0, math.sin(m), -math.cos(m))
+            for a, b in zip(outer, outer[1:]):
+                self.face([a[k], b[k], b[j], a[j]], out, uv)
+            for a, b in zip(inner, inner[1:]):
+                self.face([a[k], b[k], b[j], a[j]], [-c for c in out], uv)
+            for o, i, s in ((outer[0], inner[0], -1), (outer[-1], inner[-1], 1)):
+                self.face([i[k], o[k], o[j], i[j]], (s, 0, 0), uv)
+
+    def slab(self, uv, levels, cut):
+        """A block standing on the back of the arm: levels of (Z, X from, X to, half width), its corners cut."""
+        rings = []
+        for z, x0, x1, w in levels:
+            c = min(cut, w * 0.6)
+            rings.append([(x0 + c, MIDDLE - w, z), (x1 - c, MIDDLE - w, z), (x1, MIDDLE - w + c, z), (x1, MIDDLE + w - c, z),
+                          (x1 - c, MIDDLE + w, z), (x0 + c, MIDDLE + w, z), (x0, MIDDLE + w - c, z), (x0, MIDDLE - w + c, z)])
+        self.loft(rings, uv)
+
+
+def blend(x):
+    """Weights of the ARM sections at this X."""
+    out = [0.0] * len(ARM)
+    for i, (a, b) in enumerate(zip(ARM, ARM[1:])):
+        if a[0] <= x <= b[0]:
+            f = (x - a[0]) / (b[0] - a[0])
+            out[i], out[i + 1] = 1 - f, f
+            break
+    return out
 
 
 def assaultron(meshes):
-    """Three of the robot's own blade hands, pistons and all, on a smooth steel forearm shell."""
+    """Three of the robot's own blade hands, pistons and all, on a smooth steel pedestal and bracer."""
     path = os.path.join(meshes, "actors/robot/parts/handrightassaultronblade.nif")
     verts, parts = source(path, "HandRightMeshBlade:0")
     everything = [t for p in parts for t in p]
     steel = verts[parts[4][0][0]][1]             # a spot on the collar
     mesh = Mesh()
     onto = (0, 0, 1, 1, 0, 0, 0, 1, 0)          # the robot hand's down becomes the fingers' way, teeth to the palm
-    for y, z, back in ((-4.4, -12.6, 17.6), (0.3, -13.6, 16.4), (5.0, -12.6, 17.6)):
+    for y, z, back in ((-4.4, -12.1, 17.6), (0.0, -12.5, 16.4), (4.4, -12.1, 17.6)):
         mesh.carry(verts, everything, onto, 0.62, (back, y, z))
-    mesh.arc(9.5, 23.0, 10.0, 10.9, -78, 78, steel, taper=1.04)
-    for x in (9.0, 21.6):                        # raised rims
-        mesh.arc(x, x + 1.7, 10.0, 11.5, -80, 80, steel, taper=1.0)
-    mesh.arc(10.0, 13.0, 4.6, 5.6, 0, 360, steel, steps=18)
-    for a in (-60, 0, 60):                       # struts from the cuff to the shell
-        mesh.arc(10.6, 12.4, 5.4, 10.2, a - 7, a + 7, steel, steps=1)
+    mesh.bracer(steel)
+    for k in (0, 3):                             # raised rims
+        x, y, z, r = ARM[k]
+        d = 1.4 if k == 0 else -1.4
+        mesh.bracer(steel, tuple(sorted(((x - 0.1 * d, y, z, r), (x + d, y, z, r)))), grow=0.5)
+    mesh.slab(steel, ((-3.0, 8.8, 20.6, 3.0), (-6.0, 9.6, 19.8, 3.4), (BED[0], 8.8, 20.6, 5.4)), 1.6)
+    mesh.slab(steel, ((BED[0], 8.2, 21.2, 6.3), (BED[1], 8.6, 20.8, 5.9)), 2.2)
     return mesh, material(path, "HandRightMeshBlade:0")
 
 
 def shishkebab(meshes):
     """Two Shishkebabs turned to face each other, like mandibles: the tips close in and each tank and
-    its pipes lie between the blades. On bands. No flames."""
+    its pipes lie between the blades. On a clamped
+    bracer and a bolted block. No flames."""
     path, name = os.path.join(meshes, "weapons/shishkebab/shishkebab.nif"), "Shishkebab_02:0"
     verts, parts = source(path, name)
     span = lambda p, k: (min(verts[i][0][k] for t in p for i in t), max(verts[i][0][k] for t in p for i in t))
@@ -167,13 +202,17 @@ def shishkebab(meshes):
         flat = (0, -1, 0, -side, 0, 0, 0, 0, -side)
         onto = tuple(sum(m * flat[3 * k + j] for k, m in enumerate(row)) for row in ((c, -s, 0), (s, c, 0), (0, 0, 1))
                      for j in range(3))
-        mesh.carry(verts, kept, onto, JAW_SIZE, (JAW_BACK, MIDDLE[0] + side * JAW_APART, -13.4))
-    for x in (9.0, 17.5):
-        mesh.arc(x, x + 2.6, 10.0, 10.8, -100, 100, steel, steps=16, texel=0.002)
-    mesh.arc(9.0, 20.1, 9.9, 11.2, -38, 38, steel, steps=6, texel=0.002)
-    mesh.arc(10.0, 12.2, 4.6, 5.4, 0, 360, steel, steps=18, texel=0.002)
-    for a in (-50, 50):
-        mesh.arc(10.3, 11.9, 5.2, 10.2, a - 6, a + 6, steel, steps=1, texel=0.002)
+        mesh.carry(verts, kept, onto, JAW_SIZE, (JAW_BACK, MIDDLE + side * JAW_APART, -12.7))
+    mesh.bracer(steel)
+    for x in (9.3, 18.6):                        # two clamp bands
+        y, z, q = (sum(f * s[k] for f, s in zip(blend(x + 0.9), ARM)) for k in (1, 2, 3))
+        mesh.bracer(steel, ((x, y, z, q), (x + 1.8, y, z, q)), grow=0.6)
+    mesh.slab(steel, ((-2.6, 9.2, 20.4, 3.3), (BED[0], 9.2, 20.4, 4.2)), 0.5)
+    mesh.slab(steel, ((BED[0], 8.4, 21.0, 6.9), (BED[1], 8.4, 21.0, 6.9)), 0.8)
+    for x in (9.8, 19.6):                        # bolts at the bed's corners
+        for y in (-5.7, 5.7):
+            mesh.loft([[(x + 0.65 * math.cos(math.tau * k / 6), y + 0.65 * math.sin(math.tau * k / 6), z)
+                        for k in range(6)] for z in (BED[1] + 0.1, BED[1] - 0.6)], steel)
     return mesh, material(path, name)
 
 

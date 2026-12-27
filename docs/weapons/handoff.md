@@ -10,8 +10,8 @@ Test build installed 2026-12-26 as the MO2 mod `PAX-Weapons`, **not played**. Ev
 
 | Id | Weapon | What it tests |
 |---|---|---|
-| `0x800` | Assaultron Arm Blades | Position, left-arm block, punches. Three of the robot's own blade hands on a steel shell |
-| `0x801` | Shishkebab Arm Blade | The same. Two blades facing each other like mandibles, tanks and pipes between them, on bands. No flames and no fire damage yet |
+| `0x800` | Assaultron Arm Blades | Position, left-arm block, punches. Three of the robot's own blade hands on a steel pedestal |
+| `0x801` | Shishkebab Arm Blade | The same. Two blades facing each other like mandibles, tanks and pipes between them, on a bolted block. No flames and no fire damage yet |
 | `0x802` | Block Test Machete | Does `CanUnarmedBlockKeyword` alone give a plain weapon the left-arm block? |
 | `0x803` | Block Test Sledgehammer | The same, two-handed |
 
@@ -24,8 +24,8 @@ Both blades have the Deathclaw Gauntlet's stats and no workbench mods.
 - `build/weapons/weapons.sh` does everything: models (`models/writeblades.py`), plugin (`build/weapons/build_weapons.py`), install.
 - **The fist recipe** *(in game with WaFists' gauntlet, 2026-12-26)*: a copy of `DeathclawGauntlet` with animation type 1 equips in the suit, blocks with the left arm, and works outside the suit.
 - **Look (owner, 2026-12-26):** the blades should not look like the gauntlet's frame, but fit their own style. A Deathclaw gauntlet, if we make one, may look like the vanilla one.
-- One model serves both arms. The shell sits on the suit (Z -10 at the wrist); a bare arm is half as deep, so there it is an open cage held by an inner cuff.
-- Models follow the hand (the `WEAPON` bone), not the forearm: a bent wrist will swing the shell.
+- **One mount for every arm (owner, 2026-12-26):** in game on a T-51 the first Shishkebab's rings stood well off the arm. Now a bracer closes around the bare forearm (hidden inside a suit) and a solid block comes out through the armor to a bed under the blades. Backs of the suits' arms, measured in the skeleton's pose: Z -8.3 to -8.6 on the T-51, -10.1 on the T-60, -10.7 on the Raider; the bed is at -9.2 to -10.4, so a Raider arm may touch it.
+- Models follow the hand (the `WEAPON` bone), not the forearm: a bent wrist will swing the mount.
 
 ## Next
 
