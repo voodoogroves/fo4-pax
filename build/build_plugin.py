@@ -464,8 +464,8 @@ def build(extra=()):
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
               ("COBJ", leg_recipes + backups()),
               ("OMOD", leg_mods), ("INNR", names)]
-    import berserker, cherrybomb, juggernaut, kaiju, pharos, sapper, sentry, supert45, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
-    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + [("GLOB", [single_sets_global()]), ("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
+    import berserker, cherrybomb, juggernaut, kaiju, pharos, sapper, sentry, supert45, training, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
+    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + training.groups() + [("GLOB", [single_sets_global()]), ("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
                                                                   ("MGEF", [r for r in bundles if r[:4] == b"MGEF"]), *extra]:
         found = next((g for g in groups if g[0] == tag), None)
         if found:

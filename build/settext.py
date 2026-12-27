@@ -20,7 +20,7 @@ def read_text(folder, parts=PARTS):
             title = line[3:].strip()
             if title in out:
                 raise SystemExit("%s: a second section \"%s\"" % (where, title))
-            if title != "general" and title not in PARTS:
+            if title != "general" and title not in PARTS and title not in parts:
                 raise SystemExit("%s: \"%s\" is not a section; use general, %s" % (where, title, ", ".join(PARTS)))
             here = out.setdefault(title, {})
         elif here is not None and line.strip():

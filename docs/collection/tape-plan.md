@@ -59,6 +59,5 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 
 ## Open
 - Aegis and Kaiju: in 1.0 or after?
-- Is the training helmet still needed after training?
 - The stories and special materials for each suit: the next thing to write.
 - Pax: he or she?

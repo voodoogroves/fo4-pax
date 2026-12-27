@@ -202,6 +202,8 @@ python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 "$REPO/build/kaiju-quick.sh" --models-only
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
-"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff PAX:KaijuGuns PAX:SapperHandy PAX:SapperSight
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter,PharosFlash,PharosFlashHit,PharosBeacon,RamPlate,Countermeasures,ReturnFire,ReturnFireHit,SmokePuff,KaijuGuns,SapperHandy,SapperSight}.pex "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff PAX:KaijuGuns PAX:SapperHandy PAX:SapperSight PAX:Training Fragments:Terminals:PAXTraining
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter,PharosFlash,PharosFlashHit,PharosBeacon,RamPlate,Countermeasures,ReturnFire,ReturnFireHit,SmokePuff,KaijuGuns,SapperHandy,SapperSight,Training}.pex "$MOD/Scripts/PAX/"
+mkdir -p "$MOD/Scripts/Fragments/Terminals"
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/Fragments/Terminals/PAXTraining.pex" "$MOD/Scripts/Fragments/Terminals/"
 echo "built $MOD"
