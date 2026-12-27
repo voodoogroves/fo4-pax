@@ -1,0 +1,61 @@
+# Buddy suit: notes
+
+Phase: Concept. Brainstorm, owner and assistant, 2026-12-27. Nothing built. "Buddy" is a working name; the owner has not picked one.
+
+**Job (proposed):** your scout: they walk ahead, and you see who is friend and who is not.
+
+**Why:** no PAX suit is good on a companion (owner). They are tuned for the player, and an AI never uses much of what they do.
+
+**Rule:** the player could wear it too (owner), so it is a fair suit on the player and a better one on a companion (proposed).
+
+## What a companion gets from a suit
+
+Read from `Fallout4.esm` and our scripts, 2026-12-27; not tested in game.
+
+- **Every PAX worn-effect script stops unless the wearer is the player** (`akTarget != Game.GetPlayer()`). Today a companion gets only the effects that need no script. Aegis looks best as it is: Reactive Plates, Dense, stagger reduction, double armor health.
+- **The hidden 5% less damage per piece is player only:** `PADamageMult` is applied by an entry in `PowerArmorPerk` with the condition `GetIsID` Player.
+- **Armor wear:** `fPowerArmorNPCArmorDamageMultiplier` is 3.0; the player's is 1.0. `PowerArmorPreventArmorDamageKeyword` `001EDF43`, which vanilla puts on Danse, stops it.
+- **Explosive Vent** spares only the player, so settlers near a landing companion get hit.
+- **Likely wasted on an AI** (inferred): block and bash triggers, AP mods, jetpack, Recon Sensors.
+- **SPECIAL:** the workshop scripts read only the player's Charisma (population cap), no settler stat. On companions only Strength might matter (settings: +10% melee, +10 carry weight a point); whether they use it is unconfirmed. So no SPECIAL on this suit (proposed).
+
+## Layout (proposed)
+
+| Piece | Does |
+|---|---|
+| Helmet | **Spotter:** living things nearby glow, red if hostile to the player, another color if not |
+| Torso | Emergency Protocols: under 20% health, half damage and 25% faster. No player check in its records |
+| Left arm | Dense |
+| Right arm | Reactive Plates |
+| Legs | Calibrated Shocks |
+| Every piece, companion only | The 5% damage cut the player already gets, and no armor wear |
+
+The owner ruled Danse-style wear immunity too strong as a player perk (`../perks/notes.md`). It is proposed here for companions only; the owner has not ruled on that.
+
+## Spotter
+
+- **Known to work (owner):** a companion wearing the vanilla Targeting HUD shows the glow to the player.
+- **Two colors** (owner: "THAT would be unique and fun"). **Hostiles are red**, and sharing it with Sapper's hazards is fine: "all dangerous" (owner). Everyone else blue (proposed): easier than green for color-blind players and against foliage.
+- **How vanilla does it:** `EnchPA_TargetingHUD` `00084286`, a cloak effect, casts `DetectLifeCloakSpell` `0022517A` on those nearby. Its effect skips the player and the dead and shows a shader for 1 second.
+- **Hostile-only version, already in the game:** `DetectLifeCloakHostileSpell` `0022517F`, effect `0022517D`, shader `DetectLifeHostileFXS` `0022517E` (Sapper's red). Its extra condition is function 719 on `PlayerRef`, above 0, so it appears to judge by the player, not the wearer.
+- **Plan:** our own cloak spell with two effects: the hostile one as it is, and one with the opposite condition and a recolored copy of the shader. No script expected.
+- **Later idea:** amber for hostile but not yet aware of you. Conditions unchecked.
+
+## Look (ideas)
+
+- A lamp on the back that shows the wearer's health (green, amber, red): you mostly see a companion from behind.
+- Frame open. T-45 was suggested; Super T-45 and Kaiju already use it.
+
+## Set aside
+
+- **Second wind** (lifts a downed wearer) and **Got your back** (goes after whoever hits you): owner, because the player could wear the suit.
+- Pharos's beacon or Bulwark's taunt on a companion: they repeat another suit's special.
+- Names floated: Castor, Lynceus.
+
+## To test
+
+1. Do both colors show at once, and does the glow change when someone turns hostile?
+2. Is a full settlement too much glow, and what does it cost in frame rate?
+3. Does our damage cut work on an NPC, and does the wear keyword come off again with the suit?
+4. Do Calibrated Shocks raise what a companion can carry?
+5. Do Emergency Protocols work on a companion?
