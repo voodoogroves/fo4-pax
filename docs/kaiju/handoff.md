@@ -13,7 +13,7 @@ Updated: 2026-12-27. Not in the first release. Look: [`notes.md`](notes.md), "Th
 ## Next
 1. **Finish playing the effects** (the legs, rebar, Medic Pump, HUD): the checklist in [`abilities.md`](abilities.md), "Built". Craft new pieces; the old ones do not pick the effects up.
 2. **The shoulder guns,** auto pipes first (proposed). Played 2026-12-27, 20 shots a gun in about 1.6 s: the owner likes the strength. Left: the guns' open lines in the checklist. `Testing` in `KaijuGuns.psc` shows messages; off before a release. Then the effects on an NPC: [`abilities.md`](abilities.md), "Test first".
-3. **Finish the player's suit (owner, 2026-12-27):** locks and texture compression are built, not played. Left: the gaps in [`sheet.md`](sheet.md), of which the material, how you get it, and the move into `PAX.esp` wait for the owner.
+3. **Finish the player's suit (owner, 2026-12-27):** locks and texture compression are built, not played. Left: the gaps in [`sheet.md`](sheet.md), of which the move into `PAX.esp` (with the real recipe) and "only one, ever" wait for the owner.
 
 ## Know before touching it
 - Rebuild and install: `build/test/kaiju.sh`, game closed, about 45 s. The parts it needs are in the git-ignored `work/kaiju/src`.

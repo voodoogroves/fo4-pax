@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import materials  # noqa: E402
 import settext  # noqa: E402
 from build_plugin import CHEMLAB, UNARMED, HAS_KEYWORD, condition, group, naming, record, script_effect, sub, text, u32  # noqa: E402
 from cherrybomb import includes, vanilla  # noqa: E402
@@ -48,6 +49,8 @@ GUNS_EFFECT, GUNS_WORN, GUN = 0x01000862, 0x01000863, 0x01000864      # the scri
 TURRET_GUN, GUN_DAMAGE = 0xBB6C0, 10                       # TurretTripodMachineGunMkI: 10 a shot, as a pipe gun's 13 with the rapid automatic receiver (-25%)
 KNUCKLES, PNEUMATIC, ADD_PERK = 0x14615A, 0x245AFE, 0x245AFF
 WORN = {"torso": HAZE_WORN, "left arm": MARK_WORN, "right arm": VENOM_WORN, "right leg": STAGGER_WORN, "helmet": GUNS_WORN}
+MATERIAL, MILITARY = 0x01000865, 0x1979A0                 # his material: PA_T45_Material_Military's effect without its look (owner, 2026-12-27)
+materials.SUITS["kaiju"] = ("PAXKaijuTest", MATERIAL, MILITARY)      # for materials.material only
 TEXT = settext.read_text("kaiju")                          # docs/kaiju/text.md, the owner's words
 
 
@@ -168,14 +171,18 @@ def piece(at, vanilla_piece, model_mod, part):
     stem = MODELS[part]
     own_mod, own, recipe = at, at + 1, at + 2
     name, about = TEXT[part]["name"], TEXT[part]["description"]
+    if part == "torso":
+        about += " " + materials.words("kaiju")[1]
     omod = record("OMOD", own_mod, b"".join([
         text("EDID", "PAXKaijuTest%sModel" % stem), text("FULL", name), text("DESC", ""), text("MODL", "PAX\\Armor\\Kaiju%s.nif" % stem),
         sub("DATA", dict(vanilla("OMOD", model_mod))["DATA"])]))
     mods = [own_mod if m == model_mod else m for m in includes(vanilla_piece, model_mod) if m in OMODS]
+    if mods.count(materials.NULL) != 1 or struct.pack("<I", materials.PAINT_SLOT) not in dict(vanilla("OMOD", model_mod))["DATA"]:
+        raise SystemExit("FAIL: %s: no null material to swap, or no paint slot for it" % part)
     if mods.count(own_mod) != 1 or len(LINING_A.intersection(mods)) != 1 or mods.count(MISC_NULL) != 1:
         raise SystemExit("FAIL: %s: no model, lining or empty Misc slot to swap" % part)
     lining = DENSE_LINING if part == "left leg" else LINING_F[part]
-    mods = [lining if m in LINING_A else MISC[part] if m == MISC_NULL else m for m in mods]
+    mods = [lining if m in LINING_A else MISC[part] if m == MISC_NULL else MATERIAL if m == materials.NULL else m for m in mods]
     combination = (struct.pack("<II", len(mods), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0) + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in mods))
     body, named = [], False
     for tag, data in vanilla("ARMO", vanilla_piece):
@@ -208,7 +215,7 @@ def build():
     effect, worn = haze()
     tab = record("KYWD", TAB, b"".join([text("EDID", "PAXKaijuTestTab"), u32("CNAM", 0x00FFFFFF), u32("TNAM", 9), text("FULL", "KAIJU TEST")]))
     merged = {}
-    for tag, records in [("KYWD", [tab]), ("ARMO", armors), ("COBJ", recipes), ("OMOD", list(omods) + mods()), ("MGEF", [effect]), ("ENCH", [worn]),
+    for tag, records in [("KYWD", [tab]), ("ARMO", armors), ("COBJ", recipes), ("OMOD", list(omods) + mods() + [materials.material("kaiju")]), ("MGEF", [effect]), ("ENCH", [worn]),
                          ("INNR", [naming(NAMING, "PAXKaijuTestNaming", {"T-45": "Kaiju", "T-45f": "Kaiju"}, mod_words=False)])] + aura() + limbs() + guns():      # Lining F reads "T-45f"
         merged.setdefault(tag, []).extend(records)
     groups = list(merged.items())

@@ -4,10 +4,13 @@ Edit the words after each colon. Keep every text on one line. **First draft by t
 
 - `name` and `description` show in the game. `word` starts the piece's name in your inventory.
 - `abilities` is the plan in plain words. It does not show in the game. Change it and the next session updates the sheet and the code to match.
+- `material` is added to the end of the torso's description. `material name` is the name on that mod.
 - To see a change: close the game, then run `build/test/kaiju.sh --quick`. Pieces you already crafted may keep their old text; craft a new one.
 
 ## general
 word: Kaiju
+material name: Army Surplus
+material: Wear all six pieces for +1 Strength.
 
 ## torso
 name: Kaiju torso
