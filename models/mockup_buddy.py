@@ -5,7 +5,7 @@
 
 Raider frame under a construction Protectron's shell, a tractor's rear fenders for shoulders, Automatron's eyebot helmet, tires round both shins
 (first tried on Kaiju's left leg), Protectron leg guards in yellow on knees and toes, a Fusion Flea's small tires round the forearms, the tractor's headlamps on shoulders and chest
-and one with a green lens on the back (it took the place of a lantern: lantern=.75 tail=0 brings that back).
+and two with orange lenses on the backs of the fenders (they took the place of a lantern: lantern=.75 tail=0 brings that back).
 Maintained, not rusty (owner, 2026-12-27): the raider's rust is turned to bare steel, the tractor's red to the shell's work yellow.
 Sources are unpacked in the main checkout: work/buddy/src and work/kaiju/src (tires). Pictures go to work/renders/buddy: keep them out of every repo.
 Coordinates: X to the wearer's right, Y forward, Z up.
@@ -22,8 +22,8 @@ BRUSH = T["paint"]([SRC, KAIJU, os.path.expanduser("~/Games/pax-build/extracted"
 Nif = L["Nif"]
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
-o = dict(size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=1, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
-         fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, lantern=0, lamp=1.25, lampx=31, lampz=131, low=.95, lowx=17, lowz=101, tail=1.1, tailz=112, lx=0, lz=108, cap=0, capz=61, chest=0)
+o = dict(size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
+         fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, lantern=0, lamp=1.25, lampx=31, lampz=131, low=.95, lowx=17, lowz=101, tail=.8, tailx=32, tailz=127, lx=0, lz=108, cap=0, capz=61, chest=0)
 name = sys.argv[1]
 if "head=1" not in sys.argv:
     o["shellz"], o["chest"] = 19, 1                                        # the eyebot has no dome to line up: the shell rides higher and closes up to the chin
@@ -134,7 +134,7 @@ def shell(p):
 ROBOT, GLASS = SRC + "/meshes/actors/robot/parts/", []
 for q in Nif(ROBOT + "frontarmorprotectronconstruction.nif").shapes():
     for g in loose(q):
-        if o["posts"] or len(g) > 1000:
+        if o["posts"] or len(g) not in (332, 20):              # its two roll bars, hips to shoulders, and their clips: they would cross the way in
             put(q, g, shell, clean)
 if o["head"]:
     # version 2: the hollowed-out Protectron dome, the wearer's own head behind its glass
@@ -276,8 +276,9 @@ for side in (-1, 1):
         headlamp(side * o["lampx"], o["lampz"], o["lamp"], 6)
     if o["low"]:
         headlamp(side * o["lowx"], o["lowz"], o["low"], 6)
-if o["tail"]:
-    headlamp(0, o["tailz"], o["tail"], 5, True)
+if o["tail"]:                                               # never on the middle of the back: the frame's entry valve is there (x +-7, z 102 to 116)
+    for side in (-1, 1):
+        headlamp(side * o["tailx"], o["tailz"], o["tail"], 7, True)
 
 if o["lantern"]:                                            # hung on the back on a bracket, with its flame and hook
     behind = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in kit]
@@ -301,7 +302,7 @@ V[:] = [("front", (0, -1, 0), up), ("wearer's right", (-1, 0, 0), up), ("front r
         ("back", (0, 1, 0), up), ("wearer's left", (1, 0, 0), up), ("back left", (1, 1.2, -.25), up)]
 os.makedirs(MAIN + "/work/renders/buddy", exist_ok=True)
 path = MAIN + "/work/renders/buddy/%s.png" % name
-COLS = [(0, c) for c in ((150, 150, 146), (196, 226, 226), (196, 146, 116), (58, 56, 52), (110, 235, 90), (255, 240, 185))]
+COLS = [(0, c) for c in ((150, 150, 146), (196, 226, 226), (196, 146, 116), (58, 56, 52), (110, 235, 90), (255, 240, 185), (255, 140, 20))]
 if GLASS:                                                  # the renderer has no see-through: one picture with the glass, one without, mixed
     glass = {id(kit[i][1][0]) for i in GLASS}
     T["render"](parts, int(o["size"]), path + ".a.png", COLS)

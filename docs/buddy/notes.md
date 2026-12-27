@@ -67,7 +67,7 @@ Proposed: the Raider frame, with more armor health to make up for the 3x wear on
 - **Not road signs, toys or kitchen junk:** those are Scrappy's.
 - **Paint:** the construction robot parts are yellow, and that is fine (owner, 2026-12-27). Proposed: worn work yellow as the suit's one main color, cowling included, with brown leather. It replaces the earlier farm colors idea.
 - **How the parts are colored** (read): the construction Protectron has its own painted textures (`ProtectronArmorConstruct_d` and so on), so its color is fixed. The plain one takes its color from a palette (`ProtectronArmor_Lgrad`), so it can be tinted to match.
-- A tractor headlamp with a colored lens on the back shows the wearer's health (green, amber, red): you mostly see a companion from behind.
+- Two orange running lights on the backs of the shoulder fenders, as farm equipment has (owner, 2026-12-27). Proposed: they turn red when the wearer is badly hurt, since you mostly see a companion from behind.
 - Frame open. Raider proposed (see "Repair cost by frame"); only Scrappy uses it.
 
 ## Mockup (2026-12-27, not yet judged by the owner)
@@ -78,8 +78,9 @@ Proposed: the Raider frame, with more armor health to make up for the 3x wear on
 - **Chest:** the construction Protectron's front shell, with its work lights. **Shoulders:** the tractor's rear fenders.
 - **Tires round both shins** (owner: tried and dropped on Kaiju's left leg, may suit this one; and we can be more symmetric).
 - **Head, two versions:** the eyebot helmet, or a **hollowed-out Protectron dome with the wearer's own head behind the glass** (owner's idea). The dome and the chest shell are parts of the same robot and share coordinates, so they fit as made. The construction robot's own hood is a closed cone: use the plain one from `actors/protectron/protectron.nif`.
-- Also drawn: Protectron shin guards as gauntlets, hubcaps on the knees, leather brown thigh plates. Lights (second mockup): the tractor's own headlamps, two on the shoulders and two on the chest, and one with a green lens on the back in place of the lantern (the owner was unsure of the lantern and wanted more lights, 2026-12-27).
+- Also drawn: Protectron shin guards as gauntlets, hubcaps on the knees, leather brown thigh plates. Lights (second mockup): the tractor's own headlamps, two on the shoulders and two on the chest; a green one on the back replaced the lantern, then moved (fourth mockup) (the owner was unsure of the lantern and wanted more lights, 2026-12-27).
 - Third mockup (owner, 2026-12-27: shoulders lower, no hubcaps, yellow on the legs, small tires on the forearms): the fenders sit 8 units lower; the plain Protectron's upper leg guard (`legleftarmorprotectronupper.nif`) in work yellow makes the knee caps and toe caps; two Fusion Flea tires (cut out of `fusionflea01.nif`, hub removed) go round each forearm in place of the gauntlets; the raider's left leg is mirrored so both legs match.
+- Fourth mockup (owner, 2026-12-27): nothing goes on the middle of the back, the frame's entry valve is there (x +-7, z 102 to 116, `PAFrame01`) and shows through the shell. The green lamp moved off it. The construction shell's two roll bars (332 triangles each, hips to shoulders) are out: they would cross the way in. Open: the shell's back half covers the frame's hatch, so it has to be cut from the front and move with the hatch.
 - **To solve:** the raider's legs differ, so the left hubcap sinks into the knee; shoulders and shell need arm clearance; head turning inside the dome; hair and hats behind the glass (Cherry Bomb's bowl shows the wearer's head in game).
 
 ## Set aside
