@@ -21,6 +21,11 @@ Function Train() global
 	player.AddPerk(trained)
 EndFunction
 
+; The power armor check's Confirm: free.
+Function TrainArmor() global
+	Game.GetPlayer().AddPerk(Ours(0x804) as Perk)
+EndFunction
+
 Function Give() global
 	Game.GetPlayer().AddItem(Ours(0x803))
 EndFunction
@@ -33,10 +38,19 @@ Function Reset() global
 		player.RemovePerk(trained)
 		player.SetValue(Agility(), player.GetBaseValue(Agility()) + 1.0)
 	endif
+	player.RemovePerk(Ours(0x804) as Perk)
 	Status()
 EndFunction
 
 Function Status() global
 	Actor player = Game.GetPlayer()
 	Debug.MessageBox("PAX training test: perk " + player.HasPerk(Ours(0x800) as Perk) + ", base Agility " + player.GetBaseValue(Agility()))
+EndFunction
+
+; What the game says right now about power armor, and Luck with everything on it.
+Function Armor() global
+	Actor player = Game.GetPlayer()
+	Keyword armorType = Game.GetForm(0x4D8A1) as Keyword
+	ActorValue luck = Game.GetForm(0x2C8) as ActorValue
+	Debug.MessageBox("Learned " + player.HasPerk(Ours(0x804) as Perk) + ". In power armor " + player.IsInPowerArmor() + ", wears the keyword " + player.WornHasKeyword(armorType) + ". Luck " + player.GetValue(luck) + ", base " + player.GetBaseValue(luck))
 EndFunction
