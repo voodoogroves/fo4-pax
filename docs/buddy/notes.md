@@ -57,7 +57,12 @@ Proposed: the Raider frame, with more armor health to make up for the 3x wear on
 
 ## Look (ideas)
 
-- A lamp on the back that shows the wearer's health (green, amber, red): you mostly see a companion from behind.
+- **Direction (owner, 2026-12-27):** settler and buddy, **not raider**, though the Raider frame is the base. A bit kit-bashed together, but it is the common man's best protection; the other suits are vanity suits.
+- **Proposed reading:** made by a settlement, for whoever stands watch. Scrappy is welded from junk to scare people; this one is built with care: patched, bolted square, painted by hand. No spikes, skulls, cages or bare rust.
+- **Proposed parts** (meshes in the game's archive, not opened): refrigerator door chest (`setdressing/building/refrigeratorbroken01`-`03`), tractor parts (`setdressing/vehicles/tractor/tractor01`), a tool box on the hip (`setdressing/toolbox/toolbox`), diamond cloth or red tarp (`diamondcity/shackrv_ext/`), sandbags on the shoulders (`setdressing/construction/sandbagsingle01`), a lantern (`setdressing/lightfixtures/lantern01`).
+- **Not road signs, toys or kitchen junk:** those are Scrappy's.
+- **Proposed paint:** faded farm colors, cream and barn red or tractor green, worn at the edges.
+- The lantern on the back shows the wearer's health (green, amber, red): you mostly see a companion from behind.
 - Frame open. Raider proposed (see "Repair cost by frame"); only Scrappy uses it.
 
 ## Set aside
