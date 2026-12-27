@@ -1,57 +1,55 @@
-#!/usr/bin/env python3
-"""Build PAXKaijuTest.esp: Kaiju's look and effects, to wear and judge. Standard library.
+"""The Kaiju T-45 set's records, for build_plugin.py: six craftable pieces, their locked mods and recipes (docs/kaiju/sheet.md). Standard library.
 
-  python3 -I build/test/build_kaiju.py OUT.esp
-
-Six copies of the vanilla T-45 pieces with our models (models/writekaiju.py), Lining F, a mod in the Misc slot (`MISC`) and an effect of his own (`WORN`, docs/kaiju/abilities.md).
-The left arm marks with the game's own recon effect; the helmet's shoulder guns fire at whoever is marked (papyrus/PAX/KaijuGuns.psc). The slots are locked, paint too (docs/production-spec.md).
-Each costs one steel on a "KAIJU TEST" tab at the Chemistry Station. Its own plugin with only Fallout4.esm as master, so it leaves PAX.esp alone;
-the trapper and robot parts need Far Harbor and Automatron for their textures. Game-derived output: keep it out of git.
+Each piece is a copy of a vanilla T-45 piece with our model (models/writekaiju.py: PAX\\Armor\\Kaiju*.nif) and one default combination of mods, locked the usual way
+(build/berserker.py): Lining F, a mod in the Misc slot (`MISC`), the null material, which materials.py swaps for his own, and an effect of his own on the worn enchantment (`WORN`).
+What each does and why: docs/kaiju/abilities.md. The left arm marks with the game's own recon effect; the helmet's shoulder guns fire at whoever is marked
+(papyrus/PAX/KaijuGuns.psc, which asks PAX.esp for `GUN` by number). The right leg wears Berserker's stagger reduction, as Aegis does: a right leg too, so never worn twice.
+The trapper and robot parts need Far Harbor and Automatron for their textures.
+Ids: Kaiju's block, 0x02000B80 to 0x02000BFF (0x02000BC0 to 0x02000BC5 are his repair recipes, in build_plugin.py); never reused.
 """
 import struct
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import materials  # noqa: E402
-import settext  # noqa: E402
-from build_plugin import CHEMLAB, UNARMED, HAS_KEYWORD, condition, group, naming, record, script_effect, sub, text, u32  # noqa: E402
-from cherrybomb import includes, vanilla  # noqa: E402
-from supert45 import LINING_A, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES as T45  # noqa: E402
+import berserker
+import sentry
+import settext
+from build_plugin import CHEMLAB, PAX_CATEGORY, UNARMED, HAS_KEYWORD, condition, naming, record, script_effect, sub, text, u32
+from cherrybomb import includes, mod_costs, vanilla
+from juggernaut import DENSE_COST, STAGGER_COST
+from supert45 import LINING_A, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES as T45
 
-LOCKED = MOD_KEYWORDS | {0x18DFCB}                         # every ma_ keyword but T-45's: ma_PA_Material goes too, so no paint is offered
-TAB, NAMING, FIRST = 0x01000800, 0x01000801, 0x01000810
-STEEL = 0x000731A4                                         # c_Steel
+TEXT = settext.read_text("kaiju")                          # docs/kaiju/text.md, the owner's words
+NAMING, FIRST = 0x02000B80, 0x02000B81                    # six pieces, three ids each: model mod, piece, recipe
+STEEL = sentry.STEEL
 POISONED = 0x0006F123                                      # PoisonDamageFXS, what the game shows on anyone poisoned
-HAZE, HAZE_WORN = 0x01000841, 0x01000842
+HAZE, HAZE_WORN = 0x02000B93, 0x02000B94
 MODELS = {"left arm": "LeftArm", "right arm": "RightArm", "left leg": "LeftLeg", "right leg": "RightLeg", "torso": "Torso", "helmet": "Helmet"}
+EDIDS = {"left arm": "PAXKaijuArmLeft", "right arm": "PAXKaijuArmRight", "left leg": "PAXKaijuLegLeft", "right leg": "PAXKaijuLegRight", "torso": "PAXKaijuTorso",
+         "helmet": "PAXKaijuHelmet"}
 
 LINING_F = {"torso": 0x182D22, "left arm": 0x182D1E, "right arm": 0x182D1E, "left leg": 0x182D1F, "right leg": 0x182D1F, "helmet": 0x182D1D}
-DENSE, DENSE_LINING, REBAR, MEDIC = 0x245B14, 0x01000850, 0x01000851, 0x01000852
+DENSE, DENSE_LINING, REBAR, MEDIC = 0x245B14, 0x02000B95, 0x02000B96, 0x02000B97
 HYDRAULIC, VENT, TARGETING_HUD = 0x182D79, 0x1D026C, 0x1CFEA7                  # the T-45's own mods
 MISC = {"torso": REBAR, "left arm": HYDRAULIC, "right arm": HYDRAULIC, "left leg": VENT, "right leg": MEDIC, "helmet": TARGETING_HUD}
 # our id: (vanilla mod to copy, vanilla T-45 mod whose target keywords it takes, name, description)
 CLONES = {REBAR: (0x18419B, 0x1D0329, "Welded Rebar", "Damages melee attackers."),
           MEDIC: (0x1D0329, VENT, "Medic Pump", "Detects hits during combat and automatically uses a Stimpak when Health is low.")}
+PRICED = {"torso": (0x18419B,), "left arm": (HYDRAULIC,), "right arm": (HYDRAULIC,), "left leg": (VENT, DENSE_COST), "right leg": (0x1D0329, STAGGER_COST),
+          "helmet": (TARGETING_HUD,)}                      # whose vanilla recipes the mods cost
 # The aura is the Tesla Coils' chain with poison for energy: enchantment 249D6B, cloak effect 249D6C, spell 249D6A, damage effect BA45E.
 # Its size (10) and its conditions (hostile, in combat) are vanilla's.
-AURA_CLOAK, AURA_SPELL, AURA_HIT, AURA_DAMAGE = 0x01000853, 0x01000854, 0x01000855, 5.0
+AURA_CLOAK, AURA_SPELL, AURA_HIT, AURA_DAMAGE = 0x02000B98, 0x02000B99, 0x02000B9A, 5.0
 ENERGY_TYPE, POISON_TYPE = 0x60A81, 0x60A84
 SHOCK_LOOK = 0x2494E4                                      # what the coils show on whoever they hit
-VENOM_SPELL, VENOM_PERK, VENOM_EFFECT, VENOM_WORN = 0x01000856, 0x01000857, 0x01000858, 0x01000859
-MARK_SPELL, MARK_PERK, MARK_EFFECT, MARK_WORN, MARK_HIT = 0x0100085A, 0x0100085B, 0x0100085C, 0x0100085D, 0x0100085E
-STAGGER_PERK, STAGGER_EFFECT, STAGGER_WORN = 0x0100085F, 0x01000860, 0x01000861
+VENOM_SPELL, VENOM_PERK, VENOM_EFFECT, VENOM_WORN = 0x02000B9B, 0x02000B9C, 0x02000B9D, 0x02000B9E
+MARK_SPELL, MARK_PERK, MARK_EFFECT, MARK_WORN, MARK_HIT = 0x02000B9F, 0x02000BA0, 0x02000BA1, 0x02000BA2, 0x02000BA3
 POISON, BLEED = 0x856FA, 0x2387E2                          # the effects of the poison legendary and the bleeding weapon mods
 VENOM = ((POISON, 10.0, 5), (BLEED, 3.0, 5))               # a second, seconds. 10 and 3: owner, 2026-12-27; how long is proposed
 IGNORED_ARMOR = 0.90                                       # what is left of the target's armor
 RECON = 0xA07F5                                            # ReconScopeEffect: puts the target in ReconTargets for its script's 4000 s
-GUNS_EFFECT, GUNS_WORN, GUN = 0x01000862, 0x01000863, 0x01000864      # the script asks for GUN by number
+GUNS_EFFECT, GUNS_WORN, GUN = 0x02000BA4, 0x02000BA5, 0x02000BA6      # the script asks for GUN by number
 TURRET_GUN, GUN_DAMAGE = 0xBB6C0, 10                       # TurretTripodMachineGunMkI: 10 a shot, as a pipe gun's 13 with the rapid automatic receiver (-25%)
 KNUCKLES, PNEUMATIC, ADD_PERK = 0x14615A, 0x245AFE, 0x245AFF
-WORN = {"torso": HAZE_WORN, "left arm": MARK_WORN, "right arm": VENOM_WORN, "right leg": STAGGER_WORN, "helmet": GUNS_WORN}
-MATERIAL, MILITARY = 0x01000865, 0x1979A0                 # his material: PA_T45_Material_Military's effect without its look (owner, 2026-12-27)
-materials.SUITS["kaiju"] = ("PAXKaijuTest", MATERIAL, MILITARY)      # for materials.material only
-TEXT = settext.read_text("kaiju")                          # docs/kaiju/text.md, the owner's words
+WORN = {"torso": HAZE_WORN, "left arm": MARK_WORN, "right arm": VENOM_WORN, "right leg": berserker.STAGGER_ENCH, "helmet": GUNS_WORN}
 
 
 def swapped(data, at, old, new):
@@ -68,10 +66,10 @@ def copy(kind, source, form, edid, name, change):
 
 
 def aura():
-    cloak = copy("MGEF", 0x249D6C, AURA_CLOAK, "PAXKaijuTestAuraCloak", "Poison Aura", lambda t, d: swapped(d, 8, 0x249D6A, AURA_SPELL) if t == "DATA" else d)
-    spell = copy("SPEL", 0x249D6A, AURA_SPELL, "PAXKaijuTestAuraSpell", "Poison Aura", lambda t, d: swapped(d, 0, 0xBA45E, AURA_HIT) if t == "EFID"
+    cloak = copy("MGEF", 0x249D6C, AURA_CLOAK, "PAXKaijuAuraCloak", "Poison Aura", lambda t, d: swapped(d, 8, 0x249D6A, AURA_SPELL) if t == "DATA" else d)
+    spell = copy("SPEL", 0x249D6A, AURA_SPELL, "PAXKaijuAuraSpell", "Poison Aura", lambda t, d: swapped(d, 0, 0xBA45E, AURA_HIT) if t == "EFID"
                  else struct.pack("<f", AURA_DAMAGE) + d[4:] if t == "EFIT" else d)
-    hit = copy("MGEF", 0xBA45E, AURA_HIT, "PAXKaijuTestAuraHit", "Poison Aura", lambda t, d: swapped(swapped(d, 8, ENERGY_TYPE, POISON_TYPE), 32, SHOCK_LOOK, POISONED)
+    hit = copy("MGEF", 0xBA45E, AURA_HIT, "PAXKaijuAuraHit", "Poison Aura", lambda t, d: swapped(swapped(d, 8, ENERGY_TYPE, POISON_TYPE), 32, SHOCK_LOOK, POISONED)
                if t == "DATA" else d)
     return [("MGEF", [cloak, hit]), ("SPEL", [spell])]
 
@@ -110,17 +108,15 @@ def mark_effect():
     """The game's own marking effect, delivered by a touch instead of an aimed cast; its script and its hostile-only condition stay."""
     def change(tag, data):
         return swapped(data, 84, 3, 1) if tag == "DATA" else data
-    return copy("MGEF", RECON, MARK_HIT, "PAXKaijuTestMarkHit", "Marked", change)
+    return copy("MGEF", RECON, MARK_HIT, "PAXKaijuMarkHit", "Marked", change)
 
 
 def limbs():
-    venom, mark, stagger = "PAXKaijuTestVenom", "PAXKaijuTestMark", "PAXKaijuTestStagger"
+    venom, mark = "PAXKaijuVenom", "PAXKaijuMark"
     return (perk_worn(VENOM_PERK, VENOM_EFFECT, VENOM_WORN, venom, "Venom") + perk_worn(MARK_PERK, MARK_EFFECT, MARK_WORN, mark, "Marking Punch")
-            + perk_worn(STAGGER_PERK, STAGGER_EFFECT, STAGGER_WORN, stagger, "Pneumatic")
             + [("SPEL", [hit_spell(VENOM_SPELL, venom, "Venom", VENOM), hit_spell(MARK_SPELL, mark, "Marked", ((MARK_HIT, 1.0, 4320),))]),
                ("MGEF", [mark_effect()]),
-               ("PERK", [punch_perk(VENOM_PERK, venom, "Venom", VENOM_SPELL), punch_perk(MARK_PERK, mark, "Marking Punch", MARK_SPELL, IGNORED_ARMOR),
-                         copy("PERK", PNEUMATIC, STAGGER_PERK, stagger + "Perk", "Pneumatic", lambda t, d: d)])])
+               ("PERK", [punch_perk(VENOM_PERK, venom, "Venom", VENOM_SPELL), punch_perk(MARK_PERK, mark, "Marking Punch", MARK_SPELL, IGNORED_ARMOR)])])
 
 
 def guns():
@@ -128,10 +124,10 @@ def guns():
     damage = struct.unpack_from("<H", dict(vanilla("WEAP", TURRET_GUN))["DNAM"], 67)[0]
     if damage != GUN_DAMAGE:
         raise SystemExit("FAIL: the turret's gun does %d damage" % damage)
-    worn = record("ENCH", GUNS_WORN, b"".join([text("EDID", "PAXKaijuTestGunsEnch"), sub("OBND", bytes(12)), text("FULL", "Shoulder Guns"),
+    worn = record("ENCH", GUNS_WORN, b"".join([text("EDID", "PAXKaijuGunsEnch"), sub("OBND", bytes(12)), text("FULL", "Shoulder Guns"),
                                                sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]), u32("EFID", GUNS_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
-    return [("MGEF", [script_effect(GUNS_EFFECT, "PAXKaijuTestGunsEffect", "PAX:KaijuGuns", "Shoulder Guns")]), ("ENCH", [worn]),
-            ("WEAP", [copy("WEAP", TURRET_GUN, GUN, "PAXKaijuTestGun", "Kaiju Shoulder Gun", lambda t, d: d)])]
+    return [("MGEF", [script_effect(GUNS_EFFECT, "PAXKaijuGunsEffect", "PAX:KaijuGuns", "Shoulder Guns")]), ("ENCH", [worn]),
+            ("WEAP", [copy("WEAP", TURRET_GUN, GUN, "PAXKaijuGun", "Kaiju Shoulder Gun", lambda t, d: d)])]
 
 
 def mods():
@@ -142,8 +138,8 @@ def mods():
 
     def dense(tag, data):
         return data[:4] + struct.pack("<I", struct.unpack_from("<I", data, 4)[0] + 2) + data[8:] + borrowed if tag == "DATA" else data
-    return [copy("OMOD", LINING_F["left leg"], DENSE_LINING, "PAXKaijuTestLiningDense", "Lining F, Dense", dense)] + [
-        record("OMOD", form, b"".join([text("EDID", "PAXKaijuTestMod%X" % (form & 0xFFF)), text("FULL", name), text("DESC", words),
+    return [copy("OMOD", LINING_F["left leg"], DENSE_LINING, "PAXKaijuLiningDense", "Lining F, Dense", dense)] + [
+        record("OMOD", form, b"".join([text("EDID", "PAXKaijuMod%X" % (form & 0xFFF)), text("FULL", name), text("DESC", words),
                                        sub("DATA", dict(vanilla("OMOD", source))["DATA"]), sub("MNAM", dict(vanilla("OMOD", like))["MNAM"])]))
         for form, (source, like, name, words) in CLONES.items()]
 
@@ -154,80 +150,65 @@ def haze():
     effect = []
     for tag, data in vanilla("MGEF", 0x001FE6AF):
         if tag == "EDID":
-            data = b"PAXKaijuTestPoisonedEffect\0"
+            data = b"PAXKaijuPoisonedEffect\0"
         elif tag == "DATA":
             d = bytearray(data)
             struct.pack_into("<II", d, 32, POISONED, POISONED)
             struct.pack_into("<I", d, 136, 0)              # the legendary effect's perk, radiation to those nearby: off
             data = bytes(d)
         effect.append(sub(tag, data))
-    worn = [text("EDID", "PAXKaijuTestPoisonedEnch"), sub("OBND", bytes(12)), text("FULL", "Poisonous"), sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]),
+    worn = [text("EDID", "PAXKaijuPoisonedEnch"), sub("OBND", bytes(12)), text("FULL", "Poisonous"), sub("ENIT", dict(vanilla("ENCH", 0x00245BDE))["ENIT"]),
             u32("EFID", HAZE), sub("EFIT", struct.pack("<fII", 1.0, 0, 900)),
             u32("EFID", AURA_CLOAK), sub("EFIT", dict(vanilla("ENCH", 0x249D6B))["EFIT"])]
     return record("MGEF", HAZE, b"".join(effect)), record("ENCH", HAZE_WORN, b"".join(worn))
 
 
 def piece(at, vanilla_piece, model_mod, part):
-    stem = MODELS[part]
-    own_mod, own, recipe = at, at + 1, at + 2
-    name, about = TEXT[part]["name"], TEXT[part]["description"]
-    if part == "torso":
-        about += " " + materials.words("kaiju")[1]
+    own_mod, own, recipe, edid, words = at, at + 1, at + 2, EDIDS[part], TEXT[part]
     omod = record("OMOD", own_mod, b"".join([
-        text("EDID", "PAXKaijuTest%sModel" % stem), text("FULL", name), text("DESC", ""), text("MODL", "PAX\\Armor\\Kaiju%s.nif" % stem),
+        text("EDID", edid + "Model"), text("FULL", words["name"]), text("DESC", ""), text("MODL", "PAX\\Armor\\Kaiju%s.nif" % MODELS[part]),
         sub("DATA", dict(vanilla("OMOD", model_mod))["DATA"])]))
     mods = [own_mod if m == model_mod else m for m in includes(vanilla_piece, model_mod) if m in OMODS]
-    if mods.count(materials.NULL) != 1 or struct.pack("<I", materials.PAINT_SLOT) not in dict(vanilla("OMOD", model_mod))["DATA"]:
-        raise SystemExit("FAIL: %s: no null material to swap, or no paint slot for it" % part)
     if mods.count(own_mod) != 1 or len(LINING_A.intersection(mods)) != 1 or mods.count(MISC_NULL) != 1:
-        raise SystemExit("FAIL: %s: no model, lining or empty Misc slot to swap" % part)
+        raise SystemExit("FAIL: %s: no model, lining or empty Misc slot to swap" % edid)
     lining = DENSE_LINING if part == "left leg" else LINING_F[part]
-    mods = [lining if m in LINING_A else MISC[part] if m == MISC_NULL else MATERIAL if m == materials.NULL else m for m in mods]
+    mods = [lining if m in LINING_A else MISC[part] if m == MISC_NULL else m for m in mods]
     combination = (struct.pack("<II", len(mods), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0) + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in mods))
     body, named = [], False
     for tag, data in vanilla("ARMO", vanilla_piece):
         if tag == "EDID":
-            body.append(text("EDID", "PAXKaijuTest" + stem))
-        elif tag == "FULL" and not named:
+            body.append(text("EDID", edid))
+        elif tag == "FULL" and not named:                  # later ones name the lining choices
             named = True
-            body.append(text("FULL", name))
+            body.append(text("FULL", words["name"]))
             if part in WORN:
                 body.append(u32("EITM", WORN[part]))
         elif tag == "DESC":
-            body.append(text("DESC", about))
+            body.append(text("DESC", words["description"]))
         elif tag == "OBTE":
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag == "INRD":
             body.append(u32("INRD", NAMING))
-        elif tag == "KWDA":
-            keys = [k for k, in struct.iter_unpack("<I", data) if k not in LOCKED]
+        elif tag == "KWDA":                                # no mod-association keywords but T-45 and Material, which materials.py then takes away
+            keys = [k for k, in struct.iter_unpack("<I", data) if k not in MOD_KEYWORDS]
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]
         elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
             body.append(sub(tag, data))
+    total, perks = mod_costs({LINING_F[part], *PRICED[part]})
+    total[STEEL] = total.get(STEEL, 0) + (20 if part == "torso" else 10)      # the scrap
+    checks = sentry.perk_checks(perks, edid)
+    if len(checks) > 2:
+        raise SystemExit("FAIL: %s asks for %d perks, the station lists two" % (edid, len(checks)))
     cobj = record("COBJ", recipe, b"".join([
-        text("EDID", "PAXKaijuTest%sRecipe" % stem), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", about),
-        u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", TAB), u32("INTV", 1)]))
+        text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in [(vanilla_piece, 1)] + sorted(total.items()))),
+        text("DESC", TEXT["general"]["recipe"]), u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)] + [sub("CTDA", d) for d in checks]))
     return omod, record("ARMO", own, b"".join(body)), cobj
 
 
-def build():
-    omods, armors, recipes = zip(*(piece(FIRST + 4 * n, p[1], p[2], p[6]) for n, p in enumerate(T45)))
+def groups():
+    """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
+    omods, armors, recipes = (list(x) for x in zip(*(piece(FIRST + 3 * n, p[1], p[2], p[6]) for n, p in enumerate(T45))))
     effect, worn = haze()
-    tab = record("KYWD", TAB, b"".join([text("EDID", "PAXKaijuTestTab"), u32("CNAM", 0x00FFFFFF), u32("TNAM", 9), text("FULL", "KAIJU TEST")]))
-    merged = {}
-    for tag, records in [("KYWD", [tab]), ("ARMO", armors), ("COBJ", recipes), ("OMOD", list(omods) + mods() + [materials.material("kaiju")]), ("MGEF", [effect]), ("ENCH", [worn]),
-                         ("INNR", [naming(NAMING, "PAXKaijuTestNaming", {"T-45": "Kaiju", "T-45f": "Kaiju"}, mod_words=False)])] + aura() + limbs() + guns():      # Lining F reads "T-45f"
-        merged.setdefault(tag, []).extend(records)
-    groups = list(merged.items())
-    count = sum(len(r) for _, r in groups) + len(groups)
-    header = record("TES4", 0, b"".join([sub("HEDR", struct.pack("<fiI", 1.0, count, 0x870)), text("CNAM", "voodoogroves"), text("MAST", "Fallout4.esm"),
-                                         sub("DATA", bytes(8))]), flags=0x200)
-    return header + b"".join(group(tag, records) for tag, records in groups)
-
-
-if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    with open(sys.argv[1], "xb") as f:
-        f.write(build())
-    print(sys.argv[1])
+    word = TEXT["general"]["word"]
+    return [("ARMO", armors), ("COBJ", recipes), ("OMOD", omods + mods()), ("MGEF", [effect]), ("ENCH", [worn]),
+            ("INNR", [naming(NAMING, "PAXKaijuNaming", {"T-45": word, "T-45f": word}, mod_words=False)])] + aura() + limbs() + guns()      # Lining F reads "T-45f"

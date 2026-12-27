@@ -27,8 +27,8 @@
 - **The aura:** only its look is built ([`notes.md`](notes.md)). Proposed: keep it weak, since the right arm's punch is poison too. How it works, its reach and its damage are open.
 - Welded Rebar fits only Raider torsos in the game; Berserker has our copy for a T-60.
 
-## Built, 2026-12-27 (test mod, partly played the same day)
-All in `build/test/build_kaiju.py`; only the guns need a script of ours. Lining F on every piece. After a change here: `build/test/kaiju.sh --quick`.
+## Built, 2026-12-27 (partly played the same day in a test mod, then moved into `PAX.esp`)
+All in `build/kaiju.py`; only the guns need a script of ours. Lining F on every piece. After a change here: `build/kaiju-quick.sh --records`.
 
 | Effect | How | Numbers |
 |---|---|---|
@@ -36,7 +36,7 @@ All in `build/test/build_kaiju.py`; only the guns need a script of ours. Lining 
 | Venom punch, right arm | On-hit spell, any unarmed attack, either hand | 10 poison and 3 bleed a second (owner), for 5 s (proposed) |
 | Marking punch, left arm | On-hit spell with the game's own `ReconScopeEffect`, delivered by touch | Marks as a recon scope does; ignores 10% of armor |
 | Shoulder guns, helmet | `papyrus/PAX/KaijuGuns.psc` reads the game's list of marked enemies and fires a copy of the machine gun turret's gun | See "The guns", below |
-| Legs, rebar, HUD | Dense in the lining, Explosive Vent; our Pneumatic copy, Medic Pump; Welded Rebar; Targeting HUD | Vanilla |
+| Legs, rebar, HUD | Dense in the lining, Explosive Vent; Berserker's stagger reduction, Medic Pump; Welded Rebar; Targeting HUD | Vanilla |
 
 - **Why poison and bleed (owner):** a threat, and one poison resist legendary (25) blunts the poison, so the bleed is the fallback. 10 because the bigger poison creatures do that, "and we're a bigger poison creature"; 3 was the first number, never played.
 - **Poison resistance** follows a curve like armor's: the game has `fPoisonDamageFactor` 0.15 and `fPoisonArmorDmgReductionExp` 0.365 *(read)*, and the owner looked it up too. By that, 25 leaves about 3.6 of the punch's 10 and 1.4 of the aura's 5 *(calculated)*.

@@ -7,15 +7,15 @@ Updated: 2026-12-27. Not in the first release. Look: [`notes.md`](notes.md), "Th
 
 - **What he is now:** rusted army-green T-45 under Automatron and trapper scrap; brahmin horns and a nose horn; yellow reptile eyes that glow; a pipe gun with its own drum on each shoulder; four Gorgon fins and a trapper tail; the game's own poisoned look on the torso.
 - **Leave alone (owner):** the four fins ("look fantastic") and the tail ("totally sells kaiju").
-- **Installed:** the eighth build (the sixth's look plus the effects, `abilities.md`, "Built"), in the MO2 mod `PAX Kaiju Test`; `KAIJU TEST` tab at the Chemistry Station, 1 steel each. Its own plugin; `PAX.esp` knows nothing of him.
+- **Installed:** in the main plugin since 2026-12-27: MO2 mod `PAX`, `PAX` tab at the Chemistry Station, real recipes, test messages off. Not played there yet. The old mod `PAX Kaiju Test` is retired: leave it unticked.
 - **Not reported on yet:** whether the slit in the eyes shows from a few steps away, whether the poisoned look stays on for minutes, the left arm raised (its shell is 1.7 from the shoulder plate), the tail when seated or running.
 
 ## Next
-1. **Finish playing the effects** (the legs, rebar, Medic Pump, HUD): the checklist in [`abilities.md`](abilities.md), "Built". Craft new pieces; the old ones do not pick the effects up.
-2. **The shoulder guns,** auto pipes first (proposed). Played 2026-12-27, 20 shots a gun in about 1.6 s: the owner likes the strength. Left: the guns' open lines in the checklist. `Testing` in `KaijuGuns.psc` shows messages; off before a release. Then the effects on an NPC: [`abilities.md`](abilities.md), "Test first".
-3. **Finish the player's suit (owner, 2026-12-27):** locks and texture compression are built, not played. Left: the gaps in [`sheet.md`](sheet.md), of which the move into `PAX.esp` (with the real recipe) and "only one, ever" wait for the owner.
+1. **Finish playing the effects** (the legs, rebar, Medic Pump, HUD): the checklist in [`abilities.md`](abilities.md), "Built". Craft new pieces on the `PAX` tab; the test mod's do not carry over.
+2. **The shoulder guns:** 20 shots a gun in about 1.6 s, the owner likes the strength. Left: the guns' open lines in the checklist. `Testing` in `KaijuGuns.psc` shows messages. Then the effects on an NPC: [`abilities.md`](abilities.md), "Test first".
+3. **Finish the player's suit (owner, 2026-12-27):** built; what is left is the gaps in [`sheet.md`](sheet.md), mainly "only one, ever".
 
 ## Know before touching it
-- Rebuild and install: `build/test/kaiju.sh`, game closed, about 45 s. The parts it needs are in the git-ignored `work/kaiju/src`.
+- Rebuild and install, game closed: `build/kaiju-quick.sh`, under a minute; `--records` for the plugin and script only. His sources are unpacked into the git-ignored `work/kaiju/src`.
 - `models/mockup_kaiju.py` places everything; change a knob there and the suit follows (`writekaiju.py`). `on("Bone")` says what each part rides. The lower back rides `Pelvis_Armor` and the back plate `Tank_Armor`, or they stay behind when the suit opens.
-- Retiring a model: delete it from the MO2 mod by hand. The script copies over it and then fails its own comparison.
+- Retiring a model: delete it from the build folder and the MO2 mod by hand. The installer copies over the mod and then fails its own comparison.

@@ -8,7 +8,7 @@ The player's Perception steadies all three (owner, 2026-12-27), between the accu
 csRaiderRangedGood. How the game turns that number into a cone is not known; here the cone shrinks as it grows.
 Shots are due at set times, so slow script calls do not slow the guns: checking the targets before every shot did (played 2026-12-27).
 Each shot moves, turns and fires its own invisible point on its own thread, as in PAX:TorsoVolley, and looks where the target is just before.
-Runs while the helmet is worn: its worn enchantment (build/test/build_kaiju.py).}
+Runs while the helmet is worn: its worn enchantment (build/kaiju.py).}
 
 ; Settings (script constants: changing them needs only a recompile). 70 units are about a meter.
 int Property Shots = 20 AutoReadOnly           ; a gun, in one burst
@@ -26,7 +26,7 @@ float Property LowAim = 0.40 AutoReadOnly      ; the two raiders' accuracy
 float Property HighAim = 0.74 AutoReadOnly
 int Property PointsEach = 10 AutoReadOnly      ; a gun: each is used again ten shots (0.8 s) later, long after it fired
 int Property LookTimer = 1 AutoReadOnly
-bool Property Testing = true AutoReadOnly      ; messages, for the test
+bool Property Testing = false AutoReadOnly     ; messages, for a test
 
 Actor wearer
 Weapon gun
@@ -43,7 +43,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	wearer = akTarget
-	gun = Game.GetFormFromFile(0x00000864, "PAXKaijuTest.esp") as Weapon           ; PAXKaijuTestGun
+	gun = Game.GetFormFromFile(0x00000BA6, "PAX.esp") as Weapon                    ; PAXKaijuGun
 	round = Game.GetForm(0x0004CE87) as Ammo                                       ; .38
 	bang = Game.GetForm(0x0003ADB5) as Sound                                       ; WPNRifleHandmadePipeAFirePlayer, one shot; the automatic ones are loops
 	Quest recon = Game.GetForm(0x000A07F3) as Quest                                ; ReconScopeQuest
