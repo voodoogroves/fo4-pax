@@ -28,8 +28,9 @@ np = runpy.run_path(os.path.join(HERE, "nifpreview.py"))
 Nif, loose_parts = np["Nif"], np["loose_parts"]
 LAYOUT = 0x0001B00000430205                     # position, uv, normal, tangent as halves and bytes: 20 bytes
 MIDDLE = 0.0                                    # the middle of the bed, in Y
-# The bare forearm the bracer closes around: (X, middle Y, middle Z, bracer's outer radius).
-ARM = ((8.5, -0.2, -2.0, 3.9), (13.0, -0.3, -1.1, 4.0), (18.0, -0.6, 0.2, 4.4), (22.0, -0.6, 1.2, 4.9))
+# The bare forearm the bracer closes around: (X, middle Y, middle Z, bracer's outer radius). Slim and short on purpose:
+# the model follows the hand, so a bent wrist swings the far end of a long bracer out through the suit's arm.
+ARM = ((8.4, -0.2, -2.0, 2.9), (11.5, -0.25, -1.4, 3.0), (14.6, -0.4, -0.7, 3.2))
 # The bed under the blades, its under and upper face in Z, and the degrees blades and bed lean down to the hand.
 # The Shishkebab rides on top of the armor, so its tanks show. The Assaultron's pistons sink into the suit's arm and
 # the blades come out of it, which also brings them close to a bare arm; more lean would cut into the suit's hand.
@@ -189,12 +190,11 @@ def assaultron(meshes):
     for y, z, back in ((-4.4, -9.0, 17.6), (0.0, -9.3, 16.4), (4.4, -9.0, 17.6)):
         mesh.carry(verts, everything, onto, 0.62, (back, y, z))
     mesh.bracer(steel)
-    for k in (0, 3):                             # raised rims
+    for k, d in ((0, 1.0), (-1, -1.0)):          # raised rims
         x, y, z, r = ARM[k]
-        d = 1.4 if k == 0 else -1.4
-        mesh.bracer(steel, tuple(sorted(((x - 0.1 * d, y, z, r), (x + d, y, z, r)))), grow=0.5)
+        mesh.bracer(steel, tuple(sorted(((x - 0.1 * d, y, z, r), (x + d, y, z, r)))), grow=0.3)
     low, high = mesh.bed
-    mesh.slab(steel, ((-2.6, 8.8, 20.6, 3.6), (low, 8.8, 20.6, 5.4)), 1.6)
+    mesh.slab(steel, ((-2.6, 8.8, 14.4, 2.2), (low, 8.8, 19.0, 4.6)), 1.4)
     mesh.slab(steel, ((low, 8.2, 21.2, 6.3), (high, 8.6, 20.8, 5.9)), 2.2)
     return mesh, material(path, "HandRightMeshBlade:0")
 
@@ -219,10 +219,10 @@ def shishkebab(meshes):
                      for j in range(3))
         mesh.carry(verts, kept, onto, JAW_SIZE, (JAW_BACK, MIDDLE + side * JAW_APART, -12.7))
     mesh.bracer(steel)
-    for x in (9.3, 18.6):                        # two clamp bands
-        y, z, q = (sum(f * s[k] for f, s in zip(blend(x + 0.9), ARM)) for k in (1, 2, 3))
-        mesh.bracer(steel, ((x, y, z, q), (x + 1.8, y, z, q)), grow=0.6)
-    mesh.slab(steel, ((-2.6, 9.2, 20.4, 3.3), (mesh.bed[0], 9.2, 20.4, 4.2)), 0.5)
+    for x in (8.9, 12.6):                        # two clamp bands
+        y, z, q = (sum(f * s[k] for f, s in zip(blend(x + 0.7), ARM)) for k in (1, 2, 3))
+        mesh.bracer(steel, ((x, y, z, q), (x + 1.4, y, z, q)), grow=0.35)
+    mesh.slab(steel, ((-2.6, 9.0, 14.4, 2.2), (mesh.bed[0], 9.2, 19.0, 4.2)), 0.5)
     mesh.slab(steel, ((mesh.bed[0], 8.4, 21.0, 6.9), (mesh.bed[1], 8.4, 21.0, 6.9)), 0.8)
     for x in (9.8, 19.6):                        # bolts at the bed's corners
         for y in (-5.7, 5.7):
