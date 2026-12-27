@@ -49,7 +49,7 @@ def tilted(up, out):
 
 
 AXES.update(satchel=tilted((0.96, 0.21, -0.2), (-0.2, 0.97, -0.1)), medium=tilted((0.21, -0.17, 0.96), (-0.98, 0.15, 0.16)), small=tilted((-0.13, -0.23, 0.97), (-0.8, 0.6, -0.05)))
-LAMP, LAMP_BONE = (18.0, 9.5, 124.5), "R_Pauldron"                            # the headlamp's middle: on the round hub at the front of the right shoulder (owner, 2026-12-27)
+LAMP, LAMP_BONE = (18.0, 7.5, 124.5), "R_Pauldron"                            # the headlamp's middle: sunk into the round hub at the front of the right shoulder (owner, 2026-12-27)
 
 TANKS = ((88.5, 95.0), 0.45)                                                  # the extinguishers on the lower back: how high each, and their size
 
@@ -265,10 +265,10 @@ def kit(src, armor, bones):
     bind("body", "Pelvis_Armor", (0, 14, 95.2), (0, 0, 1), (0, 1, 0), 11.0)
     for name, which, x, z, lean, size, along in ((AMMO_BAG, None, -5.8, 92.3, -0.05, 0.5, "y"), (SMALL, (3,), 3.2, 92.4, 0.0, 0.6, "medium"), (SMALL, (4,), 8.6, 93.0, 0.15, 0.6, "small")):
         add("body", "Pelvis_Armor", parts_of(src, name, which), (x, 14, z), (0, 0, 1), (lean, 1, 0), size, armor["body"], sink=0.1, along=along, rest=0.6)
-    # middle of the back, over the round port: a satchel, held by two bands
-    add("body", "Tank_Armor", parts_of(src, SATCHEL, (1,)), (0, -26, 109), (0, 0, 1), (0, -1, 0), 0.6, armor["body"], sink=0.6, along="satchel", fit=False)
-    for x in (-4.6, 4.6):
-        bind("body", "Tank_Armor", (x, -30, 109), (1, 0, 0), (0, -1, 0), 7.5)
+    # on the wearer's right back tank: a satchel on end, held by two bands. Nothing may cover the round valve in the middle of the back (z 102 to 118): it is turned to open the suit
+    add("body", "Tank_Armor", parts_of(src, SATCHEL, (1,)), (9.3, -28, 124), (-1, 0, 0), (0, -1, 0), 0.42, armor["body"], sink=0.8, along="satchel", fit=False)
+    for z in (121.0, 127.0):
+        bind("body", "Tank_Armor", (9.3, -30, z), (0, 0, 1), (0, -1, 0), 4.8)
     for side, s in ((-1, "L"), (1, "R")):
         leg, thigh, calf = s.lower() + "leg", s + "Leg_Thigh", s + "Leg_Calf"
         # thighs, between the front and the outside: a sledgehammer on the left, a pipe wrench on the right
@@ -288,7 +288,7 @@ def kit(src, armor, bones):
     # helmet: the Railway Rifle's own sight over the right eye
     add("helmet", "HEAD", parts_of(src, SIGHT, None), (6.5, 1.5, 150.8), (0, 0, 1), (0, 1, 0), 1.5, along="collar")
     # the lamp's band, on the shoulder. It is part of the helmet, as the lamp is: the lamp hangs on a bone the helmet's model has to use
-    on["helmet"].append((strap(leather, armor["rarm"], (LAMP[0], LAMP[1] - 2, LAMP[2]), (0, 0, 1), (0, 1, 0), 4.5), LAMP_BONE))
+    on["helmet"].append((strap(leather, armor["rarm"], (LAMP[0], 7.5, LAMP[2]), (0, 0, 1), (0, 1, 0), 4.5), LAMP_BONE))
     return on
 
 
