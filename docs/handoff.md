@@ -26,6 +26,8 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 
 [Aegis](juggernaut/handoff.md) (T-51, was Juggernaut) is a prototype and not in 1.0: six pieces and three effects built, played and working ([sheet](juggernaut/sheet.md)).
 
+[Kaiju](kaiju/handoff.md) (T-45, the raider boss) is not in 1.0: a looks-only test suit is built and the owner likes it; his abilities are only planned.
+
 The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
 
 The code still has the old behavior wherever a sheet lists a gap. **The sheet is right, not the code.**
