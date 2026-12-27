@@ -48,12 +48,15 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 ## Recipes
 
 - On the PAX tab at the chemistry station.
+- **Aegis and Kaiju are single sets: players never craft them** (owner, 2026-12-27). Their recipes stay for testing, hidden unless the console sets `PAXShowSingleSets` to 1. *Built, not played.*
+- **Repairs cost what the base piece costs** (a T-51 suit repairs like a T-51). Every piece has a copy of its vanilla piece's repair recipe (`repairs` in `build/build_plugin.py`). *Read back for all 66 pieces, 2026-12-27.*
 - Cost: the vanilla piece, plus the vanilla recipes of its lining and mods, plus something that fits the theme.
 - At most two perk checks; the screen shows only two.
 
 ## Text
 
 - Every set has `docs/<folder>/text.md`: names, descriptions, recipe text and a plain `abilities` line per piece. **The owner edits it.** The build reads it (`build/settext.py`) and stops on a missing or misspelled line. *Proven: the plugin came out the same after the move.*
+- **Every piece is named `<Set> <Piece>`** (owner asked for one style, 2026-12-27): "Bulwark Torso", "Cherry Bomb Left Arm". Capitals on each word, no frame, no adjective from a built-in mod (`mod_words=False` in `naming()`). Super T-45 keeps its number because it is the set's name.
 - `abilities` lines do not show in the game. When the owner changes one, the next session on that set updates the sheet and the code to match, and asks if the change breaks a rule here.
 - `build/text-quick.sh` rebuilds only the words and installs them.
 - No effect says "Needs the `<set>` torso" any more; take that line out with the tether.

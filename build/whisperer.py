@@ -332,4 +332,4 @@ def groups():
             ("EFSH", [a[0] for a in auras] + [death_shader()]),
             ("MGEF", [a[1] for a in auras] + script_effects + stat_effects()),
             ("ENCH", [a[2] for a in auras] + [roar_fear] + worn_enchantments),
-            ("EXPL", [roar_expl]), ("INNR", [naming(NAMING, "PAXWhispNaming", {"X-01": WORDS, "X-01 Mk. III": WORDS})])]
+            ("EXPL", [roar_expl]), ("INNR", [naming(NAMING, "PAXWhispNaming", {"X-01": WORDS, "X-01 Mk. III": WORDS}, mod_words=False)])]

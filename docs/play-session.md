@@ -29,6 +29,9 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Suit | Check | Result |
 |---|---|---|
 | All | Every recipe crafts; names and descriptions read well; first-person arms; frame rate | |
+| All | Names read `<Set> <Piece>` at the station and in the inventory: no frame, no mod word such as "Kinetic" in front | |
+| All | Repairing a damaged piece costs the same as its base model (the records match, 2026-12-27; look at one per frame) | |
+| Aegis, Kaiju | Not on the PAX tab in a normal game; there after `set PAXShowSingleSets to 1` | |
 | All | Effects work without the set's torso (except Super T-45's disguise) | |
 | All nine | The material's effect (each [sheet](suits.md)'s Material line), and no paint offered at the workbench | |
 | Bulwark | The play checklist in its [sheet](sentry/sheet.md) | |

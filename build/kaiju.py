@@ -12,7 +12,7 @@ import struct
 import berserker
 import sentry
 import settext
-from build_plugin import CHEMLAB, PAX_CATEGORY, UNARMED, HAS_KEYWORD, condition, naming, record, script_effect, sub, text, u32
+from build_plugin import CHEMLAB, PAX_CATEGORY, UNARMED, HAS_KEYWORD, condition, naming, only_for_testing, record, script_effect, sub, text, u32
 from cherrybomb import includes, mod_costs, vanilla
 from juggernaut import DENSE_COST, STAGGER_COST
 from supert45 import LINING_A, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES as T45
@@ -201,7 +201,7 @@ def piece(at, vanilla_piece, model_mod, part):
         raise SystemExit("FAIL: %s asks for %d perks, the station lists two" % (edid, len(checks)))
     cobj = record("COBJ", recipe, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in [(vanilla_piece, 1)] + sorted(total.items()))),
-        text("DESC", TEXT["general"]["recipe"]), u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)] + [sub("CTDA", d) for d in checks]))
+        text("DESC", TEXT["general"]["recipe"]), u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1), only_for_testing()] + [sub("CTDA", d) for d in checks]))
     return omod, record("ARMO", own, b"".join(body)), cobj
 
 

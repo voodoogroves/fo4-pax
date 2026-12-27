@@ -15,31 +15,31 @@ material name: Photovoltaic Coating
 material: Photovoltaic coating: AP comes back faster in sunlight, more with every piece.
 
 ## torso
-name: Pharos torso
+name: Pharos Torso
 description: A lighthouse on your back, with a launcher tube on either side. Block, or bash with a gun, and two flashbangs leave your enemies reeling. Has a Medic Pump.
 abilities: A block or a gun bash fires two flashbangs that stagger enemies in front of you and do no damage, at most every 10 seconds. Medic Pump.
 
 ## left arm
-name: Pharos left arm
+name: Pharos Left Arm
 description: Gauges, a valve and a recon scope. Aim down your sights at an enemy to mark them.
 abilities: Recon Sensors: sighted aiming marks enemies with a compass pip.
 
 ## right arm
-name: Pharos right arm
+name: Pharos Right Arm
 description: A long scope and a glowing sight, so nothing sails past you. Increases Perception.
 abilities: Sensor Array: more Perception.
 
 ## left leg
-name: Pharos left leg
+name: Pharos Left Leg
 description: Plumbed with a pair of old copper pipes. Increases carry weight.
 abilities: Calibrated Shocks: carry more.
 
 ## right leg
-name: Pharos right leg
+name: Pharos Right Leg
 description: Comes with its own rope, anchor and buoy. Increases carry weight.
 abilities: Calibrated Shocks: carry more.
 
 ## helmet
-name: Pharos helmet
+name: Pharos Helmet
 description: A diver's helmet that keeps the beacon lit. Friends who stay in its light are harder to hurt.
 abilities: Beacon: friendly people and animals within 14 m get +50 damage and +50 energy resistance. Not you.

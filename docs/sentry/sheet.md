@@ -56,6 +56,5 @@ Test numbers are from [`../balance-pass.md`](../balance-pass.md), "To test befor
 ## Open
 - Guardian's torso costs only the T-60 torso and Lining F. Does it want a themed ingredient, as the helmet has its Blood Pack?
 - If the taunt needs a reward: 10% less damage taken for a while, not resistance. Unproven.
-- "Bulwark T60" here, "Berserker T-60" there: pick one style.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).

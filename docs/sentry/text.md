@@ -15,41 +15,41 @@ material name: Minuteman Finish
 material: Wear all six pieces for +1 Charisma.
 
 ## torso
-name: Bulwark T60 torso
+name: Bulwark Torso
 description: You hold the line, your friends feel better. Guardian: block in a fight, and everyone nearby who isn't an enemy heals a little.
 abilities: Guardian: every block in combat heals everyone within 14 m who is not hostile, 10% of their full health.
 lining name: Lining F
 lining description: Lining F armor.
 
 ## left arm
-name: Bulwark T60 left arm
+name: Bulwark Left Arm
 description: A manhole cover for a shield. Braced, so the melee hits that push through your block hurt less.
 abilities: Braced, as strong as the vanilla mod: less melee damage while blocking.
 lining name: Lining F, Braced
 lining description: Lining F armor, braced for blocking.
 
 ## right arm
-name: Bulwark T60 right arm
+name: Bulwark Right Arm
 description: Sentry bot plating with a swing to match. Optimized Bracers make power attacks cost less AP.
 abilities: Optimized Bracers.
 lining name: Lining F
 
 ## left leg
-name: Bulwark T60 left leg
+name: Bulwark Left Leg
 description: Sentry bot plating over the shin. Kinetic Dynamo: getting hit gives you back AP, and you'll be getting hit.
 abilities: Kinetic Dynamo.
 lining name: Lining F
 lining description: Lining F armor.
 
 ## right leg
-name: Bulwark T60 right leg
+name: Bulwark Right Leg
 description: Sentry bot plating over the shin. The Medic Pump uses a Stimpak for you when you're badly hurt.
 abilities: Medic Pump.
 lining name: Lining F
 lining description: Lining F armor.
 
 ## helmet
-name: Bulwark T60 helmet
+name: Bulwark Helmet
 description: Sentry bot plates over the top and back, and a face nobody can ignore. Block, and every enemy in the fight nearby comes for you.
 abilities: Block taunt: enemies already fighting within 14 m turn on you, on every block.
 lining name: Lining F

@@ -43,6 +43,10 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 5. Sapper: a look at the satchel and the lamp's depth, then the words ([handoff](sapper/handoff.md)). Pharos: only the words are left ([handoff](pharos/handoff.md)).
 6. **The one check session** for everything: [`play-session.md`](play-session.md).
 
+## Not PAX
+
+The weapons and Settlement PAL are separate mods that may share this repo (owner, 2026-12-27; [`roadmap.md`](roadmap.md), "After 1.0"). Leave them out of PAX sessions.
+
 ## Also in 1.0
 
 Tapes and the master holotape, the advanced training and its helmet: [`roadmap.md`](roadmap.md).

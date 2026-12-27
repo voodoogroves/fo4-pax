@@ -24,7 +24,7 @@ No tether: every piece works without the Scrappy torso.
 - **Optimized Bracers join the shotguns** (owner, 2026-12-24): the guns are fun but not strong enough to fill a torso alone. It is off the mod's home slot (left leg) on purpose.
 - **Gone (owner, 2026-12-24):** the left arm's punches that ignore 10% armor (now the Crushing Blows training).
 - **The bleed is on the helmet**, as on Pack Pouncer, so nobody can wear two.
-- **Names** carry no word from a built-in mod in front, as on the other reshaped suits (proposed). "Bladed" and "Brick" stay: they are what the arms look like.
+- **Names** carry no word from a built-in mod in front, as on the other reshaped suits (proposed). "Bladed" and "Brick" are gone from the arms too (owner, 2026-12-27).
 - **Recipes** follow the mods: the helmet now pays for Rusty Knuckles, the torso for Optimized Bracers, the right arm for one mod instead of two.
 
 ## Gaps

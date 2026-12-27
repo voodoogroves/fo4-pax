@@ -9,8 +9,8 @@ Edit the words after each colon. Keep every text on one line.
 
 ## general
 word: Scrappy Raider
-word bladed: Scrappy Raider Bladed
-word brick: Scrappy Raider Brick
+word bladed: Scrappy Raider
+word brick: Scrappy Raider
 recipe: Uses up a Raider piece, yours or one in the workshop. Nothing from it carries over. Keep any you value out of both.
 material name: Titanium Plating
 material: Titanium plating: 10% more armor health on every piece.
@@ -21,12 +21,12 @@ description: Two shotguns in the chest fire a spread when you block, or bash wit
 abilities: A block or a gun bash fires the shotguns, one shell each time. Optimized Bracers.
 
 ## left arm
-name: Scrappy Raider Brick Left Arm
+name: Scrappy Raider Left Arm
 description: Hydraulic Bracers: +15 unarmed damage.
 abilities: Hydraulic Bracers.
 
 ## right arm
-name: Scrappy Raider Bladed Right Arm
+name: Scrappy Raider Right Arm
 description: Hydraulic Bracers: +15 unarmed damage.
 abilities: Hydraulic Bracers.
 
