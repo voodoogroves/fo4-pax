@@ -2,7 +2,7 @@ Phase: Prototype
 
 # Handoff: PAX-Weapons
 
-Updated 2026-12-26. Held weapons for power armor wearers. A plugin of its own, `PAX-Weapons.esp`: it does not need PAX and PAX does not need it. The build lives in this repo (owner, 2026-12-26). Design notes so far: Rhodes `scratch/weapon-pack/held-weapons.md`.
+Updated 2026-12-27. Held weapons for power armor wearers. A plugin of its own, `PAX-Weapons.esp`: it does not need PAX and PAX does not need it. The build lives in this repo (owner, 2026-12-26). Design notes so far: Rhodes `scratch/weapon-pack/held-weapons.md`.
 
 ## State
 
@@ -33,9 +33,15 @@ Both blades have the Deathclaw Gauntlet's stats and no workbench mods. The Shish
 - **Flames** (2026-12-26, not seen in game): the vanilla Shishkebab's are switched by a behavior file (`ShishkebabFX.hkx`: off, idle, swing) that drives one blade's nodes by name. The Automatron robot's Shishkebab hand has the same set burning by itself, so `flames()` in `models/writeblades.py` copies that onto each jaw with `models/nifgraft.py`: flame sheet bent to the blade, glow, flame particles, sparks, and one light between them. They burn all the time; nothing turns them off or up. Particle size, rate and speed are first guesses, between vanilla's idle (no particles) and the robot's. The textures are the base game's; Automatron is needed to build, not to play.
 - Models follow the hand (the `WEAPON` bone), not the forearm: a bent wrist will swing the mount.
 
+## Now (2026-12-27; overrides older text above)
+
+- **Assaultron Arm Blades only.** The Shishkebab is retired (owner): out of the plugin and the install, its model code kept, id `0x801` never reused.
+- **Unarmed animation, one-handed category (owner):** `WeaponTypeMelee1H` replaces `WeaponTypeUnarmed`; `AnimsUnarmed` and `CanUnarmedBlockKeyword` stay. By the records: Big Leagues applies, Iron Fist does not, and Tesla Bracers and Rusty Knuckles do not (they are not meant to stack with weapons). **Not played.**
+- **40 damage**, a plain Super Sledge (owner: at least on par with a Super Sledge). In the suit in third person, two-handed weapons use the one-handed swings (owner; the race record and animation files agree): next swing after about 1.17 s, a suit punch 1.10 s. So compare damage per hit. In first person the sledge appears to stay slow (about 1.8 s).
+- Base damage before perks: Super Sledge 40, heated 40 + 20 energy; Deathclaw Gauntlet with extra claw 31; rocket sledgehammer with blades, heated 63 + 20 and bleed; rocket bat with large spikes, heated 48 + 20.
+
 ## Next
 
-1. Play the slim bracer and the new Shishkebab: does anything clip at the wrist or through the suit's hand? Then a bare arm.
-2. Parked by the owner (2026-12-26), for mace, axe and wrench: unarmed keywords (left-arm block, but they punch), or an animation keyword of our own (normal swings with the unarmed block, untested), or leave the right-arm parry. The two test weapons can go once that is settled.
-3. Look at the flames in game (visible, size, gone when the weapon is put away). Then recipes.
-4. **Damage and balance, next talk (owner, 2026-12-26):** line up with a Deathclaw Gauntlet with the extra claw, but do not eclipse it. Base values read from the records, before perks: gauntlet 25; with the extra claw about 31 (+25%) and a 25% chance to **disarm** (`EnchModDisarm`; no bleed or stagger in that mod); vanilla Shishkebab 13 + 13 energy, Extra Flame Jets doubles the energy part; Power Fist 20. **Ours now: Shishkebab Arm Blade 25 + 13 energy = 38, already above the extra claw;** Assaultron 25.
+1. Play the one-handed build: still punches, still blocks with the left arm (third person, in the suit)? Does the slim bracer clip at the wrist?
+2. Then the workbench upgrades, proposed, not yet approved: Electrified (40 + 20 energy, shock; the vanilla Assaultron Blade's only upgrade) and Serrated (50 and bleed, 2/s for 5 s). Then real recipes.
+3. Parked by the owner (2026-12-26), for mace, axe and wrench: the left-arm block. If step 1 works, unarmed animation with a one-handed category is an option, but they would punch, not swing. The two test weapons can go once that is settled.

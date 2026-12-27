@@ -16,7 +16,8 @@ fi
 mkdir -p "$OUT/Meshes/PAXWeapons" "$MO2/mods/PAX-Weapons"
 python3 -I "$REPO/models/writeblades.py" "$MESHES" "$OUT/Meshes/PAXWeapons"
 mv -f "$OUT/Meshes/PAXWeapons/assaultronarmblade.nif" "$OUT/Meshes/PAXWeapons/AssaultronArmBlade.nif"
-mv -f "$OUT/Meshes/PAXWeapons/shishkebabarmblade.nif" "$OUT/Meshes/PAXWeapons/ShishkebabArmBlade.nif"
+# the Shishkebab is retired (2026-12-27): its model still builds, but is not installed
+rm -f {"$OUT","$MO2/mods/PAX-Weapons"}/Meshes/PAXWeapons/{shishkebabarmblade,ShishkebabArmBlade}.nif
 python3 -I "$REPO/build/weapons/build_weapons.py" "$OUT/PAX-Weapons.esp"
 cp -r "$OUT/." "$MO2/mods/PAX-Weapons/"
 diff -r -x meta.ini "$OUT" "$MO2/mods/PAX-Weapons"

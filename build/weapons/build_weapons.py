@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Build PAX-Weapons.esp, a light plugin of its own: held weapons for power armor wearers. Standard library.
-Prototype: stats are the vanilla weapon's, recipes are one steel at the chemistry station.
+Prototype: recipes are one steel at the chemistry station.
 
   python3 -I build/weapons/build_weapons.py OUT.esp
 
 How the fists work (WaFists, read; in game 2026-12-26): a gauntlet copy with animation type 1 equips in power armor,
 and its unarmed keywords keep the punches and the left-arm block.
+The arm blades count as one-handed melee (owner, 2026-12-27): Big Leagues, not Iron Fist, and no power armor fist mods
+(Tesla Bracers, Rusty Knuckles look for WeaponTypeUnarmed). AnimsUnarmed stays, for the punches.
 Ids, never renumbered once played: 0x800 to 0x803 weapons, 0x810 to 0x813 their recipes.
 """
 import struct
@@ -19,16 +21,18 @@ from build_plugin import CHEMLAB, GAME, RECIPE_UTILITY, STEEL, group, record, su
 OWN = 0x01000000                                # one master: Fallout4.esm
 GAUNTLET, MACHETE, SLEDGE, SHISHKEBAB = "DeathclawGauntlet", "Machete", "Sledgehammer", "Shishkebab"
 CAN_UNARMED_BLOCK, GAUNTLET_MODS, NULL_MODS = 0x00230326, 0x00187A07, 0x001C9E79
+UNARMED, MELEE_1H = 0x0005240E, 0x0004A0A4      # WeaponTypeUnarmed, WeaponTypeMelee1H
+DAMAGE_AT, DAMAGE = 67, {0x800: 40}             # DNAM: base damage; 40 is a plain Super Sledge
 TYPE_AT = 54                                    # DNAM: 0 hand to hand (refused in the suit), 1 one-handed sword
 SOUNDS_AT = (73, 89)                            # DNAM: the attack sound and the idle loop
-BURNS = {0x801}                                 # takes the vanilla Shishkebab's extra damage (13, energy), sounds and hit effects
+BURNS = {0x801}                                 # 0x801, the Shishkebab, was retired 2026-12-27; never reuse the id
+                                                # it took the vanilla Shishkebab's extra damage (13, energy), sounds and hit effects
 LIGHT = 0x200
 NO_HASHES = struct.pack("<I", 4) + bytes(16)
 
 # id, editor id, name, vanilla base, model (None: the vanilla one), keywords added
 WEAPONS = [
     (0x800, "PAXW_AssaultronArmBlades", "Assaultron Arm Blades", GAUNTLET, "PAXWeapons\\AssaultronArmBlade.nif", ()),
-    (0x801, "PAXW_ShishkebabArmBlade", "Shishkebab Arm Blade", GAUNTLET, "PAXWeapons\\ShishkebabArmBlade.nif", ()),
     (0x802, "PAXW_TestMachete", "Block Test Machete", MACHETE, None, (CAN_UNARMED_BLOCK,)),
     (0x803, "PAXW_TestSledge", "Block Test Sledgehammer", SLEDGE, None, (CAN_UNARMED_BLOCK,)),
 ]
@@ -47,7 +51,7 @@ def weapon(own, edid, name, fields, model, extra, fire=None):
         if tag == "KWDA":
             keys = list(struct.unpack("<%dI" % (len(value) // 4), value))
     if model:                                   # no gauntlet mods on our models
-        keys = [k for k in keys if k not in (GAUNTLET_MODS, NULL_MODS)]
+        keys = [MELEE_1H if k == UNARMED else k for k in keys if k not in (GAUNTLET_MODS, NULL_MODS)]
     keys += [k for k in extra if k not in keys]
     for tag, value in fields:
         if tag in ("OBTE", "OBTF", "OBTS", "STOP") or (in_template and tag == "FULL"):
@@ -75,6 +79,7 @@ def weapon(own, edid, name, fields, model, extra, fire=None):
         elif model and tag == "DNAM":
             value = bytearray(value)
             value[TYPE_AT] = 1
+            struct.pack_into("<H", value, DAMAGE_AT, DAMAGE[own])
             for at in SOUNDS_AT if fire else ():
                 value[at:at + 4] = fire["DNAM"][at:at + 4]
             body.append(sub("DNAM", bytes(value)))
