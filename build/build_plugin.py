@@ -208,8 +208,8 @@ LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our m
 RECIPE_WARNING = SCRAPPY["general"]["recipe"]
 
 
-def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_mods=(), words=None, names=None, warning=None):
-    """A new leg, torso, arm or helmet, its model mod and its recipe. words, names, warning: another Raider suit's texts, naming rules and recipe text (build/buddy.py)."""
+def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_mods=(), words=None, names=None, warning=None, category=PAX_CATEGORY):
+    """A new leg, torso, arm or helmet, its model mod and its recipe. words, names, warning, category: another Raider suit's texts, naming rules, recipe text and crafting tab (build/pal.py)."""
     words = words or SCRAPPY[SCRAPPY_PART[name]]
     own_mod, own, own_recipe = ids
     health_, armor_, energy_, lining, weld_recipe, steel = stats
@@ -271,7 +271,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
     recipe = record("COBJ", own_recipe, b"".join([
         text("EDID", edids[2]), sub("FVPA", b"".join(struct.pack("<2I", *c) for c in cost.items())),
         text("DESC", warning or RECIPE_WARNING), u32("CNAM", own),
-        u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
+        u32("BNAM", CHEMLAB), u32("FNAM", category), u32("INTV", 1)]))
     return omod, armo, recipe
 COPPER, LEATHER, CLOTH = 0x0001FA9C, 0x0001FAAE, 0x001223C7        # components
 ADHESIVE, ALUMINUM, SCREWS = 0x0001FAA5, 0x0001FA91, 0x0003D294
@@ -399,7 +399,6 @@ REPAIRED = (
 )
 REPAIR_IDS = {name: FIRST_REPAIR + n for n, name in enumerate(REPAIRED)}
 REPAIR_IDS.update({"PAXKaiju" + part: 0x02000BC0 + n for n, part in enumerate(("Torso", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Helmet"))})      # the last four ids above are too few: his own block
-REPAIR_IDS.update({"PAXBuddy" + part: 0x02000C20 + n for n, part in enumerate(("Torso", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Helmet"))})
 
 
 def fields_of(rec):
@@ -412,8 +411,9 @@ def fields_of(rec):
     return out
 
 
-def repairs(armors, recipes):
+def repairs(armors, recipes, ids=None):
     """A repair recipe for every piece that has a crafting recipe, copied from the vanilla piece it is made from."""
+    ids = ids or REPAIR_IDS                                     # another plugin brings its own (build/pal.py)
     names = {struct.unpack_from("<I", r, 12)[0]: dict(fields_of(r))["EDID"].rstrip(b"\0").decode() for r in armors}
     vanilla = {}
     for _, i, f in esp.records(str(GAME), {"COBJ"}):
@@ -427,11 +427,11 @@ def repairs(armors, recipes):
         if piece not in names:
             continue
         base = [item for item, _ in struct.iter_unpack("<2I", d["FVPA"]) if item in vanilla]
-        if len(base) != 1 or names[piece] not in REPAIR_IDS:
+        if len(base) != 1 or names[piece] not in ids:
             raise SystemExit("FAIL: no repair recipe for %s: add it to REPAIR_IDS, or its recipe has no one vanilla piece" % names[piece])
-        made[names[piece]] = record("COBJ", REPAIR_IDS[names[piece]], b"".join([
+        made[names[piece]] = record("COBJ", ids[names[piece]], b"".join([
             text("EDID", names[piece] + "Repair"), sub("FVPA", vanilla[base[0]]), text("DESC", ""), u32("CNAM", piece), u32("INTV", 1)]))
-    return [made[name] for name in REPAIR_IDS if name in made]
+    return [made[name] for name in ids if name in made]
 
 
 def build(extra=()):
@@ -450,8 +450,8 @@ def build(extra=()):
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
               ("COBJ", leg_recipes + backups()),
               ("OMOD", leg_mods), ("INNR", names)]
-    import berserker, buddy, cherrybomb, juggernaut, kaiju, pharos, sapper, sentry, supert45, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
-    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + buddy.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
+    import berserker, cherrybomb, juggernaut, kaiju, pharos, sapper, sentry, supert45, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
+    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
                                                                   ("MGEF", [r for r in bundles if r[:4] == b"MGEF"]), *extra]:
         found = next((g for g in groups if g[0] == tag), None)
         if found:

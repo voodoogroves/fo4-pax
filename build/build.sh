@@ -200,8 +200,6 @@ python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 "$REPO/build/juggernaut-quick.sh" --models-only
 # Kaiju on the T-45: robot plates, trapper scrap, horns and pipe guns, in rust and army green.
 "$REPO/build/kaiju-quick.sh" --models-only
-# The buddy worker on the raider frame: Protectron, tractor and Fusion Flea parts, in work yellow and clean steel.
-"$REPO/build/buddy-quick.sh" --models-only
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 "$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff PAX:KaijuGuns PAX:SapperHandy PAX:SapperSight

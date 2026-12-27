@@ -1,6 +1,8 @@
-# Buddy suit: notes
+# PAL: notes
 
-Phase: the worker is a prototype ([`handoff.md`](handoff.md)); the rest is concept. Brainstorm, owner and assistant, 2026-12-27. "Buddy" is a working name; the owner has not picked one.
+Phase: the worker is a prototype ([`handoff.md`](handoff.md)); the rest is concept. Brainstorm, owner and assistant, 2026-12-27.
+
+**Name (owner, 2026-12-27): PAL**, a friendly mid-century word, from "Power Assist Laborers" (exact wording of the acronym open; suggested: Power-Assisted Labor, or a parts-catalog "Power Assist, Labor / Medical / Security"). "Buddy", below, was the working name; the worker is the **Construction PAL**, and the guard and medic below would be Security PAL and Medic PAL (Security is a proposal). PALs are low in capability but cheap to build and repair. The story ties into PAX later.
 
 **Direction (owner, 2026-12-27):** it drifted away from "the ultimate companion armor", and that is fine. Buddy is now Protectron parts on a power armor frame: a cheap suit made by and for settlements and settlers. Once this one works, a series of about three by reskin and small tweaks: **worker** (this one), **guard**, and maybe a **specialist** (medical?). The sections on companions below still hold for settlers, but the layout was drawn up for the companion idea and needs another look.
 
@@ -78,7 +80,7 @@ Proposed: the Raider frame, with more armor health to make up for the 3x wear on
 
 ## Mockup (2026-12-27, not yet judged by the owner)
 
-`python3 -I models/mockup_buddy.py NAME [head=1]` draws it with the game's textures; the script's header says what to unpack. Picture: `work/renders/buddy/buddy_compare.png`. The script moves parts about; nothing is fitted or checked for clearance.
+`python3 -I models/mockup_pal.py NAME [head=1]` draws it with the game's textures; the script's header says what to unpack. Picture: `work/renders/buddy/buddy_compare.png`. The script moves parts about; nothing is fitted or checked for clearance.
 
 - **Maintained, not rusty; bare metal is fine** (owner). The raider's rust is redrawn as clean steel.
 - **Chest:** the construction Protectron's front shell, with its work lights. **Shoulders:** the tractor's rear fenders.

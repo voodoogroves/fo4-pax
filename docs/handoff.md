@@ -26,7 +26,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 
 [Aegis](juggernaut/handoff.md) (T-51, was Juggernaut) is a prototype and not in 1.0: six pieces and three effects built, played and working ([sheet](juggernaut/sheet.md)).
 
-[Buddy worker](buddy/handoff.md) (Raider frame, a cheap settlement suit from Protectron parts) is a prototype and not in 1.0: first fit built, not played ([sheet](buddy/sheet.md)).
+**Settlement PAL** is a second mod in this repo, not part of PAX or its 1.0: cheap settlement suits, first the Construction PAL, a prototype ([handoff](pal/handoff.md)).
 
 [Kaiju](kaiju/handoff.md) (T-45, the raider boss) is a prototype and not in 1.0: the player's suit is in the plugin, its look and main effects played ([sheet](kaiju/sheet.md)); the boss is only planned.
 

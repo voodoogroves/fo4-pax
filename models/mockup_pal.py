@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Mock up the buddy suit (docs/buddy/notes.md) with the game's own textures; no game model is written. Standard library plus ffmpeg.
+"""Mock up the Construction PAL (docs/pal/notes.md) with the game's own textures; no game model is written. Standard library plus ffmpeg.
 
-  python3 -I mockup_buddy.py NAME [knob=value ...]      # knobs: the dict `o` below
+  python3 -I mockup_pal.py NAME [knob=value ...]      # knobs: the dict `o` below
 
 Raider frame under a construction Protectron's shell, a tractor's rear fenders for shoulders, Automatron's eyebot helmet, tires round both shins
 (first tried on Kaiju's left leg), Protectron leg guards in yellow on knees and toes, a Fusion Flea's small tires round the forearms, the tractor's headlamps on shoulders and chest
 and two with orange lenses on the backs of the fenders (they took the place of a lantern: lantern=.75 tail=0 brings that back).
 Maintained, not rusty (owner, 2026-12-27): the raider's rust is turned to bare steel, the tractor's red to the shell's work yellow.
 Sources are unpacked in the main checkout: work/buddy/src and work/kaiju/src (tires). Pictures go to work/renders/buddy: keep them out of every repo.
-models/writebuddy.py makes the game models from this file (dry=1: nothing is drawn): every part says which bone it rides on ("on") and how it is painted ("how").
+models/writepal.py makes the game models from this file (dry=1: nothing is drawn): every part says which bone it rides on ("on") and how it is painted ("how").
 Coordinates: X to the wearer's right, Y forward, Z up.
 """
 import math, os, runpy, subprocess, sys
@@ -346,7 +346,7 @@ for side in (-1, 1):
         headlamp(side * o["lampx"], o["lampz"], o["lamp"], 6, on=limb(side, "_Pauldron"), sunk=1)
     if o["low"]:
         headlamp(side * o["lowx"], o["lowz"], o["low"], 6)
-if o["headl"]:                                              # the helmet light, on the center line below the glass (owner, 2026-12-27; the glass runs over the top): the real beam's lamp hides in it (LAMP in writebuddy.py)
+if o["headl"]:                                              # the helmet light, on the center line below the glass (owner, 2026-12-27; the glass runs over the top): the real beam's lamp hides in it (LAMP in writepal.py)
     headlamp(o["headx"], o["headz"], o["headl"], 6, on="dome")
 if o["tail"]:                                               # never on the middle of the back: the frame's entry valve is there (x +-7, z 102 to 116)
     for side in (-1, 1):

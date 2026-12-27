@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Write the buddy worker's six pieces and his paint, from the mockup (mockup_buddy.py). Standard library plus ffmpeg.
+"""Write the Construction PAL's six pieces and its paint, from the mockup (mockup_pal.py). Standard library plus ffmpeg.
 
-  python3 -I writebuddy.py EXTRACTED OUTDIR [--no-paint] [knob=value ...]      # knobs go to the mockup, e.g. claw=0
+  python3 -I writepal.py EXTRACTED OUTDIR [--no-paint] [knob=value ...]      # knobs go to the mockup, e.g. claw=0
 
-EXTRACTED holds the unpacked meshes (pa_raider_*.nif, the Nuka-Girl suit's helmet glass). Unlike the other suits, nothing of the vanilla piece stays but one tiny triangle
+EXTRACTED holds the unpacked meshes (pa_raider_*.nif). Unlike the other suits, nothing of the vanilla piece stays but one tiny triangle
 a shape: the raider parts the mockup keeps come back as parts of their own, so they can be left out, mirrored (the right leg is the left one) and painted.
 Each part rides wholly on the bone its `on` names; "dome" is the helmet piece, held by the chest so it stays lined up with the shell.
 Paint: a part with a `how` gets our copy of its material with the mockup's own repainted texture; one without keeps the game's. Lenses glow by themselves and light nothing.
-The headlamp is the game's T-51 one (build/buddy.py), its point moved inside the tractor lamp on the front of the hood. Derived from game files: keep the output out of every repo.
+The headlamp is the game's T-51 one (build/pal.py), its point moved inside the tractor lamp on the front of the hood. Derived from game files: keep the output out of every repo.
 """
 import os
 import runpy
@@ -24,7 +24,7 @@ strings_of = runpy.run_path(os.path.join(HERE, "texpreview.py"))["strings_of"]
 PIECES = kj["PIECES"]
 LIGHTS = {6: (1.0, 1.0, 1.0), 7: (1.0, .42, .03)}           # the mockup's lens colors: headlamp, running light
 STRENGTH = {6: 1.2, 7: 1.0}                                # how bright each glows; the headlamps are white to match the real beam's bulb in the middle one (owner, 2026-12-27: cream at .8 showed it as a white dot); orange at 2.0 came out yellow
-CLEAR = struct.pack("<2e", .6, .35)                         # the plain glass on the Nuka-Girl helmet's sheet: the dome's own places crossed its rubber ring, pale streaks in game
+GLASS = (74, 77, 74, 165)                                  # the canopy's color and how solid it is: plain, with the sky mirrored in it. The look of the clean spot on the Nuka-Girl helmet's glass, without needing that DLC
 LAMP = (0.0, 19.0, 119.0)                                  # the headlamp's point, in suit coordinates: inside the tractor lamp on the hood (headx, headz in the mockup)
 RES = 1024
 ENAMEL = (49, 68, 0)                                       # the hood's shine, strength and smoothness: measured on the shell's own sheet
@@ -41,7 +41,7 @@ def piece_of(on):
 
 def own(look, how):
     """Our material's name for one of the game's, repainted."""
-    return "Buddy" + os.path.splitext(os.path.basename(look.replace("\\", "/")))[0] + how.capitalize()
+    return os.path.splitext(os.path.basename(look.replace("\\", "/")))[0] + how.capitalize()
 
 
 def look_of(shape):
@@ -78,7 +78,16 @@ def emptied(model, bones):
     return base, blocks, names, len(vanilla)
 
 
-def write(piece, model, out, parts, bones, glass):
+def pane(name):
+    """The canopy's glass: (shader, transparency) blocks; `name` is the string number of an empty name."""
+    sized = lambda s: struct.pack("<I", len(s)) + s
+    shader = (struct.pack("<iIiII4f", name, 0, -1, 0x80000082, 0x00000081, 0, 0, 1, 1) + sized(b"Textures\\PAL\\Glass_d.dds") + bytes((3, 255, 0, 0))
+              + struct.pack("<4f4f2f", 1, 1, 0, 0, 1, 1, 1, .5, 1, 100) + sized(b"") + sized(b"Textures\\Shared\\Cubemaps\\mipblur_DefaultOutside1.dds")
+              + sized(b"Textures\\PAL\\Flat_n.dds") + sized(b"") + struct.pack("<f", 1.0))
+    return shader, struct.pack("<iIiHB", name, 0, -1, 0x10ED, 17)
+
+
+def write(piece, model, out, parts, bones):
     base, blocks, names, vanilla = emptied(model, bones)
     strings, kept = list(base.strings), len(blocks)
     flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
@@ -100,13 +109,11 @@ def write(piece, model, out, parts, bones, glass):
         if lit in LIGHTS:
             mark = "light %d" % lit
         elif lit == 2:
-            mark, (src, shader) = "glass", glass[:2]
+            mark = "glass"
         else:
             mark = own(look or shape["of"][1], shape["how"]) if shape["how"] else look.lower() or shape["of"][1]
-            look = "materials\\PAX\\%s.bgsm" % mark if shape["how"] else look
+            look = "materials\\PAL\\%s.bgsm" % mark if shape["how"] else look
         v, t, _ = carried(shape, tris, bones[bone])
-        if mark == "glass":
-            v = [(p[0], CLEAR) + tuple(p[2:]) for p in v]
         g = groups.setdefault((mark, bone), [src, shader, look, [], []])
         start = len(g[3])
         g[3] += v
@@ -120,6 +127,10 @@ def write(piece, model, out, parts, bones, glass):
         if mark.startswith("light "):
             GLOW.__globals__["GLOW"], GLOW.__globals__["GLOW_STRENGTH"] = LIGHTS[int(mark[-1])], STRENGTH[int(mark[-1])]
             kind, shader = "BSEffectShaderProperty", GLOW(string(""))
+        elif mark == "glass":
+            kind, (shader, clear) = "BSEffectShaderProperty", pane(string(""))
+            alpha = first + 4
+            extra.append(("NiAlphaProperty", clear))
         else:
             kind, shader = src.blocks[shader_at][0], bytearray(block_of(src, shader_at))
             lighting = kind == "BSLightingShaderProperty"
@@ -132,8 +143,7 @@ def write(piece, model, out, parts, bones, glass):
                 struct.pack_into("<i", shader, 12, -1)
                 root = struct.unpack_from("<i", shader, ROOT_MATERIAL)[0]
                 struct.pack_into("<i", shader, ROOT_MATERIAL, -1 if root < 0 else string(src.string(root)))
-                name = look if mark != "glass" else src.string(struct.unpack_from("<i", shader, 4)[0])
-                struct.pack_into("<i", shader, 4, string(name) if name else -1)
+                struct.pack_into("<i", shader, 4, string(look) if look else -1)
             elif kind == "BSEffectShaderProperty":
                 old = struct.unpack_from("<i", shader, 0)[0]
                 struct.pack_into("<i", shader, 0, -1 if old < 0 else string(src.string(old)))
@@ -141,13 +151,7 @@ def write(piece, model, out, parts, bones, glass):
                 raise SystemExit("FAIL: a shader of kind " + kind)
             f1, f2 = struct.unpack_from("<2I", shader, flags_at)
             struct.pack_into("<2I", shader, flags_at, f1 | SKINNED_FLAG, f2 & ~VERTEX_COLOURS)
-            if mark == "glass" and glass[2] >= 0:
-                a = bytearray(block_of(src, glass[2]))
-                n = struct.unpack_from("<i", a)[0]
-                struct.pack_into("<i", a, 0, -1 if n < 0 else string(src.string(n)))
-                alpha = first + 4 + len(extra)
-                extra.append(("NiAlphaProperty", bytes(a)))
-        for k, b in [("BSTriShape", shape_block(string("PAXBuddy:%d" % number), flags, verts, tris, first + 1, first + 3, alpha)),
+        for k, b in [("BSTriShape", shape_block(string("PALConstruction:%d" % number), flags, verts, tris, first + 1, first + 3, alpha)),
                      ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
                      ("BSSkin::BoneData", struct.pack("<I17f", 1, *sphere([v[0] for v in verts]), 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)), (kind, bytes(shader))] + extra:
             names.append(k)
@@ -181,21 +185,25 @@ def paint(kit, files, out):
             if not isinstance(tex, (bytes, bytearray)) or len(tex) != 3 * RES * RES:
                 raise SystemExit("FAIL: no texture for %s" % look)
             jobs[own(look or shape["of"][1], shape["how"])] = look, bytes(tex)
-    for d in ("Textures/PAX", "Materials/PAX"):
+    for d in ("Textures/PAL", "Materials/PAL"):
         os.makedirs(os.path.join(out, d), exist_ok=True)
-    for name, colour in (("BuddyFlat_n", (128, 128, 255)), ("BuddyEnamel_s", ENAMEL)):
-        with open(os.path.join(out, "Textures/PAX", name + ".dds"), "wb") as f:
+    for name, colour in (("Flat_n", (128, 128, 255)), ("Enamel_s", ENAMEL)):
+        with open(os.path.join(out, "Textures/PAL", name + ".dds"), "wb") as f:
             f.write(mk["dds"](bytes(colour) * 16, 4, False))
+    glass = bytearray(mk["dds"](bytes(GLASS[:3]) * 16, 4, False))
+    glass[151::4] = bytes([GLASS[3]]) * len(glass[151::4])      # after the header, every fourth byte is how solid it is
+    with open(os.path.join(out, "Textures/PAL/Glass_d.dds"), "wb") as f:
+        f.write(glass)
     kids = []
     for name, (look, tex) in jobs.items():
         bgsm = open(files[(look or PLAIN).lower().replace("\\", "/")], "rb").read()
-        with open(os.path.join(out, "Materials/PAX", name + ".bgsm"), "wb") as f:
-            f.write(mk["material"](bgsm, {0: "PAX/%s_d.dds" % name, 3: "", **({} if look else {1: "PAX/BuddyFlat_n.dds", 2: "PAX/BuddyEnamel_s.dds"})}, strings_of))
+        with open(os.path.join(out, "Materials/PAL", name + ".bgsm"), "wb") as f:
+            f.write(mk["material"](bgsm, {0: "PAL/%s_d.dds" % name, 3: "", **({} if look else {1: "PAL/Flat_n.dds", 2: "PAL/Enamel_s.dds"})}, strings_of))
         pid = os.fork()
         if pid == 0:
             ok = 1
             try:
-                with open(os.path.join(out, "Textures/PAX", name + "_d.dds"), "wb") as f:
+                with open(os.path.join(out, "Textures/PAL", name + "_d.dds"), "wb") as f:
                     f.write(mk["dds"](tex, RES))
                 ok = 0
             finally:
@@ -211,15 +219,11 @@ def main():
     extracted, outdir = sys.argv[1:3]
     knobs = [a for a in sys.argv[3:] if "=" in a]
     painting = "--no-paint" not in sys.argv
-    sys.argv = ["mockup_buddy.py", "dry", "head=1", "dry=1"] + (["res=%d" % RES] if painting else []) + knobs
-    m = runpy.run_path(os.path.join(HERE, "mockup_buddy.py"))
+    sys.argv = ["mockup_pal.py", "dry", "head=1", "dry=1"] + (["res=%d" % RES] if painting else []) + knobs
+    m = runpy.run_path(os.path.join(HERE, "mockup_pal.py"))
     mods = os.path.join(extracted, "meshes/actors/powerarmor/characterassets/mods/pa_raider_%s.nif")
-    armor = os.path.join(outdir, "Meshes/PAX/Armor")
+    armor = os.path.join(outdir, "Meshes/PAL/Construction")
     os.makedirs(armor, exist_ok=True)
-    src = Nif(os.path.join(extracted, "meshes/dlc04/clothes/nukaspacesuit/nukaspacesuitf_helmetglass.nif"))
-    name = bowl["SHAPES"][1]
-    at = next(i for i, b in enumerate(src.blocks) if b[0].endswith("TriShape") and src.av_object(i)[0] == name)
-    glass = src, shape_data(src, name)["shader"], struct.unpack_from("<i", src.d, src.av_object(at)[2] + 24)[0]
     parts, swaps = {p: [] for p in PIECES}, {}
     for _, (shape, tris) in m["kit"]:
         if shape["on"]:
@@ -227,15 +231,15 @@ def main():
             parts[piece].append((shape, tris, bone))
             if shape["how"] == "steel" and "Raider_" in shape["of"][1]:
                 look = look_of(shape)[2]
-                swaps[look] = "materials\\PAX\\%s.bgsm" % own(look, "steel")
+                swaps[look] = "materials\\PAL\\%s.bgsm" % own(look, "steel")
     for piece, name in PIECES.items():
-        write(piece, mods % piece, os.path.join(armor, "Buddy%s.nif" % name), parts[piece], m["bones"], glass)
+        write(piece, mods % piece, os.path.join(armor, "%s.nif" % name), parts[piece], m["bones"])
         if piece in ("larm", "rarm"):                      # first person, for now: the plain raider arm in our steel
             nif = Nif(mods % (piece + "_1st"))
             new = [swaps.get(s, s) for s in nif.strings]
             if new == list(nif.strings):
                 raise SystemExit("FAIL: the first-person arm's material is not the one we painted: %s" % nif.strings)
-            save(nif, [bytes(block_of(nif, i)) for i in range(len(nif.blocks))], [b[0] for b in nif.blocks], new, os.path.join(armor, "Buddy%s_1st.nif" % name))
+            save(nif, [bytes(block_of(nif, i)) for i in range(len(nif.blocks))], [b[0] for b in nif.blocks], new, os.path.join(armor, "%s_1st.nif" % name))
     if painting:
         paint(m["kit"], m["BRUSH"].files, outdir)
 

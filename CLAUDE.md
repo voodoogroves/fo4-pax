@@ -1,6 +1,6 @@
 # fo4-pax
 
-PAX ("Power Armor eXpansion"), a Fallout 4 mod.
+PAX ("Power Armor eXpansion"), a Fallout 4 mod. The repo also holds a second, separate mod, Settlement PAL (`docs/pal/handoff.md`, `build/pal-quick.sh`): it must work without PAX or any DLC.
 
 types: [fo4-mod]
 

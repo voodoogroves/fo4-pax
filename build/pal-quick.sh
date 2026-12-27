@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Quick buddy rebuild: the models, the paint and the plugin, then install. For when only the buddy suit changed; build.sh calls this with --models-only for the rest.
-# Needs a finished build.sh run first (the Raider armor and the Nuka-Girl helmet's glass sit in ~/Games/pax-build/extracted).
-# Usage: build/buddy-quick.sh [--no-install | --models-only | --records]      --records: plugin only
+# Build the Settlement PAL mod (its own plugin, not part of PAX): the models, the paint and PAL.esp, then install to the MO2 mod "PAL".
+# Needs a finished build.sh run first (the Raider armor sits in ~/Games/pax-build/extracted).
+# Usage: build/pal-quick.sh [--no-install | --models-only | --records]      --records: plugin only
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 MAIN="${REPO%%/work/wt-*}"                                     # a worktree has no work/ of its own
 SRC="$MAIN/work/buddy/src"
 OUT="${PAX_BUILD:-$HOME/Games/pax-build}"
-MOD="$OUT/PAX"
+MOD="$OUT/PAL"
 DATA="${FO4:-$HOME/.local/share/Steam/steamapps/common/Fallout 4}/Data"
 BAUNPACK="${BAUNPACK:-$HOME/.local/bin/baunpack}"
 from() {  # folder, archive, then name patterns
@@ -38,16 +38,17 @@ run() {  # name, command: in the background, its words in a log
 	"$@" > "$NEW/$name.log" 2>&1 &
 	JOBS+=("$!:$name")
 }
-[ "${1:-}" = "--records" ] || run models python3 -I "$REPO/models/writebuddy.py" "$OUT/extracted" "$NEW/mod"
-[ "${1:-}" = "--models-only" ] || run plugin python3 -I "$REPO/build/build_plugin.py" "$NEW/PAX.esp"
+[ "${1:-}" = "--records" ] || run models python3 -I "$REPO/models/writepal.py" "$OUT/extracted" "$NEW/mod"
+[ "${1:-}" = "--models-only" ] || run plugin python3 -I "$REPO/build/pal.py" "$NEW/PAL.esp"
 failed=0
 for job in "${JOBS[@]}"; do
 	wait "${job%%:*}" || { echo "FAIL: ${job#*:}" >&2; tail -8 "$NEW/${job#*:}.log" >&2; failed=1; }
 done
 [ $failed = 0 ] || exit 1
 # everything is made: only now touch the mod
+[ "${1:-}" = "--records" ] || rm -rf "$MOD"                     # everything in it is made above
 mkdir -p "$MOD"
 cp -r "$NEW/mod/." "$MOD/"
-[ "${1:-}" = "--models-only" ] && { echo "The buddy suit's models are in $MOD"; exit 0; }
-mv -f "$NEW/PAX.esp" "$MOD/PAX.esp"
-[ "${1:-}" = "--no-install" ] || "$REPO/build/install-mo2.sh"
+[ "${1:-}" = "--models-only" ] && { echo "PAL's models are in $MOD"; exit 0; }
+mv -f "$NEW/PAL.esp" "$MOD/PAL.esp"
+[ "${1:-}" = "--no-install" ] || "$REPO/build/install-mo2.sh" PAL
