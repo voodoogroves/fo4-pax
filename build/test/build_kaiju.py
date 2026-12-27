@@ -4,7 +4,7 @@
   python3 -I build/test/build_kaiju.py OUT.esp
 
 Six copies of the vanilla T-45 pieces with our models (models/writekaiju.py), Lining F, a mod in the Misc slot (`MISC`) and an effect of his own (`WORN`, docs/kaiju/abilities.md).
-The left arm marks with the game's own recon effect; the helmet's shoulder guns fire at whoever is marked (papyrus/PAX/KaijuGuns.psc). The slots are not locked.
+The left arm marks with the game's own recon effect; the helmet's shoulder guns fire at whoever is marked (papyrus/PAX/KaijuGuns.psc). The slots are locked, paint too (docs/production-spec.md).
 Each costs one steel on a "KAIJU TEST" tab at the Chemistry Station. Its own plugin with only Fallout4.esm as master, so it leaves PAX.esp alone;
 the trapper and robot parts need Far Harbor and Automatron for their textures. Game-derived output: keep it out of git.
 """
@@ -13,10 +13,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import settext  # noqa: E402
 from build_plugin import CHEMLAB, UNARMED, HAS_KEYWORD, condition, group, naming, record, script_effect, sub, text, u32  # noqa: E402
 from cherrybomb import includes, vanilla  # noqa: E402
-from supert45 import LINING_A, MISC_NULL, OMODS, PIECES as T45  # noqa: E402
+from supert45 import LINING_A, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES as T45  # noqa: E402
 
+LOCKED = MOD_KEYWORDS | {0x18DFCB}                         # every ma_ keyword but T-45's: ma_PA_Material goes too, so no paint is offered
 TAB, NAMING, FIRST = 0x01000800, 0x01000801, 0x01000810
 STEEL = 0x000731A4                                         # c_Steel
 POISONED = 0x0006F123                                      # PoisonDamageFXS, what the game shows on anyone poisoned
@@ -46,12 +48,7 @@ GUNS_EFFECT, GUNS_WORN, GUN = 0x01000862, 0x01000863, 0x01000864      # the scri
 TURRET_GUN, GUN_DAMAGE = 0xBB6C0, 10                       # TurretTripodMachineGunMkI: 10 a shot, as a pipe gun's 13 with the rapid automatic receiver (-25%)
 KNUCKLES, PNEUMATIC, ADD_PERK = 0x14615A, 0x245AFE, 0x245AFF
 WORN = {"torso": HAZE_WORN, "left arm": MARK_WORN, "right arm": VENOM_WORN, "right leg": STAGGER_WORN, "helmet": GUNS_WORN}
-DOES = {"torso": "Poisons enemies close by in a fight. Welded Rebar hurts melee attackers.",
-        "left arm": "Punches ignore some armor and mark who they hit. Hydraulic Bracers.",
-        "right arm": "Punches poison and bleed. Hydraulic Bracers.",
-        "left leg": "Dense: explosions hurt less. Explosive Vent.",
-        "right leg": "Stagger reduction. Medic Pump.",
-        "helmet": "Targeting HUD: living things glow. The shoulder guns fire at marked enemies."}
+TEXT = settext.read_text("kaiju")                          # docs/kaiju/text.md, the owner's words
 
 
 def swapped(data, at, old, new):
@@ -170,7 +167,7 @@ def haze():
 def piece(at, vanilla_piece, model_mod, part):
     stem = MODELS[part]
     own_mod, own, recipe = at, at + 1, at + 2
-    name = "Kaiju " + part.title()
+    name, about = TEXT[part]["name"], TEXT[part]["description"]
     omod = record("OMOD", own_mod, b"".join([
         text("EDID", "PAXKaijuTest%sModel" % stem), text("FULL", name), text("DESC", ""), text("MODL", "PAX\\Armor\\Kaiju%s.nif" % stem),
         sub("DATA", dict(vanilla("OMOD", model_mod))["DATA"])]))
@@ -190,15 +187,18 @@ def piece(at, vanilla_piece, model_mod, part):
             if part in WORN:
                 body.append(u32("EITM", WORN[part]))
         elif tag == "DESC":
-            body.append(text("DESC", "Test piece. " + DOES[part]))
+            body.append(text("DESC", about))
         elif tag == "OBTE":
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag == "INRD":
             body.append(u32("INRD", NAMING))
-        elif tag not in ("OBTS", "OBTF", "FULL"):
+        elif tag == "KWDA":
+            keys = [k for k, in struct.iter_unpack("<I", data) if k not in LOCKED]
+            body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]
+        elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
             body.append(sub(tag, data))
     cobj = record("COBJ", recipe, b"".join([
-        text("EDID", "PAXKaijuTest%sRecipe" % stem), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", "Test piece. " + DOES[part]),
+        text("EDID", "PAXKaijuTest%sRecipe" % stem), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", about),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", TAB), u32("INTV", 1)]))
     return omod, record("ARMO", own, b"".join(body)), cobj
 
