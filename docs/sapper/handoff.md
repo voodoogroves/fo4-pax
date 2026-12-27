@@ -1,21 +1,22 @@
 # Sapper: handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Rounds 1 to 3 are in `main` (PRs #120 to #123); worktree `work/wt-sapper`.
+Updated: 2026-12-26. Branch `feature/sapper-no-throws` (PR #131), worktree `work/wt-sapper`. Installed.
 
-- **Played 2026-12-26, first look (owner):** the sight's look 2 is the one ("could barely see" 1 and 3): kept, the others removed, `Testing` off. The fit had faults, fixed in round 3.
-- **Look round 3, installed 2026-12-26, not played:** pouches right way up and flat on the armor; screwdriver and cutters on the left forearm, wrench on the right, all under leather straps; thigh tools between front and side; two extinguishers, higher, strapped; the blowtorch is gone (it looked strange and the wrench took its place).
-- **Longer throws dropped, installed 2026-12-26 (owner):** they worked, but the aiming arc did not follow. Handy is now tool damage only.
+- **Played and good (owner):** Handy, +25% damage on every tool tried; the sight's glow (look 2), and cars light up; the chest pouches over the logo.
+- **Installed, no word from play yet:** the sight's 100 m range.
+- Longer throws are dropped ([`notes.md`](notes.md) says why).
 - Quick rebuild: `build/sapper-quick.sh`. Records: `build/sapper.py`. Models: `models/writesappersuit.py`; every strapped part is one line in `kit`.
-- Picture: `work/renders/sapper/suit_10.png` and `suit_9_close.png`; `work/sapper/look.sh NAME` draws a new one.
+- Pictures: `work/renders/sapper/suit_10.png` (whole suit, before the pouches moved), `suit_11_chest.png` (the pouches now).
 
-## Next: one play
-1. **Fit:** the chest pouches in the middle, over the logo (installed 2026-12-26, not played; `work/renders/sapper/suit_11_chest.png`); straps and the extinguishers up close; hands against the thigh tools; crouching; the neck guard when turning the head; the sight in front of the eye.
-2. **Sight:** cars light up (played). Range raised from 28 to 100 m, near things first; installed 2026-12-26, not played. Still to see: a tank, a mine, the frame rate on a street.
-3. ~~Handy~~: played 2026-12-26, all working: Pipe Wrench, both Sledgehammers, Saw Blade Launcher (97 to 121), Nail Gun (11 to 13).
-4. Railroad material: +1 Perception with all six pieces on.
-5. Dense, Optimized Bracers, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.
+## Left to check
+1. **Sight at 100 m:** far enough, and the frame rate on a street? Do a tank and a mine light up? If far cars stay dark, raise `Most` (40) in `papyrus/PAX/SapperSight.psc`.
+2. **Fit, the rest of round 3:** straps and extinguishers up close; hands against the thigh tools; crouching; the neck guard when turning the head; the sight in front of the eye.
+3. **Railroad material:** +1 Perception with all six pieces on.
+4. Dense, Optimized Bracers, Calibrated Shocks and stagger work the same way on other suits; look only if something seems off.
 
-Take the old torso off before loading the new build. Craft a new torso, right arm and left leg: ones made before the change keep, or lose, their old effect.
+## Open for the owner
+- Should cars light up? A street has many.
+- The words in [`text.md`](text.md) are a first draft.
 
-New ids: next free in Sapper's block is `0x020009FB`.
+Pieces made before 2026-12-26 keep, or lose, their old effect: craft new ones. New ids: next free in Sapper's block is `0x020009FB`.

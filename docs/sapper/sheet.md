@@ -1,7 +1,7 @@
 # Sapper: build sheet
 
 **Job:** see what will blow up, set it off from far away, and shrug off the blast.
-**Frame:** T-51. **State:** all six pieces built, only the torso's arm played.
+**Frame:** T-51. **State:** all six pieces built; Handy, the sight's glow and the chest pouches played and approved.
 **Look:** the game's black Railroad paint, fixed (the models name it, so no other paint changes it). Tidy, strapped-on tools, not junk. One Mr. Handy arm over the left shoulder. A bomb-suit neck guard. Tools on a limb lie along its bone (owner, 2026-12-26).
 
 | Piece | Effect | Look |
@@ -23,7 +23,7 @@
 Why: the T-51 was picked because only it has this paint. Explosive Shielding was the other choice; the planned Dense arm already covers blasts (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_Railroad` `0x0023AB91`. Built 2026-12-26 (`build/materials.py`, `0x02000B67`), not played.
 
 ## Gaps
-1. The effects are unplayed, but the sight lights up; the test card is in [`handoff.md`](handoff.md).
+1. Not everything is played; what is left is in [`handoff.md`](handoff.md).
 2. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
