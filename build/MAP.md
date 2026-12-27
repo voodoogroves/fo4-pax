@@ -83,4 +83,4 @@ Live: `SapperHandy` (adds the Creation Club tools to Handy's list), `SapperSight
 
 ## PAX-Weapons, a separate plugin
 
-`build/weapons/weapons.sh` builds and installs it: `models/writeblades.py` (the arm blade models) and `build/weapons/build_weapons.py` (the records). Its ids are its own (`0x800` to `0x803` weapons, `0x810` to `0x813` recipes; next `0x804` and `0x814`) and share nothing with PAX's. State: `docs/weapons/handoff.md`.
+`build/weapons/weapons.sh` builds and installs it: `models/writeblades.py` (the arm blade models; its flames are copied with `models/nifgraft.py`) and `build/weapons/build_weapons.py` (the records). Its ids are its own (`0x800` to `0x803` weapons, `0x810` to `0x813` recipes; next `0x804` and `0x814`) and share nothing with PAX's. State: `docs/weapons/handoff.md`.

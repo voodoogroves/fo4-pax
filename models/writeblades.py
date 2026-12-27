@@ -7,6 +7,7 @@ MESHES holds, extracted from "Fallout4 - Meshes.ba2":
   weapons/deathclawgauntlet/deathclawgauntlet.nif      the container: WEAPON node, collision
   actors/robot/parts/handrightassaultronblade.nif      the Assaultron's own blade hand
   weapons/shishkebab/shishkebab.nif
+  actors/dlc01/robot/parts/handrightshishkebab.nif     flames that burn by themselves (from "DLCRobot - Main.ba2")
 
 A model hangs on the WEAPON bone and lies in its space, as the vanilla gauntlet does: fingers
 toward -X, wrist near X 7, elbow +X, thumb +Y, back of the hand -Z, palm +Z.
@@ -14,7 +15,7 @@ toward -X, wrist near X 7, elbow +X, thumb +Y, back of the hand -Z, palm +Z.
 The mount fits the human arm, not the suit: a bracer close around the forearm, hidden inside any
 suit, and a solid block that comes out through the armor to a bed under the blades. The backs of
 the suits' arms differ (Z -8.3 on the T-51 to -10.7 on the Raider), so a ring that clears one
-floats on another; the block has no gap on any. The Shishkebab has no flames yet. The output is derived
+floats on another; the block has no gap on any. The output is derived
 from game files: keep it out of every repo.
 """
 import math
@@ -26,6 +27,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 np = runpy.run_path(os.path.join(HERE, "nifpreview.py"))
 Nif, loose_parts = np["Nif"], np["loose_parts"]
+graft = runpy.run_path(os.path.join(HERE, "nifgraft.py"))
 LAYOUT = 0x0001B00000430205                     # position, uv, normal, tangent as halves and bytes: 20 bytes
 MIDDLE = 0.0                                    # the middle of the bed, in Y
 # The bare forearm the bracer closes around: (X, middle Y, middle Z, bracer's outer radius). Slim and short on purpose:
@@ -202,10 +204,18 @@ def assaultron(meshes):
     return mesh, material(path, "HandRightMeshBlade:0")
 
 
+def jaw(side, ahead, inward, up):
+    """Where a point of a Shishkebab laid along a jaw goes, and how far the blade has turned inward there."""
+    long = 32 * JAW_SIZE                        # past the pipes the blade is shortened
+    x = JAW_BACK - (ahead if ahead < long else long + JAW_SHORT * (ahead - long))
+    past = max(0, JAW_CURL_FROM - x)
+    return (x, MIDDLE + side * (JAW_APART[side] - inward - JAW_CURL * past * past), JAW_Z - up), math.atan(2 * JAW_CURL * past)
+
+
 def shishkebab(meshes):
     """Two Shishkebabs as mandibles, one on each side of the hand like the claws of the Deathclaw Gauntlet, but curving in.
     Each tank and engine stands on its own blade; a rail on each side joins it to the cuff, and nothing crosses the back
-    of the hand. No flames."""
+    of the hand. The flames come later, see flames()."""
     path, name = os.path.join(meshes, "weapons/shishkebab/shishkebab.nif"), "Shishkebab_02:0"
     verts, parts = source(path, name)
     span = lambda p, k: (min(verts[i][0][k] for t in p for i in t), max(verts[i][0][k] for t in p for i in t))
@@ -240,18 +250,14 @@ def shishkebab(meshes):
                 if hand < 0:
                     at = (at[0], at[1], at[2] - 2 * can_middle)
                 ahead, inward, up = (JAW_SIZE * k for k in frame(at))
-                long = 32 * JAW_SIZE            # past the pipes the blade is shortened
-                x = JAW_BACK - (ahead if ahead < long else long + JAW_SHORT * (ahead - long))
-                past = max(0, JAW_CURL_FROM - x)
-                inward += JAW_CURL * past * past
-                bend = math.atan(2 * JAW_CURL * past)
+                place, bend = jaw(side, ahead, inward, up)
                 cb, sb = math.cos(bend), math.sin(bend)
                 turned = []
                 for d in dirs:
                     f, n, u = frame(d)
                     f, n = cb * f - sb * n, sb * f + cb * n
                     turned.append((-f, -side * n, -u))
-                made.append(((x, MIDDLE + side * (JAW_APART[side] - inward), JAW_Z - up), uv, *turned))
+                made.append((place, uv, *turned))
             mesh.add(made, [tuple(index[i] for i in (t if side * hand > 0 else t[::-1])) for t in p])
     mesh.bracer(steel)
     for x in (8.9, 12.6):                        # two clamp bands
@@ -269,6 +275,106 @@ def shishkebab(meshes):
             mesh.loft([[(x + 0.6 * math.cos(math.tau * k / 6), MIDDLE + side * y, JAW_Z + 0.6 * math.sin(math.tau * k / 6))
                         for k in range(6)] for y in (out + 1.0, out + 1.6)], steel)
     return mesh, material(path, name)
+
+
+def flames(meshes, path):
+    """Give the written Shishkebab its flames. The vanilla weapon's hang on a behavior file that drives one blade by
+    name; the Automatron robot's hand has the same set burning by itself, so each jaw gets a copy of that: flame sheet,
+    glow, flame particles and sparks, and one light for both."""
+    robot = Nif(os.path.join(meshes, "actors/dlc01/robot/parts/handrightshishkebab.nif"))
+    hand = Nif(os.path.join(meshes, "weapons/shishkebab/shishkebab.nif"))
+    find = lambda nif, name, kind: next(i for i, (k, _, _) in enumerate(nif.blocks)
+                                        if k == kind and nif.av_object(i)[0] == name)
+    vanilla = lambda name: hand.av_object(find(hand, name, "NiNode"))[1]
+    sheet = find(hand, "FlameMesh:0", "BSTriShape")
+    sheet_robot = find(robot, "FlameMesh001:0", "BSSubIndexTriShape")
+    out = graft["Target"](Nif(path))
+    for kind, raw in out.blocks:                # the vanilla Shishkebab's flags: animated
+        if kind == "BSXFlags":
+            struct.pack_into("<I", raw, 4, 2243)
+
+    def controlled(block, kind):
+        """The number block behind a controller, found from the node or shader it hangs on."""
+        return next(i for i, (k, raw) in enumerate(out.blocks) if k == kind and struct.unpack_from("<i", raw, 22)[0] == block)
+
+    def set_keys(controller, value):
+        interpolator = struct.unpack_from("<i", out.blocks[controller][1], 26)[0]
+        raw = out.blocks[struct.unpack_from("<i", out.blocks[interpolator][1], 4)[0]][1]
+        for k in range(struct.unpack_from("<I", raw)[0]):
+            struct.pack_into("<3f", raw, 8 + 16 * k + 4, value, 0, 0)
+
+    near, far = (-0.3, 21.0, -0.65), (4.2, 55.0, -0.65)        # the burning part of the vanilla blade's middle line
+    ends = {}
+    for side in (-1, 1):
+        a, b = (jaw(side, *(JAW_SIZE * c for c in (q[1], q[0], q[2])))[0] for q in (near, far))
+        ends[side] = a, b
+        scale = math.dist(a, b) / math.dist(near, far)
+        turn_by = math.atan2(-side * (b[1] - a[1]), a[0] - b[0]) - math.atan2(far[0] - near[0], far[1] - near[1])
+        c, n = math.cos(turn_by), math.sin(turn_by)
+        frame = (n, -c, 0, -side * c, -side * n, 0, 0, 0, -side)
+        at = lambda q: tuple(k + scale * d for k, d in zip(a, turn(frame, [u - v for u, v in zip(q, near)])))
+        seen, mine = {}, []
+        # Particles: placed one by one, because the box and the particles are given in full size.
+        for name, plain, box, size, rate, speed in (
+                ("PCloudFlames001", "PCloudFlames-Emitter", (1.0, 35 * scale, 1.0), 1.8, 90.0, 14.0),
+                ("PCloudSparks001", "PCloudSparks-Emitter", (0.6, 30 * scale, 0.6), 0.35, 14.0, 25.0)):
+            node = out.copy(robot, find(robot, name + "-Emitter", "NiNode"), seen)
+            move = vanilla(plain)[0]
+            out.place(node, at((far[0] / 2, move[1], near[2])), frame)
+            mine.append(node)
+            system = seen[find(robot, name, "NiParticleSystem")]
+            emitter = next(raw for k, raw in out.blocks if k == "NiPSysBoxEmitter" and struct.unpack_from("<i", raw, 69)[0] == node)
+            struct.pack_into("<3f", emitter, 73, *box)
+            struct.pack_into("<f", emitter, 13, speed)
+            struct.pack_into("<f", emitter, 13 + 40, size)
+            birth = struct.unpack_from("<i", out.blocks[controlled(system, "NiPSysEmitterCtlr")][1], 26)[0]
+            struct.pack_into("<f", out.blocks[birth][1], 0, rate)
+        for name, plain in (("Drag002", "Drag001"), ("DragSparks001", "DragSparks"), ("WindNoiseSparks001", "WindNoiseSparks")):
+            node = out.copy(robot, find(robot, name, "NiNode"), seen)
+            move, own, _ = vanilla(plain)
+            out.place(node, at(move), tuple(sum(frame[3 * i + k] * own[3 * k + j] for k in range(3)) for i in range(3) for j in range(3)))
+            mine.append(node)
+        # The glow moves by its own keys in the vanilla blade's space, so its parent carries the size.
+        glow = out.copy(robot, find(robot, "Plane003", "NiNode"), seen)
+        mine.append(out.node("BladeGlow", [glow], at((0, 0, 0)), frame, scale))
+        # The flame sheet follows the jaw's own curve, point by point.
+        o, size = hand.blocks[sheet][1:]
+        raw = bytearray(hand.d[o:o + size])
+        end = graft["av_end"](raw)
+        stride, tris, count = (raw[end + 28] & 0xF) * 4, *struct.unpack_from("<IH", raw, end + 36)
+        spots = []
+        for k in range(count):
+            q = struct.unpack_from("<3e", raw, end + 46 + k * stride)
+            q = [u + v for u, v in zip(q, vanilla("FlameMesh")[0])]
+            spots.append(jaw(side, *(JAW_SIZE * c for c in (q[1], q[0], q[2])))[0])
+            struct.pack_into("<3e", raw, end + 46 + k * stride, *spots[-1])
+        if side < 0:                            # mirrored, so turn the triangles round
+            for k in range(tris):
+                t = end + 46 + count * stride + 6 * k
+                struct.pack_into("<3H", raw, t, *struct.unpack_from("<3H", raw, t)[::-1])
+        middle = tuple((min(v[k] for v in spots) + max(v[k] for v in spots)) / 2 for k in range(3))
+        struct.pack_into("<4f", raw, end, *middle, max(math.dist(middle, v) for v in spots))
+        struct.pack_into("<i", raw, 0, out.string("FlameMesh:0"))
+        out.blocks.append(["BSTriShape", raw])
+        seen[sheet_robot] = len(out.blocks) - 1
+        mine.append(seen[sheet_robot])
+        looks = robot.d[robot.blocks[sheet_robot][1]:]
+        links = [out.copy(robot, struct.unpack_from("<i", looks, graft["av_end"](looks) + k)[0], seen) for k in (20, 24)]
+        struct.pack_into("<3i", raw, end + 16, -1, *links)
+        out.adopt(mine)
+    # One light, between the jaws, with the vanilla weapon's idle reach and strength.
+    seen = {}
+    light = out.copy(robot, find(robot, "Omni002", "NiNode"), seen)
+    point = seen[find(robot, "", "NiPointLight")]
+    set_keys(controlled(point, "NiLightRadiusController"), 100.0)
+    set_keys(controlled(point, "NiLightDimmerController"), 1.0)
+    a = [sum(ends[s][e][k] for s in ends for e in (0, 1)) / 4 for k in range(3)]
+    out.adopt([out.node("BladeLight", [light], (a[0] + 0.46 * 38, a[1], a[2]), (0, -1, 0, -1, 0, 0, 0, 0, -1), 0.46)])
+    out.save(path)
+    check = Nif(path)
+    if len(check.blocks) != len(out.blocks) or sum(k == "NiParticleSystem" for k, _, _ in check.blocks) != 4:
+        raise SystemExit("the flames do not read back")
+    print("%s: flames added, %d blocks" % (path, len(out.blocks)))
 
 
 BLADES = {"assaultron": assaultron, "shishkebab": shishkebab}
@@ -325,5 +431,7 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     for blade in sys.argv[3:] or BLADES:
         made, look = BLADES[blade](sys.argv[1])
-        write(made, look, os.path.join(sys.argv[1], "weapons/deathclawgauntlet/deathclawgauntlet.nif"),
-              os.path.join(sys.argv[2], blade + "armblade.nif"))
+        target = os.path.join(sys.argv[2], blade + "armblade.nif")
+        write(made, look, os.path.join(sys.argv[1], "weapons/deathclawgauntlet/deathclawgauntlet.nif"), target)
+        if blade == "shishkebab":
+            flames(sys.argv[1], target)
