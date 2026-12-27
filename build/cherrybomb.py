@@ -195,7 +195,7 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
         text("DESC", words["recipe"]),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", perks[k]) for k in (science, ARMORER_1) if k in perks]))
-    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": words["word"], "T-51c": words["word"]}), arma
+    return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-51": words["word"], "T-51c": words["word"]}, mod_words=False), arma
 
 
 def nuka_record(kind, form):

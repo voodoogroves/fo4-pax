@@ -15,31 +15,31 @@ material name: Railroad Finish
 material: Wear all six pieces for +1 Perception.
 
 ## torso
-name: Sapper torso
+name: Sapper Torso
 description: A blast collar in front, a Mr. Handy arm and two fire extinguishers behind. Tools like wrenches, sledgehammers and the Railway Rifle hit harder.
 abilities: Handy: 25% more damage with tools (Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle, and the Creation Club Nail Gun and Saw Blade Launcher).
 
 ## left arm
-name: Sapper left arm
+name: Sapper Left Arm
 description: A screwdriver, wire cutters and a lot of padding. Explosions hurt less.
 abilities: Dense: explosions hurt less.
 
 ## right arm
-name: Sapper right arm
+name: Sapper Right Arm
 description: A wrench, strapped where you can reach it. Power attacks cost fewer Action Points.
 abilities: Optimized Bracers: power attacks cost fewer Action Points.
 
 ## left leg
-name: Sapper left leg
+name: Sapper Left Leg
 description: A sledgehammer on the thigh and a pouch on the calf. You can carry more.
 abilities: Calibrated Shocks: carry more.
 
 ## right leg
-name: Sapper right leg
+name: Sapper Right Leg
 description: A big wrench on the thigh and a pouch on the calf. Keeps you steadier when something hits you.
 abilities: Stagger reduction, one step down. Adds to the training's.
 
 ## helmet
-name: Sapper helmet
+name: Sapper Helmet
 description: The Railway Rifle's sight, bolted over one eye. Mines, tanks and anything else about to blow up light up.
 abilities: Hazard sight: armed mines, trap bombs, gas, oxygen and fuel tanks and cars within about 100 meters light up.

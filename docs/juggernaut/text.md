@@ -12,31 +12,31 @@ word: Aegis
 recipe: Uses up the matching T-51 piece, plus steel and the parts for a Lining F and for any mod built in.
 
 ## torso
-name: Aegis torso
+name: Aegis Torso
 description: A sentry bot's hood and belly over a T-51, with launchers and tank drums on the back. Hurt it badly enough and it blows smoke.
 abilities: Countermeasures: in a fight, under 35% health, a ring of smoke goes up, enemies within about 5 meters stagger, you take half damage for 10 seconds, and a Stimpak is used if you carry one. At most every 20 seconds; Stimpaks every 10 while you stay that low. Double armor health.
 
 ## left arm
-name: Aegis left arm
+name: Aegis Left Arm
 description: Tank plates bolted over sentry bot armor. Block a hit, and a sonic blast staggers everyone in front of you.
 abilities: Ram plate: each melee hit you block, with fists or a melee weapon, lets off a sonic burst that staggers the enemies within about 3 meters in front of you and pushes them back a step. Not on a gun bash. Double armor health.
 
 ## right arm
-name: Aegis right arm
+name: Aegis Right Arm
 description: Reactive plates off a tank. Hit it up close and half of it comes back at you.
 abilities: Reactive Plates: half of melee damage goes back to the attacker. Double armor health.
 
 ## left leg
-name: Aegis left leg
+name: Aegis Left Leg
 description: Sentry bot plating all the way round, packed dense. Explosions do less damage.
 abilities: Dense: half damage from explosions. Double armor health.
 
 ## right leg
-name: Aegis right leg
+name: Aegis Right Leg
 description: Sentry bot plating all the way round. Harder to stagger.
 abilities: Stagger reduction, adds to the training's. Double armor health.
 
 ## helmet
-name: Aegis helmet
+name: Aegis Helmet
 description: A sentry bot's helmet, deep inside its own hood. Shoot at it and the shoulder launchers shoot back.
 abilities: Return fire: get shot from a distance, and the shoulder launchers lob three pairs of smoke shells at the feet of the farthest shooter in front of you, a stagger each and very little damage. About 20 seconds between volleys. Double armor health.

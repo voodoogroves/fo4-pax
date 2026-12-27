@@ -23,7 +23,6 @@ Proposed details:
 
 | Set | Spot | Who | To check |
 |---|---|---|---|
-| Construction worker (no name yet) | Concord | owner | Exact spot. Edge of town, on the way in from Sanctuary, away from the Museum of Freedom fight (proposed) |
 | Scrappy Raider | The overpass near Outpost Zimonja | owner | How you get up there |
 | Bulwark | Fort Hagen, the power armor station with the tank | owner | Which cell |
 | Super T-45 | Weston Water Treatment | owner | Exact spot |
@@ -36,10 +35,10 @@ Proposed details:
 | Training helmet | Cambridge Police Station, the garage (proposed) | earlier notes | Coordinates in [`notes.md`](notes.md) |
 
 - **Pharos backups (proposed):** Quincy Lighthouse (unmarked, little written about it), then Kingsport (a settlement that other mods change).
-- **Spread:** eight of the ten tapes and the helmet are in the Commonwealth, so nobody needs a DLC area to reach five. The first five in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
+- **Spread:** seven of the nine tapes and the helmet are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
 - Each spot that changes a cell goes in [`../compatibility.md`](../compatibility.md) before it ships.
 
-**The construction worker** is a low-end set based on the construction Protectron, for helping settlers more than fighting (owner). It is on a local Deck branch. **Maybe in 1.0, leaning yes** (owner); it would be the tenth set.
+**The construction worker is out of PAX** (owner, 2026-12-27): it is Settlement PAL, its own mod, so it has no tape here. That leaves the Concord spot free.
 
 ## The ending
 - **Any five finds trigger Pax's message** about Aegis (owner). The suit tapes and the training helmet all count (owner).
@@ -59,7 +58,6 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 **Test first:** do entries on a holotape menu show and hide by condition? The whole master tape rests on it. The training test tape from 2026-12-03 was built to try this kind of menu, but has no result on record, and the owner does not remember playing it. **Play it on the Deck before building any tapes** (owner: "we will"). `build/test/training.sh` builds it.
 
 ## Open
-- The construction worker: its name, and a final yes for 1.0.
 - Aegis and Kaiju: in 1.0 or after?
 - Is the training helmet still needed after training?
 - The stories and special materials for each suit: the next thing to write.

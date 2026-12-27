@@ -11,7 +11,7 @@ Updated: 2026-12-27. Not in the first release. Look: [`notes.md`](notes.md), "Th
 - **Not reported on yet:** whether the slit in the eyes shows from a few steps away, whether the poisoned look stays on for minutes, the left arm raised (its shell is 1.7 from the shoulder plate), the tail when seated or running.
 
 ## Next
-1. **Finish playing the effects** (the legs, rebar, Medic Pump, HUD): the checklist in [`abilities.md`](abilities.md), "Built". Craft new pieces on the `PAX` tab; the test mod's do not carry over.
+1. **Finish playing the effects** (the legs, rebar, Medic Pump, HUD): the checklist in [`abilities.md`](abilities.md), "Built". Craft new pieces on the `PAX` tab, after `set PAXShowSingleSets to 1` in the console (his recipes are hidden from players since 2026-12-27); the test mod's do not carry over.
 2. **The shoulder guns:** 20 shots a gun in about 1.6 s, the owner likes the strength. Left: the guns' open lines in the checklist. `Testing` in `KaijuGuns.psc` shows messages. Then the effects on an NPC: [`abilities.md`](abilities.md), "Test first".
 3. **Finish the player's suit (owner, 2026-12-27):** built; what is left is the gaps in [`sheet.md`](sheet.md), mainly "only one, ever".
 

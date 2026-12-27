@@ -14,31 +14,31 @@ material name: Hot Rod Finish
 material: Wear all six pieces for +1 Agility.
 
 ## torso
-name: Cherry Bomb torso
+name: Cherry Bomb Torso
 description: A T-51 torso with a pair of launcher tubes on the back tanks. Drink a Nuka Cherry, then stand your ground or run. If you run low, it drinks one for you.
 abilities: Drinking a Nuka Cherry primes the launchers, and the torso drinks one for you when health or AP runs low. Run, and ten small cherry bombs land behind you; stay, and two shells go straight up, burst and fizz down around you.
 
 ## left arm
-name: Cherry Bomb left arm
+name: Cherry Bomb Left Arm
 description: A T-51 left arm with a fin along the outside of the forearm.
 abilities: Kinetic Servos.
 
 ## right arm
-name: Cherry Bomb right arm
+name: Cherry Bomb Right Arm
 description: A T-51 right arm with a fin along the outside of the forearm.
 abilities: Kinetic Servos.
 
 ## left leg
-name: Cherry Bomb left leg
+name: Cherry Bomb Left Leg
 description: A T-51 left leg with a glowing brake light on the back of the heel.
 abilities: Overdrive Servos.
 
 ## right leg
-name: Cherry Bomb right leg
+name: Cherry Bomb Right Leg
 description: A T-51 right leg with a glowing brake light on the back of the heel.
 abilities: Overdrive Servos.
 
 ## helmet
-name: Cherry Bomb helmet
+name: Cherry Bomb Helmet
 description: A T-51 helmet that is a glass bowl: your head shows inside it.
 abilities: Optimized Servos.

@@ -62,6 +62,20 @@ def category_keyword():
 def condition(function, parameter):
     """True (== 1) for the object the condition runs on."""
     return sub("CTDA", struct.pack("<B3xfH2xIIIIi", 0, 1.0, function, parameter, 0, 0, 0, -1))
+
+
+# Aegis and Kaiju are found, one of each, never crafted (owner, 2026-12-27). Their recipes stay for testing, hidden while this global is 0, which is how
+# it ships. To see them: "set PAXShowSingleSets to 1" in the console. A recipe hidden by a global was proven in the discovery test.
+SINGLE_SETS, GET_GLOBAL_VALUE = 0x020009D6, 74
+
+
+def single_sets_global():
+    return record("GLOB", SINGLE_SETS, b"".join([text("EDID", "PAXShowSingleSets"), sub("FNAM", b"f"), sub("FLTV", struct.pack("<f", 0.0))]))
+
+
+def only_for_testing():
+    """The condition that hides a recipe from players."""
+    return condition(GET_GLOBAL_VALUE, SINGLE_SETS)
 UNARMED, MACHETE = 0x0005240E, 0x00033FE0           # WeaponTypeUnarmed, Machete
 ATTACK_DAMAGE, BASH_DAMAGE = 35, 26                 # perk entry points, as Iron Fist and Basher
 HAS_PERK, HAS_KEYWORD = 448, 560                    # condition functions
@@ -449,7 +463,7 @@ def build(extra=()):
               ("COBJ", leg_recipes + backups()),
               ("OMOD", leg_mods), ("INNR", names)]
     import berserker, cherrybomb, juggernaut, kaiju, pharos, sapper, sentry, supert45, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
-    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + [("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
+    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + [("GLOB", [single_sets_global()]), ("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
                                                                   ("MGEF", [r for r in bundles if r[:4] == b"MGEF"]), *extra]:
         found = next((g for g in groups if g[0] == tag), None)
         if found:

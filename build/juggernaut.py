@@ -17,7 +17,7 @@ import berserker
 import cherrybomb
 import sentry
 import settext
-from build_plugin import CHEMLAB, PAX_CATEGORY, attached_script, fields_of, naming, record, sub, text, u32
+from build_plugin import CHEMLAB, PAX_CATEGORY, attached_script, fields_of, naming, only_for_testing, record, sub, text, u32
 from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("juggernaut")
@@ -234,7 +234,7 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
         raise SystemExit("FAIL: %s asks for %d perks, the station lists two" % (edid, len(checks)))
     cobj = record("COBJ", recipe, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in [(source, 1)] + sorted(total.items()))),
-        text("DESC", TEXT["general"]["recipe"]), u32("CNAM", armor), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
+        text("DESC", TEXT["general"]["recipe"]), u32("CNAM", armor), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1), only_for_testing()]
         + [sub("CTDA", d) for d in checks]))
     return mod, record("ARMO", armor, b"".join(body)), cobj
 

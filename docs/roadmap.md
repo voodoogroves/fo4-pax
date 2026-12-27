@@ -4,7 +4,7 @@ What ships and in what order. How suits are built: [`production-spec.md`](produc
 
 ## 1.0
 
-All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 2026-12-23). A tenth, the construction worker, is a maybe, leaning yes; Aegis and Kaiju may also make it, not confirmed (owner, 2026-12-27).
+All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 2026-12-23). Aegis and Kaiju may also make it, not confirmed (owner, 2026-12-27). The construction worker is not a PAX suit: it is Settlement PAL, its own mod (owner, 2026-12-27).
 
 **Sets:**
 
@@ -37,6 +37,6 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 - **Aegis** (was Juggernaut), a brute T-51 in sentry bot and tank armor; a prototype since 2026-12-25 ([`juggernaut/handoff.md`](juggernaut/handoff.md)).
 - **The Nuka-World sentry**, paused ([`nuka-sentry/notes.md`](nuka-sentry/notes.md)).
 - **Super T-45's voice lines** ([`sets/notes.md`](sets/notes.md)).
-- **Moved out of PAX:** arm blades as fist weapons go to a separate weapon pack (owner, 2026-12-24; Rhodes `scratch/weapon-pack/handoff.md`). Notes: [`attachments/notes.md`](attachments/notes.md), last section.
+- **Separate work, not PAX (owner, 2026-12-27):** the weapons (`PAX-Weapons.esp`, branch `feature/pax-weapons`) and Settlement PAL (branch `feature/pal`). Each is its own mod with its own handoff, may live in this repo, and holds up nothing in PAX. The weapons' design notes: Rhodes `scratch/weapon-pack/`. Notes: [`attachments/notes.md`](attachments/notes.md), last section.
 - **Training:** Suit Lockpick and Locksmith, Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
 - **Bigger things:** the raider boss Kaiju and guns that fire at marked targets ([`kaiju/`](kaiju/notes.md), [abilities, fight and places](kaiju/abilities.md)), overclocks ([`overclocks/`](overclocks/notes.md)), shoulder launchers ([`secondary-weapons/`](secondary-weapons/notes.md)), the repair bot BARB1E ([`repair-bot/`](repair-bot/notes.md)), turret mines and moving parts ([`future/`](future/notes.md)).

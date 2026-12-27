@@ -25,7 +25,7 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 3. The words are a first draft, and the recipes' extra steel is a placeholder.
 
 ## Play checklist
-- [ ] All six recipes craft; the pieces load and look like the picture
+- [ ] After `set PAXShowSingleSets to 1` in the console, all six recipes craft; the pieces load and look like the picture
 - [ ] Walking, sprinting and crouching: do the leg shells cut into each other?
 - [ ] Arms at rest and raised: the belly's sides, and the shoulder launchers against the cowl
 - [x] Does the helmet turn freely inside the cowl?
