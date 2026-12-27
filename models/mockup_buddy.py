@@ -4,7 +4,7 @@
   python3 -I mockup_buddy.py NAME [knob=value ...]      # knobs: the dict `o` below
 
 Raider frame under a construction Protectron's shell, a tractor's rear fenders for shoulders, Automatron's eyebot helmet, tires round both shins
-(first tried on Kaiju's left leg), hubcaps on the knees, Protectron shin guards as gauntlets, the tractor's headlamps on shoulders and chest
+(first tried on Kaiju's left leg), Protectron leg guards in yellow on knees and toes, a Fusion Flea's small tires round the forearms, the tractor's headlamps on shoulders and chest
 and one with a green lens on the back (it took the place of a lantern: lantern=.75 tail=0 brings that back).
 Maintained, not rusty (owner, 2026-12-27): the raider's rust is turned to bare steel, the tractor's red to the shell's work yellow.
 Sources are unpacked in the main checkout: work/buddy/src and work/kaiju/src (tires). Pictures go to work/renders/buddy: keep them out of every repo.
@@ -23,7 +23,7 @@ Nif = L["Nif"]
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
 o = dict(size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=1, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
-         fender=.38, fx=31, fy=-6, fz=137, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=.72, lantern=0, lamp=1.25, lampx=31, lampz=139, low=.95, lowx=17, lowz=101, tail=1.1, tailz=112, lx=0, lz=108, cap=1.0, capz=61, chest=0)
+         fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, lantern=0, lamp=1.25, lampx=31, lampz=131, low=.95, lowx=17, lowz=101, tail=1.1, tailz=112, lx=0, lz=108, cap=0, capz=61, chest=0)
 name = sys.argv[1]
 if "head=1" not in sys.argv:
     o["shellz"], o["chest"] = 19, 1                                        # the eyebot has no dome to line up: the shell rides higher and closes up to the chin
@@ -107,6 +107,8 @@ def bone(q, tris):
 bones = place["skeleton"](PA + "skeleton.nif")
 same = lambda p: p
 for n in ("body", "larm", "rarm", "lleg", "rleg"):
+    if n == "rleg" and o["mirror"]:                       # his two legs differ: the left one is used on both sides
+        continue
     for q in place["posed"](PA + "mods/pa_raider_%s.nif" % n, bones):
         for g in loose(q):
             b = bone(q, g)
@@ -117,6 +119,8 @@ for n in ("body", "larm", "rarm", "lleg", "rleg"):
                 put(q, [t for t in g if max(q["verts"][i][2] for i in t) < 134], lambda p: (p[0], p[1] - 9, p[2]), steel)
                 continue
             put(q, g, same, leather if "Thigh_Armor" in b or "UpperArm_Armor" in b else steel)
+            if n == "lleg" and o["mirror"]:
+                put(q, [(t[0], t[2], t[1]) for t in g], lambda p: (-p[0], p[1], p[2]), leather if "Thigh_Armor" in b else steel)
 for q in place["posed"](PA + "frame.nif", bones):
     put(q, q["tris"], same)
 suit = list(kit)
@@ -186,9 +190,21 @@ def ray(parts, x, z):
     return L["front"](parts, x + .013, z + .013)
 
 
-# hubcaps for knees
+# the Protectron's upper leg guard, a half dome with an arch through it: yellow knee caps, and toe caps on the boots
 legs = [p for p in suit if "Leg" in p[1][0]["name"]]
-for q in Nif(SRC + "/meshes/vehicles/automotive/automotivehubcap01.nif").shapes():
+for q in Nif(SRC + "/meshes/actors/robot/parts/legleftarmorprotectronupper.nif").shapes():
+    b = box(q, q["tris"])
+    for side in (-1, 1):
+        if o["knee"]:
+            k = o["knee"]
+            y = max(ray(legs, side * (15 + d), o["kneez"] + e) or -9 for d in (-3, 0, 3) for e in (-3, 0, 3))
+            put(q, q["tris"], lambda p: (side * (15 + (p[1] - sum(b[1]) / 2) * k), y + 2 + (p[2] - b[2][1]) * k, o["kneez"] + (p[0] - sum(b[0]) / 2) * k), work)
+        if o["toe"]:
+            k = o["toe"]
+            put(q, q["tris"], lambda p: (side * (18 + (p[1] - sum(b[1]) / 2) * k), o["toey"] + (p[0] - sum(b[0]) / 2) * k, o["toez"] + (p[2] - b[2][1]) * k), work)
+
+# hubcaps for knees (turned down by the owner; cap=1 brings them back)
+for q in Nif(SRC + "/meshes/vehicles/automotive/automotivehubcap01.nif").shapes() if o["cap"] else ():
     b = box(q, q["tris"])
     thin = min(range(3), key=lambda a: b[a][1] - b[a][0])
     A, B = [a for a in range(3) if a != thin]
@@ -201,7 +217,7 @@ for q in Nif(SRC + "/meshes/vehicles/automotive/automotivehubcap01.nif").shapes(
 
 # gauntlets: the Protectron's shin guard along the forearm, its flare toward the hand
 elbow, along, out, fore = (-23.8, -8.8, 106.5), (-.4236, .2898, -.8583), (-.8967, 0, .4425), (.1283, .9571, .2599)
-for q in Nif(SRC + "/meshes/actors/robot/parts/legleftarmorprotectronlow.nif").shapes():
+for q in Nif(SRC + "/meshes/actors/robot/parts/legleftarmorprotectronlow.nif").shapes() if o["gaunt"] else ():
     b = box(q, q["tris"])
     for side in (-1, 1):
         def move(p):
@@ -216,6 +232,22 @@ def ball(at, r, colour, n=10):
     t = [x for i in range(n) for j in range(n) for a, b in [(i * n + j, i * n + (j + 1) % n)] for x in ((a, b, b + n), (a, b + n, a + n))]
     kit.append((colour, ({"verts": v, "tris": t, "name": ""}, t)))
 
+
+# the Fusion Flea's own small tires round the forearms, their hubs taken out
+for q in Nif(SRC + "/meshes/vehicles/automotive/fusionflea01.nif").shapes():
+    if not q["name"].startswith("FusionFlea01:0"):
+        continue
+    g = sorted(loose(q), key=len, reverse=True)[1]
+    b = box(q, g)
+    mid, k = [sum(r) / 2 for r in b], o["wheel"]
+    g = [t for t in g if max(math.hypot(q["verts"][i][0] - mid[0], q["verts"][i][2] - mid[2]) for i in t) > 10.5]
+    for n in range(int(o["wheels"])):
+        for side in (-1, 1):
+            def move(p):
+                t, u, v = (p[1] - mid[1]) * k + o["wt"] + n * o["wstep"], (p[0] - mid[0]) * k + o["wu"], (p[2] - mid[2]) * k + o["wv"]
+                x, y, z = (elbow[a] + along[a] * t + out[a] * u + fore[a] * v for a in range(3))
+                return (x if side < 0 else -x), y, z
+            put(q, g, move)
 
 # the lights
 behind = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in kit]
