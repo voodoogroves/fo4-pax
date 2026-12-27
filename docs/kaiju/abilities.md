@@ -63,9 +63,10 @@ All in `build/test/build_kaiju.py`; only the guns need a script of ours. Lining 
 - [ ] Guns: stop when they die; quiet with nobody marked, and while sneaking
 - [ ] Guns: two marked enemies get one gun each
 - [x] Guns: XP for a kill on a punched enemy (owner)
-- [ ] Guns: XP for a kill on one only marked by scope; nobody friendly is shot at
+- [x] Guns: nobody friendly is shot at (owner, the same Sanctuary test)
+- [ ] Guns: XP for a kill on one only marked by scope
 - [x] Aura: hurts enemies close by in a fight
-- [ ] Aura: settlers and companions untouched
+- [x] Aura: settlers and companions untouched (owner: tested in Sanctuary with Codsworth and 3 settlers, "it was fine")
 - [x] Right arm: a punched human keeps losing health (owner; poison and bleed could not be told apart)
 - [x] Right arm: more punches do not stack, the drain feels the same (owner)
 - [x] Left arm: a punched enemy gets the recon marker, with no script of ours
