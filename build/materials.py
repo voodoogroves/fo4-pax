@@ -8,7 +8,7 @@ paints are quest rewards and cost nothing). The torso's description ends with th
 The six-piece paints count their pieces themselves, in vanilla's own actor values.
 Scrappy Raider is the exception: Raider armor has no paint slot, so a mod could not attach. Its +10% goes straight on the pieces' health (`HEALTH`).
 Juggernaut has no material (it is getting its own mod system) and still offers paint.
-Ids `0x02000B61` to `0x02000B69`, never reused (`0x02000B60` was never installed).
+Ids `0x02000B61` to `0x02000B6A`, never reused (`0x02000B60` was never installed).
 """
 import struct
 
@@ -32,6 +32,7 @@ SUITS = {  # docs folder: how its pieces' editor ids start, our mod, the vanilla
     "berserker": ("PAXBerserker", 0x02000B66, 0x1979A8),  # Military
     "sapper": ("PAXSapper", 0x02000B67, 0x23AB91),        # Railroad
     "pharos": ("PAXPharos", 0x02000B68, 0x203A15),        # Photovoltaic
+    "kaiju": ("PAXKaiju", 0x02000B6A, 0x1979A0),          # Military, the T-45's
 }
 HEALTH = {"scrappy": 1.10}                                # Titanium Plating's health
 NO_MATERIAL = "PAXJuggernaut"

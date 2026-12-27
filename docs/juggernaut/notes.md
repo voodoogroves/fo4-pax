@@ -87,6 +87,8 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 - **Unlock order (proposed):** the license first, then pieces in any order; the tape shows the whole price when found; three or four pieces should already feel good.
 - **Bigger than other suits, maybe (owner):** upscale it if possible. Untested; doorways, first person and the entry animation are the risks.
 
+**Only one, ever? (owner, 2026-12-27: "may", not decided)** Aegis and Kaiju may not be craftable: you get the one, and can change it a bit. What that means: [`../kaiju/sheet.md`](../kaiju/sheet.md), "Gaps".
+
 **Open**
 - What is found at 25: the suit itself, too heavy to drive, or only the tape?
 - Paying lowers the stat below what its perk asks for. Does the perk stay? (`../perks/notes.md` lists it as unchecked.)

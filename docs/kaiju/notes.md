@@ -43,7 +43,8 @@
 - **Mockup:** `models/mockup_kaiju.py` (knobs in its docstring), pictures in `work/renders/kaiju/` on the Deck. Horns curling down run into the guns; up and forward are clear of them at rest. Not checked: the head turning, arms raised.
 
 ## Test suit (looks only; second build played 2026-12-26, fourth installed and played 2026-12-26, fifth played 2026-12-26, sixth (reptile eyes) installed; the look is approved)
-- `build/test/kaiju.sh` makes everything and installs the MO2 mod **PAX Kaiju Test** (`PAXKaijuTest.esp`, only Fallout4.esm as master, its own ids). It does not touch `PAX.esp`. Six pieces, one steel each, on a KAIJU TEST tab at the Chemistry Station. Vanilla T-45 stats, no effects.
+- **Retired 2026-12-27:** he is in `PAX.esp` now, built by `build/kaiju-quick.sh`. What follows is how the test mod was.
+- `build/test/kaiju.sh` made everything and installed the MO2 mod **PAX Kaiju Test** (`PAXKaijuTest.esp`, only Fallout4.esm as master, its own ids). It does not touch `PAX.esp`. Six pieces, one steel each, on a KAIJU TEST tab at the Chemistry Station. Vanilla T-45 stats, no effects.
 - Models: `models/writekaiju.py` runs the mockup and puts each part on the bone its `on(...)` names. Paint: `models/makekaiju.py`, 1024 and uncompressed, about 30 MB; compress before a release.
 - Bones: guns, cradles and shoulder plates ride the pauldrons; the drums ride with their guns. Claws and jars ride the forearms, the finned shells the upper arms.
 - First person shows the plain T-45 arms in his paint: no cuffs yet.
