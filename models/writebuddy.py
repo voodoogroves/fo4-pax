@@ -23,6 +23,7 @@ strings_of = runpy.run_path(os.path.join(HERE, "texpreview.py"))["strings_of"]
     "Nif", "block_of", "shape_block", "sphere", "ints", "place", "save", "shape_data", "carried", "NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL", "VERTEX_COLOURS", "GLOW"))
 PIECES = kj["PIECES"]
 LIGHTS = {6: (1.0, .9, .62), 7: (1.0, .42, .03)}           # the mockup's lens colors: headlamp, running light
+STRENGTH = {6: .8, 7: 2.0}                                 # how bright each glows; the headlamps at 2.0 were flat white discs in game (owner, 2026-12-27)
 LAMP = (0.0, 16.0, 101.0)                                  # the headlamp's point, in suit coordinates
 RES = 1024
 ENAMEL = (49, 68, 0)                                       # the hood's shine, strength and smoothness: measured on the shell's own sheet
@@ -114,7 +115,7 @@ def write(piece, model, out, parts, bones, glass):
         node = next(i for i in range(kept) if names[i] in NODES and base.av_object(i)[0] == bone)
         first, extra, alpha = len(blocks), [], -1
         if mark.startswith("light "):
-            GLOW.__globals__["GLOW"] = LIGHTS[int(mark[-1])]
+            GLOW.__globals__["GLOW"], GLOW.__globals__["GLOW_STRENGTH"] = LIGHTS[int(mark[-1])], STRENGTH[int(mark[-1])]
             kind, shader = "BSEffectShaderProperty", GLOW(string(""))
         else:
             kind, shader = src.blocks[shader_at][0], bytearray(block_of(src, shader_at))

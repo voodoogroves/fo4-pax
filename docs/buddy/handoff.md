@@ -11,6 +11,8 @@ Updated: 2026-12-27. Branch `feature/buddy-worker`, not pushed. Look: [`notes.md
   - The valve wheel was sunk in the back of the shell: the back is pulled in (`tuck`).
   - The shell's side flaps clipped the arms: each is now an elbow cuff on its forearm (`cuffup`, `cuffout`).
   - The vice grips were too big and sank into the hands: 0.95 to 0.75 in size, and off the wrist (`vice`, `vt`, `vu`).
+- **Headlamps dimmed (owner's OK, 2026-12-27), not played:** their lenses glow at 0.8 instead of 2.0 (`STRENGTH` in `models/writebuddy.py`); the orange ones are unchanged.
+- **Open:** the owner asked where the helmet light is. Its lamp is hidden inside the shell at chest height, so no visible lamp is the beam's. Proposed: hang it on the dome's forehead.
 - **Good (owner):** "the lift hands look nice". The face shows behind the glass (the owner's screenshot).
 
 ## Next
