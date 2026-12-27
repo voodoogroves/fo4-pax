@@ -31,12 +31,20 @@ MIDDLE = 0.0                                    # the middle of the bed, in Y
 # The bare forearm the bracer closes around: (X, middle Y, middle Z, bracer's outer radius).
 ARM = ((8.5, -0.2, -2.0, 3.9), (13.0, -0.3, -1.1, 4.0), (18.0, -0.6, 0.2, 4.4), (22.0, -0.6, 1.2, 4.9))
 BED = (-9.2, -10.4)                             # the bed's under and upper face, in Z
+LEAN, HINGE = 7.5, (10.0, BED[0])               # degrees the blades and bed lean down to the hand, about this X and Z
 # The Shishkebab's jaws: size, where they start (toward the elbow), half their spacing there, and how far each opens out.
 JAW_SIZE, JAW_BACK, JAW_APART, JAW_OPEN = 0.68, 19.0, 5.6, -6.0
 
 
 def turn(m, v):
     return tuple(sum(m[3 * i + j] * v[j] for j in range(3)) for i in range(3))
+
+
+def lean(v, at=(0.0, 0.0)):
+    """Turn a direction, or a point about at (X, Z), so that the tips come down toward the hand."""
+    c, s = math.cos(math.radians(LEAN)), math.sin(math.radians(LEAN))
+    x, z = v[0] - at[0], v[2] - at[1]
+    return (at[0] + c * x + s * z, v[1], at[1] + c * z - s * x)
 
 
 def unit(v):
@@ -94,11 +102,11 @@ class Mesh:
         self.groups.append(len(self.tris))
 
     def carry(self, verts, tris, matrix, scale, shift):
-        """Source triangles, turned (matrix is a rotation), scaled and moved."""
+        """Source triangles, turned (matrix is a rotation), scaled, moved and leaned with the bed."""
         used = sorted({i for t in tris for i in t})
         index = {old: n for n, old in enumerate(used)}
-        self.add([(tuple(scale * c + s for c, s in zip(turn(matrix, verts[i][0]), shift)), verts[i][1],
-                   *(turn(matrix, d) for d in verts[i][2:])) for i in used],
+        self.add([(lean(tuple(scale * c + s for c, s in zip(turn(matrix, verts[i][0]), shift)), HINGE), verts[i][1],
+                   *(lean(turn(matrix, d)) for d in verts[i][2:])) for i in used],
                  [tuple(index[i] for i in t) for t in tris])
 
     def face(self, points, out, uv, texel=0.002):
@@ -114,7 +122,8 @@ class Mesh:
                  [(0, i, i + 1) for i in range(1, len(points) - 1)])
 
     def loft(self, rings, uv):
-        """A closed solid through convex rings of equal point counts."""
+        """A closed solid through convex rings of equal point counts. Whatever is at the bed or above leans."""
+        rings = [[lean(p, HINGE) if p[2] <= BED[0] else p for p in r] for r in rings]
         whole = [p for r in rings for p in r]
         middle = [sum(p[k] for p in whole) / len(whole) for k in range(3)]
         away = lambda q: [sum(p[k] for p in q) / len(q) - middle[k] for k in range(3)]

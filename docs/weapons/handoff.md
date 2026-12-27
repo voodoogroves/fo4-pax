@@ -25,6 +25,7 @@ Both blades have the Deathclaw Gauntlet's stats and no workbench mods.
 - **The fist recipe** *(in game with WaFists' gauntlet, 2026-12-26)*: a copy of `DeathclawGauntlet` with animation type 1 equips in the suit, blocks with the left arm, and works outside the suit.
 - **Look (owner, 2026-12-26):** the blades should not look like the gauntlet's frame, but fit their own style. A Deathclaw gauntlet, if we make one, may look like the vanilla one.
 - **One mount for every arm (owner, 2026-12-26):** in game on a T-51 the first Shishkebab's rings stood well off the arm. Now a bracer closes around the bare forearm (hidden inside a suit) and a solid block comes out through the armor to a bed under the blades. Backs of the suits' arms, measured in the skeleton's pose: Z -8.3 to -8.6 on the T-51, -10.1 on the T-60, -10.7 on the Raider; the bed is at -9.2 to -10.4, so a Raider arm may touch it.
+- The blades and bed lean 7.5 degrees down toward the hand (owner asked for 5 to 10, 2026-12-26): `LEAN`.
 - Models follow the hand (the `WEAPON` bone), not the forearm: a bent wrist will swing the mount.
 
 ## Next
