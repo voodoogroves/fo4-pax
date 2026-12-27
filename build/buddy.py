@@ -7,19 +7,20 @@ Ids: the buddy block, 0x02000C00 to 0x02000C3F (0x02000C20 to 0x02000C25 are the
 import struct
 
 import settext
-from build_plugin import ARM, HEADLAMP, HELM, LIMB, TORSO, crafted_leg, fields_of, naming, record, sub
+from build_plugin import ARM, HELM, LIMB, TORSO, crafted_leg, fields_of, naming, record, sub
 from cherrybomb import HELMET_SLOTS, vanilla
 
 TEXT = settext.read_text("buddy")                          # docs/buddy/text.md, the owner's words
 NAMING, FIRST = 0x02000C00, 0x02000C01                     # six pieces, three ids each: model mod, piece, recipe
 ADDON, VANILLA_ADDON = 0x02000C13, 0x140C48              # what the game wears the helmet by; ours leaves the wearer's head and hair on, as Pharos's does
+LAMP_MOD = 0x16B6E6                                        # the game's own T-51 headlamp, as on Aegis and Sapper: the raider's own never showed in game (owner, 2026-12-27)
 PIECES = [  # part, model and editor id, vanilla piece and its model mod, numbers, mods kept
     ("torso", "Torso", "Torso", 0x00140C57, 0x00137B7C, TORSO, ()),
     ("left arm", "LeftArm", "ArmLeft", 0x00140C52, 0x00137B7D, ARM, ()),
     ("right arm", "RightArm", "ArmRight", 0x00140C53, 0x00137B7F, ARM, ()),
     ("left leg", "LeftLeg", "LegLeft", 0x00140C55, 0x00137B7E, LIMB, ()),
     ("right leg", "RightLeg", "LegRight", 0x00140C56, 0x00137B80, LIMB, ()),
-    ("helmet", "Helmet", "Helmet", 0x00140C54, 0x00137B7B, HELM, (HEADLAMP,)),
+    ("helmet", "Helmet", "Helmet", 0x00140C54, 0x00137B7B, HELM, (LAMP_MOD,)),
 ]
 
 

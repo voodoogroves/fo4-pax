@@ -23,7 +23,7 @@ BRUSH = T["paint"]([SRC, KAIJU, os.path.expanduser("~/Games/pax-build/extracted"
 Nif = L["Nif"]
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
-o = dict(dry=0, res=0, hatch=-9, tuck=.83, cuffup=5, cuffout=3, size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
+o = dict(dry=0, res=0, headl=.95, headx=18, heady=3, headz=146, hatch=-9, tuck=.83, cuffup=5, cuffout=3, size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
          fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, claw=3, vice=.75, vt=15, vu=8, vv=.5, lantern=0, lamp=1.25, lampx=31, lampz=131, low=.95, lowx=17, lowz=101, tail=.8, tailx=32, tailz=127, lx=0, lz=108, cap=0, capz=61, chest=0)
 name = sys.argv[1]
 if "head=1" not in sys.argv:
@@ -320,9 +320,9 @@ behind = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c,
 ahead = list(kit)
 
 
-def headlamp(x, z, k, lens, back=False, on="Chest"):
-    """One of the tractor's headlamps, set on whatever is there; its lens is drawn lit."""
-    y = max(ray(behind if back else ahead, x + d, z + e) or -99 for d in (-3, 0, 3) for e in (-3, 0, 3))
+def headlamp(x, z, k, lens, back=False, on="Chest", y=None):
+    """One of the tractor's headlamps, set on whatever is there (or with its back at y); its lens is drawn lit."""
+    y = y if y is not None else max(ray(behind if back else ahead, x + d, z + e) or -99 for d in (-3, 0, 3) for e in (-3, 0, 3))
     way = -1 if back else 1
     for q in Nif(SRC + "/meshes/setdressing/vehicles/tractor/tractor01.nif").shapes():
         if not q["name"].startswith("Tractor01:1"):
@@ -342,6 +342,8 @@ for side in (-1, 1):
         headlamp(side * o["lampx"], o["lampz"], o["lamp"], 6, on=limb(side, "_Pauldron"))
     if o["low"]:
         headlamp(side * o["lowx"], o["lowz"], o["low"], 6)
+if o["headl"]:                                              # the helmet light, on the right side of the hood (the glass runs over the top): the real beam's lamp hides in it (LAMP in writebuddy.py)
+    headlamp(o["headx"], o["headz"], o["headl"], 6, on="dome", y=o["heady"])
 if o["tail"]:                                               # never on the middle of the back: the frame's entry valve is there (x +-7, z 102 to 116)
     for side in (-1, 1):
         headlamp(side * o["tailx"], o["tailz"], o["tail"], 7, True, limb(side, "_Pauldron"))
