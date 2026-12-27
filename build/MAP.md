@@ -77,7 +77,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 | `bash` | PAX itself (`bash.sh --remove` takes it out) | Which signals a bash gives a script (played 2026-12-24: `HitFrame` with a gun out) |
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
-| `training` | PAX Training Test | The training menu tape (passed 2026-12-27). Added since, not played: the "not enough Agility" text, and a perk that works only in power armor |
+| `training` | PAX Training Test | The training menu tape, and a perk that works only in power armor (both passed 2026-12-27) |
 | `whisperer` | PAX Whisperer Test | Retired 2026-12-17: folded into main PAX, scripts gone |
 | `widelamp` | PAX Wide Lamp Test | Pharos: the beacon on the T-51 helmet (current; overrides vanilla records, never ship) |
 | `beacon`, `light`, `lamp` | PAX Beacon / Light / Lamp Test | Pharos: earlier tries, replaced by `widelamp`; keep unticked |
