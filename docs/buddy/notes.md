@@ -28,9 +28,23 @@ Read from `Fallout4.esm` and our scripts, 2026-12-27; not tested in game.
 | Left arm | Dense |
 | Right arm | Reactive Plates |
 | Legs | Calibrated Shocks |
-| Every piece, companion only | The 5% damage cut the player already gets, and no armor wear |
+| Every piece, companion only | The 5% damage cut the player already gets |
 
-The owner ruled Danse-style wear immunity too strong as a player perk (`../perks/notes.md`). It is proposed here for companions only; the owner has not ruled on that.
+**The armor wears** (owner, 2026-12-27): no wear immunity. So it should be cheap to repair.
+
+## Repair cost by frame
+
+Vanilla recipes and base piece health, read from `Fallout4.esm`, 2026-12-27. Six pieces, no lining. PAX pieces copy their frame's repair recipe (`repairs()` in `build/build_plugin.py`).
+
+| Frame | Repair all six | Health, all six |
+|---|---|---|
+| Raider | 20 steel | 350 |
+| T-45 | 27 steel, 1 circuitry | 450 |
+| T-51 | 33 steel, 1 aluminum, 1 circuitry | 720 |
+| T-60 | 40 steel, 8 aluminum, 8 plastic, 1 circuitry | 990 |
+| X-01 | 45 steel, 16 aluminum, 5 copper, 2 circuitry | 1260 |
+
+Proposed: the Raider frame, with more armor health to make up for the 3x wear on NPCs.
 
 ## Spotter
 
@@ -44,7 +58,7 @@ The owner ruled Danse-style wear immunity too strong as a player perk (`../perks
 ## Look (ideas)
 
 - A lamp on the back that shows the wearer's health (green, amber, red): you mostly see a companion from behind.
-- Frame open. T-45 was suggested; Super T-45 and Kaiju already use it.
+- Frame open. Raider proposed (see "Repair cost by frame"); only Scrappy uses it.
 
 ## Set aside
 
@@ -56,6 +70,6 @@ The owner ruled Danse-style wear immunity too strong as a player perk (`../perks
 
 1. Do both colors show at once, and does the glow change when someone turns hostile?
 2. Is a full settlement too much glow, and what does it cost in frame rate?
-3. Does our damage cut work on an NPC, and does the wear keyword come off again with the suit?
+3. Does our damage cut work on an NPC, and how fast do the pieces wear out on a companion?
 4. Do Calibrated Shocks raise what a companion can carry?
 5. Do Emergency Protocols work on a companion?
