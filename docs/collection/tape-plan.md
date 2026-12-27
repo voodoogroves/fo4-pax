@@ -55,7 +55,7 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 3. **Aegis:** the fifth find triggers the message, the suit is in its container. No new area.
 4. **Kaiju:** the fight. Try it on the flooded floor of Lynn Pier Parking first; build a separate lair only if that falls short.
 
-**Test first:** do entries on a holotape menu show and hide by condition? The whole master tape rests on it. The training test tape from 2026-12-03 was built to try this kind of menu, but has no result on record, and the owner does not remember playing it. **Play it on the Deck before building any tapes** (owner: "we will"). `build/test/training.sh` builds it.
+**Tested (owner, 2026-12-27): menu entries on a holotape do show and hide by condition,** and the page redraws by itself after a choice. A page shows one text only, the first that fits, so give each state its own full text. `build/test/training.sh` builds the test tape.
 
 ## Open
 - Aegis and Kaiju: in 1.0 or after?

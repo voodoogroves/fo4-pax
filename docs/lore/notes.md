@@ -97,7 +97,8 @@ Scope: two sets ship (Scrappy Raider, Super T45). Terminal facts are from the of
 - The perk is the record of the purchase; Confirm's script lowers the named base stat by 1 per rank and adds the perk, then redraws. No other state. If the perk is lost, the option returns.
 - The description is in two places (the page and the perk record) by the owner's choice, because the perk cannot be seen in the Pip-Boy before it is owned. **Consistency sensor:** each training is one row in the build script (name, description, stat, effect values); the build writes the page text and the perk description from that row, takes the effect values from the same row, and fails if a page and its perk disagree.
 - Optional polish (assistant, not decided): two list entries with opposite conditions so an owned option reads "[learned]" before opening.
-- **Untested:** terminal item and body conditions, `HasPerk`, hat-worn and not-in-power-armor conditions on the player (a condition on a terminal's Subject runs on the top-level terminal), the Confirm script, and whether a perk added by script shows in the Pip-Boy list with its description (expected). First test: a throwaway tape with one option.
+- **Played on the test tape (owner, 2026-12-27):** item and text conditions work, `HasPerk` included; Confirm lowers the stat and adds the perk; the page redraws by itself; the perk shows in the Pip-Boy. **A page shows only one text:** at Agility 1 the description showed and "Not enough" did not. So "Not enough" must be a full text of its own, with conditions no other text shares (fixed in the test, not played).
+- **Untested:** hat-worn and not-in-power-armor conditions on the player (a condition on a terminal's Subject runs on the top-level terminal).
 
 ## Advanced Training (owner, 2026-11-29)
 
