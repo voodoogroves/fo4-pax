@@ -23,7 +23,7 @@ BRUSH = T["paint"]([SRC, KAIJU, os.path.expanduser("~/Games/pax-build/extracted"
 Nif = L["Nif"]
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
-o = dict(dry=0, res=0, work=0, headl=.95, headx=0, headz=119, hatch=-9, tuck=.83, cuffup=5, cuffout=3, size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
+o = dict(dry=0, res=0, thigh=1, work=0, headl=.95, headx=0, headz=119, hatch=-9, tuck=.83, cuffup=5, cuffout=3, size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
          fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, claw=3, vice=.75, vt=15, vu=8, vv=.5, lantern=0, lamp=1.25, lampx=27.5, lampz=131, low=.95, lowx=15, lowz=101, tail=.8, tailx=29, tailz=132.5, lx=0, lz=108, cap=0, capz=61, chest=0)
 name = sys.argv[1]
 if "head=1" not in sys.argv:
@@ -128,6 +128,7 @@ def bone(q, tris):
 # the suit under it: the raider's, without his shoulder fans, neck cage and calf plates
 bones = place["skeleton"](PA + "skeleton.nif")
 same = lambda p: p
+plates = (leather, work, steel)[int(o["thigh"])]              # the raider's plates behind the thighs and on the upper arms
 for n in ("body", "larm", "rarm", "lleg", "rleg"):
     if n == "rleg" and o["mirror"]:                       # his two legs differ: the left one is used on both sides
         continue
@@ -140,9 +141,9 @@ for n in ("body", "larm", "rarm", "lleg", "rleg"):
             if b == "Chest":                                # behind the shell's collar, cut level under the chin
                 put(q, [t for t in g if max(q["verts"][i][2] for i in t) < 134], lambda p: (p[0], p[1] - 9, p[2]), steel, on=b)
                 continue
-            put(q, g, same, leather if "Thigh_Armor" in b or "UpperArm_Armor" in b else steel, on=b)
+            put(q, g, same, plates if "Thigh_Armor" in b or "UpperArm_Armor" in b else steel, on=b)
             if n == "lleg" and o["mirror"]:
-                put(q, [(t[0], t[2], t[1]) for t in g], lambda p: (-p[0], p[1], p[2]), leather if "Thigh_Armor" in b else steel, on="R" + b[1:])
+                put(q, [(t[0], t[2], t[1]) for t in g], lambda p: (-p[0], p[1], p[2]), plates if "Thigh_Armor" in b else steel, on="R" + b[1:])
 for q in place["posed"](PA + "frame.nif", bones):
     for g in loose(q):
         if o["claw"] != 1 or not any(w in bone(q, g) for w in ("Hand", "Finger", "Thumb")):
