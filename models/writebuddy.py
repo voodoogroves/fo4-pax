@@ -22,8 +22,9 @@ strings_of = runpy.run_path(os.path.join(HERE, "texpreview.py"))["strings_of"]
 (Nif, block_of, shape_block, sphere, ints, place, save, shape_data, carried, NODES, NODE_HEAD, SKINNED_FLAG, ROOT_MATERIAL, VERTEX_COLOURS, GLOW) = (kj[k] for k in (
     "Nif", "block_of", "shape_block", "sphere", "ints", "place", "save", "shape_data", "carried", "NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL", "VERTEX_COLOURS", "GLOW"))
 PIECES = kj["PIECES"]
-LIGHTS = {6: (1.0, .9, .62), 7: (1.0, .42, .03)}           # the mockup's lens colors: headlamp, running light
-STRENGTH = {6: .8, 7: 2.0}                                 # how bright each glows; the headlamps at 2.0 were flat white discs in game (owner, 2026-12-27)
+LIGHTS = {6: (1.0, 1.0, 1.0), 7: (1.0, .42, .03)}           # the mockup's lens colors: headlamp, running light
+STRENGTH = {6: 1.2, 7: 2.0}                                # how bright each glows; the headlamps are white to match the real beam's bulb in the middle one (owner, 2026-12-27: cream at .8 showed it as a white dot)
+CLEAR = struct.pack("<2e", .6, .35)                         # the plain glass on the Nuka-Girl helmet's sheet: the dome's own places crossed its rubber ring, pale streaks in game
 LAMP = (0.0, 19.0, 119.0)                                  # the headlamp's point, in suit coordinates: inside the tractor lamp on the hood (headx, headz in the mockup)
 RES = 1024
 ENAMEL = (49, 68, 0)                                       # the hood's shine, strength and smoothness: measured on the shell's own sheet
@@ -104,6 +105,8 @@ def write(piece, model, out, parts, bones, glass):
             mark = own(look or shape["of"][1], shape["how"]) if shape["how"] else look.lower() or shape["of"][1]
             look = "materials\\PAX\\%s.bgsm" % mark if shape["how"] else look
         v, t, _ = carried(shape, tris, bones[bone])
+        if mark == "glass":
+            v = [(p[0], CLEAR) + tuple(p[2:]) for p in v]
         g = groups.setdefault((mark, bone), [src, shader, look, [], []])
         start = len(g[3])
         g[3] += v
