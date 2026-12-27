@@ -42,7 +42,7 @@
 - **Real textures:** `tex=1`, drawn by `models/texfast.py`. The robot plates use one material, `wastelandrobotkit.bgsm`: dark olive and rust. Unpacked into `work/kaiju/src`: that, `brahmiluffhorns`, `brahmin_d`, the T-45's and `paframe01`'s, `pa_palette_d`, `pipegunpalette_d`, the pipe rifle's receiver, drum and barrels, `shared/black01_d`. Rebar, chain, corrugated plates, claws and jars are made up here and stay flat. No shine is drawn, so steel looks darker than it will in the game.
 - **Mockup:** `models/mockup_kaiju.py` (knobs in its docstring), pictures in `work/renders/kaiju/` on the Deck. Horns curling down run into the guns; up and forward are clear of them at rest. Not checked: the head turning, arms raised.
 
-## Test suit (looks only; second build played 2026-12-26, fourth installed 2026-12-26, not played yet)
+## Test suit (looks only; second build played 2026-12-26, fourth installed and played 2026-12-26, fifth built, not installed yet)
 - `build/test/kaiju.sh` makes everything and installs the MO2 mod **PAX Kaiju Test** (`PAXKaijuTest.esp`, only Fallout4.esm as master, its own ids). It does not touch `PAX.esp`. Six pieces, one steel each, on a KAIJU TEST tab at the Chemistry Station. Vanilla T-45 stats, no effects.
 - Models: `models/writekaiju.py` runs the mockup and puts each part on the bone its `on(...)` names. Paint: `models/makekaiju.py`, 1024 and uncompressed, about 30 MB; compress before a release.
 - Bones: guns, cradles and shoulder plates ride the pauldrons; the drums ride with their guns. Claws and jars ride the forearms, the finned shells the upper arms.
@@ -70,11 +70,19 @@ Newer than the list above, older than the third play below.
 - **Bars and hoops** looked striped in the screenshots: they now shade round, and they mirror nothing. The robot plates mirror half as much (a guess).
 
 ### Third play (owner, 2026-12-26)
-Newest. The fourth build has all of it.
+The fourth build has all of it.
 - **Bedroll** stayed behind when the suit opened: it rode `Pelvis`; the lower back swings on `Pelvis_Armor`. The owner swapped it for a tail of trapper armor: three lapped finned shells, spikes out (`tail=`; `roll=1 tail=0` brings the bedroll back). Not checked with him seated, running or the suit open.
 - **Gun drums** faced sideways. Their round faces now point front and back, as in the pipe rifle, at three quarters size to fit between gun and shoulder plate.
 - **Shells on the canisters and arms were inside out:** the hollow now faces the suit, the spikes out. The odd plate in the middle was one-sided; a smaller finned shell instead. The left arm's shell is 1.7 from the shoulder plate at rest, the right 7.8.
 - **Right shin's plate** went into flat ground (its tip was 1.2 below the soles). Shrunk to .88 toward the knee, the lowest tip now 6.2 above them (`shin=`).
+
+### Fourth play (owner, 2026-12-26)
+Newest.
+- **The tail "totally sells kaiju".** Leave it alone.
+- **Right shoulder's plate** had a rib through the gun barrel: turned 18 degrees back round the shoulder and moved out 2, 2.4 clear of the barrel; a strut still meets the underside of the receiver, out of sight (`padturn=`, `padout=`).
+- **Right shin's plate** is off the floor but pointed out: turned 16 degrees to the front, in line with the foot (`shinturn=`).
+- **Glowing eyes, green or yellow (owner):** a lit lens in each socket with a brighter slit in it, drawn with the training hat's bulb shader (`eyes=`). They light nothing around them; the headlamp is untouched. Two helmets to compare: Kaiju Helmet (green) and Kaiju Helmet (Yellow Eyes).
+- **Poison aura (owner: "kinda wondering"): not decided, not built.** Proposed: short range, weak damage over time, green haze; it goes when the torso breaks. The haze can come from the Dark Whisperer's particles (`models/writeaura.py`; what worked is in [`../whisperer/notes.md`](../whisperer/notes.md), "Aura effects"). It must spare settlers and companions when the player wears it. The planned right arm already poisons.
 
 ## The fight (chat, 2026-12-26; nothing tested)
 - **His weakness is the fusion core (owner):** no extra one for now. It sits in plain sight between the spine rows (proposed).

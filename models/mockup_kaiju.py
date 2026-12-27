@@ -23,7 +23,8 @@ claws=1 the venom claws and jars (off after the first play, 2026-12-26);
 collar=1 the same lugs under his chin, hips=1 the trapper's tread belt on the hips,
 elbow= the size of the trapper's finned shell down the back of each upper arm (0: off), crest= the same on the back's two canisters and
 a spiked plate between them, tail= the size of the stub of a tail on the lower back, roll=1 the bedroll there instead (use tail=0),
-shin= the right shin's plate shrunk toward the knee so its tips clear the floor.
+shin= the right shin's plate shrunk toward the knee so its tips clear the floor, shinturn= turned to the front, padturn= padout= the right shoulder's plate
+turned back and moved out, clear of the gun, eyes=1 lit lenses in the eye sockets.
 dry=1 places everything and draws nothing: writekaiju.py reads `kit` and takes each part's bone from the `on(...)` before it. (Far Harbor's trapper armor, dlc03/armor/trappera.)
 Gomora is the reference: crescent horns, a nose horn, two rows of spines. Needs the Whisperer's horn models in work/whisperer and
 the pipe gun parts in work/kaiju/src (baunpack "Fallout4 - Meshes.ba2" -- the four names in GUN). Pictures go to work/renders/kaiju.
@@ -42,11 +43,12 @@ add, sub, mul, norm, cross = (W[k] for k in ("add", "sub", "mul", "norm", "cross
 GUN = MAIN + "/work/kaiju/src/meshes/weapons/handmade/"
 BIG = MAIN + "/work/whisperer/meshes/actors/dlc04/brahmiluff/lbrahmiluffhorns01.nif"
 SMALL = MAIN + "/work/whisperer/meshes/actors/brahmin/characterassets/brahminhorns01l.nif"
-SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE = range(1, 12)
+SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE, EYE, EYE_HOT = range(1, 14)
 COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
                          (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60), (170, 176, 186))]
+COLS += [(0, (90, 255, 50)), (0, (200, 255, 150))]                 # the eyes
 
-o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8, tires=2, collar=1, thigh=1, claws=0, hornx=5.5, horny=-8.0, hornz=149.5, gunx=24.0, gunz=140.5, short=.35, hips=1, elbow=.88, crest=.8, roll=0, tail=1.0, shin=.88, dry=0)
+o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8, tires=2, collar=1, thigh=1, claws=0, hornx=5.5, horny=-8.0, hornz=149.5, gunx=24.0, gunz=140.5, short=.35, hips=1, elbow=.88, crest=.8, roll=0, tail=1.0, shin=.88, shinturn=16, padturn=18, padout=2.0, eyes=1, dry=0)
 name = sys.argv[1]
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
 rnd = random.Random(45)
@@ -281,17 +283,20 @@ if not o["thigh"]:
 on("Pauldron")
 
 
-def shoulder(name, chosen, pivot, at, size, flip):
+def shoulder(name, chosen, pivot, at, size, flip, back=0, out=0):
+    """back: turned this many degrees toward the back round the shoulder, then moved `out` from the body."""
     q, ps = pieces(ROBOT + "assaultron/" + name)
     a = math.radians(o["tilt"])
     v, t = refit(q, [t for i in chosen for t in ps[i]], pivot, ((0, 0, 1), (1, 0, 0)), ((-math.sin(a), 0, math.cos(a)), (math.cos(a), 0, math.sin(a))), at, size)
+    c, s = math.cos(math.radians(back)), math.sin(math.radians(back))
+    v = [(-28 + (x + 28) * c - (y + 7) * s - out, -7 + (x + 28) * s + (y + 7) * c, z) for x, y, z in v]
     if flip:
         v, t = [(-x, y, z) for x, y, z in v], [(a, c, b) for a, b, c in t]
     put(BLADE, v, t, skin(q, [t for i in chosen for t in ps[i]]))
 
 
 shoulder("assaultronwastelandarmleftarmor_09.nif", (1, 2, 8, 9, 10, 13, 14), (-33, -3.6, 107), (-33.5, -7, 131), o["hag"], False)
-shoulder("assaultronwastelandarmleftarmor_10.nif", (1, 3, 6, 7, 8, 9, 11, 12, 13, 14), (-29, -1, 109), (-33.5, -7, 131), o["gorgon"], True)
+shoulder("assaultronwastelandarmleftarmor_10.nif", (1, 3, 6, 7, 8, 9, 11, 12, 13, 14), (-29, -1, 109), (-33.5, -7, 131), o["gorgon"], True, o["padturn"], o["padout"])      # its front rib went through the barrel
 
 # 2e. the sentry's rear leg plates down the calves, stood upright
 on("Leg_Calf")
@@ -339,7 +344,9 @@ if o["shell"]:                                          # the lower legs: Aegis'
         for sh in Nif(SENTRY + "sentry%slegwastelandarmor_%02d.nif" % (other, o["shell"])).shapes():
             lo, hi = ([f(p[k] for p in q0["verts"]) for k in range(3)] for f in (min, max))
             mid = [(l + h) / 2 for l, h in zip(lo, hi)]
-            knee = lambda p: tuple(c + o["shin"] * (x_ - c) for x_, c in zip(p, (14.0, 7.7, 60.6)))
+            c_, s_ = math.cos(math.radians(o["shinturn"])), math.sin(math.radians(o["shinturn"]))      # then turned to the front: it pointed out past the foot
+            turn_ = lambda p: (16 + (p[0] - 16) * c_ - (p[1] - 1) * s_, 1 + (p[0] - 16) * s_ + (p[1] - 1) * c_, p[2])
+            knee = lambda p: turn_(tuple(c + o["shin"] * (x_ - c) for x_, c in zip(p, (14.0, 7.7, 60.6))))
             put(PLATE, [knee(move(tuple(mid[k] + wide_[k] * (p[k] - mid[k]) for k in range(3)))) for wide_ in [(wide[0], wide[2], wide[1])] for p in sh["verts"]], sh["tris"], skin(sh))
             print(side, "leg", [[round(c, 1) for c in q] for q in L["bounds"]([kit[-1]])])
 def on_arm(p):
@@ -579,6 +586,15 @@ for z, xs in ((94, (3, 8)), (99, (0, 5.5, 10)), (104, (3, 8)), (112, (4, 8)), (1
     for x in xs if not o["front"] else ():
         y = 15.9 - .045 * x * x if z < 107 else front(torso, x + .01, z + .01) or 14
         both(REBAR, *tube([(x, y - .5, z), (x * 1.04, y + 2.8, z + .6)], [.9, .15], 6))
+
+# 5b. lit eyes: a lens in each socket and a brighter slit in front of it; the socket's floor measured off the helmet, the rim stands proud of it
+on("HEAD")
+if o["eyes"]:
+    floor_ = lambda x, z: 5.0 - .35 * (x - 2) - .0625 * (x - 2) * (x - 4) - .5 * (z - 145.2)
+    for colour_, off, line_ in ((EYE, .3, ((1.7, 145.0, 145.7), (2.4, 144.8, 146.1), (3.4, 144.55, 146.4), (4.4, 144.5, 146.6), (5.4, 144.75, 146.8), (6.1, 145.2, 146.6))),
+                                (EYE_HOT, .42, ((2.3, 145.25, 145.5), (3.2, 145.1, 145.85), (4.3, 145.15, 146.1), (5.2, 145.4, 146.25), (5.8, 145.75, 146.15)))):
+        both(colour_, [(x, floor_(x, a + (b - a) * k / 3) + off, a + (b - a) * k / 3) for x, a, b in line_ for k in range(4)],
+             [t for i in range(len(line_) - 1) for k in range(3) for n in [4 * i + k] for t in ((n, n + 1, n + 5), (n, n + 5, n + 4))])
 
 # 6. venom claws: three bent rebar talons past each fist, fed by a jar on the forearm
 on("Arm_ForeArm1")

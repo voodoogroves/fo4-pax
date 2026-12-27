@@ -3,7 +3,7 @@
 
   python3 -I build/test/build_kaiju.py OUT.esp
 
-Six copies of the vanilla T-45 pieces with our models (models/writekaiju.py) and nothing else: vanilla stats, lining and mod slots, no effects.
+Six copies of the vanilla T-45 pieces (and a second helmet, with yellow eyes) with our models (models/writekaiju.py) and nothing else: vanilla stats, lining and mod slots, no effects.
 Each costs one steel on a "KAIJU TEST" tab at the Chemistry Station. Its own plugin with only Fallout4.esm as master, so it leaves PAX.esp alone;
 the trapper and robot parts need Far Harbor and Automatron for their textures. Game-derived output: keep it out of git.
 """
@@ -21,10 +21,11 @@ STEEL = 0x000731A4                                         # c_Steel
 MODELS = {"left arm": "LeftArm", "right arm": "RightArm", "left leg": "LeftLeg", "right leg": "RightLeg", "torso": "Torso", "helmet": "Helmet"}
 
 
-def piece(at, vanilla_piece, model_mod, part):
-    stem = MODELS[part]
+def piece(at, vanilla_piece, model_mod, part, variant=""):
+    """variant: another model of the same piece, Kaiju<piece><variant>.nif."""
+    stem = MODELS[part] + variant
     own_mod, own, recipe = at, at + 1, at + 2
-    name = "Kaiju " + part.title()
+    name = "Kaiju " + part.title() + (" (%s Eyes)" % variant if variant else "")
     omod = record("OMOD", own_mod, b"".join([
         text("EDID", "PAXKaijuTest%sModel" % stem), text("FULL", name), text("DESC", ""), text("MODL", "PAX\\Armor\\Kaiju%s.nif" % stem),
         sub("DATA", dict(vanilla("OMOD", model_mod))["DATA"])]))
@@ -54,7 +55,7 @@ def piece(at, vanilla_piece, model_mod, part):
 
 
 def build():
-    omods, armors, recipes = zip(*(piece(FIRST + 4 * n, p[1], p[2], p[6]) for n, p in enumerate(T45)))
+    omods, armors, recipes = zip(*(piece(FIRST + 4 * n, p[1], p[2], p[6]) for n, p in enumerate(T45)), *(piece(FIRST + 4 * len(T45), p[1], p[2], p[6], "Yellow") for p in T45 if p[6] == "helmet"))
     tab = record("KYWD", TAB, b"".join([text("EDID", "PAXKaijuTestTab"), u32("CNAM", 0x00FFFFFF), u32("TNAM", 9), text("FULL", "KAIJU TEST")]))
     groups = [("KYWD", [tab]), ("ARMO", armors), ("COBJ", recipes), ("OMOD", omods),
               ("INNR", [naming(NAMING, "PAXKaijuTestNaming", {"T-45": "Kaiju"}, mod_words=False)])]
