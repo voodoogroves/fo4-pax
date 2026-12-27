@@ -23,7 +23,7 @@ strings_of = runpy.run_path(os.path.join(HERE, "texpreview.py"))["strings_of"]
     "Nif", "block_of", "shape_block", "sphere", "ints", "place", "save", "shape_data", "carried", "NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL", "VERTEX_COLOURS", "GLOW"))
 PIECES = kj["PIECES"]
 LIGHTS = {6: (1.0, 1.0, 1.0), 7: (1.0, .42, .03)}           # the mockup's lens colors: headlamp, running light
-STRENGTH = {6: 1.2, 7: 2.0}                                # how bright each glows; the headlamps are white to match the real beam's bulb in the middle one (owner, 2026-12-27: cream at .8 showed it as a white dot)
+STRENGTH = {6: 1.2, 7: 1.0}                                # how bright each glows; the headlamps are white to match the real beam's bulb in the middle one (owner, 2026-12-27: cream at .8 showed it as a white dot); orange at 2.0 came out yellow
 CLEAR = struct.pack("<2e", .6, .35)                         # the plain glass on the Nuka-Girl helmet's sheet: the dome's own places crossed its rubber ring, pale streaks in game
 LAMP = (0.0, 19.0, 119.0)                                  # the headlamp's point, in suit coordinates: inside the tractor lamp on the hood (headx, headz in the mockup)
 RES = 1024
