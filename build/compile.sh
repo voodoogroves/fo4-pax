@@ -30,12 +30,15 @@ HOST=()
 failed=0
 for name in "$@"; do
 	pex="$OUT/${name//://}.pex"
-	rm -f "$pex"
+	[ ! -d "$(dirname "$pex")" ] || find "$(dirname "$pex")" -maxdepth 1 -iname "$(basename "$pex")" -delete      # any case, so an old one is never taken for new
 	"${HOST[@]}" env WINEPREFIX="$HOME_DIR/prefix" WINEDEBUG=-all \
 		"$PROTON/files/bin/wine" "$FO4/Papyrus Compiler/PapyrusCompiler.exe" "$name" \
 		-f="Institute_Papyrus_Flags.flg" \
 		-i="$(win "$REPO/papyrus");$(win "$BASE")" \
 		-o="$(win "$OUT")" || true
+	# The compiler may write the name in another case ("training.pex"): put ours back.
+	made="$(find "$(dirname "$pex")" -maxdepth 1 -iname "$(basename "$pex")" -print -quit 2> /dev/null || true)"
+	[ -z "$made" ] || [ "$made" = "$pex" ] || mv -f "$made" "$pex"
 	# Trust the output file, not the exit code.
 	if [ -f "$pex" ]; then echo "OK   $pex"; else echo "FAIL $name"; failed=1; fi
 done
