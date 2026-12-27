@@ -8,7 +8,11 @@ How the fists work (WaFists, read; in game 2026-12-26): a gauntlet copy with ani
 and its unarmed keywords keep the punches and the left-arm block.
 The arm blades count as one-handed melee (owner, 2026-12-27): Big Leagues, not Iron Fist, and no power armor fist mods
 (Tesla Bracers, Rusty Knuckles look for WeaponTypeUnarmed). AnimsUnarmed stays, for the punches.
-Ids, never renumbered once played: 0x800 to 0x803 weapons, 0x810 to 0x813 their recipes.
+That alone made them invisible in game: an animation entry needs every keyword on its list, and the third-person punches
+list WeaponTypeUnarmed too. So two additive races (as Automatron's DLC01PowerArmorRaceAdditiveSubGraphData) repeat those
+entries with ARM_BLADE, a keyword of our own, in its place. Same files, so the shipped animation data still fits.
+Ids, never renumbered once played: 0x800 to 0x803 weapons, 0x810 to 0x813 their recipes, 0x820 the keyword,
+0x821 and 0x822 the races.
 """
 import struct
 import sys
@@ -27,6 +31,10 @@ TYPE_AT = 54                                    # DNAM: 0 hand to hand (refused 
 SOUNDS_AT = (73, 89)                            # DNAM: the attack sound and the idle loop
 BURNS = {0x801}                                 # 0x801, the Shishkebab, was retired 2026-12-27; never reuse the id
                                                 # it took the vanilla Shishkebab's extra damage (13, energy), sounds and hit effects
+ARM_BLADE = OWN | 0x820
+RACES = [(0x821, "PAXW_PowerArmorAdditiveSubGraphData", "PowerArmorRace"),
+         (0x822, "PAXW_HumanAdditiveSubGraphData", "HumanRaceSubGraphData")]
+ANIMATIONS = ("SAKD", "STKD", "SGNM", "SAPT", "SRAF")   # one entry: actor and weapon keywords, behavior, folders, flags
 LIGHT = 0x200
 NO_HASHES = struct.pack("<I", 4) + bytes(16)
 
@@ -51,7 +59,7 @@ def weapon(own, edid, name, fields, model, extra, fire=None):
         if tag == "KWDA":
             keys = list(struct.unpack("<%dI" % (len(value) // 4), value))
     if model:                                   # no gauntlet mods on our models
-        keys = [MELEE_1H if k == UNARMED else k for k in keys if k not in (GAUNTLET_MODS, NULL_MODS)]
+        keys = [MELEE_1H if k == UNARMED else k for k in keys if k not in (GAUNTLET_MODS, NULL_MODS)] + [ARM_BLADE]
     keys += [k for k in extra if k not in keys]
     for tag, value in fields:
         if tag in ("OBTE", "OBTF", "OBTS", "STOP") or (in_template and tag == "FULL"):
@@ -90,6 +98,34 @@ def weapon(own, edid, name, fields, model, extra, fire=None):
     return record("WEAP", OWN | own, b"".join(body))
 
 
+def animations(own, edid, target, fields, keys):
+    """A race that only adds to the target race: its punch entries for a weapon with these keywords, ours for UNARMED."""
+    added, entry = [], []
+    for tag, value in fields:
+        if tag in ANIMATIONS:
+            entry.append((tag, value))
+        if tag == "SRAF":
+            needs = {struct.unpack("<I", v)[0] for t, v in entry if t == "STKD"}
+            if UNARMED in needs and needs <= keys:
+                added += [sub(t, struct.pack("<I", ARM_BLADE) if t == "STKD" and v == struct.pack("<I", UNARMED) else v)
+                          for t, v in entry]
+            entry = []
+    body, placed = [], False
+    for tag, value in fields:
+        if tag in ANIMATIONS or tag == "SADD":
+            if not placed:
+                body += [u32("SADD", target)] + added
+            placed = True
+        elif tag == "EDID":
+            body.append(text("EDID", edid))
+        elif tag in ("FULL", "DESC", "FMRN"):   # string table numbers; this plugin has none
+            body.append(text(tag, ""))
+        else:
+            body.append(sub(tag, value))
+    print("%s: %d animation entries" % (edid, sum(a[:4] == b"SRAF" for a in added)))
+    return record("RACE", OWN | own, b"".join(body))
+
+
 def recipe(own, edid, makes):
     return record("COBJ", OWN | own, b"".join([
         text("EDID", edid), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", ""),
@@ -106,10 +142,19 @@ def build():
     fire = dict(base[SHISHKEBAB])
     guns = [weapon(own, edid, name, base[kind], model, extra, fire if own in BURNS else None) for own, edid, name, kind, model, extra in WEAPONS]
     made = [recipe(own + 0x10, "co_" + edid, own) for own, edid, *_ in WEAPONS]
+    races, words = {}, None
+    for tag, formid, fields in esp.records(str(GAME), {"RACE", "KYWD"}):
+        if tag == "RACE" and esp.edid(fields) in [race for *_, race in RACES]:
+            races[esp.edid(fields)] = formid, fields
+        elif esp.edid(fields) == "AnimsUnarmed":
+            words = fields
+    keys = set(struct.unpack("<%dI" % (len(dict(base[GAUNTLET])["KWDA"]) // 4), dict(base[GAUNTLET])["KWDA"]))
+    keyword = record("KYWD", ARM_BLADE, b"".join(text(t, "PAXW_AnimsArmBlade") if t == "EDID" else sub(t, v) for t, v in words))
+    added = [animations(own, edid, *races[race], keys) for own, edid, race in RACES]
     header = record("TES4", 0, b"".join([
-        sub("HEDR", struct.pack("<fiI", 1.0, len(guns) + len(made) + 2, 0x820)), text("CNAM", "voodoogroves"),
+        sub("HEDR", struct.pack("<fiI", 1.0, len(guns) + len(made) + 1 + len(added) + 4, 0x823)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8))]), LIGHT)
-    return header + group("WEAP", guns) + group("COBJ", made)
+    return header + group("KYWD", [keyword]) + group("RACE", added) + group("WEAP", guns) + group("COBJ", made)
 
 
 if __name__ == "__main__":

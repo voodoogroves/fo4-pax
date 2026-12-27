@@ -36,12 +36,13 @@ Both blades have the Deathclaw Gauntlet's stats and no workbench mods. The Shish
 ## Now (2026-12-27; overrides older text above)
 
 - **Assaultron Arm Blades only.** The Shishkebab is retired (owner): out of the plugin and the install, its model code kept, id `0x801` never reused.
-- **Unarmed animation, one-handed category (owner):** `WeaponTypeMelee1H` replaces `WeaponTypeUnarmed`; `AnimsUnarmed` and `CanUnarmedBlockKeyword` stay. By the records: Big Leagues applies, Iron Fist does not, and Tesla Bracers and Rusty Knuckles do not (they are not meant to stack with weapons). **Not played.**
+- **Unarmed animation, one-handed category (owner):** `WeaponTypeMelee1H` replaces `WeaponTypeUnarmed`; `AnimsUnarmed` and `CanUnarmedBlockKeyword` stay. By the records: Big Leagues applies, Iron Fist does not, and Tesla Bracers and Rusty Knuckles do not (they are not meant to stack with weapons).
+- **Swapping only that keyword made the blades invisible** (in game 2026-12-27: bare punches, no blades). An animation entry applies only if the weapon has **every** keyword it lists (read: knives and the Ripper carry each one on theirs), and the third-person punch entries list `WeaponTypeUnarmed`. Fix built and installed, **not played**: our own keyword `PAXW_AnimsArmBlade` (`0x820`) and two races that add to `PowerArmorRace` (`0x821`, 1 entry) and `HumanRaceSubGraphData` (`0x822`, 21 entries), copies of the vanilla punch entries with our keyword in its place. Automatron does the same for its buzz blade. Way back if it fails: the unarmed category again (known to work, but Iron Fist, and the bracers probably stack).
 - **40 damage**, a plain Super Sledge (owner: at least on par with a Super Sledge). In the suit in third person, two-handed weapons use the one-handed swings (owner; the race record and animation files agree): next swing after about 1.17 s, a suit punch 1.10 s. So compare damage per hit. In first person the sledge appears to stay slow (about 1.8 s).
 - Base damage before perks: Super Sledge 40, heated 40 + 20 energy; Deathclaw Gauntlet with extra claw 31; rocket sledgehammer with blades, heated 63 + 20 and bleed; rocket bat with large spikes, heated 48 + 20.
 
 ## Next
 
-1. Play the one-handed build: still punches, still blocks with the left arm (third person, in the suit)? Does the slim bracer clip at the wrist?
+1. Play the animation-entry build: blades visible in the suit and on a bare body, still punches, still blocks with the left arm (third person, in the suit)? Does the slim bracer clip at the wrist?
 2. Then the workbench upgrades, proposed, not yet approved: Electrified (40 + 20 energy, shock; the vanilla Assaultron Blade's only upgrade) and Serrated (50 and bleed, 2/s for 5 s). Then real recipes.
-3. Parked by the owner (2026-12-26), for mace, axe and wrench: the left-arm block. If step 1 works, unarmed animation with a one-handed category is an option, but they would punch, not swing. The two test weapons can go once that is settled.
+3. Parked by the owner (2026-12-26), for mace, axe and wrench: the left-arm block. If step 1 works, the same kind of entry could be made for them (with the punches, or perhaps the one-handed swings and the unarmed block; not tried). The two test weapons can go once that is settled.
