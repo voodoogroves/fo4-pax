@@ -17,6 +17,8 @@ the Butcher 05 to 08 (Berserker's source). cuffsize=, bellysize= the sizes, ches
 the shin plates are from sentryarmleftwastelandarmor_09 (both: baunpack "DLCRobot - Main.ba2" into work/kaiju/src).  close=1 draws only what is above z 95, low=1 only the legs. tex=1 draws the game's own textures (texfast.py;
 unpack them into work/kaiju/src first, the list is in docs/kaiju/notes.md); parts made up here stay flat. paint=1 is his
 own paint (kaijupaint.py: rust= on the green T-45, crust= on the plates), 0 the game's.
+tires=1: the left shin in a stack of tires with the trapper armor's shin blade, and its tire lugs on the knee (0: Carnage's leg);
+collar=1 the same lugs under his chin, hips=1 the trapper's tread belt on the hips. (Far Harbor's trapper armor, dlc03/armor/trappera.)
 Gomora is the reference: crescent horns, a nose horn, two rows of spines. Needs the Whisperer's horn models in work/whisperer and
 the pipe gun parts in work/kaiju/src (baunpack "Fallout4 - Meshes.ba2" -- the four names in GUN). Pictures go to work/renders/kaiju.
 Coordinates: X to the wearer's right, Y forward, Z up. The spines, studs, claws and belly plate are generated here, not game parts.
@@ -38,7 +40,7 @@ SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE = range(1
 COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
                          (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60), (170, 176, 186))]
 
-o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8)
+o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8, tires=1, collar=1, collary=24.5, hips=1)
 name = sys.argv[1]
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
 rnd = random.Random(45)
@@ -267,7 +269,7 @@ q, ps = pieces(ROBOT + "sentrybot/sentryrearlegwastelandarmor_01.nif")
 calf = [(c, (dict(s, verts=[(x, -y, z) for x, y, z in s["verts"]]), t)) for c, (s, t) in legs]
 rear_y = max(y for y in (front(calf, 18 + dx, z) for dx in (-3, 0, 3) for z in (28, 34, 40, 46)) if y is not None)
 v, t = refit(q, [t for g in ps for t in g], (0, -56, 43), ((0, 18, 24), (1, 0, 0)), ((0, .06, 1), (1, 0, 0)), (18.0, -rear_y + 1.0, 36), o["calf"])
-both(PLATE, v, t, skin(q, [t for g in ps for t in g]))
+(put if o["tires"] else both)(PLATE, v, t, skin(q, [t for g in ps for t in g]))       # the tires leave no room for the left one
 
 # 2f. the sentry's Wasteland plates, fitted the way Aegis's factory ones are
 S = runpy.run_path(os.path.join(HERE, "writesentry.py"))
@@ -291,6 +293,8 @@ def on_bone(sh, tris, word):
 if o["shell"]:                                          # the lower legs: Aegis's fit tips these over, Berserker's (plate 05, swapped sides) does not
     K = runpy.run_path(os.path.join(HERE, "mockup_berserker.py"))
     for side, other, spin, roll, x in (("left", "right", 40.0, -4.5, -17.0), ("right", "left", -40.0, 4.5, 17.0)):
+        if side == "left" and o["tires"]:
+            continue                                        # 2g
         if side == "left" and o["fin"]:
             q, ps = pieces(SENTRY + "sentryleftlegwastelandarmor_03.nif")
             v, t = refit(q, [t for g in ps for t in g], (-43.5, 45.0, 24.0), ((.45, -.45, .77), (-.6, .6, .5)), ((.02, -.05, 1), (-.25, 1, 0)), (-18.5, 3.0, 32.0), o["fin"])
@@ -337,6 +341,36 @@ if o["belt"]:                                           # the waist band: one pl
     put(PLATE, [(o["belt"] * (x - mid[0]), 1.0 + o["belt"] * (y - mid[1]), 86 + o["belt"] * (z - mid[2])) for x, y, z in P["verts"]],
         [t for g in L["loose_parts"](P) if middle(P, g)[2] > mid[2] for t in g], skin(P))
     print("belt", [[round(c, 1) for c in q] for q in L["bounds"]([kit[-1]])])
+
+# 2g. tires: Far Harbor's trapper armor, and the game's loose tire
+def scrap(path, chosen, pivot, at, scale, yaw=0.0, pitch=0.0, flip=False):
+    """Loose parts `chosen` (None: all) of a model, `pivot` landing on `at`; scale per axis, then pitched about X and turned about Z."""
+    q, ps = pieces(path)
+    tris = [t for i in (range(len(ps)) if chosen is None else chosen) for t in ps[i]]
+    ids = sorted({i for t in tris for i in t})
+    m = {v: n for n, v in enumerate(ids)}
+    cy, sy, cp, sp = (f(math.radians(a)) for a in (yaw, pitch) for f in (math.cos, math.sin))
+    verts = []
+    for i in ids:
+        x, y, z = (scale[k] * (q["verts"][i][k] - pivot[k]) for k in range(3))
+        y, z = y * cp - z * sp, y * sp + z * cp
+        x, y = x * cy - y * sy, x * sy + y * cy
+        verts.append(((-1 if flip else 1) * (at[0] + x), at[1] + y, at[2] + z))
+    put(BLADE, verts, [tuple(m[i] for i in (t[::-1] if flip else t)) for t in tris], skin(q, tris))
+
+
+TRAP, TIRE = MAIN + "/work/kaiju/src/meshes/dlc03/armor/trappera/", MAIN + "/work/kaiju/src/meshes/setdressing/tires/tire01.nif"
+LUGS, LUG_PIVOT = (2, 28, 30, 31, 32, 33), (.5, 17, -15)    # the torso's collar of tire lugs and the rebar through it; pivot at its front middle
+if o["tires"]:
+    for z, size, dx, dy in ((14.5, 1.0, 0, 0), (25.3, 1.04, -.5, .5), (36.0, .97, .3, -.4)):
+        scrap(TIRE, None, (0, 0, 0), (-17.0 + dx, -3.5 + dy, z), (.64 * size, .78 * size, .76))
+    scrap(TRAP + "moutift_leftleg.nif", (1,), (-13.5, 8, -95), (-17.5, 17.0, 26.0), (1.15, 1.15, 1.1))
+    scrap(TRAP + "moutift_torso.nif", LUGS, LUG_PIVOT, (-15.0, 18.5, 49.0), (.78, .8, .85))
+if o["collar"]:
+    scrap(TRAP + "moutift_torso.nif", LUGS, LUG_PIVOT, (0, o["collary"], 128.0), (1.35, 1.2, .95), pitch=18)
+if o["hips"]:
+    for flip in (False, True):
+        scrap(TRAP + "moutift_torso.nif", (16,), (10, 2, -40), (19.5, -1.0, 84.0), (1.5, 1.6, 1.3), flip=flip)
 
 # 3. a pipe gun on each shoulder, in a rebar cradle, fed from a drum between the spine rows
 g, at = o["gun"], (21.5, -19.0, 146.8)

@@ -25,8 +25,11 @@
   - Left shoulder: the Hag's left arm, `assaultronwastelandarmleftarmor_09`. Right shoulder: the Gorgon's left arm, `_10`, mirrored.
   - Chest: the Sentry Bot Carnage's, `sentrywastelandfrontarmor_06`, with plate 10's spikes (proposed). **Berserker's chest is the same plate 06**, smaller and tilted 45 degrees.
   - **Chest height (owner: it looked low):** raised 6, to `chestz=118`, onto the T-45's own chest, which bulges from about 108 to 130. At 123 it covers the mask. Width `chestw=.74` (Aegis's is .8; the owner is fine with narrower to clear the shoulders); at .68 the T-45's chest pokes through the side plates.
-  - **Left leg, in doubt (owner):** not a fan, it mirrors the chest too much; judge it in game before changing it.
-  - Left leg: Carnage's, `sentryleftlegwastelandarmor_03`, a half barrel with a studded fin over the knee. Right leg (proposed): plate 10, slabs with blades at the toe.
+  - **Tires (owner, 2026-12-26):** steal from Far Harbor's trapper armor (`DLCCoast - Main.ba2`, `meshes/dlc03/armor/trappera/`) for the left leg and as accents. Its torso (`moutift_torso.nif`, spelled so) has a collar of tire lugs with rebar through it (loose part 2, rebar 28 and 30 to 33) and a tread belt (15, 16); its left leg has a rusty shin blade (part 1); its texture brings its own rust and flaked blue paint.
+  - **Left leg (which parts: proposed):** three loose tires (`setdressing/tires/tire01.nif`, squeezed to clear the other leg) round the shin, the trapper's blade down the front, lugs on the knee. No calf plate on this leg: no room. Replaces Carnage's leg, which the owner was not a fan of because it mirrors the chest (`tires=0` brings it back).
+  - **Accents (proposed):** the lug collar under his chin, on top of the chest plate; tread on the hips.
+  - **To settle:** the trapper parts draw their texture from Far Harbor's files, so the finished suit would need that DLC (as the robot plates need Automatron) unless we repaint them with a base-game texture. The loose tire is base game.
+  - Left leg before the tires: Carnage's, `sentryleftlegwastelandarmor_03`, a half barrel with a studded fin over the knee. Right leg (proposed): plate 10, slabs with blades at the toe.
   - Forearms (proposed): the cuffs of `sentryarm{left,right}wastelandarmor_10`. Calves: `sentryrearlegwastelandarmor_01`. Hips (proposed): the front band of `sentrywaistwastelandarmor_03`.
 - **Fitting:** the Wasteland sentry plates share the factory plates' bones. Aegis's fits work for the forearms (`sleeve_map`) and chest (`belly`); **its leg fit does not** (it tips them 45 degrees), Berserker's does (plate 05's placement carries 08 and 10).
 - **Horns (owner):** forward, and pointing up a bit more than the first try.
