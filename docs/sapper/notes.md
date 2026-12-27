@@ -47,7 +47,9 @@ History and findings. Where it disagrees with [`sheet.md`](sheet.md), the sheet 
 - The Railroad paint has a mod of its own with a bonus and a quest behind it. The suit does not use that mod, only its materials.
 - `writesapper.py` read Mr. Handy from a file unpacked by hand in `work/`; it now reads the build's own. The torso came out byte for byte the same.
 
-## Handy: longer throws, how to build it (2026-12-24, researched)
+## Handy: longer throws (researched 2026-12-24, **dropped by the owner 2026-12-26**)
+
+Built and played: the throws went farther, but the aiming arc still showed a normal one. Taken out; kept here so it is not tried again.
 
 **One hidden perk on the torso, no script, no F4SE.** The perk multiplies the speed of what you throw; faster means farther.
 
@@ -88,7 +90,7 @@ If the entry does nothing, drop longer throws from Handy. A script that throws a
 
 **A list of exact weapons, no script.** A second entry in Handy's perk: more attack damage (entry point 35, multiply, 3 condition tabs, as Scrappy's old arm perks), only when the weapon is on our list. Matching goes by the weapon's record, so mods and renaming do not matter.
 
-- **Condition, to prove:** `IsInList` (function 372) on the weapon tab (tab 1), pointing at our own form list (`FLST`). New Vegas perks do this; not seen proven in Fallout 4. **Fallback:** one `GetIsID` (72) per weapon joined with OR, or `GetEquipped` (182) on the owner tab.
+- **Condition, proven 2026-12-26 on the two Creation Club guns (Pip-Boy: Saw Blade Launcher 97 to 121, Nail Gun 11 to 13):** `IsInList` (function 372) on the weapon tab (tab 1), pointing at our own form list (`FLST`). New Vegas perks do this. **Fallback:** one `GetIsID` (72) per weapon joined with OR, or `GetEquipped` (182) on the owner tab.
 - **Start at +25%** (proposed).
 - **Creation Club weapons go straight in the list,** which makes their pack a master and a requirement. That is allowed.
 - Read each weapon's record before adding it. Uniques may be records of their own.
@@ -96,8 +98,9 @@ If the entry does nothing, drop longer throws from Handy. A script that throws a
 | Weapon | From | On the list |
 |---|---|---|
 | Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Railway Rifle | Base game | Yes |
+| The Pack's sledgehammer (`DLC04_Sledgehammer_Pack`, `01046A29`): a record of its own, missed at first, found in play 2026-12-26 | Nuka-World | Yes |
 | Anchor Hammer (check which file it is in) | See the tool list above | Yes |
-| Nailgun, Saw Blade Launcher | Creation Club grenade pack, `ccsbjfo4003-grenade.esl` | Yes |
+| Nail Gun (its name in game; the record says Nailgun), Saw Blade Launcher | Creation Club grenade pack, `ccsbjfo4003-grenade.esl` | Yes |
 | Ripper | Base game | No (owner) |
 | Pipe guns | Base game | No (proposed): homemade, not tools, and too many |
 | Super Sledge, Machete | Base game | No (owner, 2026-12-24): strong enough already |

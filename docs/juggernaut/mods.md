@@ -8,7 +8,8 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
 | Rusty Knuckles | Offense | Vanilla, moved | | Punches bleed |
-| Recon Sensors | Utility | Vanilla | | |
+| Recon Sensors | Utility | Vanilla | | Marks what you aim at; the launchers fire at marks (planned, [`notes.md`](notes.md), "The system") |
+| Recon Sensors, reactive (owner; name open) | Defense | Ours, not built | | Marks whoever hits you with a ranged attack |
 | Tesla (owner) | Offense | As the X-02's helmet | | Makes the torso's aura stronger; does nothing without it |
 | Intimidation mod | Defense | Ours, not designed | Intimidation (owner) | Late game; Lady Killer / Black Widow leads into it |
 

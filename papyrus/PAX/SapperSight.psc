@@ -5,7 +5,8 @@ Runs while the helmet is worn in power armor: an effect of its worn enchantment.
 The look is the game's own red "hostile" glow from Detect Life, picked by the owner in game over two fainter ones (2026-12-26).}
 
 bool Property Testing = false AutoReadOnly     ; says how many things are lit
-float Property Radius = 2000.0 AutoReadOnly    ; game units: about 28 meters (proposed)
+float Property Radius = 7000.0 AutoReadOnly    ; game units: about 100 meters (2000 was too short in play, 2026-12-26)
+float Property Close = 1500.0 AutoReadOnly     ; what is this near is lit first, and takes a far thing's place when Most are lit
 float Property Round = 2.0 AutoReadOnly        ; seconds
 int Property Most = 40 AutoReadOnly            ; lit at once, for the frame rate
 int Property RoundTimer = 1 AutoReadOnly
@@ -63,6 +64,27 @@ bool Function Live(ObjectReference akThing)
 	Return akThing && !akThing.IsDeleted() && !akThing.IsDisabled() && !akThing.IsDestroyed() && akThing.Is3DLoaded()
 EndFunction
 
+Function Light(ObjectReference akThing)
+	If lit.Find(akThing) < 0 && Live(akThing)
+		glow.Play(akThing)
+		lit.Add(akThing)
+	EndIf
+EndFunction
+
+bool Function MakeRoom(ObjectReference[] akNear)
+{Puts out one lit thing that is not near; false when everything lit is near.}
+	int i = lit.Length - 1
+	While i >= 0
+		If akNear.Find(lit[i]) < 0
+			glow.Stop(lit[i])
+			lit.Remove(i)
+			Return true
+		EndIf
+		i -= 1
+	EndWhile
+	Return false
+EndFunction
+
 Function Sweep()
 	ObjectReference[] found = wearer.FindAllReferencesOfType(hazards, Radius)
 	int i = lit.Length - 1
@@ -75,12 +97,15 @@ Function Sweep()
 		EndIf
 		i -= 1
 	EndWhile
+	ObjectReference[] near = wearer.FindAllReferencesOfType(hazards, Close)
+	i = 0
+	While i < near.Length && (lit.Length < Most || MakeRoom(near))
+		Light(near[i])
+		i += 1
+	EndWhile
 	i = 0
 	While i < found.Length && lit.Length < Most
-		If lit.Find(found[i]) < 0 && Live(found[i])
-			glow.Play(found[i])
-			lit.Add(found[i])
-		EndIf
+		Light(found[i])
 		i += 1
 	EndWhile
 	If Testing && lit.Length != lastCount
