@@ -65,7 +65,8 @@ Proposed: the Raider frame, with more armor health to make up for the 3x wear on
 - **Robot paint:** 18 robot colors are material swaps in `DLCRobot.esm` (Alexandria `fo4-parts-index`).
 - **Proposed mix:** eyebot head, vehicle cowling chest and shoulders, Protectron forearms and shins, leather for straps, padding and joints. Metal armor only as small patches: too close to raider.
 - **Not road signs, toys or kitchen junk:** those are Scrappy's.
-- **Proposed paint:** faded farm colors, cream and barn red or tractor green, worn at the edges.
+- **Paint:** the construction robot parts are yellow, and that is fine (owner, 2026-12-27). Proposed: worn work yellow as the suit's one main color, cowling included, with brown leather. It replaces the earlier farm colors idea.
+- **How the parts are colored** (read): the construction Protectron has its own painted textures (`ProtectronArmorConstruct_d` and so on), so its color is fixed. The plain one takes its color from a palette (`ProtectronArmor_Lgrad`), so it can be tinted to match.
 - The lantern on the back shows the wearer's health (green, amber, red): you mostly see a companion from behind.
 - Frame open. Raider proposed (see "Repair cost by frame"); only Scrappy uses it.
 
