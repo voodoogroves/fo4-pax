@@ -16,13 +16,17 @@
 - **Back (owner): two rows of spines, finning out slightly.** Scrap steel fins on rebar, tallest at the shoulder blades (proposed).
 - **Helmet (owner): the horns dropped from the Dark Whisperer's helmet.** The Brahmiluff pair as the crescent, a small brahmin horn on the nose (proposed). The Whisperer still wears the same pair on its shoulders.
 - **Shoulders (owner): pipe guns.** One automatic pipe rifle a side in a rebar cradle, fed from drums between the spine rows (proposed).
-- **Raider bits (owner):** wire mesh, chain link, rebar, corrugated steel. In the mockup so far: corrugated belly, rebar studs. Chain link on the shoulders, corrugated plates on the thighs.
-- **Robot parts (owner's ideas; fit and sizes proposed), all from Automatron:**
+- **Raider bits (owner):** wire mesh, chain link, rebar, corrugated steel. In the mockup so far: chain link on the shoulders (mostly hidden), corrugated plates on the thighs.
+- **Bulk (owner): "don't hold back", bulky like Aegis.**
+- **Robot parts (which parts: owner, unless marked; fit and sizes proposed), all from Automatron.** Which robot wears what was read from their records in `DLCRobot.esm`.
   - Back: the Gorgon's rear plate, `assaultronwastelandreararmor_08`, split into its two halves, three curved blades a side, beside smaller scrap fins.
-  - Left shoulder: the Hag's left arm, `assaultronwastelandarmleftarmor_09` (bands and three curved blades). Right shoulder: the Gorgon's left arm, `_10`, mirrored (plate with cone spikes). Which tier is on which side was read from their records.
-  - Calves: `sentryrearlegwastelandarmor_01`, one a leg. Shins (proposed): the spiked plate of `sentryarmleftwastelandarmor_09`.
+  - Left shoulder: the Hag's left arm, `assaultronwastelandarmleftarmor_09`. Right shoulder: the Gorgon's left arm, `_10`, mirrored.
+  - Chest: the Sentry Bot Carnage's, `sentrywastelandfrontarmor_06`, with plate 10's spikes (proposed). **Berserker's chest is the same plate 06**, smaller and tilted 45 degrees.
+  - Left leg: Carnage's, `sentryleftlegwastelandarmor_03`, a half barrel with a studded fin over the knee. Right leg (proposed): plate 10, slabs with blades at the toe.
+  - Forearms (proposed): the cuffs of `sentryarm{left,right}wastelandarmor_10`. Calves: `sentryrearlegwastelandarmor_01`. Hips (proposed): the front band of `sentrywaistwastelandarmor_03`.
+- **Fitting:** the Wasteland sentry plates share the factory plates' bones. Aegis's fits work for the forearms (`sleeve_map`) and chest (`belly`); **its leg fit does not** (it tips them 45 degrees), Berserker's does (plate 05's placement carries 08 and 10).
 - **Horns (owner):** forward, and pointing up a bit more than the first try.
-- **Known problems in the mockup:** the T-45 shoulder pokes through the Gorgon plate; the back blades pass close behind the arms and shoulders, so check them with the arms moving.
+- **To check in motion:** the back blades close behind the arms; the right leg's toe blades and the left leg's barrel handle near the other leg; the chest against the forearms.
 - **Claws with venom (owner):** a poison attack. Drawn as three rebar talons over each fist and a jar on the forearm (proposed).
 - **Mods (owner):** two a piece like Aegis, one from a curated list for the frame and one of ours.
 - **Order (owner):** Aegis cannot be upgraded until Kaiju is beaten and his holotape taken. Tape and placement come later.
