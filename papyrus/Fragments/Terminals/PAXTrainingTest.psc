@@ -8,3 +8,11 @@ PAX:TrainingTest.Train()
 ;END CODE
 EndFunction
 ;END FRAGMENT
+
+;BEGIN FRAGMENT Fragment_Terminal_02
+Function Fragment_Terminal_02(ObjectReference akTerminalRef)
+;BEGIN CODE
+PAX:TrainingTest.TrainArmor()
+;END CODE
+EndFunction
+;END FRAGMENT
