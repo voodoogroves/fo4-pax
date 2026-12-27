@@ -70,6 +70,17 @@ Proposed: the Raider frame, with more armor health to make up for the 3x wear on
 - The lantern on the back shows the wearer's health (green, amber, red): you mostly see a companion from behind.
 - Frame open. Raider proposed (see "Repair cost by frame"); only Scrappy uses it.
 
+## Mockup (2026-12-27, not yet judged by the owner)
+
+`python3 -I models/mockup_buddy.py NAME [head=1]` draws it with the game's textures; the script's header says what to unpack. Picture: `work/renders/buddy/buddy_compare.png`. The script moves parts about; nothing is fitted or checked for clearance.
+
+- **Maintained, not rusty; bare metal is fine** (owner). The raider's rust is redrawn as clean steel.
+- **Chest:** the construction Protectron's front shell, with its work lights. **Shoulders:** the tractor's rear fenders.
+- **Tires round both shins** (owner: tried and dropped on Kaiju's left leg, may suit this one; and we can be more symmetric).
+- **Head, two versions:** the eyebot helmet, or a **hollowed-out Protectron dome with the wearer's own head behind the glass** (owner's idea). The dome and the chest shell are parts of the same robot and share coordinates, so they fit as made. The construction robot's own hood is a closed cone: use the plain one from `actors/protectron/protectron.nif`.
+- Also drawn: Protectron shin guards as gauntlets, hubcaps on the knees, leather brown thigh plates, a lantern on the back.
+- **To solve:** the raider's legs differ, so the left hubcap sinks into the knee; shoulders and shell need arm clearance; head turning inside the dome; hair and hats behind the glass (Cherry Bomb's bowl shows the wearer's head in game).
+
 ## Set aside
 
 - **Second wind** (lifts a downed wearer) and **Got your back** (goes after whoever hits you): owner, because the player could wear the suit.
