@@ -42,7 +42,7 @@ All in `build/test/build_kaiju.py`; only the guns need a script of ours. Lining 
 - **Poison resistance** follows a curve like armor's: the game has `fPoisonDamageFactor` 0.15 and `fPoisonArmorDmgReductionExp` 0.365 *(read)*, and the owner looked it up too. By that, 25 leaves about 3.6 of the punch's 10 and 1.4 of the aura's 5 *(calculated)*.
 - **Immune or nearly, by race record:** Protectrons 999, Assaultrons and some turrets 488. Deathclaws, mirelurk kings and queens 250.
 
-**The guns (built and first played 2026-12-27; the faster burst not played)**
+**The guns (built and played 2026-12-27; the 20-shot burst is right)**
 - **Who (owner):** both shoulders at once; the right gun takes the closest marked enemy, the left the second closest, or both the same one. Proposed: from 5 m (closer is for the fists) to 50 m, in front, in view, still hostile; quiet while sneaking.
 - **What:** auto pipe rifles (owner). 10 a bullet: a pipe gun's 13 less the rapid automatic receiver's 25% *(read)*. 20 bullets a gun in about 1.6 s (12.5 a second), then 6 s rest (proposed numbers). First 8 a gun, played: "a bit slow and brief". The owner wants more bullets in the same time, not longer fire: something you run from and can take cover from. The game's automatic pipe sounds run at 420 to 900 rounds a minute *(read)*.
 - **Accuracy scales with the player's Perception (owner),** between two raider combat styles: auto raider 0.40 at 1, good raider 0.74 at 10 *(read)*. How the game turns that into a cone is not known, so ours: 4 degrees (a pipe gun's own) at 1, 2.2 at 10, opening 0.15 a shot (a turret's 0.4 would end too wide with 20 shots; the last shot's cone is what it was with 8), and up to 1 degree off for the whole burst.
@@ -54,11 +54,12 @@ All in `build/test/build_kaiju.py`; only the guns need a script of ours. Lining 
 | 5 | 83% | 45% | 15% | 4% |
 | 10 | 96% | 60% | 26% | 7% |
 
+- **Strength, played on a generic raider (owner):** about 3 or 4 double bursts to kill after one punch; dangerous to stand in front of, not the only threat. The owner is fine with 10 a bullet because armor cuts it: about 6.4 gets through 5 armor, 5.0 through 10, 3.4 through 30, 2.2 through 100 *(calculated, the game's usual curve)*.
 - **XP:** the owner saw XP for a gun kill on enemies already punched. Shots from a script's invisible points gave none on Scrappy, so a target marked by recon scope and never hit is open.
 
 **Play checklist**
 - [x] Guns: fire at marked enemies, track them, and the bullets seem to come from the guns (owner)
-- [ ] Guns: the 20-shot burst feels like something to run from; its message says about 1.6 s
+- [x] Guns: the 20-shot burst: "it wasn't overwhelming but it was meaningful" (owner)
 - [ ] Guns: stop when they die; quiet with nobody marked, and while sneaking
 - [ ] Guns: two marked enemies get one gun each
 - [x] Guns: XP for a kill on a punched enemy (owner)

@@ -1,6 +1,6 @@
 # Kaiju: handoff
 
-Phase: Prototype (the look approved, the suit's effects built, the punches, marks, aura and shoulder guns played and working, the guns' faster burst not played; boss and places are concept)
+Phase: Prototype (the look approved, the suit's effects built, the punches, marks, aura and shoulder guns played and working; boss and places are concept)
 Updated: 2026-12-27. Not in the first release. Look: [`notes.md`](notes.md), "The suit" to "Fourth play". Abilities, fight, story and places: [`abilities.md`](abilities.md), which is newer than the notes for those.
 
 **The look: "wicked looking" (owner, 2026-12-26).** A looks-only test suit, six pieces on the T-45, played and fixed over several rounds the same day.
@@ -12,7 +12,7 @@ Updated: 2026-12-27. Not in the first release. Look: [`notes.md`](notes.md), "Th
 
 ## Next
 1. **Finish playing the effects** (settlers near the aura, the legs, rebar, Medic Pump, HUD): the checklist in [`abilities.md`](abilities.md), "Built". Craft new pieces; the old ones do not pick the effects up.
-2. **The shoulder guns,** auto pipes first (proposed). Played 2026-12-27: they work, but slow and brief. Now 20 shots a gun in about 1.6 s, was 8: play that. `Testing` in `KaijuGuns.psc` shows messages; off before a release. Then the effects on an NPC: [`abilities.md`](abilities.md), "Test first".
+2. **The shoulder guns,** auto pipes first (proposed). Played 2026-12-27, 20 shots a gun in about 1.6 s: the owner likes the strength. Left: the guns' open lines in the checklist. `Testing` in `KaijuGuns.psc` shows messages; off before a release. Then the effects on an NPC: [`abilities.md`](abilities.md), "Test first".
 3. Before a release: compress the textures (about 5 MB each now), first-person cuffs, and decide whether he may need Far Harbor and Automatron (the trapper and robot parts use their textures).
 
 ## Know before touching it
