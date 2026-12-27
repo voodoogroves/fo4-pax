@@ -38,3 +38,4 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Dark Whisperer | The play checklist in its [sheet](whisperer/sheet.md); the cooldowns after a relaunch | |
 | Cherry Bomb | The play checklist in its [sheet](cherrybomb/sheet.md) | |
 | Scrappy Raider | The play checklist in its [sheet](scrappy/sheet.md) | |
+| Kaiju (not in 1.0) | The play checklists in his [sheet](kaiju/sheet.md) and [abilities](kaiju/abilities.md) | |
