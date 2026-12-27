@@ -13,13 +13,13 @@
 ## The suit (chat, 2026-12-26; mockup only, nothing built)
 - **Frame: T-45 (proposed; the owner went on with it).** An advanced frame raidered up, so it stands with the end-game suits; the numbers are ours to set on any frame. Bulwark and Berserker are on the T-60, Scrappy on the Raider.
 - **Reference (owner): Gomora**, the Ultraman kaiju (said as "gamora"; not Gamera the turtle).
-- **Back (owner): two rows of spines, finning out slightly.** Scrap steel fins on rebar, tallest at the shoulder blades (proposed).
+- **Back (owner): two rows of spines, finning out slightly.** Now the Gorgon's blades, below. The scrap steel fins on rebar are dropped for now; other scrap and flair comes later (owner, 2026-12-26).
 - **Helmet (owner): the horns dropped from the Dark Whisperer's helmet.** The Brahmiluff pair as the crescent, a small brahmin horn on the nose (proposed). The Whisperer still wears the same pair on its shoulders.
 - **Shoulders (owner): pipe guns.** One automatic pipe rifle a side in a rebar cradle, fed from drums between the spine rows (proposed).
 - **Raider bits (owner):** wire mesh, chain link, rebar, corrugated steel. In the mockup so far: chain link on the shoulders (mostly hidden), corrugated plates on the thighs.
 - **Bulk (owner): "don't hold back", bulky like Aegis.**
 - **Robot parts (which parts: owner, unless marked; fit and sizes proposed), all from Automatron.** Which robot wears what was read from their records in `DLCRobot.esm`.
-  - Back: the Gorgon's rear plate, `assaultronwastelandreararmor_08`, split into its two halves, three curved blades a side, beside smaller scrap fins.
+  - Back: the Gorgon's rear plate, `assaultronwastelandreararmor_08`, split into its two halves, three curved blades a side, at the game's own size or bigger, their straight edges upright just outside the drums, 9.3 from the middle (owner's line, 2026-12-26). The straight edge is the seam where the halves met, hub at the bottom, so the blades fan up and out. They stand 55 degrees off his back like fins (proposed; 25 lies flatter; `sweep=`).
   - Left shoulder: the Hag's left arm, `assaultronwastelandarmleftarmor_09`. Right shoulder: the Gorgon's left arm, `_10`, mirrored.
   - Chest: the Sentry Bot Carnage's, `sentrywastelandfrontarmor_06`, with plate 10's spikes (proposed). **Berserker's chest is the same plate 06**, smaller and tilted 45 degrees.
   - Left leg: Carnage's, `sentryleftlegwastelandarmor_03`, a half barrel with a studded fin over the knee. Right leg (proposed): plate 10, slabs with blades at the toe.

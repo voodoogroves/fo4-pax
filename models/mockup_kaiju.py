@@ -3,7 +3,8 @@
 
   python3 -I mockup_kaiju.py NAME [horn=24] [style=1] [lean=42] [gun=1.25] [size=600] [close=0]
 
-style: horns 0 curl up, 1 forward and up (the owner's pick), 2 down.  fan: the size of the Gorgon's blades (0 = off).  fins: size of the scrap fins.
+style: horns 0 curl up, 1 forward and up (the owner's pick), 2 down.  fan: the size of the Gorgon's blades (1 = the game's own, 0 = off), line: how far from the middle their straight edge stands (the owner's
+line), fanz its height, sweep the angle they stand off his back (0 flat, 90 straight back).  fins: size of the scrap fins beside them (0 = none: the owner dropped them for now, 2026-12-26).
 The Gorgon is Automatron's Assaultron variant; her back plate is assaultronwastelandreararmor_08, two halves with three blades each.
 Shoulders: the Hag's left arm (assaultronwastelandarmleftarmor_09) on his left, the Gorgon's (_10, mirrored) on his right; hag=, gorgon= and
 tilt= set their sizes and how far they lean out. Calves: sentryrearlegwastelandarmor_01, one a leg, calf= its size.
@@ -34,7 +35,7 @@ SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE = range(1
 COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
                          (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60), (170, 176, 186))]
 
-o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=0.75, fins=0.72, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, barbs=1, fin=0.9, belt=0.8, low=0)
+o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=9.3, fanz=127, sweep=55, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, barbs=1, fin=0.9, belt=0.8, low=0)
 name = sys.argv[1]
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
 rnd = random.Random(45)
@@ -149,6 +150,8 @@ put(HORN, v, t)
 # 2. two rows of spines, tallest at the shoulder blades, each leaning out
 lean = math.radians(o["lean"])
 for z, length, width, x in ((139, 11, 8, 8.5), (131.5, 18, 10, 10), (122.5, 22, 11, 10.5), (113, 18.5, 10.5, 10), (104.5, 14, 9, 8.5), (97, 10, 7.5, 7), (90.5, 7, 6, 6)):
+    if not o["fins"]:
+        continue
     y = back(x, z)
     y = -24 if y is None else y
     rise = .55 if z > 100 else .2
@@ -161,12 +164,27 @@ for z, length, width, x in ((139, 11, 8, 8.5), (131.5, 18, 10, 10), (122.5, 22, 
 # 2b. the Gorgon's back plate, one half a side: loose parts 4, 5, 6 are the blades of one half, 13 its plate, 21 to 23 the clips
 if o["fan"]:
     q, ps = pieces(ROBOT + "assaultron/assaultronwastelandreararmor_08.nif")
-    blades = [ps[i] for i in (3, 4, 5)]
-    root = middle(q, ps[12])
-    grow = sub(middle(q, [t for b in blades for t in b]), root)
-    across = sub(middle(q, blades[0]), middle(q, blades[2]))
     half = [t for i in (3, 4, 5, 12, 20, 21, 22) for t in ps[i]]
-    v, t = refit(q, half, root, (grow, across), ((.72, -.42, .55), (.5, -.6, -1)), (17.5, -30.5, 121.0), o["fan"])
+    # each half is a quarter of a fan: the hub corner, the seam (30 long, where the halves meet) and the short straight side, read off the model
+    hub, seam, short = (-920.8, 35.0, 652.3), (-932.5, 61.9, 652.8), (-922.0, 36.8, 676.2)
+    sw = math.radians(o["sweep"])
+    frame = ((sub(seam, hub), sub(short, hub)), ((0, 0, 1), (math.cos(sw), -math.sin(sw), 0)))
+    foot = (o["line"], 0, o["fanz"] - 15 * o["fan"])
+    v, t = refit(q, half, hub, *frame, foot, o["fan"])
+    pv, pt = refit(q, ps[12], hub, *frame, foot, o["fan"])
+    gaps = []
+    for tri in pt:                                                # all over the plate, not only its corners: it must not cut into the back
+        A, B, C = (pv[i] for i in tri)
+        for i in range(7):
+            for j in range(7 - i):
+                y = tuple((A[k] * i + B[k] * j + C[k] * (6 - i - j)) / 6 for k in range(3))
+                b_ = back(y[0], y[2])
+                if b_ is not None:
+                    gaps.append(b_ - y[1])
+    dy = min(gaps) + 1.0                                          # its nearest point 1 deep, so it reads as welded on
+    v = [(x, y + dy, z) for x, y, z in v]
+    print("gorgon plate: seam from z %.1f to %.1f at x %.1f; blades reach x %.1f, y %.1f, z %.1f" % (
+          foot[2], foot[2] + 29.4 * o["fan"], o["line"], max(p[0] for p in v), min(p[1] for p in v), max(p[2] for p in v)))
     both(BLADE, v, t)
 
 # 2c. spiked plates on the shins, corrugated plates on the thighs, chain link between them
@@ -334,6 +352,8 @@ both(FRAME, *tube([(40.6, -9.5, 96.6), (40.2, -9.5, 98)], [2.6, 2.6], 12))
 both(FRAME, *tube([(37.4, -9.5, 107), (37.0, -9.5, 108.4)], [2.6, 2.6], 12))
 
 for label, c in (("horns", HORN), ("spines", SPINE), ("guns", GUNC), ("drums", DRUM)):
+    if not any(p[0] == c for p in kit):
+        continue
     b = L["bounds"]([p for p in kit if p[0] == c])
     print(label, "  ".join("%s %.1f..%.1f" % ("XYZ"[a], b[0][a] if len(b) == 2 else b[a][0], b[1][a] if len(b) == 2 else b[a][1]) for a in range(3)))
 parts = suit + kit
