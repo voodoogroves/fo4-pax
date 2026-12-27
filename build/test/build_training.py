@@ -71,9 +71,10 @@ def build():
     has = lambda value: condition(HAS_PERK, PERK, op=EQUAL, value=value, on_player=True)       # noqa: E731
     agility = lambda op, value: condition(GET_BASE_VALUE, AGILITY, op=op, value=value, on_player=True)  # noqa: E731
     page = terminal(PAGE, "PAXTrainingTestPage", TITLE, "PAX training test", [
-        (DESCRIPTION, [has(0.0)]),
+        # One text at a time: with two that fit, only the first showed (played 2026-12-27). So each has conditions no other shares.
+        (DESCRIPTION, [has(0.0), agility(GREATER, 1.0)]),
         ("Learned. See Perks in your Pip-Boy.", [has(1.0)]),
-        ("Not enough Agility to train this.", [has(0.0), agility(LESS_EQUAL, 1.0)]),
+        (DESCRIPTION + " Not enough Agility to train this.", [has(0.0), agility(LESS_EQUAL, 1.0)]),
     ], [
         ("Confirm training (-1 Agility)", 6, 1, 0, [has(0.0), agility(GREATER, 1.0)]),
         ("Return", 5, 2, 0, []),

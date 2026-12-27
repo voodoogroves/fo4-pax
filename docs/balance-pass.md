@@ -91,7 +91,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 | # | Question | Who needs it |
 |---|---|---|
 | 1 | Does a perk entry with a power armor condition switch on and off with the suit? Try a bare frame with no pieces too | All training |
-| 2 | Does the training menu test tape work: Confirm takes the stat, the perk shows in the Pip-Boy? Built 2026-12-03, no result recorded | All training |
+| 2 | **The training menu tape works: yes, played 2026-12-27.** Confirm takes the stat, the perk shows in the Pip-Boy, the page changes by itself | All training |
 | 3 | How much does Braced really block? A clean block makes the attacker recoil and costs nothing, so it only matters for hits that push through (Bulwark, 2026-12-24) | Shield arms, Guard Stance |
 | 4 | **Kinetic Dynamo and Medic Pump: yes, both, played on Bulwark 2026-12-24.** | Bulwark, Berserker, Sapper |
 | 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? Bulwark now needs only the second half: Guardian goes off on a block | Bulwark, Pharos |

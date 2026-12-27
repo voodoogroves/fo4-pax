@@ -21,7 +21,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 |---|---|---|
 | Finding a tape unlocks recipes | Proven in a test mod | [`lore/notes.md`](lore/notes.md) |
 | One tape per set | Not built; places picked 2026-12-27 | [`collection/tape-plan.md`](collection/tape-plan.md) |
-| Master holotape and training menu | Test tape built 2026-12-03; no result known, to be played (owner, 2026-12-27) | [`lore/notes.md`](lore/notes.md) |
+| Master holotape and training menu | Test tape played and working (owner, 2026-12-27); the real one is not built | [`lore/notes.md`](lore/notes.md) |
 | Training, one rank each: Stability Compensators, Crushing Blows, Guard Stance, Servo Control, Fire Suppression | Designed 2026-12-24, untested | [`balance-pass.md`](balance-pass.md) |
 | Training helmet | Model done, not in PAX | [`lore/notes.md`](lore/notes.md) |
 
