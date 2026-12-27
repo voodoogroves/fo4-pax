@@ -1,0 +1,68 @@
+# Suit tapes: names, sections and Spoilers
+
+Edit the words after each colon. Keep every text on one line.
+
+- `name` is the tape's name in the world. `description` is the suit's section on the master tape. `hint` and `spot` are the first two steps in Spoilers; the third is "Unlock this set".
+- `read this first` and `spoilers` are the master tape's own two entries.
+- The spots come from `../collection/tape-plan.md`. **No tape is placed yet.**
+- To see a change: close the game, then run `build/text-quick.sh`.
+- **All of this is placeholder text by the assistant, 2026-12-27.** The stories are still to write.
+
+## general
+word: Suit tapes
+read this first: PLACEHOLDER. Somebody left tapes like this one all over. Each one holds the plans for a suit of power armor. Find one, and its suit shows up on the PAX tab at any chemistry station.
+spoilers: Out of character: where every tape is, one step at a time. A hint first, then the exact place, then a way to skip the search.
+
+## bulwark
+name: PAX Tape - Bulwark
+description: PLACEHOLDER. The Bulwark plans. Craft the suit on the PAX tab at a chemistry station.
+hint: Up north-west, where the army parked something with treads.
+spot: Fort Hagen: the power armor station with the tank.
+
+## berserker
+name: PAX Tape - Berserker
+description: PLACEHOLDER. The Berserker plans. Craft the suit on the PAX tab at a chemistry station.
+hint: Fill up at a rocket, but mind what guards the junk.
+spot: The Red Rocket near Big John's Salvage, with the sentry bot.
+
+## super t-45
+name: PAX Tape - Super T-45
+description: PLACEHOLDER. The Super T-45 plans. Craft the suit on the PAX tab at a chemistry station.
+hint: Something green moved into the waterworks.
+spot: Weston Water Treatment.
+
+## cherry bomb
+name: PAX Tape - Cherry Bomb
+description: PLACEHOLDER. The Cherry Bomb plans. Craft the suit on the PAX tab at a chemistry station.
+hint: Ask the cool cats. Mind the paint.
+spot: Near the Atom Cats' garage.
+
+## pack pouncer
+name: PAX Tape - Pack Pouncer
+description: PLACEHOLDER. The Pack Pouncer plans. Craft the suit on the PAX tab at a chemistry station.
+hint: Take the train to the park and look by the shops.
+spot: Nuka-World, outside the market.
+
+## dark whisperer
+name: PAX Tape - Dark Whisperer
+description: PLACEHOLDER. The Dark Whisperer plans. Craft the suit on the PAX tab at a chemistry station.
+hint: Where they hanged the witches, and something still scratches.
+spot: The Museum of Witchcraft.
+
+## scrappy raider
+name: PAX Tape - Scrappy Raider
+description: PLACEHOLDER. The Scrappy Raider plans. Craft the suit on the PAX tab at a chemistry station.
+hint: Look up. Somebody built on the highway in the north.
+spot: The overpass near Outpost Zimonja.
+
+## sapper
+name: PAX Tape - Sapper
+description: PLACEHOLDER. The Sapper plans. Craft the suit on the PAX tab at a chemistry station.
+hint: Follow the freedom trail to the people at the end of it.
+spot: Near the Railroad.
+
+## pharos
+name: PAX Tape - Pharos
+description: PLACEHOLDER. The Pharos plans. Craft the suit on the PAX tab at a chemistry station.
+hint: Across the water, where the fog has a light in it.
+spot: Brooke's Head Lighthouse, Far Harbor.

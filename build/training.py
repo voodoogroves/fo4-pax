@@ -116,10 +116,10 @@ def lenstr(value):
     return struct.pack("<H", len(value)) + value.encode("ascii")
 
 
-def fragment(index):
+def fragment(index, script=FRAGMENT_SCRIPT):
     """VMAD for a terminal: one fragment script, one function, for the menu item with this number."""
-    return sub("VMAD", struct.pack("<hhH", 6, 2, 0) + struct.pack("<b", 3) + lenstr(FRAGMENT_SCRIPT) + struct.pack("<BH", 0, 0) + struct.pack("<H", 1)
-               + struct.pack("<IB", index, 1) + lenstr(FRAGMENT_SCRIPT) + lenstr("Fragment_Terminal_%02d" % index))
+    return sub("VMAD", struct.pack("<hhH", 6, 2, 0) + struct.pack("<b", 3) + lenstr(script) + struct.pack("<BH", 0, 0) + struct.pack("<H", 1)
+               + struct.pack("<IB", index, 1) + lenstr(script) + lenstr("Fragment_Terminal_%02d" % index))
 
 
 def terminal(form, edid, title, welcome, bodies, items, script=b""):
@@ -152,6 +152,7 @@ def page(n, key):
 
 def groups():
     """The records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
+    import tapes                                         # it uses terminal() and the like from here
     check()
     does, tape = effects(), WORDS["general"]["word"]
     perks = [record("PERK", FIRST_PERK + n, b"".join([
@@ -161,7 +162,7 @@ def groups():
     training = terminal(TRAINING_MENU, "PAXTrainingMenu", "Advanced Training", "Advanced Training", [
         ("Each one costs a point of a SPECIAL stat. They work in any power armor, even a bare frame.", [])],
         [(WORDS[key]["name"], 4, n + 1, FIRST_PAGE + n, []) for n, key in enumerate(ROWS)] + [("Return", 5, 10, 0, [])])
-    menu = terminal(MENU, "PAXMasterMenu", tape, tape, [("Choose an entry.", [])], [("Advanced Training", 4, 1, TRAINING_MENU, [])])
+    menu = terminal(MENU, "PAXMasterMenu", tape, tape, [("Choose an entry.", [])], tapes.menu_items(("Advanced Training", TRAINING_MENU)))
     own = {"EDID": b"PAXMasterTape\0", "FULL": tape.encode() + b"\0"}
     note = record("NOTE", TAPE, b"".join([sub(t, own.get(t, d)) for t, d in vanilla("NOTE", COMMON_HOLOTAPE) if t not in ("VMAD", "SNAM")] + [u32("SNAM", MENU)]))
     return [("PERK", perks), ("MGEF", [effect]), ("SPEL", [spell]), ("TERM", [page(n, key) for n, key in enumerate(ROWS)] + [training, menu]), ("NOTE", [note])]

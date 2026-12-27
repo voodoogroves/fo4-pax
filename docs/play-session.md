@@ -17,7 +17,7 @@ Owner, 2026-12-24: launching the game is slow and painful, so **everything alrea
 ## The session
 
 1. One clean save, one build with everything in it, test messages on.
-2. Craft all six pieces of every suit in one go. That covers every recipe.
+2. Unlock the suits first: `cgf "PAX:Tapes.FindAll"`. Craft all six pieces of every suit in one go. That covers every recipe.
 3. Wear one suit at a time and go down its list. Write down what fails and keep going; do not stop to fix.
 4. Fix everything found in one batch, then one short second session for only what failed.
 5. Turn the test messages off for the release build.
@@ -31,6 +31,8 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | All | Every recipe crafts; names and descriptions read well; first-person arms; frame rate | |
 | All | Names read `<Set> <Piece>` at the station and in the inventory: no frame, no mod word such as "Kinetic" in front | |
 | All | Repairing a damaged piece costs the same as its base model (the records match, 2026-12-27; look at one per frame) | |
+| Tapes | `cgf "PAX:Tapes.Drop" 0` drops one at your feet (0 to 8). Before: the suit is not on the PAX tab. After taking it: a message, the suit's six recipes, its section on PAX Field Notes, and the tape is gone | |
+| Tapes | Spoilers: hint, exact spot, "Unlock this set". Still unlocked after save and reload. For the suit checks: `cgf "PAX:Tapes.FindAll"` | |
 | Training | Setup: `cgf "PAX:Training.Give"`, then `cgf "PAX:Training.GiveNeeds"` for the five perks. Each page: Confirm takes the right stat, the perk shows in the Pip-Boy; without the needed perk, no Confirm and the page says why | All five learned, 2026-12-27. Not reported: the wording of the pages |
 | Training | Guard Stance: `player.getav ArmorBlockPercent` is 15 higher in power armor, and adds to Bulwark's arm | 15 in power armor, 2026-12-27. Not tried with Bulwark's arm |
 | Training | Fire Suppression: standing in fire and burning after a molotov do no damage in power armor, and do on foot. Do the flames still show? | "Seems to work" (owner, 2026-12-27). Not reported: whether flames still show |

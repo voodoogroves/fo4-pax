@@ -88,6 +88,26 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 - **Stagger tops out at two steps:** one from training, one from Berserker's or Sapper's right leg.
 - Fire Suppression copies the vanilla immunity perks (`perks/notes.md`, "Fire Suppression Protocols"), not the lining, which checks for something worn.
 
+## Overlap pass, 2026-12-27
+
+Read from the built plugin, not the sheets. The owner would rather have no overlap, but a good one may stay; the stagger reduction is meant to stack. **"Looks like" is the assistant's view; nothing is decided or changed.**
+
+| Overlap | Where | Looks like |
+|---|---|---|
+| +15 blocking, twice | Guard Stance, and the Braced left arms of Bulwark and Super T-45 (30 in total) | Keep on Bulwark, whose job is blocking. Change Super T-45's to +1 Strength, like its other limbs |
+| Punches bleed, and Hydraulic Bracers on both arms | Pack Pouncer and Scrappy Raider: three of six pieces the same | Change Scrappy's helmet, for example to Rad Scrubbers (cleaner food and drink) |
+| 10% armor ignored | Crushing Blows, and Kaiju's left arm | Change Kaiju's when he is finished; not in 1.0 |
+| A taunt on the helmet | Bulwark on a block, Berserker on a melee kill | Keep: different trigger and reward |
+| Kinetic Dynamo, left leg | Bulwark and Berserker | Keep: the owner's call, 2026-12-24 |
+| Medic Pump | Bulwark and Pharos (and Kaiju) | Keep: ordinary mod |
+| Optimized Bracers | Bulwark, Berserker, Sapper, Scrappy Raider | Keep: ordinary mod |
+| Calibrated Shocks | Scrappy Raider, Sapper, Pharos | Keep: ordinary mod |
+| +1 Agility material | Cherry Bomb and Pack Pouncer | Keep: small |
+| Faster AP from light | Pharos by day, Dark Whisperer at night | Keep: a good mirror |
+| Dense | Sapper, Aegis and Kaiju | Keep: one of them is in 1.0 |
+
+Servo Control and Fire Suppression overlap with nothing.
+
 ## To test before building on it
 
 | # | Question | Who needs it |

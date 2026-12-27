@@ -1,6 +1,6 @@
 # Tape plan: what the tapes do and where they are
 
-From a chat on the phone, 2026-12-27. **Nothing here is built or placed, and no spot has been checked in the game files.** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
+From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026-12-27, not played): tapes, unlocks, Spoilers with the bypass, training; the text is a placeholder. Nothing is placed, and no spot has been checked in the game files.** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
 
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki.
 
