@@ -46,7 +46,7 @@ def swap(strings):
 def home(shape, tris):
     """The piece and bone of a placed part; the side is where its middle is."""
     where = shape["on"]
-    if where in ("Chest", "Tank_Armor", "Pelvis"):
+    if where in ("Chest", "Tank_Armor", "Pelvis", "Pelvis_Armor"):
         return "body", where
     if where == "HEAD":
         return "helmet", where
