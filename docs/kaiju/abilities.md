@@ -1,6 +1,6 @@
 # Kaiju: abilities, the fight, the story and where it happens
 
-**After the first release. The suit's effects are built for the player, all but the guns, and not played yet ("Built", below). The boss, the fight and the places are ideas.** From a chat on the phone, 2026-12-26 evening. Where this and [`notes.md`](notes.md) differ, this is newer. **The look is not covered here:** the Deck session has it.
+**After the first release. The suit's effects are built for the player, all but the guns, and partly played ("Built", below). The boss, the fight and the places are ideas.** From a chat on the phone, 2026-12-26 evening. Where this and [`notes.md`](notes.md) differ, this is newer. **The look is not covered here:** the Deck session has it.
 
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki, not checked in the game files.
 
@@ -27,7 +27,7 @@
 - **The aura:** only its look is built ([`notes.md`](notes.md)). Proposed: keep it weak, since the right arm's punch is poison too. How it works, its reach and its damage are open.
 - Welded Rebar fits only Raider torsos in the game; Berserker has our copy for a T-60.
 
-## Built, 2026-12-27 (test mod, not played)
+## Built, 2026-12-27 (test mod, partly played the same day)
 All in `build/test/build_kaiju.py`, no script of ours. Lining F on every piece.
 
 | Effect | How | Numbers |
@@ -42,10 +42,12 @@ All in `build/test/build_kaiju.py`, no script of ours. Lining F on every piece.
 - **Immune or nearly, by race record:** Protectrons 999, Assaultrons and some turrets 488. Deathclaws, mirelurk kings and queens 250.
 
 **Play checklist**
-- [ ] Aura: hurts enemies close by in a fight; settlers and companions untouched
-- [ ] Right arm: a punched human loses health to both poison and bleed
-- [ ] Right arm: more punches restart the 5 seconds and do not stack (owner: it should not stack)
-- [ ] Left arm: a punched enemy gets the recon marker, and it clears when they die
+- [x] Aura: hurts enemies close by in a fight
+- [ ] Aura: settlers and companions untouched
+- [x] Right arm: a punched human keeps losing health (owner; poison and bleed could not be told apart)
+- [x] Right arm: more punches do not stack, the drain feels the same (owner)
+- [x] Left arm: a punched enemy gets the recon marker, with no script of ours
+- [ ] Left arm: the marker clears when they die
 - [ ] Legs, rebar, Medic Pump and the HUD work
 - [ ] The poisoned look still shows on the torso
 
