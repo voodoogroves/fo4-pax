@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SIZE = 1024
 PAINTED = {"actors/powerarmor/t45%s01" % k: "KaijuT45%s" % k for k in ("arm", "body", "leg", "helmet")}
 PAINTED["actors/robot/wastelandrobotkit"] = "KaijuPlates"
-STRINGS, PALETTE_FLAG = 63, 62                             # where a material's texture names start, and its "color comes from the palette" switch
+STRINGS, PALETTE_FLAG, MIRROR = 63, 62, 57                             # where a material's texture names start, and its "color comes from the palette" switch
 
 
 def dds(rgb, n):
@@ -53,7 +53,7 @@ def duller(shine, strength, gloss):
     return bytes(out)
 
 
-def material(bgsm, names, strings_of):
+def material(bgsm, names, strings_of, gleam=1):
     """A material with other textures: names maps a slot (0 color, 1 bumps, 2 shine, 3 palette) to its new texture."""
     old = strings_of(bgsm)
     end = STRINGS + sum(5 + len(s) for s in old)
@@ -63,6 +63,9 @@ def material(bgsm, names, strings_of):
         raise SystemExit("FAIL: the material is not laid out as expected")
     if names.get(3) == "":
         head[PALETTE_FLAG] = 0
+    if gleam != 1:                                         # how much of the surroundings it mirrors
+        head[MIRROR] = bool(gleam)
+        struct.pack_into("<f", head, MIRROR + 1, struct.unpack_from("<f", head, MIRROR + 1)[0] * gleam)
     return bytes(head) + b"".join(struct.pack("<I", len(s) + 1) + s.encode("latin1") + b"\0" for s in new) + bgsm[end:]
 
 
@@ -83,7 +86,7 @@ def main():
     kids = []
     for key, name in PAINTED.items():                      # one process a texture
         bgsm = open(brush.files["materials/%s.bgsm" % key], "rb").read()
-        put("Materials/PAX/%s.bgsm" % name, material(bgsm, {0: "PAX/%s_d.dds" % name, 3: ""} | ({2: "PAX/KaijuPlates_s.dds"} if name == "KaijuPlates" else {}), T["strings_of"]))
+        put("Materials/PAX/%s.bgsm" % name, material(bgsm, {0: "PAX/%s_d.dds" % name, 3: ""} | ({2: "PAX/KaijuPlates_s.dds"} if name == "KaijuPlates" else {}), T["strings_of"], .5 if name == "KaijuPlates" else 1))
         pid = os.fork()
         if pid == 0:
             ok = 1
@@ -103,7 +106,7 @@ def main():
     put("Textures/PAX/KaijuDull_s.dds", dds(bytes((25, 45, 0)) * 16, 4))
     plate = open(brush.files["materials/actors/robot/wastelandrobotkit.bgsm"], "rb").read()
     for name in ("KaijuRust", "KaijuVenom"):
-        put("Materials/PAX/%s.bgsm" % name, material(plate, {0: "PAX/%s_d.dds" % name, 1: "PAX/KaijuFlat_n.dds", 2: "PAX/KaijuDull_s.dds", 3: ""}, T["strings_of"]))
+        put("Materials/PAX/%s.bgsm" % name, material(plate, {0: "PAX/%s_d.dds" % name, 1: "PAX/KaijuFlat_n.dds", 2: "PAX/KaijuDull_s.dds", 3: ""}, T["strings_of"], 0))
     for pid, name in kids:
         if os.waitpid(pid, 0)[1]:
             raise SystemExit("FAIL: painting %s" % name)

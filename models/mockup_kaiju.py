@@ -21,7 +21,8 @@ tires=2: the left shin in the heavy trapper armor's own (1: a stack of tires wit
 hornx= horny= hornz= where the horns' roots sit in the helmet; gunx= gunz= the guns' middle line, short= how much of the receiver's middle is left;
 claws=1 the venom claws and jars (off after the first play, 2026-12-26);
 collar=1 the same lugs under his chin, hips=1 the trapper's tread belt on the hips,
-elbow= the size of the trapper's finned shoulder shell on each elbow (0: off), elbowyaw= how far it points back, roll=1 the bedroll across the lower back.
+elbow= the size of the trapper's finned shell down the back of each upper arm (0: off), crest= the same on the back's two canisters and
+a spiked plate between them, roll=1 the bedroll across the lower back.
 dry=1 places everything and draws nothing: writekaiju.py reads `kit` and takes each part's bone from the `on(...)` before it. (Far Harbor's trapper armor, dlc03/armor/trappera.)
 Gomora is the reference: crescent horns, a nose horn, two rows of spines. Needs the Whisperer's horn models in work/whisperer and
 the pipe gun parts in work/kaiju/src (baunpack "Fallout4 - Meshes.ba2" -- the four names in GUN). Pictures go to work/renders/kaiju.
@@ -44,7 +45,7 @@ SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE = range(1
 COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
                          (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60), (170, 176, 186))]
 
-o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8, tires=2, collar=1, thigh=1, claws=0, hornx=5.5, horny=-8.0, hornz=149.5, gunx=24.0, gunz=140.5, short=.35, hips=1, elbow=1.05, elbowyaw=48, roll=1, dry=0)
+o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8, tires=2, collar=1, thigh=1, claws=0, hornx=5.5, horny=-8.0, hornz=149.5, gunx=24.0, gunz=140.5, short=.35, hips=1, elbow=1.0, crest=.8, roll=1, dry=0)
 name = sys.argv[1]
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
 rnd = random.Random(45)
@@ -186,7 +187,16 @@ out = [(1, -.05, .45), (1, .0, .55), (1, 0, .5)][style]
 tip = [(0, -.1, 1), (0, 1, 1.15), (.2, .3, -1)][style]
 v, t = W["horn_on"](BIG, "horn0", (o["hornx"], o["horny"], o["hornz"]), out, tip, o["horn"], 1.0)
 both(HORN, v, t, horn_skin(BIG))
-v, t = W["tusk"](SMALL, (0, 8.0, 142.5), (0, .62, .78), 8.5, "horn0", (0, 1, 0))
+mask = [p for p in suit if "Helmet" in p[1][0]["name"]]
+nose = (0, .72, .69)
+for deep in range(40):                                     # into the brow until the whole root is under the mask (it floated off the front in the game)
+    v, t = W["tusk"](SMALL, sub((0, 9.0, 144.5), mul(nose, .2 * deep)), nose, 10.0, "horn0", (0, 1, 0))
+    root = sorted(v, key=lambda p: sum(a * b for a, b in zip(p, nose)))[:len(v) // 6]
+    if all((front(mask, p[0] + .013, p[2] + .013) or -99) > p[1] + .2 for p in root):
+        break
+else:
+    raise SystemExit("FAIL: no seat for the nose horn")
+print("nose horn %.1f into the brow" % (.2 * deep))
 put(HORN, v, t, horn_skin(SMALL))
 
 # 2. two rows of spines, tallest at the shoulder blades, each leaning out
@@ -464,11 +474,53 @@ if o["hips"]:
     for flip in (False, True):
         scrap(TRAP + "moutift_torso.nif", (16,), (10, 2, -40), (19.5, -1.0, 84.0), (1.5, 1.6, 1.3), flip=flip)
 
-on("Arm_ForeArm1")
-if o["elbow"]:
+def shell(plate, group, at, axis, normal, scale, under, flip=False):
+    """A finned plate of the trapper's arm (loose part `plate`, with the parts `group` that go with it) laid on `under`: its length along `axis`, its blades
+    toward `normal`, slid along the normal until the plate rests on the surface. flip: mirrored to the other side."""
+    q, ps = pieces(TRAP + "moutfit_leftarm.nif")
+    down = norm((-12, 3, -21))                              # shoulder to elbow in the trapper's model
+    base = middle(q, ps[plate])
+    n_ = sub(middle(q, [t for k in group if len(ps[k]) == 54 for t in ps[k]]), base)      # toward the rebar
+    tris = [t for k in (plate,) + tuple(group) for t in ps[k]]
+    v, t = refit(q, tris, base, (down, n_), (axis, normal), at, scale)
+    a_, b_ = norm(axis), None
+    n_ = norm(sub(normal, mul(a_, sum(x * y for x, y in zip(a_, normal)))))
+    b_ = cross(a_, n_)
+    look = lambda p, way: tuple(sum(x * y for x, y in zip(sub(p, at), w)) for w in (b_, mul(n_, way), a_))
+    ids = {i: k for k, i in enumerate(sorted({i for t_ in tris for i in t_}))}
+    mine = [(BLADE, ({"verts": [look(p, -1) for p in v]}, [tuple(ids[i] for i in t_) for t_ in ps[plate]]))]
+    theirs = [(c, ({"verts": [look(p, 1) for p in q_["verts"]]}, tr)) for c, (q_, tr) in under]
+    gap = []
+    for i in range(-3, 4):
+        for k in range(-10, 11):
+            low_, top_ = front(mine, i * scale + .013, k * scale * .8 + .013), front(theirs, i * scale + .013, k * scale * .8 + .013)
+            if low_ is not None and top_ is not None:
+                gap.append(top_ + low_)                     # low_ is minus the plate's underside
+    slide = sorted(gap)[int(len(gap) * .85)]                # let the sharpest bits of the surface bite in
+    v = [add(p, mul(n_, slide)) for p in v]
+    if flip:
+        v, t = [(-x, y, z) for x, y, z in v], [(a, c, b) for a, b, c in t]
+    put(BLADE, v, t, skin(q, tris))
+    return v
+
+
+UPPER, FORE = (0, (2, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20)), (5, (6, 13, 14, 21, 22, 23, 24, 25))
+near = lambda v, others: min(math.dist(p, w) for p in v[::3] for w in others)
+on("Arm_UpperArm")
+if o["elbow"]:                                             # down the back of the upper arm, along its bone (owner: on the outside it met the shoulder)
+    arm_ = [(c, (q, [t for t in tr if q["bones"][max(q["weights"][t[0]], key=lambda w: w[1])[0]].startswith("LArm")])) for c, (q, tr) in suit if "LArm" in q["name"]]
     for flip in (False, True):
-        scrap(TRAP + "moutfit_leftarm.nif", (0, 2, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20), (-23, -3, -18), (-29.5, -14.5, 110.0), (o["elbow"],) * 3,
-              yaw=o["elbowyaw"], flip=flip)
+        v = shell(*UPPER, (-24.5, -12.0, 108.5), (-9.7, -1.5, -16.9), (-.3, -1, 0), o["elbow"], arm_, flip)
+        side = -1 if not flip else 1
+        plates = [p for _, (q, tr) in kit if q["on"] == "Pauldron" for p in q["verts"] if p[0] * side > 0]
+        fins = [p for _, (q, tr) in kit if q["on"] == "Tank_Armor" for p in q["verts"] if p[0] * side > 0]
+        print("arm shell z %.0f..%.0f, y %.0f..%.0f; nearest shoulder plate %.1f, nearest back fin %.1f" % (min(p[2] for p in v), max(p[2] for p in v),
+              min(p[1] for p in v), max(p[1] for p in v), near(v, plates), near(v, fins)))
+on("Tank_Armor")
+if o["crest"]:                                             # more spikes on the back (owner): the same blades on both canisters, the forearm's plate between them
+    for flip in (False, True):
+        shell(*UPPER, (-8.3, -23.0, 141.0), (0, -1, -.45), (-.25, -.4, 1), o["crest"], torso, flip)
+    shell(*FORE, (0, -28.0, 130.0), (0, .15, -1), (0, -1, .1), o["crest"] * 1.1, torso)
 on("Pelvis")
 if o["roll"]:
     scrap(TRAP + "moutift_torso.nif", (1,), (.5, -10, -12), (0, -17.5, 86.0), (1.0, 1.0, .9))
@@ -480,12 +532,12 @@ lost = (23 - 5.2) * (1 - o["short"])                       # the wooden middle, 
 squat = lambda p: (p[0], p[1] if p[1] < 5.2 else p[1] - lost if p[1] > 23 else 5.2 + (p[1] - 5.2) * o["short"], p[2])
 part(GUN + "recievers/piperifle.nif", at, g, squat, lambda n: not any(w in n for w in ("BoxMag", "Casing", "Trigger", "Bullet")))
 part(GUN + "barrels/piperiflefinnedbarrel.nif", add(at, (0, (26.38 - lost) * g, 1.02 * g)), g, lambda p: p)
-for y in (-11.5, -1.5):                                    # two hoops a side, welded to the shoulder; the gun slides through them
+for y in (-11.5, .5):                                    # two hoops a side, welded to the shoulder; the gun slides through them
     ring = [(at[0] + 5.0 * math.cos(k * math.pi / 8), y, at[2] + 5.0 * math.sin(k * math.pi / 8)) for k in range(17)]
     both(REBAR, *tube(ring, [.9] * 17))
-on("Tank_Armor")
-part(GUN + "magazines/piperifledrummag.nif", (1.0, -34.0, 133.5), 1.05, lambda p: p, lambda n: "45" not in n, DRUM)
-both(DRUM, *tube(curve((4.5, -34, 134.5), (12, -35, 148), (at[0], at[1] + .5, at[2]), 14), [1.0] * 15, 6))
+# the drum on the outside of each gun, between the hoops, laid flat; no belts (they ran through the back fins)
+part(GUN + "magazines/piperifledrummag.nif", (at[0] + 2.4, at[1] + 9.5, at[2] + .3), 1.0, lambda p: (.55 * (p[1] + 2.5), .92 * (p[0] - 1.75), .92 * (p[2] + 4.15)),
+     lambda n: "DrumMag" in n, DRUM)
 
 on("Pauldron")
 top = [(c, (dict(s, verts=[(x, z, y) for x, y, z in s["verts"]]), t)) for c, (s, t) in suit if "Arm" in s["name"]]

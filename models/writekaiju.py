@@ -101,6 +101,14 @@ def made(shape, tris, chain, sheet):
     for group in loose(shape["verts"], tris):
         corner = shape["verts"][group[0][0]]
         volume = sum(dot(a, cross(b, c)) for t in group for a, b, c in ([take(shape["verts"][i], corner) for i in t],))
+        smooth = {}                                        # round bars shade round: a point's normal is the mean of its faces', unless the edge is sharp
+        spot = lambda i: tuple(round(c, 3) for c in shape["verts"][i])
+        if not sheet:
+            for t in group:
+                a, b, c = (shape["verts"][i] for i in t)
+                f = cross(take(b, a), take(c, a))
+                for i in t:
+                    smooth[spot(i)] = tuple(x + y for x, y in zip(smooth.get(spot(i), (0, 0, 0)), f))
         for turn in ((1, -1) if sheet else (1 if volume >= 0 else -1,)):
             for t in group:
                 v = [shape["verts"][i] for i in (t if turn > 0 else t[::-1])]
@@ -111,8 +119,9 @@ def made(shape, tris, chain, sheet):
                 a = square((0.0, 0.0, 1.0), n)
                 b = cross(n, a)
                 start = len(out)
-                for p in v:
-                    q = in_bone(chain, p, n, a, b)
+                for p, i in zip(v, t if turn > 0 else t[::-1]):
+                    m = unit(tuple(turn * x for x in smooth[spot(i)])) if not sheet and size(smooth[spot(i)]) > 1e-7 else n
+                    q = in_bone(chain, p, m if dot(m, n) > .5 else n, a, b)
                     out.append((q[0], struct.pack("<2e", dot(p, b) * TILE, dot(p, a) * TILE)) + q[1:])
                 faces.append((start, start + 1, start + 2))
     return out, faces

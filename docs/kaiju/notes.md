@@ -15,7 +15,7 @@
 - **Reference (owner): Gomora**, the Ultraman kaiju (said as "gamora"; not Gamera the turtle).
 - **Back (owner): two rows of spines, finning out slightly.** Now the Gorgon's blades, below. The scrap steel fins on rebar are dropped for now; other scrap and flair comes later (owner, 2026-12-26).
 - **Helmet (owner): the horns dropped from the Dark Whisperer's helmet.** The Brahmiluff pair as the crescent, a small brahmin horn on the nose (proposed). The Whisperer still wears the same pair on its shoulders.
-- **Shoulders (owner): pipe guns.** One automatic pipe rifle a side in a rebar cradle, fed from drums between the spine rows (proposed).
+- **Shoulders (owner): pipe guns.** One automatic pipe rifle a side in a rebar cradle, a drum on the outside of each (second play).
 - **Raider bits (owner):** wire mesh, chain link, rebar, corrugated steel. In the mockup so far: chain link on the shoulders (mostly hidden), corrugated plates on the thighs.
 - **Bulk (owner): "don't hold back", bulky like Aegis.**
 - **Robot parts (which parts: owner, unless marked; fit and sizes proposed), all from Automatron.** Which robot wears what was read from their records in `DLCRobot.esm`.
@@ -28,7 +28,7 @@
   - **Tires (owner, 2026-12-26):** steal from Far Harbor's trapper armor (`DLCCoast - Main.ba2`, `meshes/dlc03/armor/trappera/`) for the left leg and as accents. Its torso (`moutift_torso.nif`, spelled so) has a collar of tire lugs with rebar through it (loose part 2, rebar 28 and 30 to 33) and a tread belt (15, 16); its left leg has a rusty shin blade (part 1); its texture brings its own rust and flaked blue paint.
   - **Left leg (which parts: proposed):** three loose tires (`setdressing/tires/tire01.nif`, squeezed to clear the other leg) round the shin, the trapper's blade down the front, lugs on the knee. No calf plate on this leg: no room. Replaces Carnage's leg, which the owner was not a fan of because it mirrors the chest (`tires=0` brings it back).
   - **Accents (proposed):** the lug collar under his chin, on top of the chest plate; tread on the hips.
-  - **Elbows and bedroll (owner: "go nuts - elbows? whatever"; which parts proposed):** the trapper's finned shoulder shell on each elbow, pointing back and out; the bedroll from the back of the trapper's chest piece across his lower back.
+  - **Elbows and bedroll (owner: "go nuts - elbows? whatever"; which parts proposed):** the trapper's finned shoulder shell down the back of each upper arm; the bedroll from the back of the trapper's chest piece across his lower back.
   - **To settle:** the trapper parts draw their texture from Far Harbor's files, so the finished suit would need that DLC (as the robot plates need Automatron) unless we repaint them with a base-game texture. The loose tire is base game.
   - Left leg before the tires: Carnage's, `sentryleftlegwastelandarmor_03`, a half barrel with a studded fin over the knee. Right leg (proposed): plate 10, slabs with blades at the toe.
   - Forearms (proposed): the cuffs of `sentryarm{left,right}wastelandarmor_10`. Calves: `sentryrearlegwastelandarmor_01`. Hips (proposed): the front band of `sentrywaistwastelandarmor_03`.
@@ -42,10 +42,10 @@
 - **Real textures:** `tex=1`, drawn by `models/texfast.py`. The robot plates use one material, `wastelandrobotkit.bgsm`: dark olive and rust. Unpacked into `work/kaiju/src`: that, `brahmiluffhorns`, `brahmin_d`, the T-45's and `paframe01`'s, `pa_palette_d`, `pipegunpalette_d`, the pipe rifle's receiver, drum and barrels, `shared/black01_d`. Rebar, chain, corrugated plates, claws and jars are made up here and stay flat. No shine is drawn, so steel looks darker than it will in the game.
 - **Mockup:** `models/mockup_kaiju.py` (knobs in its docstring), pictures in `work/renders/kaiju/` on the Deck. Horns curling down run into the guns; up and forward are clear of them at rest. Not checked: the head turning, arms raised.
 
-## Test suit (looks only; second build installed 2026-12-26, not played yet)
+## Test suit (looks only; second build played 2026-12-26, third built and not installed yet)
 - `build/test/kaiju.sh` makes everything and installs the MO2 mod **PAX Kaiju Test** (`PAXKaijuTest.esp`, only Fallout4.esm as master, its own ids). It does not touch `PAX.esp`. Six pieces, one steel each, on a KAIJU TEST tab at the Chemistry Station. Vanilla T-45 stats, no effects.
 - Models: `models/writekaiju.py` runs the mockup and puts each part on the bone its `on(...)` names. Paint: `models/makekaiju.py`, 1024 and uncompressed, about 30 MB; compress before a release.
-- Bones: guns, cradles and shoulder plates ride the pauldrons; the feed tubes ride the back, so a tube may part from its gun when an arm goes up. Claws, jars and elbows ride the forearms.
+- Bones: guns, cradles and shoulder plates ride the pauldrons; the drums ride with their guns. Claws and jars ride the forearms, the finned shells the upper arms.
 - First person shows the plain T-45 arms in his paint: no cuffs yet.
 - **Look at:** walking (tires and toe blades against the other leg), looking down (collar and mask), arms raised (guns, tubes, back blades), third-person camera against the 55 degree blades, sitting or entering the frame.
 
@@ -60,6 +60,14 @@ Where this differs from the lists above, this is newer. The second build has all
 - **Left leg:** the shin blade did not sit right on the tires. Now the heavy trapper armor's own shin, blade and bolts together (`tires=2`; 1 is the stack of tires, 0 Carnage's leg).
 - **Thighs:** the corrugated plates did not read as anything; tire lugs instead (`thigh=1`).
 - **Seen in the screenshots:** the rust shone like chrome. The plates' shine texture is turned down (`duller()` in `makekaiju.py`: strength .4, gloss .6, both guesses).
+
+### Second play (owner, 2026-12-26)
+Newer than the list above. The third build has all of it.
+- **Nose horn** floated off the front of the helmet. It now starts inside the brow: the script pushes it in until its whole root is under the mask.
+- **Elbow shells** looked likely to clip the shoulder on the outside. Turned to the back of the upper arm, along the bone, and riding that bone. At rest 4.9 from the nearest shoulder plate and 5.3 from the nearest fin; not checked with the arm raised.
+- **Feed belts** ran through the Gorgon fins. Belts and back drums are gone; one drum lies on the outside of each gun and moves with it. It touches only its own receiver.
+- **More spikes on the back (owner; "maybe trapper bits on top of the cannisters?"):** the same finned shell on top of each canister and the trapper's forearm plate between them (`crest=` sizes all three). The core stays in the clear.
+- **Bars and hoops** looked striped in the screenshots: they now shade round, and they mirror nothing. The robot plates mirror half as much (a guess).
 
 ## The fight (chat, 2026-12-26; nothing tested)
 - **His weakness is the fusion core (owner):** no extra one for now. It sits in plain sight between the spine rows (proposed).
