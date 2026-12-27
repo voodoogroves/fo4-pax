@@ -26,6 +26,8 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 
 [Aegis](juggernaut/handoff.md) (T-51, was Juggernaut) is a prototype and not in 1.0: six pieces and three effects built, played and working ([sheet](juggernaut/sheet.md)).
 
+**Settlement PAL** is a second mod in this repo, not part of PAX or its 1.0: cheap settlement suits, first the Construction PAL, a prototype ([handoff](pal/handoff.md)).
+
 [Kaiju](kaiju/handoff.md) (T-45, the raider boss) is a prototype and not in 1.0: the player's suit is in the plugin, its look and main effects played ([sheet](kaiju/sheet.md)); the boss is only planned.
 
 The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
@@ -56,3 +58,7 @@ Tapes and the master holotape, the advanced training and its helmet: [`roadmap.m
 - Tick only PAX or only one test mod, never both. Keep Addictol unticked.
 - Pieces already crafted keep their old effects. Craft new ones on a clean save.
 - **Reshaping a built suit needs no launch:** its checks go on the list in [`play-session.md`](play-session.md), and everything is crafted and checked in one session at the end (owner, 2026-12-24). One change per round is only for fitting and modeling. Say what was played and what was not.
+
+## Cleanup for later
+
+- **Sapper:** some of the bags on the back are not tied to the back plate and float in mid-air when you leave the suit (owner, 2026-12-27). Likely fix *(not looked into)*: whatever sits on the back plate has to ride `Tank_Armor`, and the lower back `Pelvis_Armor`, in `kit` in `models/writesappersuit.py`.
