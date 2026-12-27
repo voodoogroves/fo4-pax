@@ -10,7 +10,7 @@ Look and why: [`notes.md`](notes.md). Words: [`text.md`](text.md). First of abou
 1. What each piece does: not decided.
 2. Numbers, repair cost and recipe: stand-ins (the Raider piece and steel).
 3. First-person arms are the plain raider's in clean steel, without tires or vice grip.
-4. The two orange lights and the headlamps glow but cast no light; the one real beam is the game's T-51 headlamp, from the tractor lamp on the right side of the hood.
+4. The two orange lights and the headlamps glow but cast no light; the one real beam is the game's T-51 headlamp, from the tractor lamp on the center line below the glass.
 5. The dome uses the Nuka-Girl helmet's glass, so it needs Nuka-World; the leg, chest and hand parts are base game or Automatron.
 
 ## Play checklist

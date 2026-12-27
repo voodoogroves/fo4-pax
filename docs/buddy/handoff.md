@@ -12,7 +12,7 @@ Updated: 2026-12-27. Branch `feature/buddy-worker`, not pushed. Look: [`notes.md
   - The shell's side flaps clipped the arms: each is now an elbow cuff on its forearm (`cuffup`, `cuffout`).
   - The vice grips were too big and sank into the hands: 0.95 to 0.75 in size, and off the wrist (`vice`, `vt`, `vu`).
 - **Headlamps dimmed (owner's OK, 2026-12-27), not played:** their lenses glow at 0.8 instead of 2.0 (`STRENGTH` in `models/writebuddy.py`); the orange ones are unchanged.
-- **Helmet light (owner, 2026-12-27: it "doesn't show up at all"), installed, not played:** the raider's own lamp should have stuck 7 out of the shell and was not in the owner's screenshot; why is not known. Now the T-51 lamp mod Aegis and Sapper use (`LAMP_MOD`), inside a tractor headlamp on the right side of the hood (`headl`, `headx`..; `LAMP`). It turns with the body, not the head. A helmet crafted before this keeps the old lamp mod: craft a new one. Scrappy uses the raider lamp too and its lamp was never checked in game.
+- **Helmet light (owner, 2026-12-27: it "doesn't show up at all"), installed, not played:** the raider's own lamp should have stuck 7 out of the shell and was not in the owner's screenshot; why is not known. Now the T-51 lamp mod Aegis and Sapper use (`LAMP_MOD`), inside a tractor headlamp on the center line just below the glass (owner's pick; first tried on the hood's right side) (`headl`, `headx`..; `LAMP`). It turns with the body, not the head. A helmet crafted before this keeps the old lamp mod: craft a new one. Scrappy uses the raider lamp too and its lamp was never checked in game.
 - **Good (owner):** "the lift hands look nice". The face shows behind the glass (the owner's screenshot).
 
 ## Next

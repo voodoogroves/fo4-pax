@@ -7,7 +7,7 @@ EXTRACTED holds the unpacked meshes (pa_raider_*.nif, the Nuka-Girl suit's helme
 a shape: the raider parts the mockup keeps come back as parts of their own, so they can be left out, mirrored (the right leg is the left one) and painted.
 Each part rides wholly on the bone its `on` names; "dome" is the helmet piece, held by the chest so it stays lined up with the shell.
 Paint: a part with a `how` gets our copy of its material with the mockup's own repainted texture; one without keeps the game's. Lenses glow by themselves and light nothing.
-The headlamp is the game's T-51 one (build/buddy.py), its point moved inside the tractor lamp on the side of the hood. Derived from game files: keep the output out of every repo.
+The headlamp is the game's T-51 one (build/buddy.py), its point moved inside the tractor lamp on the front of the hood. Derived from game files: keep the output out of every repo.
 """
 import os
 import runpy
@@ -24,7 +24,7 @@ strings_of = runpy.run_path(os.path.join(HERE, "texpreview.py"))["strings_of"]
 PIECES = kj["PIECES"]
 LIGHTS = {6: (1.0, .9, .62), 7: (1.0, .42, .03)}           # the mockup's lens colors: headlamp, running light
 STRENGTH = {6: .8, 7: 2.0}                                 # how bright each glows; the headlamps at 2.0 were flat white discs in game (owner, 2026-12-27)
-LAMP = (18.0, 5.0, 146.0)                                  # the headlamp's point, in suit coordinates: inside the tractor lamp on the hood (headx, headz in the mockup)
+LAMP = (0.0, 19.0, 119.0)                                  # the headlamp's point, in suit coordinates: inside the tractor lamp on the hood (headx, headz in the mockup)
 RES = 1024
 ENAMEL = (49, 68, 0)                                       # the hood's shine, strength and smoothness: measured on the shell's own sheet
 PLAIN = "materials/actors/CreateABot/ProtectronArmorCONSTRUCT.BGSM"      # the settings a shape without a material gets: its neighbor's, the shell's
