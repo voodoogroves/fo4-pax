@@ -15,7 +15,8 @@ fin= the size of Carnage's left leg (plate 03, a half barrel with a studded fin 
 waist band's, barbs=1 adds plate 10's spikes to the chest. The robots, read in their records: Carnage chest 06, left leg 03; Ahab 10 all over;
 the Butcher 05 to 08 (Berserker's source). cuffsize=, bellysize= the sizes, chestz= the chest plate's height, chestw= its width (.8 = Aegis's). With shell=0 the shins get a plate of their own:
 the shin plates are from sentryarmleftwastelandarmor_09 (both: baunpack "DLCRobot - Main.ba2" into work/kaiju/src).  close=1 draws only what is above z 95, low=1 only the legs. tex=1 draws the game's own textures (texfast.py;
-unpack them into work/kaiju/src first, the list is in docs/kaiju/notes.md); parts made up here stay flat.
+unpack them into work/kaiju/src first, the list is in docs/kaiju/notes.md); parts made up here stay flat. paint=1 is his
+own paint (kaijupaint.py: rust= on the green T-45, crust= on the plates), 0 the game's.
 Gomora is the reference: crescent horns, a nose horn, two rows of spines. Needs the Whisperer's horn models in work/whisperer and
 the pipe gun parts in work/kaiju/src (baunpack "Fallout4 - Meshes.ba2" -- the four names in GUN). Pictures go to work/renders/kaiju.
 Coordinates: X to the wearer's right, Y forward, Z up. The spines, studs, claws and belly plate are generated here, not game parts.
@@ -37,7 +38,7 @@ SUIT, FRAME, HORN, SPINE, GUNC, DRUM, REBAR, PLATE, VENOM, CORE, BLADE = range(1
 COLS = [(0, c) for c in ((122, 104, 90), (62, 62, 66), (232, 220, 180), (176, 92, 48), (96, 116, 140), (196, 160, 50),
                          (150, 60, 40), (150, 140, 128), (90, 210, 70), (255, 220, 60), (170, 176, 186))]
 
-o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0)
+o = dict(horn=24.0, style=1, lean=42.0, gun=1.25, size=600, close=0, fan=1.0, fins=0, line=8.3, fanz=123, sweep=55, up=1, line2=13, fanz2=131, sweep2=25, up2=1, hag=1.1, gorgon=1.2, tilt=38, calf=0.58, shell=10, legsize=1.0, cuff=10, cuffsize=1.0, front=6, bellysize=1.12, chestz=118, chestw=.74, barbs=1, fin=0.9, belt=0.8, low=0, tex=0, paint=1, rust=.12, crust=.8)
 name = sys.argv[1]
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])})
 rnd = random.Random(45)
@@ -47,6 +48,8 @@ kit = []
 if o["tex"]:
     T = runpy.run_path(os.path.join(HERE, "texfast.py"))
     BRUSH = T["paint"]([MAIN + "/work/kaiju/src", os.path.expanduser("~/Games/pax-build/extracted")])
+    if o["paint"]:
+        runpy.run_path(os.path.join(HERE, "kaijupaint.py"))["wear"](BRUSH, o["rust"], o["crust"])
     # the receiver names no material, and its bare texture is gray numbers that need the palette in the pipe rifle's own material
     BRUSH.made["textures\\weapons\\handmade\\piperifle\\piperifle_d.dds"] = BRUSH.read("materials/weapons/handmade/piperifle/piperifle.bgsm", None, -1)
     for reader in (Nif, place["Nif"], W["Nif"]):
@@ -402,7 +405,7 @@ if o["close"]:
     parts = [p for p in parts if p[1][1]]
 if o["tex"]:                                            # beside real textures the parts made up here wear dull steel and rust
     F = T
-    for c, rgb in ((REBAR, (104, 66, 46)), (PLATE, (118, 104, 92)), (DRUM, (92, 78, 52)), (FRAME, (62, 60, 60)), (VENOM, (104, 170, 60)), (SPINE, (110, 80, 62))):
+    for c, rgb in ((REBAR, (104, 66, 46)), (PLATE, (104, 68, 48) if o["paint"] else (118, 104, 92)), (DRUM, (92, 78, 52)), (FRAME, (62, 60, 60)), (VENOM, (104, 170, 60)), (SPINE, (110, 80, 62))):
         COLS[c - 1] = (0, rgb)
 views = F["render"].__globals__["VIEWS"]
 views[2] = ("back left, above", (1, 1, -.45), (0, 0, 1))

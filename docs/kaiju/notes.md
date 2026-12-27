@@ -25,6 +25,7 @@
   - Left shoulder: the Hag's left arm, `assaultronwastelandarmleftarmor_09`. Right shoulder: the Gorgon's left arm, `_10`, mirrored.
   - Chest: the Sentry Bot Carnage's, `sentrywastelandfrontarmor_06`, with plate 10's spikes (proposed). **Berserker's chest is the same plate 06**, smaller and tilted 45 degrees.
   - **Chest height (owner: it looked low):** raised 6, to `chestz=118`, onto the T-45's own chest, which bulges from about 108 to 130. At 123 it covers the mask. Width `chestw=.74` (Aegis's is .8; the owner is fine with narrower to clear the shoulders); at .68 the T-45's chest pokes through the side plates.
+  - **Left leg, in doubt (owner):** not a fan, it mirrors the chest too much; judge it in game before changing it.
   - Left leg: Carnage's, `sentryleftlegwastelandarmor_03`, a half barrel with a studded fin over the knee. Right leg (proposed): plate 10, slabs with blades at the toe.
   - Forearms (proposed): the cuffs of `sentryarm{left,right}wastelandarmor_10`. Calves: `sentryrearlegwastelandarmor_01`. Hips (proposed): the front band of `sentrywaistwastelandarmor_03`.
 - **Fitting:** the Wasteland sentry plates share the factory plates' bones. Aegis's fits work for the forearms (`sleeve_map`) and chest (`belly`); **its leg fit does not** (it tips them 45 degrees), Berserker's does (plate 05's placement carries 08 and 10).
@@ -33,6 +34,7 @@
 - **Claws with venom (owner):** a poison attack. Drawn as three rebar talons over each fist and a jar on the forearm (proposed).
 - **Mods (owner):** two a piece like Aegis, one from a curated list for the frame and one of ours.
 - **Order (owner):** Aegis cannot be upgraded until Kaiju is beaten and his holotape taken. Tape and placement come later.
+- **Paint (owner, 2026-12-26): rust and detritus.** The T-45 underneath is army green gone rusty ("maybe he found an army piece"), the rest bolted on top. Mockup: `models/kaijupaint.py`, small rust spots on the green (`rust=.12`), the plates mostly brown rust with some dark steel (`crust=.8`), grime over both (the amounts are proposed). Bright orange rust and more of it on the green looked like camouflage. For the game: the green can be a palette, as on the Super T-45 (`makegreen.py`); the rust and grime need textures of their own.
 - **Real textures:** `tex=1`, drawn by `models/texfast.py`. The robot plates use one material, `wastelandrobotkit.bgsm`: dark olive and rust. Unpacked into `work/kaiju/src`: that, `brahmiluffhorns`, `brahmin_d`, the T-45's and `paframe01`'s, `pa_palette_d`, `pipegunpalette_d`, the pipe rifle's receiver, drum and barrels, `shared/black01_d`. Rebar, chain, corrugated plates, claws and jars are made up here and stay flat. No shine is drawn, so steel looks darker than it will in the game.
 - **Mockup:** `models/mockup_kaiju.py` (knobs in its docstring), pictures in `work/renders/kaiju/` on the Deck. Horns curling down run into the guns; up and forward are clear of them at rest. Not checked: the head turning, arms raised.
 
