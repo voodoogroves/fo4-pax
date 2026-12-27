@@ -54,3 +54,7 @@ Tapes and the master holotape, the advanced training and its helmet: [`roadmap.m
 - Tick only PAX or only one test mod, never both. Keep Addictol unticked.
 - Pieces already crafted keep their old effects. Craft new ones on a clean save.
 - **Reshaping a built suit needs no launch:** its checks go on the list in [`play-session.md`](play-session.md), and everything is crafted and checked in one session at the end (owner, 2026-12-24). One change per round is only for fitting and modeling. Say what was played and what was not.
+
+## Cleanup for later
+
+- **Sapper:** some of the bags on the back are not tied to the back plate and float in mid-air when you leave the suit (owner, 2026-12-27). Likely fix *(not looked into)*: whatever sits on the back plate has to ride `Tank_Armor`, and the lower back `Pelvis_Armor`, in `kit` in `models/writesappersuit.py`.

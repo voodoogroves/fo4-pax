@@ -4,7 +4,14 @@ Phase: Prototype (first fit; the guard and the medic are concept)
 Updated: 2026-12-27. Branch `feature/buddy-worker`, not pushed. Look: [`notes.md`](notes.md); the suit in one page: [`sheet.md`](sheet.md); words: [`text.md`](text.md).
 
 - **Look approved for a first fit** (owner, 2026-12-27: "let's go ahead and work on this one model first"): picture `work/renders/buddy/v9_dome.png`.
-- **Built and installed 2026-12-27, not played:** six pieces, twelve paints, records, in the MO2 mod `PAX`. No effects. The plugin from before is in `~/Games/pax-build/backup-buddy-1227`.
+- **Built and installed 2026-12-27:** six pieces, twelve paints, records, in the MO2 mod `PAX`. No effects. The plugin from before is in `~/Games/pax-build/backup-buddy-1227`.
+
+- **Round 1, played (owner, 2026-12-27), and fixed the same day, not played again:**
+  - The dome's hood showed the robot's insides: its texture places fit none of the Protectron's sheets. It has a plain worn yellow of its own now (`enamel`).
+  - The valve wheel was sunk in the back of the shell: the back is pulled in (`tuck`).
+  - The shell's side flaps clipped the arms: each is now an elbow cuff on its forearm (`cuffup`, `cuffout`).
+  - The vice grips were too big and sank into the hands: 0.95 to 0.75 in size, and off the wrist (`vice`, `vt`, `vu`).
+- **Good (owner):** "the lift hands look nice". The face shows behind the glass (the owner's screenshot).
 
 ## Next
 1. The owner tries it on: the checklist in [`sheet.md`](sheet.md).

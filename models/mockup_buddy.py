@@ -23,8 +23,8 @@ BRUSH = T["paint"]([SRC, KAIJU, os.path.expanduser("~/Games/pax-build/extracted"
 Nif = L["Nif"]
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
-o = dict(dry=0, res=0, hatch=-9, size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
-         fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, claw=3, vice=.95, vt=7, vu=3, vv=.5, lantern=0, lamp=1.25, lampx=31, lampz=131, low=.95, lowx=17, lowz=101, tail=.8, tailx=32, tailz=127, lx=0, lz=108, cap=0, capz=61, chest=0)
+o = dict(dry=0, res=0, hatch=-9, tuck=.83, cuffup=5, cuffout=3, size=520, close=0, shell=1.12, shelly=-5, shellz=12.5, lean=0, posts=0, head=0, helm=1.3, helmy=1, helmz=147, whip=.4,
+         fender=.38, fx=31, fy=-6, fz=129, ftilt=14, fswap=1, tire=.64, tires=3, gaunt=0, wheel=.62, wheels=2, wt=9, wstep=9.5, wu=2, wv=2, knee=.97, kneez=60, toe=.92, toey=9, toez=9, mirror=1, claw=3, vice=.75, vt=15, vu=8, vv=.5, lantern=0, lamp=1.25, lampx=31, lampz=131, low=.95, lowx=17, lowz=101, tail=.8, tailx=32, tailz=127, lx=0, lz=108, cap=0, capz=61, chest=0)
 name = sys.argv[1]
 if "head=1" not in sys.argv:
     o["shellz"], o["chest"] = 19, 1                                        # the eyebot has no dome to line up: the shell rides higher and closes up to the chin
@@ -84,6 +84,20 @@ def work(r, g, b):
     return 214 * l, 164 * l, 74 * l
 
 
+def enamel():
+    """Plain worn yellow for the dome's hood: its texture places fit none of the Protectron's sheets (tried in game: it showed the robot's insides)."""
+    n, noise = int(o["res"]) or 512, runpy.run_path(HERE + "/kaijupaint.py")["noise"]
+    noise.__globals__["N"] = n
+    big, fine = noise(45, ((6, 1), (13, .6), (29, .35))), noise(7, ((37, 1), (83, .8), (190, .6)))
+    low, high, a, b = min(big), max(big), min(fine), max(fine)
+    out = bytearray()
+    for p, q in zip(big, fine):
+        p, q = (p - low) / (high - low), (q - a) / (b - a)
+        l = .84 + .16 * p + .06 * q
+        out += bytes((112, 108, 100)) if p < .3 and q > .74 else bytes((int(232 * l), int(182 * l), int(84 * l)))
+    return bytes(out)
+
+
 def put(q, tris, move, how=None, flat=None, on="Chest"):
     s = dict(q, verts=[move(p) for p in q["verts"]], ids=range(len(q["verts"])), on=on, how=how.__name__ if how else "", lit=flat)
     if "paint" in s and how:
@@ -141,19 +155,31 @@ def shell(p):
     return p[0] * k, p[1] * k + o["shelly"], (p[2] - 106) * k + 100 + o["shellz"]
 
 
+def tucked(p):
+    """The back of the shell pulled in toward the wearer, so that the frame's valve wheel stands clear of it."""
+    x, y, z = shell(p)
+    return x, y if y > o["hatch"] else o["hatch"] + (y - o["hatch"]) * o["tuck"], z
+
+
 ROBOT, GLASS = SRC + "/meshes/actors/robot/parts/", []
 for q in Nif(ROBOT + "frontarmorprotectronconstruction.nif").shapes():
     for g in loose(q):
         if o["posts"] or len(g) not in (332, 20):              # its two roll bars, hips to shoulders, and their clips: they would cross the way in
+            if len(g) == 104:                                # its two side flaps clipped the arms (in game): each is an elbow cuff on its own forearm now
+                side = 1 if sum(box(q, g)[0]) > 0 else -1
+                up = o["cuffup"]
+                put(q, g, lambda p: tuple(a + b for a, b in zip(shell(p), (side * (o["cuffout"] - .4236 * up), -.2898 * up, .8583 * up))), clean, on=limb(side, "Arm_ForeArm1"))
+                continue
             back = [t for t in g if sum(shell(q["verts"][i])[1] for i in t) / 3 < o["hatch"]]      # opens with the frame's hatch, as the raider's back plate does
-            put(q, [t for t in g if t not in back], shell, clean)
-            put(q, back, shell, clean, on="Tank_Armor")
+            put(q, [t for t in g if t not in back], tucked, clean)
+            put(q, back, tucked, clean, on="Tank_Armor")
 if o["head"]:
     # version 2: the hollowed-out Protectron dome, the wearer's own head behind its glass
     for q in Nif(SRC + "/meshes/actors/protectron/protectron.nif").shapes():
         if q["name"] == "ProtectronHead":
             hood, g = sorted(loose(q), key=len, reverse=True)[:2]      # the construction robot's own hood is a closed cone: this is the plain one's
-            put(q, hood, shell, work, on="dome")
+            put(q, hood, shell, None, on="dome")
+            kit[-1][1][0].update(paint=enamel(), how="enamel")
             print("glass", [[round(c, 1) for c in r] for r in box(q, g)])
             put(q, g, shell, None, 2, on="dome")
             GLASS.append(len(kit) - 1)

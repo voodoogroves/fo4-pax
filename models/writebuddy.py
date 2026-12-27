@@ -25,6 +25,7 @@ PIECES = kj["PIECES"]
 LIGHTS = {6: (1.0, .9, .62), 7: (1.0, .42, .03)}           # the mockup's lens colors: headlamp, running light
 LAMP = (0.0, 16.0, 101.0)                                  # the headlamp's point, in suit coordinates
 RES = 1024
+ENAMEL = (49, 68, 0)                                       # the hood's shine, strength and smoothness: measured on the shell's own sheet
 PLAIN = "materials/actors/CreateABot/ProtectronArmorCONSTRUCT.BGSM"      # the settings a shape without a material gets: its neighbor's, the shell's
 
 
@@ -46,13 +47,6 @@ def look_of(shape):
     shader = shape_data(src, name)["shader"]
     key = struct.unpack_from("<i", block_of(src, shader), 4)[0]
     return src, shader, src.string(key) if key >= 0 else ""
-
-
-def listed(shape):
-    """The textures named in the model itself, for a shape without a material (the Protectron's dome)."""
-    src, shader, _ = look_of(shape)
-    src.p = src.blocks[struct.unpack_from("<i", block_of(src, shader), 40)[0]][1]
-    return [src._sized().replace("\\", "/").removeprefix("textures/").removeprefix("Textures/") for _ in range(src._u("I"))]
 
 
 def emptied(model, bones):
@@ -182,14 +176,17 @@ def paint(kit, files, out):
             tex = shape.get("paint")
             if not isinstance(tex, (bytes, bytearray)) or len(tex) != 3 * RES * RES:
                 raise SystemExit("FAIL: no texture for %s" % look)
-            jobs[own(look or shape["of"][1], shape["how"])] = look, bytes(tex), None if look else listed(shape)
+            jobs[own(look or shape["of"][1], shape["how"])] = look, bytes(tex)
     for d in ("Textures/PAX", "Materials/PAX"):
         os.makedirs(os.path.join(out, d), exist_ok=True)
+    for name, colour in (("BuddyFlat_n", (128, 128, 255)), ("BuddyEnamel_s", ENAMEL)):
+        with open(os.path.join(out, "Textures/PAX", name + ".dds"), "wb") as f:
+            f.write(mk["dds"](bytes(colour) * 16, 4, False))
     kids = []
-    for name, (look, tex, maps) in jobs.items():
+    for name, (look, tex) in jobs.items():
         bgsm = open(files[(look or PLAIN).lower().replace("\\", "/")], "rb").read()
         with open(os.path.join(out, "Materials/PAX", name + ".bgsm"), "wb") as f:
-            f.write(mk["material"](bgsm, {0: "PAX/%s_d.dds" % name, 3: "", **({1: maps[1], 2: maps[7]} if maps else {})}, strings_of))
+            f.write(mk["material"](bgsm, {0: "PAX/%s_d.dds" % name, 3: "", **({} if look else {1: "PAX/BuddyFlat_n.dds", 2: "PAX/BuddyEnamel_s.dds"})}, strings_of))
         pid = os.fork()
         if pid == 0:
             ok = 1
