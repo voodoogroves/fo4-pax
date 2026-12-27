@@ -14,11 +14,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nifpreview import Nif  # noqa: E402
 
+VENOM = (0.35, 1.0, 0.15)       # Kaiju's poison
 SMOKE = (0.03, 0.03, 0.04)      # the particle colour: near-black, not the vanilla yellow-grey
 # name: (speed, speed variation, life span, life variation, gravity 1, gravity 2). The vanilla file is 30, 48, 0.67, 1.0, 180, 12.6.
 VARIANTS = {"A": (10.0, 12.0, 3.0, 1.5, 0.0, 0.0),        # slow, long-lived, no lift: hangs and thins out
             "B": (10.0, 12.0, 3.0, 1.5, -3.0, -1.0),      # the same, sinking slowly (the vanilla motion is 30, 48, 0.67, 1.0, 180, 12.6)
             "C": (10.0, 12.0, 3.0, 1.5, 0.0, 0.0),
+            "Smoke": (10.0, 12.0, 3.0, 1.5, 0.0, 0.0),    # Kaiju: A in poison green
             "D": (4.0, 4.0, 4.0, 2.0, -3.0, -1.0)}        # hanging fog, sinking slowly
 
 
@@ -119,6 +121,8 @@ def motes(meshes, out):
 def main(meshes, out, variant="A"):
     if variant == "K":                 # K: the death cloud on a kill's corpse: dark grey, the aura's purple, more motes
         return radiation(meshes, out, cloud=True, colour=DEATH, motes=2.0)
+    if variant == "Glow":              # Kaiju: the radiation cloud and motes in poison green
+        return radiation(meshes, out, cloud=True, colour=VENOM, motes=1.0)
     if variant in ("G", "H"):          # G: purple radiation, motes and cloud (torso); H: motes only (the other pieces)
         return radiation(meshes, out, cloud=variant == "G")
     if variant == "F":
@@ -135,7 +139,7 @@ def main(meshes, out, variant="A"):
         elif kind == "BSPSysSimpleColorModifier":
             # six fade percentages, then three RGBA colours: the vanilla first two are yellow-grey (0.30, 0.31, 0.22) and (0.50, 0.52, 0.27)
             for colour in (13 + 6 * 4, 13 + 6 * 4 + 16):
-                struct.pack_into("<3f", d, at + colour, *SMOKE)
+                struct.pack_into("<3f", d, at + colour, *(tuple(.4 * c for c in VENOM) if variant == "Smoke" else SMOKE))
         elif kind == "NiPSysGravityModifier":
             struct.pack_into("<f", d, at + 13 + 4 + 12 + 4, next(gravity))
     old, new = b"textures\\Effects\\FireFlameAtlas02_d.dds", b"textures\\effects\\smokegreyuniform_d.dds"   # same length: the flame atlas is yellow

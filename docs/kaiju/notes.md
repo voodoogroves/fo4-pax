@@ -42,7 +42,7 @@
 - **Real textures:** `tex=1`, drawn by `models/texfast.py`. The robot plates use one material, `wastelandrobotkit.bgsm`: dark olive and rust. Unpacked into `work/kaiju/src`: that, `brahmiluffhorns`, `brahmin_d`, the T-45's and `paframe01`'s, `pa_palette_d`, `pipegunpalette_d`, the pipe rifle's receiver, drum and barrels, `shared/black01_d`. Rebar, chain, corrugated plates, claws and jars are made up here and stay flat. No shine is drawn, so steel looks darker than it will in the game.
 - **Mockup:** `models/mockup_kaiju.py` (knobs in its docstring), pictures in `work/renders/kaiju/` on the Deck. Horns curling down run into the guns; up and forward are clear of them at rest. Not checked: the head turning, arms raised.
 
-## Test suit (looks only; second build played 2026-12-26, fourth installed and played 2026-12-26, fifth built, not installed yet)
+## Test suit (looks only; second build played 2026-12-26, fourth installed and played 2026-12-26, fifth installed 2026-12-26, not played yet)
 - `build/test/kaiju.sh` makes everything and installs the MO2 mod **PAX Kaiju Test** (`PAXKaijuTest.esp`, only Fallout4.esm as master, its own ids). It does not touch `PAX.esp`. Six pieces, one steel each, on a KAIJU TEST tab at the Chemistry Station. Vanilla T-45 stats, no effects.
 - Models: `models/writekaiju.py` runs the mockup and puts each part on the bone its `on(...)` names. Paint: `models/makekaiju.py`, 1024 and uncompressed, about 30 MB; compress before a release.
 - Bones: guns, cradles and shoulder plates ride the pauldrons; the drums ride with their guns. Claws and jars ride the forearms, the finned shells the upper arms.
@@ -82,7 +82,8 @@ Newest.
 - **Right shoulder's plate** had a rib through the gun barrel: turned 18 degrees back round the shoulder and moved out 2, 2.4 clear of the barrel; a strut still meets the underside of the receiver, out of sight (`padturn=`, `padout=`).
 - **Right shin's plate** is off the floor but pointed out: turned 16 degrees to the front, in line with the foot (`shinturn=`).
 - **Glowing eyes, green or yellow (owner):** a lit lens in each socket with a brighter slit in it, drawn with the training hat's bulb shader (`eyes=`). They light nothing around them; the headlamp is untouched. Two helmets to compare: Kaiju Helmet (green) and Kaiju Helmet (Yellow Eyes).
-- **Poison aura (owner: "kinda wondering"): not decided, not built.** Proposed: short range, weak damage over time, green haze; it goes when the torso breaks. The haze can come from the Dark Whisperer's particles (`models/writeaura.py`; what worked is in [`../whisperer/notes.md`](../whisperer/notes.md), "Aura effects"). It must spare settlers and companions when the player wears it. The planned right arm already poisons.
+- **Poison aura (owner): the look only for now; how it works is for another session. "It could be a tesla coil but poison."** Two test torsos, each with a green haze that does nothing to anyone: Kaiju Torso (Poison Glow), the Dark Whisperer's radiation cloud and motes in green, and Kaiju Torso (Poison Smoke), slow poison fumes. The plain Kaiju Torso has none. Built as [`../whisperer/notes.md`](../whisperer/notes.md), "Aura effects", says (`aura()` in `build_kaiju.py`, variants Glow and Smoke in `models/writeaura.py`). Not seen in the game yet; judge it while moving too.
+  - Proposed for the mechanics: short range, weak damage over time, on the torso so it stops when the torso breaks; it must spare settlers and companions when the player wears it.
 
 ## The fight (chat, 2026-12-26; nothing tested)
 - **His weakness is the fusion core (owner):** no extra one for now. It sits in plain sight between the spine rows (proposed).
