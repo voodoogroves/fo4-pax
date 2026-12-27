@@ -208,8 +208,9 @@ LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our m
 RECIPE_WARNING = SCRAPPY["general"]["recipe"]
 
 
-def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_mods=()):
-    """A new leg, torso, arm or helmet, its model mod and its recipe."""
+def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_mods=(), words=None, names=None, warning=None, category=PAX_CATEGORY):
+    """A new leg, torso, arm or helmet, its model mod and its recipe. words, names, warning, category: another Raider suit's texts, naming rules, recipe text and crafting tab (build/pal.py)."""
+    words = words or SCRAPPY[SCRAPPY_PART[name]]
     own_mod, own, own_recipe = ids
     health_, armor_, energy_, lining, weld_recipe, steel = stats
     def vanilla(kind, wanted):
@@ -233,11 +234,11 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
             keys = [k for (k,) in struct.iter_unpack("<I", data) if k not in MOD_KEYWORDS or k == RAIDER_SUIT]
             body += [u32("KSIZ", len(keys)), sub("KWDA", struct.pack("<%dI" % len(keys), *keys))]
         elif tag == "FULL":
-            body.append(text("FULL", SCRAPPY[SCRAPPY_PART[name]]["name"]))     # `name` itself is only our key
+            body.append(text("FULL", words["name"]))     # `name` itself is only our key
             if name in BUNDLE:                      # the mods that cannot sit in a slot
                 body.append(u32("EITM", BUNDLE[name]))
         elif tag == "DESC":
-            body.append(text("DESC", SCRAPPY[SCRAPPY_PART[name]]["description"]))
+            body.append(text("DESC", words["description"]))
         elif tag == "DATA":
             value, weight, health = struct.unpack("<IfI", data)
             body.append(sub(tag, struct.pack("<IfI", value, weight, health_)))
@@ -248,8 +249,8 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
             body.append(sub(tag, b"".join(struct.pack("<II", kind, energy_
                                                       if kind == ENERGY else amount) for kind, amount in pairs)))
         elif tag == "INRD":
-            body.append(u32("INRD", BLADED_NAMING if "Bladed" in name else
-                            BRICK_NAMING if "Brick" in name else OWN_NAMING))
+            body.append(u32("INRD", names or (BLADED_NAMING if "Bladed" in name else
+                            BRICK_NAMING if "Brick" in name else OWN_NAMING)))
         elif tag == "OBTE":
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag != "OBTS":
@@ -269,8 +270,8 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
         cost[item] = cost.get(item, 0) + n
     recipe = record("COBJ", own_recipe, b"".join([
         text("EDID", edids[2]), sub("FVPA", b"".join(struct.pack("<2I", *c) for c in cost.items())),
-        text("DESC", RECIPE_WARNING), u32("CNAM", own),
-        u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
+        text("DESC", warning or RECIPE_WARNING), u32("CNAM", own),
+        u32("BNAM", CHEMLAB), u32("FNAM", category), u32("INTV", 1)]))
     return omod, armo, recipe
 COPPER, LEATHER, CLOTH = 0x0001FA9C, 0x0001FAAE, 0x001223C7        # components
 ADHESIVE, ALUMINUM, SCREWS = 0x0001FAA5, 0x0001FA91, 0x0003D294
@@ -410,8 +411,9 @@ def fields_of(rec):
     return out
 
 
-def repairs(armors, recipes):
+def repairs(armors, recipes, ids=None):
     """A repair recipe for every piece that has a crafting recipe, copied from the vanilla piece it is made from."""
+    ids = ids or REPAIR_IDS                                     # another plugin brings its own (build/pal.py)
     names = {struct.unpack_from("<I", r, 12)[0]: dict(fields_of(r))["EDID"].rstrip(b"\0").decode() for r in armors}
     vanilla = {}
     for _, i, f in esp.records(str(GAME), {"COBJ"}):
@@ -425,11 +427,11 @@ def repairs(armors, recipes):
         if piece not in names:
             continue
         base = [item for item, _ in struct.iter_unpack("<2I", d["FVPA"]) if item in vanilla]
-        if len(base) != 1 or names[piece] not in REPAIR_IDS:
+        if len(base) != 1 or names[piece] not in ids:
             raise SystemExit("FAIL: no repair recipe for %s: add it to REPAIR_IDS, or its recipe has no one vanilla piece" % names[piece])
-        made[names[piece]] = record("COBJ", REPAIR_IDS[names[piece]], b"".join([
+        made[names[piece]] = record("COBJ", ids[names[piece]], b"".join([
             text("EDID", names[piece] + "Repair"), sub("FVPA", vanilla[base[0]]), text("DESC", ""), u32("CNAM", piece), u32("INTV", 1)]))
-    return [made[name] for name in REPAIR_IDS if name in made]
+    return [made[name] for name in ids if name in made]
 
 
 def build(extra=()):
