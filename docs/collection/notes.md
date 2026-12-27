@@ -1,5 +1,7 @@
 # Engineer collection: backstory and the unlock hunt
 
+**Newer (2026-12-27): what the tapes do, where each one goes and the build order are in [`tape-plan.md`](tape-plan.md).**
+
 Brainstormed 2026-11-28 on a phone (claude.ai); nothing built or tested. Shared goal and rules: [`../common.md`](../common.md). Tags: **(owner)** was stated by the owner; **(assistant)** is a suggestion, not agreed; **(unverified)** comes from guide sites or memory and needs checking in xEdit, the Creation Kit or in game.
 
 ## Paxton's fate (owner, 2026-12-05; locked)

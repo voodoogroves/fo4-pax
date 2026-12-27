@@ -4,7 +4,7 @@ What ships and in what order. How suits are built: [`production-spec.md`](produc
 
 ## 1.0
 
-All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 2026-12-23).
+All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 2026-12-23). A tenth, the construction worker, is a maybe, leaning yes; Aegis and Kaiju may also make it, not confirmed (owner, 2026-12-27).
 
 **Sets:**
 
@@ -20,14 +20,14 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Item | State | Notes |
 |---|---|---|
 | Finding a tape unlocks recipes | Proven in a test mod | [`lore/notes.md`](lore/notes.md) |
-| One tape per set | Not built | [`collection/notes.md`](collection/notes.md) |
+| One tape per set | Not built; places picked 2026-12-27 | [`collection/tape-plan.md`](collection/tape-plan.md) |
 | Master holotape and training menu | Test tape built 2026-12-03; ask whether it was played | [`lore/notes.md`](lore/notes.md) |
 | Training, one rank each: Stability Compensators, Crushing Blows, Guard Stance, Servo Control, Fire Suppression | Designed 2026-12-24, untested | [`balance-pass.md`](balance-pass.md) |
 | Training helmet | Model done, not in PAX | [`lore/notes.md`](lore/notes.md) |
 
 **Order:** one set at a time, Bulwark first (it tries out the new layout), then the other built sets, Sapper, Pharos, tapes, training, release.
 
-**Open for the owner:** where the tapes and the found helmet go; whether the helmet is still needed after training.
+**Open for the owner:** the exact spots for some tapes ([`collection/tape-plan.md`](collection/tape-plan.md), "Where they are"); whether the helmet is still needed after training.
 
 ## After 1.0
 
