@@ -23,6 +23,7 @@ FIRST_TAPE, FIRST_FLAG, FIRST_SECTION, INTRO, SPOILERS, FIRST_SPOILER, FIRST_SPO
     0x02000C42, 0x02000C19, 0x02000C22, 0x02000C2B, 0x02000C2C, 0x02000C2D, 0x02000C36)
 TRAINING_FLAG, TRAINING_SPOILER, TRAINING_SPOT, TRAINING_TAPE, TRAINING = 0x02000C4B, 0x02000C4E, 0x02000C4F, 0x02000C50, "advanced training"
 LOOKS_LIKE = 0x000D3CB9                                  # RR201TomsHolotape: a vanilla plain item with a holotape's model
+MODEL = "PAX\\Tapes\\Tape.nif"
 GET_GLOBAL_VALUE, RETURN = 74, ("Return", 5, 10, 0, [])
 NOT_SOLD = ("PAXJuggernaut", "PAXKaiju")                 # no tape: hidden from players by PAXShowSingleSets
 SCRIPT = "Fragments:Terminals:PAXTapes"
@@ -87,12 +88,14 @@ def gate(parts):
 
 
 def tape(form, edid, name):
-    """A plain item that looks like a holotape, with the script that unlocks and removes it."""
+    """A plain item that looks like a holotape in our own colors (models/maketape.py), with the script that unlocks and removes it."""
     body = []
     for tag, data in vanilla("MISC", LOOKS_LIKE):
         if tag == "EDID":
             body += [text("EDID", edid), attached_script("PAX:SuitTape")]
-        else:
+        elif tag == "MODL":
+            body.append(text("MODL", MODEL))
+        elif tag != "MODT":                              # the vanilla model's texture list, which ours does not match
             body.append(text("FULL", name) if tag == "FULL" else sub(tag, data))
     return record("MISC", form, b"".join(body))
 
