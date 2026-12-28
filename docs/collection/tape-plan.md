@@ -25,7 +25,7 @@ Proposed details:
 |---|---|---|---|
 | Scrappy Raider | The overpass near Outpost Zimonja | owner | How you get up there |
 | Bulwark | Fort Hagen, the power armor station with the tank | owner | Which cell |
-| Super T-45 | Weston Water Treatment | owner | Exact spot |
+| Super T-45 | Weston Water Treatment, the control room on the roof, with all six super mutant pieces | owner | **Built 2026-12-27, not played.** Two more of the pieces (bladed helmet, heavy gauntlets) already lie at Weston in the base game |
 | Sapper | Near the Railroad | owner | Exact spot |
 | Berserker | The Red Rocket near Big John's Salvage, with the sentry bot | owner | The sentry bot |
 | Cherry Bomb | Near the Atom Cats' garage | owner | Exact spot; keep it free to take, not theft |

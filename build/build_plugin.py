@@ -486,12 +486,15 @@ def build(extra=()):
     tapes.gate(parts)                                           # a suit's recipes show once its tape is found (build/tapes.py)
     parts["COBJ"][:0] = repairs(parts["ARMO"], parts["COBJ"])     # before the crafting recipes, so that a search finds them first
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups
+    import places
+    placed, more = places.groups()                              # what lies in the world, under copies of its cells
+    count += more
     # The next free ID is above every record here. IDs are never reused: saves hold them.
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x990)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8)),
         text("MAST", "DLCNukaWorld.esm"), sub("DATA", bytes(8))]), flags=0x200)
-    return header + b"".join(group(tag, records) for tag, records in groups)
+    return header + b"".join(group(tag, records) for tag, records in groups) + placed
 
 
 if __name__ == "__main__":

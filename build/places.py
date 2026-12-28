@@ -1,0 +1,112 @@
+"""Where our things lie in the world: the suit tapes and what goes with them. Imported by build_plugin.build().
+
+To put something in a vanilla cell the plugin must hold a copy of that cell's record (and, outdoors, of the worldspace's), with our new references under it.
+The copies are the base game's own bytes: no vanilla reference is touched, so the cell's precombined meshes and visibility stay valid (proven for a light
+plugin in fo4-regalia-of-mystery; Alexandria, fo4-world-placement). Every cell here is listed in docs/compatibility.md.
+Positions: stand on the spot and type "player.getpos x", "y", "z". Loose things drop onto what is under them, so give the height of the surface or a little more.
+Ids: 0x02000C51 on, never reused. **A placed thing keeps its id when it moves;** in a save that has already seen it, it may stay where it was.
+"""
+import mmap
+import struct
+import zlib
+
+import esp
+import supert45
+from build_plugin import GAME, record, sub, text, u32
+
+NO_RESPAWN = 0x40000000                                  # once taken, gone for good
+COMMONWEALTH = 0x0000003C
+NAMES = {COMMONWEALTH: "Commonwealth"}                   # the base game keeps names in a separate file, which our plugin does not have
+SUPER_TAPE = 0x02000C44
+DESK, FLOOR = 1222.0, 1164.0                             # heights in Weston's rooftop control room
+
+# cell: [(our id, what, x, y, z, turn in radians)]
+PLACES = {
+    0x0000E431: [                                        # WestonWaterTreatmentExt02: the control room on the roof (owner: "on the roof")
+        (0x02000C51, SUPER_TAPE, -64166.0, -1022.0, DESK, 1.2),
+        (0x02000C52, supert45.SM_HELMET, -64168.0, -978.0, DESK + 1, 0.4),
+        (0x02000C53, supert45.HEAVY_ARMOR, -64072.0, -1010.0, FLOOR, 2.4),
+        (0x02000C54, supert45.GAUNTLET, -64004.0, -1000.0, FLOOR, 0.9),
+        (0x02000C55, supert45.CHAINS, -64062.0, -1100.0, FLOOR, 0.0),
+        (0x02000C56, supert45.CAGE_HELMET, -64000.0, -1062.0, FLOOR, 5.2),
+        (0x02000C57, supert45.BLADED_HELMET, -64022.0, -1100.0, FLOOR, 3.6),
+    ],
+}
+
+
+def grup(head, body):
+    """A group with a vanilla group's own label, kind and stamps, round our content."""
+    return b"GRUP" + struct.pack("<I", len(body) + 24) + head[8:24] + body
+
+
+def children(kind, label, body):
+    return b"GRUP" + struct.pack("<IIIII", len(body) + 24, label, kind, 0, 0) + body
+
+
+def copied(rec, drop=()):
+    """A vanilla record as it is, uncompressed, without the fields in drop, and with its name written out."""
+    flags, form = struct.unpack_from("<II", rec, 8)
+    data = rec[24:]
+    if flags & 0x40000:
+        data, flags = zlib.decompress(data[4:]), flags & ~0x40000
+    names = [d for t, d in esp.subs(data) if t == "FULL"]
+    if drop or names:
+        if names and form not in NAMES:
+            raise SystemExit("FAIL: %08X has a name: add it to NAMES" % form)
+        fields = [(t, d) for t, d in esp.subs(data) if t not in drop]
+        if any(len(d) > 0xFFFF for _, d in fields):
+            raise SystemExit("FAIL: %08X has an oversize field" % form)
+        data = b"".join(text(t, NAMES[form]) if t == "FULL" else sub(t, d) for t, d in fields)
+    return rec[:4] + struct.pack("<II", len(data), flags) + rec[12:24] + data
+
+
+def groups():
+    """(bytes, how many records and groups they hold): the top groups for the cells in PLACES."""
+    found = {}                                           # cell: (the groups round it, outermost first; its worldspace's record; its own)
+    with open(GAME, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
+        def walk(at, end, above, world):
+            while at + 24 <= end:
+                size, = struct.unpack_from("<I", m, at + 4)
+                if m[at:at + 4] == b"GRUP":
+                    kind, = struct.unpack_from("<I", m, at + 12)
+                    if kind not in (6, 8, 9, 10) and (kind or m[at + 8:at + 12] in (b"CELL", b"WRLD")):      # not into a cell's own content
+                        walk(at + 24, at + size, above + [m[at:at + 24]], world)
+                    at += size
+                    continue
+                form, = struct.unpack_from("<I", m, at + 12)
+                if m[at:at + 4] == b"WRLD":
+                    world = (at, size)
+                elif m[at:at + 4] == b"CELL" and form in PLACES:
+                    found[form] = (above, m[world[0]:world[0] + 24 + world[1]] if world else None, m[at:at + 24 + size])
+                at += 24 + size
+        walk(0, len(m), [], None)
+    if set(found) != set(PLACES):
+        raise SystemExit("FAIL: cells not found: %s" % ["%X" % c for c in set(PLACES) - set(found)])
+    ids = [row[0] for rows in PLACES.values() for row in rows]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("FAIL: a placed id is used twice")
+
+    def nest(cells, depth):
+        """The cells that share the groups down to this depth, inside the rest of their groups."""
+        out, count, by = [], 0, {}
+        for cell in cells:
+            above = found[cell][0]
+            by.setdefault(above[depth] if depth < len(above) else None, []).append(cell)
+        for head, inside in by.items():
+            if head is None:
+                for cell in inside:
+                    refs = [record("REFR", own, b"".join([u32("NAME", what), sub("DATA", struct.pack("<6f", x, y, z, 0, 0, turn))]), NO_RESPAWN)
+                            for own, what, x, y, z, turn in PLACES[cell]]
+                    out += [copied(found[cell][2]), children(6, cell, children(9, cell, b"".join(refs)))]
+                    count += 3 + len(refs)
+                continue
+            body, n = nest(inside, depth + 1)
+            if depth == 0 and head[8:12] == b"WRLD":     # the worldspace's record comes first; its lookup tables are left out, as xEdit does
+                worlds = {found[cell][1] for cell in inside}
+                if len(worlds) != 1:
+                    raise SystemExit("FAIL: places.py knows one worldspace so far")
+                body, n = copied(worlds.pop(), ("OFST", "RNAM", "CLSZ")) + body, n + 1
+            out.append(grup(head, body))
+            count += 1 + n
+        return b"".join(out), count
+    return nest(sorted(PLACES), 0)

@@ -5,7 +5,7 @@ Edit the words after each colon. Keep every text on one line.
 - `name` is the tape's name in the world. `description` is the suit's section on the master tape. `hint` and `spot` are the first two steps in Spoilers; the third is "Unlock this set".
 - `advanced training` is the tape that opens Advanced Training: its name, and its page in Spoilers.
 - `read this first` and `spoilers` are the master tape's own two entries.
-- The spots come from `../collection/tape-plan.md`. **No tape is placed yet.**
+- The spots come from `../collection/tape-plan.md`. **Placed so far: Super T-45** (`build/places.py`).
 - To see a change: close the game, then run `build/text-quick.sh`.
 - **All of this is placeholder text by the assistant, 2026-12-27.** The stories are still to write.
 
@@ -30,7 +30,7 @@ spot: The Red Rocket near Big John's Salvage, with the sentry bot.
 name: PAX Tape - Super T-45
 description: PLACEHOLDER. The Super T-45 plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Something green moved into the waterworks.
-spot: Weston Water Treatment.
+spot: Weston Water Treatment Plant: up through the hatch onto the roof, then the small control room. It is on a desk, with the mutant gear the suit needs around it.
 
 ## cherry bomb
 name: PAX Tape - Cherry Bomb
