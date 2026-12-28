@@ -24,7 +24,7 @@ spot: Fort Hagen: the small camp beside the tank, with a cooking fire. It is on 
 name: PAX Tape - Berserker
 description: PLACEHOLDER. The Berserker plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Fill up at a rocket, but mind what guards the junk.
-spot: The Red Rocket near Big John's Salvage, with the sentry bot.
+spot: The Red Rocket near Big John's Salvage, with the sentry bot. It is in the garage, on the lowest shelf of the metal rack.
 
 ## big brother
 name: PAX Tape - Big Brother

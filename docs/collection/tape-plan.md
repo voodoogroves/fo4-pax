@@ -27,7 +27,7 @@ Proposed details:
 | Bulwark | Fort Hagen, the camp beside the tank, with a cooking fire (not a power armor station): on the cart with the lantern | owner | **Built 2026-12-27, not played** |
 | Big Brother | Weston Water Treatment, the control room on the roof, with four of the six super mutant pieces | owner | **Built 2026-12-27, not played.** The other two (bladed helmet, heavy gauntlets) already lie at Weston in the base game (owner: place only the four) |
 | Sapper | Near the Railroad | owner | Exact spot |
-| Berserker | The Red Rocket near Big John's Salvage, with the sentry bot | owner | The sentry bot |
+| Berserker | The Red Rocket near Big John's Salvage, with the sentry bot: in the garage, the metal rack's lowest shelf | owner | **Built 2026-12-27, not played** |
 | Cherry Bomb | Near the Atom Cats' garage | owner | Exact spot; keep it free to take, not theft |
 | Dark Whisperer | Museum of Witchcraft | owner | Inside or outside |
 | Pharos | Brooke's Head Lighthouse, Far Harbor | owner | Its shed has a power armor station and an empty frame *(web)* |
