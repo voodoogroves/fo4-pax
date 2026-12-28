@@ -1,4 +1,4 @@
-# Super T-45: names, descriptions and abilities
+# Big Brother: names, descriptions and abilities
 
 Edit the words after each colon. Keep every text on one line.
 
@@ -10,19 +10,19 @@ Edit the words after each colon. Keep every text on one line.
 - `material` is added to the end of the torso's description. `material name` is the name on that mod (a first draft by the assistant, 2026-12-26).
 
 ## general
-word: Super T-45
+word: Big Brother
 recipe: Uses up a T-45 {part}, yours or one in the workshop, and {item}. Nothing from the {kind} carries over. Keep any you value out of both.
 material name: Lead Plating
 material: Lead plating: every piece keeps out radiation.
 
 ## torso
-name: Super T-45 Torso
+name: Big Brother Torso
 description: A T-45 torso with a super mutant's Heavy Armor plate on the chest and a waistcloth hanging from it. Motion-Assist Servos: +2 Strength.
 abilities: Motion-Assist Servos (+2 Strength).
 made from: a super mutant's Heavy Armor
 
 ## left arm
-name: Super T-45 Left Arm
+name: Big Brother Left Arm
 description: A T-45 left arm with a super mutant's Heavy Gauntlet as a shield. Braced, so the melee hits that push through your block hurt less.
 abilities: Braced, as strong as the vanilla mod: less melee damage while blocking.
 lining name: Lining C, Braced
@@ -30,25 +30,25 @@ lining description: Lining C armor, braced for blocking.
 made from: a super mutant's Heavy Gauntlets
 
 ## right arm
-name: Super T-45 Right Arm
+name: Big Brother Right Arm
 description: A T-45 right arm with a super mutant's Bladed Helmet worn on the shoulder, and a cloth wrap. +1 Strength.
 abilities: +1 Strength.
 made from: a super mutant's Bladed Helmet
 
 ## left leg
-name: Super T-45 Left Leg
+name: Big Brother Left Leg
 description: A T-45 left leg with a super mutant's Cage Helmet as a knee guard, and cloth wraps. +1 Strength.
 abilities: +1 Strength.
 made from: a super mutant's Cage Helmet
 
 ## right leg
-name: Super T-45 Right Leg
+name: Big Brother Right Leg
 description: A T-45 right leg with super mutant chains round the shin, and a cloth wrap. +1 Strength.
 abilities: +1 Strength.
 made from: super mutant chains
 
 ## helmet
-name: Super T-45 Helmet
+name: Big Brother Helmet
 description: A T-45 helmet under a bearskin cowl, from a super mutant's helmet and a yao guai hide. Wear all six pieces and super mutants take you for one of their own, until you hit one.
 abilities: Super mutant disguise (needs all six pieces): one hit on a mutant blows it, and it comes back after 20 quiet seconds.
 made from: a super mutant's Helmet and a Yao Guai Hide

@@ -17,7 +17,7 @@ from build_plugin import attached_script, condition, fields_of, record, sub, tex
 from cherrybomb import vanilla
 from training import SOURCES, fragment, terminal
 
-SUITS = (("bulwark", "PAXSentry"), ("berserker", "PAXBerserker"), ("super t-45", "PAXSuper"), ("cherry bomb", "PAXCherryBomb"), ("pack pouncer", "PAXBearOwl"),
+SUITS = (("bulwark", "PAXSentry"), ("berserker", "PAXBerserker"), ("big brother", "PAXSuper"), ("cherry bomb", "PAXCherryBomb"), ("pack pouncer", "PAXBearOwl"),
          ("dark whisperer", "PAXWhisp"), ("scrappy raider", "PAXScrap"), ("sapper", "PAXSapper"), ("pharos", "PAXPharos"))      # section in text.md, how its pieces' editor ids start
 FIRST_TAPE, FIRST_FLAG, FIRST_SECTION, INTRO, SPOILERS, FIRST_SPOILER, FIRST_SPOT = (
     0x02000C42, 0x02000C19, 0x02000C22, 0x02000C2B, 0x02000C2C, 0x02000C2D, 0x02000C36)

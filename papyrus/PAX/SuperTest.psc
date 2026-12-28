@@ -1,5 +1,5 @@
 Scriptname PAX:SuperTest
-{Console helpers for the Super T45 tests: cgf "PAX:SuperTest.Disguise" and so on.}
+{Console helpers for the Big Brother tests: cgf "PAX:SuperTest.Disguise" and so on.}
 
 Form Function Ours(int id) global
 	return Game.GetFormFromFile(id, "PAXSuperTest.esp")

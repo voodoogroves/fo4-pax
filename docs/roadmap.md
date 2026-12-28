@@ -10,7 +10,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 
 | Set | Built? | In 1.0 |
 |---|---|---|
-| Scrappy Raider, Super T-45, Cherry Bomb, Pack Pouncer, Dark Whisperer, Bulwark, Berserker | Yes | Yes |
+| Scrappy Raider, Big Brother, Cherry Bomb, Pack Pouncer, Dark Whisperer, Bulwark, Berserker | Yes | Yes |
 | Sapper | Six pieces built, not played | Yes |
 | Pharos | Beacon test only | Yes |
 | Nuka-World sentry | Paused | No |
@@ -20,7 +20,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Item | State | Notes |
 |---|---|---|
 | Finding a tape unlocks recipes | Proven in a test mod | [`lore/notes.md`](lore/notes.md) |
-| One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), played; placing them has started (`build/places.py`, Super T-45 first); places picked | [`collection/tape-plan.md`](collection/tape-plan.md) |
+| One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), played; placing them has started (`build/places.py`, Big Brother first); places picked | [`collection/tape-plan.md`](collection/tape-plan.md) |
 | Master holotape and training menu | Test tape played and working (owner, 2026-12-27). A first plain tape with only the training is in PAX and works; got by console | [`lore/notes.md`](lore/notes.md) |
 | Training, one rank each: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, Looming Presence | Built 2026-12-27 (`build/training.py`); learning them, Fire Suppression and Looming Presence played, the other four not checked; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
 | Training tape | In PAX since 2026-12-27 (`build/tapes.py`): taking it opens Advanced Training. Not placed in the world. The training helmet is out of 1.0 (owner); its model stays in the test mod | [`lore/notes.md`](lore/notes.md) |
@@ -29,7 +29,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 
 **Open for the owner:** the exact spots for some tapes ([`collection/tape-plan.md`](collection/tape-plan.md), "Where they are").
 
-**Recipe ingredients (owner, 2026-12-27):** a special ingredient is something you would go out and get on purpose; other junk is paid in materials (table in [`balance-pass.md`](balance-pass.md)). No junk recipes, Scrappy's three are gone. **To do:** the base game has only two of each super mutant piece lying around, so the four that are not already at Weston lie beside the Super T-45 tape there (built 2026-12-27, not played).
+**Recipe ingredients (owner, 2026-12-27):** a special ingredient is something you would go out and get on purpose; other junk is paid in materials (table in [`balance-pass.md`](balance-pass.md)). No junk recipes, Scrappy's three are gone. **To do:** the base game has only two of each super mutant piece lying around, so the four that are not already at Weston lie beside the Big Brother tape there (built 2026-12-27, not played).
 
 ## After 1.0
 
@@ -38,7 +38,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 - **Suit ideas:** Devil X-02, Quantum X-01, Nuka-World T-51 ([`sets/notes.md`](sets/notes.md)); Warmonger Assaultron plates; Hellfire, Ultracite and Excavator frames; a slim Assaultron-style frame (its own project).
 - **Aegis** (was Juggernaut), a brute T-51 in sentry bot and tank armor; a prototype since 2026-12-25 ([`juggernaut/handoff.md`](juggernaut/handoff.md)).
 - **The Nuka-World sentry**, paused ([`nuka-sentry/notes.md`](nuka-sentry/notes.md)).
-- **Super T-45's voice lines** ([`sets/notes.md`](sets/notes.md)).
+- **Big Brother's voice lines** ([`sets/notes.md`](sets/notes.md)).
 - **Separate work, not PAX (owner, 2026-12-27):** the weapons (`PAX-Weapons.esp`, branch `feature/pax-weapons`) and Settlement PAL ([`pal/handoff.md`](pal/handoff.md)). Each is its own mod with its own handoff, may live in this repo, and holds up nothing in PAX. The weapons' design notes: Rhodes `scratch/weapon-pack/`. Notes: [`attachments/notes.md`](attachments/notes.md), last section.
 - **A BioCommMesh helmet mod for ordinary power armor** (owner, 2026-12-27: "potential", later): chems last 50% longer, fitted at the workbench. For now only Scrappy's helmet has it.
 - **Training:** Force Entry (bash open locks up to your Basher rank; the first one after 1.0, proposed), Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).

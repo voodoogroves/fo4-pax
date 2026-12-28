@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Super T-45's records (the T-45 dressed in super mutant armor), for build_plugin.py: six craftable pieces, their locked mods, the
+"""Big Brother's records (the T-45 dressed in super mutant armor), for build_plugin.py: six craftable pieces, their locked mods, the
 mutant disguise and the recipes. Standard library. What each piece does: docs/super/sheet.md.
 
 Each piece is a copy of a vanilla T-45 piece with our model (models/writesuper.py: PAX\\Armor\\SuperT45*.nif) and a default combination of
@@ -124,7 +124,7 @@ def piece(ids, vanilla_piece, model_mod, model, edid, items, part):
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),
         text("DESC", TEXT["general"]["recipe"].format(part=part, item=words["made from"], kind=part.split()[-1])),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)] + [sub("CTDA", d) for d in checks]))
-    return omod, armo, recipe, enchantment(ench, edid + "Ench", "Super T-45 " + part.split()[-1].capitalize(), part)
+    return omod, armo, recipe, enchantment(ench, edid + "Ench", "Big Brother " + part.split()[-1].capitalize(), part)
 
 
 def disguise():
@@ -141,9 +141,9 @@ def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     omods, armors, recipes, enchantments = (list(x) for x in zip(*(piece(*p) for p in PIECES)))
     spell, count = disguise()
-    word = TEXT["general"]["word"] + " T-45"
+    word = TEXT["general"]["word"]
     return [("MGEF", [script_effect(DISGUISE_EFFECT, "PAXSuperDisguiseEffect", "PAX:SuperDisguise", "Super Mutant Disguise"),
-                      script_effect(PIECE_EFFECT, "PAXSuperPieceEffect", "PAX:SuperPiece", "Super T45 Piece"),
+                      script_effect(PIECE_EFFECT, "PAXSuperPieceEffect", "PAX:SuperPiece", "Big Brother Piece"),
                       script_effect(HELMET_EFFECT, "PAXSuperHelmetEffect", "PAX:SuperHelmet", "Super Mutant Disguise")]),
             ("GLOB", [count]), ("ENCH", enchantments), ("SPEL", [spell]), ("ARMO", armors), ("COBJ", recipes),
             ("OMOD", omods + [braced_lining()]),

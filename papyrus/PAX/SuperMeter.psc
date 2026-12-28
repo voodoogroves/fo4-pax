@@ -1,5 +1,5 @@
 Scriptname PAX:SuperMeter extends ActiveMagicEffect
-{Test readout for the Super T45 shield: reports each drop in the player's health, and whether they
+{Test readout for the Big Brother shield: reports each drop in the player's health, and whether they
 were blocking, so damage can be compared with the shield perk on and off.}
 
 int Property LookTimer = 1 AutoReadOnly

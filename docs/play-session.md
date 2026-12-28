@@ -34,7 +34,7 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Tapes | `cgf "PAX:Tapes.Drop" 0` drops one at your feet (0 to 8). It can be taken but not played. After taking it: a message pointing to PAX Field Notes, the suit's six recipes, its section on that tape, and the item is gone | 2026-12-27, first version, a real holotape: Bulwark's recipes were added. It offered Play and Advanced Training was open too, so both were changed the same day. **The new version works, played the same day (owner)** |
 | Tapes | Spoilers: hint, exact spot, "Unlock this set". Still unlocked after save and reload. For the suit checks: `cgf "PAX:Tapes.FindAll"` | |
 | Training tape | `cgf "PAX:Tapes.DropTraining"`. Before: no Advanced Training on PAX Field Notes. After taking it: a message, the entry is there, the tape is gone | The same unlock worked from a helmet, 2026-12-27 (owner), then became a tape. The tape itself is not played |
-| Places | Super T-45 at Weston Water Treatment, the rooftop control room: the tape on the desk, four super mutant pieces around it (helmet, cage helmet, chains, heavy armor); the game's own gauntlets and bladed helmet elsewhere at the plant, nothing floating or sunk, all free to take. The scenery and frame rate are normal | |
+| Places | Big Brother at Weston Water Treatment, the rooftop control room: the tape on the desk, four super mutant pieces around it (helmet, cage helmet, chains, heavy armor); the game's own gauntlets and bladed helmet elsewhere at the plant, nothing floating or sunk, all free to take. The scenery and frame rate are normal | |
 | Recipes | The new ingredients show at the chemistry station: 3 Nuka-Cherry on Cherry Bomb's torso, Fury on Berserker's, 3 frag grenades on Sapper's. No teddy bear, pot or hubcap recipes on the PAX tab | |
 | Training | Setup: `cgf "PAX:Tapes.DropTraining"` and take it (it gives PAX Field Notes and opens the training), then `cgf "PAX:Training.GiveNeeds"` for the six perks. Each page: Confirm takes the right stat, the perk shows in the Pip-Boy; without the needed perk, no Confirm and the page says why | All five learned, 2026-12-27. Not reported: the wording of the pages |
 | Training | Blast Drill (replaced Guard Stance): learn it, then the same grenade at your feet costs about a quarter less health in power armor than before. With Sapper's Dense arm, less again | |
@@ -42,11 +42,11 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Training | Fire Suppression: standing in fire and burning after a molotov do no damage in power armor, and do on foot. Do the flames still show? | "Seems to work" (owner, 2026-12-27). Not reported: whether flames still show |
 | Training | Stability Compensators: fewer or smaller staggers from a live enemy. Crushing Blows (10%) and Servo Control (4%) are too small to judge by eye: only check that nothing breaks | |
 | Aegis, Kaiju | Not on the PAX tab in a normal game; there after `set PAXShowSingleSets to 1` | |
-| All | Effects work without the set's torso (except Super T-45's disguise) | |
+| All | Effects work without the set's torso (except Big Brother's disguise) | |
 | All nine | The material's effect (each [sheet](suits.md)'s Material line), and no paint offered at the workbench | |
 | Bulwark | The play checklist in its [sheet](sentry/sheet.md) | |
 | Berserker | The play checklist in its [sheet](berserker/sheet.md) | |
-| Super T-45 | The play checklist in its [sheet](super/sheet.md) | |
+| Big Brother | The play checklist in its [sheet](super/sheet.md) | |
 | Pack Pouncer | The play checklist in its [sheet](bearowl/sheet.md); the leap and the sputter are done | |
 | Dark Whisperer | The play checklist in its [sheet](whisperer/sheet.md); the cooldowns after a relaunch | |
 | Cherry Bomb | The play checklist in its [sheet](cherrybomb/sheet.md) | |

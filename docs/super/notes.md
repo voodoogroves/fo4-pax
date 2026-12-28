@@ -1,4 +1,4 @@
-# Super T45: notes
+# Big Brother (was Super T-45 until 2026-12-27): notes
 
 Earlier notes: [`../sets/notes.md`](../sets/notes.md).
 

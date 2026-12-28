@@ -1,5 +1,5 @@
 Scriptname PAX:SuperPiece extends ActiveMagicEffect
-{One Super T-45 piece, worn. PAX.esp puts this on an effect of every piece's enchantment, so it runs
+{One Big Brother piece, worn. PAX.esp puts this on an effect of every piece's enchantment, so it runs
 while the piece is worn. Each piece only counts itself in a global; the helmet (PAX:SuperHelmet) reads it.}
 
 ; The set: six pieces (left arm, right arm, torso, helmet, left leg, right leg).
