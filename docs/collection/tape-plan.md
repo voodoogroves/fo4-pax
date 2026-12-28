@@ -57,6 +57,7 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 **Tested (owner, 2026-12-27): menu entries on a holotape do show and hide by condition,** and the page redraws by itself after a choice. A page shows one text only, the first that fits, so give each state its own full text. `build/test/training.sh` builds the test tape.
 
 ## Open
+- A scavenger hunt quest: the first tape points to the workshop, then to the nearest missing tape. An idea in [`hunt.md`](hunt.md); a test of one interior room decides when.
 - Pax's office, a hideout in Boston: an idea in [`office.md`](office.md). Where, and in 1.0 or after?
 - Kaiju: in 1.0 or after? (Aegis is after.)
 - The stories and special materials for each suit: the next thing to write.
