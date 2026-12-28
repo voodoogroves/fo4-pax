@@ -9,6 +9,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 - **It overrides only the cells our things lie in (since 2026-12-27), and the Commonwealth worldspace record that comes with an outdoor cell.** Both are the base game's own bytes (the worldspace without its lookup tables); nothing vanilla in them is moved or removed, so precombines and previs stay valid. A mod that edits one of these cells' own record (lighting, water, rebuilt precombines) or the worldspace record should load after PAX. `build/places.py` has the list:
   - `WestonWaterTreatmentExt02` (`0000E431`): the Big Brother tape and four super mutant pieces. 191 installed plugin files were read; none edits it.
   - The overpass by Outpost Zimonja (`0000DD0E`, grid -4, 23): the Scrappy Raider tape. Not yet checked against the installed plugins.
+  - The camp by the tank at Fort Hagen (`0000E438`): the Bulwark tape. Not yet checked against the installed plugins.
 - New records only (own ID range `0x020008xx` to `0x020009xx`, the high byte 02 because Nuka-World is the second master): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 

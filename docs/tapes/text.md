@@ -18,7 +18,7 @@ spoilers: Out of character: where every tape is, one step at a time. A hint firs
 name: PAX Tape - Bulwark
 description: PLACEHOLDER. The Bulwark plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Up north-west, where the army parked something with treads.
-spot: Fort Hagen: the power armor station with the tank.
+spot: Fort Hagen: the small camp beside the tank, with a cooking fire. It is on the cart with the lantern.
 
 ## berserker
 name: PAX Tape - Berserker
