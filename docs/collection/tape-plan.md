@@ -62,3 +62,4 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 - The stories and special materials for each suit: the next thing to write.
 - Pax: he or she?
 - **Tape colors** (owner, 2026-12-28): the ten tapes wear Bulwark's hazard orange with bone, so they stand out and read as PAX's own. **Built 2026-12-28, not played** (`models/maketape.py`, `build/tape-paint.sh`): our own copy of the vanilla holotape's model and color texture; vanilla holotapes are untouched.
+- **A small pulsing light on the tapes** (owner, 2026-12-28: a slow flash, more like a pulse): green, in the middle of the grey disc. Two versions built as a test, not played (`build/test/led.sh`); the ten real tapes have none until the owner picks.
