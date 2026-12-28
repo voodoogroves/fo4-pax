@@ -1,5 +1,5 @@
 Scriptname PAX:Tapes
-{The nine suit tapes, by number (build/tapes.py, SUITS). Console helpers: cgf "PAX:Tapes.Drop" 0, "PAX:Tapes.DropHelmet", "PAX:Tapes.FindAll", "PAX:Tapes.Lock", "PAX:Tapes.Status".}
+{The nine suit tapes, by number (build/tapes.py, SUITS). Console helpers: cgf "PAX:Tapes.Drop" 0, "PAX:Tapes.DropTraining", "PAX:Tapes.FindAll", "PAX:Tapes.Lock", "PAX:Tapes.Status".}
 
 Form Function Ours(int id) global
 	return Game.GetFormFromFile(id, "PAX.esp")
@@ -11,6 +11,10 @@ EndFunction
 
 GlobalVariable Function Found(int n) global
 	return Ours(0xC19 + n) as GlobalVariable
+EndFunction
+
+Form Function TrainingTape() global
+	return Ours(0xC50)
 EndFunction
 
 GlobalVariable Function FoundTraining() global
@@ -47,7 +51,7 @@ Function Unlock(int n) global
 	GiveNotes()
 EndFunction
 
-; The training helmet taken, or "Unlock the training" in Spoilers: Advanced Training opens.
+; The training tape taken, or "Unlock the training" in Spoilers: Advanced Training opens.
 Function UnlockTraining() global
 	if FoundTraining().GetValue() < 1.0
 		FoundTraining().SetValue(1.0)
@@ -68,9 +72,9 @@ Function Drop(int n) global
 	Game.GetPlayer().PlaceAtMe(Tape(n))
 EndFunction
 
-; Console: the training helmet at your feet.
-Function DropHelmet() global
-	Game.GetPlayer().PlaceAtMe(Ours(0xC4C))
+; Console: the training tape at your feet.
+Function DropTraining() global
+	Game.GetPlayer().PlaceAtMe(TrainingTape())
 EndFunction
 
 ; Console: every suit and the training unlocked.
@@ -84,7 +88,7 @@ Function FindAll() global
 	Status()
 EndFunction
 
-; Console: as if nothing was ever found. The master tape goes too; what you learned and the helmet stay.
+; Console: as if nothing was ever found. The master tape goes too; what you learned stays.
 Function Lock() global
 	int n = 0
 	while n < 9

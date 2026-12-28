@@ -1,6 +1,6 @@
 # Tape plan: what the tapes do and where they are
 
-From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026-12-27, not played): tapes, unlocks, Spoilers with the bypass, training; the text is a placeholder. Nothing is placed, and no spot has been checked in the game files.** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
+From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026-12-27, played): tapes, unlocks, Spoilers with the bypass, training; the text is a placeholder. Nothing is placed, and no spot has been checked in the game files.** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
 
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki.
 
@@ -8,7 +8,7 @@ From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026
 - **1.0 has the tapes:** they are what unlocks the suits (owner).
 - **The first tape found, whichever it is,** gives the common part: a "read this first" intro and a **Spoilers** section (owner). Spoilers replaces "About this mod" in the lore notes (proposed).
 - **Each tape adds its suit's section** (owner): a story, what the pieces should do, and the special materials needed, brought out in the story.
-- **Finding the training helmet opens the Advanced Training submenu** (owner). So no separate training tape or manual is needed (proposed). A helmet found first also gives the common part (proposed).
+- **A tenth tape opens the Advanced Training submenu** (owner, 2026-12-27; it was the training helmet, which on the ground is only a plain T-45 helmet). Found first, it also gives the common part.
 
 **Spoilers (owner):** can tell you where the tapes are, possibly with a bypass for the routine sets, and the bypass menu can also trigger Pax's Aegis message.
 
@@ -32,7 +32,7 @@ Proposed details:
 | Dark Whisperer | Museum of Witchcraft | owner | Inside or outside |
 | Pharos | Brooke's Head Lighthouse, Far Harbor | owner | Its shed has a power armor station and an empty frame *(web)* |
 | Pack Pouncer | Nuka-World, outside the market | owner | Read as the Nuka-Town market. Reachable if the raiders turn hostile? |
-| Training helmet | Cambridge Police Station, the garage (proposed) | earlier notes | Coordinates in [`notes.md`](notes.md) |
+| Training tape | Cambridge Police Station, the garage (proposed) | earlier notes | Coordinates in [`notes.md`](notes.md) |
 
 - **Pharos backups (proposed):** Quincy Lighthouse (unmarked, little written about it), then Kingsport (a settlement that other mods change).
 - **Spread:** seven of the nine tapes and the helmet are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
@@ -41,7 +41,7 @@ Proposed details:
 **The construction worker is out of PAX** (owner, 2026-12-27): it is Settlement PAL, its own mod, so it has no tape here. That leaves the Concord spot free.
 
 ## The ending
-- **Any five finds trigger Pax's message** about Aegis (owner). The suit tapes and the training helmet all count (owner).
+- **Any five finds trigger Pax's message** about Aegis (owner). The suit tapes and the training tape (the helmet, when this was agreed) all count (owner).
 - It leads to the Lynn Pier area: Aegis, then Kaiju (owner). Story and places: [`../kaiju/abilities.md`](../kaiju/abilities.md).
 - **Aegis and Kaiju may be in 1.0, not confirmed** (owner). If Aegis is not in, leave the message out (proposed).
 - **The barge already has power armor:** a guide lists a locked container on the Nahant barge with a suit inside *(web: Twinfinite)*. Add our own container and leave that one alone (proposed).
