@@ -44,7 +44,7 @@ Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy
 ## Gaps
 1. Nothing on the real pieces has been played.
 2. A flicker on the flame.
-3. The words and the recipes' odd parts (camera, light bulbs, lantern, lenses, copper, lead) are the assistant's first draft.
+3. The words and the recipes' extra materials (for the camera, light bulbs, lantern, lenses, pipe and anchor) are the assistant's first draft.
 4. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist

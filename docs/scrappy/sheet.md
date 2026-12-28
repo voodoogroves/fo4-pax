@@ -5,7 +5,7 @@
 
 | Piece | The one thing it does | From |
 |---|---|---|
-| Helmet | Rusty Knuckles: punches bleed. The headlamp stays | Moved from the right arm to its home slot |
+| Helmet | BioCommMesh: chems last 50% longer. The headlamp stays | Ordinary raider armor's torso mod, which power armor cannot get |
 | Torso | **The brawler's core:** shotguns fire on a block or a gun bash, one shell each time, and power attacks cost less (Optimized Bracers) | Optimized Bracers moved from the helmet |
 | Left arm (Brick) | Hydraulic Bracers | Its own slot; no change |
 | Right arm (Bladed) | Hydraulic Bracers | Its own slot; no change |
@@ -23,9 +23,9 @@ No tether: every piece works without the Scrappy torso.
 - **Block or bash (owner, 2026-12-24):** a gun cannot block, so a bash with a gun sets it off too, hit or miss. Shared script: `papyrus/PAX/Defend.psc`.
 - **Optimized Bracers join the shotguns** (owner, 2026-12-24): the guns are fun but not strong enough to fill a torso alone. It is off the mod's home slot (left leg) on purpose.
 - **Gone (owner, 2026-12-24):** the left arm's punches that ignore 10% armor (now the Crushing Blows training).
-- **The bleed is on the helmet**, as on Pack Pouncer, so nobody can wear two.
+- **BioCommMesh replaced the bleed on the helmet** (owner, 2026-12-27). It works on top of the Chemist perk. Pack Pouncer still has the bleed.
 - **Names** carry no word from a built-in mod in front, as on the other reshaped suits (proposed). "Bladed" and "Brick" are gone from the arms too (owner, 2026-12-27).
-- **Recipes** follow the mods: the helmet now pays for Rusty Knuckles, the torso for Optimized Bracers, the right arm for one mod instead of two.
+- **Recipes** follow the mods: the helmet now pays for BioCommMesh, the torso for Optimized Bracers, the right arm for one mod instead of two.
 
 ## Gaps
 The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
@@ -34,7 +34,8 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 
 ## Play checklist
 - [ ] No mod slots on any piece, paint included
-- [ ] Punches bleed with the helmet on and not without
+- [x] `player.getav ChemDurationMod` reads 50 with the helmet on (2026-12-27)
+- [ ] A chem really lasts half again as long with it on
 - [ ] Power attacks cost less with the torso on and not without
 - [ ] Hydraulic Bracers felt on both arms; carry weight goes up with each leg
 - [x] The shotguns fire on a block and on a gun bash (2026-12-24)

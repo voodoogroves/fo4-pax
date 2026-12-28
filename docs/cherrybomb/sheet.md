@@ -28,7 +28,7 @@ Why: a hot rod, and AP is its fuel. The owner chose this over the Atom Cats pain
 - The drink does what it always does: 50 health over 10 seconds and 25 AP over 5 (cold: 75 and 35), and its rads. While the launchers are still busy, only a drink. Kills give XP.
 - **The torso drinks one by itself** (owner, 2026-12-25): below 35% health or 10% AP, in combat or not, at most once every 15 seconds. It takes warm ones first and lights the fuse like any other. It burns through Cherries fast, on purpose: a sports car guzzles fuel.
 
-**Recipe:** the torso still costs what Kinetic Dynamo and Lining C cost, plus 2 coolant caps.
+**Recipe:** the torso still costs what Kinetic Dynamo and Lining C cost, plus aluminum for the chrome and 3 Nuka-Cherries.
 
 ## Gaps: the code does not match this yet
 1. Play the ring and the XP fix, tune, and turn `Testing` off in `CherryLauncher.psc`.

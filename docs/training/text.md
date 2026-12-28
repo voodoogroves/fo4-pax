@@ -21,10 +21,10 @@ name: Crushing Blows
 description: You know where armor is thin, and you have the weight to use it. In power armor, melee and punches ignore 10% of armor.
 abilities: Melee and unarmed attacks ignore 10% of the target's armor, like one Weighted arm.
 
-## guard stance
-name: Guard Stance
-description: Feet planted, plates to the front. In power armor, hits that push through your block hurt less.
-abilities: +15 to blocking, like Braced. Adds to a shield arm.
+## blast drill
+name: Blast Drill
+description: You know how to stand when something goes off. In power armor, explosions do 25% less damage.
+abilities: Explosions do 25% less damage, like Padded. Works on top of a suit's Dense.
 
 ## servo control
 name: Servo Control
@@ -35,3 +35,8 @@ abilities: Scope sway 4% steadier, like two Stabilized arms.
 name: Fire Suppression
 description: Vent, seal, smother, repeat. In power armor, being on fire or standing in it doesn't burn you.
 abilities: No damage from burning or from fire on the ground. A flamer's direct hit still hurts.
+
+## looming presence
+name: Looming Presence
+description: Seven feet of steel gets people listening. In power armor, you persuade people more often, and more still with Heavy Gunner 2 and 3.
+abilities: Persuasion chance +5, then +10 and +15 with Heavy Gunner 2 and 3. Half of Lady Killer, but on everyone. Off where Lady Killer or Black Widow already works.

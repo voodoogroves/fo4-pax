@@ -20,14 +20,16 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Item | State | Notes |
 |---|---|---|
 | Finding a tape unlocks recipes | Proven in a test mod | [`lore/notes.md`](lore/notes.md) |
-| One tape per set | Not built; places picked 2026-12-27 | [`collection/tape-plan.md`](collection/tape-plan.md) |
+| One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), not played, not placed in the world; places picked | [`collection/tape-plan.md`](collection/tape-plan.md) |
 | Master holotape and training menu | Test tape played and working (owner, 2026-12-27). A first plain tape with only the training is in PAX and works; got by console | [`lore/notes.md`](lore/notes.md) |
-| Training, one rank each: Stability Compensators, Crushing Blows, Guard Stance, Servo Control, Fire Suppression | Built 2026-12-27 (`build/training.py`); learning them, Guard Stance and Fire Suppression played, the other three not checked; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
-| Training helmet | Model done, not in PAX | [`lore/notes.md`](lore/notes.md) |
+| Training, one rank each: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, Looming Presence | Built 2026-12-27 (`build/training.py`); learning them, Fire Suppression and Looming Presence played, the other four not checked; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
+| Training helmet | In PAX since 2026-12-27 (`build/helmet.py`): finding it opens Advanced Training. Not played, not placed; no recipe yet for a lost one | [`lore/notes.md`](lore/notes.md) |
 
 **Order:** one set at a time, Bulwark first (it tries out the new layout), then the other built sets, Sapper, Pharos, tapes, training, release.
 
 **Open for the owner:** the exact spots for some tapes ([`collection/tape-plan.md`](collection/tape-plan.md), "Where they are").
+
+**Recipe ingredients (owner, 2026-12-27):** a special ingredient is something you would go out and get on purpose; other junk is paid in materials (table in [`balance-pass.md`](balance-pass.md)). No junk recipes, Scrappy's three are gone. **To do:** the base game has only two of each super mutant piece lying around, so put a full set beside the Super T-45 tape (proposed).
 
 ## After 1.0
 
@@ -38,5 +40,6 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 - **The Nuka-World sentry**, paused ([`nuka-sentry/notes.md`](nuka-sentry/notes.md)).
 - **Super T-45's voice lines** ([`sets/notes.md`](sets/notes.md)).
 - **Separate work, not PAX (owner, 2026-12-27):** the weapons (`PAX-Weapons.esp`, branch `feature/pax-weapons`) and Settlement PAL ([`pal/handoff.md`](pal/handoff.md)). Each is its own mod with its own handoff, may live in this repo, and holds up nothing in PAX. The weapons' design notes: Rhodes `scratch/weapon-pack/`. Notes: [`attachments/notes.md`](attachments/notes.md), last section.
-- **Training:** Suit Lockpick and Locksmith, Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
+- **A BioCommMesh helmet mod for ordinary power armor** (owner, 2026-12-27: "potential", later): chems last 50% longer, fitted at the workbench. For now only Scrappy's helmet has it.
+- **Training:** Force Entry (bash open locks up to your Basher rank; the first one after 1.0, proposed), Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
 - **Bigger things:** the raider boss Kaiju and guns that fire at marked targets ([`kaiju/`](kaiju/notes.md), [abilities, fight and places](kaiju/abilities.md)), overclocks ([`overclocks/`](overclocks/notes.md)), shoulder launchers ([`secondary-weapons/`](secondary-weapons/notes.md)), the repair bot BARB1E ([`repair-bot/`](repair-bot/notes.md)), turret mines and moving parts ([`future/`](future/notes.md)).

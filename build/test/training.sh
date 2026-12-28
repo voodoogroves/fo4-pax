@@ -21,6 +21,7 @@ if "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /dev/null; then
 	exit 1
 fi
 mkdir -p "$DEST"
+rm -f "$DEST/PAX.esp"                                    # the +100 Looming Presence test (looming.sh) shares this mod
 cp -r "$MOD/." "$DEST/"
 diff -r -x meta.ini "$MOD" "$DEST"
 echo "installed $DEST"

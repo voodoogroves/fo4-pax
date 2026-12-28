@@ -41,8 +41,9 @@ VANILLA_HAZARDS = 0x18BC50                                 # terminalHackerTurre
 BLASTS = {"ExplosionTrapGas", "ExplosionGasCanister", "OxygenTankExplosion", "VaultOxygenTankExplosion", "BarrelTankExplosion", "BarrelTankExplosion02",
           "BarrelTankExplosion02Vert", "CarExplosion"}
 HAMMER, SCREWDRIVER, WRENCH_1, WRENCH_2 = 0x4D1F3, 0x4D1F4, 0x4D1F5, 0x4D1F6
+FRAG_GRENADE = 0x0EEBED                                  # three for the torso (owner, 2026-12-27); the tools below are paid in materials
 TONGS, EXTINGUISHER = 0x1A0B15, 0x1F8F9                     # the tongs are its wire cutters
-EXTRAS = {"torso": ((cherrybomb.CONNECTING_ROD, 3), (EXTINGUISHER, 2)), "left arm": ((SCREWDRIVER, 1), (TONGS, 1)), "right arm": ((WRENCH_2, 1),),
+EXTRAS = {"torso": ((cherrybomb.CONNECTING_ROD, 3), (EXTINGUISHER, 2), (FRAG_GRENADE, 3)), "left arm": ((SCREWDRIVER, 1), (TONGS, 1)), "right arm": ((WRENCH_2, 1),),
           "left leg": ((HAMMER, 1),), "right leg": ((WRENCH_1, 1),), "helmet": ()}
 
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, its vanilla Lining C, the lining it wears, Misc mod, whose recipes the mods cost, worn enchantment

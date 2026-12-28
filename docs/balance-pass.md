@@ -26,6 +26,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 | Medic Pump | Right leg |
 | Stacking stagger reduction | Right leg |
 | Rusty Knuckles (bleed) | Helmet |
+| BioCommMesh (chems last 50% longer; ordinary armor's, not offered on power armor) | Helmet |
 | Optimized Bracers | Left leg |
 | Recon Sensors | Left arm |
 | Sensor Array | Right arm |
@@ -58,7 +59,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on a block or gun bash; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
-| **Scrappy Raider** | Rusty Knuckles (punches bleed), headlamp | Shotguns on a block or gun bash, Optimized Bracers | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
+| **Scrappy Raider** | BioCommMesh (chems last 50% longer), headlamp | Shotguns on a block or gun bash, Optimized Bracers | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
 | **Sapper** | Hazard sight: things that explode are highlighted | **Handy**: more damage with tool-like weapons | Dense | Optimized Bracers | Calibrated Shocks | Stacking stagger reduction |
 | **Pharos** | Beacon: allies nearby get more damage and energy resistance | Flash: a block or gun bash fires two flashbangs that stagger enemies, Medic Pump | Recon Sensors | Sensor Array (Perception) | Calibrated Shocks | Calibrated Shocks |
 
@@ -68,25 +69,58 @@ Every suit's section has moved to its sheet.
 
 ## Advanced training for 1.0
 
+**Looming Presence, the sixth (owner, 2026-12-27), built; a +100 test copy worked on a person in power armor the same day.** It works on men and women, but not on women if you have Lady Killer or on men if you have Black Widow, so it never adds to them. The game does not tell a threat from a friendly line, so it helps with every speech check. The stat is proposed.
+
+**The rule for a training that stands in for a vanilla perk (owner, 2026-12-27):** nothing a power armor build takes anyway (Pain Train and Nuclear Physicist are out for that reason). Tie it to a perk such a build does take.
+
 **One rank each** (owner). Every training is our own perk with a "wearing power armor" condition, no script and no F4SE. Being our own copy is what lets it add to a suit's version: the vanilla Pneumatic is a one-rank perk, so a second one should add nothing.
 
 | Training | Copy of | Effect | Costs 1 | Needs |
 |---|---|---|---|---|
 | Stability Compensators | Pneumatic | Incoming stagger one step down | Agility | Adamantium Skeleton 1 |
 | Crushing Blows | Weighted | Melee and punches ignore 10% armor | Perception | Basher 1 |
-| Guard Stance | Braced | Less damage while blocking | Endurance | Moving Target 1 |
+| Blast Drill | Padded | Explosions do 25% less damage | Endurance | Demolition Expert 1 |
 | Servo Control | Stabilized | 4% steadier scope | Agility | Sniper 1 |
 | Fire Suppression | Asbestos Lined, in spirit | Less or no burning | Luck | Refractor 1 |
+| Looming Presence | Lady Killer's persuasion, at half | Persuasion chance +5, then +10 and +15 with Heavy Gunner 2 and 3 | Luck | Heavy Gunner 1 |
 
-**Built and partly played 2026-12-27** (`build/training.py`): all five can be learned from the tape, Guard Stance reads 15 in power armor, and Fire Suppression "seems to work" (owner). Stagger, armor and scope are not checked. Guard Stance is +15, as Braced. Fire Suppression stops burning and fire on the ground; a flamer's direct hit still hurts, and the scripted rocket exhausts still kill. Fire that only Far Harbor or Automatron adds is covered only where it uses the game's fire keyword.
+**Built and partly played 2026-12-27** (`build/training.py`): the tape taught the first five, and Fire Suppression "seems to work" (owner). Stagger, armor and scope are not checked. **Blast Drill replaced Guard Stance the same day** (owner: the shields keep Braced) and is not played. Its stat and requirement are proposed. Fire Suppression stops burning and fire on the ground; a flamer's direct hit still hurts, and the scripted rocket exhausts still kill. Fire that only Far Harbor or Automatron adds is covered only where it uses the game's fire keyword.
 
-The owner agreed the list. Guard Stance's stat and Fire Suppression's requirement were first proposed there.
+The owner agreed the list. Fire Suppression's requirement was first proposed there.
 
-- **Guard Stance and Fire Suppression move up** from after 1.0.
+- **Fire Suppression moves up** from after 1.0.
 - **Armor wear reduction is out:** the owner says it needs the script extender.
-- **Left out:** Dense and Dark Whisperer's stealth (owner). Padded was a maybe (owner); left out so blast protection stays Sapper's (proposed).
+- **Left out:** Dense and Dark Whisperer's stealth (owner). Padded was a maybe, and came in as Blast Drill on 2026-12-27 (owner).
 - **Stagger tops out at two steps:** one from training, one from Berserker's or Sapper's right leg.
 - Fire Suppression copies the vanilla immunity perks (`perks/notes.md`, "Fire Suppression Protocols"), not the lining, which checks for something worn.
+
+## Overlap with the training, 2026-12-27
+
+Read from the built plugin. The owner would rather no suit did what a training does. Repeats between suits are not the question here.
+
+| Training | Suits that do the same | What happens |
+|---|---|---|
+| Stability Compensators | Berserker, Sapper, Aegis, Kaiju | Meant to stack (owner) |
+| Blast Drill | Sapper, Aegis and Kaiju have Dense (half blast damage) | Should multiply: 37.5% of the damage gets through with both. Worked out, not played |
+| Crushing Blows | Kaiju's left arm ignores the same 10% | Open; Kaiju is not confirmed for 1.0 |
+| Servo Control, Fire Suppression | None | Fine |
+| Looming Presence | None. Dark Whisperer's +10 is for Intimidation with a gun, not speech | Fine |
+
+## Special ingredients, 2026-12-27
+
+A special ingredient is something you would go out and get on purpose (owner). The rest is materials, worked out by the build from what the junk breaks down into (`plain_materials` in `build/build_plugin.py`). Every suit still uses up its base power armor pieces.
+
+| Suit | Special ingredients |
+|---|---|
+| Bulwark | Blood Pack |
+| Berserker | Psycho (helmet), Fury (torso) |
+| Super T-45 | Six super mutant pieces, Yao Guai Hide |
+| Cherry Bomb | 3 Nuka-Cherry (torso) |
+| Pack Pouncer | Six pieces of Pack armor |
+| Dark Whisperer | 7 Fever Blossoms |
+| Scrappy Raider | Double-barrel shotgun, machete, sledgehammer, teddy bear |
+| Sapper | 3 fragmentation grenades (torso) |
+| Pharos | None |
 
 ## To test before building on it
 
@@ -94,7 +128,7 @@ The owner agreed the list. Guard Stance's stat and Fire Suppression's requiremen
 |---|---|---|
 | 1 | **A perk that works only in power armor: yes, played 2026-12-27,** in a bare frame and a full T-60, and off again outside. `WornHasKeyword` `ArmorTypePower`, on a perk entry (x3 damage) and on an ability (+5 Luck); example in `build/test/build_training.py` | All training |
 | 2 | **The training menu tape works: yes, played 2026-12-27.** Confirm takes the stat, the perk shows in the Pip-Boy, the page changes by itself | All training |
-| 3 | How much does Braced really block? A clean block makes the attacker recoil and costs nothing, so it only matters for hits that push through (Bulwark, 2026-12-24) | Shield arms, Guard Stance |
+| 3 | How much does Braced really block? A clean block makes the attacker recoil and costs nothing, so it only matters for hits that push through (Bulwark, 2026-12-24) | Shield arms |
 | 4 | **Kinetic Dynamo and Medic Pump: yes, both, played on Bulwark 2026-12-24.** | Bulwark, Berserker, Sapper |
 | 5 | Can a script react to being hit, and can an effect reach allies nearby, settlers included? Bulwark now needs only the second half: Guardian goes off on a block | Bulwark, Pharos |
 | 6 | Does two of the same stack (Dynamo on a leg plus Cherry Bomb's on the torso; Optimized Bracers three times)? | All: it can now happen |
@@ -112,6 +146,6 @@ Cooldowns must not use `Utility.GetCurrentRealTime()`: it restarts at each launc
 ## Settled by the owner, 2026-12-24
 
 1. Sapper: tool damage on the torso, Dense on the left arm. Extended the same day: the torso's ability is **Handy** (tool damage; its longer throws were dropped 2026-12-26).
-2. Scrappy: Optimized Bracers on the torso beside the shotguns (changed from the left leg the same day), the bleed on the helmet.
+2. Scrappy: Optimized Bracers on the torso beside the shotguns (changed from the left leg the same day), the bleed on the helmet (changed 2026-12-27 to BioCommMesh).
 3. PR #84: its legs change before it merges. Done: merged 2026-12-24 with Berserker's whole new layout.
 4. Kinetic Dynamo stays on the left leg of Bulwark, Berserker and Sapper. Kinetic Servos was considered instead and turned down. **Sapper changed 2026-12-26 (owner): Calibrated Shocks there, Optimized Bracers on the right arm.**
