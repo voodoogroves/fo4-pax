@@ -13,6 +13,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
   - The Red Rocket near Big John's Salvage (`0000E173`): the Berserker tape. Not yet checked against the installed plugins.
   - `SalemExt03`, the Museum of Witchcraft (`0000D9DF`): the Dark Whisperer tape. Not yet checked against the installed plugins.
   - The wrecked barge south of Kingsport Lighthouse (`0000DA79`, grid 21, 13): the Pharos tape. Not yet checked against the installed plugins.
+  - `AtomCatsGarageExt` (`0000E246`): the Cherry Bomb tape. Not yet checked against the installed plugins.
 - New records only (own ID range `0x020008xx` to `0x020009xx`, the high byte 02 because Nuka-World is the second master): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 

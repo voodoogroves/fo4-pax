@@ -28,7 +28,7 @@ Proposed details:
 | Big Brother | Weston Water Treatment, the control room on the roof, with four of the six super mutant pieces | owner | **Built 2026-12-27, not played.** The other two (bladed helmet, heavy gauntlets) already lie at Weston in the base game (owner: place only the four) |
 | Sapper | Near the Railroad | owner | Exact spot |
 | Berserker | The Red Rocket near Big John's Salvage, with the sentry bot: in the garage, the metal rack's lowest shelf | owner | **Built 2026-12-27, not played** |
-| Cherry Bomb | Near the Atom Cats' garage | owner | Exact spot; keep it free to take, not theft |
+| Cherry Bomb | Right outside the Atom Cats' garage: the walkway under the Cherry Bomb car billboard | owner | **Built 2026-12-27, not played** |
 | Dark Whisperer | Museum of Witchcraft, outside: the top step of the boarded-up side door | owner | **Built 2026-12-27, not played** |
 | Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Built 2026-12-27, not played** |
 | Pack Pouncer | Nuka-World, outside the market | owner | Read as the Nuka-Town market. Reachable if the raiders turn hostile? |

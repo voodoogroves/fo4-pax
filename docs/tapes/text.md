@@ -35,8 +35,8 @@ spot: Weston Water Treatment Plant: up through the hatch onto the roof, then the
 ## cherry bomb
 name: PAX Tape - Cherry Bomb
 description: PLACEHOLDER. The Cherry Bomb plans. Craft the suit on the PAX tab at a chemistry station.
-hint: Ask the cool cats. Mind the paint.
-spot: Near the Atom Cats' garage.
+hint: Some cool cats park beside a very fast car. Look up, then look down.
+spot: The big Cherry Bomb car billboard right outside the Atom Cats' garage. It is on the walkway under the sign.
 
 ## pack pouncer
 name: PAX Tape - Pack Pouncer
