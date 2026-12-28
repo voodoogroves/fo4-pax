@@ -44,3 +44,4 @@ Append-only. One line per real choice: date, decision, why. Workspace-wide rules
 - 2026-12-27: **The first PAL is the Construction PAL (working name "Buddy"); others are named the same way, like Medic PAL.** From "Power Assist Laborers". Low capability, somewhat cheap to build and repair. Why: the owner's call.
 - 2026-12-27: **Blast Drill (explosions do 25% less) replaces the Guard Stance training.** The shields keep Braced, and a suit should not repeat a training, except stagger. Replaces Guard Stance in the 2026-12-24 training line.
 - 2026-12-27: **Force Entry is the lock training, after 1.0:** in power armor, bash open locks up to your Basher rank. It never adds to Locksmith.
+- 2026-12-27: **Looming Presence is the sixth training, in 1.0:** persuasion chance +5 / +10 / +15 in power armor, growing with Heavy Gunner 1 to 3. Half of Lady Killer, on everyone, and it never adds to Lady Killer or Black Widow.
