@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A small green light on a tape's grey disc that fades up and down by itself. Standard library.
+"""A small orange light on a tape's grey disc that fades up and down by itself. Standard library.
 
   python3 -I tapeled.py TAPE.nif OUT.nif pin|halo
 
@@ -21,9 +21,10 @@ header_parts = runpy.run_path(os.path.join(HERE, "writeshield.py"))["header_part
 Nif, block_of, unit, sphere = claw["Nif"], claw["block_of"], claw["unit"], claw["sphere"]
 
 TOP, BOTTOM = (2.52, -1.85, 1.188), (2.52, -1.82, 0.004)                     # the disc's middle on each face; its radius is about 0.9
-GREEN = (0.16, 1.0, 0.30)
-PULSE, REST = 3.0, 0.06                                                        # seconds from one pulse to the next, and what is left of the light between them
-LOOKS = {"pin": dict(dome=0.30, bright=1.6, halo=0.0, glow=0.0), "halo": dict(dome=0.36, bright=1.8, halo=1.7, glow=0.9)}
+ORANGE = (1.0, 0.36, 0.03)                                                     # a green one read as blue at night (played 2026-12-28)
+SOLID, ADDED = 0x10ED, 0x100D                                                  # how it mixes with what is behind it: the bulb covers it, so its own colour shows; the halo is added
+PULSE, REST = 3.0, 0.10                                                        # seconds from one pulse to the next, and what is left of the light between them
+LOOKS = {"pin": dict(dome=0.30, bright=3.0, halo=0.0, glow=0.0), "halo": dict(dome=0.36, bright=3.0, halo=1.7, glow=1.7)}
 HALO_TEXTURE = b"textures\\Effects\\LensFlares\\LensGlow01_d.dds"         # the vanilla soft round glow Pharos's flame uses
 LAYOUT, SHAPE_FLAGS = 0x0001B00000430205, 14                                   # position, texture place, normal, tangent, as the tape's own shape
 NODE_HEAD = 12
@@ -71,9 +72,9 @@ def shape(points, normals, tris, radius, shader, alpha):
 
 
 def glow(controller, texture, level):
-    """An effect shader: its colour at `level`, added to what is behind it. No soft edge where it meets the tape, which would fade it out this close."""
+    """An effect shader: its colour at `level`. No soft edge where it meets the tape, which would fade it out this close."""
     return (struct.pack("<iIi2I4fI", -1, 0, controller, 0x80000000, 0x20, 0, 0, 1, 1, len(texture)) + texture + b"\x03\xff\x00\x00"
-            + struct.pack("<9f", 1, 1, 0, 0, *GREEN, 1.0, level) + struct.pack("<f4If", 100.0, 0, 0, 0, 0, 1.0))
+            + struct.pack("<9f", 1, 1, 0, 0, *ORANGE, 1.0, level) + struct.pack("<f4If", 100.0, 0, 0, 0, 0, 1.0))
 
 
 def lit(source, out, look):
@@ -85,7 +86,7 @@ def lit(source, out, look):
         at = len(blocks)
         keys = pulse(level)
         blocks.extend([shape(*geometry, radius, at + 1, at + 2), glow(at + 3, texture, level),
-                       struct.pack("<iIiHB", -1, 0, -1, 0x100D, 0x80),
+                       struct.pack("<iIiHB", -1, 0, -1, ADDED if texture else SOLID, 0x80),
                        struct.pack("<iHffffiiI", -1, 72, 1.0, 0.0, 0.0, PULSE, at + 1, at + 4, 0),          # 72: runs by itself and loops; 0: the glow's strength
                        struct.pack("<fi", -3.4028234663852886e+38, at + 5),
                        struct.pack("<2I", len(keys), 1) + b"".join(struct.pack("<2f", *k) for k in keys)])
