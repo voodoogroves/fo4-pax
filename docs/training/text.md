@@ -15,7 +15,7 @@ word: PAX Field Notes
 ## peace dividends
 name: Peace Dividends
 description: Peace Dividends are training points. Invest a point of any SPECIAL stat to get one, then spend it on a training. You can buy the stat back with a perk point.
-invest: Trade a point of a SPECIAL stat for a Peace Dividend. The stat goes down for good until you buy it back with a perk point. Only stats from 2 to 10 are listed.
+invest: Trade a point of a SPECIAL stat for a Peace Dividend. The stat goes down for good until you buy it back with a perk point. Only stats from 2 to 10 are listed, and a point that holds up a perk stays put.
 refund: Changed your mind? Turn an unspent dividend into a perk point. Trainings you have learned can't be refunded.
 
 ## stability compensators

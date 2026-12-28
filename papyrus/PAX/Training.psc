@@ -22,12 +22,24 @@ Function Learn(int perkId) global
 	player.AddPerk(training)
 EndFunction
 
-; One point of a stat for one dividend. Above 10 the perk chart could not sell it back.
+; Whether the top point of a stat holds up a perk you have. The lists are the perk chart, ten for each stat (build/perkchart.py).
+bool Function Holds(int statId, int level) global
+	Actor player = Game.GetPlayer()
+	int at = (statId - 0x2C2) * 10 + level - 1
+	Perk men = (Ours(0xC64) as FormList).GetAt(at) as Perk
+	Perk women = (Ours(0xC65) as FormList).GetAt(at) as Perk
+	return player.HasPerk(men) || player.HasPerk(women)
+EndFunction
+
+; One point of a stat for one dividend, never one that holds up a perk. Above 10 the perk chart could not sell it back.
 Function Invest(int statId) global
 	Actor player = Game.GetPlayer()
 	ActorValue stat = Game.GetForm(statId) as ActorValue
 	float base = player.GetBaseValue(stat)
 	if base <= 1.0 || base > 10.0
+		return
+	endif
+	if Holds(statId, base as int)
 		return
 	endif
 	player.SetValue(stat, base - 1.0)

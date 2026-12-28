@@ -6,13 +6,14 @@ No script runs while you play: every effect is a perk entry or an ability with t
 the terminal's fragment script; check() stops the build if the numbers there are not the ones here.
 Price (owner, 2026-12-28): one Peace Dividend each. A dividend is bought with a point of any SPECIAL stat from 2 to 10 and refunded as a perk point; the count is
 our own global, because no script can read the game's unspent perk points (docs/perks/points.md).
-Ids: 0x02000C00 to 0x02000C0F, 0x02000C3F to 0x02000C41 and 0x02000C60 to 0x02000C63 (dividends); never reused. Retired: 0x02000C02, 0x02000C05 and 0x02000C06, Guard Stance (played, then replaced by Blast Drill,
+Ids: 0x02000C00 to 0x02000C0F, 0x02000C3F to 0x02000C41 and 0x02000C60 to 0x02000C6C (dividends); never reused. Retired: 0x02000C02, 0x02000C05 and 0x02000C06, Guard Stance (played, then replaced by Blast Drill,
 owner, 2026-12-27: the shields keep Braced and a suit should not repeat a training). No helmet is needed to train (owner, 2026-12-27).
 """
 import re
 import struct
 from pathlib import Path
 
+import perkchart
 import settext
 from build_plugin import UNARMED, condition, record, sub, text, u32
 from cherrybomb import vanilla
@@ -21,11 +22,12 @@ PAGES = (0x02000C08, 0x02000C09, 0x02000C0A, 0x02000C0B, 0x02000C0C, 0x02000C41)
 TRAINING_MENU, MENU, TAPE = 0x02000C0D, 0x02000C0E, 0x02000C0F
 FRAGMENT_SCRIPT, DIVIDEND_SCRIPT = "Fragments:Terminals:PAXTraining", "Fragments:Terminals:PAXDividends"
 DIVIDENDS, DIVIDEND_PAGE, INVEST_PAGE, REFUND_PAGE = 0x02000C60, 0x02000C61, 0x02000C62, 0x02000C63      # the count (GLOB), then its three pages
+CHART_LISTS, FIRST_HELD_PAGE = (0x02000C64, 0x02000C65), 0x02000C66      # the perk chart for the script, men's and women's; "held by a perk", one page for each stat
 SOURCES = Path(__file__).resolve().parents[1] / "papyrus"
 COMMON_HOLOTAPE = 0x0020B00E                             # a vanilla terminal holotape, copied for its look
 HAS_PERK, GET_BASE_VALUE, WORN_HAS_KEYWORD, GET_IS_ID, SPELL_HAS_KEYWORD = 448, 277, 682, 72, 693
 POWER_ARMOR = 0x0004D8A1                                 # ArmorTypePower
-EQUAL, GREATER, AT_LEAST, LESS_EQUAL, OR = 0x00, 0x40, 0x60, 0xA0, 0x01
+EQUAL, UNEQUAL, GREATER, AT_LEAST, LESS_EQUAL, OR = 0x00, 0x20, 0x40, 0x60, 0xA0, 0x01
 GET_GLOBAL_VALUE = 74
 SPECIAL = {0x2C2: "Strength", 0x2C3: "Perception", 0x2C4: "Endurance", 0x2C5: "Charisma", 0x2C6: "Intelligence", 0x2C7: "Agility", 0x2C8: "Luck"}
 LOWEST, HIGHEST = 1.0, 10.0                              # a stat can be invested above the first, up to the second: the perk chart sells none back above 10
@@ -99,7 +101,7 @@ def check():
     if pays != [("%02d" % (n + 1), "Invest(0x%X)" % stat) for n, stat in enumerate(SPECIAL)] + [("08", "Refund()")]:
         raise SystemExit("FAIL: PAXDividends.psc does not match the stats in build/training.py")
     source = (SOURCES / "PAX/Training.psc").read_text()
-    for words in ("return Ours(0x%X) as GlobalVariable" % (DIVIDENDS & 0xFFF), "base <= %.1f || base > %.1f" % (LOWEST, HIGHEST)):
+    for words in ("return Ours(0x%X) as GlobalVariable" % (DIVIDENDS & 0xFFF), "base <= %.1f || base > %.1f" % (LOWEST, HIGHEST), "Ours(0x%X)" % (CHART_LISTS[0] & 0xFFF), "Ours(0x%X)" % (CHART_LISTS[1] & 0xFFF)):
         if words not in source:
             raise SystemExit("FAIL: PAX:Training has no %s" % words)
 
@@ -201,8 +203,28 @@ def page(n, key):
     ], [("Confirm training (-1 Dividend)", 6, n + 1, 0, can), ("Return", 5, 10, 0, [])], fragment(n + 1))
 
 
-def dividend_pages():
-    """The explainer, with the count and the two ways on; investing, one item for each stat; the refund."""
+def held(stat, rows, yes):
+    """Whether the point on top of this stat holds up a perk: the stat is exactly what a perk you have needs. Written as "for every level: the stat is not
+    that, or the perk is (or is not) there", because a list of conditions can only be an AND of ORs."""
+    out = []
+    for level, row in enumerate(rows[1:], 2):
+        other = on_player(GET_BASE_VALUE, stat, float(level), UNEQUAL | OR)
+        if yes:
+            out += [other] + [on_player(HAS_PERK, form, 1.0, EQUAL | (OR if n + 1 < len(row) else 0)) for n, (form, _) in enumerate(row)]
+        else:
+            for form, _ in row:
+                out += [other, on_player(HAS_PERK, form, 0.0)]
+    return out
+
+
+def chart_lists(chart):
+    """The chart as two form lists, stat by stat, 1 to 10 each: PAX:Training.Holds counts into them."""
+    return [record("FLST", form, b"".join([text("EDID", edid)] + [u32("LNAM", row[at if at < len(row) else 0][0]) for rows in chart.values() for row in rows]))
+            for at, (form, edid) in enumerate(zip(CHART_LISTS, ("PAXPerkChartMen", "PAXPerkChartWomen")))]
+
+
+def dividend_pages(chart):
+    """The explainer, with the count and the two ways on; investing, one item for each stat, or why not; the refund."""
     words, title, back = WORDS[DIVIDEND_WORDS], WORDS[DIVIDEND_WORDS]["name"], ("Return", 5, 10, 0, [])
     out, worn = on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 0.0), on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 1.0)
     return [
@@ -210,16 +232,23 @@ def dividend_pages():
             ("Invest a SPECIAL point", 4, 1, INVEST_PAGE, []), ("Refund a dividend", 4, 2, REFUND_PAGE, []), back]),
         terminal(INVEST_PAGE, "PAXDividendsInvest", "Invest", title,
                  [(words["invest"] + " Get out of your power armor first.", [worn])] + with_count(words["invest"], [out]),
-                 [("Invest a point of " + name, 6, n + 1, 0, [out, on_player(GET_BASE_VALUE, stat, LOWEST, GREATER), on_player(GET_BASE_VALUE, stat, HIGHEST, LESS_EQUAL)])
-                  for n, (stat, name) in enumerate(SPECIAL.items())] + [back], fragments(range(1, len(SPECIAL) + 1), DIVIDEND_SCRIPT)),
+                 [item for n, (stat, name) in enumerate(SPECIAL.items())
+                  for can in [[out, on_player(GET_BASE_VALUE, stat, LOWEST, GREATER), on_player(GET_BASE_VALUE, stat, HIGHEST, LESS_EQUAL)]]
+                  for item in (("Invest a point of " + name, 6, n + 1, 0, can + held(stat, chart[stat], False)),
+                               (name + " is holding up a perk", 4, n + 11, FIRST_HELD_PAGE + n, can + held(stat, chart[stat], True)))] + [("Return", 5, 20, 0, [])], fragments(range(1, len(SPECIAL) + 1), DIVIDEND_SCRIPT)),
         terminal(REFUND_PAGE, "PAXDividendsRefund", "Refund", title, with_count(words["refund"]),
-                 [("Refund 1 dividend (+1 perk point)", 6, 8, 0, [have(1.0, AT_LEAST)]), back], fragment(8, DIVIDEND_SCRIPT))]
+                 [("Refund 1 dividend (+1 perk point)", 6, 8, 0, [have(1.0, AT_LEAST)]), back], fragment(8, DIVIDEND_SCRIPT))] + [
+        terminal(FIRST_HELD_PAGE + n, "PAXDividendsHeld" + name, name, title,
+                 [("%s needs %d %s, so this point stays. Raise %s first if you want to invest from it." % (perk, level, name, name),
+                   [on_player(GET_BASE_VALUE, stat, float(level)), on_player(HAS_PERK, form, 1.0)])
+                  for level, row in enumerate(chart[stat], 1) for form, perk in row if level > 1], [back]) for n, (stat, name) in enumerate(SPECIAL.items())]
 
 
 def groups():
     """The records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     import tapes                                         # it uses terminal() and the like from here
     check()
+    chart = perkchart.forms()
     does, tape = effects(), WORDS["general"]["word"]
     perks = [record("PERK", ROWS[key][0], b"".join([
         text("EDID", "PAXTraining" + key.title().replace(" ", "")), text("FULL", WORDS[key]["name"]), text("DESC", WORDS[key]["description"]),
@@ -230,5 +259,5 @@ def groups():
     menu = terminal(MENU, "PAXMasterMenu", tape, tape, [("Choose an entry.", [])], tapes.menu_items(("Advanced Training", TRAINING_MENU)))
     own = {"EDID": b"PAXMasterTape\0", "FULL": tape.encode() + b"\0"}
     note = record("NOTE", TAPE, b"".join([sub(t, own.get(t, d)) for t, d in vanilla("NOTE", COMMON_HOLOTAPE) if t not in ("VMAD", "SNAM")] + [u32("SNAM", MENU)]))
-    return [("PERK", perks), ("TERM", [page(n, key) for n, key in enumerate(ROWS)] + dividend_pages() + [training, menu]), ("NOTE", [note]),
+    return [("PERK", perks), ("TERM", [page(n, key) for n, key in enumerate(ROWS)] + dividend_pages(chart) + [training, menu]), ("NOTE", [note]), ("FLST", chart_lists(chart)),
             ("GLOB", [tapes.flag_record(DIVIDENDS, "PAXPeaceDividends")])]

@@ -31,8 +31,9 @@ From a chat on the phone, 2026-12-28. **The trainings' part is built (2026-12-28
 - Before the 2 points, the suit is only armor: its special effects stay off.
 - Aegis keeps its perk requirements. Its extra guns still need Kaiju's tape first.
 - Only a stat from 2 to 10 can be invested (built): above 10, perk points probably cannot buy it back (not checked).
+- **A point that holds up a perk stays (owner, 2026-12-28; built):** with Local Leader, Charisma 6 cannot go to 5; a page names the perk. It checks the vanilla chart only (`build/perkchart.py`), not perks from other mods.
 
 ## Why our own count
 No plain script can read the game's unspent perk points, and F4SE is PC only (owner wants PlayStation to stay possible). `AddPerkPoints` ignores negative numbers, so a perk point cannot be charged safely; adding one, for the refund, is what Cheat Terminal does.
 
-**Known effect of the refund:** a stat can be turned into perk points, one for one, so the page also works as a respec.
+**Known effect of the refund:** a stat can be turned into perk points, one for one, but only a point no perk needs.
