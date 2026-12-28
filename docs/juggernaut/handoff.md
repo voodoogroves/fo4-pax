@@ -20,7 +20,8 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 1. Not sure yet: a settler right beside the enemies when the ram plate goes off (settlers nearby were fine). The racks beside the neck look good (owner, 2026-12-26).
 2. The return fire's smoke clears by itself (owner, 2026-12-26). Half damage on the countermeasures seems right (owner, 2026-12-26, standing still under fire). Energy resistance is a quirk of the game, not of PAX: nothing to do (owner, 2026-12-26).
 3. The gold trim looks good in game (owner, 2026-12-26). Paint: `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
-4. **Design in progress, no build until the owner says so:** the seven-point unlock system ([`notes.md`](notes.md), "The system") and the mod list the owner edits ([`mods.md`](mods.md)).
+4. **Newest plan (owner, 2026-12-28), after 1.0, not built:** Aegis is converted from a T-51 with Pax's notes, helmet and torso already done when found: [`notes.md`](notes.md), "Aegis as a conversion".
+5. **Design in progress, no build until the owner says so:** the seven-point unlock system ([`notes.md`](notes.md), "The system") and the mod list the owner edits ([`mods.md`](mods.md)).
 
 **Test commands given to the owner:** melee raider `player.placeatme 19562 1`, grenades `player.additem eebed 10`, melee super mutant `player.placeatme edcd6 1`; compare with the leg on and off; pieces may need crafting again.
 

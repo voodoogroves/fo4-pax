@@ -42,7 +42,7 @@ Proposed details:
 ## The ending
 - **Any five finds trigger Pax's message** about Aegis (owner). The suit tapes and the training tape (the helmet, when this was agreed) all count (owner).
 - It leads to the Lynn Pier area: Aegis, then Kaiju (owner). Story and places: [`../kaiju/abilities.md`](../kaiju/abilities.md).
-- **Aegis and Kaiju may be in 1.0, not confirmed** (owner). If Aegis is not in, leave the message out (proposed).
+- **Aegis is after 1.0** (owner, 2026-12-28; 1.0 has the scavenger hunt and the first training). Kaiju: not said again; before that, "may be in 1.0, not confirmed". If Aegis is not in, leave the message out (proposed).
 - **The barge already has power armor:** a guide lists a locked container on the Nahant barge with a suit inside *(web: Twinfinite)*. Add our own container and leave that one alone (proposed).
 - Five finds can come early, so Kaiju should look clearly dangerous to a low-level player (proposed).
 
@@ -58,7 +58,7 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 
 ## Open
 - Pax's office, a hideout in Boston: an idea in [`office.md`](office.md). Where, and in 1.0 or after?
-- Aegis and Kaiju: in 1.0 or after?
+- Kaiju: in 1.0 or after? (Aegis is after.)
 - The stories and special materials for each suit: the next thing to write.
 - Pax: he or she?
 - **Tape colors** (owner, 2026-12-28): the ten tapes wear Bulwark's hazard orange with bone, so they stand out and read as PAX's own. **Built 2026-12-28, not played** (`models/maketape.py`, `build/tape-paint.sh`): our own copy of the vanilla holotape's model and color texture; vanilla holotapes are untouched.
