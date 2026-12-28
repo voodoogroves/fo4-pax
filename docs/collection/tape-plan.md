@@ -23,7 +23,7 @@ Proposed details:
 
 | Set | Spot | Who | To check |
 |---|---|---|---|
-| Scrappy Raider | The overpass near Outpost Zimonja | owner | How you get up there |
+| Scrappy Raider | The overpass near Outpost Zimonja: in the green truck trailer, on the lone crate | owner | **Built 2026-12-27, not played** |
 | Bulwark | Fort Hagen, the power armor station with the tank | owner | Which cell |
 | Big Brother | Weston Water Treatment, the control room on the roof, with four of the six super mutant pieces | owner | **Built 2026-12-27, not played.** The other two (bladed helmet, heavy gauntlets) already lie at Weston in the base game (owner: place only the four) |
 | Sapper | Near the Railroad | owner | Exact spot |

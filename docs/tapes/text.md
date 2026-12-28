@@ -54,7 +54,7 @@ spot: The Museum of Witchcraft.
 name: PAX Tape - Scrappy Raider
 description: PLACEHOLDER. The Scrappy Raider plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Look up. Somebody built on the highway in the north.
-spot: The overpass near Outpost Zimonja.
+spot: The overpass near Outpost Zimonja: up on the road, in the green truck trailer, on the first crate.
 
 ## sapper
 name: PAX Tape - Sapper
