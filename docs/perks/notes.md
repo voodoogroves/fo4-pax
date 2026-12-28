@@ -313,3 +313,21 @@ Sold on the master holotape's Advanced Training menu (`../lore/notes.md`); each 
 - Whether `WornHasKeyword` sees these on a worn suit is untested.
 - Rad Scrubbers already exists; the draft's "Closed-Loop Rad Scrubbers" overlaps it.
 - T-60 torso mod recipes checked use perk conditions only.
+
+## Force Entry (owner likes it, 2026-12-27; replaces every Suit Lockpick design above). After 1.0, not built
+
+One training: in power armor, bash open a lock up to your Basher rank. Locksmith stays the other way in.
+
+| Basher rank (Strength 8) | Level | Opens | AP |
+|---|---|---|---|
+| 1 | any | Advanced | 40 |
+| 2 | 5 | Expert | 55 |
+| 3 | 14 | Master | 70 |
+| 4 | 26 | Any of them, for half the AP | 20 / 28 / 35 |
+
+- **Settled (owner):** one training, tied to Basher rank, power armor only, never adds to Locksmith.
+- **Proposed (assistant):** costs 1 Perception and needs Basher 1; always works, no dice roll; loud; the AP numbers; rank 4's half price.
+- **No stacking:** the "Force it open" prompt shows only when the Basher rank covers the lock and the Locksmith rank does not. Vanilla Locksmith 1 and 2 switch themselves off with the same kind of condition (`HasPerk` the next rank == 0).
+- **Never** key-only, barred, chained or terminal-only locks (lock levels 251 to 255).
+- **Records:** Basher `065DF9`, `065DFA`, `065DFB`, `065DFC`; Locksmith `0523FF`, `052400`, `052401`, `1D246A`.
+- **Test first:** a prompt added by a perk on a locked door and container, with these conditions; taking AP by script, and whether that drains the core; the noise; whether forcing an owned lock counts as a crime. Needs a small script, no F4SE.
