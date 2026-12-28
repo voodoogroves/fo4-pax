@@ -1,6 +1,6 @@
 # Training points: draft names and costs
 
-From a chat on the phone, 2026-12-28. **All draft, nothing built.** **(owner)** the owner's idea or agreed; **(proposed)** the assistant's suggestion, not confirmed.
+From a chat on the phone, 2026-12-28. **The trainings' part is built (2026-12-28, `build/training.py`), not played: Advanced Training, Peace Dividends, with an explainer, Invest and Refund (owner). Aegis and Kaiju are still a draft.** Words: [`../training/text.md`](../training/text.md). **(owner)** the owner's idea or agreed; **(proposed)** the assistant's suggestion, not confirmed.
 
 ## The idea (owner)
 - At the PAX terminal, trade in 1 SPECIAL, **your choice of stat**, for 1 point. This replaces a fixed stat for each option ([`notes.md`](notes.md), "Perk cost mechanism").
@@ -8,13 +8,13 @@ From a chat on the phone, 2026-12-28. **All draft, nothing built.** **(owner)** 
 - **Refund:** an unspent point turns back into a perk point.
 
 ## Name
-**Peace Dividends** (proposed). Others: Bench Hours, Overtime, Olive Branches.
+**Peace Dividends** (owner, 2026-12-28). Others: Bench Hours, Overtime, Olive Branches.
 
 ## Costs
 
 | Buy | Points | |
 |---|---|---|
-| Each training: Stability Compensators, Crushing Blows, Guard Stance, Servo Control, Fire Suppression | 1 each | proposed |
+| Each training: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, Looming Presence | 1 each | owner, built |
 | Suit Lockpick (after 1.0) | 2 | owner, "maybe" |
 | Aegis: pilot it as is | 2 | owner |
 | Aegis: change its T-51 mods | 1 | owner |
@@ -24,10 +24,15 @@ From a chat on the phone, 2026-12-28. **All draft, nothing built.** **(owner)** 
 | Kaiju: each advanced weapon system (40mm grenades, single shot) | 1 each | owner; the list is proposed |
 
 - The weapon each suit comes with is free: suppression on Aegis, auto pipes on Kaiju (proposed).
-- Totals: Aegis 5, Kaiju 5, the five trainings 5: 15 for everything but Suit Lockpick. This replaces Aegis's seven points, one of each SPECIAL.
+- Totals: Aegis 5, Kaiju 5, the six trainings 6: 16 for everything but Suit Lockpick. This replaces Aegis's seven points, one of each SPECIAL.
 
 ## Proposed rules
 - A buy is permanent and covers the whole suit, not one crafted piece.
 - Before the 2 points, the suit is only armor: its special effects stay off.
 - Aegis keeps its perk requirements. Its extra guns still need Kaiju's tape first.
-- Warn or block when trading in a stat above 10: perk points probably cannot buy it back (not checked).
+- Only a stat from 2 to 10 can be invested (built): above 10, perk points probably cannot buy it back (not checked).
+
+## Why our own count
+No plain script can read the game's unspent perk points, and F4SE is PC only (owner wants PlayStation to stay possible). `AddPerkPoints` ignores negative numbers, so a perk point cannot be charged safely; adding one, for the refund, is what Cheat Terminal does.
+
+**Known effect of the refund:** a stat can be turned into perk points, one for one, so the page also works as a respec.

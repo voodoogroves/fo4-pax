@@ -4,7 +4,9 @@ Imported by build_plugin.build(). Words: docs/training/text.md. Design: docs/lor
 No script runs while you play: every effect is a perk entry or an ability with the condition "wears ArmorTypePower", which is true in a bare frame too
 (played 2026-12-27). A page shows only one text, the first that fits, so each state has a full text of its own. Confirm runs PAX:Training.Learn through
 the terminal's fragment script; check() stops the build if the numbers there are not the ones here.
-Ids: 0x02000C00 to 0x02000C0F and 0x02000C3F to 0x02000C41; never reused. Retired: 0x02000C02, 0x02000C05 and 0x02000C06, Guard Stance (played, then replaced by Blast Drill,
+Price (owner, 2026-12-28): one Peace Dividend each. A dividend is bought with a point of any SPECIAL stat from 2 to 10 and refunded as a perk point; the count is
+our own global, because no script can read the game's unspent perk points (docs/perks/points.md).
+Ids: 0x02000C00 to 0x02000C0F, 0x02000C3F to 0x02000C41 and 0x02000C60 to 0x02000C63 (dividends); never reused. Retired: 0x02000C02, 0x02000C05 and 0x02000C06, Guard Stance (played, then replaced by Blast Drill,
 owner, 2026-12-27: the shields keep Braced and a suit should not repeat a training). No helmet is needed to train (owner, 2026-12-27).
 """
 import re
@@ -17,23 +19,25 @@ from cherrybomb import vanilla
 
 PAGES = (0x02000C08, 0x02000C09, 0x02000C0A, 0x02000C0B, 0x02000C0C, 0x02000C41)       # by place in ROWS
 TRAINING_MENU, MENU, TAPE = 0x02000C0D, 0x02000C0E, 0x02000C0F
-FRAGMENT_SCRIPT = "Fragments:Terminals:PAXTraining"
+FRAGMENT_SCRIPT, DIVIDEND_SCRIPT = "Fragments:Terminals:PAXTraining", "Fragments:Terminals:PAXDividends"
+DIVIDENDS, DIVIDEND_PAGE, INVEST_PAGE, REFUND_PAGE = 0x02000C60, 0x02000C61, 0x02000C62, 0x02000C63      # the count (GLOB), then its three pages
 SOURCES = Path(__file__).resolve().parents[1] / "papyrus"
 COMMON_HOLOTAPE = 0x0020B00E                             # a vanilla terminal holotape, copied for its look
 HAS_PERK, GET_BASE_VALUE, WORN_HAS_KEYWORD, GET_IS_ID, SPELL_HAS_KEYWORD = 448, 277, 682, 72, 693
 POWER_ARMOR = 0x0004D8A1                                 # ArmorTypePower
-EQUAL, GREATER, LESS_EQUAL, OR = 0x00, 0x40, 0xA0, 0x01
-PERCEPTION, ENDURANCE, AGILITY, LUCK = 0x2C3, 0x2C4, 0x2C7, 0x2C8
-STAT = {PERCEPTION: "Perception", ENDURANCE: "Endurance", AGILITY: "Agility", LUCK: "Luck"}
+EQUAL, GREATER, AT_LEAST, LESS_EQUAL, OR = 0x00, 0x40, 0x60, 0xA0, 0x01
+GET_GLOBAL_VALUE = 74
+SPECIAL = {0x2C2: "Strength", 0x2C3: "Perception", 0x2C4: "Endurance", 0x2C5: "Charisma", 0x2C6: "Intelligence", 0x2C7: "Agility", 0x2C8: "Luck"}
+LOWEST, HIGHEST = 1.0, 10.0                              # a stat can be invested above the first, up to the second: the perk chart sells none back above 10
 
-# key in text.md: (our perk, the stat it costs, the perk it needs, that perk's name)
+# key in text.md: (our perk, the perk it needs, that perk's name). Each costs one Peace Dividend.
 ROWS = {
-    "stability compensators": (0x02000C00, AGILITY, 0x0004C92D, "AdamantiumSkeleton01", "Adamantium Skeleton 1"),
-    "crushing blows": (0x02000C01, PERCEPTION, 0x00065DF9, "Basher01", "Basher 1"),
-    "blast drill": (0x02000C3F, ENDURANCE, 0x0004C923, "DemolitionExpert01", "Demolition Expert 1"),
-    "servo control": (0x02000C03, AGILITY, 0x0004C92A, "Sniper01", "Sniper 1"),
-    "fire suppression": (0x02000C04, LUCK, 0x000CA99D, "Refractor01", "Refractor 1"),
-    "looming presence": (0x02000C40, LUCK, 0x0004A0D6, "HeavyGunner01", "Heavy Gunner 1"),
+    "stability compensators": (0x02000C00, 0x0004C92D, "AdamantiumSkeleton01", "Adamantium Skeleton 1"),
+    "crushing blows": (0x02000C01, 0x00065DF9, "Basher01", "Basher 1"),
+    "blast drill": (0x02000C3F, 0x0004C923, "DemolitionExpert01", "Demolition Expert 1"),
+    "servo control": (0x02000C03, 0x0004C92A, "Sniper01", "Sniper 1"),
+    "fire suppression": (0x02000C04, 0x000CA99D, "Refractor01", "Refractor 1"),
+    "looming presence": (0x02000C40, 0x0004A0D6, "HeavyGunner01", "Heavy Gunner 1"),
 }
 IGNORED_ARMOR, BLAST, STEADIER = 0.10, 0.75, 0.04       # Crushing Blows, Blast Drill (what is left of the damage), Servo Control
 STAGGER, TARGET_ARMOR, SCOPE, SPELL_MAGNITUDE, EXPLOSION, PERSUASION = 0x21, 0x25, 0x66, 0x29, 0x7C, 0x5F      # perk entry points
@@ -55,7 +59,8 @@ FIRES = {
     0x23C9C2: "FlameThrowerFireHazardSpell", 0x204143: "WorkshopTrapFlamethrowerSpell", 0x0F248B: "TrapOilFireHazard", 0x1A7C7A: "DN121FireHazardStrongSmall",
     0x1A7C6B: "DN121FireHazardStrong",
 }
-WORDS = settext.read_text("training", tuple(ROWS))
+DIVIDEND_WORDS = "peace dividends"
+WORDS = settext.read_text("training", (*ROWS, DIVIDEND_WORDS))
 
 
 def edid_of(kind, form):
@@ -63,8 +68,8 @@ def edid_of(kind, form):
 
 
 def check():
-    """The vanilla records are the ones we think, and the Confirm script pays the same stat for the same perk as the page says."""
-    for _, _, perk, edid, _ in ROWS.values():
+    """The vanilla records are the ones we think, and the scripts teach, invest and refund what the pages say."""
+    for _, perk, edid, _ in ROWS.values():
         if edid_of("PERK", perk) != edid:
             raise SystemExit("FAIL: %06X is not %s" % (perk, edid))
     for perk, edid, *_ in HEAVY_GUNNER + CHARMERS:
@@ -82,10 +87,21 @@ def check():
     if (padded["DATA"], padded["EPFD"]) != (bytes((EXPLOSION, MULTIPLY, 1)), struct.pack("<f", BLAST)):
         raise SystemExit("FAIL: Padded is not as expected")
     source = (SOURCES / "Fragments/Terminals/PAXTraining.psc").read_text()
-    pays = re.findall(r"Function Fragment_Terminal_(\d\d)\(.*?PAX:Training\.Learn\((0x\w+), (0x\w+)\)", source, re.S)
-    want = [(n + 1, row[0] & 0xFFF, row[1]) for n, row in enumerate(ROWS.values())]
-    if [(int(n), int(p, 16), int(s, 16)) for n, p, s in pays] != want:
+    pays = re.findall(r"Function Fragment_Terminal_(\d\d)\(.*?PAX:Training\.Learn\((0x\w+)\)", source, re.S)
+    if [(int(n), int(p, 16)) for n, p in pays] != [(n + 1, row[0] & 0xFFF) for n, row in enumerate(ROWS.values())]:
         raise SystemExit("FAIL: PAXTraining.psc does not match the trainings in build/training.py")
+    from cherrybomb import GAME, esp
+    names = {i: esp.edid(f) for _, i, f in esp.records(str(GAME), {"AVIF"}) if i in SPECIAL}
+    if names != SPECIAL:
+        raise SystemExit("FAIL: the SPECIAL stats are not as expected: %s" % names)
+    source = (SOURCES / "Fragments/Terminals/PAXDividends.psc").read_text()
+    pays = re.findall(r"Function Fragment_Terminal_(\d\d)\(.*?PAX:Training\.(Invest\(0x\w+\)|Refund\(\))", source, re.S)
+    if pays != [("%02d" % (n + 1), "Invest(0x%X)" % stat) for n, stat in enumerate(SPECIAL)] + [("08", "Refund()")]:
+        raise SystemExit("FAIL: PAXDividends.psc does not match the stats in build/training.py")
+    source = (SOURCES / "PAX/Training.psc").read_text()
+    for words in ("return Ours(0x%X) as GlobalVariable" % (DIVIDENDS & 0xFFF), "base <= %.1f || base > %.1f" % (LOWEST, HIGHEST)):
+        if words not in source:
+            raise SystemExit("FAIL: PAX:Training has no %s" % words)
 
 
 def on_player(function, form, value, op=EQUAL):
@@ -136,10 +152,14 @@ def lenstr(value):
     return struct.pack("<H", len(value)) + value.encode("ascii")
 
 
+def fragments(numbers, script=FRAGMENT_SCRIPT):
+    """VMAD for a terminal: one fragment script, with one function for each menu item listed by number."""
+    return sub("VMAD", struct.pack("<hhH", 6, 2, 0) + struct.pack("<b", 3) + lenstr(script) + struct.pack("<BH", 0, 0) + struct.pack("<H", len(numbers))
+               + b"".join(struct.pack("<IB", n, 1) + lenstr(script) + lenstr("Fragment_Terminal_%02d" % n) for n in numbers))
+
+
 def fragment(index, script=FRAGMENT_SCRIPT):
-    """VMAD for a terminal: one fragment script, one function, for the menu item with this number."""
-    return sub("VMAD", struct.pack("<hhH", 6, 2, 0) + struct.pack("<b", 3) + lenstr(script) + struct.pack("<BH", 0, 0) + struct.pack("<H", 1)
-               + struct.pack("<IB", index, 1) + lenstr(script) + lenstr("Fragment_Terminal_%02d" % index))
+    return fragments([index], script)
 
 
 def terminal(form, edid, title, welcome, bodies, items, script=b""):
@@ -154,20 +174,46 @@ def terminal(form, edid, title, welcome, bodies, items, script=b""):
     return record("TERM", form, b"".join(body))
 
 
+def have(count, op=EQUAL):
+    """A menu condition on how many dividends the player holds."""
+    return sub("CTDA", struct.pack("<B3xfH2xIIIIi", op, count, GET_GLOBAL_VALUE, DIVIDENDS, 0, 0, 0, -1))
+
+
+def with_count(words, conditions=()):
+    """The same text once for each count, since a page cannot print a number: 0 to 9, then "10 or more"."""
+    return [("%s You have %s Peace Dividend%s." % (words, "no" if n == 0 else n, "" if n == 1 else "s"), [*conditions, have(float(n))]) for n in range(10)] + [
+        (words + " You have 10 or more Peace Dividends.", [*conditions, have(10.0, AT_LEAST)])]
+
+
 def page(n, key):
-    perk, stat, needs, _, needs_name = ROWS[key]
+    perk, needs, _, needs_name = ROWS[key]
     words = WORDS[key]
-    offer = "%s Costs 1 %s, which you can buy back with a perk point. Needs %s." % (words["description"], STAT[stat], needs_name)
+    offer = "%s Costs 1 Peace Dividend. Needs %s." % (words["description"], needs_name)
     new, out = on_player(HAS_PERK, perk, 0.0), on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 0.0)
     ready = on_player(HAS_PERK, needs, 1.0)
-    can = [new, out, ready, on_player(GET_BASE_VALUE, stat, 1.0, GREATER)]
+    can = [new, out, ready, have(1.0, AT_LEAST)]
     return terminal(PAGES[n], "PAXTrainingPage%d" % (n + 1), words["name"], "Advanced Training", [
         (offer, can),
         (words["description"] + " Learned. See Perks in your Pip-Boy.", [on_player(HAS_PERK, perk, 1.0)]),
         (offer + " Get out of your power armor first.", [new, on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 1.0)]),
         (offer + " You don't have that perk yet.", [new, out, on_player(HAS_PERK, needs, 0.0)]),
-        (offer + " You don't have enough %s." % STAT[stat], [new, out, ready, on_player(GET_BASE_VALUE, stat, 1.0, LESS_EQUAL)]),
-    ], [("Confirm training (-1 %s)" % STAT[stat], 6, n + 1, 0, can), ("Return", 5, 10, 0, [])], fragment(n + 1))
+        (offer + " You have none. Invest a SPECIAL point under Peace Dividends.", [new, out, ready, have(0.0)]),
+    ], [("Confirm training (-1 Dividend)", 6, n + 1, 0, can), ("Return", 5, 10, 0, [])], fragment(n + 1))
+
+
+def dividend_pages():
+    """The explainer, with the count and the two ways on; investing, one item for each stat; the refund."""
+    words, title, back = WORDS[DIVIDEND_WORDS], WORDS[DIVIDEND_WORDS]["name"], ("Return", 5, 10, 0, [])
+    out, worn = on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 0.0), on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 1.0)
+    return [
+        terminal(DIVIDEND_PAGE, "PAXDividends", title, title, with_count(words["description"]), [
+            ("Invest a SPECIAL point", 4, 1, INVEST_PAGE, []), ("Refund a dividend", 4, 2, REFUND_PAGE, []), back]),
+        terminal(INVEST_PAGE, "PAXDividendsInvest", "Invest", title,
+                 [(words["invest"] + " Get out of your power armor first.", [worn])] + with_count(words["invest"], [out]),
+                 [("Invest a point of " + name, 6, n + 1, 0, [out, on_player(GET_BASE_VALUE, stat, LOWEST, GREATER), on_player(GET_BASE_VALUE, stat, HIGHEST, LESS_EQUAL)])
+                  for n, (stat, name) in enumerate(SPECIAL.items())] + [back], fragments(range(1, len(SPECIAL) + 1), DIVIDEND_SCRIPT)),
+        terminal(REFUND_PAGE, "PAXDividendsRefund", "Refund", title, with_count(words["refund"]),
+                 [("Refund 1 dividend (+1 perk point)", 6, 8, 0, [have(1.0, AT_LEAST)]), back], fragment(8, DIVIDEND_SCRIPT))]
 
 
 def groups():
@@ -178,10 +224,11 @@ def groups():
     perks = [record("PERK", ROWS[key][0], b"".join([
         text("EDID", "PAXTraining" + key.title().replace(" ", "")), text("FULL", WORDS[key]["name"]), text("DESC", WORDS[key]["description"]),
         sub("DATA", bytes((0, 0, 1, 0, 0))), does[key]])) for key in ROWS]
-    training = terminal(TRAINING_MENU, "PAXTrainingMenu", "Advanced Training", "Advanced Training", [
-        ("Each one costs a point of a SPECIAL stat. They work in any power armor, even a bare frame.", [])],
-        [(WORDS[key]["name"], 4, n + 1, PAGES[n], []) for n, key in enumerate(ROWS)] + [("Return", 5, 10, 0, [])])
+    training = terminal(TRAINING_MENU, "PAXTrainingMenu", "Advanced Training", "Advanced Training", 
+        with_count("Each one costs a Peace Dividend. They work in any power armor, even a bare frame."),
+        [(WORDS[DIVIDEND_WORDS]["name"], 4, 20, DIVIDEND_PAGE, [])] + [(WORDS[key]["name"], 4, n + 1, PAGES[n], []) for n, key in enumerate(ROWS)] + [("Return", 5, 10, 0, [])])
     menu = terminal(MENU, "PAXMasterMenu", tape, tape, [("Choose an entry.", [])], tapes.menu_items(("Advanced Training", TRAINING_MENU)))
     own = {"EDID": b"PAXMasterTape\0", "FULL": tape.encode() + b"\0"}
     note = record("NOTE", TAPE, b"".join([sub(t, own.get(t, d)) for t, d in vanilla("NOTE", COMMON_HOLOTAPE) if t not in ("VMAD", "SNAM")] + [u32("SNAM", MENU)]))
-    return [("PERK", perks), ("TERM", [page(n, key) for n, key in enumerate(ROWS)] + [training, menu]), ("NOTE", [note])]
+    return [("PERK", perks), ("TERM", [page(n, key) for n, key in enumerate(ROWS)] + dividend_pages() + [training, menu]), ("NOTE", [note]),
+            ("GLOB", [tapes.flag_record(DIVIDENDS, "PAXPeaceDividends")])]
