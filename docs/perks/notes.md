@@ -239,6 +239,8 @@ Owner, 2026-11-25: Servo Control (was Gyro Stabilizer) is **trained**. Crushing 
 
 ## Perk cost mechanism (owner, 2026-11-25; replaces the perk point spend ideas above)
 
+**Newer draft (2026-12-28): trade any SPECIAL for a point, then spend points. Names and costs: [`points.md`](points.md).**
+
 - Taking a perk-cost augment lowers a **named** base SPECIAL by 1 per rank (story: time and study), then grants it. The player rebuys the stat with a perk point, immediately or later. No F4SE; needs a script. **Tested in game by the owner, 2026-11-25:** Endurance 4 lowered to 3 with `player.setav`, bought back in the chart, then raised to 10 (7 points). Still unchecked: owned perks, health, save and reload.
 - Floor: cannot pay with a stat at 1. Requirements are checked before paying.
 - Base Strength lost costs little in the suit (raised to 11), so avoid it as a price.
