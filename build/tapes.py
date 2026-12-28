@@ -13,7 +13,7 @@ import struct
 
 import helmet
 import settext
-from build_plugin import BACKUPS, attached_script, condition, fields_of, record, sub, text
+from build_plugin import attached_script, condition, fields_of, record, sub, text
 from cherrybomb import vanilla
 from training import SOURCES, fragment, terminal
 
@@ -69,18 +69,18 @@ def menu_items(training):
 
 
 def gate(parts):
-    """Every recipe of a suit shows only once its flag is set; Scrappy's backup junk goes with Scrappy."""
+    """Every recipe of a suit shows only once its flag is set."""
     own = {struct.unpack_from("<I", r, 12)[0]: dict(fields_of(r))["EDID"].rstrip(b"\0").decode() for r in parts["ARMO"]}
-    junk, seen = {item for _, item, _ in BACKUPS}, [0] * len(SUITS)
+    seen = [0] * len(SUITS)
     for at, rec in enumerate(parts["COBJ"]):
         made, = struct.unpack("<I", dict(fields_of(rec))["CNAM"])
-        edid = "PAXScrap" if made in junk else own.get(made, "")
+        edid = own.get(made, "")
         n = next((n for n, (_, start) in enumerate(SUITS) if edid.startswith(start)), None)
         if n is None:
             if edid.startswith(NOT_SOLD):
                 continue
             raise SystemExit("FAIL: a recipe for %s (%08X) belongs to no tape" % (edid, made))
-        seen[n] += edid in own.values()
+        seen[n] += 1
         parts["COBJ"][at] = record("COBJ", struct.unpack_from("<I", rec, 12)[0], rec[24:] + condition(GET_GLOBAL_VALUE, FIRST_FLAG + n))
     if set(seen) != {6}:
         raise SystemExit("FAIL: every tape needs its suit's six recipes: %s" % seen)

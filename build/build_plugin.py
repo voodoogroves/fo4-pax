@@ -10,7 +10,7 @@ the game at build time, so the output is game-derived: keep it out of git.
 Pieces (health / armor / energy, with the Welded Plate they are crafted with): torso 500/220/100,
 helmet 250/120/50, each arm and leg 250/70/25. Every recipe uses up the matching Raider piece, from
 the inventory or the workshop. What each piece does is in docs/scrappy/sheet.md (`SLOT`, `HIDDEN`); the torso runs the script PAX:TorsoVolley,
-which fires a weak one-pellet weapon from several points. Backup recipes make a lost teddy bear, cooking pot or hubcap. All recipes sit at the Chemistry Station
+which fires a weak one-pellet weapon from several points. All recipes sit at the Chemistry Station
 in their own "PAX" tab (a new category keyword), not under Utility.
 
 Record IDs are fixed and never reused, because saved games hold them.
@@ -171,7 +171,7 @@ HEADLAMP = 0x001CFE4B                       # OMOD PA_Raider_Helmet_Headlamp, in
 BLADED_NAMING = 0x0200086D                  # its names read "Scrappy Raider Bladed"
 SLEDGEHAMMER = 0x000E7AB9                   # WEAP Sledgehammer
 ALARM_CLOCK, BASEBALL_GLOVE = 0x00059B27, 0x00059A77   # MISC, worn behind the bladed arm's shoulder
-DOG_BOWL, LUNCHBOX = 0x00059A7E, 0x001E55E5            # MISC, behind the brick arm's shoulder
+DOG_BOWL = 0x00059A7E                       # MISC, behind the brick arm's shoulder, with a lunchbox (which breaks down into nothing: 2 steel)
 DOUBLE_BARREL = 0x00092217                  # WEAP DoubleBarrelShotgun, for the torso's guns
 BRICK_NAMING = 0x02000893
 # The locked mods (the Cherry Bomb and Pack Pouncer way, owner 2026-12-14): the real vanilla Raider Misc mod stands in the
@@ -196,7 +196,7 @@ NAME_SWAPS, BLADED_SWAPS, BRICK_SWAPS = ({"Raider Power": w, "Raider Power II": 
 SCRAPPY_PART = {"Scrappy Raider Left Leg": "left leg", "Scrappy Raider Right Leg": "right leg", "Scrappy Raider Torso": "torso",
                 "Scrappy Raider Bladed Right Arm": "right arm", "Scrappy Raider Brick Left Arm": "left arm", "Scrappy Raider Helmet": "helmet"}
 MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if (esp.edid(r) or "").startswith("ma_")}
-LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our model, editor ids, name, junk
+LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our model, editor ids, name, junk (see plain_materials)
     ((OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE), RAIDER_LEFT_LEG, RAIDER_LEG_MOD, SPIKE_LEG_MODEL,
      ("PAXScrapLegModel", "PAXScrapLegLeft", "PAXScrapLegRecipe"), LEG_NAME,
      ((TEDDY_BEAR, 1),), LIMB),
@@ -213,7 +213,7 @@ LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our m
      "Scrappy Raider Bladed Right Arm", ((MACHETE, 1), (ALARM_CLOCK, 1), (BASEBALL_GLOVE, 1)), ARM),
     ((0x02000890, 0x02000891, 0x02000892), 0x00140C52, 0x00137B7D, r"PAX\Armor\ScrappyBrickArm.nif",
      ("PAXScrapBrickModel", "PAXScrapBrickArm", "PAXScrapBrickRecipe"),
-     "Scrappy Raider Brick Left Arm", ((SLEDGEHAMMER, 1), (DOG_BOWL, 1), (LUNCHBOX, 1)), ARM),
+     "Scrappy Raider Brick Left Arm", ((SLEDGEHAMMER, 1), (DOG_BOWL, 1), (STEEL, 2)), ARM),
     # The helmet wears a road sign, no inventory item: the extra steel in HELM pays for it.
     ((0x020008A0, 0x020008A1, 0x020008A2), 0x00140C54, 0x00137B7B, r"PAX\Armor\ScrappyHelmet.nif",
      ("PAXScrapHelmetModel", "PAXScrapHelmet", "PAXScrapHelmetRecipe"),
@@ -288,23 +288,30 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
         text("DESC", warning or RECIPE_WARNING), u32("CNAM", own),
         u32("BNAM", CHEMLAB), u32("FNAM", category), u32("INTV", 1)]))
     return omod, armo, recipe
-COPPER, LEATHER, CLOTH = 0x0001FA9C, 0x0001FAAE, 0x001223C7        # components
-ADHESIVE, ALUMINUM, SCREWS = 0x0001FAA5, 0x0001FA91, 0x0003D294
-# Backup recipes for the junk the scrappy pieces ask for, in case it gets scrapped. Each costs
-# several times what the item scraps into, so finding one stays the better deal.
-BACKUPS = [  # editor id, vanilla item made, cost; append only (form IDs from 0x870)
-    ("PAXStitchTeddy", TEDDY_BEAR, ((CLOTH, 10), (LEATHER, 3), (ADHESIVE, 3))),   # scraps: cloth 3, leather 1
-    ("PAXHammerPot", 0x00059ABA, ((STEEL, 10), (COPPER, 3))),                     # scraps: steel 2, copper 1
-    ("PAXHammerHubcap", 0x0007E941, ((ALUMINUM, 8), (STEEL, 4), (SCREWS, 4))),    # scraps: aluminum 2, screws 2
-]
+# A special ingredient is something you would go out and get on purpose (owner, 2026-12-27). Any other junk a piece wears is paid for in what it breaks
+# down into, so no junk needs a recipe of its own. Scrappy's three (0x02000870 to 0x02000872) are gone; those ids are retired.
+WORTH_FINDING = {TEDDY_BEAR, 0x0022B62A}                 # the teddy bear, Scrappy's one joke, and Super T-45's Yao Guai hide
 
 
-def backups():
-    return [record("COBJ", 0x02000870 + n, b"".join([
-        text("EDID", edid), sub("FVPA", b"".join(struct.pack("<2I", *part) for part in cost)),
-        text("DESC", "A stand-in for one lost to the scrap pile."), u32("CNAM", item),
-        u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]))
-        for n, (edid, item, cost) in enumerate(BACKUPS)]
+def plain_materials(recipes):
+    """Every recipe with its named junk (MISC items) turned into components, except WORTH_FINDING."""
+    junk = {f: dict(r) for _, f, r in esp.records(str(GAME), {"MISC"})}
+    for at, rec in enumerate(recipes):
+        out, cost = [], {}
+        for tag, data in fields_of(rec):
+            if tag == "FVPA":
+                for item, n in struct.iter_unpack("<2I", data):
+                    parts = ((item, 1),)
+                    if item in junk and item not in WORTH_FINDING:
+                        parts = tuple(struct.iter_unpack("<2I", junk[item].get("CVPA", b"")))
+                        if not parts:
+                            raise SystemExit("FAIL: %06X breaks down into nothing: name materials for it instead" % item)
+                    for part, each in parts:
+                        cost[part] = cost.get(part, 0) + n * each
+                data = b"".join(struct.pack("<2I", *c) for c in cost.items())
+            out.append(sub(tag, data))
+        if cost:
+            recipes[at] = record("COBJ", struct.unpack_from("<I", rec, 12)[0], b"".join(out), struct.unpack_from("<I", rec, 8)[0])
 
 
 # The torso's blast: our own copy of the double barrel, one weak pellet a shot.
@@ -462,7 +469,7 @@ def build(extra=()):
         bundles += bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, BUNDLE_EFFECT[name], guns if name.endswith("Torso") else b"")[0]
     groups = [("KYWD", [category_keyword()]), ("MGEF", [torso_effect]),
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
-              ("COBJ", leg_recipes + backups()),
+              ("COBJ", leg_recipes),
               ("OMOD", leg_mods), ("INNR", names)]
     import berserker, cherrybomb, juggernaut, kaiju, pharos, sapper, sentry, supert45, tapes, training, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
     for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + training.groups() + tapes.groups() + [("GLOB", [single_sets_global()]), ("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
@@ -475,6 +482,7 @@ def build(extra=()):
     parts = dict(groups)
     import materials
     materials.lock(parts)                                       # every suit's fixed material, and no paint slot (build/materials.py)
+    plain_materials(parts["COBJ"])                              # junk is paid in what it breaks down into
     tapes.gate(parts)                                           # a suit's recipes show once its tape is found (build/tapes.py)
     parts["COBJ"][:0] = repairs(parts["ARMO"], parts["COBJ"])     # before the crafting recipes, so that a search finds them first
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups

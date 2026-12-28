@@ -29,7 +29,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 
 **Open for the owner:** the exact spots for some tapes ([`collection/tape-plan.md`](collection/tape-plan.md), "Where they are").
 
-**To look at (owner, 2026-12-27):** crafting recipes for the odd junk the suits need, like Scrappy's, maybe under a "Junk" heading of its own.
+**Recipe ingredients (owner, 2026-12-27):** a special ingredient is something you would go out and get on purpose; other junk is paid in materials (table in [`balance-pass.md`](balance-pass.md)). No junk recipes, Scrappy's three are gone. **To do:** the base game has only two of each super mutant piece lying around, so put a full set beside the Super T-45 tape (proposed).
 
 ## After 1.0
 

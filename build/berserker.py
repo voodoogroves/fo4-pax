@@ -35,8 +35,9 @@ PIECES = ((0x00140C42, 0x00055F8B, (0x020009B3, 0x020009B4, 0x020009B5, 0x020009
           (0x00140C4A, 0x0003DAFD, (0x020009C7, 0x020009C8, 0x020009C9, 0x020009CA), "PAXBerserkerHelm", r"PAX\Armor\BerserkerHelmet.nif"))
 LINING_F = {"PAXBerserkerArmLeft": 0x18209D, "PAXBerserkerArmRight": 0x18209D, "PAXBerserkerLegLeft": 0x18209E, "PAXBerserkerLegRight": 0x18209E,
             "PAXBerserkerTorso": 0x1820A1, "PAXBerserkerHelm": 0x18209C}
+FURY = 0x000628CA                                        # Fury, ALCH: one goes into the torso (owner, 2026-12-27)
 PSYCHO = 0x0003377D                                      # Psycho, ALCH: one goes into the helmet (owner, 2026-12-20: the odd one)
-EXTRAS = {"PAXBerserkerHelm": ((PSYCHO, 1),)}
+EXTRAS = {"PAXBerserkerHelm": ((PSYCHO, 1),), "PAXBerserkerTorso": ((FURY, 1),)}
 # The sentry plating's price (owner, 2026-12-20): the Automatron robot workbench recipes of the Wasteland armor mods whose plates the piece wears
 # (components only; their perk checks are not asked, the station lists two). Arms: shoulder cap plus the leg plate cut into the forearm drum.
 PLATES = {"PAXBerserkerTorso": (0x0100EA79,),                      # Sentry front torso satchel armor 10

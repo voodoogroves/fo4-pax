@@ -87,10 +87,11 @@ WORN_ENIT = 0x00245BDE                                    # the vanilla worn enc
 LINING_C = set(LINING.values())
 
 # What a piece costs (owner, 2026-12-13): the T-51 piece, the vanilla recipes of its mod and of Lining C, and one
-# hard-to-find car part: torso coolant caps, helmet nuclear material, arms connecting rods, legs hubcaps. The craft screen
+# car part: torso coolant caps, helmet nuclear material, arms connecting rods, legs hubcaps (paid in materials since
+# 2026-12-27, build_plugin.plain_materials). The torso also takes three Nuka-Cherries (owner, 2026-12-27). The craft screen
 # lists only two perks: the mod's Science perk and Armorer 1 (Lining C asks Science 1 and Armorer 1).
-COOLANT_CAP, CONNECTING_ROD, HUBCAP, NUCLEAR = 0x000E1FF0, 0x000E1FF7, 0x0007E941, 0x0001FAB3
-EXTRAS = {"PAXCherryBombTorso": ((COOLANT_CAP, 2),), "PAXCherryBombHelmet": ((NUCLEAR, 3),),
+COOLANT_CAP, CONNECTING_ROD, HUBCAP, NUCLEAR, NUKA_CHERRY = 0x000E1FF0, 0x000E1FF7, 0x0007E941, 0x0001FAB3, 0x00048360
+EXTRAS = {"PAXCherryBombTorso": ((COOLANT_CAP, 2), (NUKA_CHERRY, 3)), "PAXCherryBombHelmet": ((NUCLEAR, 3),),
           "PAXCherryBombArmLeft": ((CONNECTING_ROD, 2),), "PAXCherryBombArmRight": ((CONNECTING_ROD, 2),),
           "PAXCherryBombLegLeft": ((HUBCAP, 1),), "PAXCherryBombLegRight": ((HUBCAP, 1),)}
 ARMORER_1 = 0x0004B254

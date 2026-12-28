@@ -106,6 +106,22 @@ Read from the built plugin. The owner would rather no suit did what a training d
 | Servo Control, Fire Suppression | None | Fine |
 | Looming Presence | None. Dark Whisperer's +10 is for Intimidation with a gun, not speech | Fine |
 
+## Special ingredients, 2026-12-27
+
+A special ingredient is something you would go out and get on purpose (owner). The rest is materials, worked out by the build from what the junk breaks down into (`plain_materials` in `build/build_plugin.py`). Every suit still uses up its base power armor pieces.
+
+| Suit | Special ingredients |
+|---|---|
+| Bulwark | Blood Pack |
+| Berserker | Psycho (helmet), Fury (torso) |
+| Super T-45 | Six super mutant pieces, Yao Guai Hide |
+| Cherry Bomb | 3 Nuka-Cherry (torso) |
+| Pack Pouncer | Six pieces of Pack armor |
+| Dark Whisperer | 7 Fever Blossoms |
+| Scrappy Raider | Double-barrel shotgun, machete, sledgehammer, teddy bear |
+| Sapper | 3 fragmentation grenades (torso) |
+| Pharos | None |
+
 ## To test before building on it
 
 | # | Question | Who needs it |
