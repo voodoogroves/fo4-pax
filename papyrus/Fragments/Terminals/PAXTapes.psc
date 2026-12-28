@@ -72,3 +72,11 @@ PAX:Tapes.Unlock(8)
 ;END CODE
 EndFunction
 ;END FRAGMENT
+
+;BEGIN FRAGMENT Fragment_Terminal_10
+Function Fragment_Terminal_10(ObjectReference akTerminalRef)
+;BEGIN CODE
+PAX:Tapes.UnlockTraining()
+;END CODE
+EndFunction
+;END FRAGMENT

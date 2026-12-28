@@ -1,5 +1,5 @@
 Scriptname PAX:SuitTape extends ObjectReference
-{A suit's tape: taken by the player, it unlocks the suit and removes itself. Which suit: its place in PAX:Tapes.}
+{A suit's tape, which only looks like a holotape: taken by the player, it unlocks the suit and removes itself. Which suit: its place in PAX:Tapes.}
 
 Event OnContainerChanged(ObjectReference akNewContainer, ObjectReference akOldContainer)
 	Actor player = Game.GetPlayer()

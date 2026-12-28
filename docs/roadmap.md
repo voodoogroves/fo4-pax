@@ -23,11 +23,13 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), not played, not placed in the world; places picked | [`collection/tape-plan.md`](collection/tape-plan.md) |
 | Master holotape and training menu | Test tape played and working (owner, 2026-12-27). A first plain tape with only the training is in PAX and works; got by console | [`lore/notes.md`](lore/notes.md) |
 | Training, one rank each: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, Looming Presence | Built 2026-12-27 (`build/training.py`); learning them, Fire Suppression and Looming Presence played, the other four not checked; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
-| Training helmet | Model done, not in PAX | [`lore/notes.md`](lore/notes.md) |
+| Training helmet | In PAX since 2026-12-27 (`build/helmet.py`): finding it opens Advanced Training. Not played, not placed; no recipe yet for a lost one | [`lore/notes.md`](lore/notes.md) |
 
 **Order:** one set at a time, Bulwark first (it tries out the new layout), then the other built sets, Sapper, Pharos, tapes, training, release.
 
 **Open for the owner:** the exact spots for some tapes ([`collection/tape-plan.md`](collection/tape-plan.md), "Where they are").
+
+**To look at (owner, 2026-12-27):** crafting recipes for the odd junk the suits need, like Scrappy's, maybe under a "Junk" heading of its own.
 
 ## After 1.0
 

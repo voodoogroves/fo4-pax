@@ -35,7 +35,7 @@ SUITS = {  # docs folder: how its pieces' editor ids start, our mod, the vanilla
     "kaiju": ("PAXKaiju", 0x02000B6A, 0x1979A0),          # Military, the T-45's
 }
 HEALTH = {"scrappy": 1.10}                                # Titanium Plating's health
-NO_MATERIAL = ("PAXJuggernaut",)
+NO_MATERIAL = ("PAXJuggernaut", "PAXTrainingHelmet")        # the training helmet is not power armor
 KEPT = {0, 4, 5, 9, 10, 11}                               # an armor mod's properties: enchantment, weight and value, resistances, actor values, health
 HEAD, STEP = 28, 24                                       # a mod's DATA: what comes before its properties, and the size of one
 
