@@ -72,7 +72,7 @@ Design only, nothing built. **(owner)** the owner said it; **(proposed)** the as
 3. The racks as one helmet mod: still when the head turns, moving when the arms rise, right in the empty suit?
 
 **Open**
-- The owner said on 2026-12-26 that Aegis cannot be upgraded until Kaiju is beaten ([`../kaiju/notes.md`](../kaiju/notes.md)). That does not fit building it from Pax's notes. Proposed: Pax's notes teach converting and Pax's own parts; Kaiju's tape adds the guns.
+- Settled (owner, 2026-12-28): Aegis does not wait for Kaiju; beating him unlocks Kaiju and changing Kaiju's mods. Still proposed: the laser and Ion Gun come from Pax's notes as later training.
 - What each training costs in points, and the materials.
 - The Aegis helmet with another suit's arms: the racks may cut into other shoulders.
 - The finished prototype stays as it is until this is built.

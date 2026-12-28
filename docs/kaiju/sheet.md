@@ -27,7 +27,7 @@ Why: there are fewer paint effects than suits, and Pack Pouncer and Cherry Bomb 
 - His parts need Automatron and Far Harbor. The production spec allows all DLC.
 
 ## Gaps
-1. **Only one, ever? (owner, 2026-12-27: "may", not decided)** Aegis and Kaiju may not be craftable at all: you get the one, and can change it a bit. If so, his recipes go away again, and:
+1. **Only one, ever (owner, 2026-12-28):** you take his suit and can modify it, not craft another. (Aegis went the other way: it is converted from a T-51.) So his recipes go away again, and:
    - *(proposed)* "change it a bit" is a curated choice in the mod slot, as planned for Aegis ([`../juggernaut/notes.md`](../juggernaut/notes.md), "The system"), so that slot would reopen;
    - a piece keeps the effects it was made with, so a mod update could not be picked up by crafting a new one: it needs another way, decided before release.
 2. **Not in 1.0, but in the plugin,** as Aegis is. Both sets' recipes are hidden from players since 2026-12-27 (`PAXShowSingleSets`).
