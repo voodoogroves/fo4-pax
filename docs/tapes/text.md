@@ -59,8 +59,8 @@ spot: The overpass near Outpost Zimonja: up on the road, in the green truck trai
 ## sapper
 name: PAX Tape - Sapper
 description: PLACEHOLDER. The Sapper plans. Craft the suit on the PAX tab at a chemistry station.
-hint: Follow the freedom trail to the people at the end of it.
-spot: Near the Railroad.
+hint: The Railroad keeps its friends upstairs. Look before you call the elevator.
+spot: Ticonderoga, the street-level lobby: on the floor beside the suitcase, by the wall. No need to go up the elevator.
 
 ## pharos
 name: PAX Tape - Pharos

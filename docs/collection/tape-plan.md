@@ -26,7 +26,7 @@ Proposed details:
 | Scrappy Raider | The overpass near Outpost Zimonja: in the green truck trailer, on the lone crate | owner | **Built 2026-12-27, not played** |
 | Bulwark | Fort Hagen, the camp beside the tank, with a cooking fire (not a power armor station): on the cart with the lantern | owner | **Built 2026-12-27, not played** |
 | Big Brother | Weston Water Treatment, the control room on the roof, with four of the six super mutant pieces | owner | **Built 2026-12-27, not played.** The other two (bladed helmet, heavy gauntlets) already lie at Weston in the base game (owner: place only the four) |
-| Sapper | Near the Railroad | owner | Exact spot |
+| Sapper | Ticonderoga, the Railroad's safehouse: the street-level lobby, on the floor beside the suitcase | owner, 2026-12-27; not near the Old North Church | **Built 2026-12-27, not played.** Nothing in the lobby changes with quests except the elevator door |
 | Berserker | The Red Rocket near Big John's Salvage, with the sentry bot: in the garage, the metal rack's lowest shelf | owner | **Built 2026-12-27, not played** |
 | Cherry Bomb | Right outside the Atom Cats' garage: the walkway under the Cherry Bomb car billboard | owner | **Built 2026-12-27, not played** |
 | Dark Whisperer | Museum of Witchcraft, outside: the top step of the boarded-up side door | owner | **Built 2026-12-27, not played** |

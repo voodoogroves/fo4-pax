@@ -18,8 +18,8 @@ from build_plugin import GAME, record, sub, text, u32
 NO_RESPAWN = 0x40000000                                  # once taken, gone for good
 COMMONWEALTH = 0x0000003C
 NAMES = {COMMONWEALTH: "Commonwealth"}                   # the base game keeps names in a separate file, which our plugin does not have
-BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, CHERRY_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE, PHAROS_TAPE, TRAINING_TAPE = (
-    0x02000C42, 0x02000C43, 0x02000C44, 0x02000C45, 0x02000C47, 0x02000C48, 0x02000C4A, 0x02000C50)
+BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, CHERRY_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE, SAPPER_TAPE, PHAROS_TAPE, TRAINING_TAPE = (
+    0x02000C42, 0x02000C43, 0x02000C44, 0x02000C45, 0x02000C47, 0x02000C48, 0x02000C49, 0x02000C4A, 0x02000C50)
 DESK, FLOOR = 1222.0, 1164.0                             # heights in Weston's rooftop control room
 
 # cell: [(our id, what, x, y, z, turn in radians, or all three angles on a tilted surface)]
@@ -40,6 +40,7 @@ PLACES = {
     0x0000E246: [(0x02000C5B, CHERRY_TAPE, 35223.9, -72257.5, 778.3, (0.092, 0.243, 1.0))],         # AtomCatsGarageExt: the walkway under the Cherry Bomb car billboard (52289; owner's pick)
     0x0000DFC7: [(0x02000C5C, TRAINING_TAPE, -29256.8, 8320.5, 1753.4, 0.8)],        # CambridgePDExt02, the open garage: the long cabinet's (6EA1B) front right corner. A terminal (10970E) and a lamp
                                                                                       # (109769) come and go beside it with the Brotherhood's quests; this corner stays free (owner's pick, moved a little)
+    0x0000E01F: [(0x02000C5D, SAPPER_TAPE, 4556.0, 3961.0, 624.3, 0.5)],             # TiconderogaStationExt, the lobby: on the floor beside the suitcase (1FFF1; owner's pick)
 }
 
 
