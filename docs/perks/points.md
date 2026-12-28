@@ -1,6 +1,6 @@
 # Training points: draft names and costs
 
-From a chat on the phone, 2026-12-28. **The trainings' part is built (2026-12-28, `build/training.py`), not played: Advanced Training, Peace Dividends, with an explainer, Invest and Refund (owner). Aegis and Kaiju are still a draft.** Words: [`../training/text.md`](../training/text.md). **(owner)** the owner's idea or agreed; **(proposed)** the assistant's suggestion, not confirmed.
+From a chat on the phone, 2026-12-28. **The trainings' part is built (2026-12-28, `build/training.py`), played and working (owner, 2026-12-28): Advanced Training, Peace Dividends, with an explainer, Invest and Refund (owner). Aegis and Kaiju are still a draft.** Words: [`../training/text.md`](../training/text.md). **(owner)** the owner's idea or agreed; **(proposed)** the assistant's suggestion, not confirmed.
 
 ## The idea (owner)
 - At the PAX terminal, trade in 1 SPECIAL, **your choice of stat**, for 1 point. This replaces a fixed stat for each option ([`notes.md`](notes.md), "Perk cost mechanism").
