@@ -32,7 +32,7 @@ Proposed details:
 | Dark Whisperer | Museum of Witchcraft, outside: the top step of the boarded-up side door | owner | **Built 2026-12-27, not played** |
 | Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Built 2026-12-27, not played** |
 | Pack Pouncer | Nuka-World, outside the market | owner | Read as the Nuka-Town market. Reachable if the raiders turn hostile? |
-| Training tape | Cambridge Police Station, the garage (proposed) | earlier notes | Coordinates in [`notes.md`](notes.md) |
+| Training tape | Cambridge Police Station, the open garage: the long cabinet, front right corner | owner | **Built 2026-12-27, not played.** The Brotherhood's quests change much of the station; this corner stays free |
 
 - **Spread:** eight of the nine tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
 - Each spot that changes a cell goes in [`../compatibility.md`](../compatibility.md) before it ships.

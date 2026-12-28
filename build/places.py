@@ -4,7 +4,7 @@ To put something in a vanilla cell the plugin must hold a copy of that cell's re
 The copies are the base game's own bytes: no vanilla reference is touched, so the cell's precombined meshes and visibility stay valid (proven for a light
 plugin in fo4-regalia-of-mystery; Alexandria, fo4-world-placement). Every cell here is listed in docs/compatibility.md.
 Positions: stand on the spot and type "player.getpos x", "y", "z". Loose things drop onto what is under them, so give the height of the surface or a little more. **The tapes do not drop:** PAX:SuitTape pins each one exactly here, so no blast moves
-it, and its height must be the surface's own (measured on the vanilla models). On a slope give all three angles: x = -(rise per unit north), y = rise per unit east.
+it, and its height must be the surface's own (measured on the vanilla models, **times the reference's XSCL scale**). On a slope give all three angles: x = -(rise per unit north), y = rise per unit east.
 Ids: 0x02000C51 on, never reused. **A placed thing keeps its id when it moves;** in a save that has already seen it, it may stay where it was.
 """
 import mmap
@@ -18,7 +18,8 @@ from build_plugin import GAME, record, sub, text, u32
 NO_RESPAWN = 0x40000000                                  # once taken, gone for good
 COMMONWEALTH = 0x0000003C
 NAMES = {COMMONWEALTH: "Commonwealth"}                   # the base game keeps names in a separate file, which our plugin does not have
-BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, CHERRY_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE, PHAROS_TAPE = 0x02000C42, 0x02000C43, 0x02000C44, 0x02000C45, 0x02000C47, 0x02000C48, 0x02000C4A
+BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, CHERRY_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE, PHAROS_TAPE, TRAINING_TAPE = (
+    0x02000C42, 0x02000C43, 0x02000C44, 0x02000C45, 0x02000C47, 0x02000C48, 0x02000C4A, 0x02000C50)
 DESK, FLOOR = 1222.0, 1164.0                             # heights in Weston's rooftop control room
 
 # cell: [(our id, what, x, y, z, turn in radians, or all three angles on a tilted surface)]
@@ -31,12 +32,14 @@ PLACES = {
         (0x02000C54, supert45.CHAINS, -64062.0, -1100.0, FLOOR, 0.0),
         (0x02000C55, supert45.CAGE_HELMET, -64000.0, -1062.0, FLOOR, 5.2),
     ],
-    0x0000DD0E: [(0x02000C56, SCRAPPY_TAPE, -14340.0, 97872.0, 5030.7, (-0.07, -0.01, 1.9))],        # the overpass by Outpost Zimonja: in the green trailer, on the lone crate (1D5D12; owner's pick)
+    0x0000DD0E: [(0x02000C56, SCRAPPY_TAPE, -14340.0, 97872.0, 5055.9, (-0.07, -0.01, 1.9))],        # the overpass by Outpost Zimonja: in the green trailer, on the lone crate (1D5D12; owner's pick)
     0x0000E438: [(0x02000C57, BULWARK_TAPE, -91221.0, -3195.0, 6288.2, 1.2)],         # the camp by the tank at Fort Hagen: on the wheeled cart (20DB1D), beside the lantern (owner's pick)
     0x0000E173: [(0x02000C58, BERSERKER_TAPE, 10152.0, -41060.0, 1264.6, 0.5)],       # the Red Rocket by Big John's Salvage, garage: the metal shelf's (13AB7C) lowest board (owner's pick)
     0x0000D9DF: [(0x02000C59, WHISPERER_TAPE, 85003.0, 74392.0, 717.5, 0.6)],         # SalemExt03, the Museum of Witchcraft: the top step at the boarded-up side door (stairs 15C4D9; owner's pick)
     0x0000DA79: [(0x02000C5A, PHAROS_TAPE, 87238.0, 54720.0, 506.7, (-0.105, -0.118, 4.726))],      # the wrecked barge down the coast from Kingsport Lighthouse: the small crate (1B59C1; owner's pick)
-    0x0000E246: [(0x02000C5B, CHERRY_TAPE, 35169.8, -72403.5, 444.3, (0.107, 0.243, 1.0))],         # AtomCatsGarageExt: the walkway under the Cherry Bomb car billboard (52289; owner's pick)
+    0x0000E246: [(0x02000C5B, CHERRY_TAPE, 35223.9, -72257.5, 778.3, (0.092, 0.243, 1.0))],         # AtomCatsGarageExt: the walkway under the Cherry Bomb car billboard (52289; owner's pick)
+    0x0000DFC7: [(0x02000C5C, TRAINING_TAPE, -29256.8, 8320.5, 1753.4, 0.8)],        # CambridgePDExt02, the open garage: the long cabinet's (6EA1B) front right corner. A terminal (10970E) and a lamp
+                                                                                      # (109769) come and go beside it with the Brotherhood's quests; this corner stays free (owner's pick, moved a little)
 }
 
 

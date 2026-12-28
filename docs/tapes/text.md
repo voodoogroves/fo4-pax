@@ -72,4 +72,4 @@ spot: The wrecked barge on the beach just south of Kingsport Lighthouse. It is o
 name: PAX Tape - Advanced Training
 description: Found. Advanced Training is open on the first page of this tape.
 hint: PLACEHOLDER. Look where the last soldiers in Cambridge park their gear.
-spot: Cambridge Police Station, in the garage.
+spot: Cambridge Police Station, in the garage: on the long cabinet, at the right-hand end.
