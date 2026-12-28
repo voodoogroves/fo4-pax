@@ -46,7 +46,7 @@ FIRE_TYPE = 0x0004A0C8                                   # DamageTypeFire, on th
 LOOMING = (5.0, 10.0, 15.0)
 HEAVY_GUNNER = ((0x0004A0D7, "HeavyGunner02"), (0x0004A0D8, "HeavyGunner03"))
 CHARMERS = ((0x0004A0D4, "BlackWidow01", 0), (0x00019AA3, "LadyKiller01", 1))     # the perk, and the sex it works on (0 men, 1 women)
-GET_IS_SEX = 70
+GET_IS_SEX, WOMAN = 70, 1
 # Fire without that keyword, by record. Left out on purpose: the rocket exhausts (DN017_*) and FireHazardDeadly, which are meant to kill.
 FIRES = {
     0x2407FC: "FXEnchFireHitMolotov", 0x240487: "EnchWeapMod_JunkJetFire", 0x23A168: "FlamerFXEnchFireHit", 0x1E84D4: "FXEnchFireHit",
@@ -112,10 +112,11 @@ def entry(point, does, tabs, value, second=(), first=(), number=0):
 
 
 def looming():
-    """Persuasion: one entry for each step and sex, exactly one of which fits any one person."""
+    """Persuasion: one entry for each step, for women and for everyone else, so exactly one fits. "Everyone else" and not "men": an intercom is neither, and
+    Vault 81's door is one (played 2026-12-27: no effect there when this asked for a man)."""
     (second, _), (third, _) = HEAVY_GUNNER
     steps = ([asked(HAS_PERK, second, 0.0), asked(HAS_PERK, third, 0.0)], [asked(HAS_PERK, second, 1.0), asked(HAS_PERK, third, 0.0)], [asked(HAS_PERK, third, 1.0)])
-    return b"".join(entry(PERSUASION, ADD, 2, LOOMING[n], [asked(GET_IS_SEX, sex, 1.0)], [*step, asked(HAS_PERK, charmer, 0.0)], 2 * n + k)
+    return b"".join(entry(PERSUASION, ADD, 2, LOOMING[n], [asked(GET_IS_SEX, WOMAN, float(sex))], [*step, asked(HAS_PERK, charmer, 0.0)], 2 * n + k)
                     for n, step in enumerate(steps) for k, (charmer, _, sex) in enumerate(CHARMERS))
 
 
