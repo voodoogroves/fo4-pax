@@ -99,19 +99,21 @@ Newest.
 - **Fair fight (proposed):** a blown-out loudspeaker roars and the drums rattle before each burst; the drums run dry and the reload is your opening.
 
 ## The guns
-One area, one slow and direct, one fast (owner).
+First idea (owner, 2026-12-26): one area, one slow and direct, one fast for each suit.
 
-**Split (proposed, 2026-12-28; the owner has not answered):** Kaiju's guns stay on Kaiju; Aegis's come from Pax's notes, smoke first, the laser and Ion Gun as later training. The scripts are shared.
+**Each suit has its own class of weapon (owner, 2026-12-28).** Replaces the older table, where Aegis had a laser and an Ion Gun and Kaiju had the grenades. It keeps the shapes on the shoulders simple: tubes, gun barrels or pods.
 
-| | Aegis | Kaiju |
+| Suit | Class | Options |
 |---|---|---|
-| **Area** | Suppression, the base (owner) | 40mm grenades (owner) |
-| **Slow, direct** | Laser (owner's gun; one heavy beam is proposed) | Single-shot guns (owner: "maybe"); pipe rifles proposed |
-| **Fast** | Ion Gun (owner's gun) | Auto pipes (owner) |
+| **Aegis** | Launchers only | Suppression by default; 40mm can be fitted (owner) |
+| **Kaiju** | Direct fire only | Pipe guns as now; ideas (owner, "maybe"): auto combat shotguns, small harpoon flechettes, railway rifle. Proposed three: auto pipes to spray, shotguns up close, railway rifle slow and heavy; flechettes are too close to the shotguns |
+| **X-01**, if it is made | Lasers | Two pods, almost like a wall or ceiling turret: auto, heavy beam or splitter (owner). The Ion Gun goes here: ion or laser is a matter of ammo and color (owner) |
 
+- **40mm on Aegis (proposed):** the smoke canisters' lobbed aim (`ReturnFire.psc`) should serve; hostile only, as Cherry Bomb's bombs, since these do real damage.
+- **X-01:** comes after Aegis, with the slot in [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". Burning fusion cores is its cost.
 - **Feel (owner):** periodic, slower, bigger hits; possibly faster ones too, at lower damage.
 - **Ion Gun:** Creation Club. Automatic, burns fusion cores, can be modded into a rifle *(web)*. Its pack would become a requirement. Which pack, and its record: look on the Deck.
-- **Burning fusion cores is the cost (owner).** The suit runs on them too. Yardstick: 500 shots a core *(web)*.
+- **Burning fusion cores is the cost of the energy weapons (owner),** so the X-01's now. The suit runs on them too. Yardstick: 500 shots a core *(web)*.
 - **40mm:** Creation Club grenade pack, `ccsbjfo4003-grenade.esl`. See [`../secondary-weapons/notes.md`](../secondary-weapons/notes.md).
 - **Bursts of three to five (proposed),** not true full auto: scripts are too slow. A longer sound covers it.
 - One gun at a time (proposed).
@@ -126,7 +128,7 @@ One area, one slow and direct, one fast (owner).
 - Known here: Recon Sensors work from an arm; `AliasTargetingScopeScript` only asks whether the player has the effect ([`../pharos/sheet.md`](../pharos/sheet.md)).
 
 ## Aegis, before and after
-**Out of date since 2026-12-28:** the tape is not what refits Aegis. Kept for the ideas; read "the tape" as a later training from Pax's notes (proposed).
+**Out of date since 2026-12-28:** the tape is not what refits Aegis. Kept for the ideas; the laser and Ion Gun are the X-01's now, and Aegis's 40mm comes from Pax's notes (proposed).
 - **Before the tape:** exactly as now. Suppression answers whoever shoots you.
 - **After the tape and the SPECIAL (owner):** the helmet can be refitted with suppression, the laser or the Ion Gun, and fires only at marked targets.
 - Not refitting keeps the automatic suppression (proposed).
@@ -145,7 +147,6 @@ One area, one slow and direct, one fast (owner).
 5. What can be taken from a dead wearer? Expected: the pieces, not the frame. A broken torso would need repair.
 
 ## Open
-- Do the raider guns fit Aegis too, or only Kaiju? Proposed: only Kaiju.
 - Does the looted suit fire at once, or only after the tape? What does changing his mods cost?
 - Which SPECIAL stat?
 - Where does he live?

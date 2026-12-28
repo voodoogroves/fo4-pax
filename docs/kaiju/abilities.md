@@ -116,5 +116,5 @@ Proposed: he has been hunting for Aegis and is camped nearly on top of it.
 ## Open
 - How many tapes unlock the message?
 - The aura's reach, once played (damage 5, only in a fight).
-- The SPECIAL cost, and whether his guns fit Aegis ([`notes.md`](notes.md)).
+- The SPECIAL cost ([`notes.md`](notes.md)).
 - Pax: he or she?
