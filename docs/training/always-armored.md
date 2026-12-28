@@ -11,11 +11,12 @@ From a chat on the phone, 2026-12-28. **Options, not decisions: nothing is built
 | **Keyed Ignition** | When you step out, nobody else can take the suit, even with a core in it | open | 1 | proposed |
 | **Core Return** | The fusion core goes back to your inventory when you step out | open | 1 | proposed; mostly the same job as Keyed Ignition |
 | **Quick Release** | Get in and out much faster | open | 1 | proposed |
-| **Homing Signal** | Call your parked suit to you, for core charge | open | 2 | proposed |
+| **Flat Pack** | Pick up your parked suit, carry it, set it down where you want it | open | 2 | proposed |
+| **Homing Signal** | Call your parked suit to you, for core charge | open | 2 | proposed; the backup to Flat Pack |
 
-Names other than the first two, and all requirements and points, are proposed. The owner wants all six kept as options.
+Names other than the first two, and all requirements and points, are proposed. The owner wants the first six (all but Flat Pack) kept as options; Flat Pack was suggested right after.
 
-**Suggested order:** Keyed Ignition, At Ease, Fine Manipulation, Quick Release, Homing Signal. Core Return only if Keyed Ignition fails.
+**Suggested order:** Keyed Ignition, At Ease, Fine Manipulation, Quick Release, Flat Pack. Homing Signal only if Flat Pack fails, Core Return only if Keyed Ignition fails.
 
 ## At Ease and Fine Manipulation
 
@@ -44,6 +45,13 @@ Names other than the first two, and all requirements and points, are proposed. T
 - The fast animations are already in the game, for combat only. Power Armor Animation Changes (Nexus 4408) makes them the default with a plugin.
 - **Use the quick version, never the instant one:** its author says instant tends to break the frame.
 - **To find:** whether it can depend on a perk (proposed: the idle's own conditions).
+
+## Flat Pack
+
+- **Prior art:** Pick Up Your Power Armor (Nexus 35844) puts the frame in your inventory; equip or drop it to set it down in front of you. It has an Xbox version, and Xbox cannot run F4SE, so a plain script is enough. Others: Nexus 36290, 70180, 73756.
+- **It covers three things at once:** theft, lost suits and the walk back.
+- **The risk is losing a suit.** The Chinese page of 36290 warns that packed suits are gone for good if the mod is removed before they are unpacked. Users of others report trouble too.
+- **To find:** how the frame is stored with its pieces, their mods, damage and core intact, PAX's own pieces included.
 
 ## Homing Signal
 
