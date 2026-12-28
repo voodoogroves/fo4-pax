@@ -69,7 +69,7 @@ Every suit's section has moved to its sheet.
 
 ## Advanced training for 1.0
 
-**Looming Presence, the sixth (owner, 2026-12-27), built, not played.** It works on men and women, but not on women if you have Lady Killer or on men if you have Black Widow, so it never adds to them. The game does not tell a threat from a friendly line, so it helps with every speech check. The stat is proposed.
+**Looming Presence, the sixth (owner, 2026-12-27), built; a +100 test copy worked on a person in power armor the same day.** It works on men and women, but not on women if you have Lady Killer or on men if you have Black Widow, so it never adds to them. The game does not tell a threat from a friendly line, so it helps with every speech check. The stat is proposed.
 
 **The rule for a training that stands in for a vanilla perk (owner, 2026-12-27):** nothing a power armor build takes anyway (Pain Train and Nuclear Physicist are out for that reason). Tie it to a perk such a build does take.
 
