@@ -6,9 +6,9 @@ The tapes work without it today. If it is built, it replaces "release 1 has no q
 
 ## How it goes
 
-1. **The first tape found, whichever it is, starts the hunt** and points to the workshop (owner). "The workshop" is read as Pax's office in Boston, [`office.md`](office.md) (proposed).
+1. **The first tape found, whichever it is, starts the hunt** and points to the workshop (owner). The workshop is Pax's office in Boston, [`office.md`](office.md) (owner).
 2. **In the workshop, a note gives hints to the places** (owner). The nine suit hints and the training one already exist in [`../tapes/text.md`](../tapes/text.md).
-3. **The quest then points to the nearest tape still missing** (owner), with a count such as "3 of 9" (proposed).
+3. **The quest then points to the nearest tape still missing** (owner), with a count such as "3 of 10" (proposed). **The count is of everything there is to find when it is built** (owner), so take the total from the list of finds, not a fixed number.
 4. Each find moves the marker to the next one (proposed).
 
 ## Rules (proposed)
@@ -41,5 +41,3 @@ If it goes well, the workshop could make 1.0. If not, the hunt goes without it.
 ## Open
 
 - In 1.0 or after?
-- Is "the workshop" Pax's office?
-- Does the training tape count on the list (ten), or only the suits (nine)?
