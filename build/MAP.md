@@ -42,6 +42,8 @@ Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into th
 `build/places.py` puts tapes and items in the world (a table of cells, items and positions).
 
 `build/training.py` makes the advanced training (six perks, a tape page each) and the first plain master tape; words in `docs/training/text.md`. Quick build, with the tapes: `build/training-quick.sh`.
+
+`build/perkchart.py` holds the vanilla perk chart, checked against the game, so investing a SPECIAL point never strands a perk; used by `training.py`.
 `build/tapes.py` makes the nine suit tapes, their sections and Spoilers, and hides every suit's recipes until its tape is found (`gate`); words in `docs/tapes/text.md`. A new suit needs a line in its `SUITS`, at the end.
 `build/materials.py` gives each suit its fixed material and takes away the paint slot. It runs over the finished pieces and recipes at the end of `build_plugin.build()`, so a new suit needs a line in its `SUITS` and `material name` and `material` lines in its `text.md`.
 
