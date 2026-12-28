@@ -46,6 +46,37 @@ Coordinates: X wearer's right, Y forward, Z up. "Middle" is the centre of the pa
 
 **Tried and dropped:** no belly (waist too slim); the whole belly squeezed narrower (looks like three bulges); the tank's side pods on the thighs (hidden by the arms); tank treads on the shoulders (owner); the whole tank pod on each shoulder (thin from the front).
 
+## Aegis as a conversion (chat, 2026-12-28). After 1.0
+
+Design only, nothing built. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not objected. Where this and "The system" below disagree, this is newer.
+
+**The idea (owner):** Aegis is a T-51 you convert and build up from Pax's notes, not a finished suit you find. A converted piece gets some of the new look and an Aegis slot; Aegis parts go in the slot. Converting takes a training investment and materials.
+
+- **Which T-51 (proposed, owner leans that way):** any T-51, not only Pax's own. Replaces "only one, never crafted" for Aegis. Kaiju stays one of a kind (proposed).
+- **What you find (owner):** Pax's unfinished suit and the notes, in the container. **Helmet and torso converted, the four limbs plain T-51.** You can wear it home. Proposed: both Aegis slots empty, so the shoulders start bare.
+- **Order (proposed):** find the suit and notes; learn the first training and fit a part; convert the limbs one by one; the same on any other T-51.
+- **Two slots a piece:** the Aegis slot, and the ordinary T-51 mod slot with its curated list ([`mods.md`](mods.md)).
+- **Launchers are a helmet part (owner):** "on" the shoulders, but a head thing. One helmet mod shows both racks and carries what they fire. Helmet off, launchers gone. Recon Sensors can sit in the helmet's other slot.
+- **Other frames, later (owner):** X-01 may get the same slot. Not X-02 or Hellfire. Other frames would pick up only a "dot" of PAX geometry at first; no ideas for them yet. Proposed: the abilities carry over, the plating has to be refitted for each frame.
+
+**What is known**
+- Converting by recipe works: every PAX recipe already turns a vanilla piece into ours. It uses the piece up, and probably the mods on it, so the notes should say to strip it first.
+- Swapping the arm's model at the station did not work: the Raider arm test was never offered, taken to be because that slot has no name ([`../attachments/notes.md`](../attachments/notes.md), "Arm swap spike result").
+- An extra slot beside the usual ones exists in the game: the X-02's Tesla slot, on every piece *(from a wiki)*.
+- A helmet mod can show elsewhere on the body: the lamp rides the `Chest` bone. Following both `L_Pauldron` and `R_Pauldron` at once is not tried.
+- Today the racks are part of the arm models (`home()` in `models/writejuggernaut.py`), so they have to come off.
+
+**Test first**
+1. How does the X-02 add its Tesla slot: its own named attach point, and does it touch the station's slot list?
+2. One T-51 piece of ours with an empty slot and two parts that look different: offered, shown, swapped back, still there after leaving the suit and after save and reload?
+3. The racks as one helmet mod: still when the head turns, moving when the arms rise, right in the empty suit?
+
+**Open**
+- The owner said on 2026-12-26 that Aegis cannot be upgraded until Kaiju is beaten ([`../kaiju/notes.md`](../kaiju/notes.md)). That does not fit building it from Pax's notes. Proposed: Pax's notes teach converting and Pax's own parts; Kaiju's tape adds the guns.
+- What each training costs in points, and the materials.
+- The Aegis helmet with another suit's arms: the racks may cut into other shoulders.
+- The finished prototype stays as it is until this is built.
+
 ## The system (chat, 2026-12-26)
 
 Design only: none of it is built. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not objected.
