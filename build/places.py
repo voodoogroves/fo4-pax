@@ -47,8 +47,9 @@ PLACES = {
     0x0000DA79: [(0x02000C5A, PHAROS_TAPE, 87238.0, 54720.0, 507.3, (-0.105, -0.118, 4.726))],      # the wrecked barge down the coast from Kingsport Lighthouse: the small crate (1B59C1; owner's pick)
     0x0000E246: [(0x02000C5B, CHERRY_TAPE, 35239.9, -72257.5, 782.6, (0.102, 0.15, 1.0))],          # AtomCatsGarageExt: the walkway under the Cherry Bomb car billboard (52289; owner's pick), where the
                                                                                       # collision meets the boards; 16 units west it covered the tape
-    0x0000DFC7: [(0x02000C5C, TRAINING_TAPE, -29256.8, 8320.5, 1753.4, 0.8)],        # CambridgePDExt02, the open garage: the long cabinet's (6EA1B) front right corner. A terminal (10970E) and a lamp
-                                                                                      # (109769) come and go beside it with the Brotherhood's quests; this corner stays free (owner's pick, moved a little)
+    0x0000DD16: [(0x02000C6D, TRAINING_TAPE, -46830.0, 95948.6, 7983.6, (-0.36, -0.27, 0.785))],     # POIMilitaryMC04, the crashed vertibird by USAF Olivia: on the seat (part of the wreck, 1531A1, and
+                                                                                      # tilted as it is), by its back edge, where the cloth sags least below its collision (owner's pick). Its first
+                                                                                      # place, 0x02000C5C in the Cambridge police garage, is retired: that area changes with quests
     0x0000E01F: [(0x02000C5D, SAPPER_TAPE, 4556.0, 3961.0, 624.3, 0.5)],             # TiconderogaStationExt, the lobby: on the floor beside the suitcase (1FFF1; owner's pick)
     0x01003197: [(0x02000C5E, POUNCER_TAPE, -1402.0, -19944.0, 517.2, 0.9)],         # NukaWorldNukaTownUSAGate01, outside the market near the Pack: on the table (1029FE0) between the tray
                                                                                       # and the basket (owner's pick)

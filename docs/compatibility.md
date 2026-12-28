@@ -13,7 +13,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
   - The Red Rocket near Big John's Salvage (`0000E173`): the Berserker tape.
   - The wrecked barge south of Kingsport Lighthouse (`0000DA79`, grid 21, 13): the Pharos tape.
   - `AtomCatsGarageExt` (`0000E246`): the Cherry Bomb tape.
-  - `CambridgePDExt02` (`0000DFC7`): the training tape.
+  - `POIMilitaryMC04` (`0000DD16`), the crashed vertibird by USAF Olivia: the training tape. Checked 2026-12-28: none of the 407 plugin files edits it.
   - `TiconderogaStationExt` (`0000E01F`): the Sapper tape.
   - `DLC04GrandchesterMansionEXT` (`010033A4`, DLCNukaWorld.esm): the Dark Whisperer tape.
   - `NukaWorldNukaTownUSAGate01` (`01003197`, DLCNukaWorld.esm; its worldspace record `0100290F` comes along): the Pack Pouncer tape.
@@ -42,6 +42,5 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 | Hidden perks | Constant enchantments add hidden perks to the wearer for the shield and the on-hit effects | Mods that list or count perks |
 
 ## Planned, not yet built
-- **Cambridge Police Station** (`CambridgePD01`): to place the training tape we will override **the cell record only** (its references stay untouched). Any mod that edits that cell, or patches its precombines and previs, will conflict. See `collection/notes.md`.
 - Holotapes and the master terminal are new records and place nothing else. Where a tape is found may add more cell overrides: each will be listed here before it ships.
 - Test plugins (the training and hat tests; the discovery and Super tests were deleted 2026-12-13) are not part of the release and must stay unticked beside PAX.
