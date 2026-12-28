@@ -34,7 +34,8 @@ The layout is **built 2026-12-24 and read back from the plugin.** What is left i
 
 ## Play checklist
 - [ ] No mod slots on any piece, paint included
-- [ ] Chems last half again as long with the helmet on, and `player.getav ChemDurationMod` reads 50; 0 without
+- [x] `player.getav ChemDurationMod` reads 50 with the helmet on (2026-12-27)
+- [ ] A chem really lasts half again as long with it on
 - [ ] Power attacks cost less with the torso on and not without
 - [ ] Hydraulic Bracers felt on both arms; carry weight goes up with each leg
 - [x] The shotguns fire on a block and on a gun bash (2026-12-24)
