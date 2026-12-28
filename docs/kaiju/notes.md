@@ -109,7 +109,22 @@ First idea (owner, 2026-12-26): one area, one slow and direct, one fast for each
 | **Kaiju** | Direct fire only | Pipe guns as now; ideas (owner, "maybe"): auto combat shotguns, small harpoon flechettes, railway rifle. Proposed three: auto pipes to spray, shotguns up close, railway rifle slow and heavy; flechettes are too close to the shotguns |
 | **X-01**, if it is made | Lasers | Two pods, almost like a wall or ceiling turret: auto, heavy beam or splitter (owner). The Ion Gun goes here: ion or laser is a matter of ammo and color (owner) |
 
-- **40mm on Aegis (proposed):** the smoke canisters' lobbed aim (`ReturnFire.psc`) should serve; hostile only, as Cherry Bomb's bombs, since these do real damage.
+- **A safe mode and an irresponsible one (owner, 2026-12-28)** on Aegis and the X-01. The second is for big fights only, not for defending a settlement. Which weapon is which is proposed:
+
+| | Safe | Irresponsible |
+|---|---|---|
+| **Aegis** | Suppression: smoke and stagger, very little damage, hostile only | 40mm: real explosions that hurt anyone they reach |
+| **X-01** | Auto or splitter: short aimed bursts | Heavy beam: goes through everything in its path and takes a big share of a core |
+
+  - Kaiju needs no split: the whole suit is irresponsible (proposed).
+  - **They take ammo, and that is the safety (owner):** stash the ammo and the weapon is quiet. No automatic cutoff inside settlements.
+  - Proposed: the irresponsible ones fire only at targets you marked, never by themselves at whoever shot you; they hold fire while you sneak ("Marking"); Pax's description warns you.
+  - Proposed, X-01: the pods burn **spare** cores from the inventory, never the one running the suit, or stashing the ammo would stop the suit too.
+  - Open: does suppression take ammo as well? It is free today. What does each of Kaiju's guns take?
+  - To check: ordinary settlers are thought to die only to the player, and these shots should count as the player's.
+- **40mm on Aegis (proposed):** the smoke canisters' lobbed aim (`ReturnFire.psc`) should serve.
+- **X-01, look (owner):** borrow from Automatron's Voltaic robot parts, which boost energy damage. Proposed: as trim, since the scrolling lightning on them is busy enough that a mod exists to remove it *(web, Nexus 13926)*; its color could show laser or ion; a small energy bonus a piece, bigger if it covers only the pods. Yardstick: the Tesla T-60 gives +5% a piece on three pieces *(web)*. To read on the Deck: Voltaic's real numbers, and whether the lightning still moves on armor.
+- **X-01, ion (proposed):** if ion is only ammo and color, recolor a laser and the Creation Club Ion Gun is not needed.
 - **X-01:** comes after Aegis, with the slot in [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". Burning fusion cores is its cost.
 - **Feel (owner):** periodic, slower, bigger hits; possibly faster ones too, at lower damage.
 - **Ion Gun:** Creation Club. Automatic, burns fusion cores, can be modded into a rifle *(web)*. Its pack would become a requirement. Which pack, and its record: look on the Deck.
