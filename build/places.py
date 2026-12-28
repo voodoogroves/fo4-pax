@@ -17,10 +17,15 @@ from build_plugin import GAME, record, sub, text, u32
 
 NO_RESPAWN = 0x40000000                                  # once taken, gone for good
 COMMONWEALTH = 0x0000003C
-NAMES = {COMMONWEALTH: "Commonwealth"}                   # the base game keeps names in a separate file, which our plugin does not have
-BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, CHERRY_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE, SAPPER_TAPE, PHAROS_TAPE, TRAINING_TAPE = (
-    0x02000C42, 0x02000C43, 0x02000C44, 0x02000C45, 0x02000C47, 0x02000C48, 0x02000C49, 0x02000C4A, 0x02000C50)
+NUKA_WORLD = 0x0100290F                                  # the outdoor map; the market and the amphitheater are worlds of their own that repeat the same streets
+NAMES = {COMMONWEALTH: "Commonwealth", NUKA_WORLD: "Nuka-World"}                   # the base game keeps names in a separate file, which our plugin does not have
+BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, CHERRY_TAPE, POUNCER_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE, SAPPER_TAPE, PHAROS_TAPE, TRAINING_TAPE = (
+    0x02000C42, 0x02000C43, 0x02000C44, 0x02000C45, 0x02000C46, 0x02000C47, 0x02000C48, 0x02000C49, 0x02000C4A, 0x02000C50)
 DESK, FLOOR = 1222.0, 1164.0                             # heights in Weston's rooftop control room
+
+# The date of a cell's visibility data where a DLC ships newer data for a base game cell (its .uvd file and its own copy of the cell; nothing else in the copy differs).
+# An older date than the file's could switch that data off there.
+VISIBILITY = {0x0000E438: b"\x62\x20", 0x0000E01F: b"\xad\x20"}      # DLCRobot.esm, DLCCoast.esm
 
 # cell: [(our id, what, x, y, z, turn in radians, or all three angles on a tilted surface)]
 PLACES = {
@@ -41,6 +46,8 @@ PLACES = {
     0x0000DFC7: [(0x02000C5C, TRAINING_TAPE, -29256.8, 8320.5, 1753.4, 0.8)],        # CambridgePDExt02, the open garage: the long cabinet's (6EA1B) front right corner. A terminal (10970E) and a lamp
                                                                                       # (109769) come and go beside it with the Brotherhood's quests; this corner stays free (owner's pick, moved a little)
     0x0000E01F: [(0x02000C5D, SAPPER_TAPE, 4556.0, 3961.0, 624.3, 0.5)],             # TiconderogaStationExt, the lobby: on the floor beside the suitcase (1FFF1; owner's pick)
+    0x01003197: [(0x02000C5E, POUNCER_TAPE, -1402.0, -19944.0, 517.2, 0.9)],         # NukaWorldNukaTownUSAGate01, outside the market near the Pack: on the table (1029FE0) between the tray
+                                                                                      # and the basket (owner's pick)
 }
 
 
@@ -70,26 +77,35 @@ def copied(rec, drop=()):
     return rec[:4] + struct.pack("<II", len(data), flags) + rec[12:24] + data
 
 
+def stamped(cell, rec):
+    """The cell with the visibility date from VISIBILITY, if it has one there."""
+    if cell not in VISIBILITY:
+        return rec
+    at = rec.index(b"VISI\x02\x00") + 6
+    return rec[:at] + VISIBILITY[cell] + rec[at + 2:]
+
+
 def groups():
     """(bytes, how many records and groups they hold): the top groups for the cells in PLACES."""
     found = {}                                           # cell: (the groups round it, outermost first; its worldspace's record; its own)
-    with open(GAME, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
-        def walk(at, end, above, world):
-            while at + 24 <= end:
-                size, = struct.unpack_from("<I", m, at + 4)
-                if m[at:at + 4] == b"GRUP":
-                    kind, = struct.unpack_from("<I", m, at + 12)
-                    if kind not in (6, 8, 9, 10) and (kind or m[at + 8:at + 12] in (b"CELL", b"WRLD")):      # not into a cell's own content
-                        walk(at + 24, at + size, above + [m[at:at + 24]], world)
-                    at += size
-                    continue
-                form, = struct.unpack_from("<I", m, at + 12)
-                if m[at:at + 4] == b"WRLD":
-                    world = (at, size)
-                elif m[at:at + 4] == b"CELL" and form in PLACES:
-                    found[form] = (above, m[world[0]:world[0] + 24 + world[1]] if world else None, m[at:at + 24 + size])
-                at += 24 + size
-        walk(0, len(m), [], None)
+    for path in (GAME, GAME.with_name("DLCNukaWorld.esm")):      # our two masters, in this order, so their ids read the same in our plugin
+        with open(path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
+            def walk(at, end, above, world):
+                while at + 24 <= end:
+                    size, = struct.unpack_from("<I", m, at + 4)
+                    if m[at:at + 4] == b"GRUP":
+                        kind, = struct.unpack_from("<I", m, at + 12)
+                        if kind not in (6, 8, 9, 10) and (kind or m[at + 8:at + 12] in (b"CELL", b"WRLD")):      # not into a cell's own content
+                            walk(at + 24, at + size, above + [m[at:at + 24]], world)
+                        at += size
+                        continue
+                    form, = struct.unpack_from("<I", m, at + 12)
+                    if m[at:at + 4] == b"WRLD":
+                        world = (at, size)
+                    elif m[at:at + 4] == b"CELL" and form in PLACES:
+                        found[form] = (above, m[world[0]:world[0] + 24 + world[1]] if world else None, m[at:at + 24 + size])
+                    at += 24 + size
+            walk(0, len(m), [], None)
     if set(found) != set(PLACES):
         raise SystemExit("FAIL: cells not found: %s" % ["%X" % c for c in set(PLACES) - set(found)])
     ids = [row[0] for rows in PLACES.values() for row in rows]
@@ -101,21 +117,23 @@ def groups():
         out, count, by = [], 0, {}
         for cell in cells:
             above = found[cell][0]
-            by.setdefault(above[depth] if depth < len(above) else None, []).append(cell)
-        for head, inside in by.items():
-            if head is None:
+            by.setdefault(above[depth][8:16] if depth < len(above) else None, []).append(cell)      # by label and kind: the two masters' groups differ in size and stamps
+        for key, inside in by.items():
+            if key is None:
                 for cell in inside:
                     refs = [record("REFR", own, b"".join([u32("NAME", what), sub("DATA", struct.pack("<6f", x, y, z, *(turn if isinstance(turn, tuple) else (0, 0, turn))))]), NO_RESPAWN)
                             for own, what, x, y, z, turn in PLACES[cell]]
-                    out += [copied(found[cell][2]), children(6, cell, children(9, cell, b"".join(refs)))]
+                    out += [stamped(cell, copied(found[cell][2])), children(6, cell, children(9, cell, b"".join(refs)))]
                     count += 3 + len(refs)
                 continue
-            body, n = nest(inside, depth + 1)
-            if depth == 0 and head[8:12] == b"WRLD":     # the worldspace's record comes first; its lookup tables are left out, as xEdit does
-                worlds = {found[cell][1] for cell in inside}
-                if len(worlds) != 1:
-                    raise SystemExit("FAIL: places.py knows one worldspace so far")
-                body, n = copied(worlds.pop(), ("OFST", "RNAM", "CLSZ")) + body, n + 1
+            head = found[inside[0]][0][depth]
+            if depth == 0 and head[8:12] == b"WRLD":     # each worldspace's record, then its cells; its lookup tables are left out, as xEdit does
+                body, n = b"", 0
+                for world in dict.fromkeys(found[cell][1] for cell in inside):
+                    more, m = nest([cell for cell in inside if found[cell][1] == world], depth + 1)
+                    body, n = body + copied(world, ("OFST", "RNAM", "CLSZ")) + more, n + 1 + m
+            else:
+                body, n = nest(inside, depth + 1)
             out.append(grup(head, body))
             count += 1 + n
         return b"".join(out), count

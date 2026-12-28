@@ -20,7 +20,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Item | State | Notes |
 |---|---|---|
 | Finding a tape unlocks recipes | Proven in a test mod | [`lore/notes.md`](lore/notes.md) |
-| One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), played; placing them has started (`build/places.py`, Big Brother first); places picked | [`collection/tape-plan.md`](collection/tape-plan.md) |
+| One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), played; all ten are placed (`build/places.py`), not played | [`collection/tape-plan.md`](collection/tape-plan.md) |
 | Master holotape and training menu | Test tape played and working (owner, 2026-12-27). A first plain tape with only the training is in PAX and works; got by console | [`lore/notes.md`](lore/notes.md) |
 | Training, one rank each: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, Looming Presence | Built 2026-12-27 (`build/training.py`); learning them, Fire Suppression and Looming Presence played, the other four not checked; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
 | Training tape | In PAX since 2026-12-27 (`build/tapes.py`): taking it opens Advanced Training. Not placed in the world. The training helmet is out of 1.0 (owner); its model stays in the test mod | [`lore/notes.md`](lore/notes.md) |

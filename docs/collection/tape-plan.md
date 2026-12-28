@@ -1,6 +1,6 @@
 # Tape plan: what the tapes do and where they are
 
-From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026-12-27, played): tapes, unlocks, Spoilers with the bypass, training; the text is a placeholder. Nothing is placed, and no spot has been checked in the game files.** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
+From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026-12-27, played): tapes, unlocks, Spoilers with the bypass, training; the text is a placeholder. All ten tapes are placed (`build/places.py`), not played.** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
 
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki.
 
@@ -31,7 +31,7 @@ Proposed details:
 | Cherry Bomb | Right outside the Atom Cats' garage: the walkway under the Cherry Bomb car billboard | owner | **Built 2026-12-27, not played** |
 | Dark Whisperer | Museum of Witchcraft, outside: the top step of the boarded-up side door | owner | **Built 2026-12-27, not played** |
 | Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Built 2026-12-27, not played** |
-| Pack Pouncer | Nuka-World, outside the market | owner | Read as the Nuka-Town market. Reachable if the raiders turn hostile? |
+| Pack Pouncer | Nuka-World, outside the market near the Pack: the table with the baskets, between the tray and the basket | owner | **Built 2026-12-27, not played.** The table stays with every quest; the scaffold and tent beside it can go. The Pack may be hostile |
 | Training tape | Cambridge Police Station, the open garage: the long cabinet, front right corner | owner | **Built 2026-12-27, not played.** The Brotherhood's quests change much of the station; this corner stays free |
 
 - **Spread:** eight of the nine tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.

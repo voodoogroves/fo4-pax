@@ -5,7 +5,7 @@ Edit the words after each colon. Keep every text on one line.
 - `name` is the tape's name in the world. `description` is the suit's section on the master tape. `hint` and `spot` are the first two steps in Spoilers; the third is "Unlock this set".
 - `advanced training` is the tape that opens Advanced Training: its name, and its page in Spoilers.
 - `read this first` and `spoilers` are the master tape's own two entries.
-- The spots come from `../collection/tape-plan.md`. **Placed so far: Big Brother** (`build/places.py`).
+- The spots come from `../collection/tape-plan.md`. All ten are placed (`build/places.py`).
 - To see a change: close the game, then run `build/text-quick.sh`.
 - **All of this is placeholder text by the assistant, 2026-12-27.** The stories are still to write.
 
@@ -42,7 +42,7 @@ spot: The big Cherry Bomb car billboard right outside the Atom Cats' garage. It 
 name: PAX Tape - Pack Pouncer
 description: PLACEHOLDER. The Pack Pouncer plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Take the train to the park and look by the shops.
-spot: Nuka-World, outside the market.
+spot: Nuka-World, in the street outside the market, near the Pack: on a table with big lidded baskets, beside the scaffold.
 
 ## dark whisperer
 name: PAX Tape - Dark Whisperer
