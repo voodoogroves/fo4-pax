@@ -1,6 +1,6 @@
 # Tape plan: what the tapes do and where they are
 
-From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026-12-27, played): tapes, unlocks, Spoilers with the bypass, training; the text is a placeholder. All ten tapes are placed (`build/places.py`), not played.** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
+From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026-12-27, played): tapes, unlocks, Spoilers with the bypass, training; the text is a placeholder. All ten tapes are placed (`build/places.py`) and every spot is checked in game (owner, 2026-12-28).** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
 
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki.
 
@@ -23,16 +23,16 @@ Proposed details:
 
 | Set | Spot | Who | To check |
 |---|---|---|---|
-| Scrappy Raider | The overpass near Outpost Zimonja: in the green truck trailer, on the lone crate | owner | **Could not be taken (owner, 2026-12-28): the crate's collision covered it. Moved about 18 units to where it does not; not played** |
+| Scrappy Raider | The overpass near Outpost Zimonja: in the green truck trailer, on the lone crate | owner | **Good (owner, 2026-12-28)**, after a move: at first the crate's collision covered it, so it was moved about 18 units  |
 | Bulwark | Fort Hagen, the camp beside the tank, with a cooking fire (not a power armor station): on the cart with the lantern | owner | **Good (owner, 2026-12-28).** |
 | Big Brother | Weston Water Treatment, the control room on the roof, with four of the six super mutant pieces | owner | **Good (owner, 2026-12-28).** The other two (bladed helmet, heavy gauntlets) already lie at Weston in the base game (owner: place only the four) |
 | Sapper | Ticonderoga, the Railroad's safehouse: the street-level lobby, on the floor beside the suitcase | owner, 2026-12-27; not near the Old North Church | **Good (owner, 2026-12-28).** Nothing in the lobby changes with quests except the elevator door |
 | Berserker | The Red Rocket near Big John's Salvage, with the sentry bot: in the garage, the metal rack's lowest shelf | owner | **Good (owner, 2026-12-28).** |
-| Cherry Bomb | Right outside the Atom Cats' garage: the walkway under the Cherry Bomb car billboard | owner | **Could not be taken (owner, 2026-12-28): the walkway's collision covered it. Moved about 16 units to where it does not; not played** |
+| Cherry Bomb | Right outside the Atom Cats' garage: the walkway under the Cherry Bomb car billboard | owner | **Good (owner, 2026-12-28)**, after a move: at first the walkway's collision covered it, so it was moved about 16 units  |
 | Dark Whisperer | Grandchester Mystery Mansion, Nuka-World, outside: the back porch, in the corner left of the door | owner | **Good (owner, 2026-12-28).** Moved from the Museum of Witchcraft. Why: its Fever Blossoms grow only in Nuka-World, nine of them within 150 m of the mansion |
 | Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Good (owner, 2026-12-28).** Raised half a unit since: the crate's collision nearly covered it |
 | Pack Pouncer | Nuka-World, outside the market near the Pack: the table with the baskets, between the tray and the basket | owner | **Placed right (owner, 2026-12-28).** The table stays with every quest; the scaffold and tent beside it can go. The Pack may be hostile |
-| Training tape | The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat | owner, 2026-12-28 | **Built 2026-12-28, not played.** Moved from the Cambridge Police Station garage, which changes a lot with quests. Armed people may be there: the wreck has guard and patrol markers |
+| Training tape | The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat | owner, 2026-12-28 | **Good (owner, 2026-12-28).** Moved from the Cambridge Police Station garage, which changes a lot with quests. Armed people may be there: the wreck has guard and patrol markers |
 
 - **Spread:** eight of the nine tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
 - Each spot that changes a cell goes in [`../compatibility.md`](../compatibility.md) before it ships.
