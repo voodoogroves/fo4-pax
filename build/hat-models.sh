@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The training helmet's two models, male and female, into OUT/Meshes/PAX/Hats. Usage: build/hat-models.sh OUT
+# The training helmet's two models, male and female, into OUT/Meshes/PAX/Hats. For the test mod only (build/test/hat.sh): the helmet is not in PAX. Usage: build/hat-models.sh OUT
 # Environment overrides: FO4, BAUNPACK, PAX_BUILD
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"

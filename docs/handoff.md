@@ -2,7 +2,7 @@ Phase: Prototype
 
 # Handoff: PAX
 
-Updated 2026-12-26. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
+Updated 2026-12-27. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
 
 **The reset is written.** Bulwark's sheet and `text.md` hold the balance pass (2026-12-24). One step is left before the first line can say Production: a fresh Sonnet session passes the cold read (**produce** Bulwark, saying what it would build without building).
 
@@ -41,7 +41,8 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 3. **Reshaping the built suits is done**; all of it is in `main` and waits for the check session.
 4. **Materials:** built 2026-12-26 for all nine suits (`build/materials.py`), not played; their checks are in the check session.
 5. Sapper: a look at the satchel and the lamp's depth, then the words ([handoff](sapper/handoff.md)). Pharos: only the words are left ([handoff](pharos/handoff.md)).
-6. **The one check session** for everything: [`play-session.md`](play-session.md).
+6. **Tapes and training** are in `main` and work (played 2026-12-27): nine suit tapes, a tenth for the training, six trainings. Left: place the tapes ([tape plan](collection/tape-plan.md)) and write their words ([text](tapes/text.md)).
+7. **The one check session** for everything: [`play-session.md`](play-session.md).
 
 ## Not PAX
 

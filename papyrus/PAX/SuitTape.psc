@@ -1,5 +1,5 @@
 Scriptname PAX:SuitTape extends ObjectReference
-{A suit's tape, which only looks like a holotape: taken by the player, it unlocks the suit and removes itself. Which suit: its place in PAX:Tapes.}
+{A suit's tape or the training tape, which only looks like a holotape: taken by the player, it unlocks the suit or the training and removes itself. Which suit: its place in PAX:Tapes.}
 
 Event OnContainerChanged(ObjectReference akNewContainer, ObjectReference akOldContainer)
 	Actor player = Game.GetPlayer()
@@ -7,6 +7,9 @@ Event OnContainerChanged(ObjectReference akNewContainer, ObjectReference akOldCo
 		return
 	endif
 	Form tape = GetBaseObject()
+	if tape == PAX:Tapes.TrainingTape()
+		PAX:Tapes.UnlockTraining()
+	endif
 	int n = 0
 	while n < 9
 		if tape == PAX:Tapes.Tape(n)

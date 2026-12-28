@@ -5,13 +5,13 @@ Play, which reads it without taking it). Taken, its script (PAX:SuitTape) sets t
 the tape. The flag shows the suit's section and its recipes: `gate` puts it on every recipe of the suit. Spoilers can set the same flag without the tape
 (PAX:Tapes.Unlock), so a set unlocked that way counts as found: the simpler of the two (owner: either is fine).
 Words: docs/tapes/text.md. Plan: docs/collection/tape-plan.md. The master tape's own record and the training are in training.py.
-The training helmet (helmet.py) opens Advanced Training the same way, with its own flag and its own Spoilers page.
-Ids: 0x02000C10 to 0x02000C3E and 0x02000C42 to 0x02000C4F, never reused; 0x02000C10 to 0x02000C18, the tapes as real holotapes, are retired. **Never change the order of SUITS:** the ids and the scripts count by it.
+A tenth tape opens Advanced Training the same way, with its own flag and its own Spoilers page.
+Ids: 0x02000C10 to 0x02000C3E and 0x02000C42 to 0x02000C50, never reused. Retired: 0x02000C10 to 0x02000C18, the tapes as real holotapes, and 0x02000C4C and 0x02000C4D,
+the training helmet, which did this for a day (owner, 2026-12-27: on the ground it is only a plain T-45 helmet, so a tape is simpler). **Never change the order of SUITS:** the ids and the scripts count by it.
 """
 import re
 import struct
 
-import helmet
 import settext
 from build_plugin import attached_script, condition, fields_of, record, sub, text
 from cherrybomb import vanilla
@@ -21,7 +21,7 @@ SUITS = (("bulwark", "PAXSentry"), ("berserker", "PAXBerserker"), ("super t-45",
          ("dark whisperer", "PAXWhisp"), ("scrappy raider", "PAXScrap"), ("sapper", "PAXSapper"), ("pharos", "PAXPharos"))      # section in text.md, how its pieces' editor ids start
 FIRST_TAPE, FIRST_FLAG, FIRST_SECTION, INTRO, SPOILERS, FIRST_SPOILER, FIRST_SPOT = (
     0x02000C42, 0x02000C19, 0x02000C22, 0x02000C2B, 0x02000C2C, 0x02000C2D, 0x02000C36)
-TRAINING_FLAG, TRAINING_SPOILER, TRAINING_SPOT, TRAINING = 0x02000C4B, 0x02000C4E, 0x02000C4F, "training helmet"
+TRAINING_FLAG, TRAINING_SPOILER, TRAINING_SPOT, TRAINING_TAPE, TRAINING = 0x02000C4B, 0x02000C4E, 0x02000C4F, 0x02000C50, "advanced training"
 LOOKS_LIKE = 0x000D3CB9                                  # RR201TomsHolotape: a vanilla plain item with a holotape's model
 GET_GLOBAL_VALUE, RETURN = 74, ("Return", 5, 10, 0, [])
 NOT_SOLD = ("PAXJuggernaut", "PAXKaiju")                 # no tape: hidden from players by PAXShowSingleSets
@@ -54,7 +54,7 @@ def check():
     for number in (FIRST_TAPE, FIRST_FLAG):
         if "0x%X + n" % (number & 0xFFF) not in source:
             raise SystemExit("FAIL: PAX:Tapes does not count from %X" % (number & 0xFFF))
-    for call in ("Ours(0x%X) as GlobalVariable" % (TRAINING_FLAG & 0xFFF), "PlaceAtMe(Ours(0x%X))" % (helmet.HELMET & 0xFFF)):
+    for call in ("Ours(0x%X) as GlobalVariable" % (TRAINING_FLAG & 0xFFF), "return Ours(0x%X)" % (TRAINING_TAPE & 0xFFF)):
         if call not in source:
             raise SystemExit("FAIL: PAX:Tapes has no %s" % call)
     calls = re.findall(r"Function Fragment_Terminal_(\d\d)\(.*?PAX:Tapes\.Unlock\((\d)\)", (SOURCES / "Fragments/Terminals/PAXTapes.psc").read_text(), re.S)
@@ -63,7 +63,7 @@ def check():
 
 
 def menu_items(training):
-    """The master tape's entries: two that are always there, the training once its helmet is found, then a section for each suit found."""
+    """The master tape's entries: two that are always there, the training once its tape is found, then a section for each suit found."""
     return ([("Read This First", 4, 1, INTRO, []), (training[0], 4, 2, training[1], [is_set(TRAINING_FLAG)]), ("Spoilers", 4, 3, SPOILERS, [])]
             + [(label(n), 4, 11 + n, FIRST_SECTION + n, [flag(n)]) for n in range(len(SUITS))])
 
@@ -86,24 +86,27 @@ def gate(parts):
         raise SystemExit("FAIL: every tape needs its suit's six recipes: %s" % seen)
 
 
+def tape(form, edid, name):
+    """A plain item that looks like a holotape, with the script that unlocks and removes it."""
+    body = []
+    for tag, data in vanilla("MISC", LOOKS_LIKE):
+        if tag == "EDID":
+            body += [text("EDID", edid), attached_script("PAX:SuitTape")]
+        else:
+            body.append(text("FULL", name) if tag == "FULL" else sub(tag, data))
+    return record("MISC", form, b"".join(body))
+
+
 def groups():
     """The records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
     check()
-    look, tapes, flags, pages = vanilla("MISC", LOOKS_LIKE), [], [], []
+    tapes, flags, pages = [], [], []
     for n, (key, _) in enumerate(SUITS):
         words, name, edid = WORDS[key], label(n), re.sub(r"\W", "", key.title())
         for step in ("hint", "spot"):
             if not words.get(step):
                 raise SystemExit("FAIL: docs/tapes/text.md: %s has no %s" % (key, step))
-        body = []
-        for tag, data in look:
-            if tag == "EDID":
-                body += [text("EDID", "PAXTape" + edid), attached_script("PAX:SuitTape")]
-            elif tag == "FULL":
-                body.append(text("FULL", words["name"]))
-            else:
-                body.append(sub(tag, data))
-        tapes.append(record("MISC", FIRST_TAPE + n, b"".join(body)))
+        tapes.append(tape(FIRST_TAPE + n, "PAXTape" + edid, words["name"]))
         flags.append(flag_record(FIRST_FLAG + n, "PAXFound" + edid))
         pages += [
             terminal(FIRST_SECTION + n, "PAXSection" + edid, name, name, [(words["description"], [])], [RETURN]),
@@ -111,6 +114,7 @@ def groups():
                      [("Show me the exact spot", 4, 20, FIRST_SPOT + n, []), ("Unlock this set", 6, n + 1, 0, [flag(n, 0.0)]), RETURN], fragment(n + 1, SCRIPT)),
             terminal(FIRST_SPOT + n, "PAXSpot" + edid, name, "Spoilers", [(words["spot"], [])], [RETURN])]
     words, title = WORDS[TRAINING], "Advanced Training"
+    tapes.append(tape(TRAINING_TAPE, "PAXTapeTraining", words["name"]))
     flags.append(flag_record(TRAINING_FLAG, "PAXFoundTraining"))
     pages += [
         terminal(TRAINING_SPOILER, "PAXSpoilerTraining", title, "Spoilers", [("Hint: " + words["hint"], [is_set(TRAINING_FLAG, 0.0)]), (words["description"], [is_set(TRAINING_FLAG)])],
@@ -120,4 +124,4 @@ def groups():
     pages += [terminal(INTRO, "PAXReadThisFirst", "Read This First", "Read This First", [(general["read this first"], [])], [RETURN]),
               terminal(SPOILERS, "PAXSpoilers", "Spoilers", "Spoilers", [(general["spoilers"], [])],
                        [(label(n), 4, n + 1, FIRST_SPOILER + n, []) for n in range(len(SUITS))] + [(title, 4, 11, TRAINING_SPOILER, []), RETURN])]
-    return [("MISC", tapes), ("GLOB", flags), ("TERM", pages)] + helmet.groups(words["name"])
+    return [("MISC", tapes), ("GLOB", flags), ("TERM", pages)] 

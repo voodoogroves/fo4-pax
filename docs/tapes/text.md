@@ -3,7 +3,7 @@
 Edit the words after each colon. Keep every text on one line.
 
 - `name` is the tape's name in the world. `description` is the suit's section on the master tape. `hint` and `spot` are the first two steps in Spoilers; the third is "Unlock this set".
-- `training helmet` is the helmet that opens Advanced Training: its name, and its page in Spoilers.
+- `advanced training` is the tape that opens Advanced Training: its name, and its page in Spoilers.
 - `read this first` and `spoilers` are the master tape's own two entries.
 - The spots come from `../collection/tape-plan.md`. **No tape is placed yet.**
 - To see a change: close the game, then run `build/text-quick.sh`.
@@ -68,8 +68,8 @@ description: PLACEHOLDER. The Pharos plans. Craft the suit on the PAX tab at a c
 hint: Across the water, where the fog has a light in it.
 spot: Brooke's Head Lighthouse, Far Harbor.
 
-## training helmet
-name: PAX Training Helmet
+## advanced training
+name: PAX Tape - Advanced Training
 description: Found. Advanced Training is open on the first page of this tape.
 hint: PLACEHOLDER. Look where the last soldiers in Cambridge park their gear.
 spot: Cambridge Police Station, in the garage.

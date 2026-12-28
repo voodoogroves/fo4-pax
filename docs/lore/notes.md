@@ -103,7 +103,7 @@ Scope: two sets ship (Scrappy Raider, Super T45). Terminal facts are from the of
 
 ## Advanced Training (owner, 2026-11-29)
 
-**No helmet is needed to train (owner, 2026-12-27);** finding it opens the menu. The lines below about wearing the hat are old. Built that day in `build/training.py`.
+**No helmet is needed to train (owner, 2026-12-27);** a training tape opens the menu, and the helmet is not in PAX. The lines below about wearing the hat are old. Built that day in `build/training.py`.
 
 - Done **outside power armor**, wearing the hat.
 - Tone: "we're going to sacrifice a SPECIAL stat and your Pip-Boy is going to train you on something real fast."
