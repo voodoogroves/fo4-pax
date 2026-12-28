@@ -114,21 +114,20 @@ First idea (owner, 2026-12-26): one area, one slow and direct, one fast for each
 | | Safe | Irresponsible |
 |---|---|---|
 | **Aegis** | Suppression: smoke and stagger, very little damage, hostile only | 40mm: real explosions that hurt anyone they reach |
-| **X-01** | Auto or splitter: short aimed bursts | Heavy beam: goes through everything in its path and takes a big share of a core |
+| **X-01** | Auto or splitter: short aimed bursts | Heavy beam: goes through everything in its path and takes a lot of cells a shot |
 
   - Kaiju needs no split: the whole suit is irresponsible (proposed).
   - **They take ammo, and that is the safety (owner):** stash the ammo and the weapon is quiet. No automatic cutoff inside settlements.
   - Proposed: the irresponsible ones fire only at targets you marked, never by themselves at whoever shot you; they hold fire while you sneak ("Marking"); Pax's description warns you.
-  - Proposed, X-01: the pods burn **spare** cores from the inventory, never the one running the suit, or stashing the ammo would stop the suit too.
+  - X-01: the pods take **fusion cells** (owner, 2026-12-28), so stashing them does not touch the suit's own power. Fusion cores were only a brainstorming idea.
   - Open: does suppression take ammo as well? It is free today. What does each of Kaiju's guns take?
   - To check: ordinary settlers are thought to die only to the player, and these shots should count as the player's.
 - **40mm on Aegis (proposed):** the smoke canisters' lobbed aim (`ReturnFire.psc`) should serve.
 - **X-01, look (owner):** borrow from Automatron's Voltaic robot parts, which boost energy damage. Proposed: as trim, since the scrolling lightning on them is busy enough that a mod exists to remove it *(web, Nexus 13926)*; its color could show laser or ion; a small energy bonus a piece, bigger if it covers only the pods. Yardstick: the Tesla T-60 gives +5% a piece on three pieces *(web)*. To read on the Deck: Voltaic's real numbers, and whether the lightning still moves on armor.
 - **X-01, ion (proposed):** if ion is only ammo and color, recolor a laser and the Creation Club Ion Gun is not needed.
-- **X-01:** comes after Aegis, with the slot in [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". Burning fusion cores is its cost.
+- **X-01:** comes after Aegis, with the slot in [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". It takes fusion cells.
 - **Feel (owner):** periodic, slower, bigger hits; possibly faster ones too, at lower damage.
 - **Ion Gun:** Creation Club. Automatic, burns fusion cores, can be modded into a rifle *(web)*. Its pack would become a requirement. Which pack, and its record: look on the Deck.
-- **Burning fusion cores is the cost of the energy weapons (owner),** so the X-01's now. The suit runs on them too. Yardstick: 500 shots a core *(web)*.
 - **40mm:** Creation Club grenade pack, `ccsbjfo4003-grenade.esl`. See [`../secondary-weapons/notes.md`](../secondary-weapons/notes.md).
 - **Bursts of three to five (proposed),** not true full auto: scripts are too slow. A longer sound covers it.
 - One gun at a time (proposed).
@@ -158,7 +157,7 @@ First idea (owner, 2026-12-26): one area, one slow and direct, one fast for each
 1. Mark an enemy with Pharos. Can a small script see it, by the keyword or the `ReconTargets` collection? Everything on the player's side depends on this.
 2. Can a plain raider wearing one gun fire it at you, and does the damage count as his?
 3. Shoot the core of a raider wearing the no-steal core: does it still go, after how many shots, does he climb out, and do the pieces survive the blast?
-4. Can a script drain part of a fusion core? If not: one spare core for a set number of shots (proposed).
+4. Can a script take ammo from the inventory for each shot, and hold fire at none? (Was: draining a fusion core; dropped for cells, 2026-12-28.)
 5. What can be taken from a dead wearer? Expected: the pieces, not the frame. A broken torso would need repair.
 
 ## Open
