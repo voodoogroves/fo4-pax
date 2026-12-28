@@ -33,8 +33,9 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | All | Repairing a damaged piece costs the same as its base model (the records match, 2026-12-27; look at one per frame) | |
 | Tapes | `cgf "PAX:Tapes.Drop" 0` drops one at your feet (0 to 8). Before: the suit is not on the PAX tab. After taking it: a message, the suit's six recipes, its section on PAX Field Notes, and the tape is gone | |
 | Tapes | Spoilers: hint, exact spot, "Unlock this set". Still unlocked after save and reload. For the suit checks: `cgf "PAX:Tapes.FindAll"` | |
-| Training | Setup: `cgf "PAX:Training.Give"`, then `cgf "PAX:Training.GiveNeeds"` for the five perks. Each page: Confirm takes the right stat, the perk shows in the Pip-Boy; without the needed perk, no Confirm and the page says why | All five learned, 2026-12-27. Not reported: the wording of the pages |
+| Training | Setup: `cgf "PAX:Training.Give"`, then `cgf "PAX:Training.GiveNeeds"` for the six perks. Each page: Confirm takes the right stat, the perk shows in the Pip-Boy; without the needed perk, no Confirm and the page says why | All five learned, 2026-12-27. Not reported: the wording of the pages |
 | Training | Blast Drill (replaced Guard Stance): learn it, then the same grenade at your feet costs about a quarter less health in power armor than before. With Sapper's Dense arm, less again | |
+| Training | Looming Presence: the page and perk are there. Save before a speech check and try it about ten times in power armor, before and after learning: it should work more often after. Clearest with Heavy Gunner 3 (+15) | |
 | Training | Fire Suppression: standing in fire and burning after a molotov do no damage in power armor, and do on foot. Do the flames still show? | "Seems to work" (owner, 2026-12-27). Not reported: whether flames still show |
 | Training | Stability Compensators: fewer or smaller staggers from a live enemy. Crushing Blows (10%) and Servo Control (4%) are too small to judge by eye: only check that nothing breaks | |
 | Aegis, Kaiju | Not on the PAX tab in a normal game; there after `set PAXShowSingleSets to 1` | |

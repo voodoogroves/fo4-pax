@@ -1,10 +1,10 @@
-"""The advanced training and the tape that sells it: five perks that work only in power armor, a page for each, and the first plain master tape.
+"""The advanced training and the tape that sells it: six perks that work only in power armor, a page for each, and the first plain master tape.
 
 Imported by build_plugin.build(). Words: docs/training/text.md. Design: docs/lore/notes.md ("Master holotape and training menu") and docs/balance-pass.md.
 No script runs while you play: every effect is a perk entry or an ability with the condition "wears ArmorTypePower", which is true in a bare frame too
 (played 2026-12-27). A page shows only one text, the first that fits, so each state has a full text of its own. Confirm runs PAX:Training.Learn through
 the terminal's fragment script; check() stops the build if the numbers there are not the ones here.
-Ids: 0x02000C00 to 0x02000C0F and 0x02000C3F; never reused. Retired: 0x02000C02, 0x02000C05 and 0x02000C06, Guard Stance (played, then replaced by Blast Drill,
+Ids: 0x02000C00 to 0x02000C0F and 0x02000C3F to 0x02000C41; never reused. Retired: 0x02000C02, 0x02000C05 and 0x02000C06, Guard Stance (played, then replaced by Blast Drill,
 owner, 2026-12-27: the shields keep Braced and a suit should not repeat a training). No helmet is needed to train (owner, 2026-12-27).
 """
 import re
@@ -15,7 +15,8 @@ import settext
 from build_plugin import UNARMED, condition, record, sub, text, u32
 from cherrybomb import vanilla
 
-FIRST_PAGE, TRAINING_MENU, MENU, TAPE = 0x02000C08, 0x02000C0D, 0x02000C0E, 0x02000C0F
+PAGES = (0x02000C08, 0x02000C09, 0x02000C0A, 0x02000C0B, 0x02000C0C, 0x02000C41)       # by place in ROWS
+TRAINING_MENU, MENU, TAPE = 0x02000C0D, 0x02000C0E, 0x02000C0F
 FRAGMENT_SCRIPT = "Fragments:Terminals:PAXTraining"
 SOURCES = Path(__file__).resolve().parents[1] / "papyrus"
 COMMON_HOLOTAPE = 0x0020B00E                             # a vanilla terminal holotape, copied for its look
@@ -32,13 +33,20 @@ ROWS = {
     "blast drill": (0x02000C3F, ENDURANCE, 0x0004C923, "DemolitionExpert01", "Demolition Expert 1"),
     "servo control": (0x02000C03, AGILITY, 0x0004C92A, "Sniper01", "Sniper 1"),
     "fire suppression": (0x02000C04, LUCK, 0x000CA99D, "Refractor01", "Refractor 1"),
+    "looming presence": (0x02000C40, LUCK, 0x0004A0D6, "HeavyGunner01", "Heavy Gunner 1"),
 }
 IGNORED_ARMOR, BLAST, STEADIER = 0.10, 0.75, 0.04       # Crushing Blows, Blast Drill (what is left of the damage), Servo Control
-STAGGER, TARGET_ARMOR, SCOPE, SPELL_MAGNITUDE, EXPLOSION = 0x21, 0x25, 0x66, 0x29, 0x7C      # perk entry points
+STAGGER, TARGET_ARMOR, SCOPE, SPELL_MAGNITUDE, EXPLOSION, PERSUASION = 0x21, 0x25, 0x66, 0x29, 0x7C, 0x5F      # perk entry points
 SET, ADD, MULTIPLY = 1, 2, 3                             # what an entry does with its number
 MELEE = (0x00226453, 0x0004A0A5, 0x0004A0A4, UNARMED)    # the weapon types vanilla's Weighted perk asks for
 PADDED = 0x00245AC3                                      # mod_armor_Explosion1Perk: Blast Drill is a copy of its entry
 FIRE_TYPE = 0x0004A0C8                                   # DamageTypeFire, on the weapons' burning effects
+# Looming Presence: half of Lady Killer (10, 20, 30), growing with Heavy Gunner (owner, 2026-12-27). It works on everyone, except where the real perk
+# does: never on women with Lady Killer, never on men with Black Widow.
+LOOMING = (5.0, 10.0, 15.0)
+HEAVY_GUNNER = ((0x0004A0D7, "HeavyGunner02"), (0x0004A0D8, "HeavyGunner03"))
+CHARMERS = ((0x0004A0D4, "BlackWidow01", 0), (0x00019AA3, "LadyKiller01", 1))     # the perk, and the sex it works on (0 men, 1 women)
+GET_IS_SEX = 70
 # Fire without that keyword, by record. Left out on purpose: the rocket exhausts (DN017_*) and FireHazardDeadly, which are meant to kill.
 FIRES = {
     0x2407FC: "FXEnchFireHitMolotov", 0x240487: "EnchWeapMod_JunkJetFire", 0x23A168: "FlamerFXEnchFireHit", 0x1E84D4: "FXEnchFireHit",
@@ -59,6 +67,13 @@ def check():
     for _, _, perk, edid, _ in ROWS.values():
         if edid_of("PERK", perk) != edid:
             raise SystemExit("FAIL: %06X is not %s" % (perk, edid))
+    for perk, edid, *_ in HEAVY_GUNNER + CHARMERS:
+        if edid_of("PERK", perk) != edid:
+            raise SystemExit("FAIL: %06X is not %s" % (perk, edid))
+    for perk, edid, sex in CHARMERS:                       # each has the persuasion entry, for that sex, at twice our first step
+        body = b"".join(sub(t, d) for t, d in vanilla("PERK", perk))      # [10:22]: the condition's value, function and sex; the bytes before are junk
+        if sub("DATA", bytes((PERSUASION, ADD, 2))) not in body or sub("EPFD", struct.pack("<f", 2 * LOOMING[0])) not in body or asked(GET_IS_SEX, sex, 1.0)[10:22] not in body:
+            raise SystemExit("FAIL: %s is not as expected" % edid)
     from cherrybomb import GAME, esp
     found = {i: esp.edid(f) for _, i, f in esp.records(str(GAME), {"SPEL", "ENCH"}) if i in FIRES}
     if found != FIRES:
@@ -78,16 +93,30 @@ def on_player(function, form, value, op=EQUAL):
     return sub("CTDA", struct.pack("<B3xfH2xIIIIi", op, value, function, form, 0, 2, 0x14, -1))
 
 
+def asked(function, form, value):
+    """A condition on the tab's own subject: equal to value."""
+    return sub("CTDA", struct.pack("<B3xfH2xIIIIi", EQUAL, value, function, form, 0, 0, 0, -1))
+
+
 def either(function, form):
     return sub("CTDA", struct.pack("<B3xfH2xIIIIi", OR, 1.0, function, form, 0, 0, 0, -1))
 
 
-def entry(point, does, tabs, value, second=()):
-    """One perk entry that counts only in power armor; second: conditions on the entry's next tab (the weapon, or the spell)."""
-    body = [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((point, does, tabs))), sub("PRKC", b"\0"), condition(WORN_HAS_KEYWORD, POWER_ARMOR)]
+def entry(point, does, tabs, value, second=(), first=(), number=0):
+    """One perk entry that counts only in power armor; second: conditions on the entry's next tab (the weapon, the spell or the
+    other person); first: more conditions on the player; number: the entry's own number, when a perk has several."""
+    body = [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((point, does, tabs))), sub("PRKC", b"\0"), condition(WORN_HAS_KEYWORD, POWER_ARMOR), *first]
     if second:
         body += [sub("PRKC", b"\x01"), *second]
-    return b"".join(body + [sub("EPFT", b"\x01"), sub("EPFB", bytes(2)), sub("EPFD", struct.pack("<f", value)), sub("PRKF", b"")])
+    return b"".join(body + [sub("EPFT", b"\x01"), sub("EPFB", struct.pack("<H", number)), sub("EPFD", struct.pack("<f", value)), sub("PRKF", b"")])
+
+
+def looming():
+    """Persuasion: one entry for each step and sex, exactly one of which fits any one person."""
+    (second, _), (third, _) = HEAVY_GUNNER
+    steps = ([asked(HAS_PERK, second, 0.0), asked(HAS_PERK, third, 0.0)], [asked(HAS_PERK, second, 1.0), asked(HAS_PERK, third, 0.0)], [asked(HAS_PERK, third, 1.0)])
+    return b"".join(entry(PERSUASION, ADD, 2, LOOMING[n], [asked(GET_IS_SEX, sex, 1.0)], [*step, asked(HAS_PERK, charmer, 0.0)], 2 * n + k)
+                    for n, step in enumerate(steps) for k, (charmer, _, sex) in enumerate(CHARMERS))
 
 
 def effects():
@@ -98,6 +127,7 @@ def effects():
         "blast drill": entry(EXPLOSION, MULTIPLY, 1, BLAST),
         "servo control": entry(SCOPE, MULTIPLY, 1, 1 + STEADIER),
         "fire suppression": entry(SPELL_MAGNITUDE, SET, 2, 0.0, [either(SPELL_HAS_KEYWORD, FIRE_TYPE)] + [either(GET_IS_ID, f) for f in FIRES]),
+        "looming presence": looming(),
     }
 
 
@@ -130,7 +160,7 @@ def page(n, key):
     new, out = on_player(HAS_PERK, perk, 0.0), on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 0.0)
     ready = on_player(HAS_PERK, needs, 1.0)
     can = [new, out, ready, on_player(GET_BASE_VALUE, stat, 1.0, GREATER)]
-    return terminal(FIRST_PAGE + n, "PAXTrainingPage%d" % (n + 1), words["name"], "Advanced Training", [
+    return terminal(PAGES[n], "PAXTrainingPage%d" % (n + 1), words["name"], "Advanced Training", [
         (offer, can),
         (words["description"] + " Learned. See Perks in your Pip-Boy.", [on_player(HAS_PERK, perk, 1.0)]),
         (offer + " Get out of your power armor first.", [new, on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 1.0)]),
@@ -149,7 +179,7 @@ def groups():
         sub("DATA", bytes((0, 0, 1, 0, 0))), does[key]])) for key in ROWS]
     training = terminal(TRAINING_MENU, "PAXTrainingMenu", "Advanced Training", "Advanced Training", [
         ("Each one costs a point of a SPECIAL stat. They work in any power armor, even a bare frame.", [])],
-        [(WORDS[key]["name"], 4, n + 1, FIRST_PAGE + n, []) for n, key in enumerate(ROWS)] + [("Return", 5, 10, 0, [])])
+        [(WORDS[key]["name"], 4, n + 1, PAGES[n], []) for n, key in enumerate(ROWS)] + [("Return", 5, 10, 0, [])])
     menu = terminal(MENU, "PAXMasterMenu", tape, tape, [("Choose an entry.", [])], tapes.menu_items(("Advanced Training", TRAINING_MENU)))
     own = {"EDID": b"PAXMasterTape\0", "FULL": tape.encode() + b"\0"}
     note = record("NOTE", TAPE, b"".join([sub(t, own.get(t, d)) for t, d in vanilla("NOTE", COMMON_HOLOTAPE) if t not in ("VMAD", "SNAM")] + [u32("SNAM", MENU)]))

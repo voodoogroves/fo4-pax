@@ -35,3 +35,8 @@ abilities: Scope sway 4% steadier, like two Stabilized arms.
 name: Fire Suppression
 description: Vent, seal, smother, repeat. In power armor, being on fire or standing in it doesn't burn you.
 abilities: No damage from burning or from fire on the ground. A flamer's direct hit still hurts.
+
+## looming presence
+name: Looming Presence
+description: Seven feet of steel gets people listening. In power armor, you persuade people more often, and more still with Heavy Gunner 2 and 3.
+abilities: Persuasion chance +5, then +10 and +15 with Heavy Gunner 2 and 3. Half of Lady Killer, but on everyone. Off where Lady Killer or Black Widow already works.

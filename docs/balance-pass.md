@@ -69,6 +69,10 @@ Every suit's section has moved to its sheet.
 
 ## Advanced training for 1.0
 
+**Looming Presence, the sixth (owner, 2026-12-27), built, not played.** It works on men and women, but not on women if you have Lady Killer or on men if you have Black Widow, so it never adds to them. The game does not tell a threat from a friendly line, so it helps with every speech check. The stat is proposed.
+
+**The rule for a training that stands in for a vanilla perk (owner, 2026-12-27):** nothing a power armor build takes anyway (Pain Train and Nuclear Physicist are out for that reason). Tie it to a perk such a build does take.
+
 **One rank each** (owner). Every training is our own perk with a "wearing power armor" condition, no script and no F4SE. Being our own copy is what lets it add to a suit's version: the vanilla Pneumatic is a one-rank perk, so a second one should add nothing.
 
 | Training | Copy of | Effect | Costs 1 | Needs |
@@ -78,8 +82,9 @@ Every suit's section has moved to its sheet.
 | Blast Drill | Padded | Explosions do 25% less damage | Endurance | Demolition Expert 1 |
 | Servo Control | Stabilized | 4% steadier scope | Agility | Sniper 1 |
 | Fire Suppression | Asbestos Lined, in spirit | Less or no burning | Luck | Refractor 1 |
+| Looming Presence | Lady Killer's persuasion, at half | Persuasion chance +5, then +10 and +15 with Heavy Gunner 2 and 3 | Luck | Heavy Gunner 1 |
 
-**Built and partly played 2026-12-27** (`build/training.py`): the tape teaches all five, and Fire Suppression "seems to work" (owner). Stagger, armor and scope are not checked. **Blast Drill replaced Guard Stance the same day** (owner: the shields keep Braced) and is not played. Its stat and requirement are proposed. Fire Suppression stops burning and fire on the ground; a flamer's direct hit still hurts, and the scripted rocket exhausts still kill. Fire that only Far Harbor or Automatron adds is covered only where it uses the game's fire keyword.
+**Built and partly played 2026-12-27** (`build/training.py`): the tape taught the first five, and Fire Suppression "seems to work" (owner). Stagger, armor and scope are not checked. **Blast Drill replaced Guard Stance the same day** (owner: the shields keep Braced) and is not played. Its stat and requirement are proposed. Fire Suppression stops burning and fire on the ground; a flamer's direct hit still hurts, and the scripted rocket exhausts still kill. Fire that only Far Harbor or Automatron adds is covered only where it uses the game's fire keyword.
 
 The owner agreed the list. Fire Suppression's requirement was first proposed there.
 
@@ -99,6 +104,7 @@ Read from the built plugin. The owner would rather no suit did what a training d
 | Blast Drill | Sapper, Aegis and Kaiju have Dense (half blast damage) | Should multiply: 37.5% of the damage gets through with both. Worked out, not played |
 | Crushing Blows | Kaiju's left arm ignores the same 10% | Open; Kaiju is not confirmed for 1.0 |
 | Servo Control, Fire Suppression | None | Fine |
+| Looming Presence | None. Dark Whisperer's +10 is for Intimidation with a gun, not speech | Fine |
 
 ## To test before building on it
 
