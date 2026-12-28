@@ -45,3 +45,4 @@ Append-only. One line per real choice: date, decision, why. Workspace-wide rules
 - 2026-12-27: **Blast Drill (explosions do 25% less) replaces the Guard Stance training.** The shields keep Braced, and a suit should not repeat a training, except stagger. Replaces Guard Stance in the 2026-12-24 training line.
 - 2026-12-27: **Force Entry is the lock training, after 1.0:** in power armor, bash open locks up to your Basher rank. It never adds to Locksmith.
 - 2026-12-27: **Looming Presence is the sixth training, in 1.0:** persuasion chance +5 / +10 / +15 in power armor, growing with Heavy Gunner 1 to 3. Half of Lady Killer, on everyone, and it never adds to Lady Killer or Black Widow.
+- 2026-12-27: **A special ingredient is something you would go out and get on purpose; all other junk in suit recipes is paid in materials, and PAX has no junk recipes.** Why: turning steel into a hubcap to make armor was only extra steps (owner).
