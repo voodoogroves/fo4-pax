@@ -22,14 +22,13 @@ DESK, FLOOR = 1222.0, 1164.0                             # heights in Weston's r
 
 # cell: [(our id, what, x, y, z, turn in radians)]
 PLACES = {
-    0x0000E431: [                                        # WestonWaterTreatmentExt02: the control room on the roof (owner: "on the roof")
+    0x0000E431: [                                        # WestonWaterTreatmentExt02: the control room on the roof (owner: "on the roof"). Four of the suit's six super mutant pieces:
+                                                         # the game itself has the heavy gauntlets (-62678, -363, 623) and the bladed helmet (-59496, -1988, 668) at Weston
         (0x02000C51, SUPER_TAPE, -64166.0, -1022.0, DESK, 1.2),
         (0x02000C52, supert45.SM_HELMET, -64168.0, -978.0, DESK + 1, 0.4),
         (0x02000C53, supert45.HEAVY_ARMOR, -64072.0, -1010.0, FLOOR, 2.4),
-        (0x02000C54, supert45.GAUNTLET, -64004.0, -1000.0, FLOOR, 0.9),
-        (0x02000C55, supert45.CHAINS, -64062.0, -1100.0, FLOOR, 0.0),
-        (0x02000C56, supert45.CAGE_HELMET, -64000.0, -1062.0, FLOOR, 5.2),
-        (0x02000C57, supert45.BLADED_HELMET, -64022.0, -1100.0, FLOOR, 3.6),
+        (0x02000C54, supert45.CHAINS, -64062.0, -1100.0, FLOOR, 0.0),
+        (0x02000C55, supert45.CAGE_HELMET, -64000.0, -1062.0, FLOOR, 5.2),
     ],
 }
 

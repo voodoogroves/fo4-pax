@@ -30,7 +30,7 @@ spot: The Red Rocket near Big John's Salvage, with the sentry bot.
 name: PAX Tape - Super T-45
 description: PLACEHOLDER. The Super T-45 plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Something green moved into the waterworks.
-spot: Weston Water Treatment Plant: up through the hatch onto the roof, then the small control room. It is on a desk, with the mutant gear the suit needs around it.
+spot: Weston Water Treatment Plant: up through the hatch onto the roof, then the small control room. It is on a desk, with four pieces of the mutant gear the suit needs. The other two, the heavy gauntlets and the bladed helmet, lie elsewhere around the plant.
 
 ## cherry bomb
 name: PAX Tape - Cherry Bomb

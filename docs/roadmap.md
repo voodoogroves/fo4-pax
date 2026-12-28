@@ -29,7 +29,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 
 **Open for the owner:** the exact spots for some tapes ([`collection/tape-plan.md`](collection/tape-plan.md), "Where they are").
 
-**Recipe ingredients (owner, 2026-12-27):** a special ingredient is something you would go out and get on purpose; other junk is paid in materials (table in [`balance-pass.md`](balance-pass.md)). No junk recipes, Scrappy's three are gone. **To do:** the base game has only two of each super mutant piece lying around, so a full set lies beside the Super T-45 tape (built 2026-12-27, not played).
+**Recipe ingredients (owner, 2026-12-27):** a special ingredient is something you would go out and get on purpose; other junk is paid in materials (table in [`balance-pass.md`](balance-pass.md)). No junk recipes, Scrappy's three are gone. **To do:** the base game has only two of each super mutant piece lying around, so the four that are not already at Weston lie beside the Super T-45 tape there (built 2026-12-27, not played).
 
 ## After 1.0
 
