@@ -34,7 +34,7 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Tapes | `cgf "PAX:Tapes.Drop" 0` drops one at your feet (0 to 8). Before: the suit is not on the PAX tab. After taking it: a message, the suit's six recipes, its section on PAX Field Notes, and the tape is gone | |
 | Tapes | Spoilers: hint, exact spot, "Unlock this set". Still unlocked after save and reload. For the suit checks: `cgf "PAX:Tapes.FindAll"` | |
 | Training | Setup: `cgf "PAX:Training.Give"`, then `cgf "PAX:Training.GiveNeeds"` for the five perks. Each page: Confirm takes the right stat, the perk shows in the Pip-Boy; without the needed perk, no Confirm and the page says why | All five learned, 2026-12-27. Not reported: the wording of the pages |
-| Training | Guard Stance: `player.getav ArmorBlockPercent` is 15 higher in power armor, and adds to Bulwark's arm | 15 in power armor, 2026-12-27. Not tried with Bulwark's arm |
+| Training | Blast Drill (replaced Guard Stance): learn it, then the same grenade at your feet costs about a quarter less health in power armor than before. With Sapper's Dense arm, less again | |
 | Training | Fire Suppression: standing in fire and burning after a molotov do no damage in power armor, and do on foot. Do the flames still show? | "Seems to work" (owner, 2026-12-27). Not reported: whether flames still show |
 | Training | Stability Compensators: fewer or smaller staggers from a live enemy. Crushing Blows (10%) and Servo Control (4%) are too small to judge by eye: only check that nothing breaks | |
 | Aegis, Kaiju | Not on the PAX tab in a normal game; there after `set PAXShowSingleSets to 1` | |

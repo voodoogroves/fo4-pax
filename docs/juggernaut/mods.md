@@ -64,7 +64,7 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 | AP: Core Assembly, Kinetic Servos twice, Kinetic Dynamo | Torso, legs | Endless power attacks with Optimized Bracers | Both legs are spent on it, since Dynamo and Servos share the left leg. Play it before changing anything |
 | Tesla on every piece | All six | A strong aura | One aura that the other pieces boost, the X-02's way; it uses up every mod |
 | Two Explosive Vents and the 2x jump | Torso, legs | None: a jump at 2 does not set off the landing (owner, played 2026-12-26), so the vents still need a real drop | Keep both vents; keep the jump at 2, below 3 |
-| Damage cuts: Braced, countermeasures (25%), Dense, the Guard Stance training | Left arm, torso, left leg | Hard to kill already without mods | No more plain damage cuts on this list |
+| Damage cuts: Braced, countermeasures (25%), Dense, the Blast Drill training | Left arm, torso, left leg | Hard to kill already without mods | No more plain damage cuts on this list |
 | Two Hydraulic Bracers and Motion-Assist | Arms, torso | None: a vanilla suit can do it (owner) | Fine |
 
 ## Not on this suit

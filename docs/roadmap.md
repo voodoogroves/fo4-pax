@@ -22,7 +22,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Finding a tape unlocks recipes | Proven in a test mod | [`lore/notes.md`](lore/notes.md) |
 | One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), not played, not placed in the world; places picked | [`collection/tape-plan.md`](collection/tape-plan.md) |
 | Master holotape and training menu | Test tape played and working (owner, 2026-12-27). A first plain tape with only the training is in PAX and works; got by console | [`lore/notes.md`](lore/notes.md) |
-| Training, one rank each: Stability Compensators, Crushing Blows, Guard Stance, Servo Control, Fire Suppression | Built 2026-12-27 (`build/training.py`); learning them, Guard Stance and Fire Suppression played, the other three not checked; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
+| Training, one rank each: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression | Built 2026-12-27 (`build/training.py`); learning them and Fire Suppression played, the other four not checked; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
 | Training helmet | Model done, not in PAX | [`lore/notes.md`](lore/notes.md) |
 
 **Order:** one set at a time, Bulwark first (it tries out the new layout), then the other built sets, Sapper, Pharos, tapes, training, release.
@@ -38,5 +38,6 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 - **The Nuka-World sentry**, paused ([`nuka-sentry/notes.md`](nuka-sentry/notes.md)).
 - **Super T-45's voice lines** ([`sets/notes.md`](sets/notes.md)).
 - **Separate work, not PAX (owner, 2026-12-27):** the weapons (`PAX-Weapons.esp`, branch `feature/pax-weapons`) and Settlement PAL ([`pal/handoff.md`](pal/handoff.md)). Each is its own mod with its own handoff, may live in this repo, and holds up nothing in PAX. The weapons' design notes: Rhodes `scratch/weapon-pack/`. Notes: [`attachments/notes.md`](attachments/notes.md), last section.
+- **A BioCommMesh helmet mod for ordinary power armor** (owner, 2026-12-27: "potential", later): chems last 50% longer, fitted at the workbench. For now only Scrappy's helmet has it.
 - **Training:** Suit Lockpick and Locksmith, Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
 - **Bigger things:** the raider boss Kaiju and guns that fire at marked targets ([`kaiju/`](kaiju/notes.md), [abilities, fight and places](kaiju/abilities.md)), overclocks ([`overclocks/`](overclocks/notes.md)), shoulder launchers ([`secondary-weapons/`](secondary-weapons/notes.md)), the repair bot BARB1E ([`repair-bot/`](repair-bot/notes.md)), turret mines and moving parts ([`future/`](future/notes.md)).

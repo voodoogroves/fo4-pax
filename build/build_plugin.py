@@ -179,16 +179,17 @@ BRICK_NAMING = 0x02000893
 # worn enchantment (BUNDLE, built in build()), and every ma_ keyword but the suit's is stripped, so the workbench offers
 # nothing to swap. Keyed by the piece's name.
 RAIDER_SUIT = 0x00078593                            # ma_PA_Raider, the only mod keyword the pieces keep
-HYDRAULIC, RUSTY, SHOCKS, OPTIMIZED = 0x0020374A, 0x00184191, 0x001D0272, 0x001D0325   # vanilla Raider Misc mods
+HYDRAULIC, SHOCKS, OPTIMIZED = 0x0020374A, 0x001D0272, 0x001D0325   # vanilla Raider Misc mods
+BIOCOMM = 0x001957FB                                # BioCommMesh, ordinary raider armor's torso mod: chems last 50% longer
 SLOT = {"Scrappy Raider Left Leg": SHOCKS, "Scrappy Raider Right Leg": SHOCKS,
         "Scrappy Raider Bladed Right Arm": HYDRAULIC, "Scrappy Raider Brick Left Arm": HYDRAULIC}
-# Moved off their own slot (owner, 2026-12-24): the bleed is on the helmet, its home on Pack Pouncer too, so two can never be worn together.
+# The helmet: BioCommMesh, which power armor cannot get (owner, 2026-12-27; it was Rusty Knuckles, the bleed, which Pack Pouncer has).
 # Optimized Bracers join the shotguns on the torso, which were not strong enough alone.
-HIDDEN = {"Scrappy Raider Helmet": (RUSTY,), "Scrappy Raider Torso": (OPTIMIZED,)}
-BUNDLE = {"Scrappy Raider Helmet": 0x02000A7B, "Scrappy Raider Torso": 0x02000A7F}   # ids; the effects follow from FIRST_BUNDLE_EFFECT
-FIRST_BUNDLE_EFFECT = 0x02000A7D
+HIDDEN = {"Scrappy Raider Helmet": (BIOCOMM,), "Scrappy Raider Torso": (OPTIMIZED,)}
+BUNDLE = {"Scrappy Raider Helmet": 0x02000A7B, "Scrappy Raider Torso": 0x02000A7F}
+BUNDLE_EFFECT = {"Scrappy Raider Helmet": 0x020009D7, "Scrappy Raider Torso": 0x02000A7E}   # the effect that sets the mod's actor value
 # Retired with the old layout, never reuse: 0x02000951 to 0x02000954 (the bladed arm's and the helmet's bundles), 0x02000894 to 0x02000896 (the brick arm's armor ignore),
-# 0x020008C1 (the torso's enchantment with the guns alone) and 0x02000A7C (a left leg bundle, installed for an hour).
+# 0x020008C1 (the torso's enchantment with the guns alone), 0x02000A7C (a left leg bundle, installed for an hour) and 0x02000A7D (the helmet's bleed).
 SCRAPPY = settext.read_text("scrappy")               # names and descriptions: docs/scrappy/text.md
 NAME_SWAPS, BLADED_SWAPS, BRICK_SWAPS = ({"Raider Power": w, "Raider Power II": w} for w in
                                          (SCRAPPY["general"][k] for k in ("word", "word bladed", "word brick")))
@@ -456,10 +457,9 @@ def build(extra=()):
     names = [naming(mod_words=False), naming(BLADED_NAMING, "PAXBladedNaming", BLADED_SWAPS, mod_words=False),
              naming(BRICK_NAMING, "PAXBrickNaming", BRICK_SWAPS, mod_words=False)]
     import bearowl                                              # Pack Pouncer, X-01 (build/bearowl.py); its locked_enchantment is ours too
-    next_id, bundles = FIRST_BUNDLE_EFFECT, []
+    bundles = []
     for name, mods in HIDDEN.items():
-        made, next_id = bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, next_id, guns if name.endswith("Torso") else b"")
-        bundles += made
+        bundles += bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, BUNDLE_EFFECT[name], guns if name.endswith("Torso") else b"")[0]
     groups = [("KYWD", [category_keyword()]), ("MGEF", [torso_effect]),
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
               ("COBJ", leg_recipes + backups()),

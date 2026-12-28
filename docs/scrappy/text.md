@@ -42,5 +42,5 @@ abilities: Calibrated Shocks.
 
 ## helmet
 name: Scrappy Raider Helmet
-description: Rusty Knuckles: your punches make enemies bleed. The headlamp is built in.
-abilities: Rusty Knuckles: punches bleed. Headlamp.
+description: BioCommMesh: chems last 50% longer. The headlamp is built in.
+abilities: BioCommMesh: chems last 50% longer. Headlamp.

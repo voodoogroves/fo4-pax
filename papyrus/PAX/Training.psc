@@ -27,7 +27,7 @@ EndFunction
 Function GiveNeeds() global
 	Need(0x4C92D)
 	Need(0x65DF9)
-	Need(0x4DDEE)
+	Need(0x4C923)
 	Need(0x4C92A)
 	Need(0xCA99D)
 EndFunction
@@ -44,7 +44,7 @@ EndFunction
 Function Reset() global
 	Forget(0xC00, 0x2C7)
 	Forget(0xC01, 0x2C3)
-	Forget(0xC02, 0x2C4)
+	Forget(0xC3F, 0x2C4)
 	Forget(0xC03, 0x2C7)
 	Forget(0xC04, 0x2C8)
 	Status()
@@ -60,8 +60,8 @@ Function Forget(int perkId, int statId) global
 	endif
 EndFunction
 
-; Console: what is learned, and the block stat right now.
+; Console: what is learned.
 Function Status() global
 	Actor player = Game.GetPlayer()
-	Debug.MessageBox("Stability " + player.HasPerk(Ours(0xC00) as Perk) + ", Crushing " + player.HasPerk(Ours(0xC01) as Perk) + ", Guard " + player.HasPerk(Ours(0xC02) as Perk) + ", Servo " + player.HasPerk(Ours(0xC03) as Perk) + ", Fire " + player.HasPerk(Ours(0xC04) as Perk) + ". Block " + player.GetValue(Game.GetForm(0x18330E) as ActorValue) + ". In power armor " + player.IsInPowerArmor())
+	Debug.MessageBox("Stability " + player.HasPerk(Ours(0xC00) as Perk) + ", Crushing " + player.HasPerk(Ours(0xC01) as Perk) + ", Blast " + player.HasPerk(Ours(0xC3F) as Perk) + ", Servo " + player.HasPerk(Ours(0xC03) as Perk) + ", Fire " + player.HasPerk(Ours(0xC04) as Perk) + ". In power armor " + player.IsInPowerArmor())
 EndFunction

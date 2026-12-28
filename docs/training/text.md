@@ -21,10 +21,10 @@ name: Crushing Blows
 description: You know where armor is thin, and you have the weight to use it. In power armor, melee and punches ignore 10% of armor.
 abilities: Melee and unarmed attacks ignore 10% of the target's armor, like one Weighted arm.
 
-## guard stance
-name: Guard Stance
-description: Feet planted, plates to the front. In power armor, hits that push through your block hurt less.
-abilities: +15 to blocking, like Braced. Adds to a shield arm.
+## blast drill
+name: Blast Drill
+description: You know how to stand when something goes off. In power armor, explosions do 25% less damage.
+abilities: Explosions do 25% less damage, like Padded. Works on top of a suit's Dense.
 
 ## servo control
 name: Servo Control
