@@ -31,7 +31,7 @@ Proposed details:
 | Cherry Bomb | Right outside the Atom Cats' garage: the walkway under the Cherry Bomb car billboard | owner | **Built 2026-12-27, not played** |
 | Dark Whisperer | Grandchester Mystery Mansion, Nuka-World, outside: the back porch, in the corner left of the door | owner | **Built 2026-12-28, not played.** Moved from the Museum of Witchcraft. Why: its Fever Blossoms grow only in Nuka-World, nine of them within 150 m of the mansion |
 | Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Built 2026-12-27, not played** |
-| Pack Pouncer | Nuka-World, outside the market near the Pack: the table with the baskets, between the tray and the basket | owner | **Built 2026-12-27, not played.** The table stays with every quest; the scaffold and tent beside it can go. The Pack may be hostile |
+| Pack Pouncer | Nuka-World, outside the market near the Pack: the table with the baskets, between the tray and the basket | owner | **Placed right (owner, 2026-12-28).** The table stays with every quest; the scaffold and tent beside it can go. The Pack may be hostile |
 | Training tape | Cambridge Police Station, the open garage: the long cabinet, front right corner | owner | **Built 2026-12-27, not played.** The Brotherhood's quests change much of the station; this corner stays free |
 
 - **Spread:** eight of the nine tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
@@ -60,3 +60,4 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 - Aegis and Kaiju: in 1.0 or after?
 - The stories and special materials for each suit: the next thing to write.
 - Pax: he or she?
+- **Tape colors, for later** (owner, 2026-12-28): make the tapes stand out more, maybe Bulwark's hazard orange with bone. They use the vanilla holotape's model (`Props\Holotape_Prop.nif`), a dull orange and cream that gets lost in the dark. It needs our own copy of its texture and material, swapped in on the ten tapes only (proposed).
