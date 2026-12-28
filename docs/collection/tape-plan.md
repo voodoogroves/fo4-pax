@@ -60,4 +60,4 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 - Aegis and Kaiju: in 1.0 or after?
 - The stories and special materials for each suit: the next thing to write.
 - Pax: he or she?
-- **Tape colors, for later** (owner, 2026-12-28): make the tapes stand out more, maybe Bulwark's hazard orange with bone. They use the vanilla holotape's model (`Props\Holotape_Prop.nif`), a dull orange and cream that gets lost in the dark. It needs our own copy of its texture and material, swapped in on the ten tapes only (proposed).
+- **Tape colors** (owner, 2026-12-28): the ten tapes wear Bulwark's hazard orange with bone, so they stand out and read as PAX's own. **Built 2026-12-28, not played** (`models/maketape.py`, `build/tape-paint.sh`): our own copy of the vanilla holotape's model and color texture; vanilla holotapes are untouched.
