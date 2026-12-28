@@ -11,11 +11,11 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
   - The overpass by Outpost Zimonja (`0000DD0E`, grid -4, 23): the Scrappy Raider tape.
   - The camp by the tank at Fort Hagen (`0000E438`): the Bulwark tape.
   - The Red Rocket near Big John's Salvage (`0000E173`): the Berserker tape.
-  - `SalemExt03`, the Museum of Witchcraft (`0000D9DF`): the Dark Whisperer tape.
   - The wrecked barge south of Kingsport Lighthouse (`0000DA79`, grid 21, 13): the Pharos tape.
   - `AtomCatsGarageExt` (`0000E246`): the Cherry Bomb tape.
   - `CambridgePDExt02` (`0000DFC7`): the training tape.
   - `TiconderogaStationExt` (`0000E01F`): the Sapper tape.
+  - `DLC04GrandchesterMansionEXT` (`010033A4`, DLCNukaWorld.esm): the Dark Whisperer tape.
   - `NukaWorldNukaTownUSAGate01` (`01003197`, DLCNukaWorld.esm; its worldspace record `0100290F` comes along): the Pack Pouncer tape.
   - **Checked 2026-12-27 against 407 plugin files on the owner's machine:** only two edit any of these cells, `ccsbjfo4001-solarflare.esl` (`0000E173`) and `ccsbjfo4002_manwellrifle.esl` (`0000DD0E`). Neither changes anything our copies lose, and nothing of theirs is near a tape.
   - DLCRobot.esm and DLCCoast.esm ship newer visibility data for `0000E438` and `0000E01F`; our copies carry their dates (`VISIBILITY` in `build/places.py`).

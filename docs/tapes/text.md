@@ -47,8 +47,8 @@ spot: Nuka-World, in the street outside the market, near the Pack: on a table wi
 ## dark whisperer
 name: PAX Tape - Dark Whisperer
 description: PLACEHOLDER. The Dark Whisperer plans. Craft the suit on the PAX tab at a chemistry station.
-hint: Where they hanged the witches, and something still scratches.
-spot: The Museum of Witchcraft, outside: on the top step of the boarded-up side door.
+hint: A house in the park where the tour never quite ended. Go round the back.
+spot: Grandchester Mystery Mansion, Nuka-World, outside: on the back porch, in the corner left of the door.
 
 ## scrappy raider
 name: PAX Tape - Scrappy Raider
