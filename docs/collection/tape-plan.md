@@ -34,7 +34,7 @@ Proposed details:
 | Pack Pouncer | Nuka-World, outside the market near the Pack: the table with the baskets, between the tray and the basket | owner | **Placed right (owner, 2026-12-28).** The table stays with every quest; the scaffold and tent beside it can go. The Pack may be hostile |
 | Training tape | The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat | owner, 2026-12-28 | **Good (owner, 2026-12-28).** Moved from the Cambridge Police Station garage, which changes a lot with quests. Armed people may be there: the wreck has guard and patrol markers |
 
-- **Spread:** eight of the nine tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
+- **Spread:** seven of the nine suit tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
 - Each spot that changes a cell goes in [`../compatibility.md`](../compatibility.md) before it ships.
 
 **The construction worker is out of PAX** (owner, 2026-12-27): it is Settlement PAL, its own mod, so it has no tape here. That leaves the Concord spot free.

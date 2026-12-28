@@ -3,13 +3,20 @@
 Edit the words after each colon. Keep every text on one line.
 
 - `word` is the tape's name in your inventory. `name` is the training's name on the tape and in the Pip-Boy. `description` shows in both places.
-- The build adds the cost and the perk it needs after the description on the tape ("Costs 1 Agility. Needs Adamantium Skeleton 1."), so leave them out here.
+- The build adds the cost and the perk it needs after the description on the tape ("Costs 1 Peace Dividend. Needs Adamantium Skeleton 1."), so leave them out here.
 - `abilities` is the plan in plain words. It does not show in the game.
+- `peace dividends` is the shop: `description` is the explainer, `invest` and `refund` are its two pages. The build adds "You have 2 Peace Dividends." after each.
 - To see a change: close the game, then run `build/text-quick.sh`.
 - All words here are a first draft by the assistant, 2026-12-27.
 
 ## general
 word: PAX Field Notes
+
+## peace dividends
+name: Peace Dividends
+description: Peace Dividends are training points. Invest a point of any SPECIAL stat to get one, then spend it on a training. You can buy the stat back with a perk point.
+invest: Trade a point of a SPECIAL stat for a Peace Dividend. A perk point buys the stat back. A point that holds up a perk stays put.
+refund: Changed your mind? Turn an unspent dividend into a perk point. Trainings you have learned can't be refunded.
 
 ## stability compensators
 name: Stability Compensators
