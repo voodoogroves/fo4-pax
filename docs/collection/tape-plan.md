@@ -30,12 +30,11 @@ Proposed details:
 | Berserker | The Red Rocket near Big John's Salvage, with the sentry bot: in the garage, the metal rack's lowest shelf | owner | **Built 2026-12-27, not played** |
 | Cherry Bomb | Near the Atom Cats' garage | owner | Exact spot; keep it free to take, not theft |
 | Dark Whisperer | Museum of Witchcraft, outside: the top step of the boarded-up side door | owner | **Built 2026-12-27, not played** |
-| Pharos | Brooke's Head Lighthouse, Far Harbor | owner | Its shed has a power armor station and an empty frame *(web)* |
+| Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Built 2026-12-27, not played** |
 | Pack Pouncer | Nuka-World, outside the market | owner | Read as the Nuka-Town market. Reachable if the raiders turn hostile? |
 | Training tape | Cambridge Police Station, the garage (proposed) | earlier notes | Coordinates in [`notes.md`](notes.md) |
 
-- **Pharos backups (proposed):** Quincy Lighthouse (unmarked, little written about it), then Kingsport (a settlement that other mods change).
-- **Spread:** seven of the nine tapes and the helmet are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
+- **Spread:** eight of the nine tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
 - Each spot that changes a cell goes in [`../compatibility.md`](../compatibility.md) before it ships.
 
 **The construction worker is out of PAX** (owner, 2026-12-27): it is Settlement PAL, its own mod, so it has no tape here. That leaves the Concord spot free.

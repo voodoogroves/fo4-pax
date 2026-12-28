@@ -65,8 +65,8 @@ spot: Near the Railroad.
 ## pharos
 name: PAX Tape - Pharos
 description: PLACEHOLDER. The Pharos plans. Craft the suit on the PAX tab at a chemistry station.
-hint: Across the water, where the fog has a light in it.
-spot: Brooke's Head Lighthouse, Far Harbor.
+hint: Up the north shore, a light warned the ships off. One did not listen.
+spot: The wrecked barge on the beach just south of Kingsport Lighthouse. It is on a small wooden crate beside the big blue container.
 
 ## advanced training
 name: PAX Tape - Advanced Training

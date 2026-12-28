@@ -17,10 +17,10 @@ from build_plugin import GAME, record, sub, text, u32
 NO_RESPAWN = 0x40000000                                  # once taken, gone for good
 COMMONWEALTH = 0x0000003C
 NAMES = {COMMONWEALTH: "Commonwealth"}                   # the base game keeps names in a separate file, which our plugin does not have
-BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE = 0x02000C42, 0x02000C43, 0x02000C44, 0x02000C47, 0x02000C48
+BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE, PHAROS_TAPE = 0x02000C42, 0x02000C43, 0x02000C44, 0x02000C47, 0x02000C48, 0x02000C4A
 DESK, FLOOR = 1222.0, 1164.0                             # heights in Weston's rooftop control room
 
-# cell: [(our id, what, x, y, z, turn in radians)]
+# cell: [(our id, what, x, y, z, turn in radians, or all three angles on a tilted surface)]
 PLACES = {
     0x0000E431: [                                        # WestonWaterTreatmentExt02: the control room on the roof (owner: "on the roof"). Four of the suit's six super mutant pieces:
                                                          # the game itself has the heavy gauntlets (-62678, -363, 623) and the bladed helmet (-59496, -1988, 668) at Weston
@@ -34,6 +34,7 @@ PLACES = {
     0x0000E438: [(0x02000C57, BULWARK_TAPE, -91221.0, -3195.0, 6277.0, 1.2)],         # the camp by the tank at Fort Hagen: on the wheeled cart (20DB1D), beside the lantern (owner's pick)
     0x0000E173: [(0x02000C58, BERSERKER_TAPE, 10152.0, -41060.0, 1265.5, 0.5)],       # the Red Rocket by Big John's Salvage, garage: the metal shelf's (13AB7C) lowest board (owner's pick)
     0x0000D9DF: [(0x02000C59, WHISPERER_TAPE, 85003.0, 74392.0, 717.5, 0.6)],         # SalemExt03, the Museum of Witchcraft: the top step at the boarded-up side door (stairs 15C4D9; owner's pick)
+    0x0000DA79: [(0x02000C5A, PHAROS_TAPE, 87238.0, 54723.0, 507.0, (-0.105, -0.118, 4.726))],      # the wrecked barge down the coast from Kingsport Lighthouse: the small crate (1B59C1; owner's pick)
 }
 
 
@@ -98,7 +99,7 @@ def groups():
         for head, inside in by.items():
             if head is None:
                 for cell in inside:
-                    refs = [record("REFR", own, b"".join([u32("NAME", what), sub("DATA", struct.pack("<6f", x, y, z, 0, 0, turn))]), NO_RESPAWN)
+                    refs = [record("REFR", own, b"".join([u32("NAME", what), sub("DATA", struct.pack("<6f", x, y, z, *(turn if isinstance(turn, tuple) else (0, 0, turn))))]), NO_RESPAWN)
                             for own, what, x, y, z, turn in PLACES[cell]]
                     out += [copied(found[cell][2]), children(6, cell, children(9, cell, b"".join(refs)))]
                     count += 3 + len(refs)
