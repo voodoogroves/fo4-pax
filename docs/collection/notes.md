@@ -2,6 +2,8 @@
 
 **Newer (2026-12-27): what the tapes do, where each one goes and the build order are in [`tape-plan.md`](tape-plan.md).**
 
+**Newer (2026-12-28): Pax's backstory and an office in Boston, maybe instead of the abandoned home below: [`office.md`](office.md).**
+
 Brainstormed 2026-11-28 on a phone (claude.ai); nothing built or tested. Shared goal and rules: [`../common.md`](../common.md). Tags: **(owner)** was stated by the owner; **(assistant)** is a suggestion, not agreed; **(unverified)** comes from guide sites or memory and needs checking in xEdit, the Creation Kit or in game.
 
 ## Paxton's fate (owner, 2026-12-05; locked)
