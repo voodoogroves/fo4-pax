@@ -1,5 +1,5 @@
 Scriptname PAX:SuperDisguise extends ActiveMagicEffect
-{The Super T-45 disguise. While the ability is on the player, they join the super mutant
+{The Big Brother disguise. While the ability is on the player, they join the super mutant
 faction when out of combat. The first hit that they or a companion land on a super mutant or mutant
 hound ends it, until they have been out of combat for a while.}
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build PAX.esp, the plugin: the six Scrappy Raider pieces, the Super T-45 (build/supert45.py), the Cherry Bomb T-51 (build/cherrybomb.py) and
+"""Build PAX.esp, the plugin: the six Scrappy Raider pieces, Big Brother (build/supert45.py), the Cherry Bomb T-51 (build/cherrybomb.py) and
 Pack Pouncer (build/bearowl.py). Standard library.
 
   python3 -I build/build_plugin.py OUT.esp
@@ -290,7 +290,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
     return omod, armo, recipe
 # A special ingredient is something you would go out and get on purpose (owner, 2026-12-27). Any other junk a piece wears is paid for in what it breaks
 # down into, so no junk needs a recipe of its own. Scrappy's three (0x02000870 to 0x02000872) are gone; those ids are retired.
-WORTH_FINDING = {TEDDY_BEAR, 0x0022B62A}                 # the teddy bear, Scrappy's one joke, and Super T-45's Yao Guai hide
+WORTH_FINDING = {TEDDY_BEAR, 0x0022B62A}                 # the teddy bear, Scrappy's one joke, and Big Brother's Yao Guai hide
 
 
 def plain_materials(recipes):
@@ -486,12 +486,15 @@ def build(extra=()):
     tapes.gate(parts)                                           # a suit's recipes show once its tape is found (build/tapes.py)
     parts["COBJ"][:0] = repairs(parts["ARMO"], parts["COBJ"])     # before the crafting recipes, so that a search finds them first
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups
+    import places
+    placed, more = places.groups()                              # what lies in the world, under copies of its cells
+    count += more
     # The next free ID is above every record here. IDs are never reused: saves hold them.
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x990)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8)),
         text("MAST", "DLCNukaWorld.esm"), sub("DATA", bytes(8))]), flags=0x200)
-    return header + b"".join(group(tag, records) for tag, records in groups)
+    return header + b"".join(group(tag, records) for tag, records in groups) + placed
 
 
 if __name__ == "__main__":

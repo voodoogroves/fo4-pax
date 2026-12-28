@@ -2,7 +2,7 @@
 
 Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built or played.** Earlier effects were prototypes; this pass is the production lineup.
 
-**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Super T-45's, Pack Pouncer's, Dark Whisperer's, Scrappy Raider's, Cherry Bomb's, Pharos's and Sapper's have moved** (2026-12-24, Pharos 2026-12-25, Sapper 2026-12-26): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md), [`bearowl/sheet.md`](bearowl/sheet.md), [`whisperer/sheet.md`](whisperer/sheet.md), [`scrappy/sheet.md`](scrappy/sheet.md), [`cherrybomb/sheet.md`](cherrybomb/sheet.md), [`pharos/sheet.md`](pharos/sheet.md) and [`sapper/sheet.md`](sapper/sheet.md) are right for them. Built effects keep working until then.
+**Where this page and a suit's `sheet.md` or `text.md` disagree, this page is the newer plan.** The sheets, `text.md`, [`suits.md`](suits.md) and the code still hold the old one. Each suit's own session moves its part into its sheet, then deletes that suit's section here. **Bulwark's, Berserker's, Big Brother's, Pack Pouncer's, Dark Whisperer's, Scrappy Raider's, Cherry Bomb's, Pharos's and Sapper's have moved** (2026-12-24, Pharos 2026-12-25, Sapper 2026-12-26): [`sentry/sheet.md`](sentry/sheet.md), [`berserker/sheet.md`](berserker/sheet.md), [`super/sheet.md`](super/sheet.md), [`bearowl/sheet.md`](bearowl/sheet.md), [`whisperer/sheet.md`](whisperer/sheet.md), [`scrappy/sheet.md`](scrappy/sheet.md), [`cherrybomb/sheet.md`](cherrybomb/sheet.md), [`pharos/sheet.md`](pharos/sheet.md) and [`sapper/sheet.md`](sapper/sheet.md) are right for them. Built effects keep working until then.
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
@@ -15,7 +15,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special, like Welded Rebar on a T-60. (proposed)
 2. **One thing per piece.** (owner) A thing is one idea, and it can be a collection of tools: Dark Whisperer's helmet makes enemies flee and raises the chance to pacify, and both get into people's heads. The test: can you say what the piece is for in a few words? A piece may be left plain (proposed). Dark Whisperer's stealth runs through every piece.
 3. **Ordinary mods may repeat across suits; special effects may not.** (proposed)
-4. **Every shield arm is Braced, at vanilla strength** (owner, 2026-12-24): less melee damage while blocking. It replaces our own 15% cut, which showed no benefit in play ([`sentry/notes.md`](sentry/notes.md), "Shield tests"). The shield arms are Bulwark's and Super T-45's left arms.
+4. **Every shield arm is Braced, at vanilla strength** (owner, 2026-12-24): less melee damage while blocking. It replaces our own 15% cut, which showed no benefit in play ([`sentry/notes.md`](sentry/notes.md), "Shield tests"). The shield arms are Bulwark's and Big Brother's left arms.
 5. **A moved mod always goes to the same slot** (owner, for Medic Pump and Kinetic Dynamo; proposed for the rest). Two moved copies can then never be worn together.
 6. **Training always matters.** It is general, works only in power armor, and stacks with a similar effect on a suit. (owner)
 7. **Stacking is not a big worry.** (owner, 2026-12-24) Two of the same mod across suits may add up. Fix it only if play shows a real problem.
@@ -37,14 +37,14 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 
 | Piece | What happens |
 |---|---|
-| Super T-45's three +1 Strength limbs | Allowed, not tethered |
+| Big Brother's three +1 Strength limbs | Allowed, not tethered |
 | Cherry Bomb's Kinetic Servos (arms) and Optimized Servos (helmet) | Allowed, not tethered: odd placement is what makes it itself |
 | Scrappy Raider's Optimized Bracers (torso) | Allowed: the shotguns are not strong enough alone (owner) |
 | Dark Whisperer's stealth on every piece | Allowed, the exception in rule 2 |
 
 ### The tether goes
 
-**Dropped by the owner for every suit, 2026-12-24.** First on condition that the rules above hold, then outright, for all of them. It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two special things (one torso, one helmet). The rest are ordinary mods, or one of the exceptions listed above. Super T-45's disguise still needs all six pieces.
+**Dropped by the owner for every suit, 2026-12-24.** First on condition that the rules above hold, then outright, for all of them. It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two special things (one torso, one helmet). The rest are ordinary mods, or one of the exceptions listed above. Big Brother's disguise still needs all six pieces.
 
 - **A suit keeps its tether until its new layout is built.** Take it out in the same change.
 - The build could enforce this (proposed): fail when a special effect is on a limb, or a moved mod is off its home slot, and it is not in the exceptions. It would replace the planned "no tether" check.
@@ -55,7 +55,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 |---|---|---|---|---|---|---|
 | **Bulwark** | Block taunt | Guardian: a block in combat heals allies nearby a little | Braced | Optimized Bracers | Kinetic Dynamo | Medic Pump |
 | **Berserker** | War cry, +10% melee damage for 10 s | Welded Rebar | Optimized Bracers | Optimized Bracers | Kinetic Dynamo | Stacking stagger reduction |
-| **Super T-45** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Braced | +1 Strength | +1 Strength | +1 Strength |
+| **Big Brother** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Braced | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on a block or gun bash; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
@@ -114,7 +114,7 @@ A special ingredient is something you would go out and get on purpose (owner). T
 |---|---|
 | Bulwark | Blood Pack |
 | Berserker | Psycho (helmet), Fury (torso) |
-| Super T-45 | Six super mutant pieces, Yao Guai Hide |
+| Big Brother | Six super mutant pieces, Yao Guai Hide |
 | Cherry Bomb | 3 Nuka-Cherry (torso) |
 | Pack Pouncer | Six pieces of Pack armor |
 | Dark Whisperer | 7 Fever Blossoms |

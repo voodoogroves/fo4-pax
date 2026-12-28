@@ -7,7 +7,7 @@
 |---|---|---|
 | Helmet | **Block taunt:** every block turns enemies already fighting within 14 m on you. No cooldown | Moved from the left arm; built and played there |
 | Torso | **Guardian:** every block in combat heals everyone nearby who is not hostile, 10% of their full health | New, our script |
-| Left arm | Braced: less melee damage while blocking | A regular-armor mod, vanilla strength; shared with Super T-45's shield arm |
+| Left arm | Braced: less melee damage while blocking | A regular-armor mod, vanilla strength; shared with Big Brother's shield arm |
 | Right arm | Optimized Bracers | Its own slot; no change |
 | Left leg | Kinetic Dynamo | A torso mod, moved to its home slot |
 | Right leg | Medic Pump | A torso mod, moved to its home slot |

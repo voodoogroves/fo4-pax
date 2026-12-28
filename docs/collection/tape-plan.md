@@ -1,6 +1,6 @@
 # Tape plan: what the tapes do and where they are
 
-From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026-12-27, played): tapes, unlocks, Spoilers with the bypass, training; the text is a placeholder. Nothing is placed, and no spot has been checked in the game files.** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
+From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026-12-27, played): tapes, unlocks, Spoilers with the bypass, training; the text is a placeholder. All ten tapes are placed (`build/places.py`) and every spot is checked in game (owner, 2026-12-28).** Where this and [`notes.md`](notes.md) or [`../lore/notes.md`](../lore/notes.md) differ, this is newer.
 
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki.
 
@@ -23,19 +23,18 @@ Proposed details:
 
 | Set | Spot | Who | To check |
 |---|---|---|---|
-| Scrappy Raider | The overpass near Outpost Zimonja | owner | How you get up there |
-| Bulwark | Fort Hagen, the power armor station with the tank | owner | Which cell |
-| Super T-45 | Weston Water Treatment | owner | Exact spot |
-| Sapper | Near the Railroad | owner | Exact spot |
-| Berserker | The Red Rocket near Big John's Salvage, with the sentry bot | owner | The sentry bot |
-| Cherry Bomb | Near the Atom Cats' garage | owner | Exact spot; keep it free to take, not theft |
-| Dark Whisperer | Museum of Witchcraft | owner | Inside or outside |
-| Pharos | Brooke's Head Lighthouse, Far Harbor | owner | Its shed has a power armor station and an empty frame *(web)* |
-| Pack Pouncer | Nuka-World, outside the market | owner | Read as the Nuka-Town market. Reachable if the raiders turn hostile? |
-| Training tape | Cambridge Police Station, the garage (proposed) | earlier notes | Coordinates in [`notes.md`](notes.md) |
+| Scrappy Raider | The overpass near Outpost Zimonja: in the green truck trailer, on the lone crate | owner | **Good (owner, 2026-12-28)**, after a move: at first the crate's collision covered it, so it was moved about 18 units  |
+| Bulwark | Fort Hagen, the camp beside the tank, with a cooking fire (not a power armor station): on the cart with the lantern | owner | **Good (owner, 2026-12-28).** |
+| Big Brother | Weston Water Treatment, the control room on the roof, with four of the six super mutant pieces | owner | **Good (owner, 2026-12-28).** The other two (bladed helmet, heavy gauntlets) already lie at Weston in the base game (owner: place only the four) |
+| Sapper | Ticonderoga, the Railroad's safehouse: the street-level lobby, on the floor beside the suitcase | owner, 2026-12-27; not near the Old North Church | **Good (owner, 2026-12-28).** Nothing in the lobby changes with quests except the elevator door |
+| Berserker | The Red Rocket near Big John's Salvage, with the sentry bot: in the garage, the metal rack's lowest shelf | owner | **Good (owner, 2026-12-28).** |
+| Cherry Bomb | Right outside the Atom Cats' garage: the walkway under the Cherry Bomb car billboard | owner | **Good (owner, 2026-12-28)**, after a move: at first the walkway's collision covered it, so it was moved about 16 units  |
+| Dark Whisperer | Grandchester Mystery Mansion, Nuka-World, outside: the back porch, in the corner left of the door | owner | **Good (owner, 2026-12-28).** Moved from the Museum of Witchcraft. Why: its Fever Blossoms grow only in Nuka-World, nine of them within 150 m of the mansion |
+| Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Good (owner, 2026-12-28).** Raised half a unit since: the crate's collision nearly covered it |
+| Pack Pouncer | Nuka-World, outside the market near the Pack: the table with the baskets, between the tray and the basket | owner | **Placed right (owner, 2026-12-28).** The table stays with every quest; the scaffold and tent beside it can go. The Pack may be hostile |
+| Training tape | The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat | owner, 2026-12-28 | **Good (owner, 2026-12-28).** Moved from the Cambridge Police Station garage, which changes a lot with quests. Armed people may be there: the wreck has guard and patrol markers |
 
-- **Pharos backups (proposed):** Quincy Lighthouse (unmarked, little written about it), then Kingsport (a settlement that other mods change).
-- **Spread:** seven of the nine tapes and the helmet are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
+- **Spread:** eight of the nine tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
 - Each spot that changes a cell goes in [`../compatibility.md`](../compatibility.md) before it ships.
 
 **The construction worker is out of PAX** (owner, 2026-12-27): it is Settlement PAL, its own mod, so it has no tape here. That leaves the Concord spot free.
@@ -62,3 +61,4 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 - Aegis and Kaiju: in 1.0 or after?
 - The stories and special materials for each suit: the next thing to write.
 - Pax: he or she?
+- **Tape colors** (owner, 2026-12-28): the ten tapes wear Bulwark's hazard orange with bone, so they stand out and read as PAX's own. **Built 2026-12-28, not played** (`models/maketape.py`, `build/tape-paint.sh`): our own copy of the vanilla holotape's model and color texture; vanilla holotapes are untouched.

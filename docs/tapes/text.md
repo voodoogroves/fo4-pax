@@ -5,7 +5,7 @@ Edit the words after each colon. Keep every text on one line.
 - `name` is the tape's name in the world. `description` is the suit's section on the master tape. `hint` and `spot` are the first two steps in Spoilers; the third is "Unlock this set".
 - `advanced training` is the tape that opens Advanced Training: its name, and its page in Spoilers.
 - `read this first` and `spoilers` are the master tape's own two entries.
-- The spots come from `../collection/tape-plan.md`. **No tape is placed yet.**
+- The spots come from `../collection/tape-plan.md`. All ten are placed (`build/places.py`).
 - To see a change: close the game, then run `build/text-quick.sh`.
 - **All of this is placeholder text by the assistant, 2026-12-27.** The stories are still to write.
 
@@ -18,58 +18,58 @@ spoilers: Out of character: where every tape is, one step at a time. A hint firs
 name: PAX Tape - Bulwark
 description: PLACEHOLDER. The Bulwark plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Up north-west, where the army parked something with treads.
-spot: Fort Hagen: the power armor station with the tank.
+spot: Fort Hagen: the small camp beside the tank, with a cooking fire. It is on the cart with the lantern.
 
 ## berserker
 name: PAX Tape - Berserker
 description: PLACEHOLDER. The Berserker plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Fill up at a rocket, but mind what guards the junk.
-spot: The Red Rocket near Big John's Salvage, with the sentry bot.
+spot: The Red Rocket near Big John's Salvage, with the sentry bot. It is in the garage, on the lowest shelf of the metal rack.
 
-## super t-45
-name: PAX Tape - Super T-45
-description: PLACEHOLDER. The Super T-45 plans. Craft the suit on the PAX tab at a chemistry station.
+## big brother
+name: PAX Tape - Big Brother
+description: PLACEHOLDER. The Big Brother plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Something green moved into the waterworks.
-spot: Weston Water Treatment.
+spot: Weston Water Treatment Plant: up through the hatch onto the roof, then the small control room. It is on a desk, with four pieces of the mutant gear the suit needs. The other two, the heavy gauntlets and the bladed helmet, lie elsewhere around the plant.
 
 ## cherry bomb
 name: PAX Tape - Cherry Bomb
 description: PLACEHOLDER. The Cherry Bomb plans. Craft the suit on the PAX tab at a chemistry station.
-hint: Ask the cool cats. Mind the paint.
-spot: Near the Atom Cats' garage.
+hint: Some cool cats park beside a very fast car. Look up, then look down.
+spot: The big Cherry Bomb car billboard right outside the Atom Cats' garage. It is on the walkway under the sign.
 
 ## pack pouncer
 name: PAX Tape - Pack Pouncer
 description: PLACEHOLDER. The Pack Pouncer plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Take the train to the park and look by the shops.
-spot: Nuka-World, outside the market.
+spot: Nuka-World, in the street outside the market, near the Pack: on a table with big lidded baskets, beside the scaffold.
 
 ## dark whisperer
 name: PAX Tape - Dark Whisperer
 description: PLACEHOLDER. The Dark Whisperer plans. Craft the suit on the PAX tab at a chemistry station.
-hint: Where they hanged the witches, and something still scratches.
-spot: The Museum of Witchcraft.
+hint: A house in the park where the tour never quite ended. Go round the back.
+spot: Grandchester Mystery Mansion, Nuka-World, outside: on the back porch, in the corner left of the door.
 
 ## scrappy raider
 name: PAX Tape - Scrappy Raider
 description: PLACEHOLDER. The Scrappy Raider plans. Craft the suit on the PAX tab at a chemistry station.
 hint: Look up. Somebody built on the highway in the north.
-spot: The overpass near Outpost Zimonja.
+spot: The overpass near Outpost Zimonja: up on the road, in the green truck trailer, on the first crate.
 
 ## sapper
 name: PAX Tape - Sapper
 description: PLACEHOLDER. The Sapper plans. Craft the suit on the PAX tab at a chemistry station.
-hint: Follow the freedom trail to the people at the end of it.
-spot: Near the Railroad.
+hint: The Railroad keeps its friends upstairs. Look before you call the elevator.
+spot: Ticonderoga, the street-level lobby: on the floor beside the suitcase, by the wall. No need to go up the elevator.
 
 ## pharos
 name: PAX Tape - Pharos
 description: PLACEHOLDER. The Pharos plans. Craft the suit on the PAX tab at a chemistry station.
-hint: Across the water, where the fog has a light in it.
-spot: Brooke's Head Lighthouse, Far Harbor.
+hint: Up the north shore, a light warned the ships off. One did not listen.
+spot: The wrecked barge on the beach just south of Kingsport Lighthouse. It is on a small wooden crate beside the big blue container.
 
 ## advanced training
 name: PAX Tape - Advanced Training
 description: Found. Advanced Training is open on the first page of this tape.
-hint: PLACEHOLDER. Look where the last soldiers in Cambridge park their gear.
-spot: Cambridge Police Station, in the garage.
+hint: A flight that never made it back to Olivia. One soldier is still aboard.
+spot: The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat.

@@ -1,4 +1,4 @@
-# Super T-45: handoff
+# Big Brother (was Super T-45): handoff
 
 Phase: Prototype
 Updated: 2026-12-24. No active branch; everything built is in `main` (PR #93).

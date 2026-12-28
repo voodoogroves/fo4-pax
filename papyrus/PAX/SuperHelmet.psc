@@ -1,5 +1,5 @@
 Scriptname PAX:SuperHelmet extends ActiveMagicEffect
-{The Super T-45 helmet, worn. It gives the wearer the disguise ability (PAX:SuperDisguise) while all six
+{The Big Brother helmet, worn. It gives the wearer the disguise ability (PAX:SuperDisguise) while all six
 pieces are on (counted by PAX:SuperPiece), and takes it away when one comes off or the helmet does.
 It looks once a second, since the last piece on may not be the helmet.}
 

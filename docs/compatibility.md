@@ -6,13 +6,25 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 
 ## The plugin
 - A light plugin (ESL flagged) with **two masters, Fallout4.esm and DLCNukaWorld.esm** (since 2026-12-13: Pack Pouncer's recipes use up Pack items from Nuka-World). No Creation Club master yet; they are allowed (owner, 2026-12-24), and each one used gets listed here. All DLC is required for PAX 1.0 (decisions, 2026-12-11).
-- **It overrides no vanilla record.** The only non-new record is the file header. So no other mod can win a record conflict against PAX, and PAX wins none against them.
+- **It overrides only the cells our things lie in (since 2026-12-27), and the Commonwealth worldspace record that comes with an outdoor cell.** Both are the base game's own bytes (the worldspace without its lookup tables); nothing vanilla in them is moved or removed, so precombines and previs stay valid. A mod that edits one of these cells' own record (lighting, water, rebuilt precombines) or the worldspace record should load after PAX. `build/places.py` has the list:
+  - `WestonWaterTreatmentExt02` (`0000E431`): the Big Brother tape and four super mutant pieces. 
+  - The overpass by Outpost Zimonja (`0000DD0E`, grid -4, 23): the Scrappy Raider tape.
+  - The camp by the tank at Fort Hagen (`0000E438`): the Bulwark tape.
+  - The Red Rocket near Big John's Salvage (`0000E173`): the Berserker tape.
+  - The wrecked barge south of Kingsport Lighthouse (`0000DA79`, grid 21, 13): the Pharos tape.
+  - `AtomCatsGarageExt` (`0000E246`): the Cherry Bomb tape.
+  - `POIMilitaryMC04` (`0000DD16`), the crashed vertibird by USAF Olivia: the training tape. Checked 2026-12-28: none of the 407 plugin files edits it.
+  - `TiconderogaStationExt` (`0000E01F`): the Sapper tape.
+  - `DLC04GrandchesterMansionEXT` (`010033A4`, DLCNukaWorld.esm): the Dark Whisperer tape.
+  - `NukaWorldNukaTownUSAGate01` (`01003197`, DLCNukaWorld.esm; its worldspace record `0100290F` comes along): the Pack Pouncer tape.
+  - **Checked 2026-12-27 against 407 plugin files on the owner's machine:** only two edit any of these cells, `ccsbjfo4001-solarflare.esl` (`0000E173`) and `ccsbjfo4002_manwellrifle.esl` (`0000DD0E`). Neither changes anything our copies lose, and nothing of theirs is near a tape.
+  - DLCRobot.esm and DLCCoast.esm ship newer visibility data for `0000E438` and `0000E01F`; our copies carry their dates (`VISIBILITY` in `build/places.py`).
 - New records only (own ID range `0x020008xx` to `0x020009xx`, the high byte 02 because Nuka-World is the second master): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 
 ## Files
 - All under our own folders: `Meshes\PAX` (60 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`Defend`, `CherryLauncher`, `SuperDisguise`, `SuperPiece`, `SuperHelmet`, `TorsoVolley`, `SentryTaunt`, `BerserkerRoar`, `PouncerSputter`, `WhispererPulse`, `WhispererReach`, `WhispererRoar`). No vanilla path is replaced.
-- The build needs Nuka-World and the handmade shotgun Creation Club content (README). Whether the shipped files need them to run is not checked, except: the Super T45 helmet's cowl uses Far Harbor's textures (handoff, 2026-12-01).
+- The build needs Nuka-World and the handmade shotgun Creation Club content (README). Whether the shipped files need them to run is not checked, except: the Big Brother helmet's cowl uses Far Harbor's textures (handoff, 2026-12-01).
 - **Pharos uses other content's textures and materials** (2026-12-25), so without them those parts show wrong: Far Harbor (diver helmet, tank, beacon pole, buoy), Automatron (the running lights' holders) and the Creation Club **Manwell Rifle** (`ccSBJFO4002`, the long scope on the right forearm). None is a master of the plugin.
 
 ## Where PAX reaches into the vanilla game
@@ -22,7 +34,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 | Recipe ingredients | Crafting uses up vanilla gear: Raider power armor pieces, T-45 pieces, super mutant items, junk | Mods that change those items or remove them from the game |
 | Armor slots | Our pieces copy the vanilla pieces' slots (paint, lining), so other mods' options for those slots can show on them | Mods that add slot options (More Power Armour Mods, PAMAP); expected, untested |
 | Body slots | Power armor pieces on 30 to 39, 41 to 50, 52 and 60 | Mods using the same slots on power armor |
-| Super mutant disguise | With all six Super T45 pieces worn, a script adds the player to the vanilla `SuperMutantFaction` while out of combat and removes them after a hit | Mods that read or change that faction or mutant relations |
+| Super mutant disguise | With all six Big Brother pieces worn, a script adds the player to the vanilla `SuperMutantFaction` while out of combat and removes them after a hit | Mods that read or change that faction or mutant relations |
 | Pacify chance | The Whisperer's helmet raises the vanilla global `holdupPacifyChanceGlobal` by 10 while worn and puts the old value back | Pacify Overhaul ignores that global, so the bonus does nothing beside it; Perfect Pacify works with it (both read, not tested) |
 | Friends' resistances | Pharos's helmet gives everyone near who is not hostile +50 damage and energy resistance, by a spell that runs out in seconds | Mods that rebalance settlers or companions |
 | Enemy targeting | Bulwark's block and Berserker's melee kill make enemies already in combat attack the wearer | Mods that change combat AI |
@@ -30,6 +42,5 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 | Hidden perks | Constant enchantments add hidden perks to the wearer for the shield and the on-hit effects | Mods that list or count perks |
 
 ## Planned, not yet built
-- **Cambridge Police Station** (`CambridgePD01`): to place the training tape we will override **the cell record only** (its references stay untouched). Any mod that edits that cell, or patches its precombines and previs, will conflict. See `collection/notes.md`.
 - Holotapes and the master terminal are new records and place nothing else. Where a tape is found may add more cell overrides: each will be listed here before it ships.
 - Test plugins (the training and hat tests; the discovery and Super tests were deleted 2026-12-13) are not part of the release and must stay unticked beside PAX.

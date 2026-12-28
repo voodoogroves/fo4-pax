@@ -27,7 +27,7 @@ string Function Name(int n) global
 	elseif n == 1
 		return "Berserker"
 	elseif n == 2
-		return "Super T-45"
+		return "Big Brother"
 	elseif n == 3
 		return "Cherry Bomb"
 	elseif n == 4

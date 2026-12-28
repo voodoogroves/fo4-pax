@@ -1,4 +1,4 @@
-# Super T-45: build sheet
+# Big Brother: build sheet
 
 **Job:** pass for a super mutant: strong, and left alone until you hit someone.
 **Frame:** T-45. **State:** new layout built, not played; locked.
@@ -25,7 +25,7 @@ No tether: only the disguise needs the rest of the set.
 - **The old block perk is gone** (explosions x0.5, all damage x0.8): it took a grenade to 0. Braced replaces it (owner, 2026-12-24).
 - **No +1 Strength on the torso, helmet or left arm** (owner, 2026-12-24).
 - **How the disguise is run:** every piece counts itself; the helmet looks at the count once a second and hands out the disguise at six. So it starts up to a second after the last piece goes on.
-- **Names** carry no word from the built-in mod ("Super T-45 Torso", not "Motion-Assist ..."), as on Bulwark and Berserker (proposed).
+- **Names** carry no word from the built-in mod ("Big Brother Torso", not "Motion-Assist ..."), as on Bulwark and Berserker (proposed).
 - After 1.0, Actuator Overclock needs Motion-Assist Servos and adds up to +4 Strength: check it against this suit.
 
 ## Gaps
