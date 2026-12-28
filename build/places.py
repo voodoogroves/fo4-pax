@@ -17,7 +17,7 @@ from build_plugin import GAME, record, sub, text, u32
 NO_RESPAWN = 0x40000000                                  # once taken, gone for good
 COMMONWEALTH = 0x0000003C
 NAMES = {COMMONWEALTH: "Commonwealth"}                   # the base game keeps names in a separate file, which our plugin does not have
-BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, SCRAPPY_TAPE = 0x02000C42, 0x02000C43, 0x02000C44, 0x02000C48
+BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE = 0x02000C42, 0x02000C43, 0x02000C44, 0x02000C47, 0x02000C48
 DESK, FLOOR = 1222.0, 1164.0                             # heights in Weston's rooftop control room
 
 # cell: [(our id, what, x, y, z, turn in radians)]
@@ -33,6 +33,7 @@ PLACES = {
     0x0000DD0E: [(0x02000C56, SCRAPPY_TAPE, -14340.0, 97872.0, 5033.0, 1.9)],        # the overpass by Outpost Zimonja: in the green trailer, on the lone crate (1D5D12; owner's pick)
     0x0000E438: [(0x02000C57, BULWARK_TAPE, -91221.0, -3195.0, 6277.0, 1.2)],         # the camp by the tank at Fort Hagen: on the wheeled cart (20DB1D), beside the lantern (owner's pick)
     0x0000E173: [(0x02000C58, BERSERKER_TAPE, 10152.0, -41060.0, 1265.5, 0.5)],       # the Red Rocket by Big John's Salvage, garage: the metal shelf's (13AB7C) lowest board (owner's pick)
+    0x0000D9DF: [(0x02000C59, WHISPERER_TAPE, 85003.0, 74392.0, 717.5, 0.6)],         # SalemExt03, the Museum of Witchcraft: the top step at the boarded-up side door (stairs 15C4D9; owner's pick)
 }
 
 

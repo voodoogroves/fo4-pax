@@ -29,7 +29,7 @@ Proposed details:
 | Sapper | Near the Railroad | owner | Exact spot |
 | Berserker | The Red Rocket near Big John's Salvage, with the sentry bot: in the garage, the metal rack's lowest shelf | owner | **Built 2026-12-27, not played** |
 | Cherry Bomb | Near the Atom Cats' garage | owner | Exact spot; keep it free to take, not theft |
-| Dark Whisperer | Museum of Witchcraft | owner | Inside or outside |
+| Dark Whisperer | Museum of Witchcraft, outside: the top step of the boarded-up side door | owner | **Built 2026-12-27, not played** |
 | Pharos | Brooke's Head Lighthouse, Far Harbor | owner | Its shed has a power armor station and an empty frame *(web)* |
 | Pack Pouncer | Nuka-World, outside the market | owner | Read as the Nuka-Town market. Reachable if the raiders turn hostile? |
 | Training tape | Cambridge Police Station, the garage (proposed) | earlier notes | Coordinates in [`notes.md`](notes.md) |
