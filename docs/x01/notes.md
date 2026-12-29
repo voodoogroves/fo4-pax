@@ -55,9 +55,14 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
   - **Wear:** used heavily but maintained well. Some wear on everything, no wasteland decay.
 - **Institute applicators,** roundish pucks: a few on the forearm.
 - **Institute sensors,** cylinders: a few on the thighs.
-- **Institute storage devices** on the belt or back, maybe.
+- **Belt and back (owner's picks, 2026-12-29).** Each one hints at something the suit does:
+  - **A Stealth Boy, top mounted in a white Institute box** instead of its leather carrier, as if recovered and refitted: the courser stealth. Proposed: on the belt or lower back, and the box carries the chest's blue.
+  - **Recall grenades on the belt:** the recall beacons, carried where you can see them. Proposed: the same model as the beacon you set. Open: whether you throw it like a grenade or use it like an aid item ("Abilities" above).
+  - **A courser chip, a synth component, or both:** quiet hints at who Pax is ([`../lore/notes.md`](../lore/notes.md)). Never explained. Proposed: the synth component at the back of the neck, half hidden; the chip by the collar.
+  - **Institute storage devices,** maybe, if the back still looks empty. Proposed as another spare: a piece of the Signal Interceptor's relay dish between the shoulder blades.
+  - Keep the middle of the back clear: the fusion core goes in there and the suit opens there, and a jet pack may be fitted. Use the neck, shoulder blades and belt sides.
 - **Small blue nodes** at key places on the body, like the Chinese stealth suit's: a small nod to stealth and teleport.
-- To find on the Deck: the models for the applicators, sensors and storage; none are named in these notes yet.
+- To find on the Deck: the models for the applicators, sensors, storage, Institute box, Stealth Boy, courser chip and synth component; none are named in these notes yet.
 - The bare frame under the plates is a separate vanilla piece shared by every suit, so its metal stays as it is; only metal in our own pieces can go chrome.
 - **Where the blue goes (owner, from a front picture of the X-01): fittings the armor already has that do not look like bolts,** each with a small blue LED or a small curved lamp, so nothing is added to the outline:
   - the round ring on the outside of each thigh;
@@ -85,7 +90,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - A tape line, moved here from the lasers: "It runs cooler this way. Don't ask where I learned that. I'm not completely sure myself."
 
 ## Open
-- What carries the blue on the chest? The storage devices on the belt or back could. (The head's green is the eye light.)
+- What carries the blue on the chest? The Stealth Boy's white box could (proposed). (The head's green is the eye light.)
 - **The side and back are not looked at yet** (owner: next). The light spots so far come from a front picture only.
 - What the beacon costs to make, and how long the cooldown is.
 - BioCommMesh is on Scrappy's helmet too: fine to share?
