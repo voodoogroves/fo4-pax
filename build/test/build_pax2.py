@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 10                                              # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 11                                              # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -128,11 +128,11 @@ SCENERY = {name: 0x01000840 + i for i, name in enumerate((
     "T45Helmet", "T51Helmet", "T60Helmet", "Schematic", "Display"))}
 SCENERY.update({name: 0x01000880 + i for i, name in enumerate((           # a second run of numbers: STORAGE sits after the first
     "Paint", "PaintYellow", "Battery", "AntiFreeze", "Coolant", "Turpentine", "Abraxo", "Parts1", "Parts2", "Sensor", "DuctTape", "CoffeeTin", "Beans", "Cram",
-    "Cup", "SugarBombs", "Blamco", "Crisps", "Plate", "Bowl"))})
+    "Cup", "SugarBombs", "Blamco", "Crisps", "Plate", "Bowl", "Examiner", "Cauterizer", "SynthChip", "Spanner"))})
 ITEMS = {"Paint": 0x00059B3B, "PaintYellow": 0x0001D95B, "Battery": 0x001AAD69, "AntiFreeze": 0x00060E73, "Coolant": 0x000C437F, "Turpentine": 0x00059B1E,
          "Abraxo": 0x00059A71, "Parts1": 0x0022CB6C, "Parts2": 0x0022CB6F, "Sensor": 0x001ACC8E, "DuctTape": 0x001C7F1F, "CoffeeTin": 0x00020194,
          "Beans": 0x000330F0, "Cram": 0x000330EE, "Cup": 0x000211C4, "SugarBombs": 0x000330F2, "Blamco": 0x0002FBE4, "Crisps": 0x000330F1,
-         "Plate": 0x00140B27, "Bowl": 0x00140B1A}
+         "Plate": 0x00140B27, "Bowl": 0x00140B1A, "Examiner": 0x0013FF44, "Cauterizer": 0x00166B2D, "SynthChip": 0x000CFF74, "Spanner": 0x00166B32}
 ITEMS.update({"Protectron": 0x0022CB6A, "Handy": 0x0022CB6B, "Sentry": 0x001F2D2D, "Eyebot": 0x001F59B5, "Rocket": 0x00059B2A, "Car": 0x0014DD23,
          "Wrench": 0x0004D1F5, "Wrench3": 0x0004D1F7, "Screwdriver": 0x0004D1F4, "Hammer": 0x0004D1F3, "Blowtorch": 0x0011DA0F, "OilCan": 0x000657FB,
          "Circuit": 0x0022D0F6, "Clipboard": 0x0001F92F, "Schematic": 0x000BAFF8})
@@ -144,7 +144,7 @@ MODELS = {"T45Helmet": (HELMETS % "T45", (-16, -13, 0, 16, 15, 23)), "T51Helmet"
 CEILING_LAMP, DESK_LAMP = 0x00001B90, 0x0008E799
 WINDOWS = 228                                            # from the middle: near the ends, as outside (191 of 255 there; owner saw it)
 GLASS_GLOW, DAYLIGHT = u32("XEMI", 0x00171638), u32("XEMI", 0x00001171)      # the game's own links to the time of day: window glass (off at night), light
-AMBIENT = ((17, 15, 13),) * 4 + ((14, 12, 10), (22, 20, 17))        # low, so the lamps show (owner: too bright at 30, a lit vanilla house)
+AMBIENT = ((11, 10, 9),) * 4 + ((9, 8, 7), (15, 13, 11))        # low, so the lamps show (owner: too bright at 30, a lit vanilla house, and at 17)
 # What stands on the floor: west, south, east, north. The navmesh goes round them.
 FURNITURE = [(-304, -176, -198, 0), (-194, -176, -60, -6), (-57, -176, 209, -72), (-280, 0, -224, 21), (-114, 76, 28, 176), (28, 100, 116, 176), (116, 98, 304, 176),
              (242, 60, 304, 176), (240, -46, 304, 62)]
@@ -224,7 +224,7 @@ def office():
         put(WINDOW, x, NORTH - 112, turn=90)
         put(WINDOW_FRAME, x, NORTH + 16, turn=90)
         put(FROSTED, x, NORTH + 16, turn=90, extra=GLASS_GLOW)       # only its front glows, the back is black (played)
-        lamp(WINDOW_FILL, x, NORTH - 24, 136, 210, 0.5, day=True)
+        lamp(WINDOW_FILL, x, NORTH - 24, 136, 210, 0.4, day=True)
     put(WALL, 0, NORTH - 111.5, turn=90)                 # between the windows; a hair behind them, where they overlap
     for y in (-128, 128):
         put(WALL, EAST - 112, y, turn=180)
@@ -236,13 +236,16 @@ def office():
     put(BED, -255, -89, turn=180)                        # the clean vault bed (owner), the base game's own; its head on the south wall, its side on the west (owner)
     for z in (100, 145):
         put(WALL_SHELF, -304, -89, z)
-    lamp(LAMP, -240, -100, 150, 170, 0.3)
+    lamp(LAMP, -240, -100, 150, 170, 0.2)
     have = SCENERY.get
     put(BOOKS, -304, -138, 114, turn=270)                # pages to the wall (played: they showed)
-    for name, y, turn in (("Protectron", -108, 90), ("Handy", -90, 75), ("Sentry", -69, 100), ("Eyebot", -51, 90), ("Car", -31, 20)):
+    for name, y, turn in (("Protectron", -108, 90), ("Handy", -90, 75), ("Sentry", -69, 100), ("Eyebot", -51, 90)):
         put(have(name), -294, y, 101, turn=turn)
     put(have("T51Helmet"), -290, -134, 147, turn=90)
-    put(have("Rocket"), -294, -106, 146)
+    # Institute things among the rest, the room's quiet hint (owner); one more on the work table.
+    put(have("Examiner"), -293, -107, 146, turn=70)
+    put(have("Cauterizer"), -294, -34, 103, turn=25)
+    put(have("SynthChip"), -290, -22, 101, turn=110)
     put(FEW_BOOKS, -304, -84, 159, turn=270)
     put(have("T45Helmet"), -291, -45, 146, turn=80)
     put(have("Display"), -128, -57, extra=u32("XMSP", CLEAN))                      # the stand fills the gap: 8 to spare on each side, its lamps in line with the foot of the bed
@@ -253,7 +256,8 @@ def office():
     put(DESK_LAMP, -37, -156, 56, turn=140)               # it shines to its own west: this aims it over the tools, not at the wall (owner)
     for what, x, y, turn, *up in ((TOOLBOX, 30, -154, 90), (have("T60Helmet"), 108, -128, 15), (have("Schematic"), 62, -104, 90), (have("Circuit"), 78, -148, 10),
                              (have("Wrench"), 24, -108, 60), (have("Wrench3"), -12, -122, 75, 1.2), (have("Screwdriver"), -18, -90, 80, 1), (have("Hammer"), -28, -106, 100, 0.4),
-                             (have("Blowtorch"), -12, -142, 30), (have("OilCan"), 132, -160, 20), (have("Clipboard"), 118, -94, 340)):
+                             (have("Blowtorch"), -12, -142, 30), (have("OilCan"), 132, -160, 20), (have("Clipboard"), 118, -94, 340),
+                             (have("Spanner"), 42, -128, 78, 2.6)):
         put(what, x, y, 56 + sum(up), turn=turn, size=1.6 if what == have("Schematic") else None)
     # The back wall, west to east, and some on the others. A poster that lies flat in its model is tipped up.
     for what, x, z, size in ((MISTER_HANDY, -252, 140, 0.85), (COURAGE, -45, 160, 1.0), (UNCLE_SAM, 195, 160, 0.8)):
@@ -270,12 +274,12 @@ def office():
     put(CHEMISTRY, 209, 102, extra=u32("XMSP", CLEAN))                             # its corner is the room's; only this way round do both its legs lie on walls
     for x in (-115, 115):
         put(CEILING_LAMP, x, 0, 224)
-        lamp(LAMP, x, 0, 190, 380, 0.4)
-        lamp(SOFT_LAMP, x, 0, 110, 330, 0.15)            # what the walls and floor give back
+        lamp(LAMP, x, 0, 190, 380, 0.18)
+        lamp(SOFT_LAMP, x, 0, 110, 330, 0.07)            # what the walls and floor give back
     lamp(SOFT_LAMP, -26, -147, 70, 140, 1.3)             # the desk lamp's, at the mouth of its shade
-    for x in (-160, -96):
-        lamp(LAMP, x, 25, 35, 150, 0.75)                 # the stand's two front lamps, where and as strong as the add-on has them
-    lamp(LAMP, -128, -85, 160, 130, 0.9)                 # and the one in its top
+    for x in (-166, -90):
+        lamp(LAMP, x, 5, 40, 170, 2.0)                   # the stand's two front lamps, on the suit. The add-on's own place and strength (25, 0.75) did not show (played)
+    lamp(LAMP, -128, -50, 158, 140, 1.6)                 # and the one in its top, over the suit
     # The cabinets: boxes first, one or two loose things around them, nothing in a row, jugs in lengthwise with the handle out; no toys here (owner).
     for what, x, y, z, turn in (
             (BIG_FILE_BOX, 277, 31, 58, 8), (have("Battery"), 266, -7, 58, 24), (have("PaintYellow"), 270, -30, 58, 215),                  # tall one, lowest shelf
