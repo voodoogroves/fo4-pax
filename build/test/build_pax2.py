@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 9                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 10                                              # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -141,10 +141,10 @@ MODELS = {"T45Helmet": (HELMETS % "T45", (-16, -13, 0, 16, 15, 23)), "T51Helmet"
           "T60Helmet": (HELMETS % "T60", (-16, -16, 0, 16, 19, 22)),
           # Contraptions Workshop's stand, looks only. Without that add-on the model is missing: fine for a test, not for a release.
           "Display": ("DLC05\\SetDressing\\PADisplay\\PowerArmorDisplay01.nif", (-63, -118, -6, 65, 49, 186))}
-CEILING_LAMP, DESK_LAMP = 0x00001B90, 0x000862E7
+CEILING_LAMP, DESK_LAMP = 0x00001B90, 0x0008E799
 WINDOWS = 228                                            # from the middle: near the ends, as outside (191 of 255 there; owner saw it)
 GLASS_GLOW, DAYLIGHT = u32("XEMI", 0x00171638), u32("XEMI", 0x00001171)      # the game's own links to the time of day: window glass (off at night), light
-AMBIENT = ((30, 27, 23), (30, 27, 23), (30, 27, 23), (30, 27, 23), (24, 21, 18), (38, 35, 30))        # as in a lit vanilla house (Cabot House), warmer
+AMBIENT = ((17, 15, 13),) * 4 + ((14, 12, 10), (22, 20, 17))        # low, so the lamps show (owner: too bright at 30, a lit vanilla house)
 # What stands on the floor: west, south, east, north. The navmesh goes round them.
 FURNITURE = [(-304, -176, -198, 0), (-194, -176, -60, -6), (-57, -176, 209, -72), (-280, 0, -224, 21), (-114, 76, 28, 176), (28, 100, 116, 176), (116, 98, 304, 176),
              (242, 60, 304, 176), (240, -46, 304, 62)]
@@ -224,7 +224,7 @@ def office():
         put(WINDOW, x, NORTH - 112, turn=90)
         put(WINDOW_FRAME, x, NORTH + 16, turn=90)
         put(FROSTED, x, NORTH + 16, turn=90, extra=GLASS_GLOW)       # only its front glows, the back is black (played)
-        lamp(WINDOW_FILL, x, NORTH - 24, 136, 210, 0.7, day=True)
+        lamp(WINDOW_FILL, x, NORTH - 24, 136, 210, 0.5, day=True)
     put(WALL, 0, NORTH - 111.5, turn=90)                 # between the windows; a hair behind them, where they overlap
     for y in (-128, 128):
         put(WALL, EAST - 112, y, turn=180)
@@ -236,7 +236,7 @@ def office():
     put(BED, -255, -89, turn=180)                        # the clean vault bed (owner), the base game's own; its head on the south wall, its side on the west (owner)
     for z in (100, 145):
         put(WALL_SHELF, -304, -89, z)
-    lamp(LAMP, -240, -100, 150, 170, 0.5)
+    lamp(LAMP, -240, -100, 150, 170, 0.3)
     have = SCENERY.get
     put(BOOKS, -304, -138, 114, turn=270)                # pages to the wall (played: they showed)
     for name, y, turn in (("Protectron", -108, 90), ("Handy", -90, 75), ("Sentry", -69, 100), ("Eyebot", -51, 90), ("Car", -31, 20)):
@@ -249,7 +249,7 @@ def office():
     put(SUIT_FRAME, -128, -57, 1)
     put(BIG_TABLE, 11, -124)                             # the work table, two in a row, the terminal at its east end
     put(BIG_TABLE, 141, -124)
-    put(TERMINAL, 174, -144, turn=150)                   # back in the corner, turned to the middle of the table; its model carries the desk height
+    put(TERMINAL, 174, -112, turn=150)                   # turned to the middle of the table. It leaves the player 61 in front of it: further back that is on the table (played)
     put(DESK_LAMP, -37, -156, 56, turn=140)               # it shines to its own west: this aims it over the tools, not at the wall (owner)
     for what, x, y, turn, *up in ((TOOLBOX, 30, -154, 90), (have("T60Helmet"), 108, -128, 15), (have("Schematic"), 62, -104, 90), (have("Circuit"), 78, -148, 10),
                              (have("Wrench"), 24, -108, 60), (have("Wrench3"), -12, -122, 75, 1.2), (have("Screwdriver"), -18, -90, 80, 1), (have("Hammer"), -28, -106, 100, 0.4),
@@ -270,9 +270,12 @@ def office():
     put(CHEMISTRY, 209, 102, extra=u32("XMSP", CLEAN))                             # its corner is the room's; only this way round do both its legs lie on walls
     for x in (-115, 115):
         put(CEILING_LAMP, x, 0, 224)
-        lamp(LAMP, x, 0, 190, 380, 0.85)
-        lamp(SOFT_LAMP, x, 0, 110, 330, 0.35)            # what the walls and floor give back
-    lamp(LAMP, -37, -140, 80, 150, 0.8)
+        lamp(LAMP, x, 0, 190, 380, 0.4)
+        lamp(SOFT_LAMP, x, 0, 110, 330, 0.15)            # what the walls and floor give back
+    lamp(SOFT_LAMP, -26, -147, 70, 140, 1.3)             # the desk lamp's, at the mouth of its shade
+    for x in (-160, -96):
+        lamp(LAMP, x, 25, 35, 150, 0.75)                 # the stand's two front lamps, where and as strong as the add-on has them
+    lamp(LAMP, -128, -85, 160, 130, 0.9)                 # and the one in its top
     # The cabinets: boxes first, one or two loose things around them, nothing in a row, jugs in lengthwise with the handle out; no toys here (owner).
     for what, x, y, z, turn in (
             (BIG_FILE_BOX, 277, 31, 58, 8), (have("Battery"), 266, -7, 58, 24), (have("PaintYellow"), 270, -30, 58, 215),                  # tall one, lowest shelf
