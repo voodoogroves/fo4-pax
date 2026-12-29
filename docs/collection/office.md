@@ -26,10 +26,29 @@ Charlestown first, East Boston as the backup (proposed).
 
 **To check on the Deck:** a blank wall with room for a door and for power armor; which quests and enemies use the street; whether other common mods edit those cells; frame rate.
 
+## Scouting (2026-12-28): the garage in Back Bay is the front runner
+
+Current thinking, not a decision. The owner picked and photographed five spots; each was read in the game files and against 207 plugin files on the owner's machine, plus Beantown Interiors 9.3.2, Stumble Upon Interiors 4.2 and Plenty 'o' Exploration 1.8.2.
+
+| # | Spot (`player.getpos`) | For | Against |
+|---|---|---|---|
+| 1 | **Back Bay garage with a power armor station**, cell `0000E4A7` (-7582, -17043, 1109) | A real power armor station and tools already there; no quest, no placed enemy within about 36 m, no plugin read touches the cell | A player home mod might want it |
+| 2 | Back Bay garage by Atomatoys, cell `0000E117` (4620, -31946, 1366) | Open garage, no quest uses it | Raiders above, a super mutant about 34 m away |
+| 3 | East Boston corner garage, cell `0000DBF9` (43719, 4434, 705) | Looks like a workshop | The shutter is part of the building (needs our own copy); Mechanist's Lair door about 28 m away |
+| 4 | East Boston alley doorway (40859, 12115, 520) | Hidden | Four cells meet there; Liberty Prime's bridge cell; Stumble Upon adds a door about 40 m away |
+| 5 | East Boston porch (44797, 15917, 834) | Best door frame | Beside East Boston Prep; Stumble Upon edits the cell |
+
+Not read: East Boston Interiors (Nexus 99424), player home mods.
+
+**Ways in at spot 1 (owner's ideas):**
+- **A ladder inside**, on the brick wall between the cabinet and the back corner, to a ceiling hatch. Being tested (PAX2). Floor 1108, ceiling 1600; two `LadderMetalTall01` (256 each) reach it.
+- **A door on the roof**, reached from inside, by jump, or by a fire escape: the game has a full kit (`FireEscapeKit_*`). The test room has a stair to a roof hatch, so the way out to the roof could come from there (proposed).
+- One of the doorways beside the garage.
+
 ## The punch gun
 It belongs to the weapon pack, which must work without PAX. So its tape is not in here: a crate with the company's name on the street outside, placed by that mod (proposed). Rhodes `scratch/weapon-pack/held-weapons.md`.
 
 ## Open
-- Which of the two places?
+- Which place? Spot 1 above is ahead of the two areas in the table (2026-12-28).
 - The company's name.
 - In 1.0 or after? Nothing else in 1.0 needs it (proposed: after, unless the interior turns out easy).
