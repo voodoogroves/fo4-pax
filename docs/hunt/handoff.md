@@ -7,7 +7,7 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
 ## Where it stands
 
 - **The quest is in PAX itself** (`build/hunt.py`, `papyrus/PAX/Hunt.psc`), moved out of the test plugin. Not played there.
-- **Played in the test plugin (owner):** a find starts it, the marker leads to the garage ladder, and with every suit found it completes. The markers in between were too far from the tapes, so **each now leads to the tape itself** (owner). Not played.
+- **Played in the test plugin (owner):** a find starts it, the marker leads to the garage ladder, and with every suit found it completes. The markers in between were too far from the tapes, so **each now leads to the tape itself** (owner). Played at Grandchester, works. The way to another land stays on the game's own markers (owner: fine).
 - **Finishing gives 200 XP and a closing message** (owner's idea; words are placeholders, `hunt done` in `../tapes/text.md`). Not played.
 - **The training tape is at Pax's Place,** on the work table's front edge. Not seen in game.
 - **PAX2 is free** for another session: an empty plugin, `build/test/build_pax2.py`, which says how to use it.

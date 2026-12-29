@@ -38,7 +38,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 Moved from the test plugin PAX2 on 2026-12-29. The first marker was played there; the checks still open below are for the one in PAX.
 
 - **One objective per suit, each with its own target,** so nothing has to move: the closest one shows, the others stay hidden. It answers "one alias refilled or one objective per tape", if it works.
-- **The targets are markers of ours, one at each tape,** at the position in `build/places.py`, so a tape that moves takes its marker along. Between lands it still leads to the game's own markers: the transit center, the Nakanos' house.
+- **The targets are markers of ours, one at each tape,** at the position in `build/places.py`, so a tape that moves takes its marker along. Between lands it still leads to the game's own markers: the transit center, the Nakanos' house, which is close enough (owner, 2026-12-29).
 - `PAX:Tapes` tells the quest about each unlock; a load door or fast travel makes it look whether you are in another land. Nothing runs in between.
 - The first load counts whatever was found before, so a save where the vertibird tape was taken starts at the suits.
 
@@ -46,7 +46,7 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 `cgf "PAX:Hunt.Restart"`, `cgf "PAX:Tapes.Unlock" 0` (a find, by number, 0 to 8), `cgf "PAX:Tapes.UnlockTraining"` (stands in for the tape at Pax's Place), `cgf "PAX:Hunt.Where"` (what the script thinks, with distances).
 
 - [x] A find starts the quest, and the marker leads to the Back Bay garage (owner, 2026-12-29)
-- [ ] The marker leads to the tape itself, in all three lands
+- [x] The marker leads to the tape itself (owner, 2026-12-29, at Grandchester; the others are made the same way)
 - [ ] The training switches it to the closest suit
 - [ ] Unlocking that suit completes it and moves the marker to the next closest
 - [ ] From the Commonwealth, the Nuka-World and Far Harbor ones come last, and the marker leads to the way there: the transit center, the Nakanos' house
