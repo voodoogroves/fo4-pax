@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 11                                              # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 12                                              # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -245,7 +245,7 @@ def office():
     # Institute things among the rest, the room's quiet hint (owner); one more on the work table.
     put(have("Examiner"), -293, -107, 146, turn=70)
     put(have("Cauterizer"), -294, -34, 103, turn=25)
-    put(have("SynthChip"), -290, -22, 101, turn=110)
+    put(have("SynthChip"), -290, -22, 101, turn=190)
     put(FEW_BOOKS, -304, -84, 159, turn=270)
     put(have("T45Helmet"), -291, -45, 146, turn=80)
     put(have("Display"), -128, -57, extra=u32("XMSP", CLEAN))                      # the stand fills the gap: 8 to spare on each side, its lamps in line with the foot of the bed
