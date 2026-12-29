@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """A small orange light on a tape's grey disc that fades up and down by itself. Standard library.
 
-  python3 -I tapeled.py TAPE.nif OUT.nif pin|halo
+  python3 -I tapeled.py TAPE.nif OUT.nif
 
-TAPE.nif is maketape.py's model. `pin` adds a tiny dome in the middle of the disc on both faces; `halo` adds a soft glow round the top one too, always turned
-to the viewer. The light glows but lights nothing round it. The pulse is a looping controller on each glow's own shader, as Pharos's flame has
+TAPE.nif is maketape.py's model; build/tape-paint.sh runs this on it for all ten tapes. It adds a tiny dome in the middle of the disc on both faces, and a
+soft glow round the top one, always turned to the viewer (picked over the domes alone, played 2026-12-28). The light glows but lights nothing round it. The pulse is a looping controller on each glow's own shader, as Pharos's flame has
 (models/writepharos.py), so it needs no script; every vanilla model that animates this way has bit 1 of its BSXFlags set, so ours does too. The vanilla
 blocks are kept byte for byte, except that flag and the root's list of children. Derived from game files:
 keep the output out of every repo.
@@ -24,7 +24,8 @@ TOP, BOTTOM = (2.52, -1.85, 1.188), (2.52, -1.82, 0.004)                     # t
 ORANGE = (1.0, 0.36, 0.03)                                                     # a green one read as blue at night (played 2026-12-28)
 SOLID, ADDED = 0x10ED, 0x100D                                                  # how it mixes with what is behind it: the bulb covers it, so its own colour shows; the halo is added
 PULSE, REST = 3.0, 0.10                                                        # seconds from one pulse to the next, and what is left of the light between them
-LOOKS = {"pin": dict(dome=0.30, bright=3.0, halo=0.0, glow=0.0), "halo": dict(dome=0.36, bright=3.0, halo=1.7, glow=1.7)}
+DOME, BRIGHT = 0.36, 3.0                                                       # the bulb's radius and strength
+HALO, GLOW = 1.7, 1.7                                                          # the halo's radius and strength
 HALO_TEXTURE = b"textures\\Effects\\LensFlares\\LensGlow01_d.dds"         # the vanilla soft round glow Pharos's flame uses
 LAYOUT, SHAPE_FLAGS = 0x0001B00000430205, 14                                   # position, texture place, normal, tangent, as the tape's own shape
 NODE_HEAD = 12
@@ -77,7 +78,7 @@ def glow(controller, texture, level):
             + struct.pack("<9f", 1, 1, 0, 0, *ORANGE, 1.0, level) + struct.pack("<f4If", 100.0, 0, 0, 0, 0, 1.0))
 
 
-def lit(source, out, look):
+def lit(source, out):
     nif = Nif(source)
     blocks = [bytes(block_of(nif, i)) for i in range(len(nif.blocks))]
     names, kept, children = [b[0] for b in nif.blocks], len(nif.blocks), []
@@ -98,11 +99,9 @@ def lit(source, out, look):
         names.append("NiBillboardNode")
         children.append(at + 6)
 
-    v = LOOKS[look]
-    light(dome(TOP, v["dome"], 1), v["dome"], b"", v["bright"])
-    light(dome(BOTTOM, v["dome"], -1), v["dome"], b"", v["bright"])
-    if v["halo"]:
-        light(disc(v["halo"]), v["halo"], HALO_TEXTURE, v["glow"], (TOP[0], TOP[1], TOP[2] + v["dome"]))
+    light(dome(TOP, DOME, 1), DOME, b"", BRIGHT)
+    light(dome(BOTTOM, DOME, -1), DOME, b"", BRIGHT)
+    light(disc(HALO), HALO, HALO_TEXTURE, GLOW, (TOP[0], TOP[1], TOP[2] + DOME))
 
     if names[1] != "BSXFlags" or len(blocks[1]) != 8:
         raise SystemExit("FAIL: the model's flags are not where expected")
@@ -129,12 +128,12 @@ def lit(source, out, look):
     if len(check.blocks) != len(blocks) or any(bytes(block_of(check, i)) != blocks[i] for i in range(len(blocks))) or any(
             blocks[i] != bytes(block_of(nif, i)) for i in range(2, kept)):
         raise SystemExit("FAIL: the model does not read back")
-    if sum(1 for _ in check.shapes()) != 1 + (3 if v["halo"] else 2):
+    if sum(1 for _ in check.shapes()) != 4:
         raise SystemExit("FAIL: a shape is missing")
-    print("wrote %s, %d bytes: %s" % (out, len(d), look))
+    print("wrote %s, %d bytes" % (out, len(d)))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[3] not in LOOKS:
+    if len(sys.argv) != 3:
         raise SystemExit(__doc__)
     lit(*sys.argv[1:])
