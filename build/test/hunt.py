@@ -3,7 +3,8 @@
 One objective per suit, each with its own alias, so nothing has to move: the script (papyrus/PAX/HuntTest.psc) shows the closest one's objective and hides the rest.
 **The targets are the game's own map markers**, so the quest names an area and never the tape, and needs no new references. They are 535 to 6300 from their tapes.
 Ticonderoga's marker starts disabled, so that one is a marker of ours in the same place.
-- The Commonwealth's are in the plugin. Nuka-World's (0) are filled in by the script from their file: PAX2 has only Fallout4.esm as master, and Far Harbor could work the same way.
+- The Commonwealth's are in the plugin. Nuka-World's and Far Harbor's (0) are filled in by the script from their files: PAX2 has only Fallout4.esm as master.
+- When the closest one is in another land, its marker is the way there instead (the transit center, the Nakanos' boat, or the way back), until you arrive.
 - The order is that of SUITS in build/tapes.py, which the flags count by. The flags are PAX's own (PAX:Tapes), so PAX must be ticked too.
 How to play it: docs/collection/hunt.md, "The marker test".
 """
@@ -17,7 +18,7 @@ QUEST, OUR_MARKER = 0x010008B0, 0x01000820
 XMARKER, TICONDEROGA = 0x0000003B, (5023.0, 3700.0, 624.0)
 HOME = 10                                                # the objective for Pax's Place; a suit's is 20 and its number
 TARGETS = (("Fort Hagen", 0x00024F9A), ("Big John's Salvage", 0x0002BDEB), ("Weston Water Treatment Plant", 0x0010985E), ("Atom Cats Garage", 0x0002C71D),
-           ("Nuka-Town USA", 0), ("Grandchester Mystery Mansion", 0), ("Outpost Zimonja", 0x0002495A), ("Ticonderoga", OUR_MARKER), ("Kingsport Lighthouse", 0x0002C26E))
+           ("Nuka-Town USA", 0), ("Grandchester Mystery Mansion", 0), ("Outpost Zimonja", 0x0002495A), ("Ticonderoga", OUR_MARKER), ("Far Harbor", 0))
 SCRIPT = Path(__file__).resolve().parents[2] / "papyrus/PAX/HuntTest.psc"
 
 

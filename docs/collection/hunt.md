@@ -23,7 +23,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 - **Pax's Place found first:** taking the tape starts the hunt at phase 2.
 - **Every suit found before going there:** taking the tape finishes the hunt.
 - **Move the marker only after a find or when the training tape is taken,** so it does not jump while walking.
-- **The two Nuka-World tapes** (Pack Pouncer, Dark Whisperer) come last, unless the player is there: distances between separate maps mean nothing. The same for Pharos if it moves to Far Harbor.
+- **The two Nuka-World tapes** (Pack Pouncer, Dark Whisperer) come last, unless the player is there: distances between separate maps mean nothing. The same for Pharos in Far Harbor.
 - A set unlocked in Spoilers drops off the list and counts as collected.
 - A count, such as "3 of 9", taken from the list of suits and not a fixed number.
 
@@ -47,7 +47,8 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 - [ ] A find starts the quest, and the marker leads to the Back Bay garage
 - [ ] The training switches it to the closest suit
 - [ ] Unlocking that suit completes it and moves the marker to the next closest
-- [ ] From the Commonwealth, the two Nuka-World ones come last and the marker leads to the way there
+- [ ] From the Commonwealth, the Nuka-World and Far Harbor ones come last, and the marker leads to the way there: the transit center, the Nakanos' house
+- [ ] Arrived in the other land, the marker switches to the area itself (or, with nothing left there, to the way back)
 - [ ] It survives a save and reload
 - [ ] All nine: the quest completes
 

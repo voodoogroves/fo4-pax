@@ -18,8 +18,9 @@ from build_plugin import GAME, record, sub, text, u32
 
 NO_RESPAWN = 0x40000000                                  # once taken, gone for good
 COMMONWEALTH = 0x0000003C
+FAR_HARBOR = 0x02000B0F                                  # 01000B0F in its own file, where 01 is itself; in ours it is the third master (`far_harbor`)
 NUKA_WORLD = 0x0100290F                                  # the outdoor map; the market and the amphitheater are worlds of their own that repeat the same streets
-NAMES = {COMMONWEALTH: "Commonwealth", NUKA_WORLD: "Nuka-World"}                   # the base game keeps names in a separate file, which our plugin does not have
+NAMES = {COMMONWEALTH: "Commonwealth", NUKA_WORLD: "Nuka-World", FAR_HARBOR: "The Island"}                   # the base game keeps names in a separate file, which our plugin does not have
 BULWARK_TAPE, BERSERKER_TAPE, SUPER_TAPE, CHERRY_TAPE, POUNCER_TAPE, WHISPERER_TAPE, SCRAPPY_TAPE, SAPPER_TAPE, PHAROS_TAPE, TRAINING_TAPE = (
     0x03000C42, 0x03000C43, 0x03000C44, 0x03000C45, 0x03000C46, 0x03000C47, 0x03000C48, 0x03000C49, 0x03000C4A, 0x03000C50)
 DESK, FLOOR = 1222.0, 1164.0                             # heights in Weston's rooftop control room
@@ -44,7 +45,9 @@ PLACES = {
     0x0000E173: [(0x03000C58, BERSERKER_TAPE, 10152.0, -41060.0, 1264.6, 0.5)],       # the Red Rocket by Big John's Salvage, garage: the metal shelf's (13AB7C) lowest board (owner's pick)
     0x010033A4: [(0x03000C5F, WHISPERER_TAPE, -36492.0, -39590.0, 584.2, 0.9)],       # DLC04GrandchesterMansionEXT, the back porch: the corner left of the door (floor 101FD5B; owner's pick). Its
                                                                                       # first place, 0x03000C59 at the Museum of Witchcraft, is retired: another map, so another id
-    0x0000DA79: [(0x03000C5A, PHAROS_TAPE, 87238.0, 54720.0, 507.3, (-0.105, -0.118, 4.726))],      # the wrecked barge down the coast from Kingsport Lighthouse: the small crate (1B59C1; owner's pick)
+    0x02000BDE: [(0x03000C6E, PHAROS_TAPE, 56297.0, 32004.0, 576.4, 1.2)],            # FarHarborExt02, the pier where the boat arrives: the crate by the netted barrels (1015540 in
+                                                                                      # DLCCoast.esm, boards and collision both at 576; owner's pick), at its open end. Its first place, 0x03000C5A
+                                                                                      # on the barge by Kingsport Lighthouse, is retired: another map, so another id
     0x0000E246: [(0x03000C5B, CHERRY_TAPE, 35239.9, -72257.5, 782.6, (0.102, 0.15, 1.0))],          # AtomCatsGarageExt: the walkway under the Cherry Bomb car billboard (52289; owner's pick), where the
                                                                                       # collision meets the boards; 16 units west it covered the tape
     0x0000DD16: [(0x03000C6D, TRAINING_TAPE, -46830.0, 95948.6, 7983.6, (-0.36, -0.27, 0.785))],     # POIMilitaryMC04, the crashed vertibird by USAF Olivia: on the seat (part of the wreck, 1531A1, and
@@ -82,6 +85,47 @@ def copied(rec, drop=()):
     return rec[:4] + struct.pack("<II", len(data), flags) + rec[12:24] + data
 
 
+# Fields of a Far Harbor worldspace or cell that hold ids: the first one's place and the step to the next. The rest hold none.
+HOLDS_IDS = {**dict.fromkeys(("XLCN", "CNAM", "NAM2", "NAM3", "ZNAM", "LTMP", "XCLR", "XPRI", "RVIS"), (0, 1)), "XCRI": (2, 2)}
+HOLDS_NONE = {"EDID", "MHDT", "FULL", "NAM4", "DNAM", "ICON", "MNAM", "ONAM", "NAMA", "DATA", "NAM0", "NAM9", "XWEM", "WLEV", "VISI", "PCMB", "XCLC", "XCLW"}
+
+
+def far_harbor(form):
+    """An id as our plugin reads it: Far Harbor is 01 in its own file and 02, the third master, in ours."""
+    top = form >> 24
+    if top > 1:
+        raise SystemExit("FAIL: %08X is not an id of DLCCoast.esm's" % form)
+    return form + (top << 24)
+
+
+def from_far_harbor(rec):
+    """A worldspace's or cell's record from DLCCoast.esm with every id in it turned into ours. A field nobody has looked at stops the build."""
+    flags, form = struct.unpack_from("<II", rec, 8)
+    data, out = rec[24:], []
+    if flags & 0x40000:
+        data, flags = zlib.decompress(data[4:]), flags & ~0x40000
+    for tag, d in esp.subs(data):
+        if tag in ("OFST", "RNAM", "CLSZ"):              # a worldspace's lookup tables, which `copied` leaves out anyway
+            continue
+        if tag in HOLDS_IDS:
+            ids = list(struct.unpack("<%dI" % (len(d) // 4), d))
+            start, step = HOLDS_IDS[tag]
+            if tag == "XCRI":                            # the combined meshes: how many, how many numbers after them, the meshes' hashes, then pairs of a reference and its mesh
+                meshes = set(ids[2:2 + ids[0]])
+                start += ids[0]
+                if len(ids) != start + ids[1] or not set(ids[start + 1::2]) <= meshes:
+                    raise SystemExit("FAIL: %08X's list of combined references is not laid out as expected" % form)
+            ids[start::step] = [far_harbor(i) for i in ids[start::step]]
+            d = struct.pack("<%dI" % len(ids), *ids)
+        elif tag not in HOLDS_NONE:
+            raise SystemExit("FAIL: %08X has a %s: does it hold ids?" % (form, tag))
+        if len(d) > 0xFFFF:
+            raise SystemExit("FAIL: %08X has an oversize field" % form)
+        out.append(sub(tag, d))
+    data = b"".join(out)
+    return rec[:4] + struct.pack("<III", len(data), flags, far_harbor(form)) + rec[16:24] + data
+
+
 def stamped(cell, rec):
     """The cell with the visibility date from VISIBILITY, if it has one there."""
     if cell not in VISIBILITY:
@@ -93,7 +137,8 @@ def stamped(cell, rec):
 def groups():
     """(bytes, how many records and groups they hold): the top groups for the cells in PLACES."""
     found = {}                                           # cell: (the groups round it, outermost first; its worldspace's record; its own)
-    for path in (GAME, GAME.with_name("DLCNukaWorld.esm")):      # our first two masters, in this order, so their ids read the same in our plugin
+    for path in (GAME, GAME.with_name("DLCNukaWorld.esm"), GAME.with_name("DLCCoast.esm")):      # our masters: the first two's ids read the same in our plugin
+        coast = path.name == "DLCCoast.esm"
         with open(path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
             def walk(at, end, above, world):
                 while at + 24 <= end:
@@ -107,6 +152,11 @@ def groups():
                     form, = struct.unpack_from("<I", m, at + 12)
                     if m[at:at + 4] == b"WRLD":
                         world = (at, size)
+                    elif coast and m[at:at + 4] == b"CELL":
+                        if form >> 24 and far_harbor(form) in PLACES:      # only its own cells: its copies of the base game's are not for us
+                            heads = [head[:8] + struct.pack("<I", far_harbor(struct.unpack_from("<I", head, 8)[0])) + head[12:] if head[12:16] == struct.pack("<I", 1) else head
+                                     for head in above]     # the worldspace's group is labelled with its id
+                            found[far_harbor(form)] = (heads, from_far_harbor(m[world[0]:world[0] + 24 + world[1]]), from_far_harbor(m[at:at + 24 + size]))
                     elif m[at:at + 4] == b"CELL" and form in PLACES:
                         found[form] = (above, m[world[0]:world[0] + 24 + world[1]] if world else None, m[at:at + 24 + size])
                     at += 24 + size

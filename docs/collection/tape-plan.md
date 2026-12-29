@@ -21,6 +21,8 @@ Proposed details:
 
 ## Where they are
 
+**The rule (owner, 2026-12-29):** a suit whose material comes from a DLC lies in that DLC: Pack Pouncer and Dark Whisperer in Nuka-World, Pharos in Far Harbor.
+
 | Set | Spot | Who | To check |
 |---|---|---|---|
 | Scrappy Raider | The overpass near Outpost Zimonja: in the green truck trailer, on the lone crate | owner | **Good (owner, 2026-12-28)**, after a move: at first the crate's collision covered it, so it was moved about 18 units  |
@@ -30,11 +32,11 @@ Proposed details:
 | Berserker | The Red Rocket near Big John's Salvage, with the sentry bot: in the garage, the metal rack's lowest shelf | owner | **Good (owner, 2026-12-28).** |
 | Cherry Bomb | Right outside the Atom Cats' garage: the walkway under the Cherry Bomb car billboard | owner | **Good (owner, 2026-12-28)**, after a move: at first the walkway's collision covered it, so it was moved about 16 units  |
 | Dark Whisperer | Grandchester Mystery Mansion, Nuka-World, outside: the back porch, in the corner left of the door | owner | **Good (owner, 2026-12-28).** Moved from the Museum of Witchcraft. Why: its Fever Blossoms grow only in Nuka-World, nine of them within 150 m of the mansion |
-| Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Good (owner, 2026-12-28).** Raised half a unit since: the crate's collision nearly covered it |
+| Pharos | Far Harbor, the pier where the boat arrives: on the crate beside the netted barrels | owner, 2026-12-29 (photo). Before: the barge by Kingsport Lighthouse | Built 2026-12-29, **not played**. The lid is flat and its collision level with it; no quest switches the crate. It stands in the open end, clear of the net |
 | Pack Pouncer | Nuka-World, outside the market near the Pack: the table with the baskets, between the tray and the basket | owner | **Placed right (owner, 2026-12-28).** The table stays with every quest; the scaffold and tent beside it can go. The Pack may be hostile |
 | Training tape (**planned move to Pax's Place**, 2026-12-29, [`hunt.md`](hunt.md); not built) | The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat | owner, 2026-12-28 | **Good (owner, 2026-12-28).** Moved from the Cambridge Police Station garage, which changes a lot with quests. Armed people may be there: the wreck has guard and patrol markers |
 
-- **Spread:** seven of the nine suit tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
+- **Spread:** six of the nine suit tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two; the northeast has only the way to Far Harbor and the ending.
 - Each spot that changes a cell goes in [`../compatibility.md`](../compatibility.md) before it ships.
 
 **The construction worker is out of PAX** (owner, 2026-12-27): it is Settlement PAL, its own mod, so it has no tape here. That leaves the Concord spot free.
@@ -59,11 +61,6 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 **Tested (owner, 2026-12-27): menu entries on a holotape do show and hide by condition,** and the page redraws by itself after a choice. A page shows one text only, the first that fits, so give each state its own full text. `build/test/training.sh` builds the test tape.
 
 ## Open
-- **Pharos moves to Far Harbor: the village, or at the least by the boat that goes there** (owner, 2026-12-29). The spot is not picked; until then the tape stays at Kingsport.
-  - The rule (owner): a suit whose material comes from a DLC lies in that DLC, as the Nuka-World ones do.
-  - Far Harbor is a master since 2026-12-29, so nothing in the build stands in the way. `build/places.py` still has to learn to copy a cell from `DLCCoast.esm`, whose own ids are 01 in its file and 02 in ours.
-  - Check the spot: about 600 of the 4,000 or so things the DLC placed round the village are switched by quests.
-  - **His recipe asks for nothing from Far Harbor yet.** Proposed: Condensed Fog (`DLC03FogCondensorCanister01`, 0103A2D1 in its file; 30 jugs to harvest and 8 lying about, all placed by the DLC), on the helmet, because the beacon's pole is the Fog Condenser.
 - The stories and special materials for each suit: the next thing to write.
 - **Tape colors** (owner, 2026-12-28): the ten tapes wear Bulwark's hazard orange with bone, so they stand out and read as PAX's own. **Built 2026-12-28, not played** (`models/maketape.py`, `build/tape-paint.sh`): our own copy of the vanilla holotape's model and color texture; vanilla holotapes are untouched.
 - **A small pulsing light on the tapes** (owner, 2026-12-28: a slow flash, more like a pulse): an orange bulb with a soft halo in the middle of the grey disc, on all ten (`models/tapeled.py`, run by `build/tape-paint.sh`). **Look picked in game 2026-12-28** over a bulb without the halo; an earlier green one read as blue. The strengths, color and timing are the constants at the top of the script.

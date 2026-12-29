@@ -11,7 +11,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
   - The overpass by Outpost Zimonja (`0000DD0E`, grid -4, 23): the Scrappy Raider tape.
   - The camp by the tank at Fort Hagen (`0000E438`): the Bulwark tape.
   - The Red Rocket near Big John's Salvage (`0000E173`): the Berserker tape.
-  - The wrecked barge south of Kingsport Lighthouse (`0000DA79`, grid 21, 13): the Pharos tape.
+  - `FarHarborExt02` (`01000BDE` in DLCCoast.esm, `02000BDE` in ours; its worldspace record comes along): the Pharos tape. No plugin installed on the owner's machine edits it (2026-12-29).
   - `AtomCatsGarageExt` (`0000E246`): the Cherry Bomb tape.
   - `POIMilitaryMC04` (`0000DD16`), the crashed vertibird by USAF Olivia: the training tape. Checked 2026-12-28: none of the 407 plugin files edits it.
   - `TiconderogaStationExt` (`0000E01F`): the Sapper tape.

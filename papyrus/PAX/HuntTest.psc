@@ -5,6 +5,8 @@ Console: cgf "PAX:HuntTest.Restart", "PAX:HuntTest.Where".}
 int phase                 ; 0 nothing found, 1 to Pax's Place, 2 hunting, 3 done
 int seen                  ; how many suits were found when the marker was last set
 int shown                 ; the suit it points to, -1 for none
+int hereLand              ; the land the marker was set for
+ObjectReference[] areas   ; each suit's own area: its alias may hold the way there instead
 
 Quest Function Hunt() global
 	return Game.GetFormFromFile(0x8B0, "PAX2.esp") as Quest
@@ -14,12 +16,16 @@ Event OnQuestInit()
 	phase = 0
 	seen = -1
 	shown = -1
+	areas = new ObjectReference[9]
 	int n = 0
 	while n < 9
 		ObjectReference area = Elsewhere(n)
 		if area
 			Area(n).ForceRefTo(area)
+		else
+			area = Area(n).GetReference()
 		endif
+		areas[n] = area
 		n += 1
 	endwhile
 	StartTimer(2.0)
@@ -43,7 +49,23 @@ ObjectReference Function Elsewhere(int n)
 	elseif n == 5
 		return Game.GetFormFromFile(0x04C76A, "DLCNukaWorld.esm") as ObjectReference
 	endif
+	if n == 8
+		return Game.GetFormFromFile(0x005C7A, "DLCCoast.esm") as ObjectReference
+	endif
 	return None
+EndFunction
+
+; The way from one land to another: out of the Commonwealth, or back to it. The game's own map markers.
+ObjectReference Function Way(int fromLand, int toLand)
+	int nuka = Land(Elsewhere(4))
+	if fromLand == 0 && toLand == nuka
+		return Game.GetFormFromFile(0x00ADB6, "DLCNukaWorld.esm") as ObjectReference
+	elseif fromLand == 0
+		return Game.GetFormFromFile(0x0034F6, "DLCCoast.esm") as ObjectReference
+	elseif fromLand == nuka
+		return Game.GetFormFromFile(0x025517, "DLCNukaWorld.esm") as ObjectReference
+	endif
+	return Game.GetFormFromFile(0x03FEE3, "DLCCoast.esm") as ObjectReference
 EndFunction
 
 int Function Count()
@@ -77,6 +99,8 @@ Function Check()
 	if phase == 2 && found != seen
 		seen = found
 		Point()
+	elseif phase == 2 && shown >= 0 && !Game.GetPlayer().IsInInterior() && Land(Game.GetPlayer()) != hereLand
+		Aim(shown)                                       ; arrived in another land: its own area, or the way on
 	endif
 EndFunction
 
@@ -87,15 +111,12 @@ Function Point()
 		shown = -1
 	endif
 	int next = Closest()
-	if next == shown && next >= 0
-		return
-	endif
-	if shown >= 0
+	if shown >= 0 && next != shown
 		SetObjectiveDisplayed(20 + shown, false)
 	endif
 	shown = next
 	if next >= 0
-		SetObjectiveDisplayed(20 + next, true, true)
+		Aim(next)
 	else
 		phase = 3
 		CompleteQuest()
@@ -103,20 +124,34 @@ Function Point()
 	endif
 EndFunction
 
+; Show a suit's objective, its marker on its area or on the way to its land.
+Function Aim(int n)
+	hereLand = Land(From())
+	ObjectReference target = areas[n]
+	if Land(target) != hereLand
+		target = Way(hereLand, Land(target))
+	endif
+	Area(n).ForceRefTo(target)
+	SetObjectiveDisplayed(20 + n, true, true)
+EndFunction
+
+ObjectReference Function From()
+	if Game.GetPlayer().IsInInterior()
+		return (GetAlias(0) as ReferenceAlias).GetReference()
+	endif
+	return Game.GetPlayer()
+EndFunction
+
 ; Same land first, then distance on the map: distances between two lands mean nothing. Indoors has no land and no place on the map, so it is measured from Pax's Place.
 int Function Closest()
-	Actor player = Game.GetPlayer()
-	ObjectReference from = player
-	if player.IsInInterior()
-		from = (GetAlias(0) as ReferenceAlias).GetReference()
-	endif
+	ObjectReference from = From()
 	int land = Land(from)
 	int best = -1
 	float least = 0.0
 	int n = 0
 	while n < 9
 		if PAX:Tapes.Found(n).GetValue() < 1.0
-			ObjectReference there = Area(n).GetReference()
+			ObjectReference there = areas[n]
 			if there
 				float x = (there.GetPositionX() - from.GetPositionX()) / 1000.0
 				float y = (there.GetPositionY() - from.GetPositionY()) / 1000.0
@@ -168,7 +203,7 @@ Function Report()
 	string text = "Phase " + phase + ", found " + Count() + ", pointing to " + shown
 	int n = 0
 	while n < 9
-		ObjectReference there = Area(n).GetReference()
+		ObjectReference there = areas[n]
 		text += ". " + PAX:Tapes.Name(n)
 		if !there
 			text += " HAS NO AREA"

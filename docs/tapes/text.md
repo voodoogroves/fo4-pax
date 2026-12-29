@@ -65,8 +65,8 @@ spot: Ticonderoga, the street-level lobby: on the floor beside the suitcase, by 
 ## pharos
 name: PAX Tape - Pharos
 description: PLACEHOLDER. The Pharos plans. Craft the suit on the PAX tab at a chemistry station.
-hint: Up the north shore, a light warned the ships off. One did not listen.
-spot: The wrecked barge on the beach just south of Kingsport Lighthouse. It is on a small wooden crate beside the big blue container.
+hint: Take the boat to where the fog never lifts. No need to go far.
+spot: Far Harbor, the pier where the boat lets you off: on the wooden crate at the edge, beside the barrels under a net.
 
 ## advanced training
 name: PAX Tape - Advanced Training
