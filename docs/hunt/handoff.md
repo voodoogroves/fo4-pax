@@ -34,4 +34,5 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
    ```
 
 2. ~~The list of areas on the master tape~~: in its Custom Power Armor folder, played, good (owner, 2026-12-29; PR #177).
-3. The words (stages, objectives, hints), with the other tapes' words.
+3. **The words: the owner is writing them** in [`../tapes/text.md`](../tapes/text.md), which now holds all of them, the quest's and the corner messages too.
+4. Look once at the corner messages ("Bulwark unlocked...", "3 of 9 suits found."): since the words moved they are records, not lines in the script. Not played.

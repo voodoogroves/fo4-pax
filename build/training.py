@@ -256,7 +256,7 @@ def groups():
     training = terminal(TRAINING_MENU, "PAXTrainingMenu", "Advanced Training", "Advanced Training", 
         with_count("Each one costs a Peace Dividend. They work in any power armor, even a bare frame."),
         [(WORDS[DIVIDEND_WORDS]["name"], 4, 20, DIVIDEND_PAGE, [])] + [(WORDS[key]["name"], 4, n + 1, PAGES[n], []) for n, key in enumerate(ROWS)] + [("Return", 5, 10, 0, [])])
-    menu = terminal(MENU, "PAXMasterMenu", tape, tape, [("Choose an entry.", [])], tapes.menu_items(("Advanced Training", TRAINING_MENU)))
+    menu = terminal(MENU, "PAXMasterMenu", tape, tape, [(tapes.say("first page"), [])], tapes.menu_items(("Advanced Training", TRAINING_MENU)))
     own = {"EDID": b"PAXMasterTape\0", "FULL": tape.encode() + b"\0"}
     note = record("NOTE", TAPE, b"".join([sub(t, own.get(t, d)) for t, d in vanilla("NOTE", COMMON_HOLOTAPE) if t not in ("VMAD", "SNAM")] + [u32("SNAM", MENU)]))
     return [("PERK", perks), ("TERM", [page(n, key) for n, key in enumerate(ROWS)] + dividend_pages(chart) + [training, menu]), ("NOTE", [note]), ("FLST", chart_lists(chart)),
