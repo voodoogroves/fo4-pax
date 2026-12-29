@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 6                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 7                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -116,9 +116,9 @@ WINDOW_FILL, LAMP, SOFT_LAMP = 0x000517B0, 0x000560DC, 0x000FDEE8
 BED, WALL_SHELF, BIG_TABLE, ROUND_TABLE = 0x0004329F, 0x0023AE15, 0x000E37D5, 0x0004CD67
 SWIVEL_CHAIR, KITCHEN_CHAIR, TERMINAL, STOVE, CHEMISTRY = 0x0001F88B, 0x0004D1E4, 0x000F616A, 0x001865B9, 0x0012F2F5
 SUIT_FRAME, FUSE_BOX, TOOLBOX = 0x0002079E, 0x000518F3, 0x0022BC83
-# For the walls, all the game's own: a robot's blueprint, two power armor recruiting posters, robot and reactor advertisements, two Vault Boy tin signs, a chalkboard.
+# For the walls, all the game's own: a robot's blueprint, two power armor recruiting posters, robot and reactor advertisements, a chalkboard.
 ROBOT_PLAN, UNCLE_SAM, COURAGE, MISTER_HANDY = 0x00156D47, 0x0009B05F, 0x0009B05D, 0x0009B064
-MASS_FUSION, ROBOT_SURGEON, ARMORER, ROBOTICS, CHALKBOARD = 0x0005A68A, 0x0005A68B, 0x0022B681, 0x0022B669, 0x001580A1
+MASS_FUSION, ROBOT_SURGEON, CHALKBOARD = 0x0005A68A, 0x0005A68B, 0x001580A1
 BOOKS, FEW_BOOKS = 0x000C9A80, 0x000C9A84
 # The game's items as scenery of ours: nothing to pick up. A number never changes its thing: add at the end.
 SCENERY = {name: 0x01000840 + i for i, name in enumerate((
@@ -137,13 +137,36 @@ WINDOWS = 228                                            # from the middle: near
 GLASS_GLOW, DAYLIGHT = u32("XEMI", 0x00171638), u32("XEMI", 0x00001171)      # the game's own links to the time of day: window glass (off at night), light
 AMBIENT = ((30, 27, 23), (30, 27, 23), (30, 27, 23), (30, 27, 23), (24, 21, 18), (38, 35, 30))        # as in a lit vanilla house (Cabot House), warmer
 # What stands on the floor: west, south, east, north. The navmesh goes round them.
-FURNITURE = [(-304, -176, -198, 0), (-194, -176, -60, -6), (-57, -176, 209, -72), (-126, 64, 28, 176), (28, 100, 116, 176), (116, 98, 304, 176),
-             (242, 60, 304, 176)]
+FURNITURE = [(-304, -176, -198, 0), (-194, -176, -60, -6), (-57, -176, 209, -72), (-280, 0, -224, 21), (-114, 76, 28, 176), (28, 100, 116, 176), (116, 98, 304, 176),
+             (242, 60, 304, 176), (240, -46, 304, 62)]
 
 
 def light(own, what, at, reach, fade, day=False):
     """A light that reaches so far (the bases say 256) and is so bright (they say 1)."""
     return ref(own, what, at, sub("XRDS", struct.pack("<f", reach - 256)) + (DAYLIGHT if day else b"") + sub("XLIG", struct.pack("<6f", 0, fade - 1, 0, 1, 0, 0)))
+
+
+# Storage: our own empty copies, because the game's restock, which can wipe what the player put in. (base, reference, copied from, name, where, turn, size).
+# The numbers stay outside LAYOUT: a container with a new number would lose its contents.
+STORAGE = [(0x01000860, 0x01000870, 0x00049DA0, "Storage Cabinet", (273, 2.5, 0), 90, 0.9),         # at the end of the chemistry station; a tenth smaller, to keep the way to the trapdoor
+           (0x01000861, 0x01000871, 0x00049D9C, "Wall Cabinet", (-60, NORTH, 152), 0, None),        # over the round table
+           (0x01000862, 0x01000872, 0x00175500, "Footlocker", (-252, 9, 0), 180, None)]              # at the foot of the bed
+
+
+def containers():
+    found = {form: fields for _, form, fields in esp.records(str(GAME), {"CONT"}) if form in {row[2] for row in STORAGE}}
+    out = []
+    for base, _, source, name, *_ in STORAGE:
+        body = [text("EDID", "PAX2" + name.replace(" ", ""))]
+        for tag, data in found[source]:
+            if tag == "FULL":
+                body.append(text("FULL", name))
+            elif tag == "DATA":
+                body.append(sub("DATA", bytes([data[0] & ~2]) + data[1:]))      # 2: restocks
+            elif tag in ("OBND", "PTRN", "MODL", "MODT", "SNAM", "QNAM"):
+                body.append(sub(tag, data))
+        out.append(record("CONT", base, b"".join(body)))
+    return out
 
 
 def scenery():
@@ -193,12 +216,12 @@ def office():
         put(WALL_SHELF, -304, -89, z)
     lamp(LAMP, -240, -100, 150, 170, 0.5)
     have = SCENERY.get
-    put(BOOKS, -283, -138, 114, turn=90)
+    put(BOOKS, -304, -138, 114, turn=270)                # pages to the wall (played: they showed)
     for name, y, turn in (("Protectron", -108, 90), ("Handy", -90, 75), ("Sentry", -69, 100), ("Eyebot", -51, 90), ("Car", -31, 20)):
         put(have(name), -294, y, 101, turn=turn)
     put(have("T51Helmet"), -290, -134, 147, turn=90)
     put(have("Rocket"), -294, -106, 146)
-    put(FEW_BOOKS, -283, -84, 159, turn=90)
+    put(FEW_BOOKS, -304, -84, 159, turn=270)
     put(have("T45Helmet"), -291, -45, 146, turn=80)
     put(have("Display"), -128, -57)                      # the stand fills the gap: 8 to spare on each side, its lamps in line with the foot of the bed
     put(SUIT_FRAME, -128, -57, 1)
@@ -216,13 +239,11 @@ def office():
     put(MASS_FUSION, -127, 0.8 - NORTH, 125, turn=180)
     put(ROBOT_PLAN, 75, 0.8 - NORTH, 155, turn=180, size=0.7)
     put(FUSE_BOX, 262, -NORTH, 130, turn=180, size=0.7)  # over the trapdoor (owner), for looks
-    put(ROBOT_SURGEON, -50, NORTH - 0.8, 140)
-    put(ARMORER, -128, NORTH - 3, 125, size=0.55)
-    put(ROBOTICS, 18, NORTH - 3, 125, size=0.55)
-    put(CHALKBOARD, EAST - 1, -20, 125, turn=90)
+    put(ROBOT_SURGEON, EAST - 0.8, -110, 140, turn=90)   # over the trapdoor, south of the tall cabinet
+    put(CHALKBOARD, EAST - 1, 116, 152, turn=90, size=0.85)          # over the chemistry station's short leg (owner)
     put(ROUND_TABLE, -50, 138)                           # by the stove (owner)
     put(KITCHEN_CHAIR, 5, 149, turn=180)                 # two that don't match; this one's back to the wall, the other turned to the table (owner)
-    put(SWIVEL_CHAIR, -98, 88, turn=40)
+    put(SWIVEL_CHAIR, -89, 98, turn=43)
     put(STOVE, 43, 81)                                   # its counter touches the chemistry station's (owner)
     put(CHEMISTRY, 209, 102)                             # its corner is the room's; only this way round do both its legs lie on walls
     for x in (-115, 115):
@@ -230,6 +251,8 @@ def office():
         lamp(LAMP, x, 0, 190, 380, 0.85)
         lamp(SOFT_LAMP, x, 0, 110, 330, 0.35)            # what the walls and floor give back
     lamp(LAMP, -37, -140, 80, 150, 0.8)
+    for base, own, _, _, at, turn, size in STORAGE:
+        refs.append(ref(own, base, (*at, 0.0, 0.0, math.radians(turn)), sub("XSCL", struct.pack("<f", size)) if size else b""))
     return refs
 
 
@@ -365,7 +388,7 @@ def build():
                               + places.grup(block, places.grup(part, street)))
     outside = world + outside
     outside = b"GRUP" + struct.pack("<I4sIII", len(outside) + 24, b"WRLD", 0, 0, 0) + outside
-    body = group("STAT", statics) + group("DOOR", bases) + group("NAVI", [navigation()]) + inside + outside
+    body = group("CONT", containers()) + group("STAT", statics) + group("DOOR", bases) + group("NAVI", [navigation()]) + inside + outside
 
     def things(at, end):
         n = 0
