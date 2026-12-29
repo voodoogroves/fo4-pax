@@ -20,6 +20,7 @@ PERSISTENT = 0x400
 NO_RESPAWN = 0x40000000                                  # once taken, gone for good
 COMMONWEALTH = 0x0000003C
 PERSISTENT_CELL = 0x00018AA2                             # the Commonwealth's: what must exist wherever the player is, such as a door that leads somewhere
+ALWAYS_LOADED = {0: PERSISTENT_CELL, 1: 0x01007B9C, 2: 0x02001942}               # the same for Nuka-World and the Island, by the first two digits of the ids there
 FAR_HARBOR = 0x02000B0F                                  # 01000B0F in its own file, where 01 is itself; in ours it is the third master (`far_harbor`)
 NUKA_WORLD = 0x0100290F                                  # the outdoor map; the market and the amphitheater are worlds of their own that repeat the same streets
 NAMES = {COMMONWEALTH: "Commonwealth", NUKA_WORLD: "Nuka-World", FAR_HARBOR: "The Island"}                   # the base game keeps names in a separate file, which our plugin does not have
@@ -154,7 +155,7 @@ def groups(others):
                     if m[at:at + 4] == b"WRLD":
                         world = (at, size)
                     elif coast and m[at:at + 4] == b"CELL":
-                        if form >> 24 and far_harbor(form) in PLACES:      # only its own cells: its copies of the base game's are not for us
+                        if form >> 24 and far_harbor(form) in wanted:      # only its own cells: its copies of the base game's are not for us
                             heads = [head[:8] + struct.pack("<I", far_harbor(struct.unpack_from("<I", head, 8)[0])) + head[12:] if head[12:16] == struct.pack("<I", 1) else head
                                      for head in above]     # the worldspace's group is labelled with its id
                             found[far_harbor(form)] = (heads, from_far_harbor(m[world[0]:world[0] + 24 + world[1]]), from_far_harbor(m[at:at + 24 + size]))
@@ -196,4 +197,4 @@ def groups(others):
             out.append(grup(head, body))
             count += 1 + n
         return b"".join(out), count
-    return nest(sorted(wanted, key=lambda cell: (cell != PERSISTENT_CELL, cell)), 0)       # the persistent cell stands before the blocks
+    return nest(sorted(wanted, key=lambda cell: (cell not in ALWAYS_LOADED.values(), cell)), 0)       # a persistent cell stands before the blocks

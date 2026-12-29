@@ -489,7 +489,8 @@ def build(extra=()):
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups
     import places
     outdoors = paxsplace.outdoors()
-    outdoors[places.PERSISTENT_CELL] += hunt.markers()
+    for cell, refs in hunt.markers().items():
+        outdoors[cell] = outdoors.get(cell, []) + refs
     placed, more = places.groups(outdoors)                              # what lies in the world, under copies of its cells
     count += more
     room, more = paxsplace.interior()                           # Pax's Place itself

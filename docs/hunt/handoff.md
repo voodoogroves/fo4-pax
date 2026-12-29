@@ -7,12 +7,12 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
 ## Where it stands
 
 - **The quest is in PAX itself** (`build/hunt.py`, `papyrus/PAX/Hunt.psc`), moved out of the test plugin. Not played there.
-- **Played in the test plugin (owner):** a find starts it, the marker leads to the garage ladder, and with every suit found it completes. Not reported: how the markers in between did.
+- **Played in the test plugin (owner):** a find starts it, the marker leads to the garage ladder, and with every suit found it completes. The markers in between were too far from the tapes, so **each now leads to the tape itself** (owner). Not played.
 - **Finishing gives 200 XP and a closing message** (owner's idea; words are placeholders, `hunt done` in `../tapes/text.md`). Not played.
 - **The training tape is at Pax's Place,** on the work table's front edge. Not seen in game.
 - **PAX2 is free** for another session: an empty plugin, `build/test/build_pax2.py`, which says how to use it.
 - Pharos's tape is on the crate on the Far Harbor pier, seen and liked. Not reported: that taking it unlocks the suit. His helmet's 1 Condensed Fog is not played.
-- **Installed 2026-12-29, 14:07:** PAX and the empty PAX2. Backup of the ones before: `~/Games/pax-build/backup-installed-1229-1406/`.
+- **Installed 2026-12-29, 14:07:** PAX and the empty PAX2; PAX again with the new markers. Backups: `~/Games/pax-build/backup-installed-1229-1406/` (the test version) and `backup-installed-1229-1410/`.
 - **Branch:** `feature/paxs-place`, PR #175, worktree `work/wt-office`, on top of `feature/hunt-marker-test`, PR #173. Neither is merged; the owner says when.
 
 ## Watch out

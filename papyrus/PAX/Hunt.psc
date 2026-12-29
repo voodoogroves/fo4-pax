@@ -54,26 +54,9 @@ ReferenceAlias Function Area(int n)
 	return GetAlias(1 + n) as ReferenceAlias
 EndFunction
 
-; Every area, by the suits' numbers: the game's own map markers, and one of ours. Targets set in the plugin came up empty after a restart (played 2026-12-29), so all are here.
+; A suit's marker, at its tape (build/hunt.py).
 ObjectReference Function Place(int n)
-	if n == 0
-		return Game.GetFormFromFile(0x024F9A, "Fallout4.esm") as ObjectReference
-	elseif n == 1
-		return Game.GetFormFromFile(0x02BDEB, "Fallout4.esm") as ObjectReference
-	elseif n == 2
-		return Game.GetFormFromFile(0x10985E, "Fallout4.esm") as ObjectReference
-	elseif n == 3
-		return Game.GetFormFromFile(0x02C71D, "Fallout4.esm") as ObjectReference
-	elseif n == 4
-		return Game.GetFormFromFile(0x02446D, "DLCNukaWorld.esm") as ObjectReference
-	elseif n == 5
-		return Game.GetFormFromFile(0x04C76A, "DLCNukaWorld.esm") as ObjectReference
-	elseif n == 6
-		return Game.GetFormFromFile(0x02495A, "Fallout4.esm") as ObjectReference
-	elseif n == 7
-		return Game.GetFormFromFile(0xC70, "PAX.esp") as ObjectReference
-	endif
-	return Game.GetFormFromFile(0x005C7A, "DLCCoast.esm") as ObjectReference
+	return Game.GetFormFromFile(0xC74 + n, "PAX.esp") as ObjectReference
 EndFunction
 
 ; The way from one land to another: out of the Commonwealth, or back to it. The game's own map markers.
@@ -126,7 +109,7 @@ Function Check()
 		endif
 		Point()
 	elseif phase == 2 && shown >= 0 && !Game.GetPlayer().IsInInterior() && Land(Game.GetPlayer()) != hereLand
-		Aim(shown)                                       ; arrived in another land: its own area, or the way on
+		Aim(shown)                                       ; arrived in another land: its tape, or the way on
 	endif
 EndFunction
 
@@ -154,7 +137,7 @@ Function Point()
 	endif
 EndFunction
 
-; Show a suit's objective, its marker on its area or on the way to its land.
+; Show a suit's objective, its marker on its tape or on the way to its land.
 Function Aim(int n)
 	hereLand = Land(From())
 	ObjectReference target = Place(n)

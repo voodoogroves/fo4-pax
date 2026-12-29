@@ -18,7 +18,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 
 ## Rules (the edge cases agreed by the owner, 2026-12-29)
 
-- **Mark the area, not the tape.** Keeps the 2026-12-05 decision that a pointer names an area, never the object. Exact spots stay in Spoilers.
+- **The words name the area, the marker leads to the tape** (owner, 2026-12-29, after playing it with the area's own map marker: too far off, well out front at Grandchester and Nuka-Town). As the game's own quests do. Replaces "mark the area, not the tape".
 - **Tapes count in any order, before or after Pax's Place.** Only the pointing waits for the training tape.
 - **Pax's Place found first:** taking the tape starts the hunt at phase 2.
 - **Every suit found before going there:** taking the tape finishes the hunt.
@@ -38,7 +38,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 Moved from the test plugin PAX2 on 2026-12-29. The first marker was played there; the checks still open below are for the one in PAX.
 
 - **One objective per suit, each with its own target,** so nothing has to move: the closest one shows, the others stay hidden. It answers "one alias refilled or one objective per tape", if it works.
-- **The targets are the game's own map markers,** 535 to 6300 units (up to 90 m) from their tapes. They name an area and need no new references, in a DLC too. Ticonderoga's starts disabled, so that one is ours.
+- **The targets are markers of ours, one at each tape,** at the position in `build/places.py`, so a tape that moves takes its marker along. Between lands it still leads to the game's own markers: the transit center, the Nakanos' house.
 - `PAX:Tapes` tells the quest about each unlock; a load door or fast travel makes it look whether you are in another land. Nothing runs in between.
 - The first load counts whatever was found before, so a save where the vertibird tape was taken starts at the suits.
 
@@ -46,6 +46,7 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 `cgf "PAX:Hunt.Restart"`, `cgf "PAX:Tapes.Unlock" 0` (a find, by number, 0 to 8), `cgf "PAX:Tapes.UnlockTraining"` (stands in for the tape at Pax's Place), `cgf "PAX:Hunt.Where"` (what the script thinks, with distances).
 
 - [x] A find starts the quest, and the marker leads to the Back Bay garage (owner, 2026-12-29)
+- [ ] The marker leads to the tape itself, in all three lands
 - [ ] The training switches it to the closest suit
 - [ ] Unlocking that suit completes it and moves the marker to the next closest
 - [ ] From the Commonwealth, the Nuka-World and Far Harbor ones come last, and the marker leads to the way there: the transit center, the Nakanos' house
