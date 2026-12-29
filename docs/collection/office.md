@@ -4,7 +4,7 @@
 
 **Where it stands (2026-12-29): the test room is done for now** (owner). Mod `PAX2`, built by `build/test/pax2.sh`: the garage ladder, the room, the door to the roof and the things out there. Played and passed: both ways in and out, companions following, bed, terminal, couch (with room to pass in power armor), light, rugs. Not tested: whether the cabinets and footlocker keep their contents. The owner doesn't trust them for long-term storage if the cell resets, and expects not to keep them as storage.
 
-**Before a release:** move it from the test plugin into PAX; replace or require the Contraptions display and the Nuka-World fever blossoms. **In the hunt (owner, 2026-12-29) it is the first stop:** a holotape or terminal here lists about where the suits are ([`hunt.md`](hunt.md)). Ideas not started: chess pieces from the robot models, Pax's notes and other papers, power for the fuse box. The walkway over the roofs is paused.
+**Before a release:** move it from the test plugin into PAX; replace or require the Contraptions display and the Nuka-World fever blossoms. **In the hunt (owner, 2026-12-29) it is the first stop:** the training tape moves here, and taking it adds the list of about where the suits are ([`hunt.md`](hunt.md)). Ideas not started: chess pieces from the robot models, Pax's notes and other papers, power for the fuse box. The walkway over the roofs is paused.
 
 First written from a chat on the phone, 2026-12-28. **(owner)** the owner said it or agreed to it; **(proposed)** the assistant's suggestion, not confirmed; *(web)* read on a wiki or guide.
 

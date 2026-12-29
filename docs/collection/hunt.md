@@ -8,22 +8,23 @@ The working name is "Pax's Scavenger Hunt" (owner).
 
 | Phase | Starts when | The quest says | Ends when |
 |---|---|---|---|
-| 1 | Any find. It also unlocks its section on the master tape, as today | Go to Pax's Place ([`office.md`](office.md)) | The list there is read |
-| 2 | A holotape or terminal at Pax's Place, with a list of about where the suits are | The closest suit still missing | All suits are collected |
+| 1 | Any find. It also unlocks its section on the master tape, as today | Go to Pax's Place ([`office.md`](office.md)) | The training tape there is taken |
+| 2 | **The training tape, moved to Pax's Place,** is taken. It opens Advanced Training and adds the list of about where the suits are to the master tape | The closest suit still missing | All suits are collected |
 | Done | | | |
+
+**Why the training tape is the trigger** (owner's idea; the assistant recommends it over leaving it in the vertibird): everyone who does the hunt gets the training, the first stop has a reward, and the hunt then counts only suits. The list on the master tape goes wherever the player goes, and it uses the pickup and the menu pages we already have, so no terminal is needed (owner: whichever is easier).
 
 The hints for the list already exist, as placeholders, in [`../tapes/text.md`](../tapes/text.md).
 
-## Rules (proposed)
+## Rules (the edge cases agreed by the owner, 2026-12-29)
 
 - **Mark the area, not the tape.** Keeps the 2026-12-05 decision that a pointer names an area, never the object. Exact spots stay in Spoilers.
-- **Tapes count in any order, before or after Pax's Place.** Only the pointing waits for the list.
-- **Pax's Place found first:** reading the list starts the hunt at phase 2.
-- **Every suit found before going there:** reading the list finishes the hunt.
-- **Move the marker only after a find or when the list is read again,** so it does not jump while walking.
+- **Tapes count in any order, before or after Pax's Place.** Only the pointing waits for the training tape.
+- **Pax's Place found first:** taking the tape starts the hunt at phase 2.
+- **Every suit found before going there:** taking the tape finishes the hunt.
+- **Move the marker only after a find or when the training tape is taken,** so it does not jump while walking.
 - **The two Nuka-World tapes** (Pack Pouncer, Dark Whisperer) come last, unless the player is there: distances between separate maps mean nothing.
 - A set unlocked in Spoilers drops off the list and counts as collected.
-- **The training tape** starts the hunt like any find and is on the list, but the hunt can finish without it.
 - A count, such as "3 of 9", taken from the list of suits and not a fixed number.
 
 ## How to build it (proposed, untested)
@@ -51,10 +52,10 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 - Another note is added to Pax's Place and starts it: the Aegis repair, then the hunt for Kaiju.
 - It replaces the message after any five finds ([`tape-plan.md`](tape-plan.md), "The ending").
 - Aegis: [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". Kaiju: [`../kaiju/abilities.md`](../kaiju/abilities.md).
-- A second quest of its own, so a player who finished the hunt in 1.0 can start it after updating (proposed).
+- **A separate quest, and the note is there for everyone** (owner, 2026-12-29), whether or not the hunt is done.
 
-## Open
+## To do when it is built
 
-- Holotape or terminal for the list?
-- The training tape: does the hunt wait for it?
-- 2.0: is the note there for everyone, or only once the hunt is done?
+- Move the training tape from the vertibird to Pax's Place (`build/places.py`); where in the room is open, the work table is proposed. The vertibird spot is then free.
+- Rewrite its hint and spot in [`../tapes/text.md`](../tapes/text.md), and add the list page.
+- Check a save where the vertibird tape was already taken: the hunt must still reach phase 2.
