@@ -36,7 +36,8 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 **Capstones (owner, 2026-12-26):** Aegis (Juggernaut below) and [Kaiju](kaiju/notes.md) are the late rewards on top of PAX, not part of the first group of sets.
 
 - **Suit ideas:** Devil X-02, Quantum X-01, Nuka-World T-51 ([`sets/notes.md`](sets/notes.md)); Warmonger Assaultron plates; Hellfire, Ultracite and Excavator frames; a slim Assaultron-style frame (its own project).
-- **Aegis** (was Juggernaut), a brute T-51 in sentry bot and tank armor; a prototype since 2026-12-25 ([`juggernaut/handoff.md`](juggernaut/handoff.md)). Next: converting a T-51 from Pax's notes, maybe an X-01 later ([`juggernaut/notes.md`](juggernaut/notes.md), "Aegis as a conversion").
+- **Aegis** (was Juggernaut), a brute T-51 in sentry bot and tank armor; a prototype since 2026-12-25 ([`juggernaut/handoff.md`](juggernaut/handoff.md)). Next: converting a T-51 from Pax's notes ([`juggernaut/notes.md`](juggernaut/notes.md), "Aegis as a conversion").
+- **Two concepts after Aegis (owner, 2026-12-29):** an [overclock X-01](x01/notes.md) with an Institute look, and maybe an [energy suit on a Tesla T-60](tesla/notes.md) with shoulder lasers.
 - **The Nuka-World sentry**, paused ([`nuka-sentry/notes.md`](nuka-sentry/notes.md)).
 - **Big Brother's voice lines** ([`sets/notes.md`](sets/notes.md)).
 - **Separate work, not PAX (owner, 2026-12-27):** the weapons (`PAX-Weapons.esp`, branch `feature/pax-weapons`) and Settlement PAL ([`pal/handoff.md`](pal/handoff.md)). Each is its own mod with its own handoff, may live in this repo, and holds up nothing in PAX. The weapons' design notes: Rhodes `scratch/weapon-pack/`. Notes: [`attachments/notes.md`](attachments/notes.md), last section.

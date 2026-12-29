@@ -4,7 +4,7 @@
 
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki, not checked in the game files.
 
-**Pax is not decided as he or she (owner, 2026-12-26).** This file says "Pax". Do not take "he" in older notes as settled.
+**Pax is "they" (owner, 2026-12-28), and stays indeterminate:** [`../lore/notes.md`](../lore/notes.md), "Who Pax is". Older notes that say "he" are out of date.
 
 ## Who he is
 - The capstone boss (owner). A too-clever sadist who found Pax's Aegis plans and did his own thing with them (owner).
@@ -117,4 +117,3 @@ Proposed: he has been hunting for Aegis and is camped nearly on top of it.
 - How many tapes unlock the message?
 - The aura's reach, once played (damage 5, only in a fight).
 - The SPECIAL cost ([`notes.md`](notes.md)).
-- Pax: he or she?

@@ -94,7 +94,7 @@ Newest.
 
 ## The boss
 - **Name (owner):** he calls his suit something like the Monster or Kaiju. Kaiju for the suit, and other raiders call *him* the Monster (proposed).
-- **Story (owner):** he had other ideas and expanded on Paxton's. His tape is recorded over one of Paxton's (proposed).
+- **Story (owner):** he had other ideas and expanded on Pax's. His tape is recorded over one of Pax's (proposed).
 - **Who he shoots (proposed):** whoever he is fighting. He needs no marks; `GetCombatTarget()` has worked for us (Alexandria `fo4-papyrus`).
 - **Fair fight (proposed):** a blown-out loudspeaker roars and the drums rattle before each burst; the drums run dry and the reload is your opening.
 
@@ -107,25 +107,26 @@ First idea (owner, 2026-12-26): one area, one slow and direct, one fast for each
 |---|---|---|
 | **Aegis** | Launchers only | Suppression by default; 40mm can be fitted (owner) |
 | **Kaiju** | Direct fire only | Pipe guns as now; ideas (owner, "maybe"): auto combat shotguns, small harpoon flechettes, railway rifle. Proposed three: auto pipes to spray, shotguns up close, railway rifle slow and heavy; flechettes are too close to the shotguns |
-| **X-01**, if it is made | Lasers | Two pods, almost like a wall or ceiling turret: auto, heavy beam or splitter (owner). The Ion Gun goes here: ion or laser is a matter of ammo and color (owner) |
+| **Tesla T-60**, if it is made ([`../tesla/notes.md`](../tesla/notes.md); the X-01's until 2026-12-29, which has no guns now) | Lasers | Two pods, almost like a wall or ceiling turret: auto, heavy beam or splitter (owner). The Ion Gun goes here: ion or laser is a matter of ammo and color (owner) |
 
-- **A safe mode and an irresponsible one (owner, 2026-12-28)** on Aegis and the X-01. The second is for big fights only, not for defending a settlement. Which weapon is which is proposed:
+- **A safe mode and an irresponsible one (owner, 2026-12-28)** on Aegis and the energy suit. The second is for big fights only, not for defending a settlement. Which weapon is which is proposed:
 
 | | Safe | Irresponsible |
 |---|---|---|
 | **Aegis** | Suppression: smoke and stagger, very little damage, hostile only | 40mm: real explosions that hurt anyone they reach |
-| **X-01** | Auto or splitter: short aimed bursts | Heavy beam: goes through everything in its path and takes a lot of cells a shot |
+| **Tesla T-60** | Auto or splitter: short aimed bursts | Heavy beam: goes through everything in its path and takes a lot of cells a shot |
 
   - Kaiju needs no split: the whole suit is irresponsible (proposed).
   - **They take ammo, and that is the safety (owner):** stash the ammo and the weapon is quiet. No automatic cutoff inside settlements.
   - Proposed: the irresponsible ones fire only at targets you marked, never by themselves at whoever shot you; they hold fire while you sneak ("Marking"); Pax's description warns you.
-  - X-01: the pods take **fusion cells** (owner, 2026-12-28), so stashing them does not touch the suit's own power. Fusion cores were only a brainstorming idea.
+  - Tesla T-60: the pods take **fusion cells** (owner, 2026-12-28), so stashing them does not touch the suit's own power. Fusion cores were only a brainstorming idea.
   - Open: does suppression take ammo as well? It is free today. What does each of Kaiju's guns take?
   - To check: ordinary settlers are thought to die only to the player, and these shots should count as the player's.
 - **40mm on Aegis (proposed):** the smoke canisters' lobbed aim (`ReturnFire.psc`) should serve.
-- **X-01, look (owner):** borrow from Automatron's Voltaic robot parts, which boost energy damage. Proposed: as trim, since the scrolling lightning on them is busy enough that a mod exists to remove it *(web, Nexus 13926)*; its color could show laser or ion; a small energy bonus a piece, bigger if it covers only the pods. Yardstick: the Tesla T-60 gives +5% a piece on three pieces *(web)*. To read on the Deck: Voltaic's real numbers, and whether the lightning still moves on armor.
-- **X-01, ion (proposed):** if ion is only ammo and color, recolor a laser and the Creation Club Ion Gun is not needed.
-- **X-01:** comes after Aegis, with the slot in [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". It takes fusion cells.
+- **Tesla T-60, look (owner):** borrow from Automatron's Voltaic robot parts, which boost energy damage. Proposed: as trim, since the scrolling lightning on them is busy enough that a mod exists to remove it *(web, Nexus 13926)*; its color could show laser or ion; a small energy bonus a piece, bigger if it covers only the pods. Yardstick: the Tesla T-60 gives +5% a piece on three pieces *(web)*. To read on the Deck: Voltaic's real numbers, and whether the lightning still moves on armor.
+- **Tesla T-60, ion (proposed):** if ion is only ammo and color, recolor a laser and the Creation Club Ion Gun is not needed.
+- **Tesla T-60, blue Institute lasers (owner, 2026-12-28: an idea, if the suit is made; said of the X-01):** Pax knew, stole or worked out the technology, and the mod never says which ([`../lore/notes.md`](../lore/notes.md), "Who Pax is"). Proposed: take the look, not the damage, since Institute lasers hit softer; blue may also settle the ion color.
+- **Tesla T-60:** comes after Aegis, with the slot in [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". It takes fusion cells.
 - **Feel (owner):** periodic, slower, bigger hits; possibly faster ones too, at lower damage.
 - **Ion Gun:** Creation Club. Automatic, burns fusion cores, can be modded into a rifle *(web)*. Its pack would become a requirement. Which pack, and its record: look on the Deck.
 - **40mm:** Creation Club grenade pack, `ccsbjfo4003-grenade.esl`. See [`../secondary-weapons/notes.md`](../secondary-weapons/notes.md).
@@ -142,7 +143,7 @@ First idea (owner, 2026-12-26): one area, one slow and direct, one fast for each
 - Known here: Recon Sensors work from an arm; `AliasTargetingScopeScript` only asks whether the player has the effect ([`../pharos/sheet.md`](../pharos/sheet.md)).
 
 ## Aegis, before and after
-**Out of date since 2026-12-28:** the tape is not what refits Aegis. Kept for the ideas; the laser and Ion Gun are the X-01's now, and Aegis's 40mm comes from Pax's notes (proposed).
+**Out of date since 2026-12-28:** the tape is not what refits Aegis. Kept for the ideas; the laser and Ion Gun are the Tesla T-60's now, and Aegis's 40mm comes from Pax's notes (proposed).
 - **Before the tape:** exactly as now. Suppression answers whoever shoots you.
 - **After the tape and the SPECIAL (owner):** the helmet can be refitted with suppression, the laser or the Ion Gun, and fires only at marked targets.
 - Not refitting keeps the automatic suppression (proposed).

@@ -11,6 +11,31 @@ State, next steps and open questions are in [`../handoff.md`](../handoff.md). De
 - **Tag lines:** "Peace is a feature. Armor is how you get it." / "A peaceful life starts with protection."
 - Spares, not chosen: "Peace through superior plating."; "Every suit has a story. Somebody left the notes lying around."; "Start with a wreck. Finish with a deterrent."
 
+## Who Pax is (owner, 2026-12-28 and 2026-12-29)
+
+**This is the one home for Pax's identity; other notes point here.**
+
+- **Indeterminate, always "they".** Gender is not important for Pax. Older notes that say "he" are out of date.
+- If the player ever sees Pax, it is in power armor, with a heavily modulated voice.
+- **The secret truth: Pax is a genderless synth or something similar,** slim, between male and female. The mod hints and never confirms it.
+- **The name is just Pax, and Pax picked it (2026-12-29).** The real one is a synth designation. Paxton, the name until then, is retired; only the handoff log and the retired decision keep it.
+- **What Pax worked on (2026-12-29):** the overclock X-01 and its logo may be the clue ([`../x01/notes.md`](../x01/notes.md)). Pax knew, stole or worked out what is Institute about it, and the mod never says which.
+- No spoiler handling in this repo: anyone who digs through it could take the mod apart too. The same goes for the cheat terminal; we do not build around it.
+
+Proposed, not confirmed:
+- An older synth rather than a Gen 3: the Gen 2 body is already slim and genderless. Close to Nick Valentine, so keep it a hint.
+- Never out of the armor, so no body to build.
+- Clues in the office ([`../collection/office-layout.md`](../collection/office-layout.md)): a Railroad sign by the roof door, a place setting never used, a synth drawing with notes a bit too personal, a stripped Institute laser. Sapper's tape already lies in the Railroad's safehouse.
+- A line for the X-01: "It runs cooler this way. Don't ask where I learned that. I'm not completely sure myself."
+- Designation **P4-10**: 4 reads as A and 10 is the Roman X, so P4-X is PAX. The pattern is from memory (K1-98, X6-88), as is that it belongs to Gen 3s; neither that nor whether P4-10 is taken was checked in the game files. It pulls against the older synth above, and the clues may disagree on purpose.
+- Pax worked on the Institute's power problem, hence efficiency and overclock.
+- No tape ever says "synth".
+
+To revisit since the name and past changed:
+- The Brotherhood holds Pax's research ([`../collection/notes.md`](../collection/notes.md)) and hunts synths. Do they know whose work they have? (Proposed: no.)
+- "Slightly mad" and "not tied to any faction" in the same file: still true, but with a reason now.
+- The tapes ([`../tapes/text.md`](../tapes/text.md)) are all placeholders, so the voice can carry the clues from the first draft.
+
 ## Holotapes and recipes (owner, 2026-11-29)
 
 - One PAX holotape that gathers sections. An engineer has been leaving tapes around.
@@ -72,14 +97,14 @@ Scope: two sets ship (Scrappy Raider, Super T45). Terminal facts are from the of
 
 | Entry | Visible | Voice |
 |---|---|---|
-| Introduction | Always, once the tape is held | Engineer: who he is, what PAX means, that he left notes (hints at the three: raider rig, green rig, training; no greyed "missing" entries) |
+| Introduction | Always, once the tape is held | Engineer: who they are, what PAX means, that they left notes (hints at the three: raider rig, green rig, training; no greyed "missing" entries) |
 | Scrappy Raider | After its tape | Engineer; what it unlocks, where crafted, what it consumes |
 | Super T45 | After its tape | Same |
 | Advanced Training | After its tape | A menu, see below |
 | About this mod | Always | Out of character: where the tapes are, the SPECIAL cost, that the disguise breaks when you attack, the crafting warning. Short (terminal screens are probably small, unchecked). The download page carries install, requirements and the long version |
 
 - The first tape picked up gives the master tape with the Introduction plus that tape's section.
-- The engineer's fate stays out of release one (his voice, whose telling, are open in `collection/notes.md`); a "Last Entry" can come later. His tone beyond "slightly mad" is not set.
+- The engineer's fate stays out of release one (their voice, whose telling, are open in `collection/notes.md`); a "Last Entry" can come later. Their tone beyond "slightly mad" is not set.
 
 **Training menu.** Each option has a **page** (a submenu terminal). Menu items and body texts take conditions; a failed condition hides the item or line; **Force Redraw** keeps the player on the menu and rechecks conditions.
 
