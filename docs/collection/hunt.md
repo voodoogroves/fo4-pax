@@ -1,6 +1,6 @@
 # The scavenger hunt: a quest for the suits
 
-**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest is not built; the room at Pax's Place is, in PAX.** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
+**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest and the room at Pax's Place are both in PAX; the list of areas on the master tape is not built.** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
 
 The working name is "Pax's Scavenger Hunt" (owner).
 
@@ -27,22 +27,23 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 - A set unlocked in Spoilers drops off the list and counts as collected.
 - A count, such as "3 of 9", taken from the list of suits and not a fixed number.
 
-## How to build it (proposed, untested)
+## How it is built (in PAX since 2026-12-29)
 
 - A quest with a few stages and objectives. The tapes' own flags (`PAX:Tapes.Found`) stay the record of what is found; the quest only reads them.
 - **"Nearest" needs our own script.** A Skyrim wiki says the built-in "closest" choice for a quest alias only searches the loaded area. So: keep an outdoor position for each tape, compare with the player's, mark the closest one missing. Sapper's tape is indoors: use its door outside.
 - **To find:** how the marker is moved, one alias refilled or one objective per tape.
 
-### The marker test (in PAX2; 2026-12-29: the first marker works, now that the script fills every target; the rest not played)
+### The quest (`build/hunt.py`, `papyrus/PAX/Hunt.psc`)
 
-`build/test/hunt.py` and `papyrus/PAX/HuntTest.psc`: the whole quest in small, in the test plugin. PAX and PAX2 both ticked. Since the room moved into PAX (2026-12-29), PAX2 holds only this test, and its first objective points to a marker of its own at the ladder.
+Moved from the test plugin PAX2 on 2026-12-29. The first marker was played there; the checks still open below are for the one in PAX.
 
 - **One objective per suit, each with its own target,** so nothing has to move: the closest one shows, the others stay hidden. It answers "one alias refilled or one objective per tape", if it works.
 - **The targets are the game's own map markers,** 535 to 6300 units (up to 90 m) from their tapes. They name an area and need no new references, in a DLC too. Ticonderoga's starts disabled, so that one is ours.
-- The test looks every 2 seconds for a change in the flags. The real one should be told by `PAX:Tapes.Unlock`.
+- `PAX:Tapes` tells the quest about each unlock; a load door or fast travel makes it look whether you are in another land. Nothing runs in between.
+- The first load counts whatever was found before, so a save where the vertibird tape was taken starts at the suits.
 
 In the console (`Restart` also locks every suit again, so use a save you don't mind):
-`cgf "PAX:HuntTest.Restart"`, `cgf "PAX:Tapes.Unlock" 0` (a find, by number, 0 to 8), `cgf "PAX:Tapes.UnlockTraining"` (stands in for the tape at Pax's Place), `cgf "PAX:HuntTest.Where"` (what the script thinks, with distances).
+`cgf "PAX:Hunt.Restart"`, `cgf "PAX:Tapes.Unlock" 0` (a find, by number, 0 to 8), `cgf "PAX:Tapes.UnlockTraining"` (stands in for the tape at Pax's Place), `cgf "PAX:Hunt.Where"` (what the script thinks, with distances).
 
 - [x] A find starts the quest, and the marker leads to the Back Bay garage (owner, 2026-12-29)
 - [ ] The training switches it to the closest suit
@@ -50,6 +51,7 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 - [ ] From the Commonwealth, the Nuka-World and Far Harbor ones come last, and the marker leads to the way there: the transit center, the Nakanos' house
 - [ ] Arrived in the other land, the marker switches to the area itself (or, with nothing left there, to the way back)
 - [ ] It survives a save and reload
+- [ ] A save with finds from before the quest: it starts by itself, at the right step
 - [ ] All nine: the quest completes
 
 ## The room
@@ -75,6 +77,6 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 
 ## To do when it is built
 
-- Move the training tape from the vertibird to Pax's Place (`build/places.py`); where in the room is open, the work table is proposed. The vertibird spot is then free.
-- Rewrite its hint and spot in [`../tapes/text.md`](../tapes/text.md), and add the list page.
-- Check a save where the vertibird tape was already taken: the hunt must still reach phase 2.
+- ~~Move the training tape to Pax's Place~~: done 2026-12-29, on the work table's front edge (the owner said go ahead; the exact spot is the assistant's). The vertibird spot is free.
+- Add the list page to the master tape. The training tape's hint and spot are rewritten, as placeholders ([`../tapes/text.md`](../tapes/text.md)).
+

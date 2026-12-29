@@ -472,8 +472,8 @@ def build(extra=()):
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
               ("COBJ", leg_recipes),
               ("OMOD", leg_mods), ("INNR", names)]
-    import berserker, cherrybomb, juggernaut, kaiju, paxsplace, pharos, sapper, sentry, supert45, tapes, training, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
-    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + training.groups() + tapes.groups() + paxsplace.groups() + [("GLOB", [single_sets_global()]), ("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
+    import berserker, cherrybomb, hunt, juggernaut, kaiju, paxsplace, pharos, sapper, sentry, supert45, tapes, training, whisperer                                 # the Cherry Bomb T-51 set (build/cherrybomb.py), the Sapper (build/sapper.py)
+    for tag, records in supert45.groups() + cherrybomb.groups() + bearowl.groups() + sapper.groups() + sentry.groups() + berserker.groups() + whisperer.groups() + pharos.groups() + juggernaut.groups() + kaiju.groups() + training.groups() + tapes.groups() + paxsplace.groups() + hunt.groups() + [("GLOB", [single_sets_global()]), ("ENCH", [r for r in bundles if r[:4] == b"ENCH"]),
                                                                   ("MGEF", [r for r in bundles if r[:4] == b"MGEF"]), *extra]:
         found = next((g for g in groups if g[0] == tag), None)
         if found:
@@ -488,7 +488,9 @@ def build(extra=()):
     parts["COBJ"][:0] = repairs(parts["ARMO"], parts["COBJ"])     # before the crafting recipes, so that a search finds them first
     count = sum(len(r) for _, r in groups) + len(groups)        # records and groups
     import places
-    placed, more = places.groups(paxsplace.outdoors())                              # what lies in the world, under copies of its cells
+    outdoors = paxsplace.outdoors()
+    outdoors[places.PERSISTENT_CELL] += hunt.markers()
+    placed, more = places.groups(outdoors)                              # what lies in the world, under copies of its cells
     count += more
     room, more = paxsplace.interior()                           # Pax's Place itself
     count += more

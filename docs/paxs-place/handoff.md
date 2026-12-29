@@ -9,7 +9,8 @@ Updated 2026-12-29. The room above the Back Bay garage, the first stop of the sc
 - **The room is done for now** (owner, 2026-12-29). Played and passed in the test plugin PAX2: ladder, trapdoor, roof door, companion, bed, terminal, couch, lights, rugs.
 - **Moved into PAX itself the same day, and played there (owner):** all doors work, saving and loading inside works.
 - **The hatch over the garage ladder is smaller** (owner: it covered part of the ceiling light): 0.65, was 0.85. Seen in game, looks good.
-- **Installed:** PAX and PAX2, from this branch. PAX2 now holds only the hunt's marker test. In MO2 both are ticked, which is right for these tests; the main handoff's "never both" is about the other test mods.
+- **The training tape lies here now,** on the work table's front edge, between the drawing and the clipboard (`03000C72`, `TRAINING_AT_HOME`). Not seen in game.
+- The hunt's quest is in PAX too, and PAX2 is empty and free ([hunt handoff](../hunt/handoff.md)).
 - **Branch:** `feature/paxs-place`, PR #175, on top of `feature/hunt-marker-test`, PR #173. Neither is merged. Worktree: `work/wt-office`.
 
 ## Watch out
@@ -25,14 +26,13 @@ Updated 2026-12-29. The room above the Back Bay garage, the first stop of the sc
    - [x] Doors, saving and loading inside (owner, 2026-12-29, new save)
    - [x] The smaller hatch looks good (owner, 2026-12-29)
    - [ ] Not reported: stove, chemistry station, cabinets and stand still look wiped down; a companion follows
-2. **Test the hunt markers:** the list is in `hunt.md`, "The marker test". Its `Restart` locks every suit again, so use a save you don't mind.
+2. **Play the hunt:** its own handoff.
 3. **Merge both,** if they pass and the owner agrees.
-4. **Move the training tape here** from the vertibird (owner, 2026-12-29; not started). It is `TRAINING_TAPE`, `03000C6D`, in `build/places.py`. The work table is proposed, not agreed. Its hint and spot in [`../tapes/text.md`](../tapes/text.md) change too.
-5. **Then the real quest,** from the marker test. Check a save where the vertibird tape was already taken.
+4. **Look at the training tape:** flat on the table, not sunk, and it can be taken.
 
 Not started and not asked for: chess pieces, Pax's notes, power for the fuse box. The walkway over the roofs is paused.
 
 ## Tools
 
-- `build/paxsplace.py` builds the room, `build/paxsplace-clean.sh` its cleaner textures; `build/build.sh` runs both. `build/test/pax2.sh` builds and installs the marker test.
+- `build/paxsplace.py` builds the room, `build/paxsplace-clean.sh` its cleaner textures; `build/build.sh` runs both.
 - In the main checkout's `work/scripts/` (not in git): `check_place.py NEW OLD PAX2` compares two builds, `check_room.py` checks the room, `lookroom.py` draws it.

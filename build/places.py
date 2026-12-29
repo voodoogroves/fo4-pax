@@ -32,6 +32,7 @@ DESK, FLOOR = 1222.0, 1164.0                             # heights in Weston's r
 VISIBILITY = {0x0000E438: b"\x62\x20", 0x0000E01F: b"\xad\x20"}      # DLCRobot.esm, DLCCoast.esm
 
 # cell: [(our id, what, x, y, z, turn in radians, or all three angles on a tilted surface)]
+# The training tape is not here: it lies at Pax's Place (build/paxsplace.py). Its earlier places, 0x03000C5C and 0x03000C6D, are retired: other maps, so other ids.
 PLACES = {
     0x0000E431: [                                        # WestonWaterTreatmentExt02: the control room on the roof (owner: "on the roof"). Four of the suit's six super mutant pieces:
                                                          # the game itself has the heavy gauntlets (-62678, -363, 623) and the bladed helmet (-59496, -1988, 668) at Weston
@@ -52,9 +53,6 @@ PLACES = {
                                                                                       # on the barge by Kingsport Lighthouse, is retired: another map, so another id
     0x0000E246: [(0x03000C5B, CHERRY_TAPE, 35239.9, -72257.5, 782.6, (0.102, 0.15, 1.0))],          # AtomCatsGarageExt: the walkway under the Cherry Bomb car billboard (52289; owner's pick), where the
                                                                                       # collision meets the boards; 16 units west it covered the tape
-    0x0000DD16: [(0x03000C6D, TRAINING_TAPE, -46830.0, 95948.6, 7983.6, (-0.36, -0.27, 0.785))],     # POIMilitaryMC04, the crashed vertibird by USAF Olivia: on the seat (part of the wreck, 1531A1, and
-                                                                                      # tilted as it is), by its back edge, where the cloth sags least below its collision (owner's pick). Its first
-                                                                                      # place, 0x03000C5C in the Cambridge police garage, is retired: that area changes with quests
     0x0000E01F: [(0x03000C5D, SAPPER_TAPE, 4556.0, 3961.0, 624.3, 0.5)],             # TiconderogaStationExt, the lobby: on the floor beside the suitcase (1FFF1; owner's pick)
     0x01003197: [(0x03000C5E, POUNCER_TAPE, -1402.0, -19944.0, 517.2, 0.9)],         # NukaWorldNukaTownUSAGate01, outside the market near the Pack: on the table (1029FE0) between the tray
                                                                                       # and the basket (owner's pick)

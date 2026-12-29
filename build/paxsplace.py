@@ -192,6 +192,7 @@ def light(own, what, at, reach, fade, day=False):
 
 # What somebody has been wiping down (owner: old, with wear and tear, but cleaner): models/makeclean.py's materials instead of the game's, on these references only.
 CLEAN = 0x03000D65
+TRAINING_AT_HOME = 0x03000C72                            # the training tape in the room, from the tapes' block of ids
 CLEANED = (("setdressing\\garage\\garagecabinet01", "GarageCabinet"), ("setdressing\\workstations\\workstationcookinga01", "Stove"),
            ("setdressing\\workstations\\workstationcookingb01", "StoveTop"), ("setdressing\\workstations\\workstationchemistrya01", "ChemistryBench"),
            ("setdressing\\workstations\\workstationchemistrya02", "ChemistrySet"), ("dlc05\\setdressing\\padisplay\\dlc05_padisplay01", "Display"),
@@ -326,6 +327,7 @@ def office():
         put(what, x, y, z, turn=turn)
     put(WELCOME_MAT, -273, NORTH / 2, 0.5, turn=90, size=1.3)        # read as you come in from the roof (owner: one by the door)
     put(OVAL_RUG, 75, 5, 0.8, turn=90, size=0.8)                    # between the work table and the stove and chemistry station (owner)
+    refs.append(ref(TRAINING_AT_HOME, places.TRAINING_TAPE, (95.0, -88.0, 56.2, 0.0, 0.0, math.radians(20)), flags=places.NO_RESPAWN))      # on the work table's front edge, between the drawing and the clipboard; pinned by its script
     for base, own, _, _, at, turn, size in STORAGE:
         refs.append(ref(own, base, (*at, 0.0, 0.0, math.radians(turn)), u32("XMSP", CLEAN) + sub("XSCL", struct.pack("<f", size or 1.0))))
     return refs

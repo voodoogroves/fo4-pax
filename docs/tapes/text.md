@@ -71,5 +71,5 @@ spot: Far Harbor, the pier where the boat lets you off: on the wooden crate at t
 ## advanced training
 name: PAX Tape - Advanced Training
 description: Found. Advanced Training is open on the first page of this tape.
-hint: A flight that never made it back to Olivia. One soldier is still aboard.
-spot: The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat.
+hint: Pax had a place in Back Bay, over a garage with a power armor station. Look for the ladder.
+spot: Pax's Place: the garage in Back Bay with the power armor station, up the ladder on its brick wall. It is on the work table, at the front.

@@ -1,46 +1,60 @@
-Scriptname PAX:HuntTest extends Quest
-{The scavenger hunt's marker test (build/test/hunt.py, in PAX2.esp). Any find: go to Pax's Place. The training tape: the closest suit still missing. All nine: done.
-Console: cgf "PAX:HuntTest.Restart", "PAX:HuntTest.Where".}
+Scriptname PAX:Hunt extends Quest
+{The scavenger hunt (build/hunt.py; the rules: docs/collection/hunt.md). Any find: go to Pax's Place. The training tape: the closest suit still missing. All of them: done.
+It reads the tapes' flags and is told by PAX:Tapes when one changes. Console: cgf "PAX:Hunt.Where", "PAX:Hunt.Restart".}
 
 int phase                 ; 0 nothing found, 1 to Pax's Place, 2 hunting, 3 done
 int seen                  ; how many suits were found when the marker was last set
 int shown                 ; the suit it points to, -1 for none
 int hereLand              ; the land the marker was set for
-ObjectReference[] areas   ; each suit's own area: its alias may hold the way there instead
+bool busy
 
-Quest Function Hunt() global
-	return Game.GetFormFromFile(0x8B0, "PAX2.esp") as Quest
+Quest Function Ours() global
+	return Game.GetFormFromFile(0xC6F, "PAX.esp") as Quest
 EndFunction
 
+; PAX:Tapes: a suit or the training was unlocked.
+Function Told() global
+	(Ours() as PAX:Hunt).Soon(1.0)
+EndFunction
+
+; Runs on the first load too, so whatever was found before the hunt was installed counts.
 Event OnQuestInit()
 	phase = 0
 	seen = -1
 	shown = -1
-	areas = new ObjectReference[9]
-	(GetAlias(0) as ReferenceAlias).ForceRefTo(Game.GetFormFromFile(0x821, "PAX2.esp") as ObjectReference)
-	int n = 0
-	while n < 9
-		areas[n] = Place(n)
-		if areas[n]
-			Area(n).ForceRefTo(areas[n])
-		endif
-		n += 1
-	endwhile
-	StartTimer(2.0)
+	busy = false
+	(GetAlias(0) as ReferenceAlias).ForceRefTo(Game.GetFormFromFile(0xC71, "PAX.esp") as ObjectReference)
+	RegisterForPlayerTeleport()
+	Soon(1.0)
+EndEvent
+
+; Several finds at once make one look: a new timer replaces the one that waits. It does not run in menus, so an unlock in Spoilers counts once the tape is closed.
+Function Soon(float wait)
+	StartTimer(wait, 1)
+EndFunction
+
+; A load door or fast travel: perhaps into another land.
+Event OnPlayerTeleport()
+	if phase == 2
+		Soon(2.0)
+	endif
 EndEvent
 
 Event OnTimer(int aiTimerID)
-	Check()
-	if phase < 3
-		StartTimer(2.0)
+	if busy
+		Soon(1.0)
+		return
 	endif
+	busy = true
+	Check()
+	busy = false
 EndEvent
 
 ReferenceAlias Function Area(int n)
 	return GetAlias(1 + n) as ReferenceAlias
 EndFunction
 
-; Every area. The aliases' own targets in the plugin came up empty after a restart (played 2026-12-29), so the script fills them all.
+; Every area, by the suits' numbers: the game's own map markers, and one of ours. Targets set in the plugin came up empty after a restart (played 2026-12-29), so all are here.
 ObjectReference Function Place(int n)
 	if n == 0
 		return Game.GetFormFromFile(0x024F9A, "Fallout4.esm") as ObjectReference
@@ -57,7 +71,7 @@ ObjectReference Function Place(int n)
 	elseif n == 6
 		return Game.GetFormFromFile(0x02495A, "Fallout4.esm") as ObjectReference
 	elseif n == 7
-		return Game.GetFormFromFile(0x000820, "PAX2.esp") as ObjectReference
+		return Game.GetFormFromFile(0xC70, "PAX.esp") as ObjectReference
 	endif
 	return Game.GetFormFromFile(0x005C7A, "DLCCoast.esm") as ObjectReference
 EndFunction
@@ -107,6 +121,9 @@ Function Check()
 	endif
 	if phase == 2 && found != seen
 		seen = found
+		if found < 9
+			Debug.Notification(found + " of 9 suits found.")
+		endif
 		Point()
 	elseif phase == 2 && shown >= 0 && !Game.GetPlayer().IsInInterior() && Land(Game.GetPlayer()) != hereLand
 		Aim(shown)                                       ; arrived in another land: its own area, or the way on
@@ -130,14 +147,15 @@ Function Point()
 		phase = 3
 		SetStage(100)
 		CompleteQuest()
-		Debug.Notification("Pax's Scavenger Hunt: every suit found.")
+		UnregisterForPlayerTeleport()
+		Debug.Notification("Every suit found.")
 	endif
 EndFunction
 
 ; Show a suit's objective, its marker on its area or on the way to its land.
 Function Aim(int n)
 	hereLand = Land(From())
-	ObjectReference target = areas[n]
+	ObjectReference target = Place(n)
 	if Land(target) != hereLand
 		target = Way(hereLand, Land(target))
 	endif
@@ -161,7 +179,7 @@ int Function Closest()
 	int n = 0
 	while n < 9
 		if PAX:Tapes.Found(n).GetValue() < 1.0
-			ObjectReference there = areas[n]
+			ObjectReference there = Place(n)
 			if there
 				float x = (there.GetPositionX() - from.GetPositionX()) / 1000.0
 				float y = (there.GetPositionY() - from.GetPositionY()) / 1000.0
@@ -191,22 +209,22 @@ EndFunction
 
 ; Console: as if nothing was ever found, and the hunt from the start.
 Function Restart() global
-	Quest hunt = Hunt()
-	hunt.Stop()
+	Quest quest_ = Ours()
+	quest_.Stop()
 	int tries = 0
-	while !hunt.IsStopped() && tries < 50
+	while !quest_.IsStopped() && tries < 50
 		Utility.WaitMenuMode(0.1)
 		tries += 1
 	endwhile
 	PAX:Tapes.Lock()
-	hunt.Reset()
-	bool started = hunt.Start()
+	quest_.Reset()
+	bool started = quest_.Start()
 	Debug.Notification("Hunt restarted: " + started)
 EndFunction
 
 ; Console: what the script thinks.
 Function Where() global
-	(Hunt() as PAX:HuntTest).Report()
+	(Ours() as PAX:Hunt).Report()
 EndFunction
 
 Function Report()
@@ -217,7 +235,7 @@ Function Report()
 	endif
 	int n = 0
 	while n < 9
-		ObjectReference there = areas[n]
+		ObjectReference there = Place(n)
 		text += ". " + PAX:Tapes.Name(n)
 		if !there
 			text += " HAS NO AREA"

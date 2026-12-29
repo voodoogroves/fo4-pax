@@ -6,7 +6,7 @@
 
 - **The display (Contraptions) and the fever blossoms (Nuka-World) stay:** PAX 1.0 needs all the add-ons anyway (`../decisions.md`, 2026-12-23).
 - **Changing the room now:** the ids are fixed. Add at the end of `office()`, and what is taken out leaves its number unused.
-- **Left for 1.0:** the training tape moves here from the vertibird, and the hunt's quest ([`hunt.md`](hunt.md)).
+- **The training tape** lies on the work table since 2026-12-29 ([`hunt.md`](hunt.md)).
 - Ideas not started: chess pieces from the robot models, Pax's notes and other papers, power for the fuse box. The walkway over the roofs is paused.
 
 First written from a chat on the phone, 2026-12-28. **(owner)** the owner said it or agreed to it; **(proposed)** the assistant's suggestion, not confirmed; *(web)* read on a wiki or guide.
