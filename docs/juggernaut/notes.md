@@ -57,7 +57,7 @@ Design only, nothing built. **(owner)** the owner said it; **(proposed)** the as
 - **Order (proposed):** find the suit and notes; learn the first training and fit a part; convert the limbs one by one; the same on any other T-51.
 - **Two slots a piece:** the Aegis slot, and the ordinary T-51 mod slot with its curated list ([`mods.md`](mods.md)).
 - **Launchers are a helmet part (owner):** "on" the shoulders, but a head thing. One helmet mod shows both racks and carries what they fire. Helmet off, launchers gone. Recon Sensors can sit in the helmet's other slot.
-- **Other frames, later (owner):** X-01 may get the same slot. (The laser pods moved to a possible Tesla T-60, 2026-12-29.) Not X-02 or Hellfire. Other frames would pick up only a "dot" of PAX geometry at first; no ideas for them yet. Proposed: the abilities carry over, the plating has to be refitted for each frame.
+- **Other frames, later (owner):** X-01 may get the same slot. The laser pods went to a possible Tesla T-60 ([`../tesla/notes.md`](../tesla/notes.md)), which may get the slot too. Not X-02 or Hellfire. Other frames would pick up only a "dot" of PAX geometry at first; no ideas for them yet. Proposed: the abilities carry over, the plating has to be refitted for each frame.
 
 **What is known**
 - Converting by recipe works: every PAX recipe already turns a vanilla piece into ours. It uses the piece up, and probably the mods on it, so the notes should say to strip it first.
@@ -72,7 +72,7 @@ Design only, nothing built. **(owner)** the owner said it; **(proposed)** the as
 3. The racks as one helmet mod: still when the head turns, moving when the arms rise, right in the empty suit?
 
 **Open**
-- Settled (owner, 2026-12-28): Aegis does not wait for Kaiju; beating him unlocks Kaiju and changing Kaiju's mods. Weapons (owner, same day): Aegis has launchers only, suppression by default and 40mm as a fitting; Kaiju has direct-fire guns, and lasers and the Ion Gun go to a possible Tesla T-60 (the X-01 until 2026-12-29) ([`../kaiju/notes.md`](../kaiju/notes.md), "The guns").
+- Settled (owner, 2026-12-28): Aegis does not wait for Kaiju; beating him unlocks Kaiju and changing Kaiju's mods. Weapons (owner, same day): Aegis has launchers only, suppression by default and 40mm as a fitting; Kaiju has direct-fire guns, and lasers and the Ion Gun go to a possible Tesla T-60 ([`../kaiju/notes.md`](../kaiju/notes.md), "The guns").
 - What each training costs in points, and the materials.
 - The Aegis helmet with another suit's arms: the racks may cut into other shoulders.
 - The finished prototype stays as it is until this is built.

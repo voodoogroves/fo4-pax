@@ -8,7 +8,7 @@ Brainstormed 2026-11-28 on a phone (claude.ai); nothing built or tested. Shared 
 
 ## Pax's fate (owner, 2026-12-05; name and past changed 2026-12-29)
 
-The engineer is **Pax**, a self-chosen name; the real one is a synth designation, and players only get indirect clues ([`../x01/notes.md`](../x01/notes.md), "Pax's past"). Until 2026-12-29 the name was Paxton. They have left the Commonwealth, or are in hiding and do not want to be found. Before going they placed things for people to find that improve their ability to protect themselves (the tapes, plans, the training helmet). The player never meets Pax, who never joins a camp. This replaces the death options in "Premise" below ("He dies: in captivity, executed...") and closes open question 1 (the fate scene): no scene, only what he left. The Brotherhood still has his research and his manual.
+The engineer is **Pax**, a self-chosen name; the real one is a synth designation, and players only get indirect clues ([`../lore/notes.md`](../lore/notes.md), "Who Pax is"). Until 2026-12-29 the name was Paxton. They have left the Commonwealth, or are in hiding and do not want to be found. Before going they placed things for people to find that improve their ability to protect themselves (the tapes, plans, the training helmet). The player never meets Pax, who never joins a camp. This replaces the death options in "Premise" below ("He dies: in captivity, executed...") and closes open question 1 (the fate scene): no scene, only what he left. The Brotherhood still has his research and his manual.
 
 ## Reconciled with the Deck session (2026-11-29)
 
