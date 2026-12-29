@@ -42,9 +42,11 @@ def garage(right, ahead, z, turn=0.0):
     return SPOT[0] + right * c + ahead * s, SPOT[1] - right * s + ahead * c, z, 0.0, 0.0, (FACING + math.radians(turn)) % math.tau
 
 
-LADDER_AT = garage(-166, 537, FLOOR, 90)                 # flat on the brick wall, between the cabinet and the back corner (owner's line)
-UPPER_AT = garage(-166, 537, FLOOR + 256, 90)
-CEILING_AT = garage(-130, 537, CEILING - 12, 0)          # just under that beam
+LADDER_AT = garage(-166, 526, FLOOR, 90)                 # flat on the brick wall, between the cabinet and the back corner (owner's line)
+UPPER_AT = garage(-166, 526, FLOOR + 256, 90)
+HATCH_SIZE = 0.85                                        # between the beam (from 544 ahead) and the round hole in the ceiling (to about 476)
+CEILING_AT = garage(-126, 511, CEILING, 0)               # upside down: the model has no underside, so its top and handle must look down (played)
+CEILING_AT = CEILING_AT[:3] + (math.pi,) + CEILING_AT[4:]
 LANDING = garage(-60, 450, FLOOR + 4, 180)               # coming down: in the open, facing out
 TRAPDOOR_AT = (-180.0, 330.0, 899.3, 0.0, 0.0, 0.0)
 ARRIVAL = (-78.2, 363.4, 904.8, 0.0, 0.0, 4.7)           # coming up: the vanilla room's own marker
@@ -183,7 +185,7 @@ def build():
     garage_refs = [
         ref(LADDER_REF, OUR_LADDER, LADDER_AT, leads_to(TRAPDOOR_REF, ARRIVAL), PERSISTENT),
         ref(UPPER_REF, LADDER_STATIC, UPPER_AT, flags=PERSISTENT),
-        ref(CEILING_REF, OUR_HATCH, CEILING_AT, flags=PERSISTENT)]
+        ref(CEILING_REF, OUR_HATCH, CEILING_AT, sub("XSCL", struct.pack("<f", HATCH_SIZE)), PERSISTENT)]
     outside = places.children(1, COMMONWEALTH, everywhere + places.children(6, PERSISTENT_CELL, places.children(8, PERSISTENT_CELL, b"".join(garage_refs))))
     outside = world + outside
     outside = b"GRUP" + struct.pack("<I4sIII", len(outside) + 24, b"WRLD", 0, 0, 0) + outside
