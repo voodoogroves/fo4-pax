@@ -10,6 +10,30 @@ Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now
 - **Condition:** well maintained and restored; maybe not perfect, but without the usual wear.
 - **The logo is a parody of the Institute's that hides a peace symbol, and it stays indirect:** people notice it late, or not at all.
 
+## Abilities (chat, 2026-12-29)
+Simplified by the owner. **Special or unusual (owner):** an ordinary effect moved to another piece is unusual, not special, and other suits do that too. Here BioCommMesh and the AP regen are the unusual ones. The legs hold two real specials; the owner likes the two movement effects there. It is mainly about stealth, not the jet pack (owner, leaning).
+
+| Piece | Built in | Whose |
+|---|---|---|
+| Chest | **Courser stealth:** works like the Chinese stealth suit, crouch to cloak | Owner |
+| Head | **BioCommMesh:** chems last 50% longer. The Sealed Suit mod ([`../roadmap.md`](../roadmap.md)) is the suggested choice for its ordinary mod slot | Owner |
+| Arms | Faster AP regen, on each | Owner |
+| Left leg | **Long Blitz:** more melee range in VATS, stacks with the Blitz perk | Owner; which leg is proposed |
+| Right leg | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per long cooldown | Owner; which leg is proposed |
+
+- **Courser stealth (proposed):** no AP drain. The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. No Stealth Boy in the chest's mod slot. The name is another quiet hint at Pax: coursers cloak and teleport.
+- **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. Proposed: about 5x, only while not in combat (owner's idea), distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
+- **Recall:** the point expires and is set with an aid item, holotape or placeable (owner). Proposed: an aid item, since it can go on a favorites key and marks where you stand; lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). It works anywhere because the Institute teleports (owner).
+- **Dropped:** shoulder guns; snapping back to where you stood seconds ago; cheaper jet pack.
+- **Colors (proposed), matching the logo's split:** head and chest dark (blue or green), arms yellow, legs red.
+
+**Test first**
+1. In power armor, with a melee weapon and `player.addperk 001d2452`: does Blitz work in a suit?
+2. Move the player in power armor, near and across a loading screen, also in the middle of a fight: no stuck falling pose, suit intact, companions?
+3. Is "not in combat" checked early enough for Long Blitz?
+4. Recall out of places a quest means to keep you in.
+5. What the vanilla Stealth Boy mod really costs (record).
+
 ## The logo
 - **Idea (owner):** color the figure's limbs apart, dark (green or blue) on head, body and one pair of legs, yellow and red on the arms and the other legs, matching the colors on the suit. It needs new breaks between body and straight legs, and maybe for parity between body and raised arms; the game's mark has both joined (checked on `x1bodyinst_d.dds`).
 - **Drawn:** `python3 -I models/logo_x01.py OUT.png`, four color versions, picture in `work/renders/x01-logo/`. The peace symbol needs head, body and both pairs of legs in one dark tone, plus a ring that also closes between the feet (the game's is open there).
@@ -19,14 +43,32 @@ Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now
 - Division uniforms come in blue, green, orange and yellow (`materials/clothes/instituteuniform/instuniform{f,m}dh_*.bgsm`), plus a black one (`instuniformf6_black`). Which division wears which was not checked.
 - The white is the game's own Institute paint (`materials/actors/powerarmor/x01*inst.bgsm`). Its torso texture has the Institute's mark and a stencil, "X01-I P10".
 
+## Looks (owner, 2026-12-29, ideas)
+- **Plates stay white; all the internal metal and the highlights go chrome.** (Replaces the proposal of chrome only where it moves or vents.)
+- **Institute applicators,** roundish pucks: a few on the forearm.
+- **Institute sensors,** cylinders: a few on the thighs.
+- **Institute storage devices** on the belt or back, maybe.
+- **Small blue nodes** at key places on the body, like the Chinese stealth suit's: a small nod to stealth and teleport.
+- To find on the Deck: the models for the applicators, sensors and storage; none are named in these notes yet.
+- The bare frame under the plates is a separate vanilla piece shared by every suit, so its metal stays as it is; only metal in our own pieces can go chrome.
+- **Where the blue goes (owner, from a front picture of the X-01): fittings the armor already has that do not look like bolts,** each with a small blue LED or a small curved lamp, so nothing is added to the outline:
+  - the round ring on the outside of each thigh;
+  - the double pip on each side of the chest, up by the collar;
+  - the round disc with two pips on the front of each pauldron (an arm piece).
+  - More candidates seen in the same picture (proposed): the small ring on each side of the hip plate, and the ring on each side of the lower ribs. Which piece they belong to is not checked; if it is the bare frame, leave them.
+  - Leave the four hex heads on each knee: those are bolts. The helmet has no such fitting in front, and none is needed (proposed).
+  - Proposed: one blue everywhere, and the thigh rings a little brighter, where the jumps are. Check whether these are modeled shapes or only painted on: a painted one needs a small lens laid over it, as on Cherry Bomb's leg lights (`../cherrybomb/notes.md`).
+
 ## Proposed looks
-- Satin white plates; chrome only where it moves or vents: knee discs, elbows, collar ring, helmet pipes.
+- Satin finish on the white.
 - One thin accent stripe and a small light a piece, in the color of its ability.
 - The stencil changed from P10 to P4-10, Pax's possible designation.
 - A tape line, moved here from the lasers: "It runs cooler this way. Don't ask where I learned that. I'm not completely sure myself."
 
 ## Open
-- Which ability goes on which piece, and in which color.
+- The color of each ability (proposal above).
+- What the beacon costs to make, and how long the cooldown is.
+- BioCommMesh is on Scrappy's helmet too: fine to share?
 - Whether overclock has a cost (owner: undecided).
 - Whether each piece still gets an extra slot, as on Aegis. Said before the change of direction.
 - Green or blue for the dark tone; what the arms wear.
