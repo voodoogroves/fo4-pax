@@ -2,6 +2,8 @@
 
 From a chat on the phone, 2026-12-28. **An idea: nothing built, no spot checked in the game files.** **(owner)** the owner said it or agreed to it; **(proposed)** the assistant's suggestion, not confirmed; *(web)* read on a wiki or guide.
 
+**The room and the roof, piece by piece: [`office-layout.md`](office-layout.md) (2026-12-28). Newer than "Inside" below.**
+
 ## The backstory
 - **Pax found the Boston office of a pre-war tool and arms company** and learned the trade from what was left there (owner). Pax never worked for it: the bombs fell about 200 years earlier.
 - The company is invented, and the Boston office too (owner). The model is R.F. Sedgley of Philadelphia, a real maker of guns and socket sets that built the Navy's punch-fired glove gun in World War II *(web: [Rock Island Auction](https://www.rockislandauction.com/riac-blog/sedgley-glove-gun))*.
@@ -51,5 +53,5 @@ It belongs to the weapon pack, which must work without PAX. So its tape is not i
 
 ## Open
 - Which place? Spot 1 above is ahead of the two areas in the table (2026-12-28).
-- The company's name.
+- The company's name. Not needed for the room: a logo is enough (proposed).
 - In 1.0 or after? Nothing else in 1.0 needs it (proposed: after, unless the interior turns out easy).
