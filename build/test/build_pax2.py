@@ -9,6 +9,7 @@ office, a room of our own, and back. Its own plugin, only Fallout4.esm as master
   (docs/collection/office.md).
 - The room is 2.5 by 1.5 vanilla tiles, built from office() by the plan in docs/collection/office-layout.md: shell and big furniture first. Its navmesh is ours too.
 - Its cell record, its navmesh's line in the game's list and its lamps start from vanilla ones (RelayTowerInt06, FraternalPost11501).
+- The scavenger hunt's marker test is in it too: hunt.py.
 Checks are in docs/collection/hunt.md. In the console: coc PAX2Office
 Game-derived output: keep it out of git.
 """
@@ -18,8 +19,9 @@ import struct
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 import esp  # noqa: E402
+import hunt  # noqa: E402
 import places  # noqa: E402
 from build_plugin import GAME, group, record, sub, text, u32  # noqa: E402
 
@@ -469,13 +471,13 @@ def build():
         ref(LADDER_REF, OUR_LADDER, LADDER_AT, leads_to(TRAPDOOR_REF, ARRIVAL), PERSISTENT),
         ref(UPPER_REF, LADDER_STATIC, UPPER_AT, flags=PERSISTENT),
         ref(CEILING_REF, OUR_HATCH, CEILING_AT, sub("XSCL", struct.pack("<f", HATCH_SIZE)), PERSISTENT),
-        ref(OUTSIDE_DOOR_REF, BLUE_DOOR, OUTSIDE_DOOR_AT, leads_to(ROOM_DOOR_REF, ROOM_LANDING), PERSISTENT)] + roof_things()
+        ref(OUTSIDE_DOOR_REF, BLUE_DOOR, OUTSIDE_DOOR_AT, leads_to(ROOM_DOOR_REF, ROOM_LANDING), PERSISTENT), hunt.marker()] + roof_things()
     street = b"".join(streets[cell] + places.children(6, cell, places.children(9, cell, b"".join(refs))) for cell, refs in by_cell(catwalk()).items())
     outside = places.children(1, COMMONWEALTH, everywhere + places.children(6, PERSISTENT_CELL, places.children(8, PERSISTENT_CELL, b"".join(garage_refs)))
                               + places.grup(block, places.grup(part, street)))
     outside = world + outside
     outside = b"GRUP" + struct.pack("<I4sIII", len(outside) + 24, b"WRLD", 0, 0, 0) + outside
-    body = group("MSWP", [swap()]) + group("CONT", containers()) + group("STAT", statics) + group("DOOR", bases) + group("NAVI", [navigation()]) + inside + outside
+    body = group("MSWP", [swap()]) + group("CONT", containers()) + group("STAT", statics) + group("DOOR", bases) + group("NAVI", [navigation()]) + inside + outside + group("QUST", [hunt.quest(LADDER_REF)])
 
     def things(at, end):
         n = 0

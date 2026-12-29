@@ -1,0 +1,183 @@
+Scriptname PAX:HuntTest extends Quest
+{The scavenger hunt's marker test (build/test/hunt.py, in PAX2.esp). Any find: go to Pax's Place. The training tape: the closest suit still missing. All nine: done.
+Console: cgf "PAX:HuntTest.Restart", "PAX:HuntTest.Where".}
+
+int phase                 ; 0 nothing found, 1 to Pax's Place, 2 hunting, 3 done
+int seen                  ; how many suits were found when the marker was last set
+int shown                 ; the suit it points to, -1 for none
+
+Quest Function Hunt() global
+	return Game.GetFormFromFile(0x8B0, "PAX2.esp") as Quest
+EndFunction
+
+Event OnQuestInit()
+	phase = 0
+	seen = -1
+	shown = -1
+	int n = 0
+	while n < 9
+		ObjectReference area = Elsewhere(n)
+		if area
+			Area(n).ForceRefTo(area)
+		endif
+		n += 1
+	endwhile
+	StartTimer(2.0)
+EndEvent
+
+Event OnTimer(int aiTimerID)
+	Check()
+	if phase < 3
+		StartTimer(2.0)
+	endif
+EndEvent
+
+ReferenceAlias Function Area(int n)
+	return GetAlias(1 + n) as ReferenceAlias
+EndFunction
+
+; The areas outside the base game, whose files the plugin does not name.
+ObjectReference Function Elsewhere(int n)
+	if n == 4
+		return Game.GetFormFromFile(0x02446D, "DLCNukaWorld.esm") as ObjectReference
+	elseif n == 5
+		return Game.GetFormFromFile(0x04C76A, "DLCNukaWorld.esm") as ObjectReference
+	endif
+	return None
+EndFunction
+
+int Function Count()
+	int found = 0
+	int n = 0
+	while n < 9
+		if PAX:Tapes.Found(n).GetValue() >= 1.0
+			found += 1
+		endif
+		n += 1
+	endwhile
+	return found
+EndFunction
+
+Function Check()
+	int found = Count()
+	bool trained = PAX:Tapes.FoundTraining().GetValue() >= 1.0
+	if phase == 0 && (found > 0 || trained)
+		phase = 1
+		SetActive()
+		if !trained
+			SetObjectiveDisplayed(10)
+		endif
+	endif
+	if phase == 1 && trained
+		phase = 2
+		if IsObjectiveDisplayed(10)
+			SetObjectiveCompleted(10)
+		endif
+	endif
+	if phase == 2 && found != seen
+		seen = found
+		Point()
+	endif
+EndFunction
+
+; Only after a find, so the marker never jumps while you walk.
+Function Point()
+	if shown >= 0 && PAX:Tapes.Found(shown).GetValue() >= 1.0
+		SetObjectiveCompleted(20 + shown)
+		shown = -1
+	endif
+	int next = Closest()
+	if next == shown && next >= 0
+		return
+	endif
+	if shown >= 0
+		SetObjectiveDisplayed(20 + shown, false)
+	endif
+	shown = next
+	if next >= 0
+		SetObjectiveDisplayed(20 + next, true, true)
+	else
+		phase = 3
+		CompleteQuest()
+		Debug.Notification("Pax's Scavenger Hunt: every suit found.")
+	endif
+EndFunction
+
+; Same land first, then distance on the map: distances between two lands mean nothing. Indoors has no land and no place on the map, so it is measured from Pax's Place.
+int Function Closest()
+	Actor player = Game.GetPlayer()
+	ObjectReference from = player
+	if player.IsInInterior()
+		from = (GetAlias(0) as ReferenceAlias).GetReference()
+	endif
+	int land = Land(from)
+	int best = -1
+	float least = 0.0
+	int n = 0
+	while n < 9
+		if PAX:Tapes.Found(n).GetValue() < 1.0
+			ObjectReference there = Area(n).GetReference()
+			if there
+				float x = (there.GetPositionX() - from.GetPositionX()) / 1000.0
+				float y = (there.GetPositionY() - from.GetPositionY()) / 1000.0
+				float far = x * x + y * y
+				if Land(there) != land
+					far += 1000000.0
+				endif
+				if best < 0 || far < least
+					best = n
+					least = far
+				endif
+			endif
+		endif
+		n += 1
+	endwhile
+	return best
+EndFunction
+
+; Which game file the outdoors belongs to: Nuka-World's small maps count as Nuka-World.
+int Function Land(ObjectReference what)
+	WorldSpace outdoors = what.GetWorldSpace()
+	if !outdoors
+		return 0
+	endif
+	return outdoors.GetFormID() / 16777216
+EndFunction
+
+; Console: as if nothing was ever found, and the hunt from the start.
+Function Restart() global
+	Quest hunt = Hunt()
+	hunt.Stop()
+	int tries = 0
+	while !hunt.IsStopped() && tries < 50
+		Utility.WaitMenuMode(0.1)
+		tries += 1
+	endwhile
+	PAX:Tapes.Lock()
+	hunt.Reset()
+	bool started = hunt.Start()
+	Debug.Notification("Hunt restarted: " + started)
+EndFunction
+
+; Console: what the script thinks.
+Function Where() global
+	(Hunt() as PAX:HuntTest).Report()
+EndFunction
+
+Function Report()
+	string text = "Phase " + phase + ", found " + Count() + ", pointing to " + shown
+	int n = 0
+	while n < 9
+		ObjectReference there = Area(n).GetReference()
+		text += ". " + PAX:Tapes.Name(n)
+		if !there
+			text += " HAS NO AREA"
+		elseif Land(there) != Land(Game.GetPlayer())
+			text += " elsewhere"
+		else
+			text += " " + (Math.sqrt(Math.pow(there.GetPositionX() - Game.GetPlayer().GetPositionX(), 2.0) + Math.pow(there.GetPositionY() - Game.GetPlayer().GetPositionY(), 2.0)) / 70.0) as int + " m"
+		endif
+		n += 1
+	endwhile
+	Debug.MessageBox(text)
+EndFunction

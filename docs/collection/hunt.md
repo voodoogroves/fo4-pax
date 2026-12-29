@@ -23,7 +23,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 - **Pax's Place found first:** taking the tape starts the hunt at phase 2.
 - **Every suit found before going there:** taking the tape finishes the hunt.
 - **Move the marker only after a find or when the training tape is taken,** so it does not jump while walking.
-- **The two Nuka-World tapes** (Pack Pouncer, Dark Whisperer) come last, unless the player is there: distances between separate maps mean nothing.
+- **The two Nuka-World tapes** (Pack Pouncer, Dark Whisperer) come last, unless the player is there: distances between separate maps mean nothing. The same for Pharos if it moves to Far Harbor.
 - A set unlocked in Spoilers drops off the list and counts as collected.
 - A count, such as "3 of 9", taken from the list of suits and not a fixed number.
 
@@ -32,6 +32,24 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 - A quest with a few stages and objectives. The tapes' own flags (`PAX:Tapes.Found`) stay the record of what is found; the quest only reads them.
 - **"Nearest" needs our own script.** A Skyrim wiki says the built-in "closest" choice for a quest alias only searches the loaded area. So: keep an outdoor position for each tape, compare with the player's, mark the closest one missing. Sapper's tape is indoors: use its door outside.
 - **To find:** how the marker is moved, one alias refilled or one objective per tape.
+
+### The marker test (installed 2026-12-29 in PAX2, not played)
+
+`build/test/hunt.py` and `papyrus/PAX/HuntTest.psc`: the whole quest in small, in the test plugin. PAX and PAX2 both ticked.
+
+- **One objective per suit, each with its own target,** so nothing has to move: the closest one shows, the others stay hidden. It answers "one alias refilled or one objective per tape", if it works.
+- **The targets are the game's own map markers,** 535 to 6300 units (up to 90 m) from their tapes. They name an area and need no new references, in a DLC too. Ticonderoga's starts disabled, so that one is ours.
+- The test looks every 2 seconds for a change in the flags. The real one should be told by `PAX:Tapes.Unlock`.
+
+In the console (`Restart` also locks every suit again, so use a save you don't mind):
+`cgf "PAX:HuntTest.Restart"`, `cgf "PAX:Tapes.Unlock" 0` (a find, by number, 0 to 8), `cgf "PAX:Tapes.UnlockTraining"` (stands in for the tape at Pax's Place), `cgf "PAX:HuntTest.Where"` (what the script thinks, with distances).
+
+- [ ] A find starts the quest, and the marker leads to the Back Bay garage
+- [ ] The training switches it to the closest suit
+- [ ] Unlocking that suit completes it and moves the marker to the next closest
+- [ ] From the Commonwealth, the two Nuka-World ones come last and the marker leads to the way there
+- [ ] It survives a save and reload
+- [ ] All nine: the quest completes
 
 ## The room
 

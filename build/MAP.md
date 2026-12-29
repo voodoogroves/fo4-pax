@@ -86,6 +86,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 | `bash` | PAX itself (`bash.sh --remove` takes it out) | Which signals a bash gives a script (played 2026-12-24: `HitFrame` with a gun out) |
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
+| `pax2` (`build_pax2.py`, `hunt.py`) | PAX2 | Pax's Place, and the scavenger hunt's marker test (`papyrus/PAX/HuntTest.psc`; needs PAX ticked too). Not played |
 | `training` | PAX Training Test | The training menu tape, and a perk that works only in power armor (both passed 2026-12-27) |
 | `whisperer` | PAX Whisperer Test | Retired 2026-12-17: folded into main PAX, scripts gone |
 | `widelamp` | PAX Wide Lamp Test | Pharos: the beacon on the T-51 helmet (current; overrides vanilla records, never ship) |
