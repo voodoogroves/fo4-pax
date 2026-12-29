@@ -54,8 +54,10 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **Where the blue goes (owner, from a front picture of the X-01): fittings the armor already has that do not look like bolts,** each with a small blue LED or a small curved lamp, so nothing is added to the outline:
   - the round ring on the outside of each thigh;
   - the double pip on each side of the chest, up by the collar;
-  - the round disc with two pips on the front of each pauldron (an arm piece).
-  - More candidates seen in the same picture (proposed): the small ring on each side of the hip plate, and the ring on each side of the lower ribs. Which piece they belong to is not checked; if it is the bare frame, leave them.
+  - the round disc with two pips on the front of each pauldron (an arm piece);
+  - the two small rings at the groin, one on each side of the hip plate.
+  - One more candidate in the same picture (proposed): the ring on each side of the lower ribs.
+  - To check: whether the groin and rib rings belong to the torso piece or to the bare frame. The frame is shared by every suit, so lights there would need a small part of our own on the torso.
   - Leave the four hex heads on each knee: those are bolts. The helmet has no such fitting in front, and none is needed (proposed).
   - Proposed: one blue everywhere, and the thigh rings a little brighter, where the jumps are. Check whether these are modeled shapes or only painted on: a painted one needs a small lens laid over it, as on Cherry Bomb's leg lights (`../cherrybomb/notes.md`).
 
