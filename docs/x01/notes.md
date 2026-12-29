@@ -51,7 +51,13 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **Small blue nodes** at key places on the body, like the Chinese stealth suit's: a small nod to stealth and teleport.
 - To find on the Deck: the models for the applicators, sensors and storage; none are named in these notes yet.
 - The bare frame under the plates is a separate vanilla piece shared by every suit, so its metal stays as it is; only metal in our own pieces can go chrome.
-- Proposed for the nodes: back of the neck, breastbone, wrists, knees and ankles, all the same blue; brighter on the legs, where the jumps are. The colored stripes stay separate from them.
+- **Where the blue goes (owner, from a front picture of the X-01): fittings the armor already has that do not look like bolts,** each with a small blue LED or a small curved lamp, so nothing is added to the outline:
+  - the round ring on the outside of each thigh;
+  - the double pip on each side of the chest, up by the collar;
+  - the round disc with two pips on the front of each pauldron (an arm piece).
+  - More candidates seen in the same picture (proposed): the small ring on each side of the hip plate, and the ring on each side of the lower ribs. Which piece they belong to is not checked; if it is the bare frame, leave them.
+  - Leave the four hex heads on each knee: those are bolts. The helmet has no such fitting in front, and none is needed (proposed).
+  - Proposed: one blue everywhere, and the thigh rings a little brighter, where the jumps are. Check whether these are modeled shapes or only painted on: a painted one needs a small lens laid over it, as on Cherry Bomb's leg lights (`../cherrybomb/notes.md`).
 
 ## Proposed looks
 - Satin finish on the white.
