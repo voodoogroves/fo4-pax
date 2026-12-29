@@ -125,6 +125,7 @@ First idea (owner, 2026-12-26): one area, one slow and direct, one fast for each
 - **40mm on Aegis (proposed):** the smoke canisters' lobbed aim (`ReturnFire.psc`) should serve.
 - **X-01, look (owner):** borrow from Automatron's Voltaic robot parts, which boost energy damage. Proposed: as trim, since the scrolling lightning on them is busy enough that a mod exists to remove it *(web, Nexus 13926)*; its color could show laser or ion; a small energy bonus a piece, bigger if it covers only the pods. Yardstick: the Tesla T-60 gives +5% a piece on three pieces *(web)*. To read on the Deck: Voltaic's real numbers, and whether the lightning still moves on armor.
 - **X-01, ion (proposed):** if ion is only ammo and color, recolor a laser and the Creation Club Ion Gun is not needed.
+- **X-01, blue Institute lasers (owner, 2026-12-28: an idea, if the suit is made):** Pax knew, stole or worked out the technology, and the mod never says which ([`../lore/notes.md`](../lore/notes.md), "Who Pax is"). Proposed: take the look, not the damage, since Institute lasers hit softer; blue may also settle the ion color.
 - **X-01:** comes after Aegis, with the slot in [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". It takes fusion cells.
 - **Feel (owner):** periodic, slower, bigger hits; possibly faster ones too, at lower damage.
 - **Ion Gun:** Creation Club. Automatic, burns fusion cores, can be modded into a rifle *(web)*. Its pack would become a requirement. Which pack, and its record: look on the Deck.

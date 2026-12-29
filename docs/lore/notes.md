@@ -11,6 +11,20 @@ State, next steps and open questions are in [`../handoff.md`](../handoff.md). De
 - **Tag lines:** "Peace is a feature. Armor is how you get it." / "A peaceful life starts with protection."
 - Spares, not chosen: "Peace through superior plating."; "Every suit has a story. Somebody left the notes lying around."; "Start with a wreck. Finish with a deterrent."
 
+## Who Pax is (owner, 2026-12-28)
+
+- **Indeterminate, always "they".** Gender is not important for Pax. Older notes that say "he" are out of date.
+- If the player ever sees Pax, it is in power armor, with a heavily modulated voice.
+- **The secret truth: Pax is a genderless synth or something similar,** slim, between male and female. The mod hints and never confirms it.
+- It would explain blue Institute lasers on a later X-01: Pax knew, stole or worked them out ([`../kaiju/notes.md`](../kaiju/notes.md), "The guns").
+- No spoiler handling in this repo: anyone who digs through it could take the mod apart too. The same goes for the cheat terminal; we do not build around it.
+
+Proposed, not confirmed:
+- An older synth rather than a Gen 3: the Gen 2 body is already slim and genderless. Close to Nick Valentine, so keep it a hint.
+- Never out of the armor, so no body to build.
+- Clues in the office ([`../collection/office-layout.md`](../collection/office-layout.md)): a Railroad sign by the roof door, a place setting never used, a synth drawing with notes a bit too personal, a stripped Institute laser. Sapper's tape already lies in the Railroad's safehouse.
+- A line for the X-01: "Blue ones run cooler. Don't ask where I learned that. I'm not completely sure myself."
+
 ## Holotapes and recipes (owner, 2026-11-29)
 
 - One PAX holotape that gathers sections. An engineer has been leaving tapes around.

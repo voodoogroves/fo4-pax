@@ -61,6 +61,5 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 - Pax's office, a hideout in Boston: an idea in [`office.md`](office.md). Where, and in 1.0 or after?
 - Kaiju: in 1.0 or after? (Aegis is after.)
 - The stories and special materials for each suit: the next thing to write.
-- Pax: he or she?
 - **Tape colors** (owner, 2026-12-28): the ten tapes wear Bulwark's hazard orange with bone, so they stand out and read as PAX's own. **Built 2026-12-28, not played** (`models/maketape.py`, `build/tape-paint.sh`): our own copy of the vanilla holotape's model and color texture; vanilla holotapes are untouched.
 - **A small pulsing light on the tapes** (owner, 2026-12-28: a slow flash, more like a pulse): an orange bulb with a soft halo in the middle of the grey disc, on all ten (`models/tapeled.py`, run by `build/tape-paint.sh`). **Look picked in game 2026-12-28** over a bulb without the halo; an earlier green one read as blue. The strengths, color and timing are the constants at the top of the script.
