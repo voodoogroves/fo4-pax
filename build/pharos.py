@@ -12,7 +12,7 @@ helmet (a light node only works in a headlamp model) and shines from the lantern
 Recon Sensors: vanilla only asks whether the player has the effect (AliasTargetingScopeScript), so the left arm wears the vanilla enchantment as it is.
 Sensor Array is a plain Perception mod for helmets: the right arm has our copy with an arm's target keywords. Both legs hold the vanilla Calibrated Shocks.
 The flash's model is ours too: models/writeflash.py, the pulse grenade's without the electricity.
-Ids: Pharos's block, 0x02000A20 to 0x02000A5F; never reused. Retired: 0x02000A2E, 0x02000A37 and 0x02000A38 (the torso test's second length).
+Ids: Pharos's block, 0x03000A20 to 0x03000A5F; never reused. Retired: 0x03000A2E, 0x03000A37 and 0x03000A38 (the torso test's second length).
 """
 import struct
 
@@ -24,13 +24,13 @@ from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("pharos")
 
-FLASH_EFFECT, FLASH_ENCH, FLASH_GUN, FLASH_SHOT = 0x02000A20, 0x02000A21, 0x02000A22, 0x02000A23
-FLASH_BLAST, BLAST_ENCH, HIT_EFFECT, STAGGER = 0x02000A24, 0x02000A25, 0x02000A26, 0x02000A27
-FLASH_LIGHT, FLASH_SCREEN = 0x02000A28, 0x02000A29
-BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x02000A2A, 0x02000A2B, 0x02000A2C, 0x02000A2D
-NAMING, SENSOR_ARM = 0x02000A34, 0x02000A44                 # one set of naming rules for all six; Sensor Array for an arm
-BEACON_EFFECT, BEACON_ENCH, BEACON_SPELL = 0x02000A45, 0x02000A46, 0x02000A47
-HELMET_ADDON, VANILLA_ADDON = 0x02000A48, 0x140C48
+FLASH_EFFECT, FLASH_ENCH, FLASH_GUN, FLASH_SHOT = 0x03000A20, 0x03000A21, 0x03000A22, 0x03000A23
+FLASH_BLAST, BLAST_ENCH, HIT_EFFECT, STAGGER = 0x03000A24, 0x03000A25, 0x03000A26, 0x03000A27
+FLASH_LIGHT, FLASH_SCREEN = 0x03000A28, 0x03000A29
+BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x03000A2A, 0x03000A2B, 0x03000A2C, 0x03000A2D
+NAMING, SENSOR_ARM = 0x03000A34, 0x03000A44                 # one set of naming rules for all six; Sensor Array for an arm
+BEACON_EFFECT, BEACON_ENCH, BEACON_SPELL = 0x03000A45, 0x03000A46, 0x03000A47
+HELMET_ADDON, VANILLA_ADDON = 0x03000A48, 0x140C48
 # The helmet leaves the whole head free, hair too, as Cherry Bomb's bowl does: the grille shows it. With the T-51's slots there was no head in it, and with
 # only the hair hidden the wearer was bald (owner, both 2026-12-25).
 HELMET_SLOTS = cherrybomb.HELMET_SLOTS
@@ -45,12 +45,12 @@ BEACON_RESIST, BEACON_SECONDS = 50.0, 8                    # damage and energy e
 RESIST_DAMAGE, RESIST_ENERGY, PLAIN_SPELL = 0x36940, 0x22699F, 0x1FE6AE      # FortifyDamageResist, FortifyResistEnergyFood; the spell whose settings Berserker's cry copies too
 
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, Lining E (+80 damage, +80 energy), Misc mod, whose recipe the mod costs, worn enchantment
-PIECES = (("torso", "PAXPharosTorso", 0x140C51, T51_TORSO, TORSO_MOD, 0x02000A30, 0x02000A31, "PharosTorso", 0x179D37, None, MEDIC, FLASH_ENCH),
-          ("left arm", "PAXPharosArmLeft", 0x140C4C, 0x1739BE, 0x02000A3F, 0x02000A32, 0x02000A33, "PharosLeftArm", 0x179D3D, None, RECON, RECON_ENCH),
-          ("right arm", "PAXPharosArmRight", 0x140C4D, 0x1739C0, 0x02000A40, 0x02000A39, 0x02000A3A, "PharosRightArm", 0x179D3D, SENSOR_ARM, SENSOR, None),
-          ("left leg", "PAXPharosLegLeft", 0x140C4F, 0x1739BF, 0x02000A41, 0x02000A3B, 0x02000A3C, "PharosLeftLeg", 0x179D40, SHOCKS, SHOCKS, None),
-          ("right leg", "PAXPharosLegRight", 0x140C50, 0x1739C1, 0x02000A42, 0x02000A3D, 0x02000A3E, "PharosRightLeg", 0x179D40, SHOCKS, SHOCKS, None),
-          ("helmet", "PAXPharosHelmet", 0x140C4E, 0x1739BD, 0x02000A43, 0x02000A35, 0x02000A36, "PharosHelmet", 0x179D3A, None, None, BEACON_ENCH))
+PIECES = (("torso", "PAXPharosTorso", 0x140C51, T51_TORSO, TORSO_MOD, 0x03000A30, 0x03000A31, "PharosTorso", 0x179D37, None, MEDIC, FLASH_ENCH),
+          ("left arm", "PAXPharosArmLeft", 0x140C4C, 0x1739BE, 0x03000A3F, 0x03000A32, 0x03000A33, "PharosLeftArm", 0x179D3D, None, RECON, RECON_ENCH),
+          ("right arm", "PAXPharosArmRight", 0x140C4D, 0x1739C0, 0x03000A40, 0x03000A39, 0x03000A3A, "PharosRightArm", 0x179D3D, SENSOR_ARM, SENSOR, None),
+          ("left leg", "PAXPharosLegLeft", 0x140C4F, 0x1739BF, 0x03000A41, 0x03000A3B, 0x03000A3C, "PharosLeftLeg", 0x179D40, SHOCKS, SHOCKS, None),
+          ("right leg", "PAXPharosLegRight", 0x140C50, 0x1739C1, 0x03000A42, 0x03000A3D, 0x03000A3E, "PharosRightLeg", 0x179D40, SHOCKS, SHOCKS, None),
+          ("helmet", "PAXPharosHelmet", 0x140C4E, 0x1739BD, 0x03000A43, 0x03000A35, 0x03000A36, "PharosHelmet", 0x179D3A, None, None, BEACON_ENCH))
 ORANGE_MENTATS = 0x518C5                                     # +5 Perception: his special ingredient (owner, 2026-12-28), on the arm that raises Perception
 LANTERN, LIGHT_BULB, CAMERA, MAGNIFIER, MICROSCOPE = 0x96A21, 0x5A0D3, 0x59A83, 0x11DA13, 0x59AEB
 COPPER, LEAD = 0x1fa9c, 0x1faad                             # components

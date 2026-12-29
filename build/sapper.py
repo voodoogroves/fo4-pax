@@ -10,8 +10,8 @@ nothing to swap at the workbench but paint, which cannot change the look (the mo
   - left arm: Dense, in our copy of its Lining C; right arm: the vanilla T-51 Optimized Bracers;
   - left leg: the vanilla T-51 Calibrated Shocks; right leg: the stagger reduction build/berserker.py makes.
 Recipes: the T-51 piece, the vanilla recipes of its lining and mods, and the tools it wears.
-Ids: 0x02000955 to 0x02000958 (the torso's, and the naming rules for all six), then Sapper's block, 0x020009E0 to 0x02000A1F; never reused.
-0x020009F9 (which of the sight's three test looks), 0x020009F0 (the left leg's Kinetic Dynamo until 2026-12-26) and 0x020009FA (Optimized Servos for an arm, a few minutes that day) are retired.
+Ids: 0x03000955 to 0x03000958 (the torso's, and the naming rules for all six), then Sapper's block, 0x030009E0 to 0x03000A1F; never reused.
+0x030009F9 (which of the sight's three test looks), 0x030009F0 (the left leg's Kinetic Dynamo until 2026-12-26) and 0x030009FA (Optimized Servos for an arm, a few minutes that day) are retired.
 """
 import struct
 
@@ -24,9 +24,9 @@ from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, script_eff
 from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("sapper")
-NAMING, DENSE_LINING = 0x02000958, 0x020009EF
-HANDY_PERK, HANDY_EFFECT, HANDY_SCRIPT, HANDY_ENCH, MORE_TOOLS = 0x020009F1, 0x020009F2, 0x020009F3, 0x020009F4, 0x020009F5
-SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x020009F6, 0x020009F7, 0x020009F8
+NAMING, DENSE_LINING = 0x03000958, 0x030009EF
+HANDY_PERK, HANDY_EFFECT, HANDY_SCRIPT, HANDY_ENCH, MORE_TOOLS = 0x030009F1, 0x030009F2, 0x030009F3, 0x030009F4, 0x030009F5
+SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x030009F6, 0x030009F7, 0x030009F8
 LINING_ARM, LINING_LEG, LINING_TORSO, LINING_HELMET = 0x179D3B, 0x179D3E, 0x179D35, 0x179D38      # Lining C
 KINETIC, BRACERS, SHOCKS = 0x1D0331, 0x17A5A6, 0x17A5B2     # T-51 mods: Kinetic Dynamo (only for the torso's price), Optimized Bracers, Calibrated Shocks
 DENSE, DENSE_COST, STAGGER_COST = 0x245B14, 0x245B10, 0x245AE7      # as in build/juggernaut.py
@@ -47,12 +47,12 @@ EXTRAS = {"torso": ((cherrybomb.CONNECTING_ROD, 3), (EXTINGUISHER, 2), (FRAG_GRE
           "left leg": ((HAMMER, 1),), "right leg": ((WRENCH_1, 1),), "helmet": ()}
 
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, its vanilla Lining C, the lining it wears, Misc mod, whose recipes the mods cost, worn enchantment
-PIECES = (("torso", "PAXSapperTorso", 0x140C51, 0x1739BC, 0x02000955, 0x02000956, 0x02000957, "SapperTorso", LINING_TORSO, None, None, (KINETIC,), HANDY_ENCH),
-          ("left arm", "PAXSapperArmLeft", 0x140C4C, 0x1739BE, 0x020009E0, 0x020009E1, 0x020009E2, "SapperLeftArm", LINING_ARM, DENSE_LINING, None, (DENSE_COST,), None),
-          ("right arm", "PAXSapperArmRight", 0x140C4D, 0x1739C0, 0x020009E3, 0x020009E4, 0x020009E5, "SapperRightArm", LINING_ARM, None, BRACERS, (BRACERS,), None),
-          ("left leg", "PAXSapperLegLeft", 0x140C4F, 0x1739BF, 0x020009E6, 0x020009E7, 0x020009E8, "SapperLeftLeg", LINING_LEG, None, SHOCKS, (SHOCKS,), None),
-          ("right leg", "PAXSapperLegRight", 0x140C50, 0x1739C1, 0x020009E9, 0x020009EA, 0x020009EB, "SapperRightLeg", LINING_LEG, None, None, (STAGGER_COST,), berserker.STAGGER_ENCH),
-          ("helmet", "PAXSapperHelmet", 0x140C4E, 0x1739BD, 0x020009EC, 0x020009ED, 0x020009EE, "SapperHelmet", LINING_HELMET, None, None, (), SIGHT_ENCH))
+PIECES = (("torso", "PAXSapperTorso", 0x140C51, 0x1739BC, 0x03000955, 0x03000956, 0x03000957, "SapperTorso", LINING_TORSO, None, None, (KINETIC,), HANDY_ENCH),
+          ("left arm", "PAXSapperArmLeft", 0x140C4C, 0x1739BE, 0x030009E0, 0x030009E1, 0x030009E2, "SapperLeftArm", LINING_ARM, DENSE_LINING, None, (DENSE_COST,), None),
+          ("right arm", "PAXSapperArmRight", 0x140C4D, 0x1739C0, 0x030009E3, 0x030009E4, 0x030009E5, "SapperRightArm", LINING_ARM, None, BRACERS, (BRACERS,), None),
+          ("left leg", "PAXSapperLegLeft", 0x140C4F, 0x1739BF, 0x030009E6, 0x030009E7, 0x030009E8, "SapperLeftLeg", LINING_LEG, None, SHOCKS, (SHOCKS,), None),
+          ("right leg", "PAXSapperLegRight", 0x140C50, 0x1739C1, 0x030009E9, 0x030009EA, 0x030009EB, "SapperRightLeg", LINING_LEG, None, None, (STAGGER_COST,), berserker.STAGGER_ENCH),
+          ("helmet", "PAXSapperHelmet", 0x140C4E, 0x1739BD, 0x030009EC, 0x030009ED, 0x030009EE, "SapperHelmet", LINING_HELMET, None, None, (), SIGHT_ENCH))
 LAMP_MOD = 0x16B6E6                                        # the game's own T-51 headlamp, as on Cherry Bomb
 
 

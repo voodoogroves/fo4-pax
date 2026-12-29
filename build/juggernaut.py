@@ -9,7 +9,7 @@ The left arm's ram plate: a melee hit caught on a block (not a gun bash) lets of
 (papyrus/PAX/RamPlate.psc, on its worn enchantment; `ram`).
 The torso's countermeasures: under 35% health smoke, a stagger all round, half damage for a while and a Stimpak (papyrus/PAX/Countermeasures.psc; `counter`).
 The helmet's return fire: three pairs of small missiles at the feet of the farthest shooter in front, a stagger and very little damage each (papyrus/PAX/ReturnFire.psc; `return_fire`).
-Ids: Juggernaut's block, 0x02000B00 to 0x02000B5F; never reused.
+Ids: Juggernaut's block, 0x03000B00 to 0x03000B5F; never reused.
 """
 import struct
 
@@ -21,15 +21,15 @@ from build_plugin import CHEMLAB, PAX_CATEGORY, attached_script, fields_of, nami
 from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("juggernaut")
-NAMING, DENSE_LINING, REACTIVE_ARM = 0x02000B00, 0x02000B13, 0x02000B14
-RAM_EFFECT, RAM_ENCH, RAM_STAGGER, RAM_BURST = 0x02000B18, 0x02000B19, 0x02000B1A, 0x02000B1B
-COUNTER_EFFECT, COUNTER_ENCH, COUNTER_PERK, COUNTER_SMOKE = 0x02000B1C, 0x02000B1D, 0x02000B1E, 0x02000B1F
+NAMING, DENSE_LINING, REACTIVE_ARM = 0x03000B00, 0x03000B13, 0x03000B14
+RAM_EFFECT, RAM_ENCH, RAM_STAGGER, RAM_BURST = 0x03000B18, 0x03000B19, 0x03000B1A, 0x03000B1B
+COUNTER_EFFECT, COUNTER_ENCH, COUNTER_PERK, COUNTER_SMOKE = 0x03000B1C, 0x03000B1D, 0x03000B1E, 0x03000B1F
 PLUME = 0x36182                                            # FXSmokeStackSteamSmall
 EMERGENCY, DAMAGE_TAKEN = 0x8427A, 0.5                     # PA_EmergencyProtocols, the perk that halves damage; what ours leaves of it. 0.4 was too much, 0.75 too little against gunners (owner, 2026-12-26)
-RETURN_EFFECT, RETURN_ENCH = 0x02000B20, 0x02000B21       # B22 and B23 were the one straight launcher and its missile
-RETURN_BLAST, RETURN_SMOKE = 0x02000B24, 0x02000B28
-RETURN_GUN, RETURN_SHOT = 0x02000B30, 0x02000B50           # the first of 11 each, by speed; B29, B3B to B45 and B5B to B65 were a second look
-RETURN_HURT, RETURN_HIT, RETURN_SPELL = 0x02000B25, 0x02000B26, 0x02000B27
+RETURN_EFFECT, RETURN_ENCH = 0x03000B20, 0x03000B21       # B22 and B23 were the one straight launcher and its missile
+RETURN_BLAST, RETURN_SMOKE = 0x03000B24, 0x03000B28
+RETURN_GUN, RETURN_SHOT = 0x03000B30, 0x03000B50           # the first of 11 each, by speed; B29, B3B to B45 and B5B to B65 were a second look
+RETURN_HURT, RETURN_HIT, RETURN_SPELL = 0x03000B25, 0x03000B26, 0x03000B27
 HAND_MISSILE, SMALL_BLAST = 0x216361, 0x216359             # SentryHandProjectileMissle, a small rocket that flies straight, and its ExplosionMissileShellSmallSentry
 RETURN_SPEEDS = [700.0 * 1.15 ** n for n in range(11)]     # Slowest, Faster and Bands in ReturnFire.psc have to match
 RETURN_GRAVITY, RETURN_REACH = 2.0, 300.0                  # as the sentry's cluster shells; pull in ReturnFire.psc goes with it
@@ -41,18 +41,18 @@ REACTIVE, ARM_LIKE = 0x1D031E, 0x17A5A6                    # PA_T51_Torso_Misc_R
 DENSE, DENSE_COST = 0x245B14, 0x245B10                     # the regular armor mod for a torso; its light metal version, the one with a recipe
 STAGGER_COST = 0x245AE7                                    # the same for Pneumatic
 LEG_LINING = 0x17D6FB
-LAMP_MOD = 0x16B6E6                                        # the game's own T-51 headlamp, untouched, as on Cherry Bomb. Ids 0x02000B15 to 0x02000B17 (our red copy, never seen lit) are retired
+LAMP_MOD = 0x16B6E6                                        # the game's own T-51 headlamp, untouched, as on Cherry Bomb. Ids 0x03000B15 to 0x03000B17 (our red copy, never seen lit) are retired
 STEEL = sentry.STEEL
 EXTRAS = {part: ((STEEL, 20 if part == "torso" else 10),) for part in settext.PARTS}      # the plating (proposed)
 
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, its vanilla Lining F, the lining it wears, Misc mod, whose recipes the mods cost,
 # worn enchantment, added health: what the T-51 piece and its Lining F have together
-PIECES = (("torso", "PAXJuggernautTorso", 0x140C51, 0x1739BC, 0x02000B01, 0x02000B07, 0x02000B0D, "JuggernautTorso", 0x17D6FE, None, None, (), COUNTER_ENCH, 320 + 300),
-          ("left arm", "PAXJuggernautArmLeft", 0x140C4C, 0x1739BE, 0x02000B02, 0x02000B08, 0x02000B0E, "JuggernautLeftArm", 0x17D6FA, None, None, (), RAM_ENCH, 80 + 75),
-          ("right arm", "PAXJuggernautArmRight", 0x140C4D, 0x1739C0, 0x02000B03, 0x02000B09, 0x02000B0F, "JuggernautRightArm", 0x17D6FA, None, REACTIVE_ARM, (REACTIVE,), None, 80 + 75),
-          ("left leg", "PAXJuggernautLegLeft", 0x140C4F, 0x1739BF, 0x02000B04, 0x02000B0A, 0x02000B10, "JuggernautLeftLeg", LEG_LINING, DENSE_LINING, None, (DENSE_COST,), None, 80 + 75),
-          ("right leg", "PAXJuggernautLegRight", 0x140C50, 0x1739C1, 0x02000B05, 0x02000B0B, 0x02000B11, "JuggernautRightLeg", LEG_LINING, None, None, (STAGGER_COST,), berserker.STAGGER_ENCH, 80 + 75),
-          ("helmet", "PAXJuggernautHelmet", 0x140C4E, 0x1739BD, 0x02000B06, 0x02000B0C, 0x02000B12, "JuggernautHelmet", 0x17D6F9, None, None, (), RETURN_ENCH, 80 + 75))
+PIECES = (("torso", "PAXJuggernautTorso", 0x140C51, 0x1739BC, 0x03000B01, 0x03000B07, 0x03000B0D, "JuggernautTorso", 0x17D6FE, None, None, (), COUNTER_ENCH, 320 + 300),
+          ("left arm", "PAXJuggernautArmLeft", 0x140C4C, 0x1739BE, 0x03000B02, 0x03000B08, 0x03000B0E, "JuggernautLeftArm", 0x17D6FA, None, None, (), RAM_ENCH, 80 + 75),
+          ("right arm", "PAXJuggernautArmRight", 0x140C4D, 0x1739C0, 0x03000B03, 0x03000B09, 0x03000B0F, "JuggernautRightArm", 0x17D6FA, None, REACTIVE_ARM, (REACTIVE,), None, 80 + 75),
+          ("left leg", "PAXJuggernautLegLeft", 0x140C4F, 0x1739BF, 0x03000B04, 0x03000B0A, 0x03000B10, "JuggernautLeftLeg", LEG_LINING, DENSE_LINING, None, (DENSE_COST,), None, 80 + 75),
+          ("right leg", "PAXJuggernautLegRight", 0x140C50, 0x1739C1, 0x03000B05, 0x03000B0B, 0x03000B11, "JuggernautRightLeg", LEG_LINING, None, None, (STAGGER_COST,), berserker.STAGGER_ENCH, 80 + 75),
+          ("helmet", "PAXJuggernautHelmet", 0x140C4E, 0x1739BD, 0x03000B06, 0x03000B0C, 0x03000B12, "JuggernautHelmet", 0x17D6F9, None, None, (), RETURN_ENCH, 80 + 75))
 
 
 def lining_health(lining):

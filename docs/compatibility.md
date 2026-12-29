@@ -19,13 +19,13 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
   - `NukaWorldNukaTownUSAGate01` (`01003197`, DLCNukaWorld.esm; its worldspace record `0100290F` comes along): the Pack Pouncer tape.
   - **Checked 2026-12-27 against 407 plugin files on the owner's machine:** only two edit any of these cells, `ccsbjfo4001-solarflare.esl` (`0000E173`) and `ccsbjfo4002_manwellrifle.esl` (`0000DD0E`). Neither changes anything our copies lose, and nothing of theirs is near a tape.
   - DLCRobot.esm and DLCCoast.esm ship newer visibility data for `0000E438` and `0000E01F`; our copies carry their dates (`VISIBILITY` in `build/places.py`).
-- New records only (own ID range `0x020008xx` to `0x020009xx`, the high byte 02 because Nuka-World is the second master): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
+- New records only (own ID range `0x030008xx` to `0x030009xx`, the high byte 03 because there are three masters): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 
 ## Files
 - All under our own folders: `Meshes\PAX` (60 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`Defend`, `CherryLauncher`, `SuperDisguise`, `SuperPiece`, `SuperHelmet`, `TorsoVolley`, `SentryTaunt`, `BerserkerRoar`, `PouncerSputter`, `WhispererPulse`, `WhispererReach`, `WhispererRoar`). No vanilla path is replaced.
 - The build needs Nuka-World and the handmade shotgun Creation Club content (README). Whether the shipped files need them to run is not checked, except: the Big Brother helmet's cowl uses Far Harbor's textures (handoff, 2026-12-01).
-- **Pharos uses other content's textures and materials** (2026-12-25), so without them those parts show wrong: Far Harbor (diver helmet, tank, beacon pole, buoy), Automatron (the running lights' holders) and the Creation Club **Manwell Rifle** (`ccSBJFO4002`, the long scope on the right forearm). None is a master of the plugin. **Dark Whisperer** uses Far Harbor too (whale bones, blight). Because Far Harbor is not a master, the game gives no warning when it is missing; those parts just show wrong. Making it one, as a Pharos tape in Far Harbor would need, fixes that.
+- **Pharos uses other content's textures and materials** (2026-12-25), so without them those parts show wrong: Far Harbor (diver helmet, tank, beacon pole, buoy), Automatron (the running lights' holders) and the Creation Club **Manwell Rifle** (`ccSBJFO4002`, the long scope on the right forearm). Far Harbor is a master of the plugin since 2026-12-29, so the game says so when it is missing; the other two are not. **Dark Whisperer** uses Far Harbor too (whale bones, blight).
 
 ## Where PAX reaches into the vanilla game
 | What | How | Who could notice |

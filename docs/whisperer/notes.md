@@ -194,7 +194,7 @@ Each recipe uses up the matching vanilla X-01 piece, then adds (all on the PAX t
 
 Totals per piece (X-01 piece plus): torso 29 rubber, 22 adhesive, 21 steel, 17 cloth, 9 aluminum, 6 ceramic, 4 circuitry, 4 nuclear material, 1 fever blossom; helmet 14 adhesive, 11 rubber, 6 aluminum, 6 cloth, 5 ceramic, 3 circuitry, 2 steel, 2 fever blossom, 1 springs; each arm 16 rubber, 16 adhesive, 11 cloth, 7 aluminum, 6 steel, 5 ceramic, 3 circuitry, 1 fever blossom and, on the left arm only, 1 antifreeze; each leg about 26 rubber, 23 to 24 adhesive, 11 cloth, 6 to 7 aluminum, 6 steel, 5 ceramic, 5 fiberglass, 4 oil, 3 circuitry, 1 fever blossom (left also 1 springs). Whole set: 124 rubber, 115 adhesive, 67 cloth, 47 steel, 42 aluminum, 31 ceramic, 19 circuitry, 10 fiberglass, 8 oil, 7 fever blossom, 4 nuclear material, 2 springs, 1 antifreeze. Owner: "pricey but ok; it does some fun things you can't easily do otherwise."
 
-Names (2026-12-17): the pieces are "Dark Whisperer Torso / Helmet / Left Arm / Right Arm / Left Leg / Right Leg" (no "(test)"); `PAXWhispNaming` (`0x02000846`) makes "X-01" and Lining C's "X-01 Mk. III" read as "Dark Whisperer". Test-plugin ids moved from `0x01…` to `0x02…` when Nuka-World became the second master.
+Names (2026-12-17): the pieces are "Dark Whisperer Torso / Helmet / Left Arm / Right Arm / Left Leg / Right Leg" (no "(test)"); `PAXWhispNaming` (`0x03000846`) makes "X-01" and Lining C's "X-01 Mk. III" read as "Dark Whisperer". Test-plugin ids moved from `0x01…` to `0x02…` when Nuka-World became the second master.
 
 # From the roadmap (moved here word for word, 2026-12-23)
 

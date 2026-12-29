@@ -21,27 +21,27 @@ from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, attached_script, naming, r
 TEXT = settext.read_text("cherrybomb")
 
 # Per piece: the vanilla piece and its model mod, our four ids (model mod, piece, recipe, naming rules; our plugin
-# has two masters, Fallout4.esm and DLCNukaWorld.esm, so ids read 02xxxxxx), editor id, name, model, description, and for the helmet an addon.
-PIECES = ((0x00140C51, 0x001739BC, (0x02000900, 0x02000901, 0x02000902, 0x02000903), "PAXCherryBombTorso",
+# has three masters, Fallout4.esm, DLCNukaWorld.esm and DLCCoast.esm, so ids read 03xxxxxx), editor id, name, model, description, and for the helmet an addon.
+PIECES = ((0x00140C51, 0x001739BC, (0x03000900, 0x03000901, 0x03000902, 0x03000903), "PAXCherryBombTorso",
            TEXT["torso"]["name"], r"PAX\Armor\CherryBombTorso.nif",
            TEXT["torso"]["description"]),
-          (0x00140C4C, 0x001739BE, (0x02000904, 0x02000905, 0x02000906, 0x02000907), "PAXCherryBombArmLeft",
+          (0x00140C4C, 0x001739BE, (0x03000904, 0x03000905, 0x03000906, 0x03000907), "PAXCherryBombArmLeft",
            TEXT["left arm"]["name"], r"PAX\Armor\CherryBombLeftArm.nif",
            TEXT["left arm"]["description"]),
-          (0x00140C4D, 0x001739C0, (0x02000908, 0x02000909, 0x0200090A, 0x0200090B), "PAXCherryBombArmRight",
+          (0x00140C4D, 0x001739C0, (0x03000908, 0x03000909, 0x0300090A, 0x0300090B), "PAXCherryBombArmRight",
            TEXT["right arm"]["name"], r"PAX\Armor\CherryBombRightArm.nif",
            TEXT["right arm"]["description"]),
-          (0x00140C4F, 0x001739BF, (0x0200090C, 0x0200090D, 0x0200090E, 0x0200090F), "PAXCherryBombLegLeft",
+          (0x00140C4F, 0x001739BF, (0x0300090C, 0x0300090D, 0x0300090E, 0x0300090F), "PAXCherryBombLegLeft",
            TEXT["left leg"]["name"], r"PAX\Armor\CherryBombLeftLeg.nif",
            TEXT["left leg"]["description"]),
-          (0x00140C50, 0x001739C1, (0x02000910, 0x02000911, 0x02000912, 0x02000913), "PAXCherryBombLegRight",
+          (0x00140C50, 0x001739C1, (0x03000910, 0x03000911, 0x03000912, 0x03000913), "PAXCherryBombLegRight",
            TEXT["right leg"]["name"], r"PAX\Armor\CherryBombRightLeg.nif",
            TEXT["right leg"]["description"]),
           # The bowl helmet: the Nuka-Girl glass bowl and collar on the suit's head bone (models/writebowl.py), and an addon
           # that leaves the hair and head slots free (46 headband, 50 and 52 only), so the player's head shows inside it.
-          (0x00140C4E, 0x001739BD, (0x02000914, 0x02000915, 0x02000916, 0x02000917), "PAXCherryBombHelmet",
+          (0x00140C4E, 0x001739BD, (0x03000914, 0x03000915, 0x03000916, 0x03000917), "PAXCherryBombHelmet",
            TEXT["helmet"]["name"], r"PAX\Armor\CherryBombHelmet.nif",
-           TEXT["helmet"]["description"], 0x02000918))        # lamps=0x02000919 builds the two-lamp model mod: only one light spawned
+           TEXT["helmet"]["description"], 0x03000918))        # lamps=0x03000919 builds the two-lamp model mod: only one light spawned
 HELMET_SLOTS = 0x00510000     # biped slots 46, 50, 52: not 30, 31 (hair), 32 (head), 47 to 49 (eyes, beard, mouth)
 
 
@@ -55,25 +55,25 @@ LINING = {0x77D9D: 0x179D35, 0x77D9C: 0x179D3E, 0x77D45: 0x179D38, 0x77D44: 0x17
 # The Misc mod of each piece. The leg mods have no arm or helmet version, but every Misc mod shares one attach point
 # (0x17DAA7) and differs in the target keywords (MNAM): our id: (vanilla mod to copy, vanilla mod whose target keywords
 # it takes, name, description).
-CLONES = {0x02000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action Point refresh speed while moving."),
-          0x02000921: (0x17A5B8, 0x16B6E6, "Optimized Servos", "Reduces Action Point cost for sprinting.")}
+CLONES = {0x03000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action Point refresh speed while moving."),
+          0x03000921: (0x17A5B8, 0x16B6E6, "Optimized Servos", "Reduces Action Point cost for sprinting.")}
 SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,        # Overdrive Servos
-        "PAXCherryBombArmLeft": 0x02000920, "PAXCherryBombArmRight": 0x02000920,    # Kinetic Servos, arm copy
-        "PAXCherryBombHelmet": 0x02000921,                                          # Optimized Servos, helmet copy
+        "PAXCherryBombArmLeft": 0x03000920, "PAXCherryBombArmRight": 0x03000920,    # Kinetic Servos, arm copy
+        "PAXCherryBombHelmet": 0x03000921,                                          # Optimized Servos, helmet copy
         "PAXCherryBombTorso": MISC_NULL}                                            # the launchers are its one thing
 COST = {"PAXCherryBombTorso": 0x1D0331}                   # the launchers cost what the Kinetic Dynamo they replaced did
-# The torso's launchers: a script effect on its worn enchantment. Ids 0x02000A82 and 0x02000A83 (the drink as spells) are retired.
-LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x02000A80, 0x02000A81
+# The torso's launchers: a script effect on its worn enchantment. Ids 0x03000A82 and 0x03000A83 (the drink as spells) are retired.
+LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x03000A80, 0x03000A81
 # The launchers' weapon (the sentry's launcher), its projectile (the small missile of the sentry's cluster shell, slower so that it comes down sooner)
-# and the spell the player hurts each enemy caught with (CherryFlareHit.psc), so that kills give XP. Ids 0x02000A84 and 0x02000A85 (a faster missile, for a line ahead) are retired.
-CREDIT, FLARE, FLARE_SHOT = 0x02000A86, 0x02000A87, 0x02000A88
+# and the spell the player hurts each enemy caught with (CherryFlareHit.psc), so that kills give XP. Ids 0x03000A84 and 0x03000A85 (a faster missile, for a line ahead) are retired.
+CREDIT, FLARE, FLARE_SHOT = 0x03000A86, 0x03000A87, 0x03000A88
 CHILD_SPEED, FLARE_SPEED = 1000.0, 800.0
 # The flares' blast: a copy of the sentry's cherry explosion that does no damage itself, but carries an enchantment whose script has the player do the same damage,
 # only to whoever is hostile to the player, so the wearer, companions and settlers are spared (owner, 2026-12-24).
-FLARE_BLAST, FLARE_HURT, FLARE_HIT = 0x02000A89, 0x02000A8A, 0x02000A8B
+FLARE_BLAST, FLARE_HURT, FLARE_HIT = 0x03000A89, 0x03000A8A, 0x03000A8B
 CHERRY_BLAST, BLAST_DAMAGE = 0x010505EA, 20.0             # DLC04SentryShoulderCherryExplosion
 # Standing or walking: a shell from each tube goes straight up, bursts near the top of its climb, and its small bombs float down (owner, 2026-12-25).
-SHELL, SHELL_SHOT, SHELL_BURST, FIZZ_SHOT, FLARE_LIGHT = 0x02000A8C, 0x02000A8D, 0x02000A8E, 0x02000A8F, 0x02000A90
+SHELL, SHELL_SHOT, SHELL_BURST, FIZZ_SHOT, FLARE_LIGHT = 0x03000A8C, 0x03000A8D, 0x03000A8E, 0x03000A8F, 0x03000A90
 CLUSTER_BURST, MISSILE_LIGHT = 0x010213A9, 0x21635B       # DLC04SentryShoulderClusterExplosionChild; FXMissileLightSmall
 SHELL_SPEED, SHELL_FUSE = 450.0, 0.15                     # bursts about 3 m up, just over the tubes (worked out; 6 and 4 m hid the small ones); vanilla 1700 and 0.8
 FIZZ_SPEED, FIZZ_GRAVITY = 350.0, 1.0                     # vanilla 1000 and 2.0

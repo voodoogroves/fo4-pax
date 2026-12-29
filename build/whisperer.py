@@ -3,8 +3,8 @@
 
 Each armor is a copy of the vanilla X-01 piece; its default combination swaps the vanilla model mod for our own mod (vanilla OMOD data,
 our model path) and Lining A for Lining C; the mod keywords are stripped (no mod slots). Recipes (PAX tab) use up the matching X-01 piece.
-Names and descriptions come from docs/whisperer/text.md. Ids 0x02000959-0x0200098F and
-0x02000A77-0x02000A7A (the worn enchantments of the 2026-12-24 layout, docs/whisperer/sheet.md). Standard library; game-derived output: keep it out of git."""
+Names and descriptions come from docs/whisperer/text.md. Ids 0x03000959-0x0300098F and
+0x03000A77-0x03000A7A (the worn enchantments of the 2026-12-24 layout, docs/whisperer/sheet.md). Standard library; game-derived output: keep it out of git."""
 import struct
 from pathlib import Path
 
@@ -15,12 +15,12 @@ from cherrybomb import includes, mod_costs, vanilla
 
 # (vanilla armor, its model mod, own mod id, own armor id, own recipe id, edid, name, model)
 TEXT = settext.read_text("whisperer")
-PIECES = ((0x00154AC8, 0x001681E9, 0x02000959, 0x0200095A, 0x0200095B, "PAXWhispTorso", TEXT["torso"]["name"], r"PAX\Whisperer\Torso.nif"),
-          (0x00154AC3, 0x001681EB, 0x0200095C, 0x0200095D, 0x0200095E, "PAXWhispLArm", TEXT["left arm"]["name"], r"PAX\Whisperer\LeftArm.nif"),
-          (0x00154AC4, 0x001681ED, 0x0200095F, 0x02000960, 0x02000961, "PAXWhispRArm", TEXT["right arm"]["name"], r"PAX\Whisperer\RightArm.nif"),
-          (0x00154AC5, 0x001681EA, 0x02000962, 0x02000963, 0x02000964, "PAXWhispHelmet", TEXT["helmet"]["name"], r"PAX\Whisperer\Helmet.nif"),
-          (0x00154AC6, 0x001681EC, 0x02000965, 0x02000966, 0x02000967, "PAXWhispLLeg", TEXT["left leg"]["name"], r"PAX\Whisperer\LeftLeg.nif"),
-          (0x00154AC7, 0x001681EE, 0x02000968, 0x02000969, 0x0200096A, "PAXWhispRLeg", TEXT["right leg"]["name"], r"PAX\Whisperer\RightLeg.nif"))
+PIECES = ((0x00154AC8, 0x001681E9, 0x03000959, 0x0300095A, 0x0300095B, "PAXWhispTorso", TEXT["torso"]["name"], r"PAX\Whisperer\Torso.nif"),
+          (0x00154AC3, 0x001681EB, 0x0300095C, 0x0300095D, 0x0300095E, "PAXWhispLArm", TEXT["left arm"]["name"], r"PAX\Whisperer\LeftArm.nif"),
+          (0x00154AC4, 0x001681ED, 0x0300095F, 0x03000960, 0x03000961, "PAXWhispRArm", TEXT["right arm"]["name"], r"PAX\Whisperer\RightArm.nif"),
+          (0x00154AC5, 0x001681EA, 0x03000962, 0x03000963, 0x03000964, "PAXWhispHelmet", TEXT["helmet"]["name"], r"PAX\Whisperer\Helmet.nif"),
+          (0x00154AC6, 0x001681EC, 0x03000965, 0x03000966, 0x03000967, "PAXWhispLLeg", TEXT["left leg"]["name"], r"PAX\Whisperer\LeftLeg.nif"),
+          (0x00154AC7, 0x001681EE, 0x03000968, 0x03000969, 0x0300096A, "PAXWhispRLeg", TEXT["right leg"]["name"], r"PAX\Whisperer\RightLeg.nif"))
 
 
 # The lock (as Pack Pouncer, build/bearowl.py): Lining C in place of Lining A (was B until 2026-12-17), and every "ma_" keyword but X-01 and Material
@@ -54,7 +54,7 @@ def recipe_parts(armor):
 
 
 WORDS = TEXT["general"]["word"]
-NAMING = 0x0200098F                      # the naming rules: "X-01" and Lining C's "X-01 Mk. III" both read as the set's name
+NAMING = 0x0300098F                      # the naming rules: "X-01" and Lining C's "X-01 Mk. III" both read as the set's name
 DESCS = {0x00154AC8: TEXT["torso"]["description"], 0x00154AC5: TEXT["helmet"]["description"], 0x00154AC3: TEXT["left arm"]["description"],
          0x00154AC4: TEXT["right arm"]["description"], 0x00154AC6: TEXT["left leg"]["description"], 0x00154AC7: TEXT["right leg"]["description"]}
 
@@ -100,11 +100,11 @@ def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
 
 
 NEAR_BLACK = (10, 10, 12)
-AURAS = {"A": 0x0200096B, "B": 0x0200096E, "C": 0x02000971, "D": 0x02000974, "F": 0x02000978, "G": 0x0200097B, "H": 0x0200097E}      # first id of each (shader, effect, enchantment)
+AURAS = {"A": 0x0300096B, "B": 0x0300096E, "C": 0x03000971, "D": 0x03000974, "F": 0x03000978, "G": 0x0300097B, "H": 0x0300097E}      # first id of each (shader, effect, enchantment)
 LIVE = ("G", "H")      # G: the vanilla radiation shader in purple, motes and cloud (the one the torso's script plays); H: motes only. The smoke, fire and ability tests are kept below, unused
 
 
-DEATH_SHADER = 0x0200098E
+DEATH_SHADER = 0x0300098E
 
 
 def death_shader():
@@ -180,23 +180,23 @@ def aura(letter):
     return (record("EFSH", first, b"".join(efsh)) if efsh else b""), record("MGEF", first + 1, b"".join(mgef)), record("ENCH", first + 2, ench)
 
 
-SPELL_A = 0x02000977
-PULSE_EFFECT, REACH_EFFECT = 0x02000981, 0x02000983
-TORSO, LARM, RARM, HELMET, LLEG, RLEG = 0x0200095A, 0x0200095D, 0x02000960, 0x02000963, 0x02000966, 0x02000969
-# The worn enchantment of each piece. The legs' did not change on 2026-12-24 and keep their ids. Retired with the old layout, never reuse: 0x02000982 (left arm),
-# 0x02000984 (right arm), 0x02000988 (helmet), 0x02000989 (torso). New ids, so an old piece in a save cannot run a new effect under an old number.
-WORN = {TORSO: 0x02000A77, LARM: 0x02000A78, RARM: 0x02000A79, HELMET: 0x02000A7A, LLEG: 0x0200098A, RLEG: 0x0200098B}
+SPELL_A = 0x03000977
+PULSE_EFFECT, REACH_EFFECT = 0x03000981, 0x03000983
+TORSO, LARM, RARM, HELMET, LLEG, RLEG = 0x0300095A, 0x0300095D, 0x03000960, 0x03000963, 0x03000966, 0x03000969
+# The worn enchantment of each piece. The legs' did not change on 2026-12-24 and keep their ids. Retired with the old layout, never reuse: 0x03000982 (left arm),
+# 0x03000984 (right arm), 0x03000988 (helmet), 0x03000989 (torso). New ids, so an old piece in a save cannot run a new effect under an old number.
+WORN = {TORSO: 0x03000A77, LARM: 0x03000A78, RARM: 0x03000A79, HELMET: 0x03000A7A, LLEG: 0x0300098A, RLEG: 0x0300098B}
 # The shared quiet set (owner, 2026-12-17): every piece Shadowed and Muffled, both legs Sleek, all vanilla effects at the vanilla leather magnitudes (15, 10, 5; owner's call, they stack on every piece).
 # Probe in game, one piece at a time: player.getav 00183312 (Shadowed), player.getav 00183316 (Muffled); Sleek is a speed bonus: player.getav speedmult while sneaking.
 # Shadowed and Muffled are stats the engine reads (ArmorShadowHide, ArmorQuietMod). Copying vanilla's effects onto a worn enchantment read 0 in game (2026-12-17), while one vanilla
 # piece of each reads 5. So, as Pack Pouncer's locked mods (build/bearowl.py), each is our own plain peak value effect on the stat, at the 5 seen in game.
 # Sleek is vanilla's own speed effect, and works as it is (crouched speedmult 100 -> 110 with two legs).
 SHADOW_AV, QUIET_AV = 0x00183312, 0x00183316
-SHADOW_EFFECT, QUIET_EFFECT = 0x0200098C, 0x0200098D
+SHADOW_EFFECT, QUIET_EFFECT = 0x0300098C, 0x0300098D
 FORTIFY_UNARMED = 0x001D6CCB                                           # a plain peak value mod, the template
 SHADOWED, MUFFLED, SLEEK = (SHADOW_EFFECT, 5.0), (QUIET_EFFECT, 5.0), (0x00084278, 5.0)      # (effect, magnitude); Sleek: AbFortifyActorSpeedMult (+percent)
 SNEAKING = 286
-ROAR_EXPL, ROAR_FEAR, ROAR_EFFECT = 0x02000985, 0x02000986, 0x02000987
+ROAR_EXPL, ROAR_FEAR, ROAR_EFFECT = 0x03000985, 0x03000986, 0x03000987
 ROAR_RADIUS = 600.0     # game units (the Frenzy grenade's is 200, the Yao Guai roar's spell area is 40, about 850 units if feet); tune in game
 ROAR_MAGNITUDE, ROAR_SECONDS = 25.0, 10      # as the Yao Guai roar (EFIT 25, duration 10)
 YAO_EFFECT, YAO_EXPL, FRENZY_EXPL, FRENZY_ENCH = 0x00106FBA, 0x001073CC, 0x00216214, 0x000E98E1
