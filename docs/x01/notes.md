@@ -17,13 +17,15 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 |---|---|---|
 | Chest | **Courser stealth:** works like the Chinese stealth suit, crouch to cloak | Owner |
 | Head | **BioCommMesh:** chems last 50% longer. The Sealed Suit mod ([`../roadmap.md`](../roadmap.md)) is the suggested choice for its ordinary mod slot | Owner |
-| Arms | Faster AP regen, on each | Owner |
+| Arms | **Faster AP regen, one arm by day and one by night,** our own pair, so it is always there but never doubled. Which arm is which: open | Owner |
 | Left leg | **Long Blitz:** more melee range in VATS, stacks with the Blitz perk | Owner; which leg is proposed |
 | Right leg | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per long cooldown | Owner; which leg is proposed |
 
 - **Courser stealth (proposed):** no AP drain. The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. No Stealth Boy in the chest's mod slot. The name is another quiet hint at Pax: coursers cloak and teleport.
 - **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. Proposed: about 5x, only while not in combat (owner's idea), distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
-- **Recall:** the point expires and is set with an aid item, holotape or placeable (owner). Proposed: an aid item, since it can go on a favorites key and marks where you stand; lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). It works anywhere because the Institute teleports (owner).
+- **Recall:** the point expires and is set with an aid item that looks like a grenade (owner), which marks where you stand and can go on a favorites key. Proposed: it lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). It works anywhere because the Institute teleports (owner).
+- **Day and night arms (owner):** two effects of our own, split by the clock only. One works 6:00 to 18:00, the other 18:00 to 6:00, indoors and out. Start from Photovoltaic and Nightfall (`build/materials.py`) and leave out their outdoors condition; those two stay as they are on Pharos and Dark Whisperer.
+- **Balance (owner):** the pairs on the limbs never work at the same moment. One arm by day, one by night; one leg takes you in, the other takes you out. That is the price of the unusual effects. Proposed: since only one arm works at a time, it may need to be stronger than one piece's worth is on Pharos; judge it in play.
 - **Dropped:** shoulder guns; snapping back to where you stood seconds ago; cheaper jet pack.
 - **Accent colors (owner, 2026-12-29), matching the logo:** head green, chest blue, arms red, legs green. Where they go: "Looks" below.
 
@@ -55,9 +57,14 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
   - **Wear:** used heavily but maintained well. Some wear on everything, no wasteland decay.
 - **Institute applicators,** roundish pucks: a few on the forearm.
 - **Institute sensors,** cylinders: a few on the thighs.
-- **Institute storage devices** on the belt or back, maybe.
+- **Belt and back (owner's picks, 2026-12-29).** Each one hints at something the suit does:
+  - **A Stealth Boy, top mounted in a white Institute box** instead of its leather carrier, as if recovered and refitted: the courser stealth. Proposed: on the belt or lower back, and the box carries the chest's blue.
+  - **Recall grenades on the belt:** the recall beacons, carried where you can see them. **The beacon is an aid item that looks like a grenade (owner):** you set it where you stand, it is not thrown. Proposed: the belt uses the same model.
+  - **A courser chip, a synth component, or both:** quiet hints at who Pax is ([`../lore/notes.md`](../lore/notes.md)). Never explained. Proposed: the synth component at the back of the neck, half hidden; the chip by the collar.
+  - **Institute storage devices,** maybe, if the back still looks empty. Proposed as another spare: a piece of the Signal Interceptor's relay dish between the shoulder blades.
+  - Keep the middle of the back clear: the fusion core goes in there and the suit opens there, and a jet pack may be fitted. Use the neck, shoulder blades and belt sides.
 - **Small blue nodes** at key places on the body, like the Chinese stealth suit's: a small nod to stealth and teleport.
-- To find on the Deck: the models for the applicators, sensors and storage; none are named in these notes yet.
+- To find on the Deck: the models for the applicators, sensors, storage, Institute box, Stealth Boy, courser chip and synth component; none are named in these notes yet.
 - The bare frame under the plates is a separate vanilla piece shared by every suit, so its metal stays as it is; only metal in our own pieces can go chrome.
 - **Where the blue goes (owner, from a front picture of the X-01): fittings the armor already has that do not look like bolts,** each with a small blue LED or a small curved lamp, so nothing is added to the outline:
   - the round ring on the outside of each thigh;
@@ -85,7 +92,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - A tape line, moved here from the lasers: "It runs cooler this way. Don't ask where I learned that. I'm not completely sure myself."
 
 ## Open
-- What carries the blue on the chest? The storage devices on the belt or back could. (The head's green is the eye light.)
+- What carries the blue on the chest? The Stealth Boy's white box could (proposed). (The head's green is the eye light.)
 - **The side and back are not looked at yet** (owner: next). The light spots so far come from a front picture only.
 - What the beacon costs to make, and how long the cooldown is.
 - BioCommMesh is on Scrappy's helmet too: fine to share?
