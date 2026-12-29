@@ -290,7 +290,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
     return omod, armo, recipe
 # A special ingredient is something you would go out and get on purpose (owner, 2026-12-27). Any other junk a piece wears is paid for in what it breaks
 # down into, so no junk needs a recipe of its own. Scrappy's three (0x02000870 to 0x02000872) are gone; those ids are retired.
-WORTH_FINDING = {TEDDY_BEAR, 0x0022B62A, 0x000B91FF}     # the teddy bear, Scrappy's one joke; Big Brother's Yao Guai hide; Pharos's Mr. Handy Fuel
+WORTH_FINDING = {TEDDY_BEAR, 0x0022B62A}                 # the teddy bear, Scrappy's one joke, and Big Brother's Yao Guai hide
 
 
 def plain_materials(recipes):

@@ -51,11 +51,11 @@ PIECES = (("torso", "PAXPharosTorso", 0x140C51, T51_TORSO, TORSO_MOD, 0x02000A30
           ("left leg", "PAXPharosLegLeft", 0x140C4F, 0x1739BF, 0x02000A41, 0x02000A3B, 0x02000A3C, "PharosLeftLeg", 0x179D40, SHOCKS, SHOCKS, None),
           ("right leg", "PAXPharosLegRight", 0x140C50, 0x1739C1, 0x02000A42, 0x02000A3D, 0x02000A3E, "PharosRightLeg", 0x179D40, SHOCKS, SHOCKS, None),
           ("helmet", "PAXPharosHelmet", 0x140C4E, 0x1739BD, 0x02000A43, 0x02000A35, 0x02000A36, "PharosHelmet", 0x179D3A, None, None, BEACON_ENCH))
-HANDY_FUEL = 0xB91FF                                         # Mr. Handy Fuel, his special ingredient (owner, 2026-12-28): what the beacon burns
+ORANGE_MENTATS = 0x518C5                                     # +5 Perception: his special ingredient (owner, 2026-12-28), on the arm that raises Perception
 LANTERN, LIGHT_BULB, CAMERA, MAGNIFIER, MICROSCOPE = 0x96A21, 0x5A0D3, 0x59A83, 0x11DA13, 0x59AEB
 COPPER, LEAD = 0x1fa9c, 0x1faad                             # components
 # The odd parts (proposed): a camera flash for each tube, a lantern for the beacon, lenses for the arms, copper pipe and lead for the anchor
-EXTRAS = {"torso": ((CAMERA, 2), (LIGHT_BULB, 3)), "helmet": ((HANDY_FUEL, 3), (LANTERN, 1), (cherrybomb.NUCLEAR, 3)), "left arm": ((MAGNIFIER, 1),), "right arm": ((MICROSCOPE, 1),),
+EXTRAS = {"torso": ((CAMERA, 2), (LIGHT_BULB, 3)), "helmet": ((LANTERN, 1), (cherrybomb.NUCLEAR, 3)), "left arm": ((MAGNIFIER, 1),), "right arm": ((ORANGE_MENTATS, 1), (MICROSCOPE, 1)),
           "left leg": ((COPPER, 5),), "right leg": ((LEAD, 5),)}
 
 PULSE_BLAST, GRENADE_LIGHT, SCREEN = 0x15B07E, 0xD8F99, 0x64C26      # pulseGrenadeExplosion, ExplosionLightGrenadeWhite, ExplosionFlash
