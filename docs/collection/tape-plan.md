@@ -5,7 +5,7 @@ From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki.
 
 ## What the tapes do
-- **The master tape's first page (owner, 2026-12-29):** Read This First, Advanced Training (once found), Custom Power Armor (the suits found, by name) and Debug / Diagnostics / Cheats (what this file calls Spoilers). Built and installed, not played.
+- **The master tape's first page (owner, 2026-12-29):** Read This First, Advanced Training (once found), Custom Power Armor (the suits found, by name; with the training tape also the missing ones, each with its area and a page with the hint) and Debug / Diagnostics / Cheats (what this file calls Spoilers). Built and installed, not played.
 - **1.0 has the tapes:** they are what unlocks the suits (owner).
 - **The first tape found, whichever it is,** gives the common part: a "read this first" intro and a **Spoilers** section (owner). Spoilers replaces "About this mod" in the lore notes (proposed).
 - **Each tape adds its suit's section** (owner): a story, what the pieces should do, and the special materials needed, brought out in the story.

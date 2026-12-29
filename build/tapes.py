@@ -25,14 +25,15 @@ TRAINING_FLAG, TRAINING_SPOILER, TRAINING_SPOT, TRAINING_TAPE, TRAINING = 0x0300
 LOOKS_LIKE = 0x000D3CB9                                  # RR201TomsHolotape: a vanilla plain item with a holotape's model
 MODEL = "PAX\\Tapes\\Tape.nif"
 GET_GLOBAL_VALUE, RETURN = 74, ("Return", 5, 10, 0, [])
-SUITS_MENU = 0x03000C7D                                  # the folder with a section for each suit found
+SUITS_MENU, FIRST_MISSING = 0x03000C7D, 0x03000B6B        # the folder with a section for each suit found, and a page for each still missing, to 0x03000B73
 NOT_SOLD = ("PAXJuggernaut", "PAXKaiju")                 # no tape: hidden from players by PAXShowSingleSets
 SCRIPT = "Fragments:Terminals:PAXTapes"
 WORDS = settext.read_text("tapes", (*(key for key, _ in SUITS), TRAINING))
 
 
-def is_set(form, value=1.0):
-    return sub("CTDA", struct.pack("<B3xfH2xIIIIi", 0, value, GET_GLOBAL_VALUE, form, 0, 0, 0, -1))
+def is_set(form, value=1.0, either=False):
+    """either: this one or the next."""
+    return sub("CTDA", struct.pack("<B3xfH2xIIIIi", int(either), value, GET_GLOBAL_VALUE, form, 0, 0, 0, -1))
 
 
 def flag(n, value=1.0):
@@ -74,6 +75,22 @@ def menu_items(training):
     general = WORDS["general"]
     return [("Read This First", 4, 1, INTRO, []), (training[0], 4, 2, training[1], [is_set(TRAINING_FLAG)]),
             (general["suits menu"], 4, 4, SUITS_MENU, []), (general["cheats menu"], 4, 3, SPOILERS, [])]
+
+
+def suits_folder():
+    """Every suit in one list (owner, 2026-12-29): found, its section; missing, once the training tape is found, its area and a page with the hint."""
+    from hunt import AREAS                               # it uses SUITS and the like from here
+    general, last, trained = WORDS["general"], len(SUITS) - 1, is_set(TRAINING_FLAG)
+    items, pages = [], []
+    for n in by_name():
+        name, missing = label(n), [flag(n, 0.0), trained]
+        items += [(name, 4, 11 + n, FIRST_SECTION + n, [flag(n)]), ("%s: %s" % (name, AREAS[n]), 4, 31 + n, FIRST_MISSING + n, missing)]
+        found = "Found. Its section is in %s now." % general["suits menu"]
+        pages.append(terminal(FIRST_MISSING + n, "PAXMissing" + re.sub(r"\W", "", name), name, general["suits menu"],
+                              [("Not found yet. Search near %s. %s" % (AREAS[n], WORDS[SUITS[n][0]]["hint"]), [flag(n, 0.0)]), (found, [])], [RETURN]))
+    texts = [(general["suits missing"], [trained] + [is_set(FIRST_FLAG + n, 0.0, n < last) for n in range(last + 1)]),       # and at least one missing
+             (general["no suits"], [flag(n, 0.0) for n in range(last + 1)]), (general["suits page"], [])]
+    return [terminal(SUITS_MENU, "PAXSuitsMenu", general["suits menu"], general["suits menu"], texts, items + [RETURN])] + pages
 
 
 def gate(parts):
@@ -133,9 +150,7 @@ def groups():
                  [("Show me the exact spot", 4, 20, TRAINING_SPOT, []), ("Unlock the training", 6, 10, 0, [is_set(TRAINING_FLAG, 0.0)]), ("Return", 5, 21, 0, [])], fragment(10, SCRIPT)),
         terminal(TRAINING_SPOT, "PAXSpotTraining", title, cheats, [(words["spot"], [])], [RETURN])]
     pages += [terminal(INTRO, "PAXReadThisFirst", "Read This First", "Read This First", [(general["read this first"], [])], [RETURN]),
-              terminal(SUITS_MENU, "PAXSuitsMenu", general["suits menu"], general["suits menu"],
-                       [(general["no suits"], [flag(n, 0.0) for n in range(len(SUITS))]), (general["suits page"], [])],
-                       [(label(n), 4, 11 + n, FIRST_SECTION + n, [flag(n)]) for n in by_name()] + [RETURN]),
+              *suits_folder(),
               terminal(SPOILERS, "PAXSpoilers", cheats, cheats, [(general["spoilers"], [])],
                        [(label(n), 4, n + 1, FIRST_SPOILER + n, []) for n in by_name()] + [(title, 4, 11, TRAINING_SPOILER, []), RETURN])]
     return [("MISC", tapes), ("GLOB", flags), ("TERM", pages)] 
