@@ -26,7 +26,7 @@ No tether: every piece works without the Berserker torso. The helmet also has it
 
 - **Any melee weapon or fists** (owner), so no punch-only mods on the arms. Optimized Bracers stay on both (proposed).
 - **Stagger reduction is on one leg only** (proposed) and must stack with the training (owner). Vanilla's Pneumatic is a one-rank perk, so two pieces that give it should count once; ours is a separate perk. This leg is one step, the Stability Compensators training is the second, and two is the most.
-- **Gone:** Welded Rebar on the torso (Reactive Plates replaced it, owner, 2026-12-28), Dense on the torso, and the Pneumatic on the left leg.
+- **Gone:** Welded Rebar on the torso (Reactive Plates replaced it, owner, 2026-12-28: a melee suit has to be punishing), Dense on the torso, and the Pneumatic on the left leg.
 - **Shelved:** payback (hits build up, then burst and knock enemies back).
 
 ## Gaps
