@@ -11,7 +11,7 @@ Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now
 - **The logo is a parody of the Institute's that hides a peace symbol, and it stays indirect:** people notice it late, or not at all.
 
 ## Abilities (chat, 2026-12-29)
-Simplified by the owner, who knows it differs from older rules (specials on the torso and helmet, ordinary mods on the limbs). It is mainly about stealth, not the jet pack (owner, leaning).
+Simplified by the owner. **Special or unusual (owner):** an ordinary effect moved to another piece is unusual, not special, and other suits do that too. Here BioCommMesh and the AP regen are the unusual ones. The legs hold two real specials; the owner likes the two movement effects there. It is mainly about stealth, not the jet pack (owner, leaning).
 
 | Piece | Built in | Whose |
 |---|---|---|
@@ -43,8 +43,18 @@ Simplified by the owner, who knows it differs from older rules (specials on the 
 - Division uniforms come in blue, green, orange and yellow (`materials/clothes/instituteuniform/instuniform{f,m}dh_*.bgsm`), plus a black one (`instuniformf6_black`). Which division wears which was not checked.
 - The white is the game's own Institute paint (`materials/actors/powerarmor/x01*inst.bgsm`). Its torso texture has the Institute's mark and a stencil, "X01-I P10".
 
+## Looks (owner, 2026-12-29, ideas)
+- **Plates stay white; all the internal metal and the highlights go chrome.** (Replaces the proposal of chrome only where it moves or vents.)
+- **Institute applicators,** roundish pucks: a few on the forearm.
+- **Institute sensors,** cylinders: a few on the thighs.
+- **Institute storage devices** on the belt or back, maybe.
+- **Small blue nodes** at key places on the body, like the Chinese stealth suit's: a small nod to stealth and teleport.
+- To find on the Deck: the models for the applicators, sensors and storage; none are named in these notes yet.
+- The bare frame under the plates is a separate vanilla piece shared by every suit, so its metal stays as it is; only metal in our own pieces can go chrome.
+- Proposed for the nodes: back of the neck, breastbone, wrists, knees and ankles, all the same blue; brighter on the legs, where the jumps are. The colored stripes stay separate from them.
+
 ## Proposed looks
-- Satin white plates; chrome only where it moves or vents: knee discs, elbows, collar ring, helmet pipes.
+- Satin finish on the white.
 - One thin accent stripe and a small light a piece, in the color of its ability.
 - The stencil changed from P10 to P4-10, Pax's possible designation.
 - A tape line, moved here from the lasers: "It runs cooler this way. Don't ask where I learned that. I'm not completely sure myself."
