@@ -1,4 +1,6 @@
-# Pax's office: the backstory and a hideout in Boston
+# Pax's Place: the backstory and a hideout in Boston
+
+**The name in the game is "Pax's Place"** (owner, 2026-12-29), no longer "Pax's Office". The console name is still `PAX2Office`. "The office" below is the old company's.
 
 From a chat on the phone, 2026-12-28. **An idea: nothing built, no spot checked in the game files.** **(owner)** the owner said it or agreed to it; **(proposed)** the assistant's suggestion, not confirmed; *(web)* read on a wiki or guide.
 
@@ -67,6 +69,7 @@ In PAX2, from the phone's plan (`office-layout.md`, PR #163), shell and big furn
 - **White round table, two chairs that don't match** (owner: no diamond plate, so `MetalTableRound01` and `MetalShelf01` are out; now `HighTechRoundTable01_Dirty` 0004CD67, a kitchen chair, a wooden swivel chair), by the stove: one chair back to the wall, the other turned to the table (owner). For the chess game. Pieces (owner's idea): the small robot models, `BotModelHandy` 0022CB6B, `BotModelProtectron` 0022CB6A, `BotModelEyebot` 001F59B5, about 15 tall, on `Chessboard` 00059AB4. No playing cards found by name.
 - **The roof door works** (owner: one way up is fine, so no walkway needed for it). The blue door leads to a matching one in the wall above the roof beside the building, at the owner's spot (-7815, -17484, 1621), facing 255. That wall has no opening, so a brick doorway from the small-town kit (`Bld01AddDoorFrame01`) stands against it with the door set back in it (owner). Both doors are `IndMetalDoorLoad01`: it opens a crack; the plain `IndMetalDoor01` swings wide open on nothing (played). From the street only the ladder leads up; from the roof you can jump down.
 - **Outside** (owner): a couch by the brick wall, away from the door where the roof above steps down (owner), facing the street; on the two roofs above it a water barrel and two of Graygarden's tray planters on their tables (owner; the street planter tried first is open at the back), with fever blossoms (the Dark Whisperer's plant) and thistle. The fever blossoms are Nuka-World's models, looks only: like the display, a release must need that add-on or pick another plant.
+- **Two rugs** (owner: not too tattered, not too bright): a worn brown WELCOME mat inside the roof door (`WelcomeMat003`), and an oval braided one in dusty brown (`PlayerHouse_Rug05`, the pre-war version, a fifth smaller) in the aisle between the work table and the stove and chemistry station.
 - **Left out:** documents, plants, clutter.
 - Navmesh written by us, for companions.
 

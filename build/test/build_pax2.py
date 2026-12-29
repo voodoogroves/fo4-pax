@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 13                                              # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 14                                              # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -160,6 +160,7 @@ SUIT_FRAME, FUSE_BOX, TOOLBOX = 0x0002079E, 0x000518F3, 0x0022BC83
 ROBOT_PLAN, UNCLE_SAM, COURAGE, MISTER_HANDY = 0x00156D47, 0x0009B05F, 0x0009B05D, 0x0009B064
 MASS_FUSION, ROBOT_SURGEON, CHALKBOARD = 0x0005A68A, 0x0005A68B, 0x001580A1
 BOOKS, FEW_BOOKS = 0x000C9A80, 0x000C9A84
+WELCOME_MAT, OVAL_RUG = 0x000CD2A9, 0x00027EB6                  # both worn or plain, neither torn
 FILE_BOX, BIG_FILE_BOX, OLD_FILE_BOX, WOOD_BOX, AMMO_BOX = 0x000FD395, 0x000FD396, 0x0003A9ED, 0x00139F9C, 0x0022BC82         # cardboard, wood, metal
 WOOD_CRATE, BEER_CRATE, BREAD_BOX = 0x000211F6, 0x001AE1F4, 0x0002018D
 # The game's items as scenery of ours: nothing to pick up. A number never changes its thing: add at the end.
@@ -333,6 +334,8 @@ def office():
             (FILE_BOX, -78, 160, 154.5, 93), (have("SugarBombs"), -58, 160, 154.5, 6), (have("Plate"), -42, 158, 154.5, 0), (have("Bowl"), -41, 157, 156, 0),
             (BEER_CRATE, -101, 158, 182.5, 6), (BIG_FILE_BOX, -36, 154, 182.5, 356)):                                                      # on top of it
         put(what, x, y, z, turn=turn)
+    put(WELCOME_MAT, -273, NORTH / 2, 0.5, turn=90, size=1.3)        # read as you come in from the roof (owner: one by the door)
+    put(OVAL_RUG, 75, 5, 0.8, turn=90, size=0.8)                    # between the work table and the stove and chemistry station (owner)
     for base, own, _, _, at, turn, size in STORAGE:
         refs.append(ref(own, base, (*at, 0.0, 0.0, math.radians(turn)), u32("XMSP", CLEAN) + sub("XSCL", struct.pack("<f", size or 1.0))))
     return refs
@@ -418,7 +421,7 @@ def room():
     light_[40:64] = b"".join(bytes((*colour, 0)) for colour in AMBIENT)
     struct.pack_into("<I", light_, 88, struct.unpack_from("<I", light_, 88)[0] & ~1)       # 1: take the background light from the template, where it is black
     lit["XCLL"] = bytes(light_)
-    cell = record("CELL", CELL, text("EDID", "PAX2Office") + text("FULL", "Pax's Office") + b"".join(
+    cell = record("CELL", CELL, text("EDID", "PAX2Office") + text("FULL", "Pax's Place") + b"".join(
         sub(t, lit.get(t, d)) for t, d in pattern if t not in ("EDID", "FULL", "XCRI", "XPRI", "PCMB", "VISI")), 0x80)        # 0x80: no previs, as the vanilla room
     data, triangle = navmesh(dict(floor)["NVNM"])
     passing = [record("NAVM", NAVM, b"".join(sub(t, data if t == "NVNM" else d) for t, d in floor))] + office()
