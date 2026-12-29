@@ -31,7 +31,7 @@ Without it, the first tape gives the hints itself and the quest goes straight to
 
 **The test that decides:** the plainest room possible, no story or decoration.
 - Copy a small vanilla interior that already works, with its walls, lights and navmesh, and put a door to it in the world.
-- **Built and installed 2026-12-28, not played:** MO2 mod `PAX2` (`build/test/pax2.sh`, `build/test/build_pax2.py`). A ladder in the Back Bay garage ([`office.md`](office.md), "Scouting") to a copy of `RelayTowerInt06`, and a floor trapdoor back. The room lost its precombined meshes; its navmesh is kept, with the door link moved to the trapdoor. Outdoors, only new references: the garage's own cell is not touched.
+- **Built 2026-12-28. Played (owner): the ladder goes up and back down, and a companion follows in. Not reported yet: the companion walking around and leaving, saving inside, frame rate:** MO2 mod `PAX2` (`build/test/pax2.sh`, `build/test/build_pax2.py`). A ladder in the Back Bay garage ([`office.md`](office.md), "Scouting") to a copy of `RelayTowerInt06`, and a floor trapdoor back. The room lost its precombined meshes; its navmesh is kept, with the door link moved to the trapdoor. Outdoors, only new references: the garage's own cell is not touched.
 - [ ] The door works both ways, in power armor
 - [ ] A companion follows in, walks around and leaves
 - [ ] Save inside, reload, leave
