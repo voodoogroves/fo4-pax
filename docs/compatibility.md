@@ -5,7 +5,7 @@ Rule (owner, 2026-12-05): **touch only what we need.** Every change to something
 Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapper torso). Nothing here was tested against other mods.
 
 ## The plugin
-- A light plugin (ESL flagged) with **two masters, Fallout4.esm and DLCNukaWorld.esm** (since 2026-12-13: Pack Pouncer's recipes use up Pack items from Nuka-World). No Creation Club master yet; they are allowed (owner, 2026-12-24), and each one used gets listed here. All DLC is required for PAX 1.0 (decisions, 2026-12-11).
+- A light plugin (ESL flagged) with **three masters, Fallout4.esm, DLCNukaWorld.esm and DLCCoast.esm** (Far Harbor since 2026-12-29; Nuka-World since 2026-12-13: Pack Pouncer's recipes use up Pack items from Nuka-World). No Creation Club master yet; they are allowed (owner, 2026-12-24), and each one used gets listed here. All DLC is required for PAX 1.0 (decisions, 2026-12-11).
 - **It overrides only the cells our things lie in (since 2026-12-27), and the Commonwealth worldspace record that comes with an outdoor cell.** Both are the base game's own bytes (the worldspace without its lookup tables); nothing vanilla in them is moved or removed, so precombines and previs stay valid. A mod that edits one of these cells' own record (lighting, water, rebuilt precombines) or the worldspace record should load after PAX. `build/places.py` has the list:
   - `WestonWaterTreatmentExt02` (`0000E431`): the Big Brother tape and four super mutant pieces. 
   - The overpass by Outpost Zimonja (`0000DD0E`, grid -4, 23): the Scrappy Raider tape.
