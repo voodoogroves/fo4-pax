@@ -28,7 +28,7 @@ Units from the northwest corner, x east, y south:
 
 | Piece | x | y | Who |
 |---|---|---|---|
-| Door to the roof, west wall, centered on its north half | 0 | 16 to 112 | owner |
+| Door to the roof, west wall, centered on its north half. **Narrow:** it is only clicked and never opens, so it can be as slim as we like (owner); 64 wide is proposed | 0 | 32 to 96 | owner |
 | Two windows, one centered on each north wall piece: diffused light, no view out | centers 128, 384 | 0 | owner |
 | Trapdoor to the garage, tight in the southeast corner, side about 1/3 of a tile | 427 to 512 | 171 to 256 | owner |
 | Table, under the west window | 88 to 168 | 2 to 52 | owner |
@@ -66,7 +66,7 @@ Proposed:
 - **The company needs no name here:** a logo on the drawings is enough.
 
 ## To check on the Deck
-- [ ] The outside wall leaves about 85 units for the roof door ([`office.md`](office.md)); the plan draws it 96 wide.
+- [ ] A narrow door that looks right, in the about 85 units of wall outside ([`office.md`](office.md)): a slim vanilla one, or a normal one scaled down. The same one inside and out.
 - [ ] Ceiling height; whether the terminal under a loft bed can be reached and used. Decides A or B.
 - [ ] The corner chemistry station: which record, its size (171 units of east wall before the trapdoor), and which way its L turns. A mirrored one puts the long leg on the north wall.
 - [ ] Is there a clean chemistry station? If not: the normal one with tidy surroundings first, our own cleaned textures later (proposed).
