@@ -8,7 +8,7 @@ Updated 2026-12-29. The room above the Back Bay garage, the first stop of the sc
 
 - **The room is done for now** (owner, 2026-12-29). Played and passed in the test plugin PAX2: ladder, trapdoor, roof door, companion, bed, terminal, couch, lights, rugs.
 - **Moved into PAX itself the same day, and played there (owner):** all doors work, saving and loading inside works.
-- **The hatch over the garage ladder is smaller** (owner: it covered part of the ceiling light): 0.65, was 0.85. Installed, not seen in game.
+- **The hatch over the garage ladder is smaller** (owner: it covered part of the ceiling light): 0.65, was 0.85. Seen in game, looks good.
 - **Installed:** PAX and PAX2, from this branch. PAX2 now holds only the hunt's marker test. In MO2 both are ticked, which is right for these tests; the main handoff's "never both" is about the other test mods.
 - **Branch:** `feature/paxs-place`, PR #175, on top of `feature/hunt-marker-test`, PR #173. Neither is merged. Worktree: `work/wt-office`.
 
@@ -23,7 +23,7 @@ Updated 2026-12-29. The room above the Back Bay garage, the first stop of the sc
 
 1. **Left from testing the move:**
    - [x] Doors, saving and loading inside (owner, 2026-12-29, new save)
-   - [ ] The smaller hatch: clear of the light, still over the ladder
+   - [x] The smaller hatch looks good (owner, 2026-12-29)
    - [ ] Not reported: stove, chemistry station, cabinets and stand still look wiped down; a companion follows
 2. **Test the hunt markers:** the list is in `hunt.md`, "The marker test". Its `Restart` locks every suit again, so use a save you don't mind.
 3. **Merge both,** if they pass and the owner agrees.
