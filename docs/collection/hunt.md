@@ -1,23 +1,31 @@
-# The scavenger hunt: a quest for the tapes
+# The scavenger hunt: a quest for the suits
 
-From a chat on the phone, 2026-12-28. **An idea: nothing built or tested. When is not decided (owner): it depends on how hard an interior cell turns out to be.** **(owner)** the owner's idea; **(proposed)** the assistant's.
+**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest is not built; the room at Pax's Place is, in the test plugin.** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
 
-The tapes work without it today. If it is built, it replaces "release 1 has no quest" (`../decisions.md`, 2026-12-05).
+The working name is "Pax's Scavenger Hunt" (owner).
 
-## How it goes
+## How it goes (owner, 2026-12-29)
 
-1. **The first tape found, whichever it is, starts the hunt** and points to the workshop (owner). The workshop is Pax's Place in Boston, [`office.md`](office.md) (owner).
-2. **In the workshop, a note gives hints to the places** (owner). The nine suit hints and the training one already exist in [`../tapes/text.md`](../tapes/text.md).
-3. **The quest then points to the nearest tape still missing** (owner), with a count such as "3 of 10" (proposed). **The count is of everything there is to find when it is built** (owner), so take the total from the list of finds, not a fixed number.
-4. Each find moves the marker to the next one (proposed).
+| Phase | Starts when | The quest says | Ends when |
+|---|---|---|---|
+| 1 | Any find. It also unlocks its section on the master tape, as today | Go to Pax's Place ([`office.md`](office.md)) | The training tape there is taken |
+| 2 | **The training tape, moved to Pax's Place,** is taken. It opens Advanced Training and adds the list of about where the suits are to the master tape | The closest suit still missing | All suits are collected |
+| Done | | | |
 
-## Rules (proposed)
+**Why the training tape is the trigger** (owner's idea; the assistant recommends it over leaving it in the vertibird): everyone who does the hunt gets the training, the first stop has a reward, and the hunt then counts only suits. The list on the master tape goes wherever the player goes, and it uses the pickup and the menu pages we already have, so no terminal is needed (owner: whichever is easier).
+
+The hints for the list already exist, as placeholders, in [`../tapes/text.md`](../tapes/text.md).
+
+## Rules (the edge cases agreed by the owner, 2026-12-29)
 
 - **Mark the area, not the tape.** Keeps the 2026-12-05 decision that a pointer names an area, never the object. Exact spots stay in Spoilers.
-- **The workshop is never required.** Tapes found on your own count, in any order, before or after it.
-- **Move the marker only after a find or when the note is read again,** so it does not jump while walking.
+- **Tapes count in any order, before or after Pax's Place.** Only the pointing waits for the training tape.
+- **Pax's Place found first:** taking the tape starts the hunt at phase 2.
+- **Every suit found before going there:** taking the tape finishes the hunt.
+- **Move the marker only after a find or when the training tape is taken,** so it does not jump while walking.
 - **The two Nuka-World tapes** (Pack Pouncer, Dark Whisperer) come last, unless the player is there: distances between separate maps mean nothing.
-- A set unlocked in Spoilers drops off the list.
+- A set unlocked in Spoilers drops off the list and counts as collected.
+- A count, such as "3 of 9", taken from the list of suits and not a fixed number.
 
 ## How to build it (proposed, untested)
 
@@ -25,11 +33,9 @@ The tapes work without it today. If it is built, it replaces "release 1 has no q
 - **"Nearest" needs our own script.** A Skyrim wiki says the built-in "closest" choice for a quest alias only searches the loaded area. So: keep an outdoor position for each tape, compare with the player's, mark the closest one missing. Sapper's tape is indoors: use its door outside.
 - **To find:** how the marker is moved, one alias refilled or one objective per tape.
 
-## The workshop is the only part that needs an interior
+## The room
 
-Without it, the first tape gives the hints itself and the quest goes straight to step 3. So the hunt can ship first and gain the workshop later.
-
-**The test that decides:** the plainest room possible, no story or decoration.
+**The test that an interior is doable:** the plainest room possible, no story or decoration.
 - Copy a small vanilla interior that already works, with its walls, lights and navmesh, and put a door to it in the world.
 - **Passed (owner, 2026-12-28), so an interior is doable:** MO2 mod `PAX2` (`build/test/pax2.sh`, `build/test/build_pax2.py`). A ladder in the Back Bay garage ([`office.md`](office.md), "Scouting") to a copy of `RelayTowerInt06`, and a floor trapdoor back. The room lost its precombined meshes; its navmesh is kept, with the door link moved to the trapdoor. Outdoors, only new references: the garage's own cell is not touched.
 - [x] The door works both ways, in power armor
@@ -39,8 +45,17 @@ Without it, the first tape gives the hints itself and the quest goes straight to
 - Frame rate feels fine in both places. The ceiling hatch was squared to the walls after this and is not seen in game yet.
 - **The room was a stand-in.** Our own, from the plan, replaced it on 2026-12-28; played, and done for now ([`office.md`](office.md)).
 
-If it goes well, the workshop could make 1.0. If not, the hunt goes without it.
+- **Still to do for 1.0:** "Before a release" at the top of [`office.md`](office.md) (out of the test plugin into PAX, the display, the fever blossoms).
 
-## Open
+## 2.0: "Pax: War and Peace" (owner, 2026-12-29; working name)
 
-- In 1.0 or after?
+- Another note is added to Pax's Place and starts it: the Aegis repair, then the hunt for Kaiju.
+- It replaces the message after any five finds ([`tape-plan.md`](tape-plan.md), "The ending").
+- Aegis: [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". Kaiju: [`../kaiju/abilities.md`](../kaiju/abilities.md).
+- **A separate quest, and the note is there for everyone** (owner, 2026-12-29), whether or not the hunt is done.
+
+## To do when it is built
+
+- Move the training tape from the vertibird to Pax's Place (`build/places.py`); where in the room is open, the work table is proposed. The vertibird spot is then free.
+- Rewrite its hint and spot in [`../tapes/text.md`](../tapes/text.md), and add the list page.
+- Check a save where the vertibird tape was already taken: the hunt must still reach phase 2.

@@ -32,7 +32,7 @@ Proposed details:
 | Dark Whisperer | Grandchester Mystery Mansion, Nuka-World, outside: the back porch, in the corner left of the door | owner | **Good (owner, 2026-12-28).** Moved from the Museum of Witchcraft. Why: its Fever Blossoms grow only in Nuka-World, nine of them within 150 m of the mansion |
 | Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Good (owner, 2026-12-28).** Raised half a unit since: the crate's collision nearly covered it |
 | Pack Pouncer | Nuka-World, outside the market near the Pack: the table with the baskets, between the tray and the basket | owner | **Placed right (owner, 2026-12-28).** The table stays with every quest; the scaffold and tent beside it can go. The Pack may be hostile |
-| Training tape | The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat | owner, 2026-12-28 | **Good (owner, 2026-12-28).** Moved from the Cambridge Police Station garage, which changes a lot with quests. Armed people may be there: the wreck has guard and patrol markers |
+| Training tape (**planned move to Pax's Place**, 2026-12-29, [`hunt.md`](hunt.md); not built) | The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat | owner, 2026-12-28 | **Good (owner, 2026-12-28).** Moved from the Cambridge Police Station garage, which changes a lot with quests. Armed people may be there: the wreck has guard and patrol markers |
 
 - **Spread:** seven of the nine suit tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
 - Each spot that changes a cell goes in [`../compatibility.md`](../compatibility.md) before it ships.
@@ -40,9 +40,10 @@ Proposed details:
 **The construction worker is out of PAX** (owner, 2026-12-27): it is Settlement PAL, its own mod, so it has no tape here. That leaves the Concord spot free.
 
 ## The ending
-- **Any five finds trigger Pax's message** about Aegis (owner). The suit tapes and the training tape (the helmet, when this was agreed) all count (owner).
+- **Moved to 2.0 (owner, 2026-12-29): a new note at Pax's Place starts it, not the fifth find** ([`hunt.md`](hunt.md), "2.0"). Where the rest of this file says five finds or Pax's message, this is newer.
+- ~~Any five finds trigger Pax's message about Aegis~~ (owner, until 2026-12-29). The suit tapes and the training tape (the helmet, when this was agreed) all count (owner).
 - It leads to the Lynn Pier area: Aegis, then Kaiju (owner). Story and places: [`../kaiju/abilities.md`](../kaiju/abilities.md).
-- **Aegis is after 1.0** (owner, 2026-12-28; 1.0 has the scavenger hunt and the first training). Kaiju: not said again; before that, "may be in 1.0, not confirmed". If Aegis is not in, leave the message out (proposed).
+- **Aegis is after 1.0** (owner, 2026-12-28; 1.0 has the scavenger hunt and the first training). Kaiju is 2.0 too (owner, 2026-12-29).
 - **The barge already has power armor:** a guide lists a locked container on the Nahant barge with a suit inside *(web: Twinfinite)*. Add our own container and leave that one alone (proposed).
 - Five finds can come early, so Kaiju should look clearly dangerous to a low-level player (proposed).
 
@@ -51,15 +52,13 @@ The owner has not built a new area or a quest yet, so the parts that need neithe
 
 1. **Tapes and master menu:** unlocks, Spoilers, bypass, training.
 2. **Place the suit tapes and the helmet** in existing spots. No new area or quest.
-3. **Aegis:** the fifth find triggers the message, the suit is in its container. No new area.
-4. **Kaiju:** the fight. Try it on the flooded floor of Lynn Pier Parking first; build a separate lair only if that falls short.
+3. **The scavenger hunt and Pax's Place** ([`hunt.md`](hunt.md)). 1.0 ends here.
+4. **Aegis (2.0):** started by the new note at Pax's Place.
+5. **Kaiju (2.0):** the fight. Try it on the flooded floor of Lynn Pier Parking first; build a separate lair only if that falls short.
 
 **Tested (owner, 2026-12-27): menu entries on a holotape do show and hide by condition,** and the page redraws by itself after a choice. A page shows one text only, the first that fits, so give each state its own full text. `build/test/training.sh` builds the test tape.
 
 ## Open
-- A scavenger hunt quest: the first tape points to the workshop, then to the nearest missing tape. An idea in [`hunt.md`](hunt.md); a test of one interior room decides when.
-- Pax's office, a hideout in Boston: an idea in [`office.md`](office.md). Where, and in 1.0 or after?
-- Kaiju: in 1.0 or after? (Aegis is after.)
 - The stories and special materials for each suit: the next thing to write.
 - **Tape colors** (owner, 2026-12-28): the ten tapes wear Bulwark's hazard orange with bone, so they stand out and read as PAX's own. **Built 2026-12-28, not played** (`models/maketape.py`, `build/tape-paint.sh`): our own copy of the vanilla holotape's model and color texture; vanilla holotapes are untouched.
 - **A small pulsing light on the tapes** (owner, 2026-12-28: a slow flash, more like a pulse): an orange bulb with a soft halo in the middle of the grey disc, on all ten (`models/tapeled.py`, run by `build/tape-paint.sh`). **Look picked in game 2026-12-28** over a bulb without the halo; an earlier green one read as blue. The strengths, color and timing are the constants at the top of the script.

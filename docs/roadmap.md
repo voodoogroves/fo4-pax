@@ -4,7 +4,7 @@ What ships and in what order. How suits are built: [`production-spec.md`](produc
 
 ## 1.0
 
-All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 2026-12-23). Aegis comes after 1.0 (owner, 2026-12-28); Kaiju was "may also make it" (owner, 2026-12-27) and leans on Aegis. The construction worker is not a PAX suit: it is Settlement PAL, its own mod (owner, 2026-12-27).
+All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 2026-12-23). Aegis and Kaiju are 2.0 (owner, 2026-12-29). The construction worker is not a PAX suit: it is Settlement PAL, its own mod (owner, 2026-12-27).
 
 **Sets:**
 
@@ -24,8 +24,10 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Master holotape and training menu | Test tape played and working (owner, 2026-12-27). A first plain tape with only the training is in PAX and works; got by console | [`lore/notes.md`](lore/notes.md) |
 | Training, one rank each: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, Looming Presence | Built 2026-12-27 (`build/training.py`); learning them, Fire Suppression and Looming Presence played, the other four not checked; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
 | Training tape | In PAX since 2026-12-27 (`build/tapes.py`): taking it opens Advanced Training. Not placed in the world. The training helmet is out of 1.0 (owner); its model stays in the test mod | [`lore/notes.md`](lore/notes.md) |
+| The scavenger hunt, a small quest | Not built | [`collection/hunt.md`](collection/hunt.md) |
+| Pax's Place, the hunt's first stop | Room built and played in the test mod `PAX2`; has to move into PAX | [`collection/office.md`](collection/office.md) |
 
-**Order:** one set at a time, Bulwark first (it tries out the new layout), then the other built sets, Sapper, Pharos, tapes, training, release.
+**Order:** one set at a time, Bulwark first (it tries out the new layout), then the other built sets, Sapper, Pharos, tapes, training, the hunt with Pax's Place, release.
 
 **Open for the owner:** the exact spots for some tapes ([`collection/tape-plan.md`](collection/tape-plan.md), "Where they are").
 
@@ -44,6 +46,6 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 - **A BioCommMesh helmet mod for ordinary power armor** (owner, 2026-12-27: "potential", later): chems last 50% longer, fitted at the workbench. For now only Scrappy's helmet has it.
 - **A Sealed Suit helmet mod for ordinary power armor** (owner, 2026-12-28; name proposed): nothing bad gets in. Better poison resistance, breathing underwater (you can drown in power armor), and no radiation from food and drink, Nuka-Cola included. A step up from the vanilla Rad Scrubbers, fitted at the workbench, not a training. It takes in the earlier idea of our own Rad Scrubbers ([`sets/notes.md`](sets/notes.md), with the records read). Poison resistance also helps against Kaiju's punches. The suggested helmet mod for the overclock X-01 ([`x01/notes.md`](x01/notes.md)).
 - **Training:** Force Entry (bash open locks up to your Basher rank; the first one after 1.0, proposed), Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
-- **The scavenger hunt:** a quest that points to Pax's workshop, then to the nearest missing tape. Before or after 1.0 is not decided; one test room decides ([`collection/hunt.md`](collection/hunt.md)).
+- **2.0, "Pax: War and Peace" (owner, 2026-12-29; working name):** a new note at Pax's Place starts the Aegis repair and the Kaiju hunt ([`collection/hunt.md`](collection/hunt.md), "2.0").
 - **Always armored:** convenience trainings (sleep and craft in power armor, nobody takes your suit, and more). Options, when not decided ([`training/always-armored.md`](training/always-armored.md)).
 - **Bigger things:** the raider boss Kaiju and guns that fire at marked targets ([`kaiju/`](kaiju/notes.md), [abilities, fight and places](kaiju/abilities.md)), overclocks ([`overclocks/`](overclocks/notes.md)), shoulder launchers ([`secondary-weapons/`](secondary-weapons/notes.md)), the repair bot BARB1E ([`repair-bot/`](repair-bot/notes.md)), turret mines and moving parts ([`future/`](future/notes.md)).
