@@ -23,7 +23,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 - **Courser stealth (proposed):** no AP drain. The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. No Stealth Boy in the chest's mod slot. The name is another quiet hint at Pax: coursers cloak and teleport.
 - **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. Proposed: about 5x, only while not in combat (owner's idea), distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
-- **Recall:** the point expires and is set with an aid item, holotape or placeable (owner). Proposed: an aid item, since it can go on a favorites key and marks where you stand; lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). It works anywhere because the Institute teleports (owner).
+- **Recall:** the point expires and is set with an aid item that looks like a grenade (owner), which marks where you stand and can go on a favorites key. Proposed: it lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). It works anywhere because the Institute teleports (owner).
 - **Dropped:** shoulder guns; snapping back to where you stood seconds ago; cheaper jet pack.
 - **Accent colors (owner, 2026-12-29), matching the logo:** head green, chest blue, arms red, legs green. Where they go: "Looks" below.
 
@@ -57,7 +57,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **Institute sensors,** cylinders: a few on the thighs.
 - **Belt and back (owner's picks, 2026-12-29).** Each one hints at something the suit does:
   - **A Stealth Boy, top mounted in a white Institute box** instead of its leather carrier, as if recovered and refitted: the courser stealth. Proposed: on the belt or lower back, and the box carries the chest's blue.
-  - **Recall grenades on the belt:** the recall beacons, carried where you can see them. Proposed: the same model as the beacon you set. Open: whether you throw it like a grenade or use it like an aid item ("Abilities" above).
+  - **Recall grenades on the belt:** the recall beacons, carried where you can see them. **The beacon is an aid item that looks like a grenade (owner):** you set it where you stand, it is not thrown. Proposed: the belt uses the same model.
   - **A courser chip, a synth component, or both:** quiet hints at who Pax is ([`../lore/notes.md`](../lore/notes.md)). Never explained. Proposed: the synth component at the back of the neck, half hidden; the chip by the collar.
   - **Institute storage devices,** maybe, if the back still looks empty. Proposed as another spare: a piece of the Signal Interceptor's relay dish between the shoulder blades.
   - Keep the middle of the back clear: the fusion core goes in there and the suit opens there, and a jet pack may be fitted. Use the neck, shoulder blades and belt sides.
