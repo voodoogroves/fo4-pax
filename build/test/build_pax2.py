@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 3                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 4                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -113,14 +113,14 @@ WALL, DOORWAY, WINDOW = 0x00082E42, 0x00082E31, 0x00082E35           # brick, 25
 DOOR_FRAME, DOOR, WINDOW_FRAME, FROSTED = 0x00082E2F, 0x0004BCB0, 0x000CBAA6, 0x001C3D6D
 FLOORING, CEILING_TILE = 0x0001A81F, 0x0001A7F8
 WINDOW_FILL, LAMP, SOFT_LAMP = 0x000517B0, 0x000560DC, 0x000FDEE8
-COT, WALL_SHELF, BIG_TABLE, ROUND_TABLE = 0x0023C9C4, 0x0023AE15, 0x000E37D5, 0x0001820D
+BED, WALL_SHELF, BIG_TABLE, ROUND_TABLE = 0x0004329F, 0x0023AE15, 0x000E37D5, 0x0001820D
 CHAIR, TERMINAL, STOVE, CHEMISTRY, SHELF = 0x000E37D3, 0x000F616A, 0x001865B9, 0x0012F2F5, 0x00017DD7
 CEILING_LAMP, DESK_LAMP = 0x00001B90, 0x000862E7
 WINDOWS = 228                                            # from the middle: near the ends, as outside (191 of 255 there; owner saw it)
 GLASS_GLOW, DAYLIGHT = u32("XEMI", 0x00171638), u32("XEMI", 0x00001171)      # the game's own links to the time of day: window glass (off at night), light
 AMBIENT = ((30, 27, 23), (30, 27, 23), (30, 27, 23), (30, 27, 23), (24, 21, 18), (38, 35, 30))        # as in a lit vanilla house (Cabot House), warmer
 # What stands on the floor: west, south, east, north. The navmesh goes round them.
-FURNITURE = [(-304, -176, -156, -90), (-126, -176, 136, -72), (-224, 72, -124, 176), (-124, 124, -16, 176), (-14, 100, 74, 176), (116, 98, 304, 176),
+FURNITURE = [(-304, -176, -130, -66), (-126, -176, 136, -72), (-224, 72, -124, 176), (-124, 124, -16, 176), (-14, 100, 74, 176), (116, 98, 304, 176),
              (242, 60, 304, 176)]
 
 
@@ -157,7 +157,7 @@ def office():
     put(WALL, 112 - EAST, NORTH / 2 - 256)
     put(DOOR_FRAME, -EAST - 16, NORTH / 2)
     put(DOOR, -EAST - 16, NORTH / 2, turn=90)
-    put(COT, -229, -138, turn=90)                        # a plain bed with a shelf over it (owner; the loft bed before it didn't work)
+    put(BED, -217, -120, turn=270)                       # the clean vault bed (owner), the base game's own; its head in the corner, a shelf over it
     put(WALL_SHELF, -229, -176, 100, turn=270)
     lamp(LAMP, -229, -130, 150, 170, 0.5)
     put(BIG_TABLE, -60, -124)                            # the work table, two in a row, the terminal at its east end

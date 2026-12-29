@@ -52,8 +52,8 @@ In PAX2, from the phone's plan (`office-layout.md`, PR #163), shell and big furn
 - **Windows near the ends, as outside** (owner), 228 from the middle. **The whole glass glows** (owner), off at night. The first build had it back to front: this glass glows on its front only and is black behind, so it takes the same turn as its wall.
 - **Light:** our own warm background light (the first build took it from a template that has none), two lit ceiling lamps, a lamp on the work table, a soft fill at each window.
 - **Never give a number to a different thing in a later build.** A save remembers what it was: a wall came back as the window glass, a big white sheet. `LAYOUT` in `build_pax2.py` moves the room to fresh numbers.
-- **Bed: a plain cot with a shelf over it** (owner). The loft bed over a desk was tried and didn't work. The owner is picking workshop pieces to show the idea.
-- **Terminal** on the work table, two big metal tables in a row on the south wall.
+- **Bed: the clean vault bed with a shelf over it** (owner). Vault-Tec Workshop's bed uses a base game model, so ours is the base game's `NpcBedVaultLay02` 0004329F and needs no add-on. The loft bed over a desk was tried and didn't work.
+- **Terminal** on the work table, two big metal tables in a row on the south wall (owner likes it).
 - **Chemistry station:** L-shaped, 185 by 112. Only one way round fits the northeast corner: long leg under the east window, short leg down the east wall.
 - **Trapdoor turned,** 92 along the south wall and 76 deep, over the ladder.
 - **Table and two chairs** beside the west window, clear of the roof door, for the chess game. Pieces (owner's idea): the small robot models, `BotModelHandy` 0022CB6B, `BotModelProtectron` 0022CB6A, `BotModelEyebot` 001F59B5, about 15 tall, on `Chessboard` 00059AB4. No playing cards found by name.
