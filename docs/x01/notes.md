@@ -1,4 +1,4 @@
-# X-01 energy suit (no name yet): notes
+# X-01 overclock suit (no name yet), and the energy suit it began as: notes
 
 Phase: Concept. Looks first; mechanics later (owner, 2026-12-29). Nothing is built or played. **(owner)** the owner said it; **(proposed)** the assistant suggested it.
 
@@ -10,15 +10,20 @@ Phase: Concept. Looks first; mechanics later (owner, 2026-12-29). Nothing is bui
 ### Answers and ideas, same day
 - **Colors echo the abilities but never change (owner).** Each piece's basic ability is fixed first, then it is painted to match.
 - **Condition (owner):** well maintained and restored; maybe not perfect, but without the usual wear.
-- **Still open (owner):** whether overclock has a cost, and what happens to the Institute logo.
+- **Still open (owner):** whether overclock has a cost.
 - **Logo idea (owner), a parody of the Institute's:** color the figure's limbs apart, dark (green or blue) on head, body and one pair of legs, yellow and red on the arms and the other legs, matching the colors on the suit; done right it makes a **peace symbol**. It needs new breaks between body and straight legs, and maybe for parity between body and raised arms; the game's mark has both joined (checked on `x1bodyinst_d.dds`). Not Voltron: that was the assistant's wrong guess.
 - **Drawn (assistant):** `python3 -I models/logo_x01.py OUT.png`, four color versions, picture in `work/renders/x01-logo/`. The peace symbol needs head, body and both pairs of legs in one dark tone, plus a ring that also closes between the feet (the game's is open there).
 
 - **The joke stays indirect (owner, 2026-12-29):** people should notice the peace symbol late, or not at all.
 
-### Pax's past (owner's idea, 2026-12-29; not decided)
-- The logo may be a clue to the projects Pax was involved with. Maybe the name is not Paxton: it is just **Pax**, self-chosen, and the real name is a synth designation.
-- **This would change a locked decision** (`docs/decisions.md`, 2026-12-05: the engineer is Paxton). Nothing there was edited. The rest still holds: gone or hiding, never met.
+### Pax's past (owner, 2026-12-29; logged)
+- **Who Pax is lives in [`../lore/notes.md`](../lore/notes.md), "Who Pax is" (PR #163):** always "they", secretly a synth or something similar, hinted at and never confirmed. This section only adds to it.
+- **Added here:** the name is just Pax, self-chosen, and the real one is a synth designation. The logo may be a clue to the projects Pax was involved with. Paxton is retired; the handoff log keeps it as history.
+- **To revisit:**
+  - PR #163 lets the synth past explain blue Institute lasers on the X-01, with a tape line about them. The energy guns have since moved to a possible Tesla T-60: move the line there, or find the X-01 one of its own.
+  - PR #163 proposes an older, Gen 2 kind of synth. A designation like P4-10 (below) is how the game names Gen 3s (from memory). Pick one, or let the clues disagree.
+  - The Brotherhood holds Pax's research ([`../collection/notes.md`](../collection/notes.md)) and hunts synths. Do they know whose work they have?
+  - The tape texts ([`../tapes/text.md`](../tapes/text.md)) are all placeholders, so the voice can carry the clues from the first draft.
 - It fits what exists: Pax hides like an escaped synth, Sapper is the Railroad suit kept ready to run in ([`../sapper/notes.md`](../sapper/notes.md)), and the Boston office is where Pax learned the trade ([`../collection/office.md`](../collection/office.md)).
 - **(proposed)** Designation **P4-10**: 4 reads as A and 10 is the Roman X, so P4-X is PAX. Letter, digit, dash, two digits is the game's pattern from memory (K1-98, X6-88); not checked in the game files, nor whether P4-10 is taken.
 - **(proposed)** Pax worked on the Institute's power problem, which is why this suit is about efficiency and overclock.

@@ -94,7 +94,7 @@ Newest.
 
 ## The boss
 - **Name (owner):** he calls his suit something like the Monster or Kaiju. Kaiju for the suit, and other raiders call *him* the Monster (proposed).
-- **Story (owner):** he had other ideas and expanded on Paxton's. His tape is recorded over one of Paxton's (proposed).
+- **Story (owner):** he had other ideas and expanded on Pax's. His tape is recorded over one of Pax's (proposed).
 - **Who he shoots (proposed):** whoever he is fighting. He needs no marks; `GetCombatTarget()` has worked for us (Alexandria `fo4-papyrus`).
 - **Fair fight (proposed):** a blown-out loudspeaker roars and the drums rattle before each burst; the drums run dry and the reload is your opening.
 
@@ -107,7 +107,7 @@ First idea (owner, 2026-12-26): one area, one slow and direct, one fast for each
 |---|---|---|
 | **Aegis** | Launchers only | Suppression by default; 40mm can be fitted (owner) |
 | **Kaiju** | Direct fire only | Pipe guns as now; ideas (owner, "maybe"): auto combat shotguns, small harpoon flechettes, railway rifle. Proposed three: auto pipes to spray, shotguns up close, railway rifle slow and heavy; flechettes are too close to the shotguns |
-| **X-01**, if it is made | Lasers | Two pods, almost like a wall or ceiling turret: auto, heavy beam or splitter (owner). The Ion Gun goes here: ion or laser is a matter of ammo and color (owner) |
+| **X-01**, if it is made. *Since 2026-12-29 this is the Tesla T-60's, not the X-01's; the same goes for every X-01 line below* | Lasers | Two pods, almost like a wall or ceiling turret: auto, heavy beam or splitter (owner). The Ion Gun goes here: ion or laser is a matter of ammo and color (owner) |
 
 - **A safe mode and an irresponsible one (owner, 2026-12-28)** on Aegis and the X-01. The second is for big fights only, not for defending a settlement. Which weapon is which is proposed:
 

@@ -6,9 +6,9 @@
 
 Brainstormed 2026-11-28 on a phone (claude.ai); nothing built or tested. Shared goal and rules: [`../common.md`](../common.md). Tags: **(owner)** was stated by the owner; **(assistant)** is a suggestion, not agreed; **(unverified)** comes from guide sites or memory and needs checking in xEdit, the Creation Kit or in game.
 
-## Paxton's fate (owner, 2026-12-05; locked)
+## Pax's fate (owner, 2026-12-05; name and past changed 2026-12-29)
 
-The engineer is named **Paxton**. He has left the Commonwealth, or is in hiding and does not want to be found. Before going he placed things for people to find that improve their ability to protect themselves (the tapes, plans, the training helmet). The player never meets him and he never joins a camp. This replaces the death options in "Premise" below ("He dies: in captivity, executed...") and closes open question 1 (the fate scene): no scene, only what he left. The Brotherhood still has his research and his manual.
+The engineer is **Pax**, a self-chosen name; the real one is a synth designation, and players only get indirect clues ([`../x01/notes.md`](../x01/notes.md), "Pax's past"). Until 2026-12-29 the name was Paxton. They have left the Commonwealth, or are in hiding and do not want to be found. Before going they placed things for people to find that improve their ability to protect themselves (the tapes, plans, the training helmet). The player never meets Pax, who never joins a camp. This replaces the death options in "Premise" below ("He dies: in captivity, executed...") and closes open question 1 (the fate scene): no scene, only what he left. The Brotherhood still has his research and his manual.
 
 ## Reconciled with the Deck session (2026-11-29)
 
@@ -25,9 +25,9 @@ Where this and the rest of this file differ, this section is newer.
 ## Premise (owner)
 
 - PAX means power armor expansion, and a play on peace through superior firepower.
-- An independent, slightly mad engineer travelled the Commonwealth trying to get people excited about improving power armor. He is not tied to any faction; he talks to groups along the way.
-- His notes are scattered. Finding and reading one unlocks crafting ideas, so the unlocks are a scavenger hunt. He also collected training manuals, so some unlocks are about working better with the armor.
-- His abandoned home has a power armor station and his basic training holotape. Other places he visited hold notes he left behind.
+- An independent, slightly mad engineer travelled the Commonwealth trying to get people excited about improving power armor. They are not tied to any faction; they talk to groups along the way.
+- Their notes are scattered. Finding and reading one unlocks crafting ideas, so the unlocks are a scavenger hunt. They also collected training manuals, so some unlocks are about working better with the armor.
+- Their abandoned home has a power armor station and their basic training holotape. Other places they visited hold notes they left behind.
 - Fate (owner, direction only): he pitched the Brotherhood of Steel, who took his research and the gear he carried. He dies: in captivity, executed, or unable to survive the wasteland without his armor. **Which one, and whose voice tells it (his own or a Brotherhood record), is not decided.**
 - The advanced power armor training manual is the Brotherhood's collected copy: an owned item at Cambridge Police Station. The player can steal it or fight for it.
 
@@ -78,15 +78,15 @@ Candidate sites found online (unverified):
 - Junkyards: Big John's Salvage, Robotics Disposal Ground, Hub City Auto Wreckers, Jalbert Brothers Disposal, Rotten Landfill, Scrap Palace, Atom Cats Garage, Nuka-World Junkyard.
 - Static X-01: Fort Hagen hangar (level 28, two expert gates), South Boston Military Checkpoint (behind an expert terminal), Fort Strong guard post (about level 31), Bradberton Overpass (Gunner base), Nuka-World Morton Residence. South Boston fits a military note.
 - Named power armor users: Clint (near-full T-51) and Tessa (T-51 torso plus Tessa's Fist) at Quincy; unnamed Gunners at Bradberton; the Atom Cats as a group. They look like fixed outfits, not leveled lists (unverified; check the NPC outfit records). Sources disagree on Clint's exact pieces.
-- Name check: "Red" is taken. Red Tourette (a gang leader at the Federal ration stockpile) is in Fallout 4 and dislikes the nickname; a different Red is the Big Town doctor in Fallout 3. The engineer has no name yet.
+- Name check: "Red" is taken. Red Tourette (a gang leader at the Federal ration stockpile) is in Fallout 4 and dislikes the nickname; a different Red is the Big Town doctor in Fallout 3. The engineer is Pax (2026-12-29).
 - Cambridge Police Station is the early Brotherhood outpost (it also has a power armor station on the lists). How hostile the Brotherhood is there at different points of the main story is not checked.
 
 ## Open questions (all of them, here)
 
-1. ~~Fate scene~~ Resolved 2026-12-05: none; he is gone or hiding (see above).
+1. ~~Fate scene~~ Resolved 2026-12-05: none; Pax is gone or hiding (see above).
 2. Master holotape: list every note including missing ones, or only those found?
 3. Home: new location (leaning) or a vanilla one? Which spot works for power armor and avoids overlap with the modded start area (check in xEdit)?
 4. Which sets exist and how many notes? X-01: a top tier needing other notes first, or just another theme?
 5. Cost: the rules in `common.md` want upgrades on top of the game to cost SPECIAL or a perk. Does finding a note replace that cost, add to it, or stand in for "research"?
-6. Engineer's name, and what "boomer" meant.
+6. What "boomer" meant.
 7. To check in the tools: terminal menu conditions on a holotape; whether stage and flag behavior is as above; immovable case under explosion; Brotherhood behavior at Cambridge; whether Big John's and the Red Rocket by the factory are the same; the static spawns and named NPC outfits.

@@ -72,14 +72,14 @@ Scope: two sets ship (Scrappy Raider, Super T45). Terminal facts are from the of
 
 | Entry | Visible | Voice |
 |---|---|---|
-| Introduction | Always, once the tape is held | Engineer: who he is, what PAX means, that he left notes (hints at the three: raider rig, green rig, training; no greyed "missing" entries) |
+| Introduction | Always, once the tape is held | Engineer: who they are, what PAX means, that they left notes (hints at the three: raider rig, green rig, training; no greyed "missing" entries) |
 | Scrappy Raider | After its tape | Engineer; what it unlocks, where crafted, what it consumes |
 | Super T45 | After its tape | Same |
 | Advanced Training | After its tape | A menu, see below |
 | About this mod | Always | Out of character: where the tapes are, the SPECIAL cost, that the disguise breaks when you attack, the crafting warning. Short (terminal screens are probably small, unchecked). The download page carries install, requirements and the long version |
 
 - The first tape picked up gives the master tape with the Introduction plus that tape's section.
-- The engineer's fate stays out of release one (his voice, whose telling, are open in `collection/notes.md`); a "Last Entry" can come later. His tone beyond "slightly mad" is not set.
+- The engineer's fate stays out of release one (their voice, whose telling, are open in `collection/notes.md`); a "Last Entry" can come later. Their tone beyond "slightly mad" is not set.
 
 **Training menu.** Each option has a **page** (a submenu terminal). Menu items and body texts take conditions; a failed condition hides the item or line; **Force Redraw** keeps the player on the menu and rechecks conditions.
 
