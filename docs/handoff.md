@@ -50,7 +50,7 @@ The weapons and Settlement PAL are separate mods that may share this repo (owner
 
 ## Also in 1.0
 
-Tapes and the master holotape, the advanced training and its helmet: [`roadmap.md`](roadmap.md).
+Tapes and the master holotape, the advanced training, and the scavenger hunt with Pax's Place ([`collection/hunt.md`](collection/hunt.md); the quest is not built): [`roadmap.md`](roadmap.md).
 
 ## Rules that bite
 

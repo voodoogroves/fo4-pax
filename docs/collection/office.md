@@ -4,7 +4,7 @@
 
 **Where it stands (2026-12-29): the test room is done for now** (owner). Mod `PAX2`, built by `build/test/pax2.sh`: the garage ladder, the room, the door to the roof and the things out there. Played and passed: both ways in and out, companions following, bed, terminal, couch (with room to pass in power armor), light, rugs. Not tested: whether the cabinets and footlocker keep their contents. The owner doesn't trust them for long-term storage if the cell resets, and expects not to keep them as storage.
 
-**Before a release:** move it from the test plugin into PAX; replace or require the Contraptions display and the Nuka-World fever blossoms; decide what the room is for in the hunt. Ideas not started: chess pieces from the robot models, Pax's notes and other papers, power for the fuse box. The walkway over the roofs is paused.
+**Before a release:** move it from the test plugin into PAX; replace or require the Contraptions display and the Nuka-World fever blossoms. **In the hunt (owner, 2026-12-29) it is the first stop:** a holotape or terminal here lists about where the suits are ([`hunt.md`](hunt.md)). Ideas not started: chess pieces from the robot models, Pax's notes and other papers, power for the fuse box. The walkway over the roofs is paused.
 
 First written from a chat on the phone, 2026-12-28. **(owner)** the owner said it or agreed to it; **(proposed)** the assistant's suggestion, not confirmed; *(web)* read on a wiki or guide.
 
@@ -19,7 +19,7 @@ First written from a chat on the phone, 2026-12-28. **(owner)** the owner said i
 ## The office
 - It gives Pax a place on the map in Boston, which we do not have (owner).
 - **It replaces the abandoned home (proposed),** which never got a spot ([`notes.md`](notes.md)). The player still never meets Pax.
-- A reward for exploring, not a required stop, and not one of the five finds (proposed).
+- The first stop of the scavenger hunt (owner, 2026-12-29).
 - **Inside (proposed):** a power armor station and drafting tables; a spare master tape; Pax's notes pinned over the company's drawings, with sketches of the suits; an empty spot where Aegis stood, as a hint toward Lynn.
 - **How (proposed):** one door on an existing building, and our own one-room interior behind it. Wide enough for power armor. A smaller first interior than Kaiju's lair.
 
@@ -85,4 +85,3 @@ It belongs to the weapon pack, which must work without PAX. So its tape is not i
 ## Open
 - Which place? Spot 1 above is ahead of the two areas in the table (2026-12-28).
 - The company's name.
-- In 1.0 or after? Nothing else in 1.0 needs it (proposed: after, unless the interior turns out easy).
