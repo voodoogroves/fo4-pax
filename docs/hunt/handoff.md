@@ -33,5 +33,5 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
    cgf "PAX:Tapes.UnlockTraining"
    ```
 
-2. **Play the master tape's new menu** (PR #177, installed): the list of areas is in its Custom Power Armor folder, one line for each suit still missing, once the training tape is found.
+2. ~~The list of areas on the master tape~~: in its Custom Power Armor folder, played, good (owner, 2026-12-29; PR #177).
 3. The words (stages, objectives, hints), with the other tapes' words.

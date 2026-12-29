@@ -1,6 +1,6 @@
 # The scavenger hunt: a quest for the suits
 
-**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest and the room at Pax's Place are both in PAX, and so is the list of areas on the master tape (not played).** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
+**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest and the room at Pax's Place are both in PAX, and so is the list of areas on the master tape (all played).** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
 
 The working name is "Pax's Scavenger Hunt" (owner).
 
