@@ -1,4 +1,4 @@
-# The overclock X-01 (no name yet): notes
+# Mercury (the overclock X-01): notes
 
 Phase: Concept, after 1.0. Looks first; mechanics later (owner, 2026-12-29). Nothing is built or played. **(owner)** the owner said it; **(proposed)** the assistant suggested it.
 
@@ -9,6 +9,14 @@ Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now
 - **Colors echo the abilities but never change.** Each piece's basic ability is fixed first, then it is painted to match.
 - **Condition:** well maintained and restored; maybe not perfect, but without the usual wear.
 - **The logo is a parody of the Institute's that hides a peace symbol, and it stays indirect:** people notice it late, or not at all.
+
+## Name and story (2026-12-29)
+- **Name: Mercury (owner, locked).** Chrome is quicksilver; the god has winged feet, as the legs hold the two movement effects; it is Latin, like Pax. Files stay under `x01`.
+- **Story (owner):** an alternate Institute project for intrusive monitoring, shelved in favor of coursers and synth replacement.
+- **Why the abilities fit (proposed):** someone had to sit unseen in a person's home for days (cloak, sealed air, long-lasting chems, AP at every hour), close the distance if they ran, and vanish without leaving proof. Replacing a neighbor turned out easier than watching one.
+- **The project's own name, Argus (proposed):** the watchman of Greek myth with a hundred eyes, killed by Mercury. So Pax named the suit for the one who ended the watcher. Nobody has to notice.
+- **Tape line (proposed):** "They named it for something that never closes its eyes. I named it for what happened to him."
+- Whether Pax knew, stole or worked it out is never said ([`../lore/notes.md`](../lore/notes.md)).
 
 ## Abilities (chat, 2026-12-29)
 Simplified by the owner. **Special or unusual (owner):** an ordinary effect moved to another piece is unusual, not special, and other suits do that too. Here BioCommMesh and the AP regen are the unusual ones. The legs hold two real specials; the owner likes the two movement effects there. It is mainly about stealth, not the jet pack (owner, leaning).
