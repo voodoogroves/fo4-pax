@@ -11,9 +11,9 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
 - **Finishing gives 200 XP and a closing message** (owner's idea; words are placeholders, `hunt done` in `../tapes/text.md`). Played, works.
 - **The training tape is at Pax's Place,** on the work table's front edge. Played: the spot is good and it can be taken (owner).
 - **PAX2 is free** for another session: an empty plugin, `build/test/build_pax2.py`, which says how to use it.
-- Pharos's tape is on the crate on the Far Harbor pier, seen and liked. Not reported: that taking it unlocks the suit. His helmet's 1 Condensed Fog is not played.
+- Pharos's tape is on the crate on the Far Harbor pier, and taking it by hand works, as it does for most of the other suits' tapes over many tests (owner). His helmet's 1 Condensed Fog is not played.
 - **Installed 2026-12-29, 14:07:** PAX and the empty PAX2; PAX again with the new markers. Backups: `~/Games/pax-build/backup-installed-1229-1406/` (the test version) and `backup-installed-1229-1410/`.
-- **In `main` since 2026-12-29** (PR #173 and #175).
+- **In `main` since 2026-12-29** (PR #173, #175, #177 and #178).
 
 ## Watch out
 
@@ -35,4 +35,4 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
 
 2. ~~The list of areas on the master tape~~: in its Custom Power Armor folder, played, good (owner, 2026-12-29; PR #177).
 3. **The words: the owner is writing them** in [`../tapes/text.md`](../tapes/text.md), which now holds all of them, the quest's and the corner messages too.
-4. Look once at the corner messages ("Bulwark unlocked...", "3 of 9 suits found."): since the words moved they are records, not lines in the script. Not played.
+4. ~~The corner messages~~: the unlocked ones are played since the words moved into records, and work (owner, 2026-12-29). The count ("3 of 9 suits found.") was not named; the owner will look again on a full playthrough.
