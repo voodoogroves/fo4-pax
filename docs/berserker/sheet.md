@@ -6,7 +6,7 @@
 | Piece | The one thing it does | From |
 |---|---|---|
 | Helmet | **War cry:** a melee kill turns enemies already fighting within 14 m on you and gives +10% melee damage for 10 s. No resistance, no cooldown | Our script; built and played |
-| Torso | **Welded Rebar:** hurts anyone who hits you in melee | The Raider torso's mod, our copy; built |
+| Torso | **Reactive Plates:** half of melee damage goes back to the attacker | The T-60 torso's own vanilla mod; built, not played |
 | Left arm | Optimized Bracers | Its own slot; no change |
 | Right arm | Optimized Bracers | Its own slot; no change |
 | Left leg | Kinetic Dynamo | A torso mod, moved to its home slot; the same record as Bulwark's left leg |
@@ -26,7 +26,7 @@ No tether: every piece works without the Berserker torso. The helmet also has it
 
 - **Any melee weapon or fists** (owner), so no punch-only mods on the arms. Optimized Bracers stay on both (proposed).
 - **Stagger reduction is on one leg only** (proposed) and must stack with the training (owner). Vanilla's Pneumatic is a one-rank perk, so two pieces that give it should count once; ours is a separate perk. This leg is one step, the Stability Compensators training is the second, and two is the most.
-- **Gone:** Dense on the torso, and the Pneumatic on the left leg.
+- **Gone:** Welded Rebar on the torso (Reactive Plates replaced it, owner, 2026-12-28: a melee suit has to be punishing), Dense on the torso, and the Pneumatic on the left leg.
 - **Shelved:** payback (hits build up, then burst and knock enemies back).
 
 ## Gaps
@@ -42,7 +42,7 @@ The new layout, all in the one check session ([`../play-session.md`](../play-ses
 - [ ] Kinetic Dynamo gives AP when you are hit
 - [ ] The right leg alone makes you harder to stagger, with another torso on
 - [ ] With the Stability Compensators training too, clearly harder again (once the training is built)
-- [ ] Welded Rebar hurts a melee attacker
+- [ ] Reactive Plates hurt a melee attacker
 - [ ] Dense is gone: `player.hasperk 00245B04` reads 0 in the full suit
 - [ ] Recipes craft again: the torso's and the left leg's change
 - [ ] The material works: +1 Strength, needs all six pieces on

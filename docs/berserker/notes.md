@@ -78,7 +78,7 @@ Every piece is placed in the mockups above (legs, chest and chest spikes, should
 ## Names and default mods (2026-12-20, built, not installed)
 - Name word is now "Berserker T-60" (pieces read "Berserker T-60 ...").
 - Default paint locked: the null Material (no paint mod). Vanilla has no rusty power-armor paint.
-- Chest: Welded Rebar. Vanilla has it only on the Raider torso (`PA_Raider_Torso_Misc_DMGShield` 0x18419B), so it is our own copy, id 0x020009D1, with the T-60 torso's target keywords.
+- Chest: **Reactive Plates since 2026-12-28 (owner)**, the T-60 torso's own vanilla mod (`PA_T60_Torso_Misc_Reactive` 0x18102E), so no copy of ours; same recipe rules. Until then: Welded Rebar. Vanilla has it only on the Raider torso (`PA_Raider_Torso_Misc_DMGShield` 0x18419B), so it is our own copy, id 0x020009D1, with the T-60 torso's target keywords.
 - Right arm: the vanilla T-60 Optimized Bracers (called "Optimized Servos" here until 2026-12-23, which is a leg mod) (`PA_T60_Arm_Misc_Optimized` 0x1CFE4A). The recipe drops Lining F's Science 1 (station lists two perks; same rule as the Sentry arms).
 - This fills the Misc slot on those two pieces, so the taunt and health effects go in a worn enchantment (EITM) rather than a Misc mod.
 
@@ -113,6 +113,6 @@ Every piece is placed in the mockups above (legs, chest and chest spikes, should
 - Owner 2026-12-20: the boost lasts 10 s (was 5), played: the 10% melee shows on the dummy and the DR shows in the Pip-Boy. `HIDE_SECONDS` 10 in `build/berserker.py` and `HideSeconds` in the script.
 
 ## Recipes (2026-12-20, built)
-- Each piece costs: the T-60 piece, Lining F, the installed mods (Welded Rebar, Optimized Bracers, Dense, Padded, via their vanilla recipes), and the **robot workbench price of the sentry plates it wears** (`PLATES` and `plate_cost()` in `build/berserker.py`; components only, no extra perk checks): torso front satchel armor 10; left arm 03 left plus leg 09; right arm 04 right plus leg 02 and 09; legs 05 and 06; helmet head 07 plus the red lamp. The 10-steel placeholder is gone. Perk checks stay at Armorer, Science (arms: Armorer, Blacksmith).
+- Each piece costs: the T-60 piece, Lining F, the installed mods (Reactive Plates, Optimized Bracers, Kinetic Dynamo, Pneumatic, via their vanilla recipes), and the **robot workbench price of the sentry plates it wears** (`PLATES` and `plate_cost()` in `build/berserker.py`; components only, no extra perk checks): torso front satchel armor 10; left arm 03 left plus leg 09; right arm 04 right plus leg 02 and 09; legs 05 and 06; helmet head 07 plus the red lamp. The 10-steel placeholder is gone. Perk checks stay at Armorer, Science (arms: Armorer, Blacksmith).
 - Helmet recipe also takes one Psycho (ALCH 0x3377D, `EXTRAS` in `build/berserker.py`). Owner: the right/left leg plate costs stay as they are, a pile of materials is fine.
 - Helmet recipe perks (owner, 2026-12-20): Armorer (Lining F's rank) and Intimidation 1; Science dropped. `NO_SCIENCE` and the new `ADD_PERK` in `build/sentry.py`. Read back from the built plugin: perks 0x1797EA and 0x1D02B5.

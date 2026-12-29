@@ -15,8 +15,8 @@ material: Wear all six pieces for +1 Strength.
 
 ## torso
 name: Berserker Torso
-description: A T-60 torso with a sentry bot's war plate on the chest and spikes welded to the front. Welded Rebar hurts anyone who hits you in melee.
-abilities: Welded Rebar: melee attackers get hurt.
+description: A T-60 torso with a sentry bot's war plate on the chest and spikes welded to the front. Reactive Plates: half of any melee damage goes back to whoever hit you.
+abilities: Reactive Plates: half of melee damage goes back to the attacker.
 lining name: Lining F
 lining description: Lining F armor.
 

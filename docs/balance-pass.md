@@ -12,7 +12,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 
 ## Rules
 
-1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special, like Welded Rebar on a T-60. (proposed)
+1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special (proposed), but only if it is strong enough: Welded Rebar on Berserker's T-60 was far from special, a weaker Reactive Plates (10% of melee damage sent back, not 50%). Berserker's torso has the ordinary Reactive Plates since 2026-12-28 (owner): a melee suit has to be punishing.
 2. **One thing per piece.** (owner) A thing is one idea, and it can be a collection of tools: Dark Whisperer's helmet makes enemies flee and raises the chance to pacify, and both get into people's heads. The test: can you say what the piece is for in a few words? A piece may be left plain (proposed). Dark Whisperer's stealth runs through every piece.
 3. **Ordinary mods may repeat across suits; special effects may not.** (proposed)
 4. **Every shield arm is Braced, at vanilla strength** (owner, 2026-12-24): less melee damage while blocking. It replaces our own 15% cut, which showed no benefit in play ([`sentry/notes.md`](sentry/notes.md), "Shield tests"). The shield arms are Bulwark's and Big Brother's left arms.
@@ -54,7 +54,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | Suit | Helmet | Torso | Left arm | Right arm | Left leg | Right leg |
 |---|---|---|---|---|---|---|
 | **Bulwark** | Block taunt | Guardian: a block in combat heals allies nearby a little | Braced | Optimized Bracers | Kinetic Dynamo | Medic Pump |
-| **Berserker** | War cry, +10% melee damage for 10 s | Welded Rebar | Optimized Bracers | Optimized Bracers | Kinetic Dynamo | Stacking stagger reduction |
+| **Berserker** | War cry, +10% melee damage for 10 s | Reactive Plates (was Welded Rebar until 2026-12-28, owner) | Optimized Bracers | Optimized Bracers | Kinetic Dynamo | Stacking stagger reduction |
 | **Big Brother** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Braced | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
