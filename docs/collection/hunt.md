@@ -33,7 +33,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 - **"Nearest" needs our own script.** A Skyrim wiki says the built-in "closest" choice for a quest alias only searches the loaded area. So: keep an outdoor position for each tape, compare with the player's, mark the closest one missing. Sapper's tape is indoors: use its door outside.
 - **To find:** how the marker is moved, one alias refilled or one objective per tape.
 
-### The marker test (in PAX2; two tries on 2026-12-29 showed no marker; the script fills every target since, not played again)
+### The marker test (in PAX2; 2026-12-29: the first marker works, now that the script fills every target; the rest not played)
 
 `build/test/hunt.py` and `papyrus/PAX/HuntTest.psc`: the whole quest in small, in the test plugin. PAX and PAX2 both ticked. Since the room moved into PAX (2026-12-29), PAX2 holds only this test, and its first objective points to a marker of its own at the ladder.
 
@@ -44,7 +44,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 In the console (`Restart` also locks every suit again, so use a save you don't mind):
 `cgf "PAX:HuntTest.Restart"`, `cgf "PAX:Tapes.Unlock" 0` (a find, by number, 0 to 8), `cgf "PAX:Tapes.UnlockTraining"` (stands in for the tape at Pax's Place), `cgf "PAX:HuntTest.Where"` (what the script thinks, with distances).
 
-- [ ] A find starts the quest, and the marker leads to the Back Bay garage
+- [x] A find starts the quest, and the marker leads to the Back Bay garage (owner, 2026-12-29)
 - [ ] The training switches it to the closest suit
 - [ ] Unlocking that suit completes it and moves the marker to the next closest
 - [ ] From the Commonwealth, the Nuka-World and Far Harbor ones come last, and the marker leads to the way there: the transit center, the Nakanos' house

@@ -6,7 +6,7 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
 
 ## Where it stands
 
-- **The marker test has failed twice (owner, 2026-12-29): no marker to Pax's Place.** `Where` showed the cause: the quest runs and shows its objective, but every alias whose target is set in the plugin is empty after `Restart`. The three filled by the script had theirs. The script now fills all ten; installed, not played.
+- **The marker to Pax's Place works (owner, 2026-12-29), on the third try.** What was wrong before: the quest runs and shows its objective, but every alias whose target is set in the plugin is empty after `Restart`. The three filled by the script had theirs. The script now fills all ten. The rest of the test is not played.
 - **For the real quest:** fill the aliases from the script. Not known: whether plugin-set targets also come up empty without a restart. The stages (10, 20, 100) stay, but were not the cause.
 - The test is the whole quest in small, in the test plugin PAX2: `build/test/hunt.py`, `papyrus/PAX/HuntTest.psc`. The real quest is not built.
 - **Far Harbor is a master of PAX** (owner). PAX's own records now read `0x03000xxx` in the file, not `0x02000xxx`; a branch that adds PAX records must use that.
