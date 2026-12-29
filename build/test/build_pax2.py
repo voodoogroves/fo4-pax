@@ -5,8 +5,8 @@ copy of a small vanilla room (RelayTowerInt06) and back. Its own plugin, only Fa
   python3 -I build/test/build_pax2.py OUT.esp
 
 - Nothing vanilla outdoors is changed: the plugin holds copies of the Commonwealth's record, of its persistent cell and of two street cells, with our own
-  references under them. Across the street two ways go up to a low roof, to compare in play (a fire escape; a catwalk with a wide stair), the first part of a way
-  over the roofs to a door into the room.
+  references under them. Across the street a wide stair and a catwalk go up to a low roof, and a shack bridge from there to the roof beside the room, where a door
+  will be.
 - The room keeps its walls, lights and navmesh. It loses its precombined meshes (they belong to the vanilla cell's id), the relay tower's receiver and a locket.
 - Its way in was a roof hatch over a stair. Here you come from below, so a trapdoor in the floor is the way out, and the hatch is only for looks.
 - The navmesh's door link moves from the hatch's triangle to the trapdoor's.
@@ -32,7 +32,6 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH, OUR_ROOF_HATCH = 0x01000800, 0x01000801, 0x01000802       # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-STAIR_REFS = 0x01000820                                  # and up, in the order of stair()
 FIRST_REF = 0x01000900                                   # the room's things, in the vanilla order
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -55,26 +54,12 @@ TRAPDOOR_AT = (-180.0, 330.0, 899.3, 0.0, 0.0, 0.0)
 ARRIVAL = (-78.2, 363.4, 904.8, 0.0, 0.0, 4.7)           # coming up: the vanilla room's own marker
 
 
-# The way over the roofs, first part: a fire escape up the low building across the street (the one with the parking meters; Commonwealth cell 0000E4A8, Fens
-# Bank's). In the wall's own directions: x along it (north, down the stair), y negative out over the sidewalk. The wall pieces and the kit share one turn.
-STREET_CELL = 0x0000E4A8
-WALL, WALL_TURN = (-8890.562, -16946.139), 4.761         # vanilla wall piece 00113EF1; the building's corner is at x -128
-ROOF, OUT = 1444.2, -16.0                                # the roof's height; the kit stands this much farther out, so the roof's edge (to -49) is not over the steps
-FLIGHT, PLATFORM, CAP_LEFT, SUPPORT = 0x001234A3, 0x00122E8B, 0x00122E8E, 0x001451CA
-
-
-def stair():
-    """The landing at roof height, one flight (256 down), and a second one below it that is mostly under the sidewalk: only its first 72 units show."""
-    s, c = math.sin(WALL_TURN), math.cos(WALL_TURN)
-    pieces = [(PLATFORM, 0, 0), (SUPPORT, 0, 0), (CAP_LEFT, -128, 0), (FLIGHT, 0, 0), (FLIGHT, 256, -256)]
-    return [ref(STAIR_REFS + i, what, (WALL[0] + x * c + OUT * s, WALL[1] - x * s + OUT * c, ROOF + z, 0.0, 0.0, WALL_TURN)) for i, (what, x, z) in enumerate(pieces)]
-
-
-# The other way up the same roof, at its far end (the owner's pick): the painted brick wall with the Red Rocket sign. Along the wall x is measured from the
+# The way over the roofs, first part: up the painted brick wall with the Red Rocket sign, to the low roof across the street (owner's pick over a fire escape by the
+# parking meters, which would crowd the walkway). Along the wall x is measured from the
 # sign's middle, away from the roof's corner; out is the distance from the brick. A catwalk leaves the roof's edge (x -223) over the sign (its top is 281 over the
 # garage floor, the catwalk 338), then the quarry's wide stair (126, the fire escape is 86) comes down right of the sign. Straight down at the sign does not fit:
 # a parked car leaves only 74 to 93 beside the wall there. The foot is at about x 285; rubble rises from 370.
-SIGN_CELL = 0x0000E487                                   # the brick wall is on the border of two cells
+STREET_CELL, SIGN_CELL = 0x0000E4A8, 0x0000E487          # Fens Bank's and its northern neighbour: the brick wall is on their border
 SIGN, SIGN_TURN = (-8588.042, -16319.985), 3.19          # vanilla sign 00113F0A
 CATWALK, BRACKET, WIDE_FLIGHT, SHORT_FLIGHT = 0x0005F423, 0x0005F866, 0x0005F429, 0x0005F869
 RAIL, HALF_RAIL, STAIR_RAIL = 0x0005F3B2, 0x0005F3F9, 0x0005F42A
@@ -88,6 +73,27 @@ def catwalk():
               (RAIL, -161, 126, 338, 0), (HALF_RAIL, -225, 126, 338, 0), (STAIR_RAIL, 223, 65, 82, 0)]
     return [ref(CATWALK_REFS + i, what, (SIGN[0] - x * c + y * s, SIGN[1] + x * s + y * c, FLOOR + z, 0.0, 0.0, (SIGN_TURN + half * math.pi) % math.tau))
             for i, (what, x, y, z, half) in enumerate(pieces)]
+
+
+# Second part: a shack bridge from that roof up to the one beside our room, level with it. The owner stood at (-8946, -16569) facing 138; this leaves the edge about
+# 1.3 m nearer the garage and faces 132, so that the 555 units of deck reach. Both roof edges cross it at an angle, so its corners hang over a little.
+BRIDGE, BRIDGE_REF = 0x00082550, 0x01000840
+BRIDGE_FROM, BRIDGE_TURN = (1166, -611), -33             # the foot's middle: right and ahead from the garage; the turn from the garage's facing
+BRIDGE_FOOT, BRIDGE_TOP, BRIDGE_EDGE = 344, 514, -207    # deck heights over the garage floor at the foot and where it meets the upper roof's edge (ahead)
+
+
+def bridge():
+    turn = FACING + math.radians(BRIDGE_TURN)
+    x, y, z = garage(*BRIDGE_FROM, FLOOR + BRIDGE_FOOT)[:3]
+    run = (BRIDGE_EDGE - BRIDGE_FROM[1]) / math.cos(math.radians(BRIDGE_TURN))
+    pitch = math.atan2(BRIDGE_TOP - BRIDGE_FOOT, run)
+    s, c, sp, cp = math.sin(turn), math.cos(turn), math.sin(pitch), math.cos(pitch)
+    side, along = (c, -s, 0.0), (s * cp, c * cp, sp)     # the model's x and y in the world; its foot is at y -258
+    up = (side[1] * along[2] - side[2] * along[1], side[2] * along[0] - side[0] * along[2], side[0] * along[1] - side[1] * along[0])
+    at = tuple(v + 258 * a + 2 * u for v, a, u in zip((x, y, z), along, up))
+    # The game turns by z first, then y, then x, each clockwise (read from vanilla roads and tracks on slopes: 46 of 57 joints meet, 9 the other way round).
+    turns = math.atan2(up[1], up[2]), math.asin(-up[0]), math.atan2(along[0], side[0]) % math.tau
+    return [ref(BRIDGE_REF, BRIDGE, at + turns)]
 
 
 def by_cell(refs):
@@ -236,7 +242,7 @@ def build():
         ref(LADDER_REF, OUR_LADDER, LADDER_AT, leads_to(TRAPDOOR_REF, ARRIVAL), PERSISTENT),
         ref(UPPER_REF, LADDER_STATIC, UPPER_AT, flags=PERSISTENT),
         ref(CEILING_REF, OUR_HATCH, CEILING_AT, sub("XSCL", struct.pack("<f", HATCH_SIZE)), PERSISTENT)]
-    street = b"".join(streets[cell] + places.children(6, cell, places.children(9, cell, b"".join(refs))) for cell, refs in by_cell(stair() + catwalk()).items())
+    street = b"".join(streets[cell] + places.children(6, cell, places.children(9, cell, b"".join(refs))) for cell, refs in by_cell(catwalk() + bridge()).items())
     outside = places.children(1, COMMONWEALTH, everywhere + places.children(6, PERSISTENT_CELL, places.children(8, PERSISTENT_CELL, b"".join(garage_refs)))
                               + places.grup(block, places.grup(part, street)))
     outside = world + outside
