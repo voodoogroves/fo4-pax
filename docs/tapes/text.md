@@ -5,7 +5,8 @@ Edit the words after each colon. Keep every text on one line.
 - `name` is the tape's name in the world. `description` is the suit's section on the master tape. `hint` and `spot` are the first two steps in Spoilers; the third is "Unlock this set".
 - `advanced training` is the tape that opens Advanced Training: its name, and its page in Spoilers.
 - `read this first` and `spoilers` are the master tape's own two entries.
-- The spots come from `../collection/tape-plan.md`. All ten are placed (`build/places.py`).
+- `hunt done` is the message when the last suit of the scavenger hunt is found.
+- The spots come from `../collection/tape-plan.md`. All ten are placed (`build/places.py`; the training tape in `build/paxsplace.py`).
 - To see a change: close the game, then run `build/text-quick.sh`.
 - **All of this is placeholder text by the assistant, 2026-12-27.** The stories are still to write.
 
@@ -13,6 +14,7 @@ Edit the words after each colon. Keep every text on one line.
 word: Suit tapes
 read this first: PLACEHOLDER. Somebody left tapes like this one all over. Each one holds the plans for a suit of power armor. Find one, and its suit shows up on the PAX tab at any chemistry station.
 spoilers: Out of character: where every tape is, one step at a time. A hint first, then the exact place, then a way to skip the search.
+hunt done: PLACEHOLDER. That is every suit. Whoever Pax was keeping them for, it seems to have been you. Look after them, and they will look after you.
 
 ## bulwark
 name: PAX Tape - Bulwark
@@ -71,5 +73,5 @@ spot: Far Harbor, the pier where the boat lets you off: on the wooden crate at t
 ## advanced training
 name: PAX Tape - Advanced Training
 description: Found. Advanced Training is open on the first page of this tape.
-hint: A flight that never made it back to Olivia. One soldier is still aboard.
-spot: The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat.
+hint: Pax had a place in Back Bay, over a garage with a power armor station. Look for the ladder.
+spot: Pax's Place: the garage in Back Bay with the power armor station, up the ladder on its brick wall. It is on the work table, at the front.

@@ -2,41 +2,36 @@ Phase: Prototype
 
 # Handoff: the scavenger hunt
 
-Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tape in Far Harbor. The design, the agreed rules and the test's checklist: [`../collection/hunt.md`](../collection/hunt.md). The room it leads to has its own handoff, `docs/paxs-place/handoff.md` (PR #175); read both.
+Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tape in Far Harbor. The design, the agreed rules and the checklist: [`../collection/hunt.md`](../collection/hunt.md). The room it leads to: [`../paxs-place/handoff.md`](../paxs-place/handoff.md); read both.
 
 ## Where it stands
 
-- **The marker test is installed and not played.** It is the whole quest in small, in the test plugin PAX2: `build/test/hunt.py`, `papyrus/PAX/HuntTest.psc`. The real quest is not built.
-- **Far Harbor is a master of PAX** (owner). PAX's own records now read `0x03000xxx` in the file, not `0x02000xxx`; a branch that adds PAX records must use that.
-- **Pharos's tape is on the crate on the Far Harbor pier.** The owner saw it there and likes it. Not reported: that taking it unlocks the suit.
-- **Pharos's helmet costs 1 Condensed Fog.** Built and installed, not played.
-- **The training tape is still in the vertibird.** It has not moved to Pax's Place.
-- **Branch:** `feature/hunt-marker-test`, PR #173, worktree `work/wt-hunt`. PR #175 (the room in PAX) is on top of it. Neither is merged; the owner says when.
+- **The quest is in PAX itself** (`build/hunt.py`, `papyrus/PAX/Hunt.psc`), moved out of the test plugin, and played there. Not reported: a save and reload partway.
+- **Played in the test plugin (owner):** a find starts it, the marker leads to the garage ladder, and with every suit found it completes. The markers in between were too far from the tapes, so **each now leads to the tape itself** (owner). Played at Grandchester, works. The way to another land stays on the game's own markers (owner: fine).
+- **Finishing gives 200 XP and a closing message** (owner's idea; words are placeholders, `hunt done` in `../tapes/text.md`). Played, works.
+- **The training tape is at Pax's Place,** on the work table's front edge. Played: the spot is good and it can be taken (owner).
+- **PAX2 is free** for another session: an empty plugin, `build/test/build_pax2.py`, which says how to use it.
+- Pharos's tape is on the crate on the Far Harbor pier, seen and liked. Not reported: that taking it unlocks the suit. His helmet's 1 Condensed Fog is not played.
+- **Installed 2026-12-29, 14:07:** PAX and the empty PAX2; PAX again with the new markers. Backups: `~/Games/pax-build/backup-installed-1229-1406/` (the test version) and `backup-installed-1229-1410/`.
+- **In `main` since 2026-12-29** (PR #173 and #175).
 
 ## Watch out
 
-- **What is installed comes from `feature/paxs-place`.** Build and install from there, or from `main` once both are merged. A build from this branch alone takes the room out of PAX.
-- `Restart` locks every suit again, so test on a save that doesn't matter. The owner plans to use an earlier save with fewer conflicts.
+- **Build from `main` or a branch that has it.** An older branch takes the room and the quest out of PAX.
+- **The script fills every alias.** Targets set in the plugin came up empty after `Restart`, and no marker showed. Not known: whether they also do without a restart.
+- `Restart` locks every suit again, so use a save that doesn't matter.
+- Far Harbor is a master of PAX (owner): our own records read `0x03000xxx` in the file.
 
 ## Next
 
-1. **The owner plays the marker test,** PAX and PAX2 both ticked. Checklist and all commands: [`../collection/hunt.md`](../collection/hunt.md), "The marker test". In short, one at a time:
+1. **Play it in PAX.** Checklist in `hunt.md`. One at a time:
 
    ```
-   cgf "PAX:HuntTest.Restart"
+   cgf "PAX:Hunt.Where"
+   cgf "PAX:Hunt.Restart"
    cgf "PAX:Tapes.Unlock" 0
    cgf "PAX:Tapes.UnlockTraining"
-   cgf "PAX:HuntTest.Where"
    ```
 
-   The first find should mark the ladder in the Back Bay garage; the training should switch to the closest suit; each later find (numbers 1 to 8) should move the marker on. Then save and reload.
-2. **If the marker works:** move the training tape to Pax's Place, rewrite its hint and spot, and add the list page to the master tape.
-3. **Then the real quest in PAX,** told by `PAX:Tapes.Unlock` instead of looking every 2 seconds. Take the test out of PAX2.
-4. The words, with the other tapes' words.
-
-## Open
-
-- Where in the room the training tape goes. Proposed: the work table.
-- A save where the vertibird tape was already taken must still reach phase 2.
-
-Backups from before the changes are in `~/Games/pax-build/`: `backup-pax2-1229/`, `backup-PAX-two-masters-1229.esp`, `backup-PAX-before-farharbor-tape-1229.esp`. All three are older than the room's move into PAX.
+2. The list of areas on the master tape, which opens with the training.
+3. The words (stages, objectives, hints), with the other tapes' words.
