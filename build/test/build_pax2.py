@@ -75,25 +75,39 @@ def catwalk():
             for i, (what, x, y, z, half) in enumerate(pieces)]
 
 
-# Second part: a shack bridge from that roof up to the one beside our room, level with it. The owner stood at (-8946, -16569) facing 138; this leaves the edge about
-# 1.3 m nearer the garage and faces 132, so that the 555 units of deck reach. Both roof edges cross it at an angle, so its corners hang over a little.
-BRIDGE, BRIDGE_REF = 0x00082550, 0x01000840
-BRIDGE_FROM, BRIDGE_TURN = (1166, -611), -33             # the foot's middle: right and ahead from the garage; the turn from the garage's facing
-BRIDGE_FOOT, BRIDGE_TOP, BRIDGE_EDGE = 344, 514, -207    # deck heights over the garage floor at the foot and where it meets the upper roof's edge (ahead)
+# Second part, square to the far roof (owner; the first try crossed both edges at 33 degrees and looked thrown there): two steps up to a wooden deck that lies on the
+# low roof and juts out over the street, then a shack bridge straight across to the roof beside our room. A brick wall right of the landing (from 960) keeps the
+# bridge left; the sign's stair keeps the deck beyond -828. All in the garage's directions, heights over its floor.
+DECK, BRIDGE, STEPS, LEGS = 0x0003476B, 0x00082550, 0x000224FF, 0x000349F5
+WALK_REFS = 0x01000840
+DECK_TOP, DECK_AT, DECK_OUT = 379, -747, 778             # height; its middle line (ahead); its outer end (right). Far roof: 512, its edge at -207 ahead
+BRIDGE_AT, BRIDGE_FOOT, BRIDGE_SIZE = 872, -690, 0.95    # its middle line (right), its foot (ahead). Whole, it is 30 too long
 
 
-def bridge():
-    turn = FACING + math.radians(BRIDGE_TURN)
-    x, y, z = garage(*BRIDGE_FROM, FLOOR + BRIDGE_FOOT)[:3]
-    run = (BRIDGE_EDGE - BRIDGE_FROM[1]) / math.cos(math.radians(BRIDGE_TURN))
-    pitch = math.atan2(BRIDGE_TOP - BRIDGE_FOOT, run)
-    s, c, sp, cp = math.sin(turn), math.cos(turn), math.sin(pitch), math.cos(pitch)
-    side, along = (c, -s, 0.0), (s * cp, c * cp, sp)     # the model's x and y in the world; its foot is at y -258
+def scaled(own, what, at, size):
+    return ref(own, what, at, sub("XSCL", struct.pack("<f", size)))
+
+
+def bridge(own):
+    x, y, z = garage(BRIDGE_AT, BRIDGE_FOOT, FLOOR + DECK_TOP + 6)[:3]
+    pitch = math.atan2(516 - DECK_TOP - 6, -207 - BRIDGE_FOOT)
+    s, c, sp, cp = math.sin(FACING), math.cos(FACING), math.sin(pitch), math.cos(pitch)
+    side, along = (c, -s, 0.0), (s * cp, c * cp, sp)     # the model's x and y in the world; its walkable foot is at y -258, z -2
     up = (side[1] * along[2] - side[2] * along[1], side[2] * along[0] - side[0] * along[2], side[0] * along[1] - side[1] * along[0])
-    at = tuple(v + 258 * a + 2 * u for v, a, u in zip((x, y, z), along, up))
+    at = tuple(v + BRIDGE_SIZE * (258 * a + 2 * u) for v, a, u in zip((x, y, z), along, up))
     # The game turns by z first, then y, then x, each clockwise (read from vanilla roads and tracks on slopes: 46 of 57 joints meet, 9 the other way round).
     turns = math.atan2(up[1], up[2]), math.asin(-up[0]), math.atan2(along[0], side[0]) % math.tau
-    return [ref(BRIDGE_REF, BRIDGE, at + turns)]
+    return scaled(own, BRIDGE, at + turns, BRIDGE_SIZE)
+
+
+def walkway():
+    top = FLOOR + DECK_TOP
+    return [bridge(WALK_REFS),
+            ref(WALK_REFS + 1, DECK, garage(DECK_OUT, DECK_AT, top, -90)),
+            scaled(WALK_REFS + 2, DECK, garage(DECK_OUT + 137, DECK_AT, top - 2, -90), 0.99),       # the part on the roof, tucked under the first
+            ref(WALK_REFS + 3, STEPS, garage(1118, DECK_AT - 81, top - 43, 90)),
+            ref(WALK_REFS + 4, LEGS, garage(1000, DECK_AT, top - 6, -90)),
+            ref(WALK_REFS + 5, LEGS, garage(1000, DECK_AT, top - 6 - 217, -90))]
 
 
 def by_cell(refs):
@@ -242,7 +256,7 @@ def build():
         ref(LADDER_REF, OUR_LADDER, LADDER_AT, leads_to(TRAPDOOR_REF, ARRIVAL), PERSISTENT),
         ref(UPPER_REF, LADDER_STATIC, UPPER_AT, flags=PERSISTENT),
         ref(CEILING_REF, OUR_HATCH, CEILING_AT, sub("XSCL", struct.pack("<f", HATCH_SIZE)), PERSISTENT)]
-    street = b"".join(streets[cell] + places.children(6, cell, places.children(9, cell, b"".join(refs))) for cell, refs in by_cell(catwalk() + bridge()).items())
+    street = b"".join(streets[cell] + places.children(6, cell, places.children(9, cell, b"".join(refs))) for cell, refs in by_cell(catwalk() + walkway()).items())
     outside = places.children(1, COMMONWEALTH, everywhere + places.children(6, PERSISTENT_CELL, places.children(8, PERSISTENT_CELL, b"".join(garage_refs)))
                               + places.grup(block, places.grup(part, street)))
     outside = world + outside
