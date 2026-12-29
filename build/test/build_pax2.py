@@ -79,9 +79,10 @@ def catwalk():
 # the view. Measured on the vanilla models: the wall behind is flat from -83 to 40, facing 255; to the left a brick face 124 high runs ahead, facing 30, and its top is
 # the next roof, where the planters and the barrel stand.
 ROOF_SPOT, ROOF_VIEW, ROOF = (-7814.96, -17483.81), math.radians(263.9), 1621.0
-ROOM_DOOR, OUTSIDE_DOOR = 0x00018C93, 0x00018C8B         # one blue door: without a frame (the room has one) and with
-ROOM_DOOR_REF, OUTSIDE_DOOR_REF, ROOF_REFS = 0x01000816, 0x01000817, 0x010008C0
-COUCH, BARREL, PLANTER = 0x00074BB1, 0x000211F4, 0x0007E2A6
+BLUE_DOOR = 0x00018C8B                                   # opens a crack, with black behind it; the plain one (00018C93) swings wide open on nothing (played)
+ROOM_DOOR_REF, OUTSIDE_DOOR_REF, ROOF_REFS = 0x01000818, 0x01000817, 0x010008E0        # used up: 816, 8C0 to 8CA
+COUCH, BARREL, DOORWAY_OUT = 0x00074BB1, 0x000211F4, 0x00022B1D
+TRAY, TRAY_TABLES = 0x000EF2F7, (0x000EF2EE, 0x00058A01)          # as in Graygarden (owner): a tray planter on its table
 
 
 def roof(right, ahead, up, heading):
@@ -90,23 +91,27 @@ def roof(right, ahead, up, heading):
 
 
 ROOM_DOOR_AT, ROOM_LANDING = (-320.0, 88.0, 0.0, 0.0, 0.0, math.pi / 2), (-232.0, 88.0, 4.0, 0.0, 0.0, math.pi / 2)
-OUTSIDE_DOOR_AT, OUTSIDE_LANDING = roof(-30, -16, 0, 255), roof(-8, 50, 4, 263.9)
+OUTSIDE_LANDING = roof(0, 62, 4, 263.9)
+# A brick doorway set against the wall, 8 into it, its sill level with the roof; the door stands back in it (owner). Its opening is 160 high, the door 168.
+DOORWAY_AT, DOORWAY_SIZE, OUTSIDE_DOOR_AT = roof(-25.8, -36.9, 95.3, 75), 1.06, roof(-27.3, -27, 2, 255)
 
 
 def roof_things():
-    """A couch with its back to the brick face, a planter on each of the two roofs above it, a barrel. Plants: (what, along the planter, size, turn)."""
+    """The doorway, a couch with its back to the brick face, a planter on each of the two roofs above it, a barrel. Plants: (what, along the planter, size, turn)."""
     out = []
 
     def put(what, at, size=None):
         out.append(ref(ROOF_REFS + len(out), what, at, sub("XSCL", struct.pack("<f", size)) if size else b"", PERSISTENT))
+    put(DOORWAY_OUT, DOORWAY_AT, DOORWAY_SIZE)
     put(COUCH, roof(64, 157, 0, 30))
     put(BARREL, roof(-19, 166, 124, 70))
     s, c = math.sin(math.radians(30) - ROOF_VIEW), math.cos(math.radians(30) - ROOF_VIEW)       # the face's direction, in the view's
-    for right, ahead, up, plants in ((57, 302, 124, (("FeverBlossom1", -60, 0.6, 20), ("Thistle", -2, 0.55, 200), ("FeverBlossom2", 56, 0.6, 130))),
-                                     (205, 505, 108, (("FeverBlossom2", -58, 0.55, 250), ("FeverBlossom1", 0, 0.65, 100), ("Thistle", 60, 0.6, 40)))):
-        put(PLANTER, roof(right, ahead, up, 210), 0.85)
+    for table, right, ahead, up, plants in ((TRAY_TABLES[0], 57, 302, 124, (("FeverBlossom1", -60, 0.6, 20), ("Thistle", -2, 0.55, 200), ("FeverBlossom2", 56, 0.6, 130))),
+                                            (TRAY_TABLES[1], 205, 505, 108, (("FeverBlossom2", -58, 0.55, 250), ("FeverBlossom1", 0, 0.65, 100), ("Thistle", 60, 0.6, 40)))):
+        put(table, roof(right, ahead, up, 120))
+        put(TRAY, roof(right, ahead, up + 54, 120))
         for name, along, size, turn in plants:
-            put(SCENERY[name], roof(right + along * c, ahead - along * s, up + 11, turn), size)       # 11: the planter's soil
+            put(SCENERY[name], roof(right + along * c, ahead - along * s, up + 60, turn), size)       # 60: the soil
     return out
 
 
@@ -418,7 +423,7 @@ def room():
     data, triangle = navmesh(dict(floor)["NVNM"])
     passing = [record("NAVM", NAVM, b"".join(sub(t, data if t == "NVNM" else d) for t, d in floor))] + office()
     lasting = [ref(TRAPDOOR_REF, TRAPDOOR, TRAPDOOR_AT, leads_to(LADDER_REF, LANDING) + sub("XNDP", struct.pack("<IHH", NAVM, triangle, 0)), PERSISTENT),
-               ref(ROOM_DOOR_REF, ROOM_DOOR, ROOM_DOOR_AT, leads_to(OUTSIDE_DOOR_REF, OUTSIDE_LANDING), PERSISTENT)]      # not in the navmesh: outside there is none
+               ref(ROOM_DOOR_REF, BLUE_DOOR, ROOM_DOOR_AT, leads_to(OUTSIDE_DOOR_REF, OUTSIDE_LANDING), PERSISTENT)]      # not in the navmesh: outside there is none
     return cell, lasting, passing
 
 
@@ -461,7 +466,7 @@ def build():
         ref(LADDER_REF, OUR_LADDER, LADDER_AT, leads_to(TRAPDOOR_REF, ARRIVAL), PERSISTENT),
         ref(UPPER_REF, LADDER_STATIC, UPPER_AT, flags=PERSISTENT),
         ref(CEILING_REF, OUR_HATCH, CEILING_AT, sub("XSCL", struct.pack("<f", HATCH_SIZE)), PERSISTENT),
-        ref(OUTSIDE_DOOR_REF, OUTSIDE_DOOR, OUTSIDE_DOOR_AT, leads_to(ROOM_DOOR_REF, ROOM_LANDING), PERSISTENT)] + roof_things()
+        ref(OUTSIDE_DOOR_REF, BLUE_DOOR, OUTSIDE_DOOR_AT, leads_to(ROOM_DOOR_REF, ROOM_LANDING), PERSISTENT)] + roof_things()
     street = b"".join(streets[cell] + places.children(6, cell, places.children(9, cell, b"".join(refs))) for cell, refs in by_cell(catwalk()).items())
     outside = places.children(1, COMMONWEALTH, everywhere + places.children(6, PERSISTENT_CELL, places.children(8, PERSISTENT_CELL, b"".join(garage_refs)))
                               + places.grup(block, places.grup(part, street)))
