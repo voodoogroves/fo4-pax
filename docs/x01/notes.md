@@ -14,8 +14,8 @@ Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now
 - **Name: Mercury (owner, locked).** Chrome is quicksilver; the god has winged feet, as the legs hold the two movement effects; it is Latin, like Pax. Files stay under `x01`.
 - **Story (owner):** an alternate Institute project for intrusive monitoring, shelved in favor of coursers and synth replacement.
 - **Why the abilities fit (proposed):** someone had to sit unseen in a person's home for days (cloak, sealed air, long-lasting chems, AP at every hour), close the distance if they ran, and vanish without leaving proof. Replacing a neighbor turned out easier than watching one.
-- **The project's own name, Argus (proposed):** the watchman of Greek myth with a hundred eyes, killed by Mercury. So Pax named the suit for the one who ended the watcher. Nobody has to notice.
-- **Tape line (proposed):** "They named it for something that never closes its eyes. I named it for what happened to him."
+- **Argus is not the project's name:** it is the name of Pax's friend, who became Kaiju (owner, 2026-12-29). In myth Mercury kills the giant Argus; here, beating him gets you Pax's original Mercury notes, and with them this suit ([`../collection/war-and-peace.md`](../collection/war-and-peace.md)).
+- **Line for Pax (proposed):** "He laughed when I named it Mercury. He knew the story."
 - Whether Pax knew, stole or worked it out is never said ([`../lore/notes.md`](../lore/notes.md)).
 
 ## Abilities (chat, 2026-12-29)

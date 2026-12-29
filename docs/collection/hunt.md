@@ -49,6 +49,8 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 
 ## 2.0: "Pax: War and Peace" (owner, 2026-12-29; working name)
 
+**The story, step by step: [`war-and-peace.md`](war-and-peace.md).**
+
 - Another note is added to Pax's Place and starts it: the Aegis repair, then the hunt for Kaiju.
 - It replaces the message after any five finds ([`tape-plan.md`](tape-plan.md), "The ending").
 - Aegis: [`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion". Kaiju: [`../kaiju/abilities.md`](../kaiju/abilities.md).

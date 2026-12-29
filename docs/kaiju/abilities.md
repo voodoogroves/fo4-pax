@@ -7,6 +7,7 @@
 **Pax is "they" (owner, 2026-12-28), and stays indeterminate:** [`../lore/notes.md`](../lore/notes.md), "Who Pax is". Older notes that say "he" are out of date.
 
 ## Who he is
+- **He is Argus, once Pax's friend and fellow engineer** (owner, 2026-12-29). The story is in [`../collection/war-and-peace.md`](../collection/war-and-peace.md); where "The story" below differs, that is newer.
 - The capstone boss (owner). A too-clever sadist who found Pax's Aegis plans and did his own thing with them (owner).
 - T-45 frame at the top F level, kitted out by the Deck session (owner).
 - About 1,100 DR and 900 ER for the set, worked out from the other suits' numbers, not read.
@@ -97,7 +98,7 @@ All in `build/kaiju.py`; only the guns need a script of ours. Lining F on every 
 1. Finding some number of the tapes unlocks a message from Pax: Aegis was stored and hidden after someone found the plans (owner). Five of nine is proposed. The message names the area, not the spot (the rule in `../decisions.md`).
 2. Aegis is in a shipping container, with a hint toward Kaiju (owner). A warning note is the proposed form.
 3. Kaiju is not placed until you have Aegis (owner). Proposed: his door is there but sealed until then.
-4. Beat him: take the suit off his body, and his tape lets you change its mods (owner, 2026-12-28; no longer the Aegis refit; [`notes.md`](notes.md)).
+4. Beat him: take the suit off his body, and his tape lets you change its mods (owner, 2026-12-28; no longer the Aegis refit; [`notes.md`](notes.md)). It also gets you Pax's Mercury notes (owner, 2026-12-29).
 
 Proposed: he has been hunting for Aegis and is camped nearly on top of it.
 
