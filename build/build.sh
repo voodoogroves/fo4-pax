@@ -203,6 +203,8 @@ python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 
 # The ten tapes in hazard orange and bone.
 "$REPO/build/tape-paint.sh"
+# Pax's Place: the cleaner stove, chemistry station, cabinets and display.
+"$REPO/build/paxsplace-clean.sh"
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 "$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff PAX:KaijuGuns PAX:SapperHandy PAX:SapperSight PAX:Training Fragments:Terminals:PAXTraining Fragments:Terminals:PAXDividends PAX:Tapes PAX:SuitTape Fragments:Terminals:PAXTapes

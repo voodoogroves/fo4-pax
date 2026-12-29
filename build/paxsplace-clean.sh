@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# The office's cleaner stove, chemistry station, cabinets and power armor stand (models/makeclean.py): unpacks the vanilla files and writes ours into the mod. Used by pax2.sh.
+# Pax's Place's cleaner stove, chemistry station, cabinets and power armor stand (models/makeclean.py): unpacks the vanilla files and writes ours into the mod. Used by build.sh.
 set -euo pipefail
-REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DATA="${FO4:-$HOME/.local/share/Steam/steamapps/common/Fallout 4}/Data"
 BAUNPACK="${BAUNPACK:-$HOME/.local/bin/baunpack}"
-MOD="$1"
+MOD="${PAX_BUILD:-$HOME/Games/pax-build}/PAX"
 SRC="$(mktemp -d)"
 trap 'rm -rf "$SRC"' EXIT
 cd "$SRC"

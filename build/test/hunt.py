@@ -14,8 +14,9 @@ from pathlib import Path
 
 from build_plugin import attached_script, record, sub, text, u32
 
-QUEST, OUR_MARKER = 0x010008B0, 0x01000820
+QUEST, OUR_MARKER, HOME_MARKER = 0x010008B0, 0x01000820, 0x01000821
 XMARKER, TICONDEROGA = 0x0000003B, (5023.0, 3700.0, 624.0)
+LADDER = (-7285.27, -17507.6, 1108.0)                    # the ladder up to Pax's Place (LADDER_AT in build/paxsplace.py), which is in PAX and not in this plugin
 HOME = 10                                                # the objective for Pax's Place; a suit's is 20 and its number
 TARGETS = (("Fort Hagen", 0x00024F9A), ("Big John's Salvage", 0x0002BDEB), ("Weston Water Treatment Plant", 0x0010985E), ("Atom Cats Garage", 0x0002C71D),
            ("Nuka-Town USA", 0), ("Grandchester Mystery Mansion", 0), ("Outpost Zimonja", 0x0002495A), ("Ticonderoga", OUR_MARKER), ("Far Harbor", 0))
@@ -31,8 +32,8 @@ def alias(number, name, target):
     return u32("ALST", number) + text("ALID", name) + u32("FNAM", 0x282) + u32("ALFR", target) + u32("VTCK", 0) + sub("ALED", b"")
 
 
-def quest(home):
-    """home: the reference at Pax's Place that the first objective points to, and where an alias waits for the script."""
+def quest():
+    home = HOME_MARKER                                   # the first objective points to it, and an alias that waits for the script does too
     script = SCRIPT.read_text()
     if [int(n) for n in re.findall(r"^\s*(?:else)?if n == (\d)", script, re.M)] != [n for n, (_, t) in enumerate(TARGETS) if not t]:
         raise SystemExit("FAIL: PAX:HuntTest does not fill the same aliases")
@@ -45,5 +46,5 @@ def quest(home):
         + [u32("ANAM", len(aliases))] + [alias(n, *row) for n, row in enumerate(aliases)]))
 
 
-def marker():
-    return record("REFR", OUR_MARKER, u32("NAME", XMARKER) + sub("DATA", struct.pack("<6f", *TICONDEROGA, 0, 0, 0)), 0x400)
+def markers():
+    return [record("REFR", own, u32("NAME", XMARKER) + sub("DATA", struct.pack("<6f", *at, 0, 0, 0)), 0x400) for own, at in ((OUR_MARKER, TICONDEROGA), (HOME_MARKER, LADDER))]

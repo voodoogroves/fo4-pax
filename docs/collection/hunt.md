@@ -1,6 +1,6 @@
 # The scavenger hunt: a quest for the suits
 
-**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest is not built; the room at Pax's Place is, in the test plugin.** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
+**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest is not built; the room at Pax's Place is, in PAX.** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
 
 The working name is "Pax's Scavenger Hunt" (owner).
 
@@ -35,7 +35,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 
 ### The marker test (installed 2026-12-29 in PAX2, not played)
 
-`build/test/hunt.py` and `papyrus/PAX/HuntTest.psc`: the whole quest in small, in the test plugin. PAX and PAX2 both ticked.
+`build/test/hunt.py` and `papyrus/PAX/HuntTest.psc`: the whole quest in small, in the test plugin. PAX and PAX2 both ticked. Since the room moved into PAX (2026-12-29), PAX2 holds only this test, and its first objective points to a marker of its own at the ladder.
 
 - **One objective per suit, each with its own target,** so nothing has to move: the closest one shows, the others stay hidden. It answers "one alias refilled or one objective per tape", if it works.
 - **The targets are the game's own map markers,** 535 to 6300 units (up to 90 m) from their tapes. They name an area and need no new references, in a DLC too. Ticonderoga's starts disabled, so that one is ours.
@@ -56,7 +56,7 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 
 **The test that an interior is doable:** the plainest room possible, no story or decoration.
 - Copy a small vanilla interior that already works, with its walls, lights and navmesh, and put a door to it in the world.
-- **Passed (owner, 2026-12-28), so an interior is doable:** MO2 mod `PAX2` (`build/test/pax2.sh`, `build/test/build_pax2.py`). A ladder in the Back Bay garage ([`office.md`](office.md), "Scouting") to a copy of `RelayTowerInt06`, and a floor trapdoor back. The room lost its precombined meshes; its navmesh is kept, with the door link moved to the trapdoor. Outdoors, only new references: the garage's own cell is not touched.
+- **Passed (owner, 2026-12-28), so an interior is doable:** MO2 mod `PAX2` (now in PAX, `build/paxsplace.py`). A ladder in the Back Bay garage ([`office.md`](office.md), "Scouting") to a copy of `RelayTowerInt06`, and a floor trapdoor back. The room lost its precombined meshes; its navmesh is kept, with the door link moved to the trapdoor. Outdoors, only new references: the garage's own cell is not touched.
 - [x] The door works both ways, in power armor
 - [x] A companion follows in, walks around and leaves
 - [x] Save inside, reload, leave
@@ -64,7 +64,7 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 - Frame rate feels fine in both places. The ceiling hatch was squared to the walls after this and is not seen in game yet.
 - **The room was a stand-in.** Our own, from the plan, replaced it on 2026-12-28; played, and done for now ([`office.md`](office.md)).
 
-- **Still to do for 1.0:** "Before a release" at the top of [`office.md`](office.md) (out of the test plugin into PAX, the display, the fever blossoms).
+- **In PAX since 2026-12-29** ([`office.md`](office.md)).
 
 ## 2.0: "Pax: War and Peace" (owner, 2026-12-29; working name)
 

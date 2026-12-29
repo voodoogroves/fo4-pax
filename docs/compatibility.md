@@ -17,8 +17,10 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
   - `TiconderogaStationExt` (`0000E01F`): the Sapper tape.
   - `DLC04GrandchesterMansionEXT` (`010033A4`, DLCNukaWorld.esm): the Dark Whisperer tape.
   - `NukaWorldNukaTownUSAGate01` (`01003197`, DLCNukaWorld.esm; its worldspace record `0100290F` comes along): the Pack Pouncer tape.
+  - **Pax's Place** (2026-12-29; `build/paxsplace.py`): the Commonwealth's persistent cell (`00018AA2`: the ladder, the roof door, a couch and planters) and two street cells by the Red Rocket sign in Back Bay (`0000E4A8`, `0000E487`: a stair and a catwalk). The garage's own cell is not copied. Checked the same day: no DLC and no plugin on the owner's machine edits the two street cells; several copy the persistent cell, all with only its unused grid position different.
   - **Checked 2026-12-27 against 407 plugin files on the owner's machine:** only two edit any of these cells, `ccsbjfo4001-solarflare.esl` (`0000E173`) and `ccsbjfo4002_manwellrifle.esl` (`0000DD0E`). Neither changes anything our copies lose, and nothing of theirs is near a tape.
   - DLCRobot.esm and DLCCoast.esm ship newer visibility data for `0000E438` and `0000E01F`; our copies carry their dates (`VISIBILITY` in `build/places.py`).
+- **An interior of our own, `PAXPlace`** (2026-12-29), with its own navmesh, so the plugin adds one line to the game's navmesh list (`NAVI`), as every mod with an interior does. A Creation Club plugin of the same light kind has one too (`ccFSVFO4007-Halloween`).
 - New records only (own ID range `0x030008xx` to `0x030009xx`, the high byte 03 because there are three masters): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 
