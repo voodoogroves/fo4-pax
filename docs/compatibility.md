@@ -25,7 +25,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 ## Files
 - All under our own folders: `Meshes\PAX` (60 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`Defend`, `CherryLauncher`, `SuperDisguise`, `SuperPiece`, `SuperHelmet`, `TorsoVolley`, `SentryTaunt`, `BerserkerRoar`, `PouncerSputter`, `WhispererPulse`, `WhispererReach`, `WhispererRoar`). No vanilla path is replaced.
 - The build needs Nuka-World and the handmade shotgun Creation Club content (README). Whether the shipped files need them to run is not checked, except: the Big Brother helmet's cowl uses Far Harbor's textures (handoff, 2026-12-01).
-- **Pharos uses other content's textures and materials** (2026-12-25), so without them those parts show wrong: Far Harbor (diver helmet, tank, beacon pole, buoy), Automatron (the running lights' holders) and the Creation Club **Manwell Rifle** (`ccSBJFO4002`, the long scope on the right forearm). None is a master of the plugin.
+- **Pharos uses other content's textures and materials** (2026-12-25), so without them those parts show wrong: Far Harbor (diver helmet, tank, beacon pole, buoy), Automatron (the running lights' holders) and the Creation Club **Manwell Rifle** (`ccSBJFO4002`, the long scope on the right forearm). None is a master of the plugin. **Dark Whisperer** uses Far Harbor too (whale bones, blight). Because Far Harbor is not a master, the game gives no warning when it is missing; those parts just show wrong. Making it one, as a Pharos tape in Far Harbor would need, fixes that.
 
 ## Where PAX reaches into the vanilla game
 | What | How | Who could notice |
