@@ -2,7 +2,11 @@
 
 **The name in the game is "Pax's Place"** (owner, 2026-12-29), no longer "Pax's Office". The console name is still `PAX2Office`. "The office" below is the old company's.
 
-From a chat on the phone, 2026-12-28. **An idea: nothing built, no spot checked in the game files.** **(owner)** the owner said it or agreed to it; **(proposed)** the assistant's suggestion, not confirmed; *(web)* read on a wiki or guide.
+**Where it stands (2026-12-29): the test room is done for now** (owner). Mod `PAX2`, built by `build/test/pax2.sh`: the garage ladder, the room, the door to the roof and the things out there. Played and passed: both ways in and out, companions following, bed, terminal, couch (with room to pass in power armor), light, rugs. Not reported: whether the cabinets and footlocker keep their contents over a save and load.
+
+**Before a release:** move it from the test plugin into PAX; replace or require the Contraptions display and the Nuka-World fever blossoms; decide what the room is for in the hunt. Ideas not started: chess pieces from the robot models, Pax's notes and other papers, power for the fuse box. The walkway over the roofs is paused.
+
+First written from a chat on the phone, 2026-12-28. **(owner)** the owner said it or agreed to it; **(proposed)** the assistant's suggestion, not confirmed; *(web)* read on a wiki or guide.
 
 ## The backstory
 - **Pax found the Boston office of a pre-war tool and arms company** and learned the trade from what was left there (owner). Pax never worked for it: the bombs fell about 200 years earlier.
