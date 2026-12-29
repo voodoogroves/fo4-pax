@@ -5,8 +5,8 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 MOD="${PAX_BUILD:-$HOME/Games/pax-build}/PAX"
 OUT="${PAPYRUS_HOME:-$HOME/Games/papyrus}/out"
-"$REPO/build/compile.sh" PAX:Training PAX:Tapes PAX:SuitTape Fragments:Terminals:PAXTraining Fragments:Terminals:PAXDividends Fragments:Terminals:PAXTapes
+"$REPO/build/compile.sh" PAX:Training PAX:Tapes PAX:Hunt PAX:SuitTape Fragments:Terminals:PAXTraining Fragments:Terminals:PAXDividends Fragments:Terminals:PAXTapes
 mkdir -p "$MOD/Scripts/PAX" "$MOD/Scripts/Fragments/Terminals"
-cp "$OUT/PAX/"{Training,Tapes,SuitTape}.pex "$MOD/Scripts/PAX/"
+cp "$OUT/PAX/"{Training,Tapes,Hunt,SuitTape}.pex "$MOD/Scripts/PAX/"
 cp "$OUT/Fragments/Terminals/"{PAXTraining,PAXDividends,PAXTapes}.pex "$MOD/Scripts/Fragments/Terminals/"
 "$REPO/build/text-quick.sh" "$@"

@@ -46,7 +46,8 @@ EndFunction
 Function Unlock(int n) global
 	if Found(n).GetValue() < 1.0
 		Found(n).SetValue(1.0)
-		Debug.Notification(Name(n) + " unlocked. Play the PAX Field Notes holotape.")
+		(Ours(0xB74 + n) as Message).Show()
+		PAX:Hunt.Told()
 	endif
 	GiveNotes()
 EndFunction
@@ -55,7 +56,8 @@ EndFunction
 Function UnlockTraining() global
 	if FoundTraining().GetValue() < 1.0
 		FoundTraining().SetValue(1.0)
-		Debug.Notification("Advanced Training unlocked. Play the PAX Field Notes holotape.")
+		(Ours(0xB7D) as Message).Show()
+		PAX:Hunt.Told()
 	endif
 	GiveNotes()
 EndFunction

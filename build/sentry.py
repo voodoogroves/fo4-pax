@@ -12,8 +12,8 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint (which materials.py then takes away).
 Nothing is tethered to the torso (dropped by the owner, 2026-12-24).
 Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, and `EXTRAS`.
-Ids `0x02000990` to `0x020009B2` and `0x02000A6B` to `0x02000A71`, never reused. Retired: `0x020009B1` (the resistance spell), `0x02000A60` to
-`0x02000A62` (the tether's marker keyword and two enchantments), `0x02000A6D` to `0x02000A6F` (the shield's perk, effect and enchantment).
+Ids `0x03000990` to `0x030009B2` and `0x03000A6B` to `0x03000A71`, never reused. Retired: `0x030009B1` (the resistance spell), `0x03000A60` to
+`0x03000A62` (the tether's marker keyword and two enchantments), `0x03000A6D` to `0x03000A6F` (the shield's perk, effect and enchantment).
 """
 import struct
 from pathlib import Path
@@ -31,39 +31,39 @@ T60, MATERIAL = 0x18DFC9, 0x18DFCB                       # ma_PA_T60, ma_PA_Mate
 MOD_KEYWORDS = cherrybomb.MOD_KEYWORDS | {T60}            # cherrybomb's set keeps the T-51 keyword out of it, not the T-60's
 MATERIAL_NULL = 0x77D3B                                   # PA_Material_Null
 # Per piece: the vanilla piece, its model mod, our four ids (model mod, piece, recipe, naming rules), editor id, name, model, description.
-PIECES = ((0x00140C42, 0x00055F8B, (0x02000990, 0x02000991, 0x02000992, 0x02000993), "PAXSentryTorso",
+PIECES = ((0x00140C42, 0x00055F8B, (0x03000990, 0x03000991, 0x03000992, 0x03000993), "PAXSentryTorso",
            "Sentry T60 torso", r"PAX\Armor\SentryTorso.nif",
            "A T-60 torso with a sentry bot's breastplate bolted over the chest."),
-          (0x00140C3D, 0x00055F91, (0x02000994, 0x02000995, 0x02000996, 0x02000997), "PAXSentryArmLeft",
+          (0x00140C3D, 0x00055F91, (0x03000994, 0x03000995, 0x03000996, 0x03000997), "PAXSentryArmLeft",
            "Sentry T60 left arm", r"PAX\Armor\SentryLeftArm.nif",
            "A T-60 left arm in sentry bot forearm armor, with a manhole cover for a shield."),
-          (0x00140C45, 0x00055F93, (0x02000998, 0x02000999, 0x0200099A, 0x0200099B), "PAXSentryArmRight",
+          (0x00140C45, 0x00055F93, (0x03000998, 0x03000999, 0x0300099A, 0x0300099B), "PAXSentryArmRight",
            "Sentry T60 right arm", r"PAX\Armor\SentryRightArm.nif",
            "A T-60 right arm in sentry bot forearm armor."),
-          (0x00140C49, 0x00055F92, (0x0200099C, 0x0200099D, 0x0200099E, 0x0200099F), "PAXSentryLegLeft",
+          (0x00140C49, 0x00055F92, (0x0300099C, 0x0300099D, 0x0300099E, 0x0300099F), "PAXSentryLegLeft",
            "Sentry T60 left leg", r"PAX\Armor\SentryLeftLeg.nif",
            "A T-60 left leg with a sentry bot's leg armor over the shin."),
-          (0x00140C3F, 0x00055F94, (0x020009A0, 0x020009A1, 0x020009A2, 0x020009A3), "PAXSentryLegRight",
+          (0x00140C3F, 0x00055F94, (0x030009A0, 0x030009A1, 0x030009A2, 0x030009A3), "PAXSentryLegRight",
            "Sentry T60 right leg", r"PAX\Armor\SentryRightLeg.nif",
            "A T-60 right leg with a sentry bot's leg armor over the shin."),
-          (0x00140C4A, 0x0003DAFD, (0x020009AE, 0x020009A6, 0x020009A7, 0x020009A8), "PAXSentryHelm",
+          (0x00140C4A, 0x0003DAFD, (0x030009AE, 0x030009A6, 0x030009A7, 0x030009A8), "PAXSentryHelm",
            "Sentry T60 helmet", r"PAX\Armor\SentryHelmet.nif", "A T-60 helmet with a sentry bot's helmet plates over the top and back."))
 # Lining F in place of the lining (vanilla T-60 ids): arm, leg, torso, helmet.
 LINING_F = {"PAXSentryArmLeft": 0x18209D, "PAXSentryArmRight": 0x18209D, "PAXSentryLegLeft": 0x18209E, "PAXSentryLegRight": 0x18209E,
             "PAXSentryTorso": 0x1820A1, "PAXSentryHelm": 0x18209C}
 # Our own copies of Lining F, plain but for the left arm's. They used to carry Dense, Braced, Pneumatic and Padded; the ids stay because pieces already crafted hold them.
-LINING_OWN = {"PAXSentryTorso": 0x020009AA, "PAXSentryArmLeft": 0x020009AB, "PAXSentryLegLeft": 0x020009AC,
-              "PAXSentryLegRight": 0x020009AD, "PAXSentryHelm": 0x020009A9}
+LINING_OWN = {"PAXSentryTorso": 0x030009AA, "PAXSentryArmLeft": 0x030009AB, "PAXSentryLegLeft": 0x030009AC,
+              "PAXSentryLegRight": 0x030009AD, "PAXSentryHelm": 0x030009A9}
 # Braced on the shield arm, as vanilla has it (owner, 2026-12-24): both effect entries of the regular-armor mod, its enchantment (25) and its own
 # ArmorBlockPercent (15), so ours matches theirs. In game the stat reads 15 (2026-12-24). The keyword between them only names the item; left out.
 BRACED = 0x1833A0                                                 # mod_armor_Universal_Lining_LimbArm_BetterBlocking
 BRACED_COST = 0x194093                                            # its light metal armor version, the one with a recipe
 HEADLAMP_VANILLA = 0x19B652                                       # PA_T60_Helmet_Headlamp_Bright: the bright lamp (owner, 2026-12-19); plain is 0x1507B4
-HEADLAMP = 0x020009B2        # our copy of that mod with the T-60 bright lamp's own model (vanilla points the T-60 mod at the T-45 lamp, which lit 90 degrees off in third person)
+HEADLAMP = 0x030009B2        # our copy of that mod with the T-60 bright lamp's own model (vanilla points the T-60 mod at the T-45 lamp, which lit 90 degrees off in third person)
 HEADLAMP_MODEL = "Actors\\PowerArmor\\CharacterAssets\\Mods\\PA_T60_HeadLampBright.nif"
 MISC_NULL = 0x77D3A                                       # PA_Misc_Null
 # The T-60 torso's mods on a leg: our id: (vanilla mod to copy, vanilla mod whose target keywords it takes, editor id). Cherry Bomb's pattern.
-KINETIC_LEG, MEDIC_LEG = 0x02000A6B, 0x02000A6C
+KINETIC_LEG, MEDIC_LEG = 0x03000A6B, 0x03000A6C
 CLONES = {KINETIC_LEG: (0x70517, 0x1D026F, "PAXSentryLegKinetic"),       # PA_T60_Torso_Misc_Kinetic, PA_T60_Leg_Misc_Carry
           MEDIC_LEG: (0x18103F, 0x1D026F, "PAXSentryLegMedicPump")}      # PA_T60_Torso_Misc_MedicPump
 CLONE_WORDS = {KINETIC_LEG: {"FULL": "Kinetic Dynamo", "DESC": "Taking damage recharges Action Points."},
@@ -80,8 +80,8 @@ EXTRA_HP = {"PAXSentryTorso": 370, "PAXSentryArmLeft": 93, "PAXSentryArmRight": 
 # The helmet's block taunt (papyrus/PAX/SentryTaunt.psc): every block pulls the hostiles already fighting within 14 m (980 units) onto the wearer.
 # The torso's Guardian (papyrus/PAX/SentryGuardian.psc): every block in combat heals everyone not hostile within 14 m by 10% of their full health.
 # Both scripts run from our copies of the Medic Pump effect in the piece's worn enchantment.
-TAUNT_EFFECT, TAUNT_ENCH = 0x020009AF, 0x020009B0
-GUARDIAN_EFFECT, GUARDIAN_ENCH = 0x02000A70, 0x02000A71
+TAUNT_EFFECT, TAUNT_ENCH = 0x030009AF, 0x030009B0
+GUARDIAN_EFFECT, GUARDIAN_ENCH = 0x03000A70, 0x03000A71
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716              # PA_MedicPumpEffect, EnchPA_MedicPump: a constant effect that can carry a script
 WORN_ENIT = 0x00245BDE                                         # the vanilla worn enchantment whose settings ours copy
 WORN = {"PAXSentryHelm": TAUNT_ENCH, "PAXSentryTorso": GUARDIAN_ENCH}

@@ -5,6 +5,7 @@ From a chat on the phone, 2026-12-27. **Step 1 of the build order is built (2026
 **(owner)** the owner said it or agreed to it. **(proposed)** the assistant suggested it and the owner has not agreed or objected. *(web)* read in a guide or wiki.
 
 ## What the tapes do
+- **The master tape's first page (owner, 2026-12-29):** Read This First, Advanced Training (once found), Custom Power Armor (the suits found, by name; with the training tape also the missing ones, each with its area and a page with the hint) and Debug / Diagnostics / Cheats (what this file calls Spoilers). Played, good (owner, 2026-12-29).
 - **1.0 has the tapes:** they are what unlocks the suits (owner).
 - **The first tape found, whichever it is,** gives the common part: a "read this first" intro and a **Spoilers** section (owner). Spoilers replaces "About this mod" in the lore notes (proposed).
 - **Each tape adds its suit's section** (owner): a story, what the pieces should do, and the special materials needed, brought out in the story.
@@ -21,6 +22,8 @@ Proposed details:
 
 ## Where they are
 
+**The rule (owner, 2026-12-29):** a suit whose material comes from a DLC lies in that DLC: Pack Pouncer and Dark Whisperer in Nuka-World, Pharos in Far Harbor.
+
 | Set | Spot | Who | To check |
 |---|---|---|---|
 | Scrappy Raider | The overpass near Outpost Zimonja: in the green truck trailer, on the lone crate | owner | **Good (owner, 2026-12-28)**, after a move: at first the crate's collision covered it, so it was moved about 18 units  |
@@ -30,11 +33,11 @@ Proposed details:
 | Berserker | The Red Rocket near Big John's Salvage, with the sentry bot: in the garage, the metal rack's lowest shelf | owner | **Good (owner, 2026-12-28).** |
 | Cherry Bomb | Right outside the Atom Cats' garage: the walkway under the Cherry Bomb car billboard | owner | **Good (owner, 2026-12-28)**, after a move: at first the walkway's collision covered it, so it was moved about 16 units  |
 | Dark Whisperer | Grandchester Mystery Mansion, Nuka-World, outside: the back porch, in the corner left of the door | owner | **Good (owner, 2026-12-28).** Moved from the Museum of Witchcraft. Why: its Fever Blossoms grow only in Nuka-World, nine of them within 150 m of the mansion |
-| Pharos | The wrecked barge on the beach just south of Kingsport Lighthouse: the small crate by the blue container | owner, 2026-12-27; it was Brooke's Head Lighthouse, which would have made PAX need Far Harbor | **Good (owner, 2026-12-28).** Raised half a unit since: the crate's collision nearly covered it |
+| Pharos | Far Harbor, the pier where the boat arrives: on the crate beside the netted barrels | owner, 2026-12-29 (photo). Before: the barge by Kingsport Lighthouse | **Seen in game (owner, 2026-12-29: "good move").** Taking it was not reported. The lid is flat and its collision level with it; no quest switches the crate. It stands in the open end, clear of the net |
 | Pack Pouncer | Nuka-World, outside the market near the Pack: the table with the baskets, between the tray and the basket | owner | **Placed right (owner, 2026-12-28).** The table stays with every quest; the scaffold and tent beside it can go. The Pack may be hostile |
-| Training tape (**planned move to Pax's Place**, 2026-12-29, [`hunt.md`](hunt.md); not built) | The crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat | owner, 2026-12-28 | **Good (owner, 2026-12-28).** Moved from the Cambridge Police Station garage, which changes a lot with quests. Armed people may be there: the wreck has guard and patrol markers |
+| Training tape | **Pax's Place, on the work table (owner, 2026-12-29: good).** Before: the crashed vertibird near USAF Satellite Station Olivia and the Robotics Disposal Ground: inside, on the seat | owner, 2026-12-28 | **Good (owner, 2026-12-28).** Moved from the Cambridge Police Station garage, which changes a lot with quests. Armed people may be there: the wreck has guard and patrol markers |
 
-- **Spread:** seven of the nine suit tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two and the northeast has one plus the ending.
+- **Spread:** six of the nine suit tapes and the training tape are in the Commonwealth, so nobody needs a DLC area to reach five. The first four in the table are north, west and center; the southeast has two; the northeast has only the way to Far Harbor and the ending.
 - Each spot that changes a cell goes in [`../compatibility.md`](../compatibility.md) before it ships.
 
 **The construction worker is out of PAX** (owner, 2026-12-27): it is Settlement PAL, its own mod, so it has no tape here. That leaves the Concord spot free.

@@ -17,7 +17,7 @@
 
 **Material:** Lead Plating: +100 radiation resistance a piece, 600 for the set.
 
-Why: super mutants do not care about radiation (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Rad` `0x002057D9`. Built 2026-12-26 (`build/materials.py`, `0x02000B61`), not played.
+Why: super mutants do not care about radiation (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Rad` `0x002057D9`. Built 2026-12-26 (`build/materials.py`, `0x03000B61`), not played.
 
 No tether: only the disguise needs the rest of the set.
 

@@ -28,5 +28,5 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 
 ## Know before touching the model
 - `models/writejuggernaut.py` runs the mockup (`models/juggernaut_scratch/full.py`) and builds whatever it placed: change a knob in `C9` and the real suit follows. `home()` says which bone each part rides on.
-- **The lamp:** `LAMP` in `writejuggernaut.py` says where; the lamp mod is the game's own (`LAMP_MOD` in `build/juggernaut.py`). Its light casts no shadows, so the cowl cannot block it (read from the game file). Ids `0x02000B15` to `0x02000B17` are retired.
+- **The lamp:** `LAMP` in `writejuggernaut.py` says where; the lamp mod is the game's own (`LAMP_MOD` in `build/juggernaut.py`). Its light casts no shadows, so the cowl cannot block it (read from the game file). Ids `0x03000B15` to `0x03000B17` are retired.
 - New ids come from Juggernaut's block in `build/MAP.md`.

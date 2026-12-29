@@ -17,7 +17,7 @@ The moved servos are allowed off their home slot: odd placement is what makes th
 
 **Material:** Hot Rod Flames: +1 Agility, so more AP; needs all six pieces on.
 
-Why: a hot rod, and AP is its fuel. The owner chose this over the Atom Cats paint (cheaper sprinting, +1 Charisma) (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Material_HotRod03` `0x001B39B1`. Built 2026-12-26 (`build/materials.py`, `0x02000B62`), not played.
+Why: a hot rod, and AP is its fuel. The owner chose this over the Atom Cats paint (cheaper sprinting, +1 Charisma) (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Material_HotRod03` `0x001B39B1`. Built 2026-12-26 (`build/materials.py`, `0x03000B62`), not played.
 
 **The launchers** (owner, 2026-12-24)**:** drinking a Nuka Cherry, warm or cold, weapon out or not, lights a 1 second fuse, because picking a favorite while sprinting is hard. One message: "Cherry Bomb!" as they launch (owner). Then the launchers fire. They start at once if you sprint, or when the fuse runs out.
 

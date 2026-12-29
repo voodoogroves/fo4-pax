@@ -6,7 +6,7 @@ No script runs while you play: every effect is a perk entry or an ability with t
 the terminal's fragment script; check() stops the build if the numbers there are not the ones here.
 Price (owner, 2026-12-28): one Peace Dividend each. A dividend is bought with a point of any SPECIAL stat from 2 to 10 and refunded as a perk point; the count is
 our own global, because no script can read the game's unspent perk points (docs/perks/points.md).
-Ids: 0x02000C00 to 0x02000C0F, 0x02000C3F to 0x02000C41 and 0x02000C60 to 0x02000C6C (dividends); never reused. Retired: 0x02000C02, 0x02000C05 and 0x02000C06, Guard Stance (played, then replaced by Blast Drill,
+Ids: 0x03000C00 to 0x03000C0F, 0x03000C3F to 0x03000C41 and 0x03000C60 to 0x03000C6C (dividends); never reused. Retired: 0x03000C02, 0x03000C05 and 0x03000C06, Guard Stance (played, then replaced by Blast Drill,
 owner, 2026-12-27: the shields keep Braced and a suit should not repeat a training). No helmet is needed to train (owner, 2026-12-27).
 """
 import re
@@ -18,11 +18,11 @@ import settext
 from build_plugin import UNARMED, condition, record, sub, text, u32
 from cherrybomb import vanilla
 
-PAGES = (0x02000C08, 0x02000C09, 0x02000C0A, 0x02000C0B, 0x02000C0C, 0x02000C41)       # by place in ROWS
-TRAINING_MENU, MENU, TAPE = 0x02000C0D, 0x02000C0E, 0x02000C0F
+PAGES = (0x03000C08, 0x03000C09, 0x03000C0A, 0x03000C0B, 0x03000C0C, 0x03000C41)       # by place in ROWS
+TRAINING_MENU, MENU, TAPE = 0x03000C0D, 0x03000C0E, 0x03000C0F
 FRAGMENT_SCRIPT, DIVIDEND_SCRIPT = "Fragments:Terminals:PAXTraining", "Fragments:Terminals:PAXDividends"
-DIVIDENDS, DIVIDEND_PAGE, INVEST_PAGE, REFUND_PAGE = 0x02000C60, 0x02000C61, 0x02000C62, 0x02000C63      # the count (GLOB), then its three pages
-CHART_LISTS, FIRST_HELD_PAGE = (0x02000C64, 0x02000C65), 0x02000C66      # the perk chart for the script, men's and women's; "held by a perk", one page for each stat
+DIVIDENDS, DIVIDEND_PAGE, INVEST_PAGE, REFUND_PAGE = 0x03000C60, 0x03000C61, 0x03000C62, 0x03000C63      # the count (GLOB), then its three pages
+CHART_LISTS, FIRST_HELD_PAGE = (0x03000C64, 0x03000C65), 0x03000C66      # the perk chart for the script, men's and women's; "held by a perk", one page for each stat
 SOURCES = Path(__file__).resolve().parents[1] / "papyrus"
 COMMON_HOLOTAPE = 0x0020B00E                             # a vanilla terminal holotape, copied for its look
 HAS_PERK, GET_BASE_VALUE, WORN_HAS_KEYWORD, GET_IS_ID, SPELL_HAS_KEYWORD = 448, 277, 682, 72, 693
@@ -34,12 +34,12 @@ LOWEST, HIGHEST = 1.0, 10.0                              # a stat can be investe
 
 # key in text.md: (our perk, the perk it needs, that perk's name). Each costs one Peace Dividend.
 ROWS = {
-    "stability compensators": (0x02000C00, 0x0004C92D, "AdamantiumSkeleton01", "Adamantium Skeleton 1"),
-    "crushing blows": (0x02000C01, 0x00065DF9, "Basher01", "Basher 1"),
-    "blast drill": (0x02000C3F, 0x0004C923, "DemolitionExpert01", "Demolition Expert 1"),
-    "servo control": (0x02000C03, 0x0004C92A, "Sniper01", "Sniper 1"),
-    "fire suppression": (0x02000C04, 0x000CA99D, "Refractor01", "Refractor 1"),
-    "looming presence": (0x02000C40, 0x0004A0D6, "HeavyGunner01", "Heavy Gunner 1"),
+    "stability compensators": (0x03000C00, 0x0004C92D, "AdamantiumSkeleton01", "Adamantium Skeleton 1"),
+    "crushing blows": (0x03000C01, 0x00065DF9, "Basher01", "Basher 1"),
+    "blast drill": (0x03000C3F, 0x0004C923, "DemolitionExpert01", "Demolition Expert 1"),
+    "servo control": (0x03000C03, 0x0004C92A, "Sniper01", "Sniper 1"),
+    "fire suppression": (0x03000C04, 0x000CA99D, "Refractor01", "Refractor 1"),
+    "looming presence": (0x03000C40, 0x0004A0D6, "HeavyGunner01", "Heavy Gunner 1"),
 }
 IGNORED_ARMOR, BLAST, STEADIER = 0.10, 0.75, 0.04       # Crushing Blows, Blast Drill (what is left of the damage), Servo Control
 STAGGER, TARGET_ARMOR, SCOPE, SPELL_MAGNITUDE, EXPLOSION, PERSUASION = 0x21, 0x25, 0x66, 0x29, 0x7C, 0x5F      # perk entry points
@@ -256,7 +256,7 @@ def groups():
     training = terminal(TRAINING_MENU, "PAXTrainingMenu", "Advanced Training", "Advanced Training", 
         with_count("Each one costs a Peace Dividend. They work in any power armor, even a bare frame."),
         [(WORDS[DIVIDEND_WORDS]["name"], 4, 20, DIVIDEND_PAGE, [])] + [(WORDS[key]["name"], 4, n + 1, PAGES[n], []) for n, key in enumerate(ROWS)] + [("Return", 5, 10, 0, [])])
-    menu = terminal(MENU, "PAXMasterMenu", tape, tape, [("Choose an entry.", [])], tapes.menu_items(("Advanced Training", TRAINING_MENU)))
+    menu = terminal(MENU, "PAXMasterMenu", tape, tape, [(tapes.say("first page"), [])], tapes.menu_items(("Advanced Training", TRAINING_MENU)))
     own = {"EDID": b"PAXMasterTape\0", "FULL": tape.encode() + b"\0"}
     note = record("NOTE", TAPE, b"".join([sub(t, own.get(t, d)) for t, d in vanilla("NOTE", COMMON_HOLOTAPE) if t not in ("VMAD", "SNAM")] + [u32("SNAM", MENU)]))
     return [("PERK", perks), ("TERM", [page(n, key) for n, key in enumerate(ROWS)] + dividend_pages(chart) + [training, menu]), ("NOTE", [note]), ("FLST", chart_lists(chart)),

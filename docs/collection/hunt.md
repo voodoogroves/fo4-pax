@@ -1,6 +1,6 @@
 # The scavenger hunt: a quest for the suits
 
-**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest is not built; the room at Pax's Place is, in the test plugin.** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
+**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest and the room at Pax's Place are both in PAX, and so is the list of areas on the master tape (all played).** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
 
 The working name is "Pax's Scavenger Hunt" (owner).
 
@@ -18,26 +18,49 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 
 ## Rules (the edge cases agreed by the owner, 2026-12-29)
 
-- **Mark the area, not the tape.** Keeps the 2026-12-05 decision that a pointer names an area, never the object. Exact spots stay in Spoilers.
+- **The words name the area, the marker leads to the tape** (owner, 2026-12-29, after playing it with the area's own map marker: too far off, well out front at Grandchester and Nuka-Town). As the game's own quests do. Replaces "mark the area, not the tape".
 - **Tapes count in any order, before or after Pax's Place.** Only the pointing waits for the training tape.
 - **Pax's Place found first:** taking the tape starts the hunt at phase 2.
 - **Every suit found before going there:** taking the tape finishes the hunt.
 - **Move the marker only after a find or when the training tape is taken,** so it does not jump while walking.
-- **The two Nuka-World tapes** (Pack Pouncer, Dark Whisperer) come last, unless the player is there: distances between separate maps mean nothing.
+- **The two Nuka-World tapes** (Pack Pouncer, Dark Whisperer) come last, unless the player is there: distances between separate maps mean nothing. The same for Pharos in Far Harbor.
 - A set unlocked in Spoilers drops off the list and counts as collected.
 - A count, such as "3 of 9", taken from the list of suits and not a fixed number.
 
-## How to build it (proposed, untested)
+## How it is built (in PAX since 2026-12-29)
 
 - A quest with a few stages and objectives. The tapes' own flags (`PAX:Tapes.Found`) stay the record of what is found; the quest only reads them.
 - **"Nearest" needs our own script.** A Skyrim wiki says the built-in "closest" choice for a quest alias only searches the loaded area. So: keep an outdoor position for each tape, compare with the player's, mark the closest one missing. Sapper's tape is indoors: use its door outside.
 - **To find:** how the marker is moved, one alias refilled or one objective per tape.
 
+### The quest (`build/hunt.py`, `papyrus/PAX/Hunt.psc`)
+
+Moved from the test plugin PAX2 on 2026-12-29. The first marker was played there; the checks still open below are for the one in PAX.
+
+- **One objective per suit, each with its own target,** so nothing has to move: the closest one shows, the others stay hidden. It answers "one alias refilled or one objective per tape", if it works.
+- **The targets are markers of ours, one at each tape,** at the position in `build/places.py`, so a tape that moves takes its marker along. Between lands it still leads to the game's own markers: the transit center, the Nakanos' house, which is close enough (owner, 2026-12-29).
+- `PAX:Tapes` tells the quest about each unlock; a load door or fast travel makes it look whether you are in another land. Nothing runs in between.
+- The first load counts whatever was found before, so a save where the vertibird tape was taken starts at the suits.
+
+In the console (`Restart` also locks every suit again, so use a save you don't mind):
+`cgf "PAX:Hunt.Restart"`, `cgf "PAX:Tapes.Unlock" 0` (a find, by number, 0 to 8), `cgf "PAX:Tapes.UnlockTraining"` (stands in for the tape at Pax's Place), `cgf "PAX:Hunt.Where"` (what the script thinks, with distances).
+
+- [x] A find starts the quest, and the marker leads to the Back Bay garage (owner, 2026-12-29)
+- [x] The marker leads to the tape itself (owner, 2026-12-29, at Grandchester; the others are made the same way)
+- [ ] The training switches it to the closest suit
+- [ ] Unlocking that suit completes it and moves the marker to the next closest
+- [ ] From the Commonwealth, the Nuka-World and Far Harbor ones come last, and the marker leads to the way there: the transit center, the Nakanos' house
+- [ ] Arrived in the other land, the marker switches to the area itself (or, with nothing left there, to the way back)
+- [ ] It survives a save and reload
+- [ ] A save with finds from before the quest: it starts by itself, at the right step
+- [x] All nine: the quest completes (owner, 2026-12-29, in the test plugin)
+- [x] (owner, 2026-12-29) Completing it gives 200 XP (the game's own small-quest amount) and a closing message (owner's idea, 2026-12-29)
+
 ## The room
 
 **The test that an interior is doable:** the plainest room possible, no story or decoration.
 - Copy a small vanilla interior that already works, with its walls, lights and navmesh, and put a door to it in the world.
-- **Passed (owner, 2026-12-28), so an interior is doable:** MO2 mod `PAX2` (`build/test/pax2.sh`, `build/test/build_pax2.py`). A ladder in the Back Bay garage ([`office.md`](office.md), "Scouting") to a copy of `RelayTowerInt06`, and a floor trapdoor back. The room lost its precombined meshes; its navmesh is kept, with the door link moved to the trapdoor. Outdoors, only new references: the garage's own cell is not touched.
+- **Passed (owner, 2026-12-28), so an interior is doable:** MO2 mod `PAX2` (now in PAX, `build/paxsplace.py`). A ladder in the Back Bay garage ([`office.md`](office.md), "Scouting") to a copy of `RelayTowerInt06`, and a floor trapdoor back. The room lost its precombined meshes; its navmesh is kept, with the door link moved to the trapdoor. Outdoors, only new references: the garage's own cell is not touched.
 - [x] The door works both ways, in power armor
 - [x] A companion follows in, walks around and leaves
 - [x] Save inside, reload, leave
@@ -45,7 +68,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 - Frame rate feels fine in both places. The ceiling hatch was squared to the walls after this and is not seen in game yet.
 - **The room was a stand-in.** Our own, from the plan, replaced it on 2026-12-28; played, and done for now ([`office.md`](office.md)).
 
-- **Still to do for 1.0:** "Before a release" at the top of [`office.md`](office.md) (out of the test plugin into PAX, the display, the fever blossoms).
+- **In PAX since 2026-12-29** ([`office.md`](office.md)).
 
 ## 2.0: "Pax: War and Peace" (owner, 2026-12-29; working name)
 
@@ -58,6 +81,6 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 
 ## To do when it is built
 
-- Move the training tape from the vertibird to Pax's Place (`build/places.py`); where in the room is open, the work table is proposed. The vertibird spot is then free.
-- Rewrite its hint and spot in [`../tapes/text.md`](../tapes/text.md), and add the list page.
-- Check a save where the vertibird tape was already taken: the hunt must still reach phase 2.
+- ~~Move the training tape to Pax's Place~~: done 2026-12-29, on the work table's front edge (the owner said go ahead; the exact spot is the assistant's). The vertibird spot is free.
+- ~~Add the list to the master tape~~: built 2026-12-29, in its Custom Power Armor folder. The training tape's hint and spot are rewritten, as placeholders ([`../tapes/text.md`](../tapes/text.md)).
+
