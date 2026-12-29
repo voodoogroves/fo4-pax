@@ -20,12 +20,12 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Item | State | Notes |
 |---|---|---|
 | Finding a tape unlocks recipes | Proven in a test mod | [`lore/notes.md`](lore/notes.md) |
-| One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), played; all ten are placed (`build/places.py`), not played | [`collection/tape-plan.md`](collection/tape-plan.md) |
+| One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), played; all ten are placed and every spot checked | [`collection/tape-plan.md`](collection/tape-plan.md) |
 | Master holotape and training menu | Test tape played and working (owner, 2026-12-27). A first plain tape with only the training is in PAX and works; got by console | [`lore/notes.md`](lore/notes.md) |
 | Training, one rank each: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, Looming Presence | Built 2026-12-27 (`build/training.py`); learning them, Fire Suppression and Looming Presence played, the other four not checked; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
-| Training tape | In PAX since 2026-12-27 (`build/tapes.py`): taking it opens Advanced Training. Not placed in the world. The training helmet is out of 1.0 (owner); its model stays in the test mod | [`lore/notes.md`](lore/notes.md) |
-| The scavenger hunt, a small quest | Not built | [`collection/hunt.md`](collection/hunt.md) |
-| Pax's Place, the hunt's first stop | Room played in the test mod, then moved into PAX (2026-12-29; the move is not played) | [`collection/office.md`](collection/office.md) |
+| Training tape | In PAX since 2026-12-27 (`build/tapes.py`): taking it opens Advanced Training. On the work table at Pax's Place, played (2026-12-29). The training helmet is out of 1.0 (owner); its model stays in the test mod | [`lore/notes.md`](lore/notes.md) |
+| The scavenger hunt, a small quest | In PAX, played start to finish (owner, 2026-12-29); words are placeholders | [`collection/hunt.md`](collection/hunt.md) |
+| Pax's Place, the hunt's first stop | In PAX, played (owner, 2026-12-29) | [`collection/office.md`](collection/office.md) |
 
 **Order:** one set at a time, Bulwark first (it tries out the new layout), then the other built sets, Sapper, Pharos, tapes, training, the hunt with Pax's Place, release.
 

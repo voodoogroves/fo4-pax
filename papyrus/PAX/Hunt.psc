@@ -105,7 +105,7 @@ Function Check()
 	if phase == 2 && found != seen
 		seen = found
 		if found < 9
-			Debug.Notification(found + " of 9 suits found.")
+			(Game.GetFormFromFile(0xB7E, "PAX.esp") as Message).Show(found)
 		endif
 		Point()
 	elseif phase == 2 && shown >= 0 && !Game.GetPlayer().IsInInterior() && Land(Game.GetPlayer()) != hereLand
