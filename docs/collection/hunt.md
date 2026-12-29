@@ -37,7 +37,7 @@ Without it, the first tape gives the hints itself and the quest goes straight to
 - [x] Save inside, reload, leave
 - [x] The outdoor cell keeps its precombines and frame rate
 - Frame rate feels fine in both places. The ceiling hatch was squared to the walls after this and is not seen in game yet.
-- **The room itself is a stand-in** (owner: it needs work, later).
+- **The room was a stand-in.** Our own, from the plan, replaced it on 2026-12-28 ([`office.md`](office.md)); not played.
 
 If it goes well, the workshop could make 1.0. If not, the hunt goes without it.
 
