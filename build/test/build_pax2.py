@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 8                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 9                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -120,6 +120,8 @@ SUIT_FRAME, FUSE_BOX, TOOLBOX = 0x0002079E, 0x000518F3, 0x0022BC83
 ROBOT_PLAN, UNCLE_SAM, COURAGE, MISTER_HANDY = 0x00156D47, 0x0009B05F, 0x0009B05D, 0x0009B064
 MASS_FUSION, ROBOT_SURGEON, CHALKBOARD = 0x0005A68A, 0x0005A68B, 0x001580A1
 BOOKS, FEW_BOOKS = 0x000C9A80, 0x000C9A84
+FILE_BOX, BIG_FILE_BOX, OLD_FILE_BOX, WOOD_BOX, AMMO_BOX = 0x000FD395, 0x000FD396, 0x0003A9ED, 0x00139F9C, 0x0022BC82         # cardboard, wood, metal
+WOOD_CRATE, BEER_CRATE, BREAD_BOX = 0x000211F6, 0x001AE1F4, 0x0002018D
 # The game's items as scenery of ours: nothing to pick up. A number never changes its thing: add at the end.
 SCENERY = {name: 0x01000840 + i for i, name in enumerate((
     "Protectron", "Handy", "Sentry", "Eyebot", "Rocket", "Car", "Wrench", "Wrench3", "Screwdriver", "Hammer", "Blowtorch", "OilCan", "Circuit", "Clipboard",
@@ -248,7 +250,7 @@ def office():
     put(BIG_TABLE, 11, -124)                             # the work table, two in a row, the terminal at its east end
     put(BIG_TABLE, 141, -124)
     put(TERMINAL, 174, -144, turn=150)                   # back in the corner, turned to the middle of the table; its model carries the desk height
-    put(DESK_LAMP, -37, -156, 56, turn=212)               # not square to the table (owner)
+    put(DESK_LAMP, -37, -156, 56, turn=140)               # it shines to its own west: this aims it over the tools, not at the wall (owner)
     for what, x, y, turn, *up in ((TOOLBOX, 30, -154, 90), (have("T60Helmet"), 108, -128, 15), (have("Schematic"), 62, -104, 90), (have("Circuit"), 78, -148, 10),
                              (have("Wrench"), 24, -108, 60), (have("Wrench3"), -12, -122, 75, 1.2), (have("Screwdriver"), -18, -90, 80, 1), (have("Hammer"), -28, -106, 100, 0.4),
                              (have("Blowtorch"), -12, -142, 30), (have("OilCan"), 132, -160, 20), (have("Clipboard"), 118, -94, 340)):
@@ -271,13 +273,16 @@ def office():
         lamp(LAMP, x, 0, 190, 380, 0.85)
         lamp(SOFT_LAMP, x, 0, 110, 330, 0.35)            # what the walls and floor give back
     lamp(LAMP, -37, -140, 80, 150, 0.8)
-    for name, y, z, turn in (("Paint", 40, 58, 20), ("PaintYellow", 17, 58, 200), ("Battery", -18, 58, 0),                     # the tall cabinet's open shelves
-                             ("AntiFreeze", 43, 89.5, 80), ("Coolant", 26, 89.5, 95), ("Turpentine", 12, 89.5, 90), ("OilCan", -7, 89.5, 75), ("Abraxo", -28, 89.5, 8),
-                             ("Parts1", 42, 121, 70), ("Parts2", 22, 121, 100), ("Sensor", -3, 121, 85), ("DuctTape", -28, 121, 15)):
-        put(have(name), 271, y, z, turn=turn)
-    for name, x, z, turn in (("CoffeeTin", -85, 124.5, 0), ("Beans", -73, 124.5, 30), ("Beans", -65, 124.5, 300), ("Cram", -52, 124.5, 8), ("Cup", -39, 124.5, 60),
-                             ("SugarBombs", -83, 154.5, 95), ("Blamco", -70, 154.5, 84), ("Crisps", -61, 154.5, 0), ("Plate", -44, 154.5, 0), ("Bowl", -44, 156, 0)):
-        put(have(name), x, 158, z, turn=turn)            # the wall cabinet's: its middle is open
+    # The cabinets: boxes first, one or two loose things around them, nothing in a row, jugs in lengthwise with the handle out; no toys here (owner).
+    for what, x, y, z, turn in (
+            (BIG_FILE_BOX, 277, 31, 58, 8), (have("Battery"), 266, -7, 58, 24), (have("PaintYellow"), 270, -30, 58, 215),                  # tall one, lowest shelf
+            (have("AntiFreeze"), 263, 47, 89.5, 177), (have("Coolant"), 260, 36, 89.5, 189), (WOOD_BOX, 279, 9, 90.5, 94), (AMMO_BOX, 277, -26, 89.5, 86),
+            (have("Turpentine"), 277, 45, 121, 65), (have("Abraxo"), 264, 33, 121, 28), (have("Sensor"), 267, 8, 121, 63), (FILE_BOX, 279, -21, 121, 97),
+            (WOOD_CRATE, 273, -9, 156, 3), (OLD_FILE_BOX, 277, 44, 156, 95),                                                               # on top of it
+            (BREAD_BOX, -73, 160, 124.5, 3), (have("CoffeeTin"), -44, 165, 124.5, 40), (have("Cup"), -40, 150, 124.5, 110),                # wall one
+            (FILE_BOX, -78, 160, 154.5, 93), (have("SugarBombs"), -58, 160, 154.5, 6), (have("Plate"), -42, 158, 154.5, 0), (have("Bowl"), -41, 157, 156, 0),
+            (BEER_CRATE, -101, 158, 182.5, 6), (BIG_FILE_BOX, -36, 154, 182.5, 356)):                                                      # on top of it
+        put(what, x, y, z, turn=turn)
     for base, own, _, _, at, turn, size in STORAGE:
         refs.append(ref(own, base, (*at, 0.0, 0.0, math.radians(turn)), u32("XMSP", CLEAN) + sub("XSCL", struct.pack("<f", size or 1.0))))
     return refs
