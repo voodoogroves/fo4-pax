@@ -12,7 +12,7 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 
 ## Rules
 
-1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special, like Welded Rebar on a T-60. (proposed) Berserker's torso is an exception since 2026-12-28 (owner): Reactive Plates are an ordinary T-60 torso mod.
+1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special (proposed), but only if it is strong enough: Welded Rebar on Berserker's T-60 was far from special, a weaker Reactive Plates (10% of melee damage sent back, not 50%). Berserker's torso has the ordinary Reactive Plates since 2026-12-28 (owner): a melee suit has to be punishing.
 2. **One thing per piece.** (owner) A thing is one idea, and it can be a collection of tools: Dark Whisperer's helmet makes enemies flee and raises the chance to pacify, and both get into people's heads. The test: can you say what the piece is for in a few words? A piece may be left plain (proposed). Dark Whisperer's stealth runs through every piece.
 3. **Ordinary mods may repeat across suits; special effects may not.** (proposed)
 4. **Every shield arm is Braced, at vanilla strength** (owner, 2026-12-24): less melee damage while blocking. It replaces our own 15% cut, which showed no benefit in play ([`sentry/notes.md`](sentry/notes.md), "Shield tests"). The shield arms are Bulwark's and Big Brother's left arms.
