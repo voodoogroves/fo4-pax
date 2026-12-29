@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 5                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 6                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -115,13 +115,29 @@ FLOORING, CEILING_TILE = 0x0001A81F, 0x0001A7F8
 WINDOW_FILL, LAMP, SOFT_LAMP = 0x000517B0, 0x000560DC, 0x000FDEE8
 BED, WALL_SHELF, BIG_TABLE, ROUND_TABLE = 0x0004329F, 0x0023AE15, 0x000E37D5, 0x0004CD67
 SWIVEL_CHAIR, KITCHEN_CHAIR, TERMINAL, STOVE, CHEMISTRY = 0x0001F88B, 0x0004D1E4, 0x000F616A, 0x001865B9, 0x0012F2F5
-SUIT_FRAME, FUSE_BOX = 0x0002079E, 0x000518F3
+SUIT_FRAME, FUSE_BOX, TOOLBOX = 0x0002079E, 0x000518F3, 0x0022BC83
+# For the walls, all the game's own: a robot's blueprint, two power armor recruiting posters, robot and reactor advertisements, two Vault Boy tin signs, a chalkboard.
+ROBOT_PLAN, UNCLE_SAM, COURAGE, MISTER_HANDY = 0x00156D47, 0x0009B05F, 0x0009B05D, 0x0009B064
+MASS_FUSION, ROBOT_SURGEON, ARMORER, ROBOTICS, CHALKBOARD = 0x0005A68A, 0x0005A68B, 0x0022B681, 0x0022B669, 0x001580A1
+BOOKS, FEW_BOOKS = 0x000C9A80, 0x000C9A84
+# The game's items as scenery of ours: nothing to pick up. A number never changes its thing: add at the end.
+SCENERY = {name: 0x01000840 + i for i, name in enumerate((
+    "Protectron", "Handy", "Sentry", "Eyebot", "Rocket", "Car", "Wrench", "Wrench3", "Screwdriver", "Hammer", "Blowtorch", "OilCan", "Circuit", "Clipboard",
+    "T45Helmet", "T51Helmet", "T60Helmet", "Schematic", "Display"))}
+ITEMS = {"Protectron": 0x0022CB6A, "Handy": 0x0022CB6B, "Sentry": 0x001F2D2D, "Eyebot": 0x001F59B5, "Rocket": 0x00059B2A, "Car": 0x0014DD23,
+         "Wrench": 0x0004D1F5, "Wrench3": 0x0004D1F7, "Screwdriver": 0x0004D1F4, "Hammer": 0x0004D1F3, "Blowtorch": 0x0011DA0F, "OilCan": 0x000657FB,
+         "Circuit": 0x0022D0F6, "Clipboard": 0x0001F92F, "Schematic": 0x000BAFF8}
+HELMETS = "Actors\\PowerArmor\\CharacterAssets\\Mods\\GO_%s_Helmet.nif"
+MODELS = {"T45Helmet": (HELMETS % "T45", (-16, -13, 0, 16, 15, 23)), "T51Helmet": (HELMETS % "T51", (-13, -15, -1, 13, 16, 21)),
+          "T60Helmet": (HELMETS % "T60", (-16, -16, 0, 16, 19, 22)),
+          # Contraptions Workshop's stand, looks only. Without that add-on the model is missing: fine for a test, not for a release.
+          "Display": ("DLC05\\SetDressing\\PADisplay\\PowerArmorDisplay01.nif", (-63, -118, -6, 65, 49, 186))}
 CEILING_LAMP, DESK_LAMP = 0x00001B90, 0x000862E7
 WINDOWS = 228                                            # from the middle: near the ends, as outside (191 of 255 there; owner saw it)
 GLASS_GLOW, DAYLIGHT = u32("XEMI", 0x00171638), u32("XEMI", 0x00001171)      # the game's own links to the time of day: window glass (off at night), light
 AMBIENT = ((30, 27, 23), (30, 27, 23), (30, 27, 23), (30, 27, 23), (24, 21, 18), (38, 35, 30))        # as in a lit vanilla house (Cabot House), warmer
 # What stands on the floor: west, south, east, north. The navmesh goes round them.
-FURNITURE = [(-304, -176, -198, 0), (-170, -176, -86, -72), (-57, -176, 209, -72), (-226, 66, -110, 176), (28, 100, 116, 176), (116, 98, 304, 176),
+FURNITURE = [(-304, -176, -198, 0), (-194, -176, -60, -6), (-57, -176, 209, -72), (-126, 64, 28, 176), (28, 100, 116, 176), (116, 98, 304, 176),
              (242, 60, 304, 176)]
 
 
@@ -130,13 +146,27 @@ def light(own, what, at, reach, fade, day=False):
     return ref(own, what, at, sub("XRDS", struct.pack("<f", reach - 256)) + (DAYLIGHT if day else b"") + sub("XLIG", struct.pack("<6f", 0, fade - 1, 0, 1, 0, 0)))
 
 
+def scenery():
+    """The base records behind SCENERY."""
+    found = {form: fields for _, form, fields in esp.records(str(GAME), {"MISC", "ACTI"}) if form in ITEMS.values()}
+    out = []
+    for name, own in SCENERY.items():
+        if name in ITEMS:
+            looks = b"".join(sub(tag, data) for tag, data in found[ITEMS[name]] if tag in ("OBND", "MODL", "MODT"))
+        else:
+            model, box = MODELS[name]
+            looks = sub("OBND", struct.pack("<6h", *box)) + text("MODL", model)
+        out.append(record("STAT", own, text("EDID", "PAX2" + name) + looks))
+    return out
+
+
 def office():
     """The room's references, from the plan: shell, windows, bed with a shelf over it, work table with the terminal, chess table, shelf, stove, chemistry station, lamps."""
     refs = []
 
-    def put(what, x, y, z=0.0, turn=0.0, size=None, extra=b""):
+    def put(what, x, y, z=0.0, turn=0.0, size=None, extra=b"", tip=0.0):
         extra += sub("XSCL", struct.pack("<f", size)) if size else b""
-        refs.append(ref(FIRST_REF + len(refs), what, (x, y, z, 0.0, 0.0, math.radians(turn)), extra))
+        refs.append(ref(FIRST_REF + len(refs), what, (x, y, z, math.radians(tip), 0.0, math.radians(turn)), extra))
 
     def lamp(what, x, y, z, *more, **day):
         refs.append(light(FIRST_REF + len(refs), what, (x, y, z, 0, 0, 0), *more, **day))
@@ -159,17 +189,40 @@ def office():
     put(DOOR_FRAME, -EAST - 16, NORTH / 2)
     put(DOOR, -EAST - 16, NORTH / 2, turn=90)
     put(BED, -255, -89, turn=180)                        # the clean vault bed (owner), the base game's own; its head on the south wall, its side on the west (owner)
-    put(WALL_SHELF, -304, -89, 100)
+    for z in (100, 145):
+        put(WALL_SHELF, -304, -89, z)
     lamp(LAMP, -240, -100, 150, 170, 0.5)
-    put(SUIT_FRAME, -128, -90)                           # a bare frame, to see if a suit's place fits between bed and work table (owner's idea)
+    have = SCENERY.get
+    put(BOOKS, -283, -138, 114, turn=90)
+    for name, y, turn in (("Protectron", -108, 90), ("Handy", -90, 75), ("Sentry", -69, 100), ("Eyebot", -51, 90), ("Car", -31, 20)):
+        put(have(name), -294, y, 101, turn=turn)
+    put(have("T51Helmet"), -290, -134, 147, turn=90)
+    put(have("Rocket"), -294, -106, 146)
+    put(FEW_BOOKS, -283, -84, 159, turn=90)
+    put(have("T45Helmet"), -291, -45, 146, turn=80)
+    put(have("Display"), -128, -57)                      # the stand fills the gap: 8 to spare on each side, its lamps in line with the foot of the bed
+    put(SUIT_FRAME, -128, -57, 1)
     put(BIG_TABLE, 11, -124)                             # the work table, two in a row, the terminal at its east end
     put(BIG_TABLE, 141, -124)
-    put(TERMINAL, 141, -118, turn=180)                    # its model carries the desk height
+    put(TERMINAL, 174, -144, turn=150)                   # back in the corner, turned to the middle of the table; its model carries the desk height
     put(DESK_LAMP, -37, -156, 56, turn=180)
-    put(ROUND_TABLE, -190, 138)                          # under the west window, clear of the door
-    put(KITCHEN_CHAIR, -140, 132, turn=270)              # two that don't match (owner)
-    put(SWIVEL_CHAIR, -190, 90)
-    put(FUSE_BOX, -50, NORTH, 120, size=0.7)             # for looks
+    for what, x, y, turn in ((TOOLBOX, 30, -154, 90), (have("T60Helmet"), 108, -128, 15), (have("Schematic"), 62, -104, 90), (have("Circuit"), 78, -148, 10),
+                             (have("Wrench"), 24, -108, 60), (have("Wrench3"), 4, -116, 75), (have("Screwdriver"), 8, -92, 80), (have("Hammer"), -28, -112, 100),
+                             (have("Blowtorch"), -12, -142, 30), (have("OilCan"), 132, -160, 20), (have("Clipboard"), 118, -94, 340)):
+        put(what, x, y, 56, turn=turn, size=1.6 if what == have("Schematic") else None)
+    # The back wall, west to east, and some on the others. A poster that lies flat in its model is tipped up.
+    for what, x, z, size in ((MISTER_HANDY, -252, 140, 0.85), (COURAGE, -45, 160, 1.0), (UNCLE_SAM, 195, 160, 0.8)):
+        put(what, x, 0.8 - NORTH, z, turn=180, size=size, tip=90)
+    put(MASS_FUSION, -127, 0.8 - NORTH, 125, turn=180)
+    put(ROBOT_PLAN, 75, 0.8 - NORTH, 155, turn=180, size=0.7)
+    put(FUSE_BOX, 262, -NORTH, 130, turn=180, size=0.7)  # over the trapdoor (owner), for looks
+    put(ROBOT_SURGEON, -50, NORTH - 0.8, 140)
+    put(ARMORER, -128, NORTH - 3, 125, size=0.55)
+    put(ROBOTICS, 18, NORTH - 3, 125, size=0.55)
+    put(CHALKBOARD, EAST - 1, -20, 125, turn=90)
+    put(ROUND_TABLE, -50, 138)                           # by the stove (owner)
+    put(KITCHEN_CHAIR, 5, 149, turn=180)                 # two that don't match; this one's back to the wall, the other turned to the table (owner)
+    put(SWIVEL_CHAIR, -98, 88, turn=40)
     put(STOVE, 43, 81)                                   # its counter touches the chemistry station's (owner)
     put(CHEMISTRY, 209, 102)                             # its corner is the room's; only this way round do both its legs lie on walls
     for x in (-115, 115):
@@ -295,7 +348,7 @@ def commonwealth():
 def build():
     looks = ("OBND", "MODL", "MODT")
     bases = [renamed("DOOR", LADDER, OUR_LADDER, "PAX2Ladder", "Ladder")]
-    statics = [renamed("DOOR", TRAPDOOR, OUR_HATCH, "PAX2CeilingHatch", keep=looks)]
+    statics = [renamed("DOOR", TRAPDOOR, OUR_HATCH, "PAX2CeilingHatch", keep=looks)] + scenery()
     cell, lasting, passing = room()
     number = CELL & 0xFFFFFF
     kids = places.children(6, CELL, places.children(8, CELL, b"".join(lasting)) + places.children(9, CELL, b"".join(passing)))
