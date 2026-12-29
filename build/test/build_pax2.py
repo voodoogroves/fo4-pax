@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 7                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 8                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -124,9 +124,16 @@ BOOKS, FEW_BOOKS = 0x000C9A80, 0x000C9A84
 SCENERY = {name: 0x01000840 + i for i, name in enumerate((
     "Protectron", "Handy", "Sentry", "Eyebot", "Rocket", "Car", "Wrench", "Wrench3", "Screwdriver", "Hammer", "Blowtorch", "OilCan", "Circuit", "Clipboard",
     "T45Helmet", "T51Helmet", "T60Helmet", "Schematic", "Display"))}
-ITEMS = {"Protectron": 0x0022CB6A, "Handy": 0x0022CB6B, "Sentry": 0x001F2D2D, "Eyebot": 0x001F59B5, "Rocket": 0x00059B2A, "Car": 0x0014DD23,
+SCENERY.update({name: 0x01000880 + i for i, name in enumerate((           # a second run of numbers: STORAGE sits after the first
+    "Paint", "PaintYellow", "Battery", "AntiFreeze", "Coolant", "Turpentine", "Abraxo", "Parts1", "Parts2", "Sensor", "DuctTape", "CoffeeTin", "Beans", "Cram",
+    "Cup", "SugarBombs", "Blamco", "Crisps", "Plate", "Bowl"))})
+ITEMS = {"Paint": 0x00059B3B, "PaintYellow": 0x0001D95B, "Battery": 0x001AAD69, "AntiFreeze": 0x00060E73, "Coolant": 0x000C437F, "Turpentine": 0x00059B1E,
+         "Abraxo": 0x00059A71, "Parts1": 0x0022CB6C, "Parts2": 0x0022CB6F, "Sensor": 0x001ACC8E, "DuctTape": 0x001C7F1F, "CoffeeTin": 0x00020194,
+         "Beans": 0x000330F0, "Cram": 0x000330EE, "Cup": 0x000211C4, "SugarBombs": 0x000330F2, "Blamco": 0x0002FBE4, "Crisps": 0x000330F1,
+         "Plate": 0x00140B27, "Bowl": 0x00140B1A}
+ITEMS.update({"Protectron": 0x0022CB6A, "Handy": 0x0022CB6B, "Sentry": 0x001F2D2D, "Eyebot": 0x001F59B5, "Rocket": 0x00059B2A, "Car": 0x0014DD23,
          "Wrench": 0x0004D1F5, "Wrench3": 0x0004D1F7, "Screwdriver": 0x0004D1F4, "Hammer": 0x0004D1F3, "Blowtorch": 0x0011DA0F, "OilCan": 0x000657FB,
-         "Circuit": 0x0022D0F6, "Clipboard": 0x0001F92F, "Schematic": 0x000BAFF8}
+         "Circuit": 0x0022D0F6, "Clipboard": 0x0001F92F, "Schematic": 0x000BAFF8})
 HELMETS = "Actors\\PowerArmor\\CharacterAssets\\Mods\\GO_%s_Helmet.nif"
 MODELS = {"T45Helmet": (HELMETS % "T45", (-16, -13, 0, 16, 15, 23)), "T51Helmet": (HELMETS % "T51", (-13, -15, -1, 13, 16, 21)),
           "T60Helmet": (HELMETS % "T60", (-16, -16, 0, 16, 19, 22)),
@@ -144,6 +151,19 @@ FURNITURE = [(-304, -176, -198, 0), (-194, -176, -60, -6), (-57, -176, 209, -72)
 def light(own, what, at, reach, fade, day=False):
     """A light that reaches so far (the bases say 256) and is so bright (they say 1)."""
     return ref(own, what, at, sub("XRDS", struct.pack("<f", reach - 256)) + (DAYLIGHT if day else b"") + sub("XLIG", struct.pack("<6f", 0, fade - 1, 0, 1, 0, 0)))
+
+
+# What somebody has been wiping down (owner: old, with wear and tear, but cleaner): models/makeclean.py's materials instead of the game's, on these references only.
+CLEAN = 0x01000865
+CLEANED = (("setdressing\\garage\\garagecabinet01", "GarageCabinet"), ("setdressing\\workstations\\workstationcookinga01", "Stove"),
+           ("setdressing\\workstations\\workstationcookingb01", "StoveTop"), ("setdressing\\workstations\\workstationchemistrya01", "ChemistryBench"),
+           ("setdressing\\workstations\\workstationchemistrya02", "ChemistrySet"), ("dlc05\\setdressing\\padisplay\\dlc05_padisplay01", "Display"),
+           ("dlc05\\setdressing\\padisplay\\dlc05_padisplay02", "DisplayBase"))
+
+
+def swap():
+    return record("MSWP", CLEAN, text("EDID", "PAX2OfficeClean") + b"".join(
+        text("BNAM", old + ".bgsm") + text("SNAM", "PAX\\Office\\%s.bgsm" % ours) for old, ours in CLEANED))
 
 
 # Storage: our own empty copies, because the game's restock, which can wipe what the player put in. (base, reference, copied from, name, where, turn, size).
@@ -171,7 +191,7 @@ def containers():
 
 def scenery():
     """The base records behind SCENERY."""
-    found = {form: fields for _, form, fields in esp.records(str(GAME), {"MISC", "ACTI"}) if form in ITEMS.values()}
+    found = {form: fields for _, form, fields in esp.records(str(GAME), {"MISC", "ALCH", "ACTI"}) if form in ITEMS.values()}
     out = []
     for name, own in SCENERY.items():
         if name in ITEMS:
@@ -223,16 +243,16 @@ def office():
     put(have("Rocket"), -294, -106, 146)
     put(FEW_BOOKS, -304, -84, 159, turn=270)
     put(have("T45Helmet"), -291, -45, 146, turn=80)
-    put(have("Display"), -128, -57)                      # the stand fills the gap: 8 to spare on each side, its lamps in line with the foot of the bed
+    put(have("Display"), -128, -57, extra=u32("XMSP", CLEAN))                      # the stand fills the gap: 8 to spare on each side, its lamps in line with the foot of the bed
     put(SUIT_FRAME, -128, -57, 1)
     put(BIG_TABLE, 11, -124)                             # the work table, two in a row, the terminal at its east end
     put(BIG_TABLE, 141, -124)
     put(TERMINAL, 174, -144, turn=150)                   # back in the corner, turned to the middle of the table; its model carries the desk height
-    put(DESK_LAMP, -37, -156, 56, turn=180)
-    for what, x, y, turn in ((TOOLBOX, 30, -154, 90), (have("T60Helmet"), 108, -128, 15), (have("Schematic"), 62, -104, 90), (have("Circuit"), 78, -148, 10),
-                             (have("Wrench"), 24, -108, 60), (have("Wrench3"), 4, -116, 75), (have("Screwdriver"), 8, -92, 80), (have("Hammer"), -28, -112, 100),
+    put(DESK_LAMP, -37, -156, 56, turn=212)               # not square to the table (owner)
+    for what, x, y, turn, *up in ((TOOLBOX, 30, -154, 90), (have("T60Helmet"), 108, -128, 15), (have("Schematic"), 62, -104, 90), (have("Circuit"), 78, -148, 10),
+                             (have("Wrench"), 24, -108, 60), (have("Wrench3"), -12, -122, 75, 1.2), (have("Screwdriver"), -18, -90, 80, 1), (have("Hammer"), -28, -106, 100, 0.4),
                              (have("Blowtorch"), -12, -142, 30), (have("OilCan"), 132, -160, 20), (have("Clipboard"), 118, -94, 340)):
-        put(what, x, y, 56, turn=turn, size=1.6 if what == have("Schematic") else None)
+        put(what, x, y, 56 + sum(up), turn=turn, size=1.6 if what == have("Schematic") else None)
     # The back wall, west to east, and some on the others. A poster that lies flat in its model is tipped up.
     for what, x, z, size in ((MISTER_HANDY, -252, 140, 0.85), (COURAGE, -45, 160, 1.0), (UNCLE_SAM, 195, 160, 0.8)):
         put(what, x, 0.8 - NORTH, z, turn=180, size=size, tip=90)
@@ -243,16 +263,23 @@ def office():
     put(CHALKBOARD, EAST - 1, 116, 152, turn=90, size=0.85)          # over the chemistry station's short leg (owner)
     put(ROUND_TABLE, -50, 138)                           # by the stove (owner)
     put(KITCHEN_CHAIR, 5, 149, turn=180)                 # two that don't match; this one's back to the wall, the other turned to the table (owner)
-    put(SWIVEL_CHAIR, -89, 98, turn=43)
-    put(STOVE, 43, 81)                                   # its counter touches the chemistry station's (owner)
-    put(CHEMISTRY, 209, 102)                             # its corner is the room's; only this way round do both its legs lie on walls
+    put(SWIVEL_CHAIR, -98, 112, turn=62)
+    put(STOVE, 43, 81, extra=u32("XMSP", CLEAN))                                   # its counter touches the chemistry station's (owner)
+    put(CHEMISTRY, 209, 102, extra=u32("XMSP", CLEAN))                             # its corner is the room's; only this way round do both its legs lie on walls
     for x in (-115, 115):
         put(CEILING_LAMP, x, 0, 224)
         lamp(LAMP, x, 0, 190, 380, 0.85)
         lamp(SOFT_LAMP, x, 0, 110, 330, 0.35)            # what the walls and floor give back
     lamp(LAMP, -37, -140, 80, 150, 0.8)
+    for name, y, z, turn in (("Paint", 40, 58, 20), ("PaintYellow", 17, 58, 200), ("Battery", -18, 58, 0),                     # the tall cabinet's open shelves
+                             ("AntiFreeze", 43, 89.5, 80), ("Coolant", 26, 89.5, 95), ("Turpentine", 12, 89.5, 90), ("OilCan", -7, 89.5, 75), ("Abraxo", -28, 89.5, 8),
+                             ("Parts1", 42, 121, 70), ("Parts2", 22, 121, 100), ("Sensor", -3, 121, 85), ("DuctTape", -28, 121, 15)):
+        put(have(name), 271, y, z, turn=turn)
+    for name, x, z, turn in (("CoffeeTin", -85, 124.5, 0), ("Beans", -73, 124.5, 30), ("Beans", -65, 124.5, 300), ("Cram", -52, 124.5, 8), ("Cup", -39, 124.5, 60),
+                             ("SugarBombs", -83, 154.5, 95), ("Blamco", -70, 154.5, 84), ("Crisps", -61, 154.5, 0), ("Plate", -44, 154.5, 0), ("Bowl", -44, 156, 0)):
+        put(have(name), x, 158, z, turn=turn)            # the wall cabinet's: its middle is open
     for base, own, _, _, at, turn, size in STORAGE:
-        refs.append(ref(own, base, (*at, 0.0, 0.0, math.radians(turn)), sub("XSCL", struct.pack("<f", size)) if size else b""))
+        refs.append(ref(own, base, (*at, 0.0, 0.0, math.radians(turn)), u32("XMSP", CLEAN) + sub("XSCL", struct.pack("<f", size or 1.0))))
     return refs
 
 
@@ -388,7 +415,7 @@ def build():
                               + places.grup(block, places.grup(part, street)))
     outside = world + outside
     outside = b"GRUP" + struct.pack("<I4sIII", len(outside) + 24, b"WRLD", 0, 0, 0) + outside
-    body = group("CONT", containers()) + group("STAT", statics) + group("DOOR", bases) + group("NAVI", [navigation()]) + inside + outside
+    body = group("MSWP", [swap()]) + group("CONT", containers()) + group("STAT", statics) + group("DOOR", bases) + group("NAVI", [navigation()]) + inside + outside
 
     def things(at, end):
         n = 0
