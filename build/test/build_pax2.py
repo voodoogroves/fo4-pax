@@ -7,7 +7,7 @@ office, a room of our own, and back. Its own plugin, only Fallout4.esm as master
 - Nothing vanilla outdoors is changed: the plugin holds copies of the Commonwealth's record, of its persistent cell and of two street cells, with our own
   references under them. Across the street a wide stair and a catwalk go up to a low roof. The way on from there to the roof beside the room is paused
   (docs/collection/office.md).
-- The room is two vanilla tiles, built from office() by the plan in docs/collection/office-layout.md: shell and big furniture first. Its navmesh is ours too.
+- The room is 2.5 by 1.5 vanilla tiles, built from office() by the plan in docs/collection/office-layout.md: shell and big furniture first. Its navmesh is ours too.
 - Its cell record, its navmesh's line in the game's list and its lamps start from vanilla ones (RelayTowerInt06, FraternalPost11501).
 Checks are in docs/collection/hunt.md. In the console: coc PAX2Office
 Game-derived output: keep it out of git.
@@ -31,7 +31,8 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-FIRST_REF = 0x01000900                                   # the room's things, in the order of office()
+LAYOUT = 3                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
 SPOT, FACING = (-7581.75, -17042.55), math.radians(165)
@@ -49,8 +50,8 @@ HATCH_SIZE = 0.85                                        # between the beam (fro
 CEILING_AT = garage(-126, 511, CEILING, 0)               # upside down: the model has no underside, so its top and handle must look down (played)
 CEILING_AT = CEILING_AT[:3] + (math.pi, 0.0, -CEILING_AT[5] % math.tau)       # the game turns by z first and x last, so upside down the turn is mirrored (played)
 LANDING = garage(-60, 450, FLOOR + 4, 180)               # coming down: in the open, facing out
-TRAPDOOR_AT = (192.0, -72.0, 0.0, 0.0, 0.0, math.pi / 2)        # tight in the southeast corner, right over the ladder; its long side along the wall
-ARRIVAL = (95.0, -14.0, 4.0, 0.0, 0.0, 1.5 * math.pi)    # coming up: beside the trapdoor, looking west into the room
+TRAPDOOR_AT = (256.0, -136.0, 0.0, 0.0, 0.0, math.pi / 2)      # tight in the southeast corner, its long side along the wall
+ARRIVAL = (170.0, -40.0, 4.0, 0.0, 0.0, 1.5 * math.pi)   # coming up: beside the trapdoor, looking west into the room
 
 
 # The way over the roofs, first part: up the painted brick wall with the Red Rocket sign, to the low roof across the street (owner's pick over a fire escape by the
@@ -105,79 +106,83 @@ def leads_to(door, at):
     return sub("XTEL", struct.pack("<I6fII", door, *at, 0, 0))
 
 
-# The room. Its middle is 0, x goes east and y north, as in the plan. Walls stand at x -240 and 240, y -112 and 112; the ceiling is at 224. A turn is clockwise.
+# The room. Its middle is 0, x goes east and y north, as in the plan. A turn is clockwise. It is 2.5 by 1.5 tiles, half a tile more each way than the building
+# (owner: it won't show from outside): walls at x -304 and 304, y -176 and 176, ceiling at 224. Tiles are 256; what reaches past a wall is out of sight.
+EAST, NORTH = 304, 176
 WALL, DOORWAY, WINDOW = 0x00082E42, 0x00082E31, 0x00082E35           # brick, 256 wide; each stands 112 behind its own middle
 DOOR_FRAME, DOOR, WINDOW_FRAME, FROSTED = 0x00082E2F, 0x0004BCB0, 0x000CBAA6, 0x001C3D6D
-FLOORING, CEILING_TILE, DUST = 0x0001A81F, 0x0001A7F8, 0x000821BD
-WINDOW_FILL, WINDOW_BEAM, LAMP = 0x000517B0, 0x0012B4B7, 0x000560DC
-PLYWOOD, POLES, COT, TABLE, ROUND_TABLE = 0x00062314, 0x000DB202, 0x0023C9C4, 0x0001820C, 0x0001820D
-CHAIR, TERMINAL, STOVE, CHEMISTRY = 0x000E37D3, 0x000F616A, 0x001865B9, 0x0012F2F5
-WINDOWS = 188                                            # from the middle: outside they are at 191, near the building's ends (owner saw it), and the frame needs 48
-DAYLIGHT = u32("XEMI", 0x00001171)                       # the windows follow the time of day
+FLOORING, CEILING_TILE = 0x0001A81F, 0x0001A7F8
+WINDOW_FILL, LAMP, SOFT_LAMP = 0x000517B0, 0x000560DC, 0x000FDEE8
+COT, WALL_SHELF, BIG_TABLE, ROUND_TABLE = 0x0023C9C4, 0x0023AE15, 0x000E37D5, 0x0001820D
+CHAIR, TERMINAL, STOVE, CHEMISTRY, SHELF = 0x000E37D3, 0x000F616A, 0x001865B9, 0x0012F2F5, 0x00017DD7
+CEILING_LAMP, DESK_LAMP = 0x00001B90, 0x000862E7
+WINDOWS = 228                                            # from the middle: near the ends, as outside (191 of 255 there; owner saw it)
+GLASS_GLOW, DAYLIGHT = u32("XEMI", 0x00171638), u32("XEMI", 0x00001171)      # the game's own links to the time of day: window glass (off at night), light
+AMBIENT = ((30, 27, 23), (30, 27, 23), (30, 27, 23), (30, 27, 23), (24, 21, 18), (38, 35, 30))        # as in a lit vanilla house (Cabot House), warmer
 # What stands on the floor: west, south, east, north. The navmesh goes round them.
-FURNITURE = [(-240, -112, -92, -26), (-80, -112, 128, -62), (-160, 16, -74, 112), (-40, 37, 46, 112), (52, 34, 240, 112), (178, -4, 240, 112)]
+FURNITURE = [(-304, -176, -156, -90), (-126, -176, 136, -72), (-224, 72, -124, 176), (-124, 124, -16, 176), (-14, 100, 74, 176), (116, 98, 304, 176),
+             (242, 60, 304, 176)]
 
 
-def light(own, what, at, radius, xlig, day=False):
-    """As the vanilla lamps: how much its radius differs, then field of view, fade and so on."""
-    return ref(own, what, at, sub("XRDS", struct.pack("<f", radius)) + (DAYLIGHT if day else b"") + sub("XLIG", struct.pack("<6f", *xlig, 0, 1, 0, 0)))
+def light(own, what, at, reach, fade, day=False):
+    """A light that reaches so far (the bases say 256) and is so bright (they say 1)."""
+    return ref(own, what, at, sub("XRDS", struct.pack("<f", reach - 256)) + (DAYLIGHT if day else b"") + sub("XLIG", struct.pack("<6f", 0, fade - 1, 0, 1, 0, 0)))
 
 
 def office():
-    """The room's references, from the plan: shell, windows, loft bed over a desk, work table, chess table, stove, chemistry station."""
+    """The room's references, from the plan: shell, windows, bed with a shelf over it, work table with the terminal, chess table, shelf, stove, chemistry station, lamps."""
     refs = []
 
-    def put(what, x, y, z=0.0, turn=0.0, size=None):
-        extra = sub("XSCL", struct.pack("<f", size)) if size else b""
+    def put(what, x, y, z=0.0, turn=0.0, size=None, extra=b""):
+        extra += sub("XSCL", struct.pack("<f", size)) if size else b""
         refs.append(ref(FIRST_REF + len(refs), what, (x, y, z, 0.0, 0.0, math.radians(turn)), extra))
 
-    def lamp(what, at, *more, **day):
-        refs.append(light(FIRST_REF + len(refs), what, at, *more, **day))
-    for x in (-128, 128):
-        put(FLOORING, x, 0)
-        put(CEILING_TILE, x, 0)
-        put(WALL, x, 0, turn=270)                        # south
+    def lamp(what, x, y, z, *more, **day):
+        refs.append(light(FIRST_REF + len(refs), what, (x, y, z, 0, 0, 0), *more, **day))
+    for x in (-256, 0, 256):
+        for y in (-128, 128):
+            put(FLOORING, x, y)
+            put(CEILING_TILE, x, y)
+        put(WALL, x, 112 - NORTH, turn=270)              # south
     for x in (-WINDOWS, WINDOWS):
-        put(WINDOW, x, 0, turn=90)
-        put(WINDOW_FRAME, x, 128, turn=90)
-        put(FROSTED, x, 128, turn=270)
-        lamp(WINDOW_FILL, (x + 6, 133, 126, 0, 0, math.pi), -137.13, (0.0, 14.32), day=True)
-        lamp(WINDOW_BEAM, (x + 5, 70, 219, math.radians(-74), math.pi / 2, math.pi / 2), 15.71, (-27.83, 13.83), day=True)
-    put(WALL, 0, 0.5, turn=90)                           # between the windows; a hair behind them, where they overlap
-    put(WALL, 128, 0, turn=180)
-    # The door is centred on the west wall's north half (owner): the wall with the opening slides 56 north, a plain one fills the rest. It never opens.
-    put(DOORWAY, -128, 56)
-    put(WALL, -128, -200)
-    put(DOOR_FRAME, -256, 56)
-    put(DOOR, -256, 56, turn=90)
-    put(DUST, 0, 40, 120)
-    # The loft: poles of the big store shelves, plywood, a cot; a desk and terminal under it.
-    put(POLES, -233, -74, turn=90, size=0.78)
-    put(POLES, -98, -74, turn=90, size=0.78)
-    put(PLYWOOD, -165, -74, 99, size=0.8)
-    put(PLYWOOD, -165, -74, 95, turn=180, size=0.8)
-    put(COT, -165, -74, 100, turn=90)
-    put(TABLE, -165, -85)
-    put(TERMINAL, -165, -85, turn=180)
-    put(CHAIR, -165, -46, turn=180)
-    put(TABLE, -28, -86)                                 # the work table, two in a row
-    put(TABLE, 76, -86)
-    put(ROUND_TABLE, -128, 78)
-    put(CHAIR, -92, 72, turn=270)
-    put(CHAIR, -128, 36)
-    put(STOVE, -27, 17)
-    put(CHEMISTRY, 145, 38)                              # its corner is the room's; only this way round do both its legs lie on walls
-    lamp(LAMP, (-165, -50, 84, 0, 0, 0), -125.0, (0.0, -0.66))
-    lamp(LAMP, (25, -50, 180, 0, 0, 0), -20.0, (0.0, -0.66))
-    lamp(LAMP, (145, 20, 150, 0, 0, 0), -90.0, (0.0, -0.66))
+        put(WINDOW, x, NORTH - 112, turn=90)
+        put(WINDOW_FRAME, x, NORTH + 16, turn=90)
+        put(FROSTED, x, NORTH + 16, turn=90, extra=GLASS_GLOW)       # only its front glows, the back is black (played)
+        lamp(WINDOW_FILL, x, NORTH - 24, 136, 210, 0.7, day=True)
+    put(WALL, 0, NORTH - 111.5, turn=90)                 # between the windows; a hair behind them, where they overlap
+    for y in (-128, 128):
+        put(WALL, EAST - 112, y, turn=180)
+    # The door is centred on the west wall's north half (owner): the wall with the opening slides there, a plain one fills the rest. It never opens.
+    put(DOORWAY, 112 - EAST, NORTH / 2)
+    put(WALL, 112 - EAST, NORTH / 2 - 256)
+    put(DOOR_FRAME, -EAST - 16, NORTH / 2)
+    put(DOOR, -EAST - 16, NORTH / 2, turn=90)
+    put(COT, -229, -138, turn=90)                        # a plain bed with a shelf over it (owner; the loft bed before it didn't work)
+    put(WALL_SHELF, -229, -176, 100, turn=270)
+    lamp(LAMP, -229, -130, 150, 170, 0.5)
+    put(BIG_TABLE, -60, -124)                            # the work table, two in a row, the terminal at its east end
+    put(BIG_TABLE, 70, -124)
+    put(TERMINAL, 70, -118, turn=180)                    # its model carries the desk height
+    put(DESK_LAMP, -108, -156, 56, turn=180)
+    put(ROUND_TABLE, -190, 138)                          # under the west window, clear of the door
+    put(CHAIR, -145, 132, turn=270)
+    put(CHAIR, -190, 95)
+    put(SHELF, -70, 150)
+    put(STOVE, 0, 81)
+    put(CHEMISTRY, 209, 102)                             # its corner is the room's; only this way round do both its legs lie on walls
+    for x in (-115, 115):
+        put(CEILING_LAMP, x, 0, 224)
+        lamp(LAMP, x, 0, 190, 380, 0.85)
+        lamp(SOFT_LAMP, x, 0, 110, 330, 0.35)            # what the walls and floor give back
+    lamp(LAMP, -108, -140, 80, 150, 0.8)
     return refs
 
 
 def navmesh(pattern):
     """The floor as squares of two triangles, round the furniture. Laid out as in the game's own (read to the last byte on 781 interiors). Returns it and the
     triangle under the trapdoor."""
-    step_x, step_y, west, south = 32, 16, -224, -96      # 16 from the walls
-    free = {(i, j) for i in range(14) for j in range(12) if not any(
+    step_x, step_y, west, south = 32, 16, -288, -160      # 16 from the walls
+    free = {(i, j) for i in range(18) for j in range(20) if not any(
         west + step_x * i < e and west + step_x * (i + 1) > w and south + step_y * j < n and south + step_y * (j + 1) > s_ for w, s_, e, n in FURNITURE)}
     start = next(q for q in free if west + step_x * q[0] <= ARRIVAL[0] < west + step_x * (q[0] + 1) and south + step_y * q[1] <= ARRIVAL[1] < south + step_y * (q[1] + 1))
     reach, todo = {start}, [start]
@@ -249,6 +254,10 @@ def room():
             floor = fields
         if pattern and floor and lit:
             break
+    light_ = bytearray(lit["XCLL"])
+    light_[40:64] = b"".join(bytes((*colour, 0)) for colour in AMBIENT)
+    struct.pack_into("<I", light_, 88, struct.unpack_from("<I", light_, 88)[0] & ~1)       # 1: take the background light from the template, where it is black
+    lit["XCLL"] = bytes(light_)
     cell = record("CELL", CELL, text("EDID", "PAX2Office") + text("FULL", "Pax's Office") + b"".join(
         sub(t, lit.get(t, d)) for t, d in pattern if t not in ("EDID", "FULL", "XCRI", "XPRI", "PCMB", "VISI")), 0x80)        # 0x80: no previs, as the vanilla room
     data, triangle = navmesh(dict(floor)["NVNM"])
