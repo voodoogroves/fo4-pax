@@ -10,6 +10,30 @@ Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now
 - **Condition:** well maintained and restored; maybe not perfect, but without the usual wear.
 - **The logo is a parody of the Institute's that hides a peace symbol, and it stays indirect:** people notice it late, or not at all.
 
+## Abilities (chat, 2026-12-29)
+Simplified by the owner, who knows it differs from older rules (specials on the torso and helmet, ordinary mods on the limbs). It is mainly about stealth, not the jet pack (owner, leaning).
+
+| Piece | Built in | Whose |
+|---|---|---|
+| Chest | **Courser stealth:** works like the Chinese stealth suit, crouch to cloak | Owner |
+| Head | **BioCommMesh:** chems last 50% longer. The Sealed Suit mod ([`../roadmap.md`](../roadmap.md)) is the suggested choice for its ordinary mod slot | Owner |
+| Arms | Faster AP regen, on each | Owner |
+| Left leg | **Long Blitz:** more melee range in VATS, stacks with the Blitz perk | Owner; which leg is proposed |
+| Right leg | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per long cooldown | Owner; which leg is proposed |
+
+- **Courser stealth (proposed):** no AP drain. The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. No Stealth Boy in the chest's mod slot. The name is another quiet hint at Pax: coursers cloak and teleport.
+- **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. Proposed: about 5x, only while not in combat (owner's idea), distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
+- **Recall:** the point expires and is set with an aid item, holotape or placeable (owner). Proposed: an aid item, since it can go on a favorites key and marks where you stand; lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). It works anywhere because the Institute teleports (owner).
+- **Dropped:** shoulder guns; snapping back to where you stood seconds ago; cheaper jet pack.
+- **Colors (proposed), matching the logo's split:** head and chest dark (blue or green), arms yellow, legs red.
+
+**Test first**
+1. In power armor, with a melee weapon and `player.addperk 001d2452`: does Blitz work in a suit?
+2. Move the player in power armor, near and across a loading screen, also in the middle of a fight: no stuck falling pose, suit intact, companions?
+3. Is "not in combat" checked early enough for Long Blitz?
+4. Recall out of places a quest means to keep you in.
+5. What the vanilla Stealth Boy mod really costs (record).
+
 ## The logo
 - **Idea (owner):** color the figure's limbs apart, dark (green or blue) on head, body and one pair of legs, yellow and red on the arms and the other legs, matching the colors on the suit. It needs new breaks between body and straight legs, and maybe for parity between body and raised arms; the game's mark has both joined (checked on `x1bodyinst_d.dds`).
 - **Drawn:** `python3 -I models/logo_x01.py OUT.png`, four color versions, picture in `work/renders/x01-logo/`. The peace symbol needs head, body and both pairs of legs in one dark tone, plus a ring that also closes between the feet (the game's is open there).
@@ -26,7 +50,9 @@ Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now
 - A tape line, moved here from the lasers: "It runs cooler this way. Don't ask where I learned that. I'm not completely sure myself."
 
 ## Open
-- Which ability goes on which piece, and in which color.
+- The color of each ability (proposal above).
+- What the beacon costs to make, and how long the cooldown is.
+- BioCommMesh is on Scrappy's helmet too: fine to share?
 - Whether overclock has a cost (owner: undecided).
 - Whether each piece still gets an extra slot, as on Aegis. Said before the change of direction.
 - Green or blue for the dark tone; what the arms wear.
