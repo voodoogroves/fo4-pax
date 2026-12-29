@@ -103,7 +103,7 @@ def roof_things():
     def put(what, at, size=None):
         out.append(ref(ROOF_REFS + len(out), what, at, sub("XSCL", struct.pack("<f", size)) if size else b"", PERSISTENT))
     put(DOORWAY_OUT, DOORWAY_AT, DOORWAY_SIZE)
-    put(COUCH, roof(64, 157, 0, 30))
+    put(COUCH, roof(182, 318, 0, 30))         # where the roof above steps down
     put(BARREL, roof(-19, 166, 124, 70))
     s, c = math.sin(math.radians(30) - ROOF_VIEW), math.cos(math.radians(30) - ROOF_VIEW)       # the face's direction, in the view's
     for table, right, ahead, up, plants in ((TRAY_TABLES[0], 57, 302, 124, (("FeverBlossom1", -60, 0.6, 20), ("Thistle", -2, 0.55, 200), ("FeverBlossom2", 56, 0.6, 130))),
