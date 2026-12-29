@@ -1,6 +1,6 @@
 # The scavenger hunt: a quest for the suits
 
-**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest and the room at Pax's Place are both in PAX; the list of areas on the master tape is not built.** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
+**In 1.0 (owner, 2026-12-29; `../decisions.md`). The quest and the room at Pax's Place are both in PAX, and so is the list of areas on the master tape (all played).** No plot: no people, no dialogue, only finding things. **(owner)** the owner's; **(proposed)** the assistant's.
 
 The working name is "Pax's Scavenger Hunt" (owner).
 
@@ -82,5 +82,5 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 ## To do when it is built
 
 - ~~Move the training tape to Pax's Place~~: done 2026-12-29, on the work table's front edge (the owner said go ahead; the exact spot is the assistant's). The vertibird spot is free.
-- Add the list page to the master tape. The training tape's hint and spot are rewritten, as placeholders ([`../tapes/text.md`](../tapes/text.md)).
+- ~~Add the list to the master tape~~: built 2026-12-29, in its Custom Power Armor folder. The training tape's hint and spot are rewritten, as placeholders ([`../tapes/text.md`](../tapes/text.md)).
 

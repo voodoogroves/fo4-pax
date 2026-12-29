@@ -1,10 +1,14 @@
-# Suit tapes: names, sections and Spoilers
+# Suit tapes: names, sections and the master tape's menus
+
+"Spoilers" below is the folder `cheats menu` names.
 
 Edit the words after each colon. Keep every text on one line.
 
 - `name` is the tape's name in the world. `description` is the suit's section on the master tape. `hint` and `spot` are the first two steps in Spoilers; the third is "Unlock this set".
 - `advanced training` is the tape that opens Advanced Training: its name, and its page in Spoilers.
 - `read this first` and `spoilers` are the master tape's own two entries.
+- `suits menu` and `cheats menu` are the names of the master tape's two folders: the suits you have found, and where the tapes are with the unlocks (`spoilers` is that one's text).
+- `suits page` is the text over the list of suits, `no suits` the same before the first find, `suits missing` the same once the training tape is found and suits are still missing: those then show with their area, and open a page with the `hint`.
 - `hunt done` is the message when the last suit of the scavenger hunt is found.
 - The spots come from `../collection/tape-plan.md`. All ten are placed (`build/places.py`; the training tape in `build/paxsplace.py`).
 - To see a change: close the game, then run `build/text-quick.sh`.
@@ -12,6 +16,11 @@ Edit the words after each colon. Keep every text on one line.
 
 ## general
 word: Suit tapes
+suits menu: Custom Power Armor
+suits page: PLACEHOLDER. The suits you have found.
+no suits: PLACEHOLDER. No suits yet. Find a tape and its suit shows up here.
+suits missing: PLACEHOLDER. The suits you have found, and about where to look for the rest.
+cheats menu: Debug / Diagnostics / Cheats
 read this first: PLACEHOLDER. Somebody left tapes like this one all over. Each one holds the plans for a suit of power armor. Find one, and its suit shows up on the PAX tab at any chemistry station.
 spoilers: Out of character: where every tape is, one step at a time. A hint first, then the exact place, then a way to skip the search.
 hunt done: PLACEHOLDER. That is every suit. Whoever Pax was keeping them for, it seems to have been you. Look after them, and they will look after you.
