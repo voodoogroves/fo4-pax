@@ -49,10 +49,11 @@ Not read: East Boston Interiors (Nexus 99424), player home mods.
 ## The room, first build (2026-12-28, not played)
 In PAX2, from the phone's plan (`office-layout.md`, PR #163), shell and big furniture only. What the game files changed or settled:
 - **Two tiles leave 480 by 224 of floor** between the walls, 224 high. The game's own brick room kit, wood floor and ceiling, frosted windows with its daylight setup (no view out).
+- **Windows near the ends, as outside** (owner): 188 from the middle, the real ones are at 191. The alley side has two as well, 62 from the middle; inside, the wall of documents covers them.
 - **Chemistry station:** L-shaped, 185 by 112. Only one way round fits the northeast corner: long leg under the east window, short leg down the east wall.
 - **Trapdoor turned,** 92 along the south wall and 76 deep, over the ladder.
 - **Loft bed: built from parts,** the game has none: store shelf poles, plywood, a military cot at 100, a desk and terminal under it. To test: sleeping and the terminal. If it fails, a plain cot.
-- **Table and two chairs** under the west window, for the chess game. Pieces (owner's idea): the small robot models, `BotModelHandy` 0022CB6B, `BotModelProtectron` 0022CB6A, `BotModelEyebot` 001F59B5, about 15 tall, on `Chessboard` 00059AB4. No playing cards found by name.
+- **Table and two chairs** beside the west window, clear of the roof door, for the chess game. Pieces (owner's idea): the small robot models, `BotModelHandy` 0022CB6B, `BotModelProtectron` 0022CB6A, `BotModelEyebot` 001F59B5, about 15 tall, on `Chessboard` 00059AB4. No playing cards found by name.
 - **The roof door** is only for looks for now. **Left out:** shelves (no room by the stove), documents, plants, clutter.
 - Navmesh written by us, for companions.
 

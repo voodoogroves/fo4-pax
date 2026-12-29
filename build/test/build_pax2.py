@@ -112,6 +112,7 @@ FLOORING, CEILING_TILE, DUST = 0x0001A81F, 0x0001A7F8, 0x000821BD
 WINDOW_FILL, WINDOW_BEAM, LAMP = 0x000517B0, 0x0012B4B7, 0x000560DC
 PLYWOOD, POLES, COT, TABLE, ROUND_TABLE = 0x00062314, 0x000DB202, 0x0023C9C4, 0x0001820C, 0x0001820D
 CHAIR, TERMINAL, STOVE, CHEMISTRY = 0x000E37D3, 0x000F616A, 0x001865B9, 0x0012F2F5
+WINDOWS = 188                                            # from the middle: outside they are at 191, near the building's ends (owner saw it), and the frame needs 48
 DAYLIGHT = u32("XEMI", 0x00001171)                       # the windows follow the time of day
 # What stands on the floor: west, south, east, north. The navmesh goes round them.
 FURNITURE = [(-240, -112, -92, -26), (-80, -112, 128, -62), (-160, 16, -74, 112), (-40, 37, 46, 112), (52, 34, 240, 112), (178, -4, 240, 112)]
@@ -136,11 +137,13 @@ def office():
         put(FLOORING, x, 0)
         put(CEILING_TILE, x, 0)
         put(WALL, x, 0, turn=270)                        # south
+    for x in (-WINDOWS, WINDOWS):
         put(WINDOW, x, 0, turn=90)
         put(WINDOW_FRAME, x, 128, turn=90)
         put(FROSTED, x, 128, turn=270)
         lamp(WINDOW_FILL, (x + 6, 133, 126, 0, 0, math.pi), -137.13, (0.0, 14.32), day=True)
         lamp(WINDOW_BEAM, (x + 5, 70, 219, math.radians(-74), math.pi / 2, math.pi / 2), 15.71, (-27.83, 13.83), day=True)
+    put(WALL, 0, 0.5, turn=90)                           # between the windows; a hair behind them, where they overlap
     put(WALL, 128, 0, turn=180)
     # The door is centred on the west wall's north half (owner): the wall with the opening slides 56 north, a plain one fills the rest. It never opens.
     put(DOORWAY, -128, 56)
