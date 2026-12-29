@@ -2,7 +2,7 @@
 
 **The name in the game is "Pax's Place"** (owner, 2026-12-29), no longer "Pax's Office". The console name is still `PAX2Office`. "The office" below is the old company's.
 
-**Where it stands (2026-12-29): the test room is done for now** (owner). Mod `PAX2`, built by `build/test/pax2.sh`: the garage ladder, the room, the door to the roof and the things out there. Played and passed: both ways in and out, companions following, bed, terminal, couch (with room to pass in power armor), light, rugs. Not reported: whether the cabinets and footlocker keep their contents over a save and load.
+**Where it stands (2026-12-29): the test room is done for now** (owner). Mod `PAX2`, built by `build/test/pax2.sh`: the garage ladder, the room, the door to the roof and the things out there. Played and passed: both ways in and out, companions following, bed, terminal, couch (with room to pass in power armor), light, rugs. Not tested: whether the cabinets and footlocker keep their contents. The owner doesn't trust them for long-term storage if the cell resets, and expects not to keep them as storage.
 
 **Before a release:** move it from the test plugin into PAX; replace or require the Contraptions display and the Nuka-World fever blossoms; decide what the room is for in the hunt. Ideas not started: chess pieces from the robot models, Pax's notes and other papers, power for the fuse box. The walkway over the roofs is paused.
 
