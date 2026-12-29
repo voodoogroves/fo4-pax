@@ -4,7 +4,8 @@ copy of a small vanilla room (RelayTowerInt06) and back. Its own plugin, only Fa
 
   python3 -I build/test/build_pax2.py OUT.esp
 
-- Nothing vanilla outdoors is changed: the plugin holds copies of the Commonwealth's record and of its persistent cell, with our own references under it.
+- Nothing vanilla outdoors is changed: the plugin holds copies of the Commonwealth's record, of its persistent cell and of the street's cell, with our own
+  references under them. Across the street a fire escape goes up to a low roof, the first part of a way over the roofs to a door into the room.
 - The room keeps its walls, lights and navmesh. It loses its precombined meshes (they belong to the vanilla cell's id), the relay tower's receiver and a locket.
 - Its way in was a roof hatch over a stair. Here you come from below, so a trapdoor in the floor is the way out, and the hatch is only for looks.
 - The navmesh's door link moves from the hatch's triangle to the trapdoor's.
@@ -30,6 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH, OUR_ROOF_HATCH = 0x01000800, 0x01000801, 0x01000802       # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
+STAIR_REFS = 0x01000820                                  # and up, in the order of stair()
 FIRST_REF = 0x01000900                                   # the room's things, in the vanilla order
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -50,6 +52,21 @@ CEILING_AT = CEILING_AT[:3] + (math.pi, 0.0, -CEILING_AT[5] % math.tau)       # 
 LANDING = garage(-60, 450, FLOOR + 4, 180)               # coming down: in the open, facing out
 TRAPDOOR_AT = (-180.0, 330.0, 899.3, 0.0, 0.0, 0.0)
 ARRIVAL = (-78.2, 363.4, 904.8, 0.0, 0.0, 4.7)           # coming up: the vanilla room's own marker
+
+
+# The way over the roofs, first part: a fire escape up the low building across the street (the one with the parking meters; Commonwealth cell 0000E4A8, Fens
+# Bank's). In the wall's own directions: x along it (north, down the stair), y negative out over the sidewalk. The wall pieces and the kit share one turn.
+STREET_CELL = 0x0000E4A8
+WALL, WALL_TURN = (-8890.562, -16946.139), 4.761         # vanilla wall piece 00113EF1; the building's corner is at x -128
+ROOF, OUT = 1444.2, -16.0                                # the roof's height; the kit stands this much farther out, so the roof's edge (to -49) is not over the steps
+FLIGHT, PLATFORM, CAP_LEFT, SUPPORT = 0x001234A3, 0x00122E8B, 0x00122E8E, 0x001451CA
+
+
+def stair():
+    """The landing at roof height, one flight (256 down), and a second one below it that is mostly under the sidewalk: only its first 72 units show."""
+    s, c = math.sin(WALL_TURN), math.cos(WALL_TURN)
+    pieces = [(PLATFORM, 0, 0), (SUPPORT, 0, 0), (CAP_LEFT, -128, 0), (FLIGHT, 0, 0), (FLIGHT, 256, -256)]
+    return [ref(STAIR_REFS + i, what, (WALL[0] + x * c + OUT * s, WALL[1] - x * s + OUT * c, ROOF + z, 0.0, 0.0, WALL_TURN)) for i, (what, x, z) in enumerate(pieces)]
 
 
 def vanilla(kind, wanted):
@@ -151,24 +168,25 @@ def room():
 
 
 def commonwealth():
-    """The worldspace's record and its persistent cell's, as they are."""
+    """The worldspace's record, its persistent cell's and the street cell's, as they are, and the two groups round the street cell."""
     found = {}
     with open(GAME, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
-        def walk(at, end):
-            while at + 24 <= end and len(found) < 2:
+        def walk(at, end, above):
+            while at + 24 <= end and len(found) < 3:
                 size, = struct.unpack_from("<I", m, at + 4)
                 if m[at:at + 4] == b"GRUP":
                     label, kind = struct.unpack_from("<II", m, at + 8)
-                    if kind == 0 and m[at + 8:at + 12] == b"WRLD" or kind == 1 and label == COMMONWEALTH:
-                        walk(at + 24, at + size)
+                    if kind == 0 and m[at + 8:at + 12] == b"WRLD" or kind == 1 and label == COMMONWEALTH or kind in (4, 5):
+                        walk(at + 24, at + size, above + [m[at:at + 24]])
                     at += size
                     continue
                 form, = struct.unpack_from("<I", m, at + 12)
-                if form in (COMMONWEALTH, PERSISTENT_CELL):
-                    found[form] = m[at:at + 24 + size]
+                if form in (COMMONWEALTH, PERSISTENT_CELL, STREET_CELL):
+                    found[form] = (m[at:at + 24 + size], above[2:])
                 at += 24 + size
-        walk(0, len(m))
-    return places.copied(found[COMMONWEALTH], ("OFST", "RNAM", "CLSZ")), places.copied(found[PERSISTENT_CELL])
+        walk(0, len(m), [])
+    return (places.copied(found[COMMONWEALTH][0], ("OFST", "RNAM", "CLSZ")), places.copied(found[PERSISTENT_CELL][0]),
+            places.copied(found[STREET_CELL][0]), found[STREET_CELL][1])
 
 
 def build():
@@ -181,12 +199,13 @@ def build():
     inside = places.children(3, number // 10 % 10, cell + kids)
     inside = places.children(2, number % 10, inside)
     inside = b"GRUP" + struct.pack("<I4sIII", len(inside) + 24, b"CELL", 0, 0, 0) + inside
-    world, everywhere = commonwealth()
+    world, everywhere, street, (block, part) = commonwealth()
     garage_refs = [
         ref(LADDER_REF, OUR_LADDER, LADDER_AT, leads_to(TRAPDOOR_REF, ARRIVAL), PERSISTENT),
         ref(UPPER_REF, LADDER_STATIC, UPPER_AT, flags=PERSISTENT),
         ref(CEILING_REF, OUR_HATCH, CEILING_AT, sub("XSCL", struct.pack("<f", HATCH_SIZE)), PERSISTENT)]
-    outside = places.children(1, COMMONWEALTH, everywhere + places.children(6, PERSISTENT_CELL, places.children(8, PERSISTENT_CELL, b"".join(garage_refs))))
+    outside = places.children(1, COMMONWEALTH, everywhere + places.children(6, PERSISTENT_CELL, places.children(8, PERSISTENT_CELL, b"".join(garage_refs)))
+                              + places.grup(block, places.grup(part, street + places.children(6, STREET_CELL, places.children(9, STREET_CELL, b"".join(stair()))))))
     outside = world + outside
     outside = b"GRUP" + struct.pack("<I4sIII", len(outside) + 24, b"WRLD", 0, 0, 0) + outside
     body = group("STAT", statics) + group("DOOR", bases) + group("NAVI", [navigation()]) + inside + outside

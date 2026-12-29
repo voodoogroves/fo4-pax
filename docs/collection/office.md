@@ -44,6 +44,7 @@ Not read: East Boston Interiors (Nexus 99424), player home mods.
 - **A ladder inside**, on the brick wall between the cabinet and the back corner, to a ceiling hatch. Being tested (PAX2). Floor 1108, ceiling 1600; two `LadderMetalTall01` (256 each) reach it.
 - **A door on the roof**, reached from inside, by jump, or by a fire escape: the game has a full kit (`FireEscapeKit_*`). The test room has a stair to a roof hatch, so the way out to the roof could come from there (proposed).
 - One of the doorways beside the garage.
+- **Over the roofs (owner, 2026-12-28; the garage lot itself stays untouched but for the ladder):** a stair up the low building across the street, a plank to the lower roof beside the garage building, seats there, and a door into the office. Measured: that lower roof is level with the floor above the garage (512 over the garage floor); about 85 units of wall are free for the door; the plank from the owner's spot (-8946, -16569, 1444, facing 138) is about 650 long at 15 degrees, and `ShackBridgeFree02` is 611. Companions will not walk the stair or plank (no outdoor navmesh); they should catch up at the door *(inferred)*. **First part built, not played:** the stair, in PAX2.
 
 ## The punch gun
 It belongs to the weapon pack, which must work without PAX. So its tape is not in here: a crate with the company's name on the street outside, placed by that mod (proposed). Rhodes `scratch/weapon-pack/held-weapons.md`.
