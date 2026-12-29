@@ -17,15 +17,13 @@ Event OnQuestInit()
 	seen = -1
 	shown = -1
 	areas = new ObjectReference[9]
+	(GetAlias(0) as ReferenceAlias).ForceRefTo(Game.GetFormFromFile(0x821, "PAX2.esp") as ObjectReference)
 	int n = 0
 	while n < 9
-		ObjectReference area = Elsewhere(n)
-		if area
-			Area(n).ForceRefTo(area)
-		else
-			area = Area(n).GetReference()
+		areas[n] = Place(n)
+		if areas[n]
+			Area(n).ForceRefTo(areas[n])
 		endif
-		areas[n] = area
 		n += 1
 	endwhile
 	StartTimer(2.0)
@@ -42,22 +40,31 @@ ReferenceAlias Function Area(int n)
 	return GetAlias(1 + n) as ReferenceAlias
 EndFunction
 
-; The areas outside the base game, whose files the plugin does not name.
-ObjectReference Function Elsewhere(int n)
-	if n == 4
+; Every area. The aliases' own targets in the plugin came up empty after a restart (played 2026-12-29), so the script fills them all.
+ObjectReference Function Place(int n)
+	if n == 0
+		return Game.GetFormFromFile(0x024F9A, "Fallout4.esm") as ObjectReference
+	elseif n == 1
+		return Game.GetFormFromFile(0x02BDEB, "Fallout4.esm") as ObjectReference
+	elseif n == 2
+		return Game.GetFormFromFile(0x10985E, "Fallout4.esm") as ObjectReference
+	elseif n == 3
+		return Game.GetFormFromFile(0x02C71D, "Fallout4.esm") as ObjectReference
+	elseif n == 4
 		return Game.GetFormFromFile(0x02446D, "DLCNukaWorld.esm") as ObjectReference
 	elseif n == 5
 		return Game.GetFormFromFile(0x04C76A, "DLCNukaWorld.esm") as ObjectReference
+	elseif n == 6
+		return Game.GetFormFromFile(0x02495A, "Fallout4.esm") as ObjectReference
+	elseif n == 7
+		return Game.GetFormFromFile(0x000820, "PAX2.esp") as ObjectReference
 	endif
-	if n == 8
-		return Game.GetFormFromFile(0x005C7A, "DLCCoast.esm") as ObjectReference
-	endif
-	return None
+	return Game.GetFormFromFile(0x005C7A, "DLCCoast.esm") as ObjectReference
 EndFunction
 
 ; The way from one land to another: out of the Commonwealth, or back to it. The game's own map markers.
 ObjectReference Function Way(int fromLand, int toLand)
-	int nuka = Land(Elsewhere(4))
+	int nuka = Land(Place(4))
 	if fromLand == 0 && toLand == nuka
 		return Game.GetFormFromFile(0x00ADB6, "DLCNukaWorld.esm") as ObjectReference
 	elseif fromLand == 0

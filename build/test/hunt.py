@@ -1,10 +1,11 @@
 """The scavenger hunt's marker test, part of the PAX2 test plugin (build_pax2.py): a small quest that marks the area of the closest suit still missing.
 
-**It has stages because every quest of the game with objectives does** (431 of 432): without any, no marker showed (played 2026-12-29).
+**The script fills every alias.** The targets set here came up empty after a restart, so no marker showed (played 2026-12-29); those from the script worked.
+It has stages, as 431 of the game's 432 quests with objectives do.
 One objective per suit, each with its own alias, so nothing has to move: the script (papyrus/PAX/HuntTest.psc) shows the closest one's objective and hides the rest.
 **The targets are the game's own map markers**, so the quest names an area and never the tape, and needs no new references. They are 535 to 6300 from their tapes.
 Ticonderoga's marker starts disabled, so that one is a marker of ours in the same place.
-- The Commonwealth's are in the plugin. Nuka-World's and Far Harbor's (0) are filled in by the script from their files: PAX2 has only Fallout4.esm as master.
+- The script takes them all from their files. Nuka-World's and Far Harbor's are 0 here: PAX2 has only Fallout4.esm as master.
 - When the closest one is in another land, its marker is the way there instead (the transit center, the Nakanos' boat, or the way back), until you arrive.
 - The order is that of SUITS in build/tapes.py, which the flags count by. The flags are PAX's own (PAX:Tapes), so PAX must be ticked too.
 How to play it: docs/collection/hunt.md, "The marker test".
@@ -42,8 +43,10 @@ def alias(number, name, target):
 def quest():
     home = HOME_MARKER                                   # the first objective points to it, and an alias that waits for the script does too
     script = SCRIPT.read_text()
-    if [int(n) for n in re.findall(r"^\s*(?:else)?if n == (\d)", script, re.M)] != [n for n, (_, t) in enumerate(TARGETS) if not t]:
-        raise SystemExit("FAIL: PAX:HuntTest does not fill the same aliases")
+    body = script[script.index("ObjectReference Function Place("):].split("EndFunction")[0]
+    filled = [(int(form, 16), name) for form, name in re.findall(r'GetFormFromFile\((0x\w+), "([^"]+)"', body)]
+    if len(filled) != len(TARGETS) or any(t and (t & 0xFFFFFF, "PAX2.esp" if t >> 24 else "Fallout4.esm") != got for (_, t), got in zip(TARGETS, filled)):
+        raise SystemExit("FAIL: PAX:HuntTest does not fill the same areas")
     aliases = [("PaxsPlace", home)] + [("Suit%d" % n, target or home) for n, (_, target) in enumerate(TARGETS)]
     return record("QUST", QUEST, b"".join(
         [text("EDID", "PAX2Hunt"), attached_script("PAX:HuntTest"), text("FULL", "Pax's Scavenger Hunt"),
