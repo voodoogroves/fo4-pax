@@ -122,7 +122,7 @@ A special ingredient is something you would go out and get on purpose (owner). T
 | Dark Whisperer | 7 Fever Blossoms |
 | Scrappy Raider | Double-barrel shotgun, machete, sledgehammer, teddy bear |
 | Sapper | 3 fragmentation grenades (torso) |
-| Pharos | None |
+| Pharos | Orange Mentats (right arm, the one that raises Perception) |
 
 ## To test before building on it
 
