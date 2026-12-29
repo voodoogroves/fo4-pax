@@ -46,6 +46,16 @@ Not read: East Boston Interiors (Nexus 99424), player home mods.
 - One of the doorways beside the garage.
 - **Over the roofs (owner, 2026-12-28; the garage lot itself stays untouched but for the ladder):** a stair up the low building across the street, a plank to the lower roof beside the garage building, seats there, and a door into the office. Measured: that lower roof is level with the floor above the garage (512 over the garage floor); about 85 units of wall are free for the door; the plank from the owner's spot (-8946, -16569, 1444, facing 138) is about 650 long at 15 degrees, and `ShackBridgeFree02` is 611. Companions will not walk the stair or plank (no outdoor navmesh); they should catch up at the door *(inferred)*. **The way up is picked (owner, seen in game):** by the Red Rocket wall, a catwalk over the sign and a wide quarry stair right of it; the fire escape by the parking meters is out, it would crowd the walkway. **The walkway is paused (owner, 2026-12-28); the stairs stay.** Two tries, neither liked: `ShackBridgeFree02` straight from roof to roof (it worked, but met both edges at an angle), and square to the far roof from a wooden deck jutting out of the low one. Both are in PR #162's history.
 
+## The room, first build (2026-12-28, not played)
+In PAX2, from the phone's plan (`office-layout.md`, PR #163), shell and big furniture only. What the game files changed or settled:
+- **Two tiles leave 480 by 224 of floor** between the walls, 224 high. The game's own brick room kit, wood floor and ceiling, frosted windows with its daylight setup (no view out).
+- **Chemistry station:** L-shaped, 185 by 112. Only one way round fits the northeast corner: long leg under the east window, short leg down the east wall.
+- **Trapdoor turned,** 92 along the south wall and 76 deep, over the ladder.
+- **Loft bed: built from parts,** the game has none: store shelf poles, plywood, a military cot at 100, a desk and terminal under it. To test: sleeping and the terminal. If it fails, a plain cot.
+- **Table and two chairs** under the west window, for the chess game. Pieces (owner's idea): the small robot models, `BotModelHandy` 0022CB6B, `BotModelProtectron` 0022CB6A, `BotModelEyebot` 001F59B5, about 15 tall, on `Chessboard` 00059AB4. No playing cards found by name.
+- **The roof door** is only for looks for now. **Left out:** shelves (no room by the stove), documents, plants, clutter.
+- Navmesh written by us, for companions.
+
 ## The punch gun
 It belongs to the weapon pack, which must work without PAX. So its tape is not in here: a crate with the company's name on the street outside, placed by that mod (proposed). Rhodes `scratch/weapon-pack/held-weapons.md`.
 

@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Build PAX2.esp, a throwaway test: can we have an interior? A ladder in the garage with the power armor station in Back Bay (Commonwealth cell 0000E4A7) leads up to a
-copy of a small vanilla room (RelayTowerInt06) and back. Its own plugin, only Fallout4.esm as master, nothing to do with PAX.esp. Standard library.
+"""Build PAX2.esp, a throwaway test: can we have an interior? A ladder in the garage with the power armor station in Back Bay (Commonwealth cell 0000E4A7) leads up to Pax's
+office, a room of our own, and back. Its own plugin, only Fallout4.esm as master, nothing to do with PAX.esp. Standard library.
 
   python3 -I build/test/build_pax2.py OUT.esp
 
 - Nothing vanilla outdoors is changed: the plugin holds copies of the Commonwealth's record, of its persistent cell and of two street cells, with our own
   references under them. Across the street a wide stair and a catwalk go up to a low roof. The way on from there to the roof beside the room is paused
   (docs/collection/office.md).
-- The room keeps its walls, lights and navmesh. It loses its precombined meshes (they belong to the vanilla cell's id), the relay tower's receiver and a locket.
-- Its way in was a roof hatch over a stair. Here you come from below, so a trapdoor in the floor is the way out, and the hatch is only for looks.
-- The navmesh's door link moves from the hatch's triangle to the trapdoor's.
+- The room is two vanilla tiles, built from office() by the plan in docs/collection/office-layout.md: shell and big furniture first. Its navmesh is ours too.
+- Its cell record, its navmesh's line in the game's list and its lamps start from vanilla ones (RelayTowerInt06, FraternalPost11501).
 Checks are in docs/collection/hunt.md. In the console: coc PAX2Office
 Game-derived output: keep it out of git.
 """
@@ -25,14 +24,14 @@ import places  # noqa: E402
 from build_plugin import GAME, group, record, sub, text, u32  # noqa: E402
 
 COMMONWEALTH, PERSISTENT_CELL = 0x0000003C, 0x00018AA2
-ROOM, NAVMESH, OLD_HATCH, NAVI = 0x001B2917, 0x001B5AC3, 0x001B29E6, 0x00000FF1
-LEAVE_OUT = {0x001E2303, 0x0021FC36}                     # the relay tower's receiver, a silver locket
-LADDER, LADDER_STATIC, TRAPDOOR, ROOF_HATCH = 0x0001D2F9, 0x00076486, 0x00018FA9, 0x0001F65A
+ROOM, NAVMESH, OLD_HATCH, NAVI = 0x001B2917, 0x001B5AC3, 0x001B29E6, 0x00000FF1        # RelayTowerInt06, our pattern for the records
+LIT_LIKE = 0x0003A16D                                    # FraternalPost11501: its ambient light, warm and not dark
+LADDER, LADDER_STATIC, TRAPDOOR = 0x0001D2F9, 0x00076486, 0x00018FA9
 PERSISTENT = 0x400
 
-OUR_LADDER, OUR_HATCH, OUR_ROOF_HATCH = 0x01000800, 0x01000801, 0x01000802       # base records
+OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-FIRST_REF = 0x01000900                                   # the room's things, in the vanilla order
+FIRST_REF = 0x01000900                                   # the room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
 SPOT, FACING = (-7581.75, -17042.55), math.radians(165)
@@ -50,8 +49,8 @@ HATCH_SIZE = 0.85                                        # between the beam (fro
 CEILING_AT = garage(-126, 511, CEILING, 0)               # upside down: the model has no underside, so its top and handle must look down (played)
 CEILING_AT = CEILING_AT[:3] + (math.pi, 0.0, -CEILING_AT[5] % math.tau)       # the game turns by z first and x last, so upside down the turn is mirrored (played)
 LANDING = garage(-60, 450, FLOOR + 4, 180)               # coming down: in the open, facing out
-TRAPDOOR_AT = (-180.0, 330.0, 899.3, 0.0, 0.0, 0.0)
-ARRIVAL = (-78.2, 363.4, 904.8, 0.0, 0.0, 4.7)           # coming up: the vanilla room's own marker
+TRAPDOOR_AT = (192.0, -72.0, 0.0, 0.0, 0.0, math.pi / 2)        # tight in the southeast corner, right over the ladder; its long side along the wall
+ARRIVAL = (95.0, -14.0, 4.0, 0.0, 0.0, 1.5 * math.pi)    # coming up: beside the trapdoor, looking west into the room
 
 
 # The way over the roofs, first part: up the painted brick wall with the Red Rocket sign, to the low roof across the street (owner's pick over a fire escape by the
@@ -106,38 +105,117 @@ def leads_to(door, at):
     return sub("XTEL", struct.pack("<I6fII", door, *at, 0, 0))
 
 
-def navmesh(data):
-    """The room's navmesh for our cell: its cell, its door and the triangle under that door. Returns it and the triangle's number."""
-    d = bytearray(data)
-    version, _, world, cell, count = struct.unpack_from("<IIIII", d, 0)
-    if (version, world, cell) != (15, 0, ROOM):
-        raise SystemExit("FAIL: the navmesh is not laid out as expected")
-    struct.pack_into("<I", d, 12, CELL)
-    points = [struct.unpack_from("<3f", d, 20 + 12 * i) for i in range(count)]
-    at = 20 + 12 * count
-    triangles, = struct.unpack_from("<I", d, at)
-    first = at + 4
-    x, y, z = TRAPDOOR_AT[:3]
+# The room. Its middle is 0, x goes east and y north, as in the plan. Walls stand at x -240 and 240, y -112 and 112; the ceiling is at 224. A turn is clockwise.
+WALL, DOORWAY, WINDOW = 0x00082E42, 0x00082E31, 0x00082E35           # brick, 256 wide; each stands 112 behind its own middle
+DOOR_FRAME, DOOR, WINDOW_FRAME, FROSTED = 0x00082E2F, 0x0004BCB0, 0x000CBAA6, 0x001C3D6D
+FLOORING, CEILING_TILE, DUST = 0x0001A81F, 0x0001A7F8, 0x000821BD
+WINDOW_FILL, WINDOW_BEAM, LAMP = 0x000517B0, 0x0012B4B7, 0x000560DC
+PLYWOOD, POLES, COT, TABLE, ROUND_TABLE = 0x00062314, 0x000DB202, 0x0023C9C4, 0x0001820C, 0x0001820D
+CHAIR, TERMINAL, STOVE, CHEMISTRY = 0x000E37D3, 0x000F616A, 0x001865B9, 0x0012F2F5
+DAYLIGHT = u32("XEMI", 0x00001171)                       # the windows follow the time of day
+# What stands on the floor: west, south, east, north. The navmesh goes round them.
+FURNITURE = [(-240, -112, -92, -26), (-80, -112, 128, -62), (-160, 16, -74, 112), (-40, 37, 46, 112), (52, 34, 240, 112), (178, -4, 240, 112)]
 
-    def holds(i):
-        a, b, c = (points[k] for k in struct.unpack_from("<3H", d, first + 21 * i))
-        side = [(q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]) for p, q in ((a, b), (b, c), (c, a))]
-        return (min(side) >= 0 or max(side) <= 0) and abs((a[2] + b[2] + c[2]) / 3 - z) < 60
-    under = [i for i in range(triangles) if holds(i)]
-    if len(under) != 1:
-        raise SystemExit("FAIL: %d triangles under the trapdoor" % len(under))
-    end = first + 21 * triangles
-    links, = struct.unpack_from("<I", d, end)
-    doors, old, _, door = struct.unpack_from("<IHII", d, end + 4 + 0 * links)
-    if links or doors != 1 or door != OLD_HATCH:
-        raise SystemExit("FAIL: the navmesh's door is not where expected")
-    for i, on in ((old, False), (under[0], True)):       # flag 0x400: a door is here
-        flags, = struct.unpack_from("<H", d, first + 21 * i + 17)
-        if bool(flags & 0x400) == on:
-            raise SystemExit("FAIL: door flag of triangle %d is %04X" % (i, flags))
-        struct.pack_into("<H", d, first + 21 * i + 17, flags ^ 0x400)
-    struct.pack_into("<HII", d, end + 8, under[0], struct.unpack_from("<I", d, end + 10)[0], TRAPDOOR_REF)
-    return bytes(d), under[0]
+
+def light(own, what, at, radius, xlig, day=False):
+    """As the vanilla lamps: how much its radius differs, then field of view, fade and so on."""
+    return ref(own, what, at, sub("XRDS", struct.pack("<f", radius)) + (DAYLIGHT if day else b"") + sub("XLIG", struct.pack("<6f", *xlig, 0, 1, 0, 0)))
+
+
+def office():
+    """The room's references, from the plan: shell, windows, loft bed over a desk, work table, chess table, stove, chemistry station."""
+    refs = []
+
+    def put(what, x, y, z=0.0, turn=0.0, size=None):
+        extra = sub("XSCL", struct.pack("<f", size)) if size else b""
+        refs.append(ref(FIRST_REF + len(refs), what, (x, y, z, 0.0, 0.0, math.radians(turn)), extra))
+
+    def lamp(what, at, *more, **day):
+        refs.append(light(FIRST_REF + len(refs), what, at, *more, **day))
+    for x in (-128, 128):
+        put(FLOORING, x, 0)
+        put(CEILING_TILE, x, 0)
+        put(WALL, x, 0, turn=270)                        # south
+        put(WINDOW, x, 0, turn=90)
+        put(WINDOW_FRAME, x, 128, turn=90)
+        put(FROSTED, x, 128, turn=270)
+        lamp(WINDOW_FILL, (x + 6, 133, 126, 0, 0, math.pi), -137.13, (0.0, 14.32), day=True)
+        lamp(WINDOW_BEAM, (x + 5, 70, 219, math.radians(-74), math.pi / 2, math.pi / 2), 15.71, (-27.83, 13.83), day=True)
+    put(WALL, 128, 0, turn=180)
+    # The door is centred on the west wall's north half (owner): the wall with the opening slides 56 north, a plain one fills the rest. It never opens.
+    put(DOORWAY, -128, 56)
+    put(WALL, -128, -200)
+    put(DOOR_FRAME, -256, 56)
+    put(DOOR, -256, 56, turn=90)
+    put(DUST, 0, 40, 120)
+    # The loft: poles of the big store shelves, plywood, a cot; a desk and terminal under it.
+    put(POLES, -233, -74, turn=90, size=0.78)
+    put(POLES, -98, -74, turn=90, size=0.78)
+    put(PLYWOOD, -165, -74, 99, size=0.8)
+    put(PLYWOOD, -165, -74, 95, turn=180, size=0.8)
+    put(COT, -165, -74, 100, turn=90)
+    put(TABLE, -165, -85)
+    put(TERMINAL, -165, -85, turn=180)
+    put(CHAIR, -165, -46, turn=180)
+    put(TABLE, -28, -86)                                 # the work table, two in a row
+    put(TABLE, 76, -86)
+    put(ROUND_TABLE, -128, 78)
+    put(CHAIR, -92, 72, turn=270)
+    put(CHAIR, -128, 36)
+    put(STOVE, -27, 17)
+    put(CHEMISTRY, 145, 38)                              # its corner is the room's; only this way round do both its legs lie on walls
+    lamp(LAMP, (-165, -50, 84, 0, 0, 0), -125.0, (0.0, -0.66))
+    lamp(LAMP, (25, -50, 180, 0, 0, 0), -20.0, (0.0, -0.66))
+    lamp(LAMP, (145, 20, 150, 0, 0, 0), -90.0, (0.0, -0.66))
+    return refs
+
+
+def navmesh(pattern):
+    """The floor as squares of two triangles, round the furniture. Laid out as in the game's own (read to the last byte on 781 interiors). Returns it and the
+    triangle under the trapdoor."""
+    step_x, step_y, west, south = 32, 16, -224, -96      # 16 from the walls
+    free = {(i, j) for i in range(14) for j in range(12) if not any(
+        west + step_x * i < e and west + step_x * (i + 1) > w and south + step_y * j < n and south + step_y * (j + 1) > s_ for w, s_, e, n in FURNITURE)}
+    start = next(q for q in free if west + step_x * q[0] <= ARRIVAL[0] < west + step_x * (q[0] + 1) and south + step_y * q[1] <= ARRIVAL[1] < south + step_y * (q[1] + 1))
+    reach, todo = {start}, [start]
+    while todo:
+        i, j = todo.pop()
+        for q in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if q in free and q not in reach:
+                reach.add(q)
+                todo.append(q)
+    points, triangles = [], []
+
+    def point(i, j):
+        if (i, j) not in points:
+            points.append((i, j))
+        return points.index((i, j))
+    for i, j in sorted(reach):
+        a, b, c, d = point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)
+        triangles += [(a, b, c), (a, c, d)]
+    sides = {(t[k], t[(k + 1) % 3]): n for n, t in enumerate(triangles) for k in range(3)}
+    spots = [(west + step_x * i, south + step_y * j) for i, j in points]
+    x, y = TRAPDOOR_AT[:2]
+
+    def under(t):
+        q = [spots[k] for k in t]
+        return min((q[(k + 1) % 3][0] - q[k][0]) * (y - q[k][1]) - (q[(k + 1) % 3][1] - q[k][1]) * (x - q[k][0]) for k in range(3)) >= 0
+    door = next((n for n, t in enumerate(triangles) if under(t)), None)
+    if door is None:
+        raise SystemExit("FAIL: no floor under the trapdoor")
+    version, kind, world, _ = struct.unpack_from("<IIII", pattern, 0)
+    if (version, world) != (15, 0):
+        raise SystemExit("FAIL: the navmesh is not laid out as expected")
+    data = struct.pack("<5I", version, kind, 0, CELL, len(points)) + b"".join(struct.pack("<3f", *q, 0.0) for q in spots) + struct.pack("<I", len(triangles))
+    for n, t in enumerate(triangles):
+        data += struct.pack("<3H3hfBHH", *t, *(sides.get((t[(k + 1) % 3], t[k]), -1) for k in range(3)), 224.0, 0, 0xC00 if n == door else 0x800, 0)
+    old_points, = struct.unpack_from("<I", pattern, 16)
+    old_triangles, = struct.unpack_from("<I", pattern, 20 + 12 * old_points)
+    word, = struct.unpack_from("<I", pattern, 24 + 12 * old_points + 21 * old_triangles + 10)        # the game's word for a door
+    data += struct.pack("<IIHII", 0, 1, door, word, TRAPDOOR_REF) + struct.pack("<3I", 0, 0, 0)       # no links, one door, no cover, no waypoints
+    xs, ys = [q[0] for q in spots], [q[1] for q in spots]
+    data += struct.pack("<I8f", 1, max(xs) - min(xs), max(ys) - min(ys), min(xs), min(ys), 0.0, max(xs), max(ys), 0.0)
+    return data + struct.pack("<I%dH" % len(triangles), len(triangles), *range(len(triangles))), door
 
 
 def navigation():
@@ -149,36 +227,30 @@ def navigation():
                 if data.count(old) != 1:
                     raise SystemExit("FAIL: navmesh list entry")
                 data = data.replace(old, new)
+            data = data[:8] + struct.pack("<3f", 0.0, 0.0, 0.0) + data[20:]        # about where it is
             return record("NAVI", NAVI, sub("NVER", struct.pack("<I", 15)) + sub("NVMI", data))
     raise SystemExit("FAIL: the room's navmesh is not in the list")
 
 
 def room():
     """(cell record, persistent references, temporary ones)"""
-    cell, lasting, passing, inside, own = None, [], [], False, FIRST_REF
+    pattern, floor, lit, now = None, None, None, None
     for kind, form, fields in esp.records(str(GAME), {"CELL"}):
         if kind == "CELL":
-            if inside:
-                break
-            inside = form == ROOM
-            if inside:
-                cell = record("CELL", CELL, text("EDID", "PAX2Office") + text("FULL", "Pax's Office") + b"".join(
-                    sub(t, d) for t, d in fields if t not in ("EDID", "FULL", "XCRI", "XPRI", "PCMB", "VISI")), 0x80)        # 0x80: no previs, as the vanilla room
-            continue
-        if not inside or form in LEAVE_OUT:
-            continue
-        if kind == "NAVM":
-            data, triangle = navmesh(dict(fields)["NVNM"])
-            passing.append(record("NAVM", NAVM, b"".join(sub(t, data if t == "NVNM" else d) for t, d in fields)))
-        elif kind == "REFR":
-            if form == OLD_HATCH:
-                passing.append(ref(own, OUR_ROOF_HATCH, struct.unpack("<6f", dict(fields)["DATA"])))
-            else:
-                passing.append(record("REFR", own, b"".join(sub(t, d) for t, d in fields if t != "EDID"), 0x100 if "XLIG" in dict(fields) else 0))        # the only flag in the room (read 2026-12-28)
-            own += 1
-        else:
-            raise SystemExit("FAIL: a %s in the room" % kind)
-    lasting.append(ref(TRAPDOOR_REF, TRAPDOOR, TRAPDOOR_AT, leads_to(LADDER_REF, LANDING) + sub("XNDP", struct.pack("<IHH", NAVM, triangle, 0)), PERSISTENT))
+            now = form
+            if form == ROOM:
+                pattern = fields
+            elif form == LIT_LIKE:
+                lit = {t: d for t, d in fields if t in ("XCLL", "LTMP")}
+        elif kind == "NAVM" and form == NAVMESH:
+            floor = fields
+        if pattern and floor and lit:
+            break
+    cell = record("CELL", CELL, text("EDID", "PAX2Office") + text("FULL", "Pax's Office") + b"".join(
+        sub(t, lit.get(t, d)) for t, d in pattern if t not in ("EDID", "FULL", "XCRI", "XPRI", "PCMB", "VISI")), 0x80)        # 0x80: no previs, as the vanilla room
+    data, triangle = navmesh(dict(floor)["NVNM"])
+    passing = [record("NAVM", NAVM, b"".join(sub(t, data if t == "NVNM" else d) for t, d in floor))] + office()
+    lasting = [ref(TRAPDOOR_REF, TRAPDOOR, TRAPDOOR_AT, leads_to(LADDER_REF, LANDING) + sub("XNDP", struct.pack("<IHH", NAVM, triangle, 0)), PERSISTENT)]
     return cell, lasting, passing
 
 
@@ -209,7 +281,7 @@ def commonwealth():
 def build():
     looks = ("OBND", "MODL", "MODT")
     bases = [renamed("DOOR", LADDER, OUR_LADDER, "PAX2Ladder", "Ladder")]
-    statics = [renamed("DOOR", TRAPDOOR, OUR_HATCH, "PAX2CeilingHatch", keep=looks), renamed("DOOR", ROOF_HATCH, OUR_ROOF_HATCH, "PAX2RoofHatch", keep=looks)]
+    statics = [renamed("DOOR", TRAPDOOR, OUR_HATCH, "PAX2CeilingHatch", keep=looks)]
     cell, lasting, passing = room()
     number = CELL & 0xFFFFFF
     kids = places.children(6, CELL, places.children(8, CELL, b"".join(lasting)) + places.children(9, CELL, b"".join(passing)))
