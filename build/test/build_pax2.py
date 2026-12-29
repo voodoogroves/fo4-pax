@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 12                                              # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 13                                              # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -75,6 +75,41 @@ def catwalk():
             for i, (what, x, y, z, half) in enumerate(pieces)]
 
 
+# The roof beside the room, at its floor's height: the door out and a place to sit (owner's spot and view: here ish). In the owner's directions: right and ahead of
+# the view. Measured on the vanilla models: the wall behind is flat from -83 to 40, facing 255; to the left a brick face 124 high runs ahead, facing 30, and its top is
+# the next roof, where the planters and the barrel stand.
+ROOF_SPOT, ROOF_VIEW, ROOF = (-7814.96, -17483.81), math.radians(263.9), 1621.0
+ROOM_DOOR, OUTSIDE_DOOR = 0x00018C93, 0x00018C8B         # one blue door: without a frame (the room has one) and with
+ROOM_DOOR_REF, OUTSIDE_DOOR_REF, ROOF_REFS = 0x01000816, 0x01000817, 0x010008C0
+COUCH, BARREL, PLANTER = 0x00074BB1, 0x000211F4, 0x0007E2A6
+
+
+def roof(right, ahead, up, heading):
+    s, c = math.sin(ROOF_VIEW), math.cos(ROOF_VIEW)
+    return ROOF_SPOT[0] + right * c + ahead * s, ROOF_SPOT[1] - right * s + ahead * c, ROOF + up, 0.0, 0.0, math.radians(heading)
+
+
+ROOM_DOOR_AT, ROOM_LANDING = (-320.0, 88.0, 0.0, 0.0, 0.0, math.pi / 2), (-232.0, 88.0, 4.0, 0.0, 0.0, math.pi / 2)
+OUTSIDE_DOOR_AT, OUTSIDE_LANDING = roof(-30, -16, 0, 255), roof(-8, 50, 4, 263.9)
+
+
+def roof_things():
+    """A couch with its back to the brick face, a planter on each of the two roofs above it, a barrel. Plants: (what, along the planter, size, turn)."""
+    out = []
+
+    def put(what, at, size=None):
+        out.append(ref(ROOF_REFS + len(out), what, at, sub("XSCL", struct.pack("<f", size)) if size else b"", PERSISTENT))
+    put(COUCH, roof(64, 157, 0, 30))
+    put(BARREL, roof(-19, 166, 124, 70))
+    s, c = math.sin(math.radians(30) - ROOF_VIEW), math.cos(math.radians(30) - ROOF_VIEW)       # the face's direction, in the view's
+    for right, ahead, up, plants in ((57, 302, 124, (("FeverBlossom1", -60, 0.6, 20), ("Thistle", -2, 0.55, 200), ("FeverBlossom2", 56, 0.6, 130))),
+                                     (205, 505, 108, (("FeverBlossom2", -58, 0.55, 250), ("FeverBlossom1", 0, 0.65, 100), ("Thistle", 60, 0.6, 40)))):
+        put(PLANTER, roof(right, ahead, up, 210), 0.85)
+        for name, along, size, turn in plants:
+            put(SCENERY[name], roof(right + along * c, ahead - along * s, up + 11, turn), size)       # 11: the planter's soil
+    return out
+
+
 def by_cell(refs):
     """Each reference must sit under the cell it stands in: 4096 units to a cell."""
     cells = {(-3, -5): (STREET_CELL, []), (-3, -4): (SIGN_CELL, [])}
@@ -110,7 +145,7 @@ def leads_to(door, at):
 # (owner: it won't show from outside): walls at x -304 and 304, y -176 and 176, ceiling at 224. Tiles are 256; what reaches past a wall is out of sight.
 EAST, NORTH = 304, 176
 WALL, DOORWAY, WINDOW = 0x00082E42, 0x00082E31, 0x00082E35           # brick, 256 wide; each stands 112 behind its own middle
-DOOR_FRAME, DOOR, WINDOW_FRAME, FROSTED = 0x00082E2F, 0x0004BCB0, 0x000CBAA6, 0x001C3D6D
+DOOR_FRAME, WINDOW_FRAME, FROSTED = 0x00082E2F, 0x000CBAA6, 0x001C3D6D
 FLOORING, CEILING_TILE = 0x0001A81F, 0x0001A7F8
 WINDOW_FILL, LAMP, SOFT_LAMP = 0x000517B0, 0x000560DC, 0x000FDEE8
 BED, WALL_SHELF, BIG_TABLE, ROUND_TABLE = 0x0004329F, 0x0023AE15, 0x000E37D5, 0x0004CD67
@@ -128,11 +163,11 @@ SCENERY = {name: 0x01000840 + i for i, name in enumerate((
     "T45Helmet", "T51Helmet", "T60Helmet", "Schematic", "Display"))}
 SCENERY.update({name: 0x01000880 + i for i, name in enumerate((           # a second run of numbers: STORAGE sits after the first
     "Paint", "PaintYellow", "Battery", "AntiFreeze", "Coolant", "Turpentine", "Abraxo", "Parts1", "Parts2", "Sensor", "DuctTape", "CoffeeTin", "Beans", "Cram",
-    "Cup", "SugarBombs", "Blamco", "Crisps", "Plate", "Bowl", "Examiner", "Cauterizer", "SynthChip", "Spanner"))})
+    "Cup", "SugarBombs", "Blamco", "Crisps", "Plate", "Bowl", "Examiner", "Cauterizer", "SynthChip", "Spanner", "Thistle", "FeverBlossom1", "FeverBlossom2"))})
 ITEMS = {"Paint": 0x00059B3B, "PaintYellow": 0x0001D95B, "Battery": 0x001AAD69, "AntiFreeze": 0x00060E73, "Coolant": 0x000C437F, "Turpentine": 0x00059B1E,
          "Abraxo": 0x00059A71, "Parts1": 0x0022CB6C, "Parts2": 0x0022CB6F, "Sensor": 0x001ACC8E, "DuctTape": 0x001C7F1F, "CoffeeTin": 0x00020194,
          "Beans": 0x000330F0, "Cram": 0x000330EE, "Cup": 0x000211C4, "SugarBombs": 0x000330F2, "Blamco": 0x0002FBE4, "Crisps": 0x000330F1,
-         "Plate": 0x00140B27, "Bowl": 0x00140B1A, "Examiner": 0x0013FF44, "Cauterizer": 0x00166B2D, "SynthChip": 0x000CFF74, "Spanner": 0x00166B32}
+         "Plate": 0x00140B27, "Bowl": 0x00140B1A, "Examiner": 0x0013FF44, "Cauterizer": 0x00166B2D, "SynthChip": 0x000CFF74, "Spanner": 0x00166B32, "Thistle": 0x0009F946}
 ITEMS.update({"Protectron": 0x0022CB6A, "Handy": 0x0022CB6B, "Sentry": 0x001F2D2D, "Eyebot": 0x001F59B5, "Rocket": 0x00059B2A, "Car": 0x0014DD23,
          "Wrench": 0x0004D1F5, "Wrench3": 0x0004D1F7, "Screwdriver": 0x0004D1F4, "Hammer": 0x0004D1F3, "Blowtorch": 0x0011DA0F, "OilCan": 0x000657FB,
          "Circuit": 0x0022D0F6, "Clipboard": 0x0001F92F, "Schematic": 0x000BAFF8})
@@ -140,7 +175,10 @@ HELMETS = "Actors\\PowerArmor\\CharacterAssets\\Mods\\GO_%s_Helmet.nif"
 MODELS = {"T45Helmet": (HELMETS % "T45", (-16, -13, 0, 16, 15, 23)), "T51Helmet": (HELMETS % "T51", (-13, -15, -1, 13, 16, 21)),
           "T60Helmet": (HELMETS % "T60", (-16, -16, 0, 16, 19, 22)),
           # Contraptions Workshop's stand, looks only. Without that add-on the model is missing: fine for a test, not for a release.
-          "Display": ("DLC05\\SetDressing\\PADisplay\\PowerArmorDisplay01.nif", (-63, -118, -6, 65, 49, 186))}
+          "Display": ("DLC05\\SetDressing\\PADisplay\\PowerArmorDisplay01.nif", (-63, -118, -6, 65, 49, 186)),
+          # Nuka-World's, the Dark Whisperer's own plant; the same goes for them.
+          "FeverBlossom1": ("DLC04\\Landscape\\Plants\\FeverBlossomPlant01.nif", (-52, -49, -16, 51, 51, 107)),
+          "FeverBlossom2": ("DLC04\\Landscape\\Plants\\FeverBlossomPlant02.nif", (-58, -71, -14, 59, 61, 87))}
 CEILING_LAMP, DESK_LAMP = 0x00001B90, 0x0008E799
 WINDOWS = 228                                            # from the middle: near the ends, as outside (191 of 255 there; owner saw it)
 GLASS_GLOW, DAYLIGHT = u32("XEMI", 0x00171638), u32("XEMI", 0x00001171)      # the game's own links to the time of day: window glass (off at night), light
@@ -228,11 +266,11 @@ def office():
     put(WALL, 0, NORTH - 111.5, turn=90)                 # between the windows; a hair behind them, where they overlap
     for y in (-128, 128):
         put(WALL, EAST - 112, y, turn=180)
-    # The door is centred on the west wall's north half (owner): the wall with the opening slides there, a plain one fills the rest. It never opens.
+    # The door is centred on the west wall's north half (owner): the wall with the opening slides there, a plain one fills the rest. The door itself
+    # leads to the roof: see room().
     put(DOORWAY, 112 - EAST, NORTH / 2)
     put(WALL, 112 - EAST, NORTH / 2 - 256)
     put(DOOR_FRAME, -EAST - 16, NORTH / 2)
-    put(DOOR, -EAST - 16, NORTH / 2, turn=90)
     put(BED, -255, -89, turn=180)                        # the clean vault bed (owner), the base game's own; its head on the south wall, its side on the west (owner)
     for z in (100, 145):
         put(WALL_SHELF, -304, -89, z)
@@ -379,7 +417,8 @@ def room():
         sub(t, lit.get(t, d)) for t, d in pattern if t not in ("EDID", "FULL", "XCRI", "XPRI", "PCMB", "VISI")), 0x80)        # 0x80: no previs, as the vanilla room
     data, triangle = navmesh(dict(floor)["NVNM"])
     passing = [record("NAVM", NAVM, b"".join(sub(t, data if t == "NVNM" else d) for t, d in floor))] + office()
-    lasting = [ref(TRAPDOOR_REF, TRAPDOOR, TRAPDOOR_AT, leads_to(LADDER_REF, LANDING) + sub("XNDP", struct.pack("<IHH", NAVM, triangle, 0)), PERSISTENT)]
+    lasting = [ref(TRAPDOOR_REF, TRAPDOOR, TRAPDOOR_AT, leads_to(LADDER_REF, LANDING) + sub("XNDP", struct.pack("<IHH", NAVM, triangle, 0)), PERSISTENT),
+               ref(ROOM_DOOR_REF, ROOM_DOOR, ROOM_DOOR_AT, leads_to(OUTSIDE_DOOR_REF, OUTSIDE_LANDING), PERSISTENT)]      # not in the navmesh: outside there is none
     return cell, lasting, passing
 
 
@@ -421,7 +460,8 @@ def build():
     garage_refs = [
         ref(LADDER_REF, OUR_LADDER, LADDER_AT, leads_to(TRAPDOOR_REF, ARRIVAL), PERSISTENT),
         ref(UPPER_REF, LADDER_STATIC, UPPER_AT, flags=PERSISTENT),
-        ref(CEILING_REF, OUR_HATCH, CEILING_AT, sub("XSCL", struct.pack("<f", HATCH_SIZE)), PERSISTENT)]
+        ref(CEILING_REF, OUR_HATCH, CEILING_AT, sub("XSCL", struct.pack("<f", HATCH_SIZE)), PERSISTENT),
+        ref(OUTSIDE_DOOR_REF, OUTSIDE_DOOR, OUTSIDE_DOOR_AT, leads_to(ROOM_DOOR_REF, ROOM_LANDING), PERSISTENT)] + roof_things()
     street = b"".join(streets[cell] + places.children(6, cell, places.children(9, cell, b"".join(refs))) for cell, refs in by_cell(catwalk()).items())
     outside = places.children(1, COMMONWEALTH, everywhere + places.children(6, PERSISTENT_CELL, places.children(8, PERSISTENT_CELL, b"".join(garage_refs)))
                               + places.grup(block, places.grup(part, street)))

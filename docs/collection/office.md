@@ -65,7 +65,9 @@ In PAX2, from the phone's plan (`office-layout.md`, PR #163), shell and big furn
 - **Shelf and table things are scenery of our own** (`SCENERY` in `build_pax2.py`), made from the game's item models: nothing to pick up (owner). Workshop supplies in the tall cabinet, food and dishes in the wall cabinet. How to fill a shelf (owner): boxes first, then one or two loose things; nothing in a row; jugs go in lengthwise, handle out; crates and boxes on top; toys stay on the bed's shelves.
 - **Trapdoor turned,** 92 along the south wall and 76 deep, over the ladder.
 - **White round table, two chairs that don't match** (owner: no diamond plate, so `MetalTableRound01` and `MetalShelf01` are out; now `HighTechRoundTable01_Dirty` 0004CD67, a kitchen chair, a wooden swivel chair), by the stove: one chair back to the wall, the other turned to the table (owner). For the chess game. Pieces (owner's idea): the small robot models, `BotModelHandy` 0022CB6B, `BotModelProtectron` 0022CB6A, `BotModelEyebot` 001F59B5, about 15 tall, on `Chessboard` 00059AB4. No playing cards found by name.
-- **The roof door** is only for looks for now. **Left out:** documents, plants, clutter.
+- **The roof door works** (owner: one way up is fine, so no walkway needed for it). The blue door leads to a matching one in the wall above the roof beside the building, at the owner's spot (-7815, -17484, 1621), facing 255. From the street only the ladder leads up; from the roof you can jump down.
+- **Outside** (owner): a couch by the brick wall, facing the street; on the two roofs above it a water barrel and two planters with fever blossoms (the Dark Whisperer's plant) and thistle. The fever blossoms are Nuka-World's models, looks only: like the display, a release must need that add-on or pick another plant.
+- **Left out:** documents, plants, clutter.
 - Navmesh written by us, for companions.
 
 ## The punch gun
