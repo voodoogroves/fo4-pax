@@ -4,8 +4,9 @@ copy of a small vanilla room (RelayTowerInt06) and back. Its own plugin, only Fa
 
   python3 -I build/test/build_pax2.py OUT.esp
 
-- Nothing vanilla outdoors is changed: the plugin holds copies of the Commonwealth's record, of its persistent cell and of the street's cell, with our own
-  references under them. Across the street a fire escape goes up to a low roof, the first part of a way over the roofs to a door into the room.
+- Nothing vanilla outdoors is changed: the plugin holds copies of the Commonwealth's record, of its persistent cell and of two street cells, with our own
+  references under them. Across the street two ways go up to a low roof, to compare in play (a fire escape; a catwalk with a wide stair), the first part of a way
+  over the roofs to a door into the room.
 - The room keeps its walls, lights and navmesh. It loses its precombined meshes (they belong to the vanilla cell's id), the relay tower's receiver and a locket.
 - Its way in was a roof hatch over a stair. Here you come from below, so a trapdoor in the floor is the way out, and the hatch is only for looks.
 - The navmesh's door link moves from the hatch's triangle to the trapdoor's.
@@ -67,6 +68,35 @@ def stair():
     s, c = math.sin(WALL_TURN), math.cos(WALL_TURN)
     pieces = [(PLATFORM, 0, 0), (SUPPORT, 0, 0), (CAP_LEFT, -128, 0), (FLIGHT, 0, 0), (FLIGHT, 256, -256)]
     return [ref(STAIR_REFS + i, what, (WALL[0] + x * c + OUT * s, WALL[1] - x * s + OUT * c, ROOF + z, 0.0, 0.0, WALL_TURN)) for i, (what, x, z) in enumerate(pieces)]
+
+
+# The other way up the same roof, at its far end (the owner's pick): the painted brick wall with the Red Rocket sign. Along the wall x is measured from the
+# sign's middle, away from the roof's corner; out is the distance from the brick. A catwalk leaves the roof's edge (x -223) over the sign (its top is 281 over the
+# garage floor, the catwalk 338), then the quarry's wide stair (126, the fire escape is 86) comes down right of the sign. Straight down at the sign does not fit:
+# a parked car leaves only 74 to 93 beside the wall there. The foot is at about x 285; rubble rises from 370.
+SIGN_CELL = 0x0000E487                                   # the brick wall is on the border of two cells
+SIGN, SIGN_TURN = (-8588.042, -16319.985), 3.19          # vanilla sign 00113F0A
+CATWALK, BRACKET, WIDE_FLIGHT, SHORT_FLIGHT = 0x0005F423, 0x0005F866, 0x0005F429, 0x0005F869
+RAIL, HALF_RAIL, STAIR_RAIL = 0x0005F3B2, 0x0005F3F9, 0x0005F42A
+CATWALK_REFS = 0x01000830
+
+
+def catwalk():
+    """(what, along, out, up over the garage floor, half a turn). The bracketed landing turns its struts to the brick; the short flight ends in the road."""
+    s, c = math.sin(SIGN_TURN), math.cos(SIGN_TURN)
+    pieces = [(CATWALK, -225, 65, 338, 0), (BRACKET, -97, 65, 338, 1), (WIDE_FLIGHT, 223, 65, 82, 0), (SHORT_FLIGHT, 153, 65.4, 91, 0),
+              (RAIL, -161, 126, 338, 0), (HALF_RAIL, -225, 126, 338, 0), (STAIR_RAIL, 223, 65, 82, 0)]
+    return [ref(CATWALK_REFS + i, what, (SIGN[0] - x * c + y * s, SIGN[1] + x * s + y * c, FLOOR + z, 0.0, 0.0, (SIGN_TURN + half * math.pi) % math.tau))
+            for i, (what, x, y, z, half) in enumerate(pieces)]
+
+
+def by_cell(refs):
+    """Each reference must sit under the cell it stands in: 4096 units to a cell."""
+    cells = {(-3, -5): (STREET_CELL, []), (-3, -4): (SIGN_CELL, [])}
+    for r in refs:
+        x, y = struct.unpack("<2f", r[-24:-16])
+        cells[math.floor(x / 4096), math.floor(y / 4096)][1].append(r)
+    return dict(cells.values())
 
 
 def vanilla(kind, wanted):
@@ -168,11 +198,11 @@ def room():
 
 
 def commonwealth():
-    """The worldspace's record, its persistent cell's and the street cell's, as they are, and the two groups round the street cell."""
+    """The worldspace's record, its persistent cell's and the two street cells', as they are, and the two groups round those."""
     found = {}
     with open(GAME, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
         def walk(at, end, above):
-            while at + 24 <= end and len(found) < 3:
+            while at + 24 <= end and len(found) < 4:
                 size, = struct.unpack_from("<I", m, at + 4)
                 if m[at:at + 4] == b"GRUP":
                     label, kind = struct.unpack_from("<II", m, at + 8)
@@ -181,12 +211,14 @@ def commonwealth():
                     at += size
                     continue
                 form, = struct.unpack_from("<I", m, at + 12)
-                if form in (COMMONWEALTH, PERSISTENT_CELL, STREET_CELL):
+                if form in (COMMONWEALTH, PERSISTENT_CELL, STREET_CELL, SIGN_CELL):
                     found[form] = (m[at:at + 24 + size], above[2:])
                 at += 24 + size
         walk(0, len(m), [])
+    if found[STREET_CELL][1] != found[SIGN_CELL][1]:
+        raise SystemExit("FAIL: the two street cells are not in one group")
     return (places.copied(found[COMMONWEALTH][0], ("OFST", "RNAM", "CLSZ")), places.copied(found[PERSISTENT_CELL][0]),
-            places.copied(found[STREET_CELL][0]), found[STREET_CELL][1])
+            {cell: places.copied(found[cell][0]) for cell in (STREET_CELL, SIGN_CELL)}, found[STREET_CELL][1])
 
 
 def build():
@@ -199,13 +231,14 @@ def build():
     inside = places.children(3, number // 10 % 10, cell + kids)
     inside = places.children(2, number % 10, inside)
     inside = b"GRUP" + struct.pack("<I4sIII", len(inside) + 24, b"CELL", 0, 0, 0) + inside
-    world, everywhere, street, (block, part) = commonwealth()
+    world, everywhere, streets, (block, part) = commonwealth()
     garage_refs = [
         ref(LADDER_REF, OUR_LADDER, LADDER_AT, leads_to(TRAPDOOR_REF, ARRIVAL), PERSISTENT),
         ref(UPPER_REF, LADDER_STATIC, UPPER_AT, flags=PERSISTENT),
         ref(CEILING_REF, OUR_HATCH, CEILING_AT, sub("XSCL", struct.pack("<f", HATCH_SIZE)), PERSISTENT)]
+    street = b"".join(streets[cell] + places.children(6, cell, places.children(9, cell, b"".join(refs))) for cell, refs in by_cell(stair() + catwalk()).items())
     outside = places.children(1, COMMONWEALTH, everywhere + places.children(6, PERSISTENT_CELL, places.children(8, PERSISTENT_CELL, b"".join(garage_refs)))
-                              + places.grup(block, places.grup(part, street + places.children(6, STREET_CELL, places.children(9, STREET_CELL, b"".join(stair()))))))
+                              + places.grup(block, places.grup(part, street)))
     outside = world + outside
     outside = b"GRUP" + struct.pack("<I4sIII", len(outside) + 24, b"WRLD", 0, 0, 0) + outside
     body = group("STAT", statics) + group("DOOR", bases) + group("NAVI", [navigation()]) + inside + outside
