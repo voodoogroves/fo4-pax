@@ -122,7 +122,7 @@ A special ingredient is something you would go out and get on purpose (owner). T
 | Dark Whisperer | 7 Fever Blossoms |
 | Scrappy Raider | Double-barrel shotgun, machete, sledgehammer, teddy bear |
 | Sapper | 3 fragmentation grenades (torso) |
-| Pharos | None |
+| Pharos | 3 Mr. Handy Fuel (helmet): what the beacon burns |
 
 ## To test before building on it
 
