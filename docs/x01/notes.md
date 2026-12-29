@@ -11,8 +11,18 @@ Phase: Concept. Looks first; mechanics later (owner, 2026-12-29). Nothing is bui
 - **Colors echo the abilities but never change (owner).** Each piece's basic ability is fixed first, then it is painted to match.
 - **Condition (owner):** well maintained and restored; maybe not perfect, but without the usual wear.
 - **Still open (owner):** whether overclock has a cost, and what happens to the Institute logo.
-- **Wild idea (owner), not decided:** a different color per limb, dark on the core and brighter on the limbs. The assistant read this as Voltron; the owner has not confirmed it. Voltron's layout: black body and head, red right arm, green left arm, blue right leg, yellow left leg. The Institute uniforms have all of these except red, where they have orange.
-- **(proposed)** Keep the suit white and chrome and use the five colors as accents, so it reads as Institute first and the joke second.
+- **Logo idea (owner), a parody of the Institute's:** color the figure's limbs apart, dark (green or blue) on head, body and one pair of legs, yellow and red on the arms and the other legs, matching the colors on the suit; done right it makes a **peace symbol**. It needs new breaks between body and straight legs, and maybe for parity between body and raised arms; the game's mark has both joined (checked on `x1bodyinst_d.dds`). Not Voltron: that was the assistant's wrong guess.
+- **Drawn (assistant):** `python3 -I models/logo_x01.py OUT.png`, four color versions, picture in `work/renders/x01-logo/`. The peace symbol needs head, body and both pairs of legs in one dark tone, plus a ring that also closes between the feet (the game's is open there).
+
+- **The joke stays indirect (owner, 2026-12-29):** people should notice the peace symbol late, or not at all.
+
+### Pax's past (owner's idea, 2026-12-29; not decided)
+- The logo may be a clue to the projects Pax was involved with. Maybe the name is not Paxton: it is just **Pax**, self-chosen, and the real name is a synth designation.
+- **This would change a locked decision** (`docs/decisions.md`, 2026-12-05: the engineer is Paxton). Nothing there was edited. The rest still holds: gone or hiding, never met.
+- It fits what exists: Pax hides like an escaped synth, Sapper is the Railroad suit kept ready to run in ([`../sapper/notes.md`](../sapper/notes.md)), and the Boston office is where Pax learned the trade ([`../collection/office.md`](../collection/office.md)).
+- **(proposed)** Designation **P4-10**: 4 reads as A and 10 is the Roman X, so P4-X is PAX. Letter, digit, dash, two digits is the game's pattern from memory (K1-98, X6-88); not checked in the game files, nor whether P4-10 is taken.
+- **(proposed)** Pax worked on the Institute's power problem, which is why this suit is about efficiency and overclock.
+- **(proposed)** Never say "synth" in a tape. Leave the logo, the number and one odd line, and let players argue.
 
 Everything below was written before this change.
 
