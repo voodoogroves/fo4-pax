@@ -17,13 +17,14 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 |---|---|---|
 | Chest | **Courser stealth:** works like the Chinese stealth suit, crouch to cloak | Owner |
 | Head | **BioCommMesh:** chems last 50% longer. The Sealed Suit mod ([`../roadmap.md`](../roadmap.md)) is the suggested choice for its ordinary mod slot | Owner |
-| Arms | Faster AP regen, on each | Owner |
+| Arms | **Faster AP regen, one arm by day and one by night** (Photovoltaic and its dark version), so it is always there but never doubled. Which arm is which: open | Owner |
 | Left leg | **Long Blitz:** more melee range in VATS, stacks with the Blitz perk | Owner; which leg is proposed |
 | Right leg | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per long cooldown | Owner; which leg is proposed |
 
 - **Courser stealth (proposed):** no AP drain. The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. No Stealth Boy in the chest's mod slot. The name is another quiet hint at Pax: coursers cloak and teleport.
 - **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. Proposed: about 5x, only while not in combat (owner's idea), distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
 - **Recall:** the point expires and is set with an aid item that looks like a grenade (owner), which marks where you stand and can go on a favorites key. Proposed: it lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). It works anywhere because the Institute teleports (owner).
+- **Day and night arms:** both effects exist (Pharos's Photovoltaic, Dark Whisperer's Nightfall, `build/materials.py`), but **both work outdoors only** (read in the script), so as they are neither arm would do anything indoors. Proposed: our own copy for the night arm that also works indoors at any hour, "anywhere dark"; Nightfall itself stays as it is on Dark Whisperer. How strong one piece's worth feels is not known; it may need more, since only one arm works at a time.
 - **Dropped:** shoulder guns; snapping back to where you stood seconds ago; cheaper jet pack.
 - **Accent colors (owner, 2026-12-29), matching the logo:** head green, chest blue, arms red, legs green. Where they go: "Looks" below.
 
