@@ -34,6 +34,7 @@ def panel(c, feet=1):
                 if b>a: im[(y*S+a)*3:(y*S+b)*3] = bytes(col)*(b-a)
     for r in ring(feet): fill(r, c['ring'])
     fill(HEAD, c.get('head', c['core'])); fill(BODY, c['core']); fill(STRAIGHT, c['straight'])
+    if c.get('joined'): fill([(440,555),(560,555),(558,582),(442,582)], c['core'])   # no line at the hip
     for k, p in (('spread',SPREAD),('raised',RAISED),('level',LEVEL)):
         fill(p, c[k]); fill(mir(p), c[k])
     return im
@@ -41,7 +42,7 @@ PANELS = [
   dict(ring=INK, core=INK, straight=INK, spread=INK, raised=INK, level=INK),
   dict(ring=GRN, core=GRN, straight=GRN, spread=GRN, raised=YEL, level=RED),
   dict(ring=INK, core=INK, straight=BLU, spread=GRN, raised=YEL, level=RED),
-  dict(ring=BLK, head=GRN, core=BLU, straight=BLU, spread=BLU, raised=RED, level=YEL, feet=0),   # chosen (owner, 2026-12-29)
+  dict(ring=BLK, head=GRN, core=BLU, straight=BLU, spread=GRN, raised=RED, level=YEL, feet=0, joined=1),   # chosen (owner, 2026-12-29)
 ]
 ims = [panel(c, c.get('feet', 1)) for c in PANELS]
 out = bytearray()

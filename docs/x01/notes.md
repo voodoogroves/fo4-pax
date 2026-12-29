@@ -25,7 +25,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. Proposed: about 5x, only while not in combat (owner's idea), distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
 - **Recall:** the point expires and is set with an aid item, holotape or placeable (owner). Proposed: an aid item, since it can go on a favorites key and marks where you stand; lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). It works anywhere because the Institute teleports (owner).
 - **Dropped:** shoulder guns; snapping back to where you stood seconds ago; cheaper jet pack.
-- **Colors (owner, 2026-12-29), matching the logo:** head green, chest and legs blue, arms red.
+- **Accent colors (owner, 2026-12-29), matching the logo:** head green, chest blue, arms red, legs green. Where they go: "Looks" below.
 
 **Test first**
 1. In power armor, with a melee weapon and `player.addperk 001d2452`: does Blitz work in a suit?
@@ -36,7 +36,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 ## The logo
 - **Idea (owner):** color the figure's limbs apart, dark (green or blue) on head, body and one pair of legs, yellow and red on the arms and the other legs, matching the colors on the suit. It needs new breaks between body and straight legs, and maybe for parity between body and raised arms; the game's mark has both joined (checked on `x1bodyinst_d.dds`).
-- **Chosen colors (owner, 2026-12-29):** head green, body and all the legs blue, one pair of arms red, the other pair yellow, the ring black and closed at the feet. Yellow is only for limbs the suit does not have.
+- **Chosen colors (owner, 2026-12-29):** head and outside legs green, body and center legs blue as one shape with no line between them, one pair of arms red, the other pair yellow, the ring black and closed at the feet. Yellow is only for limbs the suit does not have.
 - **The center legs have to match the body.** In yellow the peace symbol loses its bottom stem and reads like a three-pointed star (drawn and compared, 2026-12-29).
 - Proposed: the raised arms are the red pair, the level ones yellow.
 - **Drawn:** `python3 -I models/logo_x01.py OUT.png`; the last of its four panels is the chosen one, the others are earlier tries. Pictures go in `work/renders/x01-logo/`.
@@ -51,7 +51,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
   - Plating is always white.
   - Metal is always chrome, internal metal and highlights included. (Replaces the proposal of chrome only where it moves or vents.)
   - Hoses and rubber are dark gray, as the owner thinks the default helmet has them (to check).
-  - Each piece has some colored accents, possibly carried by the applicators and sensors, matching the logo's Vitruvian peace symbol.
+  - **The color accents are the orange sections the applicators and sensors already have** (as the owner remembers; to check), recolored to the piece: red on the arms' applicators, or left as their orange-red; green on the thighs' sensors. Matching the logo's Vitruvian peace symbol.
   - **Wear:** used heavily but maintained well. Some wear on everything, no wasteland decay.
 - **Institute applicators,** roundish pucks: a few on the forearm.
 - **Institute sensors,** cylinders: a few on the thighs.
@@ -71,12 +71,13 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 ## Proposed looks
 - Satin finish on the white.
-- The accent color sits on the applicators and sensors themselves, so no stripe is needed. The lights are a paler, brighter blue than the accents on the chest and legs, or they disappear into them.
+- No stripes or other painted accents. The lights are a paler, brighter blue than the chest's accent, or they disappear into it.
 - Wear as polished edges, fine scratches, a little chipped white at the corners and grime only in the seams; no rust.
 - The stencil changed from P10 to P4-10, Pax's possible designation.
 - A tape line, moved here from the lasers: "It runs cooler this way. Don't ask where I learned that. I'm not completely sure myself."
 
 ## Open
+- What carries the green on the head and the blue on the chest? No applicator or sensor is planned there; the storage devices on the belt or back could be the blue.
 - **The side and back are not looked at yet** (owner: next). The light spots so far come from a front picture only.
 - What the beacon costs to make, and how long the cooldown is.
 - BioCommMesh is on Scrappy's helmet too: fine to share?
