@@ -6,7 +6,7 @@ the tape. The flag shows the suit's section and its recipes: `gate` puts it on e
 (PAX:Tapes.Unlock), so a set unlocked that way counts as found: the simpler of the two (owner: either is fine).
 Words: docs/tapes/text.md. Plan: docs/collection/tape-plan.md. The master tape's own record and the training are in training.py.
 A tenth tape opens Advanced Training the same way, with its own flag and its own Spoilers page.
-Ids: 0x02000C10 to 0x02000C3E and 0x02000C42 to 0x02000C50, never reused. Retired: 0x02000C10 to 0x02000C18, the tapes as real holotapes, and 0x02000C4C and 0x02000C4D,
+Ids: 0x03000C10 to 0x03000C3E and 0x03000C42 to 0x03000C50, never reused. Retired: 0x03000C10 to 0x03000C18, the tapes as real holotapes, and 0x03000C4C and 0x03000C4D,
 the training helmet, which did this for a day (owner, 2026-12-27: on the ground it is only a plain T-45 helmet, so a tape is simpler). **Never change the order of SUITS:** the ids and the scripts count by it.
 """
 import re
@@ -20,8 +20,8 @@ from training import SOURCES, fragment, terminal
 SUITS = (("bulwark", "PAXSentry"), ("berserker", "PAXBerserker"), ("big brother", "PAXSuper"), ("cherry bomb", "PAXCherryBomb"), ("pack pouncer", "PAXBearOwl"),
          ("dark whisperer", "PAXWhisp"), ("scrappy raider", "PAXScrap"), ("sapper", "PAXSapper"), ("pharos", "PAXPharos"))      # section in text.md, how its pieces' editor ids start
 FIRST_TAPE, FIRST_FLAG, FIRST_SECTION, INTRO, SPOILERS, FIRST_SPOILER, FIRST_SPOT = (
-    0x02000C42, 0x02000C19, 0x02000C22, 0x02000C2B, 0x02000C2C, 0x02000C2D, 0x02000C36)
-TRAINING_FLAG, TRAINING_SPOILER, TRAINING_SPOT, TRAINING_TAPE, TRAINING = 0x02000C4B, 0x02000C4E, 0x02000C4F, 0x02000C50, "advanced training"
+    0x03000C42, 0x03000C19, 0x03000C22, 0x03000C2B, 0x03000C2C, 0x03000C2D, 0x03000C36)
+TRAINING_FLAG, TRAINING_SPOILER, TRAINING_SPOT, TRAINING_TAPE, TRAINING = 0x03000C4B, 0x03000C4E, 0x03000C4F, 0x03000C50, "advanced training"
 LOOKS_LIKE = 0x000D3CB9                                  # RR201TomsHolotape: a vanilla plain item with a holotape's model
 MODEL = "PAX\\Tapes\\Tape.nif"
 GET_GLOBAL_VALUE, RETURN = 74, ("Return", 5, 10, 0, [])

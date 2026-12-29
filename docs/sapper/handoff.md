@@ -20,4 +20,4 @@ Round 2 above, in the [sheet](sheet.md)'s checklist. Look only if something seem
 - Should cars light up? A street has many.
 - The words in [`text.md`](text.md) are a first draft.
 
-Pieces made before 2026-12-26 keep, or lose, their old effect: craft new ones. New ids: next free in Sapper's block is `0x020009FB`.
+Pieces made before 2026-12-26 keep, or lose, their old effect: craft new ones. New ids: next free in Sapper's block is `0x030009FB`.

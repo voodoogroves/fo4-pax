@@ -9,9 +9,9 @@ Each piece is a copy of a vanilla X-01 piece with our model (models/writebearowl
   - what makes the suit special is on a worn enchantment: the torso's leap (`leap`), and Rusty Knuckles' bleed on the helmet (`HIDDEN`).
 What each piece does: docs/bearowl/sheet.md. Nothing is tethered.
 Recipes sit on the PAX tab and use up the matching X-01 piece, one Pack item and the summed vanilla recipes of every mod.
-Ids are fixed and never reused. Retired: `0x0200093F`, `0x02000940`, `0x02000942`, `0x02000943` and `0x02000950` (the arms' hidden mods and unused leg bundles).
-The leap's effect and the helmet's enchantment are `0x02000A74` and `0x02000A75`; the sputter's effect is `0x02000A76`. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
-Cherry Bomb's block; the file's high byte is 02 (two masters; Nuka-World's Pack items read 01xxxxxx).
+Ids are fixed and never reused. Retired: `0x0300093F`, `0x03000940`, `0x03000942`, `0x03000943` and `0x03000950` (the arms' hidden mods and unused leg bundles).
+The leap's effect and the helmet's enchantment are `0x03000A74` and `0x03000A75`; the sputter's effect is `0x03000A76`. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
+Cherry Bomb's block; the file's high byte is 03 (three masters; Nuka-World's Pack items read 01xxxxxx).
 Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece".
 """
 import struct
@@ -30,17 +30,17 @@ WORD = TEXT["general"]["word"]
 
 # The vanilla X-01 right arm and torso, and each one's model mod. Our records per piece: model mod,
 # piece, recipe, naming rules; editor id, name, model, and what "X-01" reads as. IDs are never reused.
-VARIANTS = ((0x00154AC4, 0x001681ED, (0x02000922, 0x02000923, 0x02000924, 0x02000929), "PAXBearOwlArm",
+VARIANTS = ((0x00154AC4, 0x001681ED, (0x03000922, 0x03000923, 0x03000924, 0x03000929), "PAXBearOwlArm",
              TEXT["right arm"]["name"], r"PAX\Armor\BearOwlRightArm.nif", WORD, "right arm"),
-            (0x00154AC8, 0x001681E9, (0x0200092B, 0x0200092C, 0x0200092D, 0x0200092E), "PAXBearOwlTorso",
+            (0x00154AC8, 0x001681E9, (0x0300092B, 0x0300092C, 0x0300092D, 0x0300092E), "PAXBearOwlTorso",
              TEXT["torso"]["name"], r"PAX\Armor\BearOwlTorso.nif", WORD, "torso"),
-            (0x00154AC3, 0x001681EB, (0x0200092F, 0x02000930, 0x02000931, 0x02000932), "PAXBearOwlArmLeft",
+            (0x00154AC3, 0x001681EB, (0x0300092F, 0x03000930, 0x03000931, 0x03000932), "PAXBearOwlArmLeft",
              TEXT["left arm"]["name"], r"PAX\Armor\BearOwlLeftArm.nif", WORD, "left arm"),
-            (0x00154AC6, 0x001681EC, (0x02000933, 0x02000934, 0x02000935, 0x02000936), "PAXBearOwlLegLeft",
+            (0x00154AC6, 0x001681EC, (0x03000933, 0x03000934, 0x03000935, 0x03000936), "PAXBearOwlLegLeft",
              TEXT["left leg"]["name"], r"PAX\Armor\BearOwlLeftLeg.nif", WORD, "left leg"),
-            (0x00154AC7, 0x001681EE, (0x02000937, 0x02000938, 0x02000939, 0x0200093A), "PAXBearOwlLegRight",
+            (0x00154AC7, 0x001681EE, (0x03000937, 0x03000938, 0x03000939, 0x0300093A), "PAXBearOwlLegRight",
              TEXT["right leg"]["name"], r"PAX\Armor\BearOwlRightLeg.nif", WORD, "right leg"),
-            (0x00154AC5, 0x001681EA, (0x0200093B, 0x0200093C, 0x0200093D, 0x0200093E), "PAXBearOwlHelmet",
+            (0x00154AC5, 0x001681EA, (0x0300093B, 0x0300093C, 0x0300093D, 0x0300093E), "PAXBearOwlHelmet",
              TEXT["helmet"]["name"], r"PAX\Armor\BearOwlHelmet.nif", WORD, "helmet"))
 
 
@@ -51,10 +51,10 @@ JETPACK, KNUCKLES = 0x18357C, 0x1CCE17             # PA_X01_Torso_Misc_JetPack, 
 PACK = 0x01000000    # DLCNukaWorld.esm is our second master, so its records read 01xxxxxx
 EXTRA = {"right arm": (None, (0x203747,), PACK | 0x2740D, (0x264D8,)),
          "left arm": (None, (0x203747,), PACK | 0x2740B, (0x264D8,)),
-         "torso": (0x02000941, (JETPACK,), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
+         "torso": (0x03000941, (JETPACK,), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
          "left leg": (None, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
          "right leg": (None, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
-         "helmet": (0x02000A75, (KNUCKLES,), PACK | 0x27709, (0x4B26A,))}
+         "helmet": (0x03000A75, (KNUCKLES,), PACK | 0x27709, (0x4B26A,))}
 
 
 # The vanilla mod in each piece's Misc slot (replacing the null placeholder 0x77D3A; MISC_NULL leaves it empty), and the ones
@@ -68,15 +68,15 @@ LINING = {0x77DA8: 0x1834EA, 0x77DA5: 0x1834DA, 0x77DA7: 0x1834DE,      # torso,
 HIDDEN = {"helmet": (KNUCKLES,)}
 # The leap: a value effect on JumpHeightMult, on every jump. Its data is the Creation Club Moon Boots' effect with that stat, as the assault
 # suit's jump (there the stat read 2.5 at 2.5, in game; fo4-armor-records-from-scratch). In power armor it is not played yet.
-LEAP_EFFECT, LEAP = 0x02000A74, 3.0            # LEAP: 3x, a starting guess (owner: 3x or 4x)
+LEAP_EFFECT, LEAP = 0x03000A74, 3.0            # LEAP: 3x, a starting guess (owner: 3x or 4x)
 LEAP_DATA = bytes.fromhex("02020004000000000000000000000000000000000000ffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000959e2400000000000000000000000000000000000000000000000000000000000000000000000000000000000000803f000000000000000000000000000000000000000000000000010000000000000000000000")
-SPUTTER_EFFECT = 0x02000A76             # looks only: the jetpack coughs a few flames at each jump (papyrus/PAX/PouncerSputter.psc)
+SPUTTER_EFFECT = 0x03000A76             # looks only: the jetpack coughs a few flames at each jump (papyrus/PAX/PouncerSputter.psc)
 OMODS = {f for _, f, _ in esp.records(str(GAME), {"OMOD"})}
 # Cherry Bomb's lock: strip every ma_ keyword but the suit type and Material (paint); removing ma_PA_Misc alone left the slot.
 KEEP_KEYWORDS = {0x18DFCA, 0x18DFCB}                      # ma_PA_X01, ma_PA_Material
 MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"})
                 if (esp.edid(r) or "").startswith("ma_") and f not in KEEP_KEYWORDS}
-FIRST_EFFECT = 0x0200094F
+FIRST_EFFECT = 0x0300094F
 NEXT = [FIRST_EFFECT]         # the next free id for our effects that set the hidden mods' actor values
 
 

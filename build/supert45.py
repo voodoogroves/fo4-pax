@@ -11,7 +11,7 @@ vanilla mods, locked the Cherry Bomb way (build/cherrybomb.py `piece`):
 The disguise needs all six pieces: PAX:SuperPiece counts each worn piece in a global, and the helmet's PAX:SuperHelmet adds the disguise
 ability (PAX:SuperDisguise) at six and takes it away below. The scripts find these records by number.
 Recipes sit on the PAX tab and use up the T-45 piece, a super mutant item, and the vanilla recipes of the piece's lining and mods.
-Ids `0x020008D0` to `0x020008EE`, `0x02000A72` and `0x02000A73`, never reused. Retired: `0x020008D3` and `0x020008D4` (the shield perk and its effect).
+Ids `0x030008D0` to `0x030008EE`, `0x03000A72` and `0x03000A73`, never reused. Retired: `0x030008D3` and `0x030008D4` (the shield perk and its effect).
 """
 import struct
 
@@ -28,7 +28,7 @@ MOD_KEYWORDS = (cherrybomb.MOD_KEYWORDS | {T51}) - {T45}  # what a piece loses: 
 MISC_NULL = 0x77D3A                                       # PA_Misc_Null
 MOTION_ASSIST = 0x20374F                                  # PA_T45_Torso_Misc_Str: Motion-Assist Servos, +2 Strength
 LINING_A = {0x77D43, 0x77D42, 0x77D3F, 0x77D3E}           # what the vanilla pieces come with
-NAMING = 0x020008D6
+NAMING = 0x030008D6
 OMODS = {f for _, f, _ in esp.records(str(GAME), {"OMOD"})}
 
 # The super mutant items the recipes use up (all base game).
@@ -36,25 +36,25 @@ GAUNTLET, BLADED_HELMET, CAGE_HELMET, CHAINS = 0x00248FD3, 0x00248FDD, 0x00248FD
 HEAVY_ARMOR, SM_HELMET, YAO_GUAI_HIDE = 0x00248FDB, 0x00248FDC, 0x0022B62A
 
 # Per piece: our four ids (model mod, piece, recipe, enchantment), the T-45 piece, its model mod, our model, editor id, the items used up, part.
-PIECES = (((0x020008D0, 0x020008D1, 0x020008D2, 0x020008D5), 0x00154ABD, 0x0018DFC3,
+PIECES = (((0x030008D0, 0x030008D1, 0x030008D2, 0x030008D5), 0x00154ABD, 0x0018DFC3,
            r"PAX\Armor\SuperT45LeftArm.nif", "PAXSuperArmLeft", (GAUNTLET,), "left arm"),
-          ((0x020008D7, 0x020008D8, 0x020008D9, 0x020008DA), 0x00154ABE, 0x00182D02,
+          ((0x030008D7, 0x030008D8, 0x030008D9, 0x030008DA), 0x00154ABE, 0x00182D02,
            r"PAX\Armor\SuperT45RightArm.nif", "PAXSuperArmRight", (BLADED_HELMET,), "right arm"),
-          ((0x020008DB, 0x020008DC, 0x020008DD, 0x020008DE), 0x00154AC0, 0x00182D01,
+          ((0x030008DB, 0x030008DC, 0x030008DD, 0x030008DE), 0x00154AC0, 0x00182D01,
            r"PAX\Armor\SuperT45LeftLeg.nif", "PAXSuperLegLeft", (CAGE_HELMET,), "left leg"),
-          ((0x020008DF, 0x020008E0, 0x020008E1, 0x020008E2), 0x00154AC1, 0x00182D03,
+          ((0x030008DF, 0x030008E0, 0x030008E1, 0x030008E2), 0x00154AC1, 0x00182D03,
            r"PAX\Armor\SuperT45RightLeg.nif", "PAXSuperLegRight", (CHAINS,), "right leg"),
-          ((0x020008E3, 0x020008E4, 0x020008E5, 0x020008E6), 0x00154AC2, 0x00182D04,
+          ((0x030008E3, 0x030008E4, 0x030008E5, 0x030008E6), 0x00154AC2, 0x00182D04,
            r"PAX\Armor\SuperT45Torso.nif", "PAXSuperTorso", (HEAVY_ARMOR,), "torso"),
-          ((0x020008E7, 0x020008E8, 0x020008E9, 0x020008EA), 0x00154ABF, 0x00182CFF,
+          ((0x030008E7, 0x030008E8, 0x030008E9, 0x030008EA), 0x00154ABF, 0x00182CFF,
            r"PAX\Armor\SuperT45Helmet.nif", "PAXSuperHelmet", (SM_HELMET, YAO_GUAI_HIDE), "helmet"))
 LINING_C = {"torso": 0x182D10, "left arm": 0x182D0C, "right arm": 0x182D0C, "left leg": 0x182D0D, "right leg": 0x182D0D, "helmet": 0x182D0B}
 SLOT = {"torso": MOTION_ASSIST}
 STRONG = {"right arm", "left leg", "right leg"}           # +1 Strength each
-BRACED_LINING = 0x02000A73                                # the left arm's Lining C with Braced
+BRACED_LINING = 0x03000A73                                # the left arm's Lining C with Braced
 
-DISGUISE_EFFECT, DISGUISE, PIECE_EFFECT, COUNT = 0x020008EB, 0x020008EC, 0x020008ED, 0x020008EE
-HELMET_EFFECT = 0x02000A72                                # the helmet's own effect: hands out the disguise
+DISGUISE_EFFECT, DISGUISE, PIECE_EFFECT, COUNT = 0x030008EB, 0x030008EC, 0x030008ED, 0x030008EE
+HELMET_EFFECT = 0x03000A72                                # the helmet's own effect: hands out the disguise
 STRENGTH_ENCH, FORTIFY_STRENGTH = 0x00238383, 0x0004D885  # EnchPA_Strength and its effect, AbFortifyStrength
 
 

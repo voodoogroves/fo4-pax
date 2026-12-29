@@ -21,7 +21,7 @@ Why: there are fewer paint effects than suits, and Pack Pouncer and Cherry Bomb 
 **Two mods a piece** is the owner's rule for him; the 1.0 suits have one thing a piece.
 
 ## Built 2026-12-27, not played
-- Moved into `PAX.esp`: `build/kaiju.py`, ids `0x02000B80` to `0x02000BFF`, the real recipes, the material. Test messages off.
+- Moved into `PAX.esp`: `build/kaiju.py`, ids `0x03000B80` to `0x03000BFF`, the real recipes, the material. Test messages off.
 - Slots locked, paint too, as on every suit ([`../production-spec.md`](../production-spec.md)).
 - Painted textures compressed: 38 MB down to 5 MB. The colors differ by about 3 in 255 *(measured)*.
 - His parts need Automatron and Far Harbor. The production spec allows all DLC.

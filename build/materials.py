@@ -8,7 +8,7 @@ paints are quest rewards and cost nothing). The torso's description ends with th
 The six-piece paints count their pieces themselves, in vanilla's own actor values.
 Scrappy Raider is the exception: Raider armor has no paint slot, so a mod could not attach. Its +10% goes straight on the pieces' health (`HEALTH`).
 Juggernaut has no material (it is getting its own mod system) and still offers paint.
-Ids `0x02000B61` to `0x02000B6A`, never reused (`0x02000B60` was never installed).
+Ids `0x03000B61` to `0x03000B6A`, never reused (`0x03000B60` was never installed).
 """
 import struct
 
@@ -19,20 +19,20 @@ from cherrybomb import mod_costs
 
 NULL, KEYWORD = 0x77D3B, 0x18DFCB                         # PA_Material_Null, ma_PA_Material
 PAINT_SLOT = 0x17DAA8                                     # ap_PowerArmor_Paint: a piece's model mod opens it
-SUNLIGHT, NIGHTFALL = 0x7C712, 0x02000B69                 # EnchPA_PhotovotaicCoating, and our copy that works at night
+SUNLIGHT, NIGHTFALL = 0x7C712, 0x03000B69                 # EnchPA_PhotovotaicCoating, and our copy that works at night
 SWAP = {"whisperer": (SUNLIGHT, NIGHTFALL)}
 HOUR = 0x38                                               # GLOB GameHour
 SUITS = {  # docs folder: how its pieces' editor ids start, our mod, the vanilla paint
     "scrappy": ("PAXScrap", None, 0x1E2154),              # Titanium Plating, as health
-    "super": ("PAXSuper", 0x02000B61, 0x2057D9),          # Lead Plating
-    "cherrybomb": ("PAXCherryBomb", 0x02000B62, 0x1B39B1),      # Hot Rod Flames
-    "bearowl": ("PAXBearOwl", 0x02000B63, 0x1B39AF),      # Hot Rod Shark
-    "whisperer": ("PAXWhisp", 0x02000B64, 0x203A16),      # Photovoltaic, made Nightfall
-    "sentry": ("PAXSentry", 0x02000B65, 0x23AB90),        # Minuteman
-    "berserker": ("PAXBerserker", 0x02000B66, 0x1979A8),  # Military
-    "sapper": ("PAXSapper", 0x02000B67, 0x23AB91),        # Railroad
-    "pharos": ("PAXPharos", 0x02000B68, 0x203A15),        # Photovoltaic
-    "kaiju": ("PAXKaiju", 0x02000B6A, 0x1979A0),          # Military, the T-45's
+    "super": ("PAXSuper", 0x03000B61, 0x2057D9),          # Lead Plating
+    "cherrybomb": ("PAXCherryBomb", 0x03000B62, 0x1B39B1),      # Hot Rod Flames
+    "bearowl": ("PAXBearOwl", 0x03000B63, 0x1B39AF),      # Hot Rod Shark
+    "whisperer": ("PAXWhisp", 0x03000B64, 0x203A16),      # Photovoltaic, made Nightfall
+    "sentry": ("PAXSentry", 0x03000B65, 0x23AB90),        # Minuteman
+    "berserker": ("PAXBerserker", 0x03000B66, 0x1979A8),  # Military
+    "sapper": ("PAXSapper", 0x03000B67, 0x23AB91),        # Railroad
+    "pharos": ("PAXPharos", 0x03000B68, 0x203A15),        # Photovoltaic
+    "kaiju": ("PAXKaiju", 0x03000B6A, 0x1979A0),          # Military, the T-45's
 }
 HEALTH = {"scrappy": 1.10}                                # Titanium Plating's health
 NO_MATERIAL = ("PAXJuggernaut",)
