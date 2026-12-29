@@ -15,6 +15,12 @@ Three suits, three answers:
 
 The player comes in after all of it and goes back through them: Aegis, Kaiju, Mercury.
 
+**Why they stole (owner, 2026-12-29).** Pax stole Mercury for what they *hoped* was a good reason. Argus stole to terrorize. Pax struggles with it and in the end gives up: **they can't make the choice.**
+
+- The choice (proposed reading): fight Argus and become a little like him, or don't, and let people be hurt. Pax leaves it to the player, who can finish Aegis or not.
+- The good reason (proposed): Mercury was made to watch people in their homes, so taking it stopped that. Pax was never sure it was the only reason.
+- Tone: doubt, not guilt or excuses. The notes never settle whether Pax was right.
+
 That Pax **stole** Mercury is the truth for us. Proposed: the game still only hints at it ([`../lore/notes.md`](../lore/notes.md)).
 
 ## The steps (owner)
