@@ -66,8 +66,16 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
   - the two small rings at the groin, one on each side of the hip plate.
   - One more candidate in the same picture (proposed): the ring on each side of the lower ribs.
   - To check: whether the groin and rib rings belong to the torso piece or to the bare frame. The frame is shared by every suit, so lights there would need a small part of our own on the torso.
-  - Leave the four hex heads on each knee: those are bolts. The helmet has no such fitting in front, and none is needed (proposed).
+  - Leave the four hex heads on each knee: those are bolts. The helmet gets the green eye light instead.
   - Proposed: one blue everywhere, and the thigh rings a little brighter, where the jumps are. Check whether these are modeled shapes or only painted on: a painted one needs a small lens laid over it, as on Cherry Bomb's leg lights (`../cherrybomb/notes.md`).
+
+### The green eye light (owner, 2026-12-29)
+**Our own green headlamp, built and locked on the helmet:** like the default lamp, but as bright as a bright Pip-Boy light. It carries the head's green, so the helmet needs no sensor.
+- The game's lamp colors are standard, blue, bright, purple, red tactical and Vault Boy *(web)*. Vault Boy is the only greenish one, and it throws a picture.
+- **Copy from:** Dark Whisperer, whose X-01 eye lights are fixed purple with the vanilla `PA_X01_Helmet_Headlamp_Purple` `0x1EC0EE` (`build/whisperer.py`); and Pharos, which has its own light, light node (ADDN) and lamp model in its own color, with no vanilla record changed (`build/pharos.py`). The green lamp needs those same three plus the lamp mod.
+- **Known traps:** Aegis's red copy of the T-51 lamp was never seen lit (`build/juggernaut.py`); the T-45 lamp model lit 90 degrees off on T-60 helmets (`build/sentry.py`). So start from the X-01's own lamp model.
+- To check: first person may use a different light (`build/test/build_widelamp.py`); whether the eyes glow only while the lamp is on; whether the lamp gives you away while cloaked.
+- Proposed: a clear, slightly deep green like the logo's, not the Pip-Boy's yellow-green, and brightness between the standard and the bright lamp to start.
 
 ## Proposed looks
 - Satin finish on the white.
@@ -77,7 +85,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - A tape line, moved here from the lasers: "It runs cooler this way. Don't ask where I learned that. I'm not completely sure myself."
 
 ## Open
-- What carries the green on the head and the blue on the chest? No applicator or sensor is planned there; the storage devices on the belt or back could be the blue.
+- What carries the blue on the chest? The storage devices on the belt or back could. (The head's green is the eye light.)
 - **The side and back are not looked at yet** (owner: next). The light spots so far come from a front picture only.
 - What the beacon costs to make, and how long the cooldown is.
 - BioCommMesh is on Scrappy's helmet too: fine to share?
