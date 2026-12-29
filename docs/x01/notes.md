@@ -44,7 +44,12 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - The white is the game's own Institute paint (`materials/actors/powerarmor/x01*inst.bgsm`). Its torso texture has the Institute's mark and a stencil, "X01-I P10".
 
 ## Looks (owner, 2026-12-29, ideas)
-- **Plates stay white; all the internal metal and the highlights go chrome.** (Replaces the proposal of chrome only where it moves or vents.)
+- **Style rules:**
+  - Plating is always white.
+  - Metal is always chrome, internal metal and highlights included. (Replaces the proposal of chrome only where it moves or vents.)
+  - Hoses and rubber are dark gray, as the owner thinks the default helmet has them (to check).
+  - Each piece has some colored accents, possibly carried by the applicators and sensors, matching the logo's Vitruvian peace symbol.
+  - **Wear:** used heavily but maintained well. Some wear on everything, no wasteland decay.
 - **Institute applicators,** roundish pucks: a few on the forearm.
 - **Institute sensors,** cylinders: a few on the thighs.
 - **Institute storage devices** on the belt or back, maybe.
@@ -63,11 +68,13 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 ## Proposed looks
 - Satin finish on the white.
-- One thin accent stripe and a small light a piece, in the color of its ability.
+- The accent color sits on the applicators and sensors themselves, so no stripe is needed. Green rather than blue for the logo's dark tone, so blue always means the lights.
+- Wear as polished edges, fine scratches, a little chipped white at the corners and grime only in the seams; no rust.
 - The stencil changed from P10 to P4-10, Pax's possible designation.
 - A tape line, moved here from the lasers: "It runs cooler this way. Don't ask where I learned that. I'm not completely sure myself."
 
 ## Open
+- **The side and back are not looked at yet** (owner: next). The light spots so far come from a front picture only.
 - The color of each ability (proposal above).
 - What the beacon costs to make, and how long the cooldown is.
 - BioCommMesh is on Scrappy's helmet too: fine to share?
