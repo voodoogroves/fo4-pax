@@ -1,6 +1,6 @@
 # Mercury (the overclock X-01): notes
 
-Phase: Concept, after 1.0. Looks first; mechanics later (owner, 2026-12-29). Nothing is built or played. **(owner)** the owner said it; **(proposed)** the assistant suggested it.
+Phase: Concept, after 1.0. Looks first; mechanics later (owner, 2026-12-29). A look test is in the MO2 mod `PAX2` (2026-12-29); its first round was seen in the game. No abilities. **(owner)** the owner said it; **(proposed)** the assistant suggested it.
 
 Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now [`../tesla/notes.md`](../tesla/notes.md), and **this suit has no guns**.
 
@@ -46,7 +46,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 ## The logo
 - **Idea (owner):** color the figure's limbs apart, dark (green or blue) on head, body and one pair of legs, yellow and red on the arms and the other legs, matching the colors on the suit. It needs new breaks between body and straight legs, and maybe for parity between body and raised arms; the game's mark has both joined (checked on `x1bodyinst_d.dds`).
-- **Chosen colors (owner, 2026-12-29):** head and outside legs green, body and center legs blue as one shape with no line between them, one pair of arms red, the other pair yellow, the ring black and closed at the feet. Yellow is only for limbs the suit does not have.
+- **Chosen colors (owner, 2026-12-29):** head and outside legs green, body and center legs blue as one shape with no line between them, one pair of arms red, the other pair yellow, the ring black and closed at the feet (on the suit it keeps the game's gaps: owner, same day). Yellow is only for limbs the suit does not have.
 - **The center legs have to match the body.** In yellow the peace symbol loses its bottom stem and reads like a three-pointed star (drawn and compared, 2026-12-29).
 - Proposed: the raised arms are the red pair, the level ones yellow.
 - **Drawn:** `python3 -I models/logo_x01.py OUT.png`; the last of its four panels is the chosen one, the others are earlier tries. Pictures go in `work/renders/x01-logo/`.
@@ -91,6 +91,69 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **Known traps:** Aegis's red copy of the T-51 lamp was never seen lit (`build/juggernaut.py`); the T-45 lamp model lit 90 degrees off on T-60 helmets (`build/sentry.py`). So start from the X-01's own lamp model.
 - To check: first person may use a different light (`build/test/build_widelamp.py`); whether the eyes glow only while the lamp is on; whether the lamp gives you away while cloaked.
 - Proposed: a clear, slightly deep green like the logo's, not the Pip-Boy's yellow-green, and brightness between the standard and the bright lamp to start.
+
+## Mockup, round 1 (2026-12-29)
+`python3 -I models/mockup_mercury.py parts | frame | look NAME [waist]`; pictures in `work/renders/mercury/`. Spots and sizes are **proposed** unless round 2 below says the owner picked them. Flat light: no chrome, glow or shine shows.
+- **Models found (read):** applicator `props/institute/institute_applicator01` (6.6 wide, orange face); sensor `institute_sensor01` (14 long, orange ends only); box `setdressing/institute/institutecontainer01`; Stealth Boy `props/stealthboy01`, whose satchel is separate shapes and can be left off; relay grenade `weapons/grenade/transmittergrenadems02placed` (a black radio with an antenna and a red button). An Institute pulse grenade also exists, `pulsegrenadeinstitute`.
+- **The courser chip and the synth component are the same model,** `props/synthchip/synthchip`: showing both would just look like two of one thing.
+- **The groin and rib rings are on the torso piece,** not the frame, so lights can go there. The spoked ring around the fusion core is the frame's.
+- The outside of the thigh is mostly behind the hand and forearm when standing, so sensors there show best from behind.
+- The torso's red hoses are painted in the texture and turn dark gray in the mockup; the helmet's big hose is brown, not dark gray.
+- Not checked: which light fittings are modeled and which are only painted.
+
+**Round 2, the owner's placements (2026-12-29):**
+- **Applicators:** three on the outside of the forearm, on a slanted line along it: higher and farther back near the elbow, lower and farther forward at the wrist.
+- **Sensors:** one or two more on the front of each thigh, upright, just above the round ring, beside the two on the outside. One or two is open.
+- **Recall beacons on one hip, the Stealth Boy on the other,** on the side and maybe a bit forward; the Stealth Boy's buttons face up. Both get more work later. Which hip is which is proposed: beacons right, Stealth Boy left. This replaces the back of the hips.
+- The hip plates there belong to the **leg** pieces, not the torso. Parts fixed to them come with the legs and swing with them; the recall fits that (a leg ability), the Stealth Boy is the chest's.
+- To watch: the Stealth Boy's box sits close to the left forearm.
+
+**Round 3, the owner's corrections (2026-12-29), drawn, not yet approved:**
+- **Applicators:** each one in the middle of its section of the forearm; two ribs split it in three. On the slanted line, in the bind pose: rim 106.8, ribs 99.2 and 90.7, rim 83.4, so centers at 103.0, 94.9 and 87.0.
+- **Sensors (round 4):** every top hangs the same distance (1 unit) under the **crease above the raised lip**, the owner's line, not the lip itself. The crease is at about 84.1 outside, 83.6 in the middle, 84.2 at the front. Each runs down its own panel, following the seams, crosses the lip and ends about level with the top of the round ring. Four per leg, two thirds size.
+- **Beacons:** lie along the hip plate's slope and lean with the leg; raised 3 units in round 4. **Applicators: "look ok" (owner).**
+- **Stealth Boy:** higher and farther forward ("good move", owner), and since round 4 tilted with the leg like the beacons, which also clears the forearm. There it sits in front of the hip plate and over the bare frame, so it needs a bracket, or a place on the torso piece's belt.
+
+**The look test, `PAX2` (2026-12-29), built, not played:** `build/test/mercury.sh` (`--build-only`, `--install-only`), from `models/writemercury.py` and `build/test/build_mercury.py`. All six pieces, 1 steel each, in the "PAX2" tab of the chemistry station. Places and sizes come from `look()` in `models/mockup_mercury.py`: change them there and run it again.
+- The sensors now lean with the thigh bone, about 9 degrees off upright, drawn a little stronger (`LEAN` 1.3).
+- Rides on: sensors on the thigh, beacons on the hip plate (leg piece), Stealth Boy on the pelvis (torso piece), so it does not swing with the leg.
+- Not in it yet: chrome; dark gray hoses (still red and brown); the parts in first person (plain white arms); the real green headlamp (the eyes are glowing discs, and the lamp is the X-01's own); the white end of the synth component and a small effect piece on each beacon.
+- One of the two rib lights is hidden inside its ring.
+
+**Round 5, after the first look in the game (owner, 2026-12-29), built, not played.** It replaces the sensor and Stealth Boy places above:
+- **Seen working in the game:** the white paint, the applicators, the lights and the parts show up where the mockup has them. In sunlight the blue reads as a deep, flat blue, not a glow.
+- **Sensors: off the thighs** ("just not working with the suit geometry"), **three on the front of each shin,** one in each groove the two ribs make. Half size, on the calf bone.
+- **Stealth Boy: under the chest,** in the middle of the belly plate, buttons up; on the hip it did not clear the arm. The box is now lying, about 7 wide, on the chest bone.
+- **Synth component:** 1.2 units deeper into the collar.
+- **Lettering on the back:** the headline reads "X01 - P4-10"; the two small lines stay the game's (proposed). `models/makemercury.py` draws it into our copy of the body texture.
+- The body's red hoses are dark gray in that same texture. The helmet's hose is not done.
+- **Lights:** the first ones "were not that great" (owner). Now a paler blue ring with a near-white middle; the green eyes got a pale middle too (proposed). Glow strength stays near 1, because more shifts the color.
+
+**Round 6, after the second look in the game (owner, 2026-12-29), played:**
+- **Applicators** 75% of what they were (`APPLICATOR` .54 of the game's size): the lowest overlapped its section's edge.
+- **Shin sensors** larger, .65 of the game's size (were .5), nearer the ribs and leaning as they do; the middle one is 1.5 higher, level with the others.
+- **Stealth Boy** up onto the white belly plate, above its lower edge, leaning out 12 degrees with it (the owner guessed 10).
+- **Lights:** flat discs are out ("just not doing well"). The blue ones are small bulbs, `LED` .42 in radius, our own shape, in the middle of the armor's own fittings, which now show. The eyes are still discs.
+- **Recall beacons:** "they aren't there yet"; the owner is thinking about them.
+
+**Round 7, after the third look in the game (owner, 2026-12-29), played; the lights "look a lot better":**
+- **Sensors:** length .9 of the game's size (width still .65), all level, the same .55 gap from each rib. The side panels slant, so the outer two are set off along the panel, not straight across.
+- **LEDs** were off center: now on centers measured from the model (`FITTINGS`, `STUDS` in `mockup_mercury.py`). Left and right are not exact mirrors, so mirroring a spot misses. Two on each shoulder disc, on its two studs (the owner's arrows).
+- **Synth component:** out of the back, standing in the neck groove between the collar and the helmet, left of the middle. To check: whether the helmet touches it when the head turns.
+- **Eyes:** the discs are gone (owner: "it should be the normal helmet lamp", in green). It is now the game's blue X-01 lamp recolored: our own light, light node (number 3521) and lamp mod, plus green lens glow. An already crafted helmet keeps its old lamp.
+- **Stealth Boy** half a unit lower.
+
+**Round 8 (owner, 2026-12-29), built, not played:**
+- **Synth component:** in FRONT of the helmet, not behind it: upright in the tray of the collar on the wearer's left, between the middle beam and the round knob, above the Institute logo. Scale .7; then sunk 1 unit more (owner).
+- **The blue LEDs pulse as the holotapes' light does:** `pulse()` and `PULSE` come from `models/tapeled.py`, one slow swell every 3 seconds; it runs by itself, no script.
+- **Ankle pucks:** Cherry Bomb's heel light in the LEDs' blue, in the round hub on the outside of each foot, 6 across, always lit (no pulse). The sports car's tail light collar and our own low dome (`PUCK`). The hub's floor is the bare frame's, not the leg piece's.
+
+**Round 9 (owner, 2026-12-29), built, not played:**
+- **Synth component turned over:** the plug is down in the tray and the white rounded end shows, "the more recognizable" one. That end is an effect shape (`.bgem`), now carried over with its see-through settings.
+- **The LEDs twinkle:** same pulse, each bulb starts at its own point of the loop (`started()` in `writemercury.py`), spread by the golden ratio.
+- **Dirt on the Stealth Boy's box and the synth component,** "just a bit", in the suit's own tan, patchy along edges and seams: `grime()`, `DIRT`, `GRIME` in `mockup_mercury.py`.
+- **Applicators sunk .35:** their edges stood up to .26 off the arm; now all are under the surface.
+- **The chest's logo in the chosen colors:** head and spread legs green, body and straight legs blue, raised arms red, level arms yellow, ring black (`makemercury.py`). It is the game's own mark recolored, scratches kept, with a cut between the raised arms and the body. Each 4 by 4 block of the texture goes to one limb at every stored size: a block holds about two colors, and a second limb's bled (blue on the head, red on the yellow arm; owner saw it). **The ring keeps the game's gaps at the feet (owner)**, unlike the drawing in "The logo".
 
 ## Proposed looks
 - Satin finish on the white.
