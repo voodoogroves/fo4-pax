@@ -45,10 +45,10 @@ PLATES = {"PAXBerserkerTorso": (0x0100EA79,),                      # Sentry fron
           "PAXBerserkerArmRight": (0x0100EB4C, 0x0100EB5C, 0x0100EB5B),   # arm 04 right, leg 02 right, leg 09 (the borrowed drum parts)
           "PAXBerserkerLegLeft": (0x0100EB5E,), "PAXBerserkerLegRight": (0x0100EB59,),   # the Butcher's own plates, 05 and 06
           "PAXBerserkerHelm": (0x0100EB53, 0x001A60CE)}            # head 07; the red tactical lamp's own recipe
-# Default mods (owner, 2026-12-20). Misc: both arms wear the vanilla T-60 Optimized Servos. The torso's Welded Rebar exists only for the
-# Raider suit and the Blood Cleanser only for the T-60 torso, so those are our own copies with the target keywords of the piece they go on
-# (the Cherry Bomb way, build/cherrybomb.py). The paint is the null Material (the stock look; titanium was tried and read too close to the Sentry).
-OPTIMIZED, TITANIUM = 0x1CFE4A, 0x1E2152
+# Default mods (owner, 2026-12-20). Misc: both arms wear the vanilla T-60 Optimized Servos. The torso wears the
+# vanilla T-60 Reactive Plates (owner, 2026-12-28). Before that it had Welded Rebar, our own copy of the Raider torso's mod; no piece uses the
+# copy now, but the record stays because torsos already crafted hold it. The paint is the null Material (the stock look; titanium was tried and read too close to the Sentry).
+OPTIMIZED, TITANIUM, REACTIVE = 0x1CFE4A, 0x1E2152, 0x18102E      # REACTIVE: PA_T60_Torso_Misc_Reactive
 REBAR_ID, LAMP_ID = 0x020009D1, 0x020009D3
 # The melee kill's reward, +10% melee damage (owner, 2026-12-20: keep it rolling): a timed effect that applies a hidden perk, as the Fury chem's.
 # Vanilla FortifyMeleeDamage (0x4696E, actor value 0x2DE) at 0.10 showed nothing in the Pip-Boy (played 2026-12-23).
@@ -61,7 +61,7 @@ ROAR_EFFECT, ROAR_ENCH, HIDE = 0x020009CB, 0x020009CC, 0x020009CD       # the he
 # our id: (vanilla mod to copy, vanilla mod whose target keywords it takes, name, description)
 CLONES = {REBAR_ID: (0x18419B, 0x70517, "Welded Rebar", "Damages melee attackers, as the Raider torso's mod does."),
           }
-MISC = {"PAXBerserkerArmLeft": OPTIMIZED, "PAXBerserkerArmRight": OPTIMIZED, "PAXBerserkerTorso": REBAR_ID,
+MISC = {"PAXBerserkerArmLeft": OPTIMIZED, "PAXBerserkerArmRight": OPTIMIZED, "PAXBerserkerTorso": REACTIVE,
         "PAXBerserkerLegLeft": sentry.KINETIC_LEG}
 MISC_SOURCE = {k: v[0] for k, v in (CLONES | sentry.CLONES).items()}      # whose recipe the cost comes from
 # The red tactical lamp: the vanilla mod points at the T-45 lamp model, which lit 90 degrees off, so ours carries the T-60 red lamp's.
