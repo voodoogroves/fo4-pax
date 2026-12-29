@@ -13,18 +13,28 @@ Pax's friend and fellow engineer, Argus, took Pax's plans and built something te
 | 2 | **The hiding place** (not picked) | Ransacked and cleared out. A terminal, maybe one you have to power on, has vague project notes and a message from Pax: it was meant to be a stacked set of power armor, and the plans are stolen. Pax thinks he is headed for Lynn Pier, and is taking a spare T-51 to gear up and confront him |
 | 3 | **The barge by Lynn Pier.** It has the robots, and the Red Rocket is right by it | You find Aegis, unfinished, with a note: Pax never wanted to fight, only to make things and defend people, and cannot do it. Someone else is welcome to finish Aegis and try. You get the Aegis plans and where Kaiju is |
 | 4 | **Your choice** | Finish Aegis or not |
-| 5 | **Kaiju** | Beating him gets you his suit, and Pax's original Mercury notes, which let you make the X-01 |
+| 5 | **Kaiju** | Beating him gets you his suit, and a hint to where Mercury is |
+| 6 | **Mercury's recall point** (not picked) | You find Mercury, damaged, where it recalled to. Finding it is the unlock for the X-01, with Pax's original notes (owner: "maybe") |
 
 ## The friend: Argus
 - **Argus is his name (owner):** a nod to the engineer and to the giant. In Greek myth one Argus built the ship Argo, and another was the hundred-eyed giant.
 - **He is Kaiju** ([`../kaiju/abilities.md`](../kaiju/abilities.md)): once a friend, now what the notes there describe.
-- **Mercury is the one who killed the giant Argus,** and beating Argus is what gets you Mercury ([`../x01/notes.md`](../x01/notes.md)). Proposed line for Pax: "He laughed when I named it Mercury. He knew the story."
+- **Mercury is the one who killed the giant Argus,** and beating Argus is what leads you to Mercury ([`../x01/notes.md`](../x01/notes.md)). Proposed line for Pax: "He laughed when I named it Mercury. He knew the story."
 - Proposed: Pax calls him "my friend" in the first note and uses his name only once, at the barge.
+
+## Mercury and the first fight (owner, 2026-12-29: "maybe")
+- **Pax confronted Argus once, in Mercury. It was damaged, and it recalled somewhere.** After Kaiju you get the hint to where, and that may be the X-01's unlock.
+- **How it fits the barge note (proposed):** the fight in Mercury came first. Pax lost, or held back, and the recall saved them. Then they started on the T-51, something built to take a beating, and at the barge found they could not go through it again. So "I never wanted to fight" comes from someone who tried.
+- **It shows the Recall ability working** before the player has it.
+- **What you find (proposed):** the suit standing open and empty, a dead beacon beside it, no body. That is also all we say about where Pax went.
+- **The hint (proposed):** Argus kept a piece of Mercury as a trophy, the helmet, its green eyes still lit. You bring it back to the suit, which is missing exactly that. The recall leg has to stay with the suit.
+- **Only if wanted (proposed):** with the helmet off, Argus saw what Pax is. One line on his tape could hint at it and no more.
+- The suit should not be there, or not be findable, until Kaiju is beaten.
 
 ## The stolen project
 - Pax's own, everything stacked onto one suit (owner: "a stacked set of power armor").
 - **Name (proposed): Argo,** the ship Argus built: the two of them worked on it together. "Project Argus" was the owner's first name for it, before Argus became the friend.
-- Mercury is a separate project whose notes he took as well (proposed reading; ask if it matters).
+- Mercury is a separate project, Pax's own suit. He never had it, only what broke off (proposed).
 
 ## Why it fits
 - Aegis has only its helmet and torso converted because Pax stopped there ([`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion").
@@ -44,6 +54,8 @@ Pax's friend and fellow engineer, Argus, took Pax's plans and built something te
 
 ## Open
 - The hiding place.
-- What happened to Pax after the barge?
+- What happened to Pax after the barge? Proposed: never answered; the empty suit is the last trace.
+- Mercury's recall point: somewhere Pax felt safe. An existing spot, outdoors if possible, so no new interior.
+- Do you get the damaged suit to repair, the right to build one, or both?
 - If the player skips Aegis, does anything change in the Kaiju fight?
 - What if the player finds the barge or the lair first? Proposed: the container opens at any time and the quest catches up; the lair stays shut until the barge note is read.
