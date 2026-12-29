@@ -54,7 +54,7 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 - [ ] It survives a save and reload
 - [ ] A save with finds from before the quest: it starts by itself, at the right step
 - [x] All nine: the quest completes (owner, 2026-12-29, in the test plugin)
-- [ ] Completing it gives 200 XP (the game's own small-quest amount) and a closing message (owner's idea, 2026-12-29)
+- [x] (owner, 2026-12-29) Completing it gives 200 XP (the game's own small-quest amount) and a closing message (owner's idea, 2026-12-29)
 
 ## The room
 

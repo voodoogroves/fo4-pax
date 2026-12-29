@@ -6,7 +6,7 @@ Edit the words after each colon. Keep every text on one line.
 - `advanced training` is the tape that opens Advanced Training: its name, and its page in Spoilers.
 - `read this first` and `spoilers` are the master tape's own two entries.
 - `hunt done` is the message when the last suit of the scavenger hunt is found.
-- The spots come from `../collection/tape-plan.md`. All ten are placed (`build/places.py`).
+- The spots come from `../collection/tape-plan.md`. All ten are placed (`build/places.py`; the training tape in `build/paxsplace.py`).
 - To see a change: close the game, then run `build/text-quick.sh`.
 - **All of this is placeholder text by the assistant, 2026-12-27.** The stories are still to write.
 

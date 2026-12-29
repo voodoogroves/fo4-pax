@@ -43,7 +43,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 5. Sapper: a look at the satchel and the lamp's depth, then the words ([handoff](sapper/handoff.md)). Pharos: only the words are left ([handoff](pharos/handoff.md)).
 6. **Tapes and training** are in `main` and played (owner, 2026-12-28): ten tapes in the world, every spot checked ([tape plan](collection/tape-plan.md)), in hazard orange and bone; six trainings, paid with Peace Dividends ([points](perks/points.md)). Left: the words, in a session of their own ([tapes](tapes/text.md), [training](training/text.md)).
 7. **The one check session** for everything: [`play-session.md`](play-session.md).
-8. **The scavenger hunt:** in PAX with Pax's Place, to be played ([handoff](hunt/handoff.md)). The test plugin PAX2 is free.
+8. **The scavenger hunt:** in PAX with Pax's Place, played ([handoff](hunt/handoff.md)). The test plugin PAX2 is free.
 
 ## Not PAX
 
@@ -51,7 +51,7 @@ The weapons and Settlement PAL are separate mods that may share this repo (owner
 
 ## Also in 1.0
 
-Tapes and the master holotape, the advanced training, and the scavenger hunt ([`collection/hunt.md`](collection/hunt.md); the quest is in PAX, not played there) with Pax's Place ([handoff](paxs-place/handoff.md); played): [`roadmap.md`](roadmap.md).
+Tapes and the master holotape, the advanced training, and the scavenger hunt ([`collection/hunt.md`](collection/hunt.md); the quest is in PAX, played) with Pax's Place ([handoff](paxs-place/handoff.md); played): [`roadmap.md`](roadmap.md).
 
 ## Rules that bite
 
