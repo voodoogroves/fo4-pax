@@ -7,7 +7,8 @@ What it does and the agreed rules: docs/collection/hunt.md. No plot and no peopl
 - **The script fills every alias.** Targets set in the plugin came up empty after a restart, and no marker showed (played 2026-12-29).
 - It has stages, as 431 of the game's 432 quests with objectives do.
 - The order is that of SUITS in build/tapes.py. **AREAS must match `Place` in the script;** the build checks it.
-Ids: 0x03000C6F to 0x03000C71.
+- Finishing it gives a small quest's XP, the game's own amount and way, and a message (docs/tapes/text.md, `hunt done`).
+Ids: 0x03000C6F to 0x03000C71, 0x03000C73.
 """
 import re
 import struct
@@ -18,6 +19,8 @@ import tapes
 from build_plugin import attached_script, record, sub, text, u32
 
 QUEST, OUR_MARKER, HOME_MARKER = 0x03000C6F, 0x03000C70, 0x03000C71
+DONE_MESSAGE = 0x03000C73
+SMALL_QUEST_XP = 0x000AEF8B                               # XPMiscQuestLowLvl, 200; the game's side quests give 150 to 450
 XMARKER, TICONDEROGA = 0x0000003B, (5023.0, 3700.0, 624.0)
 LADDER = (-7285.27, -17507.6, 1108.0)                    # LADDER_AT in build/paxsplace.py
 HOME, FIRST_SUIT = 10, 20                                # objectives: Pax's Place, then a suit's is 20 and its number
@@ -37,7 +40,7 @@ def check():
     filled = [(int(form, 16), name) for form, name in re.findall(r'GetFormFromFile\((0x\w+), "([^"]+)"', body)]
     if filled != [(form, name) for _, form, name in AREAS] or len(AREAS) != len(tapes.SUITS):
         raise SystemExit("FAIL: PAX:Hunt does not know the same areas")
-    for form in (QUEST, HOME_MARKER):
+    for form in (QUEST, HOME_MARKER, DONE_MESSAGE):
         if 'GetFormFromFile(0x%X, "PAX.esp")' % (form & 0xFFF) not in script:
             raise SystemExit("FAIL: PAX:Hunt does not use %X" % (form & 0xFFF))
 
@@ -60,10 +63,12 @@ def groups():
     names = ["PaxsPlace"] + ["Suit%d" % n for n in range(len(AREAS))]
     return [("QUST", [record("QUST", QUEST, b"".join(
         [text("EDID", "PAXHunt"), attached_script("PAX:Hunt"), text("FULL", "Pax's Scavenger Hunt"),
-         sub("DNAM", struct.pack("<HBBfB3x", 0x19, 45, 0, 0.0, 7)),             # runs from the start, stages can repeat; a side quest
+         sub("DNAM", struct.pack("<HBBfB3x", 0x19, 45, 0, 0.0, 7)) + u32("XNAM", SMALL_QUEST_XP),       # runs from the start, stages can repeat; a side quest
          sub("NEXT", b"")] + [stage(*row) for row in STAGES] + [objective(HOME, "Find Pax's Place", 0)]
         + [objective(FIRST_SUIT + n, "Search near " + area, 1 + n) for n, (area, _, _) in enumerate(AREAS)]
-        + [u32("ANAM", len(names))] + [alias(n, name) for n, name in enumerate(names)]))])]
+        + [u32("ANAM", len(names))] + [alias(n, name) for n, name in enumerate(names)]))]),
+            ("MESG", [record("MESG", DONE_MESSAGE, text("EDID", "PAXHuntDone") + text("DESC", tapes.WORDS["general"]["hunt done"]) + text("FULL", "Pax's Scavenger Hunt")
+                             + u32("INAM", 0) + u32("DNAM", 1))])]            # 1: a box, not a corner note
 
 
 def markers():

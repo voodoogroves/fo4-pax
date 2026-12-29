@@ -5,6 +5,7 @@ Edit the words after each colon. Keep every text on one line.
 - `name` is the tape's name in the world. `description` is the suit's section on the master tape. `hint` and `spot` are the first two steps in Spoilers; the third is "Unlock this set".
 - `advanced training` is the tape that opens Advanced Training: its name, and its page in Spoilers.
 - `read this first` and `spoilers` are the master tape's own two entries.
+- `hunt done` is the message when the last suit of the scavenger hunt is found.
 - The spots come from `../collection/tape-plan.md`. All ten are placed (`build/places.py`).
 - To see a change: close the game, then run `build/text-quick.sh`.
 - **All of this is placeholder text by the assistant, 2026-12-27.** The stories are still to write.
@@ -13,6 +14,7 @@ Edit the words after each colon. Keep every text on one line.
 word: Suit tapes
 read this first: PLACEHOLDER. Somebody left tapes like this one all over. Each one holds the plans for a suit of power armor. Find one, and its suit shows up on the PAX tab at any chemistry station.
 spoilers: Out of character: where every tape is, one step at a time. A hint first, then the exact place, then a way to skip the search.
+hunt done: PLACEHOLDER. That is every suit. Whoever Pax was keeping them for, it seems to have been you. Look after them, and they will look after you.
 
 ## bulwark
 name: PAX Tape - Bulwark

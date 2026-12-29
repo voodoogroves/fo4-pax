@@ -145,10 +145,12 @@ Function Point()
 		Aim(next)
 	else
 		phase = 3
-		SetStage(100)
-		CompleteQuest()
 		UnregisterForPlayerTeleport()
-		Debug.Notification("Every suit found.")
+		SetStage(100)                                    ; completes the quest, which gives its XP
+		if !IsCompleted()
+			CompleteQuest()
+		endif
+		(Game.GetFormFromFile(0xC73, "PAX.esp") as Message).Show()
 	endif
 EndFunction
 
