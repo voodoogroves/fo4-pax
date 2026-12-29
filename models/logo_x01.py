@@ -3,7 +3,7 @@ Run: python3 -I models/logo_x01.py OUT.png   (needs ffmpeg)"""
 import math, subprocess, sys
 P, SS = 700, 2                      # panel size, supersampling
 S = P * SS; K = S / 1000
-BG=(226,226,222); INK=(45,48,52); GRN=(28,98,66); BLU=(28,66,122); YEL=(236,180,40); RED=(200,62,38)
+BG=(226,226,222); INK=(45,48,52); GRN=(28,98,66); BLU=(28,66,122); YEL=(236,180,40); RED=(200,62,38); BLK=(24,24,26)
 mir = lambda p: [(1000-x, y) for x, y in p]
 def circ(x, y, r): return [(x+r*math.cos(t*math.pi/40), y+r*math.sin(t*math.pi/40)) for t in range(80)]
 def arc(a, b, ro=410, ri=358):
@@ -33,7 +33,8 @@ def panel(c, feet=1):
                 a, b = max(0,round(a)), min(S,round(b))
                 if b>a: im[(y*S+a)*3:(y*S+b)*3] = bytes(col)*(b-a)
     for r in ring(feet): fill(r, c['ring'])
-    fill(HEAD, c['core']); fill(BODY, c['core']); fill(STRAIGHT, c['straight'])
+    fill(HEAD, c.get('head', c['core'])); fill(BODY, c['core']); fill(STRAIGHT, c['straight'])
+    if c.get('joined'): fill([(440,555),(560,555),(558,582),(442,582)], c['core'])   # no line at the hip
     for k, p in (('spread',SPREAD),('raised',RAISED),('level',LEVEL)):
         fill(p, c[k]); fill(mir(p), c[k])
     return im
@@ -41,9 +42,9 @@ PANELS = [
   dict(ring=INK, core=INK, straight=INK, spread=INK, raised=INK, level=INK),
   dict(ring=GRN, core=GRN, straight=GRN, spread=GRN, raised=YEL, level=RED),
   dict(ring=INK, core=INK, straight=BLU, spread=GRN, raised=YEL, level=RED),
-  dict(ring=GRN, core=GRN, straight=RED, spread=GRN, raised=YEL, level=YEL),
+  dict(ring=BLK, head=GRN, core=BLU, straight=BLU, spread=GRN, raised=RED, level=YEL, feet=0, joined=1),   # chosen (owner, 2026-12-29)
 ]
-ims = [panel(c) for c in PANELS]
+ims = [panel(c, c.get('feet', 1)) for c in PANELS]
 out = bytearray()
 for pair in (ims[:2], ims[2:]):
     for y in range(S):
