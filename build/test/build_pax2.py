@@ -31,7 +31,7 @@ PERSISTENT = 0x400
 
 OUR_LADDER, OUR_HATCH = 0x01000800, 0x01000801           # base records
 CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x01000810, 0x01000811, 0x01000812, 0x01000813, 0x01000814, 0x01000815
-LAYOUT = 4                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
+LAYOUT = 5                                               # add one whenever office() changes: a save keeps what a number was, and a wall came back as the window
 FIRST_REF = 0x01000900 + 0x100 * LAYOUT                  # that had its number before (played). The room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
@@ -51,7 +51,7 @@ CEILING_AT = garage(-126, 511, CEILING, 0)               # upside down: the mode
 CEILING_AT = CEILING_AT[:3] + (math.pi, 0.0, -CEILING_AT[5] % math.tau)       # the game turns by z first and x last, so upside down the turn is mirrored (played)
 LANDING = garage(-60, 450, FLOOR + 4, 180)               # coming down: in the open, facing out
 TRAPDOOR_AT = (256.0, -136.0, 0.0, 0.0, 0.0, math.pi / 2)      # tight in the southeast corner, its long side along the wall
-ARRIVAL = (170.0, -40.0, 4.0, 0.0, 0.0, 1.5 * math.pi)   # coming up: beside the trapdoor, looking west into the room
+ARRIVAL = (170.0, -25.0, 4.0, 0.0, 0.0, 1.5 * math.pi)   # coming up: beside the trapdoor, looking west into the room
 
 
 # The way over the roofs, first part: up the painted brick wall with the Red Rocket sign, to the low roof across the street (owner's pick over a fire escape by the
@@ -113,14 +113,15 @@ WALL, DOORWAY, WINDOW = 0x00082E42, 0x00082E31, 0x00082E35           # brick, 25
 DOOR_FRAME, DOOR, WINDOW_FRAME, FROSTED = 0x00082E2F, 0x0004BCB0, 0x000CBAA6, 0x001C3D6D
 FLOORING, CEILING_TILE = 0x0001A81F, 0x0001A7F8
 WINDOW_FILL, LAMP, SOFT_LAMP = 0x000517B0, 0x000560DC, 0x000FDEE8
-BED, WALL_SHELF, BIG_TABLE, ROUND_TABLE = 0x0004329F, 0x0023AE15, 0x000E37D5, 0x0001820D
-CHAIR, TERMINAL, STOVE, CHEMISTRY, SHELF = 0x000E37D3, 0x000F616A, 0x001865B9, 0x0012F2F5, 0x00017DD7
+BED, WALL_SHELF, BIG_TABLE, ROUND_TABLE = 0x0004329F, 0x0023AE15, 0x000E37D5, 0x0004CD67
+SWIVEL_CHAIR, KITCHEN_CHAIR, TERMINAL, STOVE, CHEMISTRY = 0x0001F88B, 0x0004D1E4, 0x000F616A, 0x001865B9, 0x0012F2F5
+SUIT_FRAME, FUSE_BOX = 0x0002079E, 0x000518F3
 CEILING_LAMP, DESK_LAMP = 0x00001B90, 0x000862E7
 WINDOWS = 228                                            # from the middle: near the ends, as outside (191 of 255 there; owner saw it)
 GLASS_GLOW, DAYLIGHT = u32("XEMI", 0x00171638), u32("XEMI", 0x00001171)      # the game's own links to the time of day: window glass (off at night), light
 AMBIENT = ((30, 27, 23), (30, 27, 23), (30, 27, 23), (30, 27, 23), (24, 21, 18), (38, 35, 30))        # as in a lit vanilla house (Cabot House), warmer
 # What stands on the floor: west, south, east, north. The navmesh goes round them.
-FURNITURE = [(-304, -176, -130, -66), (-126, -176, 136, -72), (-224, 72, -124, 176), (-124, 124, -16, 176), (-14, 100, 74, 176), (116, 98, 304, 176),
+FURNITURE = [(-304, -176, -198, 0), (-170, -176, -86, -72), (-57, -176, 209, -72), (-226, 66, -110, 176), (28, 100, 116, 176), (116, 98, 304, 176),
              (242, 60, 304, 176)]
 
 
@@ -157,24 +158,25 @@ def office():
     put(WALL, 112 - EAST, NORTH / 2 - 256)
     put(DOOR_FRAME, -EAST - 16, NORTH / 2)
     put(DOOR, -EAST - 16, NORTH / 2, turn=90)
-    put(BED, -217, -120, turn=270)                       # the clean vault bed (owner), the base game's own; its head in the corner, a shelf over it
-    put(WALL_SHELF, -229, -176, 100, turn=270)
-    lamp(LAMP, -229, -130, 150, 170, 0.5)
-    put(BIG_TABLE, -60, -124)                            # the work table, two in a row, the terminal at its east end
-    put(BIG_TABLE, 70, -124)
-    put(TERMINAL, 70, -118, turn=180)                    # its model carries the desk height
-    put(DESK_LAMP, -108, -156, 56, turn=180)
+    put(BED, -255, -89, turn=180)                        # the clean vault bed (owner), the base game's own; its head on the south wall, its side on the west (owner)
+    put(WALL_SHELF, -304, -89, 100)
+    lamp(LAMP, -240, -100, 150, 170, 0.5)
+    put(SUIT_FRAME, -128, -90)                           # a bare frame, to see if a suit's place fits between bed and work table (owner's idea)
+    put(BIG_TABLE, 11, -124)                             # the work table, two in a row, the terminal at its east end
+    put(BIG_TABLE, 141, -124)
+    put(TERMINAL, 141, -118, turn=180)                    # its model carries the desk height
+    put(DESK_LAMP, -37, -156, 56, turn=180)
     put(ROUND_TABLE, -190, 138)                          # under the west window, clear of the door
-    put(CHAIR, -145, 132, turn=270)
-    put(CHAIR, -190, 95)
-    put(SHELF, -70, 150)
-    put(STOVE, 0, 81)
+    put(KITCHEN_CHAIR, -140, 132, turn=270)              # two that don't match (owner)
+    put(SWIVEL_CHAIR, -190, 90)
+    put(FUSE_BOX, -50, NORTH, 120, size=0.7)             # for looks
+    put(STOVE, 43, 81)                                   # its counter touches the chemistry station's (owner)
     put(CHEMISTRY, 209, 102)                             # its corner is the room's; only this way round do both its legs lie on walls
     for x in (-115, 115):
         put(CEILING_LAMP, x, 0, 224)
         lamp(LAMP, x, 0, 190, 380, 0.85)
         lamp(SOFT_LAMP, x, 0, 110, 330, 0.35)            # what the walls and floor give back
-    lamp(LAMP, -108, -140, 80, 150, 0.8)
+    lamp(LAMP, -37, -140, 80, 150, 0.8)
     return refs
 
 
