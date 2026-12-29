@@ -4,7 +4,7 @@ shading stay (owner: old, with wear and tear, but cleaner). Standard library plu
 
   python3 -I makeclean.py EXTRACTED OUTDIR
 
-EXTRACTED holds the vanilla materials/ and textures/ of LOOKS. Writes OUTDIR/Materials/PAX/Office/*.bgsm and OUTDIR/Textures/PAX/Office/*_d.dds; build/test/build_pax2.py
+EXTRACTED holds the vanilla materials/ and textures/ of LOOKS. Writes OUTDIR/Materials/PAX/Office/*.bgsm and OUTDIR/Textures/PAX/Office/*_d.dds; build/paxsplace.py
 swaps them in on the office's own things, so the rest of the game stays rusty. Derived from game files: keep the output out of every repo.
 """
 import os
