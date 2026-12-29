@@ -37,8 +37,8 @@ def garage(right, ahead, z, turn=0.0):
 
 LADDER_AT = garage(-166, 526, FLOOR, 90)                 # flat on the brick wall, between the cabinet and the back corner (owner's line)
 UPPER_AT = garage(-166, 526, FLOOR + 256, 90)
-HATCH_SIZE = 0.85                                        # between the beam (from 544 ahead) and the round hole in the ceiling (to about 476)
-CEILING_AT = garage(-126, 511, CEILING, 0)               # upside down: the model has no underside, so its top and handle must look down (played)
+HATCH_SIZE = 0.65                                        # looks only: 50 by 60, clear of the round light in the ceiling (middle at -82, 460), which 0.85 partly covered (played)
+CEILING_AT = garage(-134, 514, CEILING, 0)               # upside down: the model has no underside, so its top and handle must look down (played)
 CEILING_AT = CEILING_AT[:3] + (math.pi, 0.0, -CEILING_AT[5] % math.tau)       # the game turns by z first and x last, so upside down the turn is mirrored (played)
 LANDING = garage(-60, 450, FLOOR + 4, 180)               # coming down: in the open, facing out
 TRAPDOOR_AT = (256.0, -136.0, 0.0, 0.0, 0.0, math.pi / 2)      # tight in the southeast corner, its long side along the wall

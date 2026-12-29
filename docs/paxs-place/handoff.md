@@ -7,7 +7,8 @@ Updated 2026-12-29. The room above the Back Bay garage, the first stop of the sc
 ## Where it stands
 
 - **The room is done for now** (owner, 2026-12-29). Played and passed in the test plugin PAX2: ladder, trapdoor, roof door, companion, bed, terminal, couch, lights, rugs.
-- **Moved into PAX itself the same day. Not played there.** Compared by script: all 197 room records match the played ones, and no older PAX record changed.
+- **Moved into PAX itself the same day, and played there (owner):** all doors work, saving and loading inside works.
+- **The hatch over the garage ladder is smaller** (owner: it covered part of the ceiling light): 0.65, was 0.85. Installed, not seen in game.
 - **Installed:** PAX and PAX2, from this branch. PAX2 now holds only the hunt's marker test. In MO2 both are ticked, which is right for these tests; the main handoff's "never both" is about the other test mods.
 - **Branch:** `feature/paxs-place`, PR #175, on top of `feature/hunt-marker-test`, PR #173. Neither is merged. Worktree: `work/wt-office`.
 
@@ -20,11 +21,10 @@ Updated 2026-12-29. The room above the Back Bay garage, the first stop of the sc
 
 ## Next
 
-1. **Test the move.** Load a save made outside the room, then use the ladder, or `coc PAXPlace`:
-   - [ ] Only one ladder in the garage; up and back down works
-   - [ ] Everything is where it was; stove, chemistry station, cabinets and stand still look wiped down
-   - [ ] Roof door out and back in; a companion follows
-   - [ ] Save inside, reload: all still there
+1. **Left from testing the move:**
+   - [x] Doors, saving and loading inside (owner, 2026-12-29, new save)
+   - [ ] The smaller hatch: clear of the light, still over the ladder
+   - [ ] Not reported: stove, chemistry station, cabinets and stand still look wiped down; a companion follows
 2. **Test the hunt markers:** the list is in `hunt.md`, "The marker test". Its `Restart` locks every suit again, so use a save you don't mind.
 3. **Merge both,** if they pass and the owner agrees.
 4. **Move the training tape here** from the vertibird (owner, 2026-12-29; not started). It is `TRAINING_TAPE`, `03000C6D`, in `build/places.py`. The work table is proposed, not agreed. Its hint and spot in [`../tapes/text.md`](../tapes/text.md) change too.

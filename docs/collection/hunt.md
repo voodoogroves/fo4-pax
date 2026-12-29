@@ -33,7 +33,7 @@ The hints for the list already exist, as placeholders, in [`../tapes/text.md`](.
 - **"Nearest" needs our own script.** A Skyrim wiki says the built-in "closest" choice for a quest alias only searches the loaded area. So: keep an outdoor position for each tape, compare with the player's, mark the closest one missing. Sapper's tape is indoors: use its door outside.
 - **To find:** how the marker is moved, one alias refilled or one objective per tape.
 
-### The marker test (installed 2026-12-29 in PAX2, not played)
+### The marker test (in PAX2; first try 2026-12-29 showed no marker, stages added since, not played again)
 
 `build/test/hunt.py` and `papyrus/PAX/HuntTest.psc`: the whole quest in small, in the test plugin. PAX and PAX2 both ticked. Since the room moved into PAX (2026-12-29), PAX2 holds only this test, and its first objective points to a marker of its own at the ladder.
 

@@ -85,6 +85,7 @@ Function Check()
 	bool trained = PAX:Tapes.FoundTraining().GetValue() >= 1.0
 	if phase == 0 && (found > 0 || trained)
 		phase = 1
+		SetStage(10)
 		SetActive()
 		if !trained
 			SetObjectiveDisplayed(10)
@@ -92,6 +93,7 @@ Function Check()
 	endif
 	if phase == 1 && trained
 		phase = 2
+		SetStage(20)
 		if IsObjectiveDisplayed(10)
 			SetObjectiveCompleted(10)
 		endif
@@ -119,6 +121,7 @@ Function Point()
 		Aim(next)
 	else
 		phase = 3
+		SetStage(100)
 		CompleteQuest()
 		Debug.Notification("Pax's Scavenger Hunt: every suit found.")
 	endif
@@ -201,6 +204,10 @@ EndFunction
 
 Function Report()
 	string text = "Phase " + phase + ", found " + Count() + ", pointing to " + shown
+	text += ". Game: running " + IsRunning() + ", stage " + GetStage() + ", tracked " + IsActive() + ", Pax's Place shown " + IsObjectiveDisplayed(10) + ", its marker " + ((GetAlias(0) as ReferenceAlias).GetReference() != None)
+	if shown >= 0
+		text += ", suit shown " + IsObjectiveDisplayed(20 + shown)
+	endif
 	int n = 0
 	while n < 9
 		ObjectReference there = areas[n]

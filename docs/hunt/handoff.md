@@ -6,12 +6,13 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
 
 ## Where it stands
 
-- **The marker test is installed and not played.** It is the whole quest in small, in the test plugin PAX2: `build/test/hunt.py`, `papyrus/PAX/HuntTest.psc`. The real quest is not built.
+- **The marker test's first try failed (owner, 2026-12-29):** after `Restart` and a find, no marker to Pax's Place. Likely cause, not proven: the quest had no stages, and 431 of the game's 432 quests with objectives have them. It has three now (10, 20, 100), installed, not played. `Where` also says what the game thinks of the quest.
+- The test is the whole quest in small, in the test plugin PAX2: `build/test/hunt.py`, `papyrus/PAX/HuntTest.psc`. The real quest is not built.
 - **Far Harbor is a master of PAX** (owner). PAX's own records now read `0x03000xxx` in the file, not `0x02000xxx`; a branch that adds PAX records must use that.
 - **Pharos's tape is on the crate on the Far Harbor pier.** The owner saw it there and likes it. Not reported: that taking it unlocks the suit.
 - **Pharos's helmet costs 1 Condensed Fog.** Built and installed, not played.
 - **The training tape is still in the vertibird.** It has not moved to Pax's Place.
-- **Branch:** `feature/hunt-marker-test`, PR #173, worktree `work/wt-hunt`. PR #175 (the room in PAX) is on top of it. Neither is merged; the owner says when.
+- **Branch:** the work goes on in `feature/paxs-place`, PR #175, worktree `work/wt-office`, on top of `feature/hunt-marker-test`, PR #173. Neither is merged; the owner says when.
 
 ## Watch out
 
