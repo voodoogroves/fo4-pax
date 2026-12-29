@@ -5,6 +5,18 @@
 ## In short
 Pax's friend and fellow engineer, Argus, took Pax's plans and built something terrible: Kaiju. Pax sets out to stop him and cannot bring themselves to fight. The player can finish what Pax started, or not. Pax is never met; every step is a note and a place (proposed: no other people and no spoken lines but Pax's recordings).
 
+## The arc (owner, 2026-12-29)
+Three suits, three answers:
+
+1. **Utility: Mercury.** Pax steals it.
+2. **Offense: Kaiju.** Argus steals the plans and makes a suit to terrorize people.
+3. Pax confronts Argus in Mercury, and loses.
+4. **Defense: Aegis.** Pax decides to build protection instead, then kind of gives up.
+
+The player comes in after all of it and goes back through them: Aegis, Kaiju, Mercury.
+
+That Pax **stole** Mercury is the truth for us. Proposed: the game still only hints at it ([`../lore/notes.md`](../lore/notes.md)).
+
 ## The steps (owner)
 
 | # | Where | What happens |
@@ -24,17 +36,16 @@ Pax's friend and fellow engineer, Argus, took Pax's plans and built something te
 
 ## Mercury and the first fight (owner, 2026-12-29: "maybe")
 - **Pax confronted Argus once, in Mercury. It was damaged, and it recalled somewhere.** After Kaiju you get the hint to where, and that may be the X-01's unlock.
-- **How it fits the barge note (proposed):** the fight in Mercury came first. Pax lost, or held back, and the recall saved them. Then they started on the T-51, something built to take a beating, and at the barge found they could not go through it again. So "I never wanted to fight" comes from someone who tried.
+- **How it fits the barge note:** the fight in Mercury came first, and Pax lost. Then came the T-51, built to defend (owner). "I never wanted to fight" comes from someone who tried.
 - **It shows the Recall ability working** before the player has it.
 - **What you find (proposed):** the suit standing open and empty, a dead beacon beside it, no body. That is also all we say about where Pax went.
-- **The hint (proposed):** Argus kept a piece of Mercury as a trophy, the helmet, its green eyes still lit. You bring it back to the suit, which is missing exactly that. The recall leg has to stay with the suit.
-- **Only if wanted (proposed):** with the helmet off, Argus saw what Pax is. One line on his tape could hint at it and no more.
+- **The hint: open.** A helmet kept as a trophy was turned down: the recall worked, so it took the whole suit (owner). Proposed instead: Argus has been hunting for it, and his notes or a map with places crossed out leave one he had not reached.
 - The suit should not be there, or not be findable, until Kaiju is beaten.
 
 ## The stolen project
 - Pax's own, everything stacked onto one suit (owner: "a stacked set of power armor").
 - **Name (proposed): Argo,** the ship Argus built: the two of them worked on it together. "Project Argus" was the owner's first name for it, before Argus became the friend.
-- Mercury is a separate project, Pax's own suit. He never had it, only what broke off (proposed).
+- Mercury is a separate project, the suit Pax stole. Argus never got the suit itself.
 
 ## Why it fits
 - Aegis has only its helmet and torso converted because Pax stopped there ([`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion").

@@ -19,7 +19,7 @@ State, next steps and open questions are in [`../handoff.md`](../handoff.md). De
 - If the player ever sees Pax, it is in power armor, with a heavily modulated voice.
 - **The secret truth: Pax is a genderless synth or something similar,** slim, between male and female. The mod hints and never confirms it.
 - **The name is just Pax, and Pax picked it (2026-12-29).** The real one is a synth designation. Paxton, the name until then, is retired; only the handoff log and the retired decision keep it.
-- **What Pax worked on (2026-12-29):** Mercury, the overclock X-01, and its logo may be the clue ([`../x01/notes.md`](../x01/notes.md)). Pax knew, stole or worked out what is Institute about it, and the mod never says which.
+- **What Pax worked on (2026-12-29):** Mercury, the overclock X-01, and its logo may be the clue ([`../x01/notes.md`](../x01/notes.md)). Pax knew, stole or worked out what is Institute about it, and the mod never says which. For us: Pax stole Mercury (owner, 2026-12-29; [`../collection/war-and-peace.md`](../collection/war-and-peace.md), "The arc").
 - No spoiler handling in this repo: anyone who digs through it could take the mod apart too. The same goes for the cheat terminal; we do not build around it.
 
 Proposed, not confirmed:
