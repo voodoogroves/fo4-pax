@@ -309,11 +309,28 @@ def sheet(src, piece):
     return path, new
 
 
+PATCH = (908, 100, 1016, 184)                              # the dark square the game paints on the helmet's snout: x and y from, to, at 2048
+
+
+def unpatched(data, first, step):
+    """The snout's dark square gone (owner): the scratched white just below it copied over, at every stored size it shows in. `first`: 0 for 2048, 1 for 1024."""
+    new, at = bytearray(data), HEAD
+    for level in range(first, 7):
+        side, (x0, y0), (x1, y1) = (FULL >> level) // 4, (v >> level + 2 for v in PATCH[:2]), (-(-v >> level + 2) for v in PATCH[2:])
+        for y in range(y0, y1):
+            to, by = at + (y * side + x0) * step, (y1 - y0) * side * step
+            new[to:to + (x1 - x0) * step] = data[to + by:to + by + (x1 - x0) * step]
+        at += side ** 2 * step
+    return new
+
+
 def saved(src, out, piece, path, new):
     name = "Mercury" + piece.capitalize()
     shine = open(path.replace("_d.dds", "_s.dds"), "rb").read()
     if struct.unpack_from("<2I", shine, 12) != (1024, 1024):
         raise SystemExit("FAIL: the %s shine texture is not as expected" % piece)
+    if piece == "helmet":
+        new, shine = unpatched(new, 0, 8), bytes(unpatched(shine, 1, 16))
     new, shine = chromed(new, shine, metal(path, piece))
     with open(os.path.join(out, "Textures/PAX2/%s_s.dds" % name), "wb") as f:
         f.write(shine)

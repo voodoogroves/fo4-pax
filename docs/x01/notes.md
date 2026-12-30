@@ -174,6 +174,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **Dark on purpose:** the tray's floor (so the synth component stands out), the rivets, the thin cables. The floor shared its texture with the back's pipes, so `dark_tray()` in `writemercury.py` moves it to a dark patch.
 - **How it shines:** the game's X-01 paint reflects a dim picture of an Institute room. Our four materials use the bright picture of the same room, and the white's shine is turned down by the difference (`DIM` .48), so the white should look as before. The owner saw no change in the white.
 - **The recall beacons are off the suit (owner):** no spot suited them, and the suit already hints at teleporting with its blue lights. Proposed: the beacon item itself gets Mercury's white, chrome and blue.
+- **The dark square on the snout** is gone (owner; played: "looks good"). It was only painted on, part of the game's Institute paint and not of the plain X-01; the white below it is copied over (`unpatched()` in `makemercury.py`).
 
 ## Proposed looks
 - Satin finish on the white.
