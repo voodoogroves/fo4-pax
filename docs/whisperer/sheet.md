@@ -20,6 +20,8 @@ Why: Photovoltaic with the clock flipped, the opposite of Pharos (owner, 2026-12
 
 No tether: every piece works without the Dark Whisperer torso.
 
+**Draft, 2026-12-30:** new effects and a look rebuilt from scratch by Opus. Not settled, do not build; the look brief is ready for rough mockups: [`../second-look.md`](../second-look.md).
+
 ## Details
 - **Block or bash (owner, 2026-12-24):** a gun cannot block, so a bash with a gun sets it off too, hit or miss. Shared script: `papyrus/PAX/Defend.psc`.
 - **Owner, 2026-12-24:** the frenzy pulse on the torso; the getaway stays on the torso (a leg was planned); the pacify bonus on the helmet; Sleek stays on both legs; 20% health and half damage, as played before.

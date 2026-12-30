@@ -68,6 +68,27 @@ The pole and the recon sight on the arm felt like a stretch; the all-around ligh
 - **If it is settled:** the Manwell Rifle requirement should go with the long scope, and the right arm's Orange Mentats (there for Perception) need a new home or go.
 - **Open (proposed):** should the beacon shelter the wearer too, perhaps at half strength?
 
+## Dark Whisperer: back to the source
+
+A spooky, Lovecraftian being of branches, horns and bones that brings madness (owner). The name can be tweaked (owner); ideas: Whisperwood, Old Growth, The Hollow (proposed).
+
+| Piece | Now | Draft |
+|---|---|---|
+| Helmet | A kill makes enemies flee; +10 to pacify | A kill makes enemies attack each other (owner), with a cooldown, 20 s to start (proposed). The fear may go to Pack Pouncer (owner: maybe) |
+| Torso | Frenzy pulse on a block or bash; under 20% health, slowed time and half damage | The escape stays (owner). Proposed: dropping under 20% also sends out the frenzy, and the block or bash trigger goes |
+| Limbs | Stealth; Sleek on the legs | Open. The owner is not sure stealth matters here |
+
+### Look brief, for Opus
+
+The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Start fresh from this brief, not from the current layout.** Use the old notes only for what they learned about the game's models.
+
+- **The feeling (owner):** a spooky Lovecraftian being. Branches, horns, bones. It brings madness.
+- **One big shape (proposed):** a crown of branches and antlers that rises from behind the shoulders and spreads around the head like a dead tree. The helmet sits dark in the middle, a hollow where a face should be.
+- **Grown, not built (proposed):** lopsided, one side much larger. Ribs close round the back; moss and vines hang below.
+- **Learned already** (`whisperer/notes.md`): horns on the head did not clear the shoulders; a few big vines on the head read as spikes, while hundreds of small cards on real surfaces read as growth; whale ribs work on the back plate and not at the sides; the shoulder drapes were liked ("absolutely imposing and threatening", owner).
+- **Keep clear:** the entry valve in the middle of the back, the head turning, the arms coming up to aim, and the first-person view.
+- **How to work (proposed):** three rough, clearly different silhouettes first, in flat color, from the front, side and back. The owner picks one before any detail, paint or build. Keep the current look until a new one is approved.
+
 ## To check on the Deck
 
 1. Do recoil and reload speed work from an arm without the script extender? Nexus mods do both: ACTUALIZED Power Armor Mechanics (69751) for recoil, Power Armor Enhancements (21708) for reload.
@@ -79,4 +100,3 @@ The pole and the recon sight on the arm felt like a stretch; the all-around ligh
 
 - Keep a taunt or mind effect on suits: roar, fear and frenzy all stay somewhere.
 - **Pack Pouncer:** maybe gets the fear.
-- **Dark Whisperer:** frenzy on a kill. The suit may be rebuilt; the look stays.
