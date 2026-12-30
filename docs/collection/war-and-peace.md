@@ -15,6 +15,15 @@ Three suits, three answers:
 
 The player comes in after all of it and goes back through them: Aegis, Kaiju, Mercury.
 
+**Why they stole (owner, 2026-12-29).** Pax stole Mercury for what they *hoped* was a good reason. Argus stole to terrorize. Pax struggles with it and in the end gives up: **they can't make the choice.**
+
+- The choice (proposed reading): fight Argus and become a little like him, or don't, and let people be hurt. Pax leaves it to the player, who can finish Aegis or not.
+- **The reasons (owner):** Mercury was made to watch people in their homes, so taking it stopped that. **Pax also wanted to escape, and Mercury was the means.** The doubt is how much was one and how much the other.
+- **Then Pax shared their ideas with the Commonwealth, for its benefit (owner).** That is the tapes and the suits of the 1.0 hunt. **Argus abused that trust.**
+- So the hunt is Pax at their most hopeful, and this quest is what it cost (proposed).
+- Escape from what is only hinted at, like the rest of who Pax is ([`../lore/notes.md`](../lore/notes.md)) (proposed).
+- Tone: doubt, not guilt or excuses. The notes never settle whether Pax was right.
+
 That Pax **stole** Mercury is the truth for us. Proposed: the game still only hints at it ([`../lore/notes.md`](../lore/notes.md)).
 
 ## The steps (owner)
