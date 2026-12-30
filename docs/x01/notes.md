@@ -98,7 +98,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **The courser chip and the synth component are the same model,** `props/synthchip/synthchip`: showing both would just look like two of one thing.
 - **The groin and rib rings are on the torso piece,** not the frame, so lights can go there. The spoked ring around the fusion core is the frame's.
 - The outside of the thigh is mostly behind the hand and forearm when standing, so sensors there show best from behind.
-- The torso's red hoses are painted in the texture and turn dark gray in the mockup; the helmet's big hose is brown, not dark gray.
+- The torso's red hoses are painted in the texture and turn dark gray in the mockup; the helmet has two hoses, a deep red one and a thick brown one.
 - Not checked: which light fittings are modeled and which are only painted.
 
 **Round 2, the owner's placements (2026-12-29):**
@@ -166,6 +166,14 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **Stealth Boy:** the dark bar on the box was the device's own front rail, half sunk in it: removed (`drop` in `part()`). Its red button is now a tiny blue LED that twinkles with the others (proposed; the owner asked whether it should have a light).
 - **Ankle pucks** still looked off center: they now tilt up with the hub's face (`HUB_TILT`), and the dome is a third lower, so it shifts less when seen from the side.
 - **Synth component** .6 lower.
+
+**Round 12 (owner, 2026-12-29), played: chrome, white and synth component all "look good":**
+- **The green helmet lamp** "is good" (owner).
+- **Both helmet hoses** are dark gray like the body's: the red one and the thick brown one over the back of the head (`makemercury.py`, `HOSES`).
+- **Chrome, first round,** on the bare metal the pieces already have: helmet canisters, cheek caps and snout; the fittings in the collar tray, pauldron discs, groin caps, knee bolts and pins, the back's round cap and thin pipes. All boxes are in `METAL`; the paint's scratches stay, the rust goes. Bright but less of a mirror than Cherry Bomb's (`chromed()`).
+- **Dark on purpose:** the tray's floor (so the synth component stands out), the rivets, the thin cables. The floor shared its texture with the back's pipes, so `dark_tray()` in `writemercury.py` moves it to a dark patch.
+- **How it shines:** the game's X-01 paint reflects a dim picture of an Institute room. Our four materials use the bright picture of the same room, and the white's shine is turned down by the difference (`DIM` .48), so the white should look as before. The owner saw no change in the white.
+- **The recall beacons are off the suit (owner):** no spot suited them, and the suit already hints at teleporting with its blue lights. Proposed: the beacon item itself gets Mercury's white, chrome and blue.
 
 ## Proposed looks
 - Satin finish on the white.

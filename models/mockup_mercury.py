@@ -304,20 +304,6 @@ def look(parts_only=False):
         rise = norm(add(UP, n, -dot(UP, n)))
         for k in (1.17, -.97):
             led(add(add(c, rise, k), n, 2), tuple(-x for x in n))
-    def hip(s, y, z):
-        """A spot on the side of the hip, a bit forward: the point, the way out, and the way along the hip toward the front."""
-        out = norm((s, .45, 0))
-        p = hit(add((14 * s, y, z), out, 45), tuple(-c for c in out), body)
-        return p, out, norm(cross(UP, out) if s > 0 else cross(out, UP))
-
-    p, out, along = hip(1, 0, 99)                                # right hip: two recall beacons
-    print("beacons at", [round(c, 1) for c in p])
-    down = lambda t, z: hit(add((p[0], p[1], z), add(tuple(c * t for c in along), out, 30)), tuple(-c for c in out), body)
-    slope = lambda lean: norm(add(down(lean * 5, 101), down(-lean * 5, 91), -1))      # along the plate, leaning forward as the owner drew it
-    up = slope(.12)
-    face = norm(add(out, up, -dot(out, up)))
-    for t in (-2.9, 2.9):
-        part("weapons/grenade/transmittergrenadems02placed", add(add(down(t, 99), face, 1.4), up, 2), cross(up, face), up, face, .8, on=("rleg", "RLeg_Thigh_Armor"))
     p, top = (hit((0, 60, z), (0, -1, 0), body) for z in (107, 109.5))                    # under the chest, on the belly plate: the Stealth Boy, buttons up, in its white box
     rise = norm(add(top, p, -1))                                 # leaning out with that plate; its bottom stays above the plate's lower edge (104.5)
     ahead, on = cross((1, 0, 0), rise), ("body", rides(p)[1])

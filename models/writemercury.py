@@ -19,8 +19,7 @@ kj, mk = pal["kj"], pal["mk"]
     "Nif", "block_of", "shape_block", "sphere", "ints", "place", "save", "carried", "NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL", "VERTEX_COLOURS", "GLOW", "look_of"))
 plain_look = look_of
 PIECES = {"body": "Torso", "helmet": "Helmet", "larm": "LeftArm", "rarm": "RightArm", "lleg": "LeftLeg", "rleg": "RightLeg"}
-WHITE = {"materials\\actors\\powerarmor\\x1%s01.bgsm" % n: "Materials\\Actors\\PowerArmor\\X01%sInst.BGSM" % n for n in ("arm", "leg", "helmet")}
-WHITE["materials\\actors\\powerarmor\\x1body01.bgsm"] = "Materials\\PAX2\\MercuryBody.bgsm"      # our copy: makemercury.py
+WHITE = {"materials\\actors\\powerarmor\\x1%s01.bgsm" % n.lower(): "Materials\\PAX2\\Mercury%s.bgsm" % n for n in ("Body", "Helmet", "Arm", "Leg")}      # our copies: makemercury.py
 # The mockup's light colors, color and strength. LEDs: a blue bulb (3) with a pale cap (5), so it looks lit in sunlight too. The ankle pucks: the same blue
 # at the edge (4), paler (6) to the middle (7). Strengths stay near 1: more clips the color (PAL's orange came out yellow at 2.0).
 BLUE, PALE = ((.36, .72, 1.0), 1.1), ((.82, .95, 1.0), 1.2)
@@ -46,9 +45,50 @@ def painted(strings, path):
     return new
 
 
+TRAY = .061                                                # how far right on the texture the collar tray's floor moves: from the strip it shares with the back's pipes to the dark cables
+
+
+def dark_tray(base, posed):
+    """The body's block with the tray's floor on the dark patch, so the pipes can be chrome and the floor stays dark (owner)."""
+    at = next(i for i, b in enumerate(base.blocks) if b[0].endswith("TriShape") and base.av_object(i)[0] == "PA_X1_Body:1")
+    base.av_object(at)
+    base._u("4f"), base._u("3i")
+    desc, _, count, _ = base._u("Q"), base._u("I"), base._u("H"), base._u("I")
+    raw, body = block_of(base, at), next(q for q in posed if q["name"] == "PA_X1_Body:1")
+    start, step, spot = base.p - base.blocks[at][1], (desc & 15) * 4, (desc >> 8 & 15) * 4
+    uv = [struct.unpack_from("<2e", raw, start + step * k + spot) for k in range(count)]
+    group, first = list(range(count)), {}
+
+    def of(k):
+        while group[k] != k:
+            k = group[k]
+        return k
+    for k, p in enumerate(uv):
+        group[of(k)] = of(first.setdefault(p, k))
+    for a, b, c in body["tris"]:
+        group[of(a)] = of(b)
+        group[of(b)] = of(c)
+    patches = {}
+    for k in range(count):
+        patches.setdefault(of(k), []).append(k)
+    new, moved = bytearray(raw), 0
+    for patch in patches.values():
+        if all(.705 < uv[k][0] < .768 and uv[k][1] < .21 for k in patch) and min(body["verts"][k][1] for k in patch) > 7:
+            moved += 1
+            for k in patch:
+                struct.pack_into("<e", new, start + step * k + spot, uv[k][0] + TRAY)
+    if moved != 4:
+        raise SystemExit("FAIL: the tray's floor is %d patches, not 4" % moved)
+    return at, bytes(new)
+
+
 def write(piece, model, out, parts, bones):
     base = Nif(model)
     blocks, names = [bytes(block_of(base, i)) for i in range(len(base.blocks))], [b[0] for b in base.blocks]
+    if piece == "body":
+        at, block = dark_tray(base, place["posed"](model, bones))
+        blocks[at] = block
+    game = list(blocks)
     strings, kept, vanilla = painted(base.strings, model), len(blocks), len(place["posed"](model, bones))
     flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
 
@@ -144,7 +184,7 @@ def write(piece, model, out, parts, bones):
     blocks[0] = root[:at] + struct.pack("<I", count + len(added)) + root[at + 4:] + ints(*added)
     save(base, blocks, names, strings, out)
     check, back = Nif(out), place["posed"](out, bones)
-    if any(bytes(block_of(check, i)) != bytes(block_of(base, i)) for i in range(1, kept)):
+    if any(bytes(block_of(check, i)) != game[i] for i in range(1, kept)):
         raise SystemExit("FAIL: a vanilla block changed")
     if [q["bones"] for q in back[vanilla:]] != [[b] for _, b in groups]:
         raise SystemExit("FAIL: the added shapes do not read back")
@@ -180,7 +220,7 @@ def lamp(mods, outdir):
 
 
 def src_ok(shape):
-    """Whether we can carry this shape over. Of the effect shapes only the synth component's white end: the beacons' small glow stays out."""
+    """Whether we can carry this shape over. Of the effect shapes only the synth component's white end."""
     src, shader, _ = look_of(shape)
     return src.blocks[shader][0] == "BSLightingShaderProperty" or shape["of"][1] == "SynthChip:0"
 
