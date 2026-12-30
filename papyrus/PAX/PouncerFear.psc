@@ -4,6 +4,7 @@ Runs while the helmet is worn: an effect of its worn enchantment (build/bearowl.
 Speed matters (owner, 2026-12-30: the first version was late). Looking for enemies takes many script calls and most wait for a game frame, so
 they are listed beforehand, every Look seconds of a fight, and each is watched for OnDying, "begins to die". OnKill is the spare, for a kill
 that was not on the list.
+The look and sound are the Yao Guai roar's own (owner): its screen effect sits on an explosion with no damage, and the roar is one of two sounds.
 The cooldown is a timer, as in PAX:WhispererRoar: the game's clock restarts at every launch.}
 
 float Property Cooldown = 20.0 AutoReadOnly      ; seconds before the next one
@@ -18,7 +19,8 @@ Spell fear
 Actor[] near                                     ; the enemies of the last look, each watched for OnDying
 bool active
 bool cooling
-float dyingAt                                    ; when the last one began to die, until its OnKill comes; for the test message
+Explosion jolt
+Sound[] roars
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()
@@ -29,6 +31,10 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Debug.Notification("PAX fear: the spell is missing")
 		Return
 	EndIf
+	jolt = Game.GetForm(0x001073CC) as Explosion    ; YaoGuaiRoarFearImodExplosion
+	roars = new Sound[0]
+	roars.Add(Game.GetForm(0x00101AF7) as Sound)    ; NPCYaoGuaiTauntWarnA
+	roars.Add(Game.GetForm(0x0010222A) as Sound)    ; NPCYaoGuaiTauntWarnB
 	wearer = akTarget
 	near = new Actor[0]
 	cooling = false
@@ -105,28 +111,36 @@ Function Scare(Actor akVictim)
 	cooling = true                               ; at once, so a second kill meanwhile does not start another
 	float began = Utility.GetCurrentRealTime()
 	Actor[] herd = near
-	int caught = 0
-	int i = 0
-	While i < herd.Length
-		If herd[i] && herd[i] != akVictim
-			wearer.DoCombatSpellApply(fear, herd[i])
-			caught += 1
-		EndIf
-		i += 1
-	EndWhile
-	If caught == 0                               ; nobody left to scare: keep it for the next kill
+	int others = herd.Length
+	If herd.Find(akVictim) >= 0
+		others -= 1
+	EndIf
+	If others <= 0                               ; nobody left to scare: keep it for the next kill
 		cooling = false
 		Return
 	EndIf
 	StartTimer(Cooldown, CoolTimer)
+	int pick = Utility.RandomInt(0, 1)
+	If roars[pick]
+		roars[pick].Play(wearer)
+	EndIf
+	If jolt
+		wearer.PlaceAtMe(jolt, 1, false, false)
+	EndIf
+	int i = 0
+	While i < herd.Length
+		If herd[i] && herd[i] != akVictim
+			wearer.DoCombatSpellApply(fear, herd[i])
+		EndIf
+		i += 1
+	EndWhile
 	If Testing
-		Debug.Notification("PAX fear: " + caught + " caught in " + (Utility.GetCurrentRealTime() - began) + " s")
+		Debug.Notification("PAX fear: roar " + (pick + 1) + ", " + others + " caught in " + (Utility.GetCurrentRealTime() - began) + " s")
 	EndIf
 EndFunction
 
 Event Actor.OnDying(Actor akSender, Actor akKiller)
 	If akKiller == wearer
-		dyingAt = Utility.GetCurrentRealTime()
 		Scare(akSender)
 	EndIf
 EndEvent
@@ -135,10 +149,6 @@ Event Actor.OnKill(Actor akSender, Actor akVictim)
 	If akSender != wearer || !akVictim
 		Return
 	EndIf
-	If Testing && dyingAt > 0.0
-		Debug.Notification("PAX fear: the old trigger came " + (Utility.GetCurrentRealTime() - dyingAt) + " s later")
-	EndIf
-	dyingAt = 0.0
 	Scare(akVictim)
 EndEvent
 

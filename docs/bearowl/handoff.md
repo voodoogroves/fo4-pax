@@ -13,7 +13,8 @@ Plan: [`../second-look.md`](../second-look.md), "Pack Pouncer". `sheet.md` and `
 - **Fear on a kill: played, fast enough and good** (owner, 2026-12-30). `Testing` in `PouncerFear.psc` is still on.
 - **Built, no word on it yet:** one jet burst (`PouncerSputter.psc`), new words for the arms and helmet, drafts for the owner.
 - The look stays unless the owner says otherwise. The bleed readout is off (`READOUT`).
-- **Idea, parked (owner, 2026-12-30): fear on the landing,** when the vents go off, instead of or beside the kill. It has a drawback the owner likes. Not to build until the faster kill trigger is played.
+- **Built, not played: the Yao Guai's roar with the fear** (owner): its screen jolt and one of two sounds, picked at random until the owner chooses (`roars` in `PouncerFear.psc`).
+- **Fear stays on the kill only** (owner, 2026-12-30, once it was quick); fear on the landing was the other idea.
 - Quick rebuild: `build/pouncer-quick.sh`. Plugin from before: `work/backups/PAX-before-pouncer-second-look.esp`.
 
 ## Next
