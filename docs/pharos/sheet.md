@@ -20,6 +20,8 @@ Agreed with the owner, 2026-12-25. All of it is built; what was played says so b
 
 Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_APSunRegen` `0x00203A15`. Built 2026-12-26 (`build/materials.py`, `0x03000B68`), not played.
 
+**Draft, 2026-12-30:** no launchers, a lamp off center, lights on the torso, gun arms. Not settled, do not build; the lamp mockups are wanted: [`../second-look.md`](../second-look.md).
+
 ## Details
 - **The beacon's shelter:** every 5 seconds the helmet's script gives each friend within 14 m a spell of +50 / +50 that lasts 8, so it fades soon after they leave (`papyrus/PAX/PharosBeacon.psc`). Friends are whoever is not hostile, as for Bulwark's Guardian.
 - **Paint** (`models/makepharos.py`): the T-51 in bronze with verdigris in its hollows, matched to the Far Harbor diving suit, whose helmet and tank keep their own texture. The launchers and the lantern are tinted to match. A vanilla paint cannot change it.

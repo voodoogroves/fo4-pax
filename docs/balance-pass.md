@@ -6,6 +6,8 @@ Owner and assistant, in chat, 2026-12-24. **Planning only: nothing here is built
 
 Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it and the owner has not objected, or it is the assistant's reading of a short answer. Numbers are all starting guesses unless they say otherwise.
 
+**A second look started 2026-12-30:** [`second-look.md`](second-look.md), a draft. It does not replace anything here until the owner settles it.
+
 ## Why
 
 Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, Padded, Pneumatic). That made them alike, and it used up what the training should offer. (owner)

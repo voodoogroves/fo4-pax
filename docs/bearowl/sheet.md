@@ -20,6 +20,8 @@ Why: a predator's paint (owner, 2026-12-26). Effect only, our own copy without t
 
 No tether: every piece works without the Pouncer torso.
 
+**Draft, 2026-12-30:** fear on the helmet, tuned bleed on both arms. Not settled, do not build: [`../second-look.md`](../second-look.md).
+
 ## Details
 - **Leap is on every jump** (owner), so most jumps set off the power armor landing and both vents. The jump bonus was dropped once for that; bringing it back is on purpose. 3x is the starting guess, 4x the other choice (`LEAP` in `build/bearowl.py`).
 - **The jetpack sputters at each jump** (owner's idea, 2026-12-24): three short coughs of the vanilla jetpack's flame, then a hiss. Looks only (`PouncerSputter.psc`).

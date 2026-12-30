@@ -19,6 +19,8 @@ Why: weak protection and a lot of health is already its job (owner, 2026-12-26).
 
 No tether: every piece works without the Scrappy torso.
 
+**Draft, 2026-12-30:** a gun suit instead of a puncher, with new arms. Not settled, do not build: [`../second-look.md`](../second-look.md).
+
 ## Details
 - **Block or bash (owner, 2026-12-24):** a gun cannot block, so a bash with a gun sets it off too, hit or miss. Shared script: `papyrus/PAX/Defend.psc`.
 - **Optimized Bracers join the shotguns** (owner, 2026-12-24): the guns are fun but not strong enough to fill a torso alone. It is off the mod's home slot (left leg) on purpose.
