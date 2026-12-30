@@ -1,6 +1,23 @@
 # PAX production spec
 
-How any PAX suit is built. What is special about one suit is in its sheet (`docs/<folder>/sheet.md`). Each rule is marked **proven** (played or read back) or **to prove**.
+How any PAX suit is built. What is special about one suit is in its sheet (`docs/<folder>/sheet.md`). Lines are marked **proven** (played or read back) or **to prove**.
+
+## Rules and guidelines
+
+Owner, 2026-12-30. The test: what happens if we ignore it?
+
+- **A rule:** something breaks (the game, a save, crafted pieces, another mod, someone's work). If an idea needs to break one, stop and talk about it.
+- **A guideline:** the suit only plays, looks or feels different. **The owner's newest word wins:** go with it, say in one line what it replaces, and update the pages it touches. It is not a conflict.
+- **Not sure which, or confused:** talk about it with the owner.
+- **A warning says how sure it is:** "breaks" (seen in game or read in the files), "might" (a guess), or "differs from before" (only a note).
+
+**The rules:**
+
+1. Everything under "Records" below: ids, id blocks, no vanilla overrides, no F4SE, content we use is listed as a requirement.
+2. The words in `text.md` are the owner's. Do not rewrite them unasked.
+3. Workspace rules (Rhodes `CLAUDE.md` and `docs/decisions.md`), such as never committing to `main`.
+
+**Everything else here is a guideline,** and so are the [balance pass](balance-pass.md) (home slots, one thing per piece, what stacks, repeating a training), the sheets and the lines in [`decisions.md`](decisions.md), unless one says that something breaks. A "locked" suit is a guideline too. What is written about how the game behaves is neither: it is a finding, and only a new test changes it.
 
 ## The sets
 
@@ -57,7 +74,7 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 - Every set has `docs/<folder>/text.md`: names, descriptions, recipe text and a plain `abilities` line per piece. **The owner edits it.** The build reads it (`build/settext.py`) and stops on a missing or misspelled line. *Proven: the plugin came out the same after the move.*
 - **Every piece is named `<Set> <Piece>`** (owner asked for one style, 2026-12-27): "Bulwark Torso", "Cherry Bomb Left Arm". Capitals on each word, no frame, no adjective from a built-in mod (`mod_words=False` in `naming()`).
-- `abilities` lines do not show in the game. When the owner changes one, the next session on that set updates the sheet and the code to match, and asks if the change breaks a rule here.
+- `abilities` lines do not show in the game. When the owner changes one, the next session on that set updates the sheet and the code to match, and says which guideline it changes. It asks first only if the change breaks a rule.
 - `build/text-quick.sh` rebuilds only the words and installs them.
 - No effect says "Needs the `<set>` torso" any more; take that line out with the tether.
 
@@ -85,8 +102,8 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 Neither exists yet:
 
-- Fail when a special effect is on a limb, or a moved mod is off its home slot, and it is not a listed exception.
-- Fail on a duplicate id, or an id outside its set's block.
+- Fail on a duplicate id, or an id outside its set's block (a rule).
+- List, without failing, a special effect on a limb or a moved mod off its home slot (guidelines).
 
 ## Models
 

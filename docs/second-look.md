@@ -43,7 +43,8 @@ It need not be a puncher: its block is also a gun (owner). "Maybe" settled (owne
 - **Keep the double health on every piece (owner).** It is written on the pieces themselves (`TORSO`, `ARM` and `LIMB` in `build/build_plugin.py`, then +10% in `build/materials.py`), not on an arm mod, so new arm mods must leave those numbers alone. Built today at about two and a half times a Raider II piece.
 - **Turned down:** a second shotgun fired by the left arm (owner).
 - **The text says two shotguns fire, the script fires one blast for one shell** (`TorsoVolley.psc`). Two shells would make the text true.
-- **Open:** are the shotguns strong enough to hold the torso alone? On 2026-12-24 they were not (owner).
+- **Open, for Scrappy's session:** are the shotguns strong enough to hold the torso alone? On 2026-12-24 they were not (owner). They work as they do now because an earlier version stacked too much with the bleed and poison the suit had then (owner, 2026-12-30); the draft has neither, so they may get another look.
+- **Read from the script, not played:** eight of the nine pellets are fired from invisible points, not by the wearer, and `TorsoVolley.psc` sets their spread. So the right arm's tighter hip fire probably does not reach them.
 - **Some looks will likely be redone (owner):** the brick and the blade on the arms matter less on a gun suit. A lot of work went into them, so keep the models and their scripts (proposed): they could suit a melee suit or Kaiju later.
 - **Arm looks to try (proposed):** left, a padded rest or strap that steadies the gun; right, a welded brace along the forearm. The rest of the suit stays.
 - **If it is settled,** the sheet's job line and the recipes change too: the sledgehammer and machete are ingredients today.
@@ -74,7 +75,7 @@ A spooky, Lovecraftian being of branches, horns and bones that brings madness (o
 
 | Piece | Now | Draft |
 |---|---|---|
-| Helmet | A kill makes enemies flee; +10 to pacify | A kill makes enemies attack each other (owner), with a cooldown, 20 s to start (proposed). The fear may go to Pack Pouncer (owner: maybe) |
+| Helmet | A kill makes enemies flee; +10 to pacify | A kill makes enemies attack each other (owner), with a cooldown, 20 s to start (proposed). The +10 to pacify goes, on purpose (owner, 2026-12-30). The fear may go to Pack Pouncer (owner: maybe) |
 | Torso | Frenzy pulse on a block or bash; under 20% health, slowed time and half damage | The escape stays (owner). Proposed: dropping under 20% also sends out the frenzy, and the block or bash trigger goes |
 | Limbs | Stealth; Sleek on the legs | Open. The owner is not sure stealth matters here |
 
@@ -120,7 +121,7 @@ One idea, not discussed (proposed): the two never meet today, so let tools **pla
 
 ## To check on the Deck
 
-1. Do recoil and reload speed work from an arm without the script extender? Nexus mods do both: ACTUALIZED Power Armor Mechanics (69751) for recoil, Power Armor Enhancements (21708) for reload.
+1. Do recoil and reload speed work from an arm without the script extender? Nexus mods do both: ACTUALIZED Power Armor Mechanics (69751) for recoil, Power Armor Enhancements (21708) for reload. The offline Creation Kit wiki lists a perk entry point for hip-fire spread, but none was found for recoil or reload speed, so try these two in the first suit session that needs one.
 2. Does tighter hip fire work from an arm, and does it reach the torso's own shotguns?
 3. Does faster reload work on the harpoon gun, in first and third person?
 4. Does a spinning Shredder minigun set off Scrappy's shotguns? `Defend.psc` listens for `HitFrame` whenever a gun is out. Wear the torso, carry shells, spin it beside something.
