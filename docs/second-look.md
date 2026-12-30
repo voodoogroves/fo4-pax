@@ -72,7 +72,7 @@ The pole and the recon sight on the arm felt like a stretch; the all-around ligh
 
 ## Dark Whisperer: back to the source
 
-A spooky, Lovecraftian being of branches, horns and bones that brings madness (owner). The name can be tweaked (owner); ideas: Whisperwood, Old Growth, The Hollow (proposed).
+A spooky, Lovecraftian being of branches, horns and bones that brings madness (owner). The name can be tweaked (owner); ideas: Whisperwood, Old Growth, The Hollow (proposed). **Newer, names and horns: [`whisperer/black-goat.md`](whisperer/black-goat.md).**
 
 | Piece | Now | Draft |
 |---|---|---|
