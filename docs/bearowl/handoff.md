@@ -10,7 +10,7 @@ Updated: 2026-12-30. Worktree: `work/wt-pouncer`, branch `feature/pouncer-second
 ## Second look, in progress (2026-12-30)
 Plan: [`../second-look.md`](../second-look.md), "Pack Pouncer". `sheet.md` and `text.md` are up to date with it.
 - **Bleed on the arms: built, played, settled** (owner, 2026-12-30): 4 a second for 3 seconds, 8 with both arms, and every punch adds another.
-- **Built and installed, not played:** fear on a kill (`PouncerFear.psc`, `fear` in `build/bearowl.py`), one jet burst (`PouncerSputter.psc`), new words for the arms and helmet, drafts for the owner.
+- **Built, not played:** fear on a kill (`PouncerFear.psc`, `fear` in `build/bearowl.py`), one jet burst (`PouncerSputter.psc`), new words for the arms and helmet, drafts for the owner.
 - The look stays unless the owner says otherwise. The bleed readout is off (`READOUT`).
 - Quick rebuild: `build/pouncer-quick.sh`. Plugin from before: `work/backups/PAX-before-pouncer-second-look.esp`.
 
