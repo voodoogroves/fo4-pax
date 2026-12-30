@@ -1,11 +1,19 @@
 # Pack Pouncer: handoff
 
 Phase: Prototype
-Updated: 2026-12-24. No active branch; everything built is in `main`.
+Updated: 2026-12-30. Worktree: `work/wt-pouncer`, branch `feature/pouncer-second-look`.
 
 - **State:** the new layout in [`sheet.md`](sheet.md) is built and installed. **Played and working (2026-12-24):** the leap and the sputtering jetpack. The rest is not played. Models and look did not change.
 - **Files:** `build/bearowl.py` (`LEAP`, `HIDDEN`, `SLOT`), `papyrus/PAX/PouncerSputter.psc`, `models/writebearowl.py`
 - **What it should be:** [`sheet.md`](sheet.md).
+
+## Second look, in progress (2026-12-30)
+Plan: [`../second-look.md`](../second-look.md), "Pack Pouncer". `sheet.md` and `text.md` are up to date with it.
+- **Bleed on the arms: built, played, settled** (owner, 2026-12-30): 4 a second for 3 seconds, 8 with both arms, and every punch adds another.
+- **Fear on a kill, its roar and jolt, and the single jet burst: built, played, settled** (owner, 2026-12-30). The two roars stay at random. Test messages are off.
+- **Left:** the owner's pass over the new words for the arms and helmet (`text.md`), and the open boxes in the sheet's play checklist: companions and settlers, a kill by bleeding, save and reload.
+- **Fear stays on the kill only** (owner, 2026-12-30, once it was quick); fear on the landing was the other idea.
+- Quick rebuild: `build/pouncer-quick.sh`. Plugin from before: `work/backups/PAX-before-pouncer-second-look.esp`.
 
 ## Next
 **No launch per change:** the checks are on the list in [`../play-session.md`](../play-session.md).

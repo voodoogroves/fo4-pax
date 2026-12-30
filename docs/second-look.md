@@ -100,6 +100,8 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 
 ## Pack Pouncer: leap, blast, claw
 
+**Built 2026-12-30;** [`bearowl/sheet.md`](bearowl/sheet.md) is right where it differs from the draft below. The bleed is 4 a second for 3 seconds an arm (owner), played: the arms add up and punches stack.
+
 **Its defense is fear and jumping. A big opener, bleed second, run and jump away if needed (owner).** Leap in, both vents go off, claw them so they bleed, and a kill sends the rest running.
 
 | Piece | Now | Draft |
