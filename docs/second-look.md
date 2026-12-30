@@ -48,15 +48,35 @@ It need not be a puncher: its block is also a gun (owner). "Maybe" settled (owne
 - **Arm looks to try (proposed):** left, a padded rest or strap that steadies the gun; right, a welded brace along the forearm. The rest of the suit stays.
 - **If it is settled,** the sheet's job line and the recipes change too: the sledgehammer and machete are ingredients today.
 
+## Pharos: a harpooner in a lighthouse
+
+The pole and the recon sight on the arm felt like a stretch; the all-around light and the rest of the look are good (owner). Picture it with a harpoon gun (owner). In play: aim to tag them, harpoon one and reload fast, bash when they reach you (proposed).
+
+| Piece | Now | Draft (the owner said yes to writing it down) |
+|---|---|---|
+| Helmet | Beacon: allies nearby get +50 / +50 | No change; the light moves to the new lamp |
+| Torso | Two flashbangs from the tubes on a block or gun bash, Medic Pump | A flash at the suit staggers **enemies only** (owner) on a block or gun bash; all around the wearer (proposed, owner has no preference); still 10 s cooldown. Medic Pump stays. **No launchers** (owner) |
+| Left arm | Recon Sensors, scope | **Faster reload; tighter hip fire if reload does not work.** Gauges and valve stay (proposed) |
+| Right arm | Sensor Array (Perception), scopes | Marking (Recon Sensors), no scope. Perception goes |
+| Legs | Calibrated Shocks | No change |
+
+- **Lamp off center on the back, left or right (owner).** The Deck mocks up two (owner): **A,** a caged ship's lantern hanging from a short curved bracket (proposed); **B,** today's lighthouse lamp and pole, moved off center. Draw both behind the left shoulder and one on the right to compare: the third-person camera sits over the right shoulder (proposed). Show the chest lamps in each.
+- **A bunch of lights on the torso (owner):** three to five round ship's lamps that glow (proposed). They cannot cast light: only a headlamp model can (`pharos/notes.md`). Making them flare with the flash is not tested.
+- **The light can hang off another bone,** as Sapper's does from `R_Pauldron` (`shoulder_lamp`, played). It then no longer turns with the head.
+- **Keep clear of the round valve in the middle of the back:** it turns when you get in (`sapper/sheet.md`).
+- **Why reload:** the harpoon gun fires one shot, then reloads slowly. Recoil hardly matters on it, and it takes no scope, so Stabilized would do nothing.
+- **If it is settled:** the Manwell Rifle requirement should go with the long scope, and the right arm's Orange Mentats (there for Perception) need a new home or go.
+- **Open (proposed):** should the beacon shelter the wearer too, perhaps at half strength?
+
 ## To check on the Deck
 
 1. Do recoil and reload speed work from an arm without the script extender? Nexus mods do both: ACTUALIZED Power Armor Mechanics (69751) for recoil, Power Armor Enhancements (21708) for reload.
 2. Does tighter hip fire work from an arm, and does it reach the torso's own shotguns?
-3. Does a spinning Shredder minigun set off Scrappy's shotguns? `Defend.psc` listens for `HitFrame` whenever a gun is out. Wear the torso, carry shells, spin it beside something.
+3. Does faster reload work on the harpoon gun, in first and third person?
+4. Does a spinning Shredder minigun set off Scrappy's shotguns? `Defend.psc` listens for `HitFrame` whenever a gun is out. Wear the torso, carry shells, spin it beside something.
 
 ## Said about the other suits, not worked out yet (owner)
 
 - Keep a taunt or mind effect on suits: roar, fear and frenzy all stay somewhere.
 - **Pack Pouncer:** maybe gets the fear.
 - **Dark Whisperer:** frenzy on a kill. The suit may be rebuilt; the look stays.
-- **Pharos:** the pole and the recon sight on the arm look like a stretch. The all-around light and the rest of the look are good.
