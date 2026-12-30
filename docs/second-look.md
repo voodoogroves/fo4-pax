@@ -98,11 +98,11 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 
 ## Pack Pouncer: leap, blast, claw
 
-**Its defense is fear and jumping (owner).** Leap in, both vents go off, claw them so they bleed, and a kill sends the rest running.
+**Its defense is fear and jumping. A big opener, bleed second, run and jump away if needed (owner).** Leap in, both vents go off, claw them so they bleed, and a kill sends the rest running.
 
 | Piece | Now | Draft |
 |---|---|---|
-| Helmet | Bite: punches bleed | **Fear** (owner): a kill makes enemies nearby run (proposed trigger; the effect is Dark Whisperer's today) |
+| Helmet | Bite: punches bleed | **Fear** (owner): **just the kill** sets it off (owner), and enemies nearby run. No second trigger at low health. The effect is Dark Whisperer's today |
 | Torso | Leap, 3x jump; three short coughs of jet flame | Leap stays, with a small jetpack burst on the jump (owner). It exists and was played 2026-12-24 (`PouncerSputter.psc`); proposed: one bigger burst instead of three coughs |
 | Arms | Hydraulic Bracers | **Rusty Knuckles on both, tuned (owner): each arm 3 bleed a second for 4 seconds** |
 | Legs | Explosive Vent on both | No change: **the blast on both is the trick, then punch** (owner) |
