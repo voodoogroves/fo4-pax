@@ -22,6 +22,8 @@
 
 Why: the T-51 was picked because only it has this paint. Explosive Shielding was the other choice; the planned Dense arm already covers blasts (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_Railroad` `0x0023AB91`. Built 2026-12-26 (`build/materials.py`, `0x03000B67`), played and working the same day.
 
+**Note, 2026-12-30:** maybe a larger rebuild; nothing decided: [`../second-look.md`](../second-look.md).
+
 ## Gaps
 1. Not everything is played; what is left is in [`handoff.md`](handoff.md).
 2. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.

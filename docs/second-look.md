@@ -112,6 +112,12 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 - **Use our own copies, one per arm** (proposed): two of the vanilla mod may count once, and its numbers cannot change without changing every Rusty Knuckles in the game.
 - **Given up:** 30 unarmed damage from the two Hydraulic Bracers.
 
+## Sapper: maybe a larger rebuild
+
+Not worked out. **Maybe a larger rebuild (owner):** the suit feels lifeless. The tool idea and the bomb sight are liked and stay (owner).
+
+One idea, not discussed (proposed): the two never meet today, so let tools **plant charges**. A tool hit or a Railway Rifle spike sticks a small charge to an enemy; it goes off a few seconds later and sets off whatever the sight has lit up nearby.
+
 ## To check on the Deck
 
 1. Do recoil and reload speed work from an arm without the script extender? Nexus mods do both: ACTUALIZED Power Armor Mechanics (69751) for recoil, Power Armor Enhancements (21708) for reload.
