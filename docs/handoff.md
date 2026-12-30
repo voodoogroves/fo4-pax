@@ -2,11 +2,13 @@ Phase: Prototype
 
 # Handoff: PAX
 
-Updated 2026-12-29. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
+Updated 2026-12-30. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
 
 **The reset is written.** Bulwark's sheet and `text.md` hold the balance pass (2026-12-24). One step is left before the first line can say Production: a fresh Sonnet session passes the cold read (**produce** Bulwark, saying what it would build without building).
 
 **Read [`balance-pass.md`](balance-pass.md) before working on any suit or the training** (owner, 2026-12-24). It is the newer plan for what every piece does, it is not built, and it wins over the sheets until each one is updated. Do not run the cold read against the old sheet.
+
+**A second look at the suits started 2026-12-30: [`second-look.md`](second-look.md), a draft.** Work through it one suit at a time, with the owner; what stacks with what is decided there, suit by suit. Bulwark, Berserker, Cherry Bomb and Big Brother work as they are (owner). **Scrappy Raider, Pharos, Dark Whisperer, Pack Pouncer and Sapper may change**, so read their part of it before working on them, and do not build from it until the owner settles that suit.
 
 ## Sets, one at a time
 
@@ -40,11 +42,11 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 
 1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
 2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
-3. **Reshaping the built suits is done**; all of it is in `main` and waits for the check session.
+3. **The second look, one suit a session** ([`second-look.md`](second-look.md)): Scrappy Raider, Pharos, Dark Whisperer, Pack Pouncer, Sapper. The first reshaping of all nine is built and in `main`.
 4. **Materials:** built 2026-12-26 for all nine suits (`build/materials.py`), not played; their checks are in the check session.
 5. Sapper: a look at the satchel and the lamp's depth, then the words ([handoff](sapper/handoff.md)). Pharos: only the words are left ([handoff](pharos/handoff.md)).
 6. **Tapes and training** are in `main` and played (owner, 2026-12-28): ten tapes in the world, every spot checked ([tape plan](collection/tape-plan.md)), in hazard orange and bone; six trainings, paid with Peace Dividends ([points](perks/points.md)). Left: the words, in a session of their own ([tapes](tapes/text.md), [training](training/text.md)).
-7. **The one check session** for everything: [`play-session.md`](play-session.md).
+7. **The one check session:** [`play-session.md`](play-session.md). The five suits in the second look wait until they are settled; the other four, the tapes and the training can be checked any time.
 8. **The scavenger hunt:** in PAX with Pax's Place, played ([handoff](hunt/handoff.md)). The test plugin PAX2 now holds Mercury's look.
 
 ## Not PAX
