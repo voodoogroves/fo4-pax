@@ -22,6 +22,7 @@ for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
 for n in ("arm", "leg", "body", "helmet"):      # the Institute paint
     BRUSH.files["materials/actors/powerarmor/x1%s01.bgsm" % n] = SRC + "/materials/actors/powerarmor/x01%sinst.bgsm" % n
+LOOSE = runpy.run_path(HERE + "/writekaiju.py")["loose"]
 COLS = [(0, c) for c in ((150, 150, 155), (225, 120, 40), (110, 200, 255), (110, 200, 255), (225, 245, 255), (165, 222, 255), (225, 245, 255))]
 UP = (0, 0, 1)
 PARTS = [("applicator", "props/institute/institute_applicator01"), ("sensor", "props/institute/institute_sensor01"),
@@ -32,6 +33,7 @@ PARTS = [("applicator", "props/institute/institute_applicator01"), ("sensor", "p
 
 def draw(kit, name, size, views):
     T["VIEWS"][:] = views
+    kit = [p for p in kit if "card" not in p[1][0]]
     os.makedirs(OUT, exist_ok=True)
     T["render"](kit, size, "%s/%s.png" % (OUT, name), COLS)
     print("%s/%s.png" % (OUT, name))
@@ -106,8 +108,10 @@ def hoses(r, g, b):
 DIRT = (134 / 177, 118 / 174, 88 / 170)                    # the suit's dirt against its clean white, measured on its texture
 PANEL = (367 / 512, 57 / 512, 457 / 512, 216 / 512)        # the recessed panel on the box's front, which is only painted on: its corners on the texture
 GRIME, GRIME_REACH = .85, 1.1                              # how strong at its worst, and how far from an edge, in the Institute box's own units
+SUNK = .3                                                  # how deep the sensors' backs lie in the shin, so their ends do not float where it curves away
 SENSOR, LENGTH, GAP = .65, .9, .55                          # of the game's own size: width and depth, length; and the gap from a sensor's side to its rib
 APPLICATOR = .54                                           # sunk .35 deeper than first set (.97 to .32 below): their edges stood up to .26 off the arm
+HUB, HUB_TILT = (-3.1, 10.12), .1                          # the middle of the ankle hub (y, z), between its inner and outer rims, and how far its face turns up
 PUCK = .54                                                 # the ankle pucks, of the sports car tail light's size: 6 across; Cherry Bomb's are .30
 LED = .42                                                  # the blue lights: radius
 # The middle of each light fitting and the way it faces, measured on the model (the suit's left and right are not exact mirrors).
@@ -214,7 +218,7 @@ def look(parts_only=False):
             raise SystemExit("no armor from %s along %s" % (a, d))
         return add(a, d, best)
 
-    def part(path, at, X, Y, Z, k, how=None, skip=(), above=None, on=None, film=0, panel=None):
+    def part(path, at, X, Y, Z, k, how=None, skip=(), above=None, on=None, film=0, panel=None, drop=None, middle=None):
         """A model with its own x, y and z axes turned to X, Y and Z and its middle at `at`. `k` is one size, or one for each axis."""
         k = k if isinstance(k, tuple) else (k,) * 3
         qs = [q for q in Nif(SRC + "/meshes/" + path + ".nif").shapes() if not q["name"].startswith(skip or ("-",))]
@@ -224,29 +228,40 @@ def look(parts_only=False):
                 q["paint"] = bytes(int(min(255, sum(q["paint"][i:i + 3]) / 3) * c) for i in range(0, len(q["paint"]), 3) for c in (1, .983, .96))      # bluish: to the suit's white
         vs = [v for q in qs for v in q["verts"] if above is None or v[2] > above]
         mid = [(min(v[a] for v in vs) + max(v[a] for v in vs)) / 2 for a in range(3)]
+        mid = middle or mid
         on, dirty = on or rides(at), {}
         if how == "Grimy":                                       # shapes that share a texture get it dirtied once
             for tex in {id(q["paint"]): q["paint"] for q in qs}.values():
                 dirty[id(tex)] = grime([q for q in qs if q["paint"] is tex], film, panel)
         for q in qs:
             tr = [t for t in q["tris"] if above is None or min(q["verts"][i][2] for i in t) > above]
+            if drop:
+                tr = [t for piece in LOOSE(q["verts"], tr) if not drop([q["verts"][i] for t in piece for i in t]) for t in piece]
             turned = [tuple(at[a] + sum(k[i] * (v[i] - mid[i]) * (X, Y, Z)[i][a] for i in range(3)) for a in range(3)) for v in q["verts"]]
             kit.append((1, (dict(q, verts=turned, ids=range(len(turned)), on=on, how={RED: "Red", GREEN: "Green", "Grimy": "Grimy"}.get(how, ""), paint=(dirty[id(q["paint"])] if dirty else tint(q["paint"], how)) if how else q.get("paint", (150, 150, 155))), tr)))
+
+    def halo(c, n, up, r, shade, on):
+        """A small soft glow on a flat card facing `n` (the writer gives it the tapes' round glow texture). The pictures leave it out."""
+        u, w = norm(cross(up, n)), up
+        kit.append((shade, ({"verts": [c] + [add(add(c, u, r * math.cos(k * math.pi / 8)), w, r * math.sin(k * math.pi / 8)) for k in range(16)], "tris": [], "name": "halo",
+                             "on": on, "lit": shade, "card": (c, u, w, r)}, [(0, 1 + k, 1 + (k + 1) % 16) for k in range(16)])))
 
     def led(a, d):
         """A small round bulb in the middle of a fitting: a blue skirt and a pale cap."""
         around = [hit(add(a, w, .25), d) for w in ((1, 0, 0), (-.5, 0, .87), (-.5, 0, -.87))]
         n = norm(cross(add(around[1], around[0], -1), add(around[2], around[0], -1)))
         n = n if dot(n, d) < 0 else tuple(-x for x in n)
-        c = hit(a, d)
-        u = norm(cross(n, UP))
+        bulb(hit(a, d), n, LED)
+
+    def bulb(c, n, LED, on=None):
+        u = norm(cross(n, UP) if abs(n[2]) < .9 else cross(n, (0, 1, 0)))
         w = cross(n, u)
         ring = lambda deg: [add(add(add(c, n, LED * math.sin(math.radians(deg)) - .05), u, LED * math.cos(math.radians(deg)) * math.cos(k * math.pi / 6)),
                                 w, LED * math.cos(math.radians(deg)) * math.sin(k * math.pi / 6)) for k in range(12)]
         band = lambda at: [t for k in range(12) for j in ((k + 1) % 12,) for t in ((at + k, at + 12 + k, at + 12 + j), (at + k, at + 12 + j, at + j))]
-        on, bulb = rides(c), len(kit)
-        kit.append((3, ({"verts": ring(0) + ring(25) + ring(48), "tris": [], "name": "led", "on": on, "bulb": bulb, "lit": 3}, band(0) + band(12))))
-        kit.append((5, ({"verts": ring(48) + ring(70) + [add(c, n, LED - .05)], "tris": [], "name": "led", "on": on, "bulb": bulb, "lit": 5},
+        on, number = on or rides(c), len(kit)
+        kit.append((3, ({"verts": ring(0) + ring(25) + ring(48), "tris": [], "name": "led", "on": on, "bulb": number, "lit": 3}, band(0) + band(12))))
+        kit.append((5, ({"verts": ring(48) + ring(70) + [add(c, n, LED - .05)], "tris": [], "name": "led", "on": on, "bulb": number, "lit": 5},
                         band(0) + [(12 + k, 12 + (k + 1) % 12, 24) for k in range(12)])))
 
     for s in (1, -1):
@@ -259,17 +274,29 @@ def look(parts_only=False):
             near = edge + .15 * way
             slant = norm(add(front(near + 1.5 * way, 35), front(near, 35), -1)) if way else (0, 0, 0)
             x = near + way * off * abs(slant[0])
-            p, q = front(x, 40), front(x, 30)
-            up = norm(add(p, q, -1))
+            c, up = front(x, 35), norm(add(front(x, 40), front(x, 30), -1))
             across = add(front(x + .8, 35), front(x - .8, 35), -1)
+            for _ in range(3):                                   # the shin curves: lay it on the best flat fit of the armor under its whole length
+                out = norm(cross(up, across) if cross(up, across)[1] > 0 else cross(across, up))
+                side = norm(cross(up, out))
+                rows = [(t, w, dot(add(hit(add(add(add(c, up, t), side, w), out, 8), tuple(-k for k in out), legs), c, -1), out)) for t in range(-5, 6) for w in (-.7, 0, .7)]
+                tilt, roll = (sum(q[k] * q[2] for q in rows) / sum(q[k] ** 2 for q in rows) for k in (0, 1))
+                rise = sum(q[2] for q in rows) / len(rows)
+                c, up, across = add(c, out, rise), norm(add(up, out, tilt)), add(side, out, roll)
             out = norm(cross(up, across) if cross(up, across)[1] > 0 else cross(across, up))
-            part("props/institute/institute_sensor01", add(front(x, 35), out, 1.5 * SENSOR), norm(cross(up, out)), up, out, (SENSOR, LENGTH, SENSOR), GREEN,
-                 on=("rleg", "RLeg_Calf") if s > 0 else ("lleg", "LLeg_Calf"))
+            up = norm(add(up, out, -dot(up, out)))
+            at, on = add(c, out, 1.4 * SENSOR - SUNK), ("rleg", "RLeg_Calf") if s > 0 else ("lleg", "LLeg_Calf")
+            part("props/institute/institute_sensor01", at, norm(cross(up, out)), up, out, (SENSOR, LENGTH, SENSOR), GREEN, on=on)
+            tip = add(at, up, 7.12 * LENGTH + .08)
+            halo(tip, up, out, 1.7, 8, on)                       # over the green end, and standing behind it for who looks from the front
+            halo(add(tip, up, -.1), out, up, 1.7, 8, on)
         p, q = hit((60 * s, -5.6, 102.3), (-s, 0, 0)), hit((60 * s, .2, 86.4), (-s, 0, 0))      # the owner's red line, along the forearm
         up = norm(add(p, q, -1))
         out = norm(cross((0, s, 0), up))
         for z in (103.0, 94.9, 87.0):                            # the middle of each section: rim 106.8, ribs 99.2 and 90.7, rim 83.4 on that line
-            part("props/institute/institute_applicator01", add(hit((60 * s, -5.6 + (102.3 - z) * .365, z), (-s, 0, 0)), out, .32 * APPLICATOR), norm(cross(up, out)), up, out, APPLICATOR, RED)
+            c = add(hit((60 * s, -5.6 + (102.3 - z) * .365, z), (-s, 0, 0)), out, .32 * APPLICATOR)
+            part("props/institute/institute_applicator01", c, norm(cross(up, out)), up, out, APPLICATOR, RED)
+            halo(add(c, out, 2.4 * APPLICATOR + .06), out, up, 1.7, 9, rides(c))
     for c, n in FITTINGS:
         led(add(c, n, 2), tuple(-x for x in n))
     for c, n in STUDS:
@@ -298,10 +325,14 @@ def look(parts_only=False):
     b = add(p, ahead, 2.5)
     print("Stealth Boy at", [round(c, 1) for c in p], "on", on, "leaning %.0f degrees" % math.degrees(math.atan2(rise[1], rise[2])))
     part("setdressing/institute/institutecontainer01", b, (1, 0, 0), tuple(-c for c in rise), ahead, (.28, .28, .42), "Grimy", on=on, panel=PANEL)
-    part("props/stealthboy01", add(b, rise, 2.75), (-1, 0, 0), tuple(-c for c in ahead), rise, .37, None, ("StealthBoy01:18", "Object6668", "Object6674"), 14.5, on=on)
+    top, k = add(b, rise, 2.75), .37
+    # Without its front rail, which lay half in the box and showed as a dark bar (owner), and without its red button.
+    part("props/stealthboy01", top, (-1, 0, 0), tuple(-c for c in ahead), rise, k, None, ("StealthBoy01:18", "Object6668", "Object6674", "Object6672"), 14.5, on=on, middle=(-.365, .211, 16.757),
+         drop=lambda vs: max(v[1] for v in vs) < -4.5 and min(v[1] for v in vs) < -5.2)
+    bulb(add(add(add(top, (-1, 0, 0), 4.1 * k), ahead, 2.35 * k), rise, 1.38 * k), rise, .26, on)      # in the button's place: a small blue LED
     # The synth component: standing in the tray in FRONT of the helmet (the owner's X), on the wearer's left between the middle beam and the round knob.
     # Plug down, so the white rounded end shows: the end people know (owner).
-    p, face, down = (-3.4, 15.4, 128.1), norm((-.31, .95, 0)), (0, 0, -1)
+    p, face, down = (-3.5, 15.75, 127.5), norm((-.31, .95, 0)), (0, 0, -1)
     part("props/synthchip/synthchip", p, down, cross(face, down), face, .7, "Grimy", on=("body", rides(p)[1]), film=.55)
     # Pucks: Cherry Bomb's heel light in blue, one in the round hub on the outside of each ankle: the sports car's tail light collar and our own low dome.
     car = next(q for q in Nif(CAR).shapes() if q["name"] == "SportsCar01:2")
@@ -309,15 +340,16 @@ def look(parts_only=False):
     if len(ring) < 20:
         raise SystemExit("FAIL: the tail light's collar is not where expected")
     for s in (1, -1):
-        hub = hit((60 * s, -2.75, 10.55), (-s, 0, 0))         # the hub's floor is the bare frame's
+        hub = hit((60 * s, HUB[0], HUB[1]), (-s, 0, 0))         # the hub's floor is the bare frame's
         if not 27 < abs(hub[0]) < 29:
             raise SystemExit("FAIL: the puck is not in the ankle hub: %s" % (hub,))
         on = ("rleg" if s > 0 else "lleg", rides(hub)[1])
         print("puck at", [round(c, 1) for c in hub], "on", on)
-        at = lambda x, y, z: (hub[0] + s * (x - .1), hub[1] + s * y, hub[2] + z)      # the car's own axes, turned (not mirrored) to face out
+        face, rise = norm((s, 0, HUB_TILT)), norm((-s * HUB_TILT, 0, 1))
+        at = lambda x, y, z: add(add(add(hub, face, x - .45), (0, s, 0), y), rise, z)      # the car's own axes, turned (not mirrored) to face out as the hub does
         kit.append((1, (dict(car, verts=[at(PUCK * (v[0] - 216.62), PUCK * (v[1] - 86.06), PUCK * (v[2] - 41.92)) for v in car["verts"]], ids=range(len(car["verts"])), on=on, how=""), ring)))
-        rings = [(4.95, 1.1), (4.6, 2.0), (3.8, 2.8), (2.7, 3.4), (1.4, 3.75)]      # radius and height, in the car's units
-        verts = [at(PUCK * h, PUCK * q * math.cos(k * math.pi / 12), PUCK * q * math.sin(k * math.pi / 12)) for q, h in rings for k in range(24)] + [at(PUCK * 3.85, 0, 0)]
+        rings = [(4.95, 1.1), (4.6, 1.6), (3.8, 2.05), (2.7, 2.35), (1.4, 2.52)]      # radius and height, in the car's units
+        verts = [at(PUCK * h, PUCK * q * math.cos(k * math.pi / 12), PUCK * q * math.sin(k * math.pi / 12)) for q, h in rings for k in range(24)] + [at(PUCK * 2.57, 0, 0)]
         band = lambda n: [t for k in range(24) for a, b in ((24 * n + k, 24 * n + (k + 1) % 24),) for t in ((a, b, b + 24), (a, b + 24, a + 24))]
         for shade, tris in ((4, band(0) + band(1)), (6, band(2)), (7, band(3) + [(96 + k, 96 + (k + 1) % 24, 120) for k in range(24)])):
             kit.append((shade, ({"verts": verts, "tris": [], "name": "puck", "on": on, "lit": shade}, tris)))

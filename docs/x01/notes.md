@@ -148,12 +148,24 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **The blue LEDs pulse as the holotapes' light does:** `pulse()` and `PULSE` come from `models/tapeled.py`, one slow swell every 3 seconds; it runs by itself, no script.
 - **Ankle pucks:** Cherry Bomb's heel light in the LEDs' blue, in the round hub on the outside of each foot, 6 across, always lit (no pulse). The sports car's tail light collar and our own low dome (`PUCK`). The hub's floor is the bare frame's, not the leg piece's.
 
-**Round 9 (owner, 2026-12-29), built, not played:**
+**Round 9 (owner, 2026-12-29), played: "twinkle looks good":**
 - **Synth component turned over:** the plug is down in the tray and the white rounded end shows, "the more recognizable" one. That end is an effect shape (`.bgem`), now carried over with its see-through settings.
 - **The LEDs twinkle:** same pulse, each bulb starts at its own point of the loop (`started()` in `writemercury.py`), spread by the golden ratio.
 - **Dirt on the Stealth Boy's box and the synth component,** "just a bit", in the suit's own tan, patchy along edges and seams: `grime()`, `DIRT`, `GRIME` in `mockup_mercury.py`.
 - **Applicators sunk .35:** their edges stood up to .26 off the arm; now all are under the surface.
 - **The chest's logo in the chosen colors:** head and spread legs green, body and straight legs blue, raised arms red, level arms yellow, ring black (`makemercury.py`). It is the game's own mark recolored, scratches kept, with a cut between the raised arms and the body. Each 4 by 4 block of the texture goes to one limb at every stored size: a block holds about two colors, and a second limb's bled (blue on the head, red on the yellow arm; owner saw it). **The ring keeps the game's gaps at the feet (owner)**, unlike the drawing in "The logo".
+
+**Round 10 (owner, 2026-12-29), played: glows "look good", sensors "much better", the red "helps sell the peace symbol":**
+- **Sensors** "just feel off": the shin curves, so they touched in the middle and floated up to .3 at the ends, each by its own amount. Each now lies on the best flat fit of the armor under its whole length, all sunk the same .3 (`SUNK`).
+- **Very small glows** on the sensors' green ends and the applicators' red: flat cards with the holotapes' round glow texture, added to what is behind, always lit (`halo()`; lights 8 and 9).
+- **Ankle pucks centered** on the hub's opening, from a circle through its rim (`HUB`): .45 back and .43 down.
+- **Synth component** .35 forward, away from the head. In the game its white end is clear, with the inside showing.
+- **The logo's red** faded a quarter toward the plate, so the peace sign comes forward.
+
+**Round 11 (owner, 2026-12-29), played: "looks decent!":**
+- **Stealth Boy:** the dark bar on the box was the device's own front rail, half sunk in it: removed (`drop` in `part()`). Its red button is now a tiny blue LED that twinkles with the others (proposed; the owner asked whether it should have a light).
+- **Ankle pucks** still looked off center: they now tilt up with the hub's face (`HUB_TILT`), and the dome is a third lower, so it shifts less when seen from the side.
+- **Synth component** .6 lower.
 
 ## Proposed looks
 - Satin finish on the white.

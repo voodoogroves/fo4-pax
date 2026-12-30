@@ -82,6 +82,9 @@ MIDDLE, PLAIN = (89, 117.2), 172                           # the ring's middle i
 BLACK, GREEN, BLUE, YELLOW, RED = (24, 24, 26), (28, 98, 66), (28, 66, 122), (236, 180, 40), (200, 62, 38)      # the owner's picks, as in logo_x01.py
 
 
+RED = tuple(round(c + .25 * (PLAIN - c)) for c in RED)      # a little faded, so the peace sign comes forward (owner)
+
+
 def limbs(ink):
     """The color of every inked point, {(x, y): color}: the logo's separate shapes each get one. The raised arms are joined to the body in the game's mark:
     those are cut apart, and the cut (None) lies on the texture's 4 by 4 blocks, which can hold only two colors well."""

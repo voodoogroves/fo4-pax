@@ -24,7 +24,7 @@ WHITE["materials\\actors\\powerarmor\\x1body01.bgsm"] = "Materials\\PAX2\\Mercur
 # The mockup's light colors, color and strength. LEDs: a blue bulb (3) with a pale cap (5), so it looks lit in sunlight too. The ankle pucks: the same blue
 # at the edge (4), paler (6) to the middle (7). Strengths stay near 1: more clips the color (PAL's orange came out yellow at 2.0).
 BLUE, PALE = ((.36, .72, 1.0), 1.1), ((.82, .95, 1.0), 1.2)
-LIGHTS = {3: BLUE, 5: PALE, 4: BLUE, 6: ((.58, .84, 1.0), 1.15), 7: PALE}
+LIGHTS = {3: BLUE, 5: PALE, 4: BLUE, 6: ((.58, .84, 1.0), 1.15), 7: PALE, 8: ((.15, 1.0, .35), .9), 9: ((1.0, .12, .06), .9)}      # 8, 9: soft glows on the sensors and the applicators
 PULSING = (3, 5)                                           # the LEDs breathe exactly as the holotapes' light does (tapeled.py); the pucks stay lit
 tape = runpy.run_path(os.path.join(HERE, "tapeled.py"))
 # The helmet lamp: the game's blue X-01 lamp in green. `NODE` is the number its light node goes by, also in build/test/build_mercury.py; Pharos has 3520.
@@ -62,6 +62,11 @@ def write(piece, model, out, parts, bones):
         if "lit" in shape:
             mark, src, shader, look = "light %d bulb %d" % (shape["lit"], shape.get("bulb", 0)), None, None, ""
             v, t = kj["made"](shape, tris, bones[bone], True)
+            if "card" in shape:                            # lay the round glow texture over the card
+                c, a, b, r = shape["card"]
+                o, a, b = (place["to_bone"](bones[bone], p) for p in (c, tuple(x + y for x, y in zip(c, a)), tuple(x + y for x, y in zip(c, b))))
+                on = lambda p, q: sum((x - y) * (z - y) for x, y, z in zip(p, o, q)) / r / 2 + .5
+                v = [(q[0], struct.pack("<2e", on(q[0], a), on(q[0], b))) + tuple(q[2:]) for q in v]
         else:
             src, shader, look = look_of(shape)
             if not src_ok(shape):
@@ -88,6 +93,10 @@ def write(piece, model, out, parts, bones):
             lit, bulb = int(mark.split()[1]), int(mark.split()[3])
             GLOW.__globals__["GLOW"], GLOW.__globals__["GLOW_STRENGTH"] = LIGHTS[lit]
             kind, shader = "BSEffectShaderProperty", GLOW(string(""))
+            if lit in (8, 9):                              # added to what is behind it, never hiding anything
+                n = struct.unpack_from("<I", shader, 36)[0]
+                shader = shader[:16] + struct.pack("<I", 0) + shader[20:36] + struct.pack("<I", len(tape["HALO_TEXTURE"])) + tape["HALO_TEXTURE"] + shader[40 + n:]
+                extra.append(("NiAlphaProperty", struct.pack("<iIiHB", -1, 0, -1, tape["ADDED"], 0x80)))
             if lit in PULSING:                   # a loop (72) that runs by itself on the glow's strength (0), as Pharos's flame
                 keys = started(tape["pulse"](LIGHTS[lit][1]), bulb)
                 shader = shader[:8] + ints(first + 4) + shader[12:]
