@@ -26,7 +26,7 @@ No tether: every piece works without the Pouncer torso.
 - **Leap is on every jump** (owner), so most jumps set off the power armor landing and both vents. The jump bonus was dropped once for that; bringing it back is on purpose. 3x is the starting guess, 4x the other choice (`LEAP` in `build/bearowl.py`).
 - **One jet burst at each jump** (owner, 2026-12-30; it was three coughs and a hiss): the vanilla jetpack's flame for 0.7 seconds. Looks only (`PouncerSputter.psc`, `Lit`).
 - **Every punch adds another bleed** (played 2026-12-30, on Very Hard, which halves damage: one punch read 2 a second with one arm and 4 with both, three punches 12, a flurry 19). At full strength a flurry should be about 40 a second. Punches only.
-- **Fear goes off as the enemy begins to die** (`OnDying`), on a list of nearby enemies made beforehand: the first version waited for `OnKill` and then looked for them, and it was late in play (owner, 2026-12-30). The running itself works (played).
+- **Fear goes off as the enemy begins to die** (`OnDying`), on a list of nearby enemies made beforehand: the first version waited for `OnKill` and then looked for them, and it was late in play (owner, 2026-12-30). **Played: about 0.3 s now, against about 3 s for `OnKill`; "feels good" (owner).** They run 10 seconds, as from the Yao Guai roar.
 - **Fear picks out enemies** as Pharos's flash does, so companions and settlers should not run. A kill with nobody near does not use it up.
 - **Gone:** the jetpack, Kinetic Dynamo, Detect Life, Optimized Bracers (owner, 2026-12-24); Hydraulic Bracers and the helmet's Bite (2026-12-30).
 - **The thruster nozzles stay** on the torso's model, and its recipe still costs what a jetpack does (proposed): the leap has to cost something.
