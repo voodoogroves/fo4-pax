@@ -25,15 +25,16 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 |---|---|---|
 | Chest | **Courser stealth:** works like the Chinese stealth suit, crouch to cloak | Owner |
 | Head | **BioCommMesh:** chems last 50% longer. The Sealed Suit mod ([`../roadmap.md`](../roadmap.md)) is the suggested choice for its ordinary mod slot | Owner |
-| Arms | **Faster AP regen, one arm by day and one by night,** our own pair, so it is always there but never doubled. Which arm is which: open | Owner |
-| Left leg | **Long Blitz:** more melee range in VATS, stacks with the Blitz perk | Owner; which leg is proposed |
-| Right leg | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per long cooldown | Owner; which leg is proposed |
+| Arms | **Faster AP regen, one arm by day and one by night,** our own pair, so it is always there but never doubled. Left is day, right is night | Owner |
+| Left leg | **Long Blitz:** more melee range in VATS, with or without the Blitz perk, and stacks with it | Owner |
+| Right leg | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per in-game day | Owner |
 
 - **Courser stealth (proposed):** no AP drain. The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. No Stealth Boy in the chest's mod slot. The name is another quiet hint at Pax: coursers cloak and teleport.
 - **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. Proposed: about 5x, only while not in combat (owner's idea), distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
 - **Recall:** the point expires and is set with an aid item that looks like a grenade (owner), which marks where you stand and can go on a favorites key. Proposed: it lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). It works anywhere because the Institute teleports (owner).
 - **Day and night arms (owner):** two effects of our own, split by the clock only. One works 6:00 to 18:00, the other 18:00 to 6:00, indoors and out. Start from Photovoltaic and Nightfall (`build/materials.py`) and leave out their outdoors condition; those two stay as they are on Pharos and Dark Whisperer.
 - **Balance (owner):** the pairs on the limbs never work at the same moment. One arm by day, one by night; one leg takes you in, the other takes you out. That is the price of the unusual effects. Proposed: since only one arm works at a time, it may need to be stronger than one piece's worth is on Pharos; judge it in play.
+- **Settled (owner, 2026-12-29):** overclock has no cost; BioCommMesh is shared with Scrappy's helmet; a beacon costs one Institute pulse grenade plus circuitry.
 - **Dropped:** shoulder guns; snapping back to where you stood seconds ago; cheaper jet pack.
 - **Accent colors (owner, 2026-12-29), matching the logo:** head green, chest blue, arms red, legs green. Where they go: "Looks" below.
 
@@ -42,7 +43,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 2. Move the player in power armor, near and across a loading screen, also in the middle of a fight: no stuck falling pose, suit intact, companions?
 3. Is "not in combat" checked early enough for Long Blitz?
 4. Recall out of places a quest means to keep you in.
-5. What the vanilla Stealth Boy mod really costs (record).
+5. What the vanilla Stealth Boy mod really costs: **1 AP a second, and it cloaks only while you crouch and stand still** (read from `SpellPA_Stealth` `000976E5`, 2026-12-29). So ours is not a copy: it leaves out both the cost and the standing still. The Blitz perks (`001D2451`, `001D2452`) have no condition about power armor *(read)*.
 
 ## The logo
 - **Idea (owner):** color the figure's limbs apart, dark (green or blue) on head, body and one pair of legs, yellow and red on the arms and the other legs, matching the colors on the suit. It needs new breaks between body and straight legs, and maybe for parity between body and raised arms; the game's mark has both joined (checked on `x1bodyinst_d.dds`).
@@ -186,7 +187,4 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 ## Open
 - What carries the blue on the chest? The Stealth Boy's white box could (proposed). (The head's green is the eye light.)
-- What the beacon costs to make, and how long the cooldown is.
-- BioCommMesh is on Scrappy's helmet too: fine to share?
-- Whether overclock has a cost (owner: undecided).
 - Whether each piece still gets an extra slot, as on Aegis. Said before the change of direction.

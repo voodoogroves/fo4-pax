@@ -1,6 +1,6 @@
 # Mercury (the overclock X-01): handoff
 
-Phase: Concept, after 1.0 (the look is built, played and approved; no abilities yet)
+Phase: Concept, after 1.0 (the look is built, played and approved; three abilities in a first test build, not played)
 Updated: 2026-12-29. Everything decided and every look round: [`notes.md`](notes.md). There is no sheet yet.
 
 **The look is done for now (owner, 2026-12-29).** Six pieces on the X-01, in `main` (PR #180), installed in the MO2 test mod `PAX2` and seen in the game. The main PAX plugin does not have it.
@@ -10,8 +10,11 @@ Updated: 2026-12-29. Everything decided and every look round: [`notes.md`](notes
 
 ## Next: the mechanics, in a session of their own (owner)
 1. Read "Abilities" in [`notes.md`](notes.md): the table, and what is the owner's and what is only proposed.
-2. **Try the risky ones before building anything:** the list "Test first" there. The first two decide the legs: whether Blitz works in power armor at all, and whether the player can be moved in power armor, also across a loading screen.
-3. **For the owner to decide:** which arm is day and which is night; which leg is Long Blitz and which is Recall; whether overclock has a cost; whether BioCommMesh may be shared with Scrappy's helmet; the beacon's cost and Recall's cooldown.
+2. **Try the risky ones first:** a test build is in `PAX2` since 2026-12-29 (branch `feature/mercury-mechanics`), **not played**. Craft new pieces, as old ones have no effects.
+   - **Chest:** cloaks while crouched, moving or not, no AP cost. **Left leg:** melee in VATS reaches 5 times as far, only out of combat. It does not need Blitz (owner) and multiplies with it: 10 times at rank 1, 15 at rank 2. No script in either.
+   - **Recall, by hand:** two aid items, "Mercury Beacon (test)" and "Mercury Recall (test)". Nothing goes off at low health yet, and the right leg does nothing.
+   - To see: does the melee dash in VATS work in a suit at all; does it reach farther with the leg, without Blitz and with it, and stop doing so in combat; does Recall work nearby, from another cell and in a fight.
+3. **Decided (owner, 2026-12-29):** left arm day, right arm night; left leg Long Blitz, right leg Recall; overclock has no cost; BioCommMesh is shared with Scrappy's helmet; the beacon costs one Institute pulse grenade plus circuitry; Recall's cooldown is one in-game day.
 4. Then a sheet, as the other suits have.
 
 **Proposed:** the beacon item gets Mercury's white, chrome and blue, now that the suit does not wear one.
@@ -19,5 +22,5 @@ Updated: 2026-12-29. Everything decided and every look round: [`notes.md`](notes
 ## Know before touching it
 - **Build and install, game closed:** `build/test/mercury.sh` (`--build-only`, `--install-only`), about 40 seconds. It needs a finished `build.sh` and the unpacked sources in the git-ignored `work/x01/src`.
 - **`build/test/pax2.sh` replaces this suit's plugin with an empty one,** as it writes to `PAX2` too. `mercury.sh` puts it back.
-- `models/mockup_mercury.py` sets every part's place and size; `writemercury.py` writes the pieces, lights and lamp; `makemercury.py` paints the textures (lettering, logo, hoses, chrome). Records: `build/test/build_mercury.py`, ids `0x0100081A` to `0x0100082F` in `PAX2.esp`.
+- `models/mockup_mercury.py` sets every part's place and size; `writemercury.py` writes the pieces, lights and lamp; `makemercury.py` paints the textures (lettering, logo, hoses, chrome). Records: `build/test/build_mercury.py`, ids `0x0100081A` to `0x0100082F` (look) and `0x01000840` to `0x0100084A` (abilities) in `PAX2.esp`. Scripts: `papyrus/PAX/Mercury*.psc`.
 - A helmet keeps the lamp it was crafted with: after a change to the lamp, craft a new one. Paint and model changes show on the pieces you have.

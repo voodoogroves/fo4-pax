@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Mercury's look test (models/writemercury.py, build_mercury.py) and copy it into the MO2 mod "PAX2". Needs a finished build.sh, and the sources that
+# Build Mercury's test (models/writemercury.py, build_mercury.py, and the scripts of its two Recall items) and copy it into the MO2 mod "PAX2". Needs a finished build.sh, and the sources that
 # docs/x01/notes.md names in work/x01/src. build/test/mercury.sh [--build-only | --install-only]; the install stops if the game is running.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -12,6 +12,9 @@ if [ "${1:-}" != "--install-only" ]; then
 	python3 -I "$REPO/models/makemercury.py" "${REPO%%/work/wt-*}/work/x01/src" "$NEW" &
 	PAINT=$!
 	python3 -I "$REPO/models/writemercury.py" "$OUT/extracted" "$NEW"
+	"$REPO/build/compile.sh" PAX:MercuryTest PAX:MercuryBeaconItem PAX:MercuryRecallItem
+	mkdir -p "$NEW/Scripts/PAX"
+	cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"Mercury{Test,BeaconItem,RecallItem}.pex "$NEW/Scripts/PAX/"
 	wait "$PLUGIN"
 	wait "$PAINT"
 	mkdir -p "$OUT/PAX2"
