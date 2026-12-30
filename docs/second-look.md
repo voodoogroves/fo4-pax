@@ -78,7 +78,7 @@ A spooky, Lovecraftian being of branches, horns and bones that brings madness (o
 | Torso | Frenzy pulse on a block or bash; under 20% health, slowed time and half damage | The escape stays (owner). Proposed: dropping under 20% also sends out the frenzy, and the block or bash trigger goes |
 | Limbs | Stealth; Sleek on the legs | Open. The owner is not sure stealth matters here |
 
-**Its defense is fear (owner).** So fear may belong here and not on Pack Pouncer. Proposed: the escape makes enemies nearby **flee** (under 20% health, with the slowed time), and the kill keeps the frenzy. Not settled.
+**Its defense is fear, and the way it shows is frenzy (owner: "we frenzy").** Enemies panic and turn on each other; they do not flee. So both the kill and the escape (proposed) use frenzy, and fleeing stays free for Pack Pouncer.
 
 **Story (owner's idea, "could simply be"):** it is boffo, in the Discworld sense: Pax built it over the top scary on purpose, to panic people and deter fights. Proposed: that is peace through theater, so it suits Pax; the tape can admit it is all props; Fever Blossoms, already in the recipe, can explain the madness; and the tape's place, the Museum of Witchcraft, is a spooky show too. Nod to the idea only: no Discworld names or quotes in the game.
 
