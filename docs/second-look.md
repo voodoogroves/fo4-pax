@@ -78,17 +78,23 @@ A spooky, Lovecraftian being of branches, horns and bones that brings madness (o
 | Torso | Frenzy pulse on a block or bash; under 20% health, slowed time and half damage | The escape stays (owner). Proposed: dropping under 20% also sends out the frenzy, and the block or bash trigger goes |
 | Limbs | Stealth; Sleek on the legs | Open. The owner is not sure stealth matters here |
 
+**Its defense is fear (owner).** So fear may belong here and not on Pack Pouncer. Proposed: the escape makes enemies nearby **flee** (under 20% health, with the slowed time), and the kill keeps the frenzy. Not settled.
+
+**Story (owner's idea, "could simply be"):** it is boffo, in the Discworld sense: Pax built it over the top scary on purpose, to panic people and deter fights. Proposed: that is peace through theater, so it suits Pax; the tape can admit it is all props; Fever Blossoms, already in the recipe, can explain the madness; and the tape's place, the Museum of Witchcraft, is a spooky show too. Nod to the idea only: no Discworld names or quotes in the game.
+
 ### Look brief, for Opus
 
 The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Start fresh from this brief, not from the current layout.** Use the old notes only for what they learned about the game's models.
 
 - **The feeling (owner):** a spooky Lovecraftian being. Branches, horns, bones. It brings madness.
 - **The idea (owner): a horned stag helm.** Vines, branches, horns, bones and antlers, with the bones asymmetric. This is the heart of the look; all three silhouettes have it.
+- **How far gone (owner):** the armor is half overgrown, leaning toward nothing human left. A collection of sticks and bones with moss, vines and other decay, maybe flayed skin or hide.
 - **How the helm can work (proposed):** antlers that rise up and out clear the shoulders, where the horns curling from the gas-mask canisters did not. They turn with the head, so check them against the pauldrons and the collar at full turn.
 - **Grown, not built (proposed):** one antler much larger, or one broken. Branches from behind one shoulder echo the antlers, ribs close round the back, moss and vines hang below. The face stays dark.
 - **Learned already** (`whisperer/notes.md`): gas-mask horns on the head did not clear the shoulders; one ragged radstag antler on the left of the helmet was built up in the mockups and liked ("looking real good", owner), and the only workable antler source is `taxidermyradstag01.nif`; a few big vines on the head read as spikes, while hundreds of small cards on real surfaces read as growth; whale ribs work on the back plate and not at the sides; the shoulder drapes were liked ("absolutely imposing and threatening", owner).
 - **Keep clear:** the entry valve in the middle of the back, the head turning, the arms coming up to aim, and the first-person view.
 - **How to work (proposed):** three rough, clearly different takes on the stag helm first, in flat color, from the front, side and back. The owner picks one before any detail, paint or build. Keep the current look until a new one is approved.
+- **The secret (proposed):** it has to frighten first. Only up close do you find the wire, stitches and bolts that show somebody made it.
 
 ## To check on the Deck
 
