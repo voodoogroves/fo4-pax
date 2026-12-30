@@ -24,7 +24,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | New layout built, not played | Play checklist, words | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | New layout built, shotguns played | Play checklist, words | [sheet](scrappy/sheet.md) |
 | 8 | [Sapper](sapper/handoff.md) | T-51 | Prototype played and good (owner); bags and shoulder lamp played, satchel's new place not | Look at the satchel and the lamp's depth; words; should cars light up | [sheet](sapper/sheet.md) |
-| 9 | [Pharos](pharos/handoff.md) | T-51 | Prototype, done enough (owner): look and effects played and working | Words, `Testing` off | [sheet](pharos/sheet.md) |
+| 9 | [Pharos](pharos/handoff.md) | T-51 | Second look built, look and abilities played and working | Words, `Testing` off | [sheet](pharos/sheet.md) |
 
 [Aegis](juggernaut/handoff.md) (T-51, was Juggernaut) is a prototype and not in 1.0: six pieces and three effects built, played and working ([sheet](juggernaut/sheet.md)).
 

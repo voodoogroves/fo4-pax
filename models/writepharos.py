@@ -117,7 +117,8 @@ def pole_shapes(pole, bones, scale, foot, y, names=LIT, only=None, tag_as=None):
             raw = data["vertices"][i]
             v = (p[0] * scale, p[1] * scale + y, p[2] * scale + foot)
             if CUT[0] is not None:
-                v = (v[0], v[1], max(v[2], CUT[0]))
+                pull = min(1.0, 2.2 / (math.hypot(v[0], v[1] - y) or 1.0)) if v[2] < CUT[0] else 1.0      # what is pulled up to the cut stays within the pole, or its wide base sticks out
+                v = (v[0] * pull, y + (v[1] - y) * pull, max(v[2], CUT[0]))
             p0 = place["to_bone"](bones[BODY_BONE], v)
             dj = lambda d, v=v, p0=p0: unit(sub(place["to_bone"](bones[BODY_BONE], tuple(v[a] + d[a] for a in range(3))), p0))
             bit = (struct.unpack_from("<e", raw, 6)[0], raw[15] / 127.5 - 1, raw[19] / 127.5 - 1)
@@ -202,6 +203,7 @@ def main():
     ap.add_argument("--lean", type=float, default=0.0, help="torso only: lean the beacon forward this many degrees about its foot, as the launchers do")
     ap.add_argument("--tubes", type=float, default=1.0, help="torso only: the share of the launch tubes' showing length to keep")
     ap.add_argument("--cut", type=float, help="torso only: end the pole at this height (before the lean)")
+    ap.add_argument("--beside", action="store_true", help="torso only: no launchers; the beacon stands beside the left canister and leans as it does (places: mockup_pharoslamp.py)")
     ap.add_argument("--housing", help="lighthouse01.nif: put its lantern room round the flame")
     ap.add_argument("--housing-scale", type=float, default=0.038)
     ap.add_argument("--housing-base", type=float, default=198.0, help="z of the housing's floor")
@@ -234,12 +236,18 @@ def main():
         y = args.y if args.y is not None else mp["TANK_Y"] + 5.0      # the launchers' own forward shift, as the mockup
         if args.tubes != 1.0:
             mock["shoulder_launchers"] = shorter_tubes(meshes, args.tubes)
-        tube_v, tube_t, tube_src, tube_shader = launcher_shape(meshes, bones)
+        tubes = [] if args.beside else [("PAXPharosTubes", *launcher_shape(meshes, bones))]
+        if args.beside:                                      # everything placed from here on is the beacon's: built upright on the middle line, then moved out and leaned
+            look = runpy.run_path(os.path.join(HERE, "mockup_pharoslamp.py"))
+            straight, (x, y) = place["to_bone"], look["upright"](look["SIDE"])
+            args.foot, args.scale, args.cut = look["POLE_FOOT"], look["POLE_SCALE"], look["full"]["POLE_END"]
+            args.housing_base = args.foot + 86.0
+            place["to_bone"] = lambda bone, v: straight(bone, look["lean"]((v[0] + x, v[1], v[2])))
         if args.lean:                                        # everything placed from here on is the beacon's
             straight, c, n = place["to_bone"], math.cos(math.radians(args.lean)), math.sin(math.radians(args.lean))
             place["to_bone"] = lambda bone, v: straight(bone, (v[0], y + (v[1] - y) * c + (v[2] - args.foot) * n, args.foot - (v[1] - y) * n + (v[2] - args.foot) * c))
         CUT[0] = args.cut
-        shapes_ = [("PAXPharosTubes", tube_v, tube_t, tube_src, tube_shader)] + ([] if args.tubes_only else pole_shapes(args.pole, bones, args.scale, args.foot, y))
+        shapes_ = tubes + ([] if args.tubes_only else pole_shapes(args.pole, bones, args.scale, args.foot, y))
     if args.housing and not args.tubes_only:
         hs = args.housing_scale
         shapes_ += pole_shapes(args.housing, bones, hs, args.housing_base - 1716 * hs, y,

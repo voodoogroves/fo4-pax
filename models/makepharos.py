@@ -3,7 +3,7 @@
 
   python3 -I makepharos.py EXTRACTED OUTDIR
 
-EXTRACTED holds the T-51's materials and palettes (as makecherry.py), textures/actors/sentrybot/shoulderlauncher_d.dds with its material, and
+EXTRACTED holds the T-51's materials and palettes (as makecherry.py), and
 textures/architecture/unique/lighthouse/lighthousedetails01_d.dds with its material. Writes OUTDIR/Materials/PAX/Pharos*.bgsm and OUTDIR/Textures/PAX/Pharos*.dds.
 The T-51's texture is a grey mask: a palette column is its grey halved. Clean plate is nearly white (column 120 and up) and becomes bronze; the clouded and
 shaded plate just under it (96 to 119) becomes verdigris, as if it had grown in the hollows; the trim (28 to 95) is dark bronze; rubber stays as it is.
@@ -23,14 +23,14 @@ BRONZE, VERDIGRIS = (140, 93, 56), (92, 144, 120)         # a little under the d
 RAMP = ((28, (40, 29, 21)), (60, (74, 50, 32)), (95, (104, 70, 43)), (96, (52, 84, 72)), (108, VERDIGRIS), (115, (112, 122, 90)), (121, BRONZE), (127, (158, 108, 66)))
 FIRST_COLUMN = RAMP[0][0]
 # our name, the vanilla material, its diffuse (as the material spells it)
-TINTED = (("Launcher", "actors/robot/sentry/sentryshoulderlauncher", "Actors/SentryBot/ShoulderLauncher_d.dds"),
-          ("Lantern", "architecture/unique/lighthouse/lighthousedetails01", "Architecture/Unique/Lighthouse/LighthouseDetails01_d.dds"))
+TINTED = (("Lantern", "architecture/unique/lighthouse/lighthousedetails01", "Architecture/Unique/Lighthouse/LighthouseDetails01_d.dds"),)
 
 
 def swap(strings):
     """A model's string table with the materials we painted replaced by ours."""
     ours = {"materials\\actors\\powerarmor\\%s.bgsm" % k: "materials\\PAX\\PharosT51%s.bgsm" % v for k, v in MATERIALS.items()}
     ours.update({"materials\\%s.bgsm" % old.replace("/", "\\"): "materials\\PAX\\Pharos%s.bgsm" % name for name, old, _ in TINTED})
+    ours["materials\\dlc03\\armor\\divingsuit\\divingsuithelmet.bgsm"] = "materials\\PAX\\PharosHelmet.bgsm"      # healhelmet.py
     return [ours.get(s.lower().replace("/", "\\"), s) for s in strings]
 
 
@@ -67,14 +67,12 @@ def palette(dds):
     return dds[:HEADER] + bytes(body)
 
 
-def tint(p, name):
-    """One texel of the launcher or the lantern: its light and dark stay, its color goes to bronze where the metal is worn or bare and verdigris where it is grey."""
+def tint(p):
+    """One texel of the lantern: its light and dark stay, its color goes to bronze where the metal is worn or bare and verdigris where it is grey."""
     r, g, b = p
     light = (r + g + b) / 3
     warm = min(1.0, max(0.0, (r - b) / max(18.0, light * 0.55)))      # 0 grey, 1 rust or gold
-    if name == "Launcher":                                 # clean plate bronze; the brown grime along its seams verdigris
-        warm = 1.0 - warm if light < 85 else 1.0
-    k = light / (62.0 if name == "Launcher" else 78.0)
+    k = light / 78.0
     return tuple(max(0, min(255, round((BRONZE[c] * warm + VERDIGRIS[c] * (1 - warm)) * k * 0.92))) for c in range(3))
 
 
@@ -97,7 +95,7 @@ def main():
         img = chrome["decode"](dds, size, fmt)
         if size > 512:                                     # shown at a 26th of its size: half the texels are plenty
             img = chrome["mips"](img, size)[1]
-        chrome["write_bgra"](os.path.join(out, "Textures/PAX/Pharos%s_d.dds" % name), template, [[tint(p, name) for p in row] for row in img])
+        chrome["write_bgra"](os.path.join(out, "Textures/PAX/Pharos%s_d.dds" % name), template, [[tint(p) for p in row] for row in img])
         put("Materials/PAX/Pharos%s.bgsm" % name, renamed(rd("materials/%s.bgsm" % material), diffuse, "PAX/Pharos%s_d.dds" % name))
     print("wrote Pharos's %d palettes, %d materials and %d textures under %s" % (len(PALETTES), len(MATERIALS) + len(TINTED), len(TINTED), out))
 

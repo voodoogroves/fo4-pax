@@ -50,6 +50,8 @@ It need not be a puncher: its block is also a gun (owner). "Maybe" settled (owne
 
 ## Pharos: a harpooner in a lighthouse
 
+**Settled and built 2026-12-30** (owner): [`pharos/sheet.md`](pharos/sheet.md) is right where it differs from the draft below. The look and the abilities are played and work. The flash hangs on a Stimpak at low health, not on a block or bash.
+
 The pole and the recon sight on the arm felt like a stretch; the all-around light and the rest of the look are good (owner). Picture it with a harpoon gun (owner). In play: aim to tag them, harpoon one and reload fast, bash when they reach you (proposed).
 
 | Piece | Now | Draft (the owner said yes to writing it down) |
@@ -126,7 +128,7 @@ One idea, not discussed (proposed): the two never meet today, so let tools **pla
    - **Recoil: no clean way found.** The game's list of perk entry points has none, and neither do its actor values. Recoil is on the gun: its mods and its aim model. One mod on Bethesda.net, Power Armored Gunplay, scripts a hidden mod onto the gun in hand and takes it off again (search summary). That changes the player's own guns: the wiki says it fails when you carry two of the same gun and reloads the gun's model, and a missed removal might leave the mod on. Nexus 70343 is said to reduce recoil through the power armor frame; how is not known (Nexus refuses automated reads).
    - **Stabilized is not recoil:** it is entry point 102, scope sway only.
 2. **Hip fire and reload from an arm: both work (owner, 2026-12-30).** (Whether it reaches the torso's own shotguns: probably not, see Scrappy.)
-3. Does faster reload work on the harpoon gun, in first and third person?
+3. **Faster reload works on the harpoon gun (owner, 2026-12-30).**
 4. Does a spinning Shredder minigun set off Scrappy's shotguns? `Defend.psc` listens for `HitFrame` whenever a gun is out. Wear the torso, carry shells, spin it beside something.
 5. **Must work (owner):** with both of Pack Pouncer's arms on, the two bleeds add up. Also: does each punch add to the last?
 

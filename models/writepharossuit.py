@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Write Pharos's six pieces: the T-51 models with the parts of the approved mockup (mockup_pharosfull.py) added, in Pharos's paint. Standard library.
+"""Write Pharos's six pieces: the T-51 models with the parts of the approved mockups (mockup_pharosfull.py, and mockup_pharoslamp.py for the clamps and chest lamps) added, in Pharos's paint. Standard library.
 
   python3 -I writepharossuit.py MODEL.nif OUT.nif larm|rarm|lleg|rleg|helmet|body|plain
 
-MODEL is the vanilla T-51 piece (for body: the torso writepharos.py wrote, with the launchers and the beacon). plain: only the paint, for the
+MODEL is the vanilla T-51 piece (for body: the torso writepharos.py wrote, with the beacon). plain: only the paint, for the
 first-person arms. The placements are the mockup's own functions, so a change there changes the real piece. Every placed part remembers its game shape
 ("of"); the part's move, turn and scale are measured from the two sets of points, and carry the normals. Each part hangs wholly on one bone and keeps its
 own shader and textures. The rope and pipes are generated here with the mockup's paths. Paint: makepharos.py `swap`.
-The vanilla blocks stay byte for byte, except the triangles taken out (the helmet's all, the small nub on each forearm).
+The vanilla blocks stay byte for byte, except the triangles taken out (all of the helmet's).
 The output is derived from game files: keep it out of every repo.
 """
 import argparse
@@ -17,21 +17,22 @@ import runpy
 import struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-full = runpy.run_path(os.path.join(HERE, "mockup_pharosfull.py"))
+look = runpy.run_path(os.path.join(HERE, "mockup_pharoslamp.py"))
+full = look["full"]
 ws = runpy.run_path(os.path.join(HERE, "writesentry.py"))
 bowl = runpy.run_path(os.path.join(HERE, "writebowl.py"))
 wp = runpy.run_path(os.path.join(HERE, "writepharos.py"))
 swap = runpy.run_path(os.path.join(HERE, "makepharos.py"))["swap"]
 N, PA, place, legs, sights, ph = (full[k] for k in ("N", "PA", "place", "legs", "sights", "ph"))
-Nif, block_of, shape_data, shape_block, sphere, ints, unit, cross, loose_parts, chop = (ws[k] for k in (
-    "Nif", "block_of", "shape_data", "shape_block", "sphere", "ints", "unit", "cross", "loose_parts", "chop"))
+Nif, block_of, shape_data, shape_block, sphere, ints, unit, cross, chop = (ws[k] for k in (
+    "Nif", "block_of", "shape_data", "shape_block", "sphere", "ints", "unit", "cross", "chop"))
 NODES, NODE_HEAD, SKINNED_FLAG, ROOT_MATERIAL = (ws[k] for k in ("NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL"))
 VERTEX_COLOURS, save = bowl["VERTEX_COLOURS"], bowl["save"]
 LIGHTING, EFFECT = "BSLightingShaderProperty", "BSEffectShaderProperty"
 ROPE_NIF = os.path.join(full["REPO"], "work/pharos/real/meshes/setdressing/habitat/raidercampropeknotlg.nif")
-BULB = {-1: (1.0, 0.06, 0.04), 1: (0.05, 1.0, 0.18)}      # the running lights: red on the left (port), green on the right (starboard)
+BULB = {-1: (1.0, 0.06, 0.04), 1: (0.05, 1.0, 0.18), 2: (1.0, 0.68, 0.22)}      # the running lights: red on the left (port), green on the right (starboard); 2: the chest lamps, the flame's own color
 BULB_GLOW = 0.5            # times the flame's own; 2.0 was far too bright in game (owner, 2026-12-25)
-LANTERN = (0.0, -27.0, 184.0)      # the middle of the beacon's flame, in suit space: the helmet lamp, whose light is the beacon's, hangs here
+LANTERN = look["flame"]()      # the middle of the beacon's flame, in suit space: the helmet lamp, whose light is the beacon's, hangs here
 # What each generated tube wears: the source model, its shape, how often the texture repeats per unit along the tube, and where it lies: along u or v, from and to
 # (rope: measured on the game's own knot; pipes: the rust and verdigris strip down the right side of the pole's texture)
 WRAP = {"rope": (ROPE_NIF, None, 0.052, "u", (0.0, 1.0)), "pipe": (ph["POLE"], "FogCondensorMesh:0", 0.035, "v", (0.825, 0.985))}
@@ -173,7 +174,7 @@ def items(piece, bones):
     side = -1 if piece[0] == "l" else 1
     word = "L" if side < 0 else "R"
     if piece in ("larm", "rarm"):
-        _, mounted = full["arm_parts"](side, bones)
+        _, mounted = full["arm_parts"](side, bones, scopes=False)
         lamp = full["one_lamp"](side, bones, full["LAMP_SIZE"])
         return ([(p, word + "Arm_ForeArm1", None) for _, p in mounted]
                 + [(p, word + "_Pauldron", None if c == N["iron"] else side) for c, p in lamp])
@@ -183,7 +184,9 @@ def items(piece, bones):
     if piece == "helmet":
         return [(p, "HEAD", None) for _, p in full["diver_head"](bones)[0]]
     if piece == "body":
-        return [(full["diver_tank"](bones)[1], "Pelvis_Armor", None)]
+        plate = place["posed"](PA + "mods/pa_t51_body.nif", bones)
+        return ([(full["diver_tank"](bones)[1], "Pelvis_Armor", None)] + [(p, "Tank_Armor", None) for _, p in look["clamps"]()]
+                + [(p, "Chest", 2 if c == N["flame"] else None) for c, p in look["chest_lamps"](plate)])
     return []
 
 
@@ -191,16 +194,7 @@ def taken_out(piece, shapes):
     """Vanilla triangles to drop: shape number -> triangle numbers."""
     if piece == "helmet":
         return {n: range(len(s["tris"])) for n, s in enumerate(shapes)}
-    out = {}
-    if piece in ("larm", "rarm"):                          # the nub the mockup leaves out, under the sights
-        for n, s in enumerate(shapes):
-            nubs = [g for g in loose_parts(s) if len(g) == 28]
-            if nubs:
-                number = {tuple(t): i for i, t in enumerate(s["tris"])}
-                out[n] = [number[tuple(t)] for g in nubs for t in g]
-        if not out:
-            raise SystemExit("FAIL: the forearm nub is gone")
-    return out
+    return {}
 
 
 def main():
