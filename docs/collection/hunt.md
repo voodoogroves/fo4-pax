@@ -56,6 +56,15 @@ In the console (`Restart` also locks every suit again, so use a save you don't m
 - [x] All nine: the quest completes (owner, 2026-12-29, in the test plugin)
 - [x] (owner, 2026-12-29) Completing it gives 200 XP (the game's own small-quest amount) and a closing message (owner's idea, 2026-12-29)
 
+### Found in play (owner, 2026-12-30)
+
+- **Checked by the owner:** the training switches the marker and each find moves it on; a save and reload partway; the way to the DLCs. Not named: an old save with finds from before the quest.
+- **In a DLC, the closest suit can be one in the other DLC.** Read in `Hunt.psc`: `Closest()` adds the same penalty for every other land and then compares coordinates of different maps, which mean nothing. So Far Harbor can win over the Commonwealth.
+- **Moving every tape to the Commonwealth ends that** ([`tape-plan.md`](tape-plan.md), "Moves planned").
+- **But then fix `Way()`:** it learns which land is Nuka-World from Pack Pouncer's marker (`Land(Place(4))`). With that tape in the Commonwealth the answer is 0, and the way back from Nuka-World becomes Far Harbor's. Take it from something that stays in Nuka-World, such as the marker `0x025517` in `DLCNukaWorld.esm`.
+- **Nothing tells a new player to start** (proposed): the hunt begins with a find. Name the first spot on the mod page, or put something in the game.
+- **For 2.0 (proposed):** tell people that something changed at Pax's Place, since a finished hunt gives no reason to go back; and test early that the new note shows up in a 1.0 save that has seen the room.
+
 ## The room
 
 **The test that an interior is doable:** the plainest room possible, no story or decoration.

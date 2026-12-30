@@ -22,6 +22,21 @@ Proposed details:
 
 ## Where they are
 
+**Moves planned (2026-12-30, from the phone; none is made, the table below is what is in the game).** All nine suit tapes in the Commonwealth: the player finds the tape at home, and it sends them to the DLC for the special material. This would replace the rule just below; log it in `../decisions.md` when the moves are made.
+
+| Set | New spot | Who |
+|---|---|---|
+| Pharos | The Nakanos' dock | owner |
+| Pack Pouncer | Outside the Nuka-World transit center, clear of its Gunners if they are there | owner; "clear of" is proposed |
+| Dark Whisperer | The transit center too (owner), or back to the Museum of Witchcraft (proposed) | open |
+| Big Brother | Weston, off the roof, a stable spot inside the plant's grounds | owner |
+| Big Brother's four mutant pieces | Stay on the roof, as the goal the tape sends you to | proposed |
+| Sapper | The Tucker Memorial Bridge, rigged to blow *(web)*, or Cambridge | owner; the bridge's north end, before the tripwire, is proposed |
+
+- **Early finds:** Scrappy, Sapper, Big Brother, Bulwark. From Sanctuary, whose position is an estimate: Scrappy about 950 m; Weston and Fort Hagen about 1,300 m.
+- A tape that changes maps needs a new id (`build/places.py`).
+- **Fix `Hunt.psc` in the same change:** see [`hunt.md`](hunt.md), "Found in play".
+
 **The rule (owner, 2026-12-29):** a suit whose material comes from a DLC lies in that DLC: Pack Pouncer and Dark Whisperer in Nuka-World, Pharos in Far Harbor.
 
 | Set | Spot | Who | To check |
