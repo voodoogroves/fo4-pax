@@ -48,8 +48,32 @@ That Pax **stole** Mercury is the truth for us. Proposed: the game still only hi
 - **How it fits the barge note:** the fight in Mercury came first, and Pax lost. Then came the T-51, built to defend (owner). "I never wanted to fight" comes from someone who tried.
 - **It shows the Recall ability working** before the player has it.
 - **What you find (proposed):** the suit standing open and empty, a dead beacon beside it, no body. That is also all we say about where Pax went.
-- **The hint: open.** A helmet kept as a trophy was turned down: the recall worked, so it took the whole suit (owner). Proposed instead: Argus has been hunting for it, and his notes or a map with places crossed out leave one he had not reached.
+- **The way there: a recall grenade Pax left** (owner, 2026-12-29), below. It replaces a hint or a map. A helmet kept as a trophy was turned down: the recall worked, so it took the whole suit (owner).
 - The suit should not be there, or not be findable, until Kaiju is beaten.
+
+## Pax's recall grenade (2026-12-29)
+**Where it takes you (owner):** a building top or a piece of overpass that you can only reach with a jet pack or the console. **The owner is looking for a few.** It is the first place Pax felt free (owner agreed): out in the open, with a lot of sky, no interior. Nobody found Mercury because nobody could get there.
+
+**The item**
+- Pax's own, already set to that spot: using it takes you there, beside Mercury (owner's idea; the details proposed).
+- An aid item, locked until it is used (owner), so it can't be misused: not dropped, sold or scrapped.
+- Proposed: it asks first ("Use Pax's recall grenade?") and you keep it if you say no; it refuses in a fight; it works for anyone, with or without a suit.
+- Where you get it: Kaiju's lair. Proposed: Pax lost it in the fight, and Argus kept it and never worked out what it did.
+- It shows Recall to the player once, before Mercury gives it to them.
+
+**The spot, what to check on the Deck**
+- Flat room for the suit, a dead beacon and the player; no quest, enemies or common mod there; the game draws it properly up close.
+- **A way down** for someone on foot: a power armor fall does no harm, but a player without the suit must not be stuck or have to die. Companions too.
+- A player with a jet pack may get there early: Mercury should not be there until Kaiju is beaten.
+
+**Crafted ones (all proposed; the owner was mostly thinking of the one Pax left)**
+- Unlocked by finding Mercury, made at a chemistry station: circuitry, fiber optics, nuclear material, some crystal. No synth component; that is the price of the weapon pack's teleport grenade.
+- The first use marks where you stand; then it takes you back, at low health or by hand, and is spent. One set at a time; it fades after a day. Needs Mercury's recall leg.
+
+**Test first:** an item that cannot be dropped until a quest lets go of it; a yes or no box from an aid item used in the Pip-Boy and from a favorites key; moving the player there from an interior, with and without power armor, with a companion.
+
+## The hiding place, ideas (web, 2026-12-29)
+An old Railroad safehouse fits this step better than Mercury's spot (proposed). **Randolph** had to be abandoned, and no fixed place for it was found, so it might be ours to place. **Augusta** (Kendall Hospital) is the fallen one, with a deathclaw. The Switchboard and Ticonderoga are busy with quests, and Sapper's tape is in Ticonderoga. Medford and University Point (owner's ideas) are not known to be safehouses.
 
 ## The stolen project
 - Pax's own, everything stacked onto one suit (owner: "a stacked set of power armor").
@@ -75,7 +99,7 @@ That Pax **stole** Mercury is the truth for us. Proposed: the game still only hi
 ## Open
 - The hiding place.
 - What happened to Pax after the barge? Proposed: never answered; the empty suit is the last trace.
-- Mercury's recall point: somewhere Pax felt safe. An existing spot, outdoors if possible, so no new interior.
+- Mercury's recall point: the owner is scouting ("Pax's recall grenade").
 - Do you get the damaged suit to repair, the right to build one, or both?
 - If the player skips Aegis, does anything change in the Kaiju fight?
 - What if the player finds the barge or the lair first? Proposed: the container opens at any time and the quest catches up; the lair stays shut until the barge note is read.
