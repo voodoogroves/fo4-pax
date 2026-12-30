@@ -96,14 +96,30 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 - **How to work (proposed):** three rough, clearly different takes on the stag helm first, in flat color, from the front, side and back. The owner picks one before any detail, paint or build. Keep the current look until a new one is approved.
 - **The secret (proposed):** it has to frighten first. Only up close do you find the wire, stitches and bolts that show somebody made it.
 
+## Pack Pouncer: leap, blast, claw
+
+Leap in, both vents go off, claw them so they bleed, and a kill sends the rest running.
+
+| Piece | Now | Draft |
+|---|---|---|
+| Helmet | Bite: punches bleed | Fear: a kill makes enemies nearby run (owner: maybe; the effect is Dark Whisperer's today) |
+| Torso | Leap, 3x jump; three short coughs of jet flame | Leap stays, with a small jetpack burst on the jump (owner). It exists and was played 2026-12-24 (`PouncerSputter.psc`); proposed: one bigger burst instead of three coughs |
+| Arms | Hydraulic Bracers | **Rusty Knuckles on both, tuned (owner): each arm 3 bleed a second for 4 seconds** |
+| Legs | Explosive Vent on both | No change: **the blast on both is the trick, then punch** (owner) |
+
+- **The bleed, worked out:** 12 a hit from one arm, 24 from both. Rusty Knuckles is 9 a hit, a serrated blade 10, the Wounding legendary 25 (wikis). Plain Wounding felt too strong to copy (owner); this comes close only with both arms on, and only on punches.
+- **Stacking matters more than the number.** At one punch a second with both arms: about 24 damage a second if each punch adds to the last, 6 if a new punch only restarts it. The owner wants it to be about stacking.
+- **Use our own copies, one per arm** (proposed): two of the vanilla mod may count once, and its numbers cannot change without changing every Rusty Knuckles in the game.
+- **Given up:** 30 unarmed damage from the two Hydraulic Bracers.
+
 ## To check on the Deck
 
 1. Do recoil and reload speed work from an arm without the script extender? Nexus mods do both: ACTUALIZED Power Armor Mechanics (69751) for recoil, Power Armor Enhancements (21708) for reload.
 2. Does tighter hip fire work from an arm, and does it reach the torso's own shotguns?
 3. Does faster reload work on the harpoon gun, in first and third person?
 4. Does a spinning Shredder minigun set off Scrappy's shotguns? `Defend.psc` listens for `HitFrame` whenever a gun is out. Wear the torso, carry shells, spin it beside something.
+5. Pack Pouncer: do the two arms' bleeds add up, and does each punch add to the last?
 
 ## Said about the other suits, not worked out yet (owner)
 
 - Keep a taunt or mind effect on suits: roar, fear and frenzy all stay somewhere.
-- **Pack Pouncer:** maybe gets the fear.
