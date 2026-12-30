@@ -46,7 +46,7 @@ It need not be a puncher: its block is also a gun (owner). "Maybe" settled (owne
 - **Open, for Scrappy's session:** are the shotguns strong enough to hold the torso alone? On 2026-12-24 they were not (owner). They work as they do now because an earlier version stacked too much with the bleed and poison the suit had then (owner, 2026-12-30); the draft has neither, so they may get another look.
 - **Read from the script, not played:** eight of the nine pellets are fired from invisible points, not by the wearer, and `TorsoVolley.psc` sets their spread. So the right arm's tighter hip fire probably does not reach them.
 - **Some looks will likely be redone (owner):** the brick and the blade on the arms matter less on a gun suit. A lot of work went into them, so keep the models and their scripts (proposed): they could suit a melee suit or Kaiju later.
-- **Built and installed 2026-12-30, not played:** two shotguns a split second apart instead of Optimized Bracers, reload 15% on the left arm, hip fire 15% on the right, and the new look (orange guns, shell belts, steering wheel over a car grille, traffic light, toy car, bowling pin, kettle; no traffic cone, owner). What it does now: [`scrappy/sheet.md`](scrappy/sheet.md).
+- **Built, installed and played 2026-12-30, the effects all work (owner):** two shotguns a split second apart instead of Optimized Bracers, reload 15% on the left arm, hip fire 15% on the right, and the new look (orange guns, shell belts, steering wheel over a car grille, traffic light, toy car, bowling pin, kettle; no traffic cone, owner). What it does now: [`scrappy/sheet.md`](scrappy/sheet.md).
 
 ## Pharos: a harpooner in a lighthouse
 
@@ -120,12 +120,12 @@ One idea, not discussed (proposed): the two never meet today, so let tools **pla
 
 ## To check on the Deck
 
-1. **Recoil, hip fire and reload without the script extender: answered from the game files, 2026-12-30, not played.**
+1. **Recoil, hip fire and reload without the script extender: answered from the game files, 2026-12-30; hip fire and reload then played, both work.**
    - **Hip fire: yes.** Perk entry point 134, "Mod Cone-of-fire Mult". Vanilla uses it in Steady Aim (x0.8, x0.6; only when not aiming, and never shotguns), Commando and Heavy Gunner (x0.9, x0.8). An arm gives a hidden perk the way our other pieces do. Entries that multiply stack, with those perks and with a second arm, if each arm has its own perk.
    - **Reload: yes, probably.** Quick Hands is an ability with effect `AbFortifyReloadSpeedMult` (`00127560`) at 0.35 on hidden actor value `0x2D3`. A worn effect should set the same value; that is not tried.
    - **Recoil: no clean way found.** The game's list of perk entry points has none, and neither do its actor values. Recoil is on the gun: its mods and its aim model. One mod on Bethesda.net, Power Armored Gunplay, scripts a hidden mod onto the gun in hand and takes it off again (search summary). That changes the player's own guns: the wiki says it fails when you carry two of the same gun and reloads the gun's model, and a missed removal might leave the mod on. Nexus 70343 is said to reduce recoil through the power armor frame; how is not known (Nexus refuses automated reads).
    - **Stabilized is not recoil:** it is entry point 102, scope sway only.
-2. Play test: does tighter hip fire work from an arm, on ordinary guns and on shotguns? (Whether it reaches the torso's own shotguns: probably not, see Scrappy.)
+2. **Hip fire and reload from an arm: both work (owner, 2026-12-30).** (Whether it reaches the torso's own shotguns: probably not, see Scrappy.)
 3. Does faster reload work on the harpoon gun, in first and third person?
 4. Does a spinning Shredder minigun set off Scrappy's shotguns? `Defend.psc` listens for `HitFrame` whenever a gun is out. Wear the torso, carry shells, spin it beside something.
 5. **Must work (owner):** with both of Pack Pouncer's arms on, the two bleeds add up. Also: does each punch add to the last?

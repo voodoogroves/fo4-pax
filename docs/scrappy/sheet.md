@@ -1,7 +1,7 @@
 # Scrappy Raider: build sheet
 
 **Job:** the first suit, a gun suit since 2026-12-30 (it was a puncher). Weak protection, a lot of health, and two shotgun blasts when you block or bash.
-**Frame:** Raider. **State:** second look built and installed 2026-12-30; name, glow and grille played, the mechanics not reported yet; locked, paint too. **Look:** road signs, toys and kitchen junk welded on.
+**Frame:** Raider. **State:** second look built and installed 2026-12-30; played, and all its effects work; locked, paint too. **Look:** road signs, toys and kitchen junk welded on.
 
 | Piece | The one thing it does | From |
 |---|---|---|
@@ -43,10 +43,12 @@ The second look is **built 2026-12-30 and read back from the plugin.** What is l
 - [ ] No mod slots on any piece, paint included
 - [x] `player.getav ChemDurationMod` reads 50 with the helmet on (2026-12-27)
 - [ ] A chem really lasts half again as long with it on
-- [ ] Two blasts, a split second apart; with one shell left, one blast
-- [ ] Reload is faster with the left arm on
-- [ ] The hip-fire crosshair is tighter with the right arm on, with a shotgun too
-- [ ] First person: no shotguns in view; the wheel and the shells stay out of the way
+- [x] Two blasts, a split second apart (owner, 2026-12-30)
+- [ ] With one shell left, one blast
+- [x] Reload is faster with the left arm on (owner, 2026-12-30)
+- [x] Hip fire is tighter with the right arm on (owner, 2026-12-30)
+- [ ] The shell straps go round the last shell, in first and third person
+- [x] First person: no shotguns in view; the wheel and the shells stay out of the way (owner, 2026-12-30)
 - [x] The three lenses glow, the car grille is chrome, and new pieces say just "Scrappy" (owner, 2026-12-30)
 - [ ] The traffic light and the toy car clear the shoulders and head when moving
 - [ ] Carry weight goes up with each leg

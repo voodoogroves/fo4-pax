@@ -108,16 +108,55 @@ class Kit(M["Suit"]):
         self.on[self.piece].append((strap(self.leather, under, at, up, out, half, width), self.bone))
 
 
-def left_arm(k, piece, rows=(0.32, 0.72)):
-    """Two belts of shotgun shells, brass toward the hand."""
+def hull(points):
+    """The convex outline of flat points, clockwise (up the left side, over the top to the right)."""
+    points = sorted(set(points))
+
+    def chain(row):
+        out = []
+        for p in row:
+            while len(out) > 1 and (out[-1][0] - out[-2][0]) * (p[1] - out[-2][1]) >= (out[-1][1] - out[-2][1]) * (p[0] - out[-2][0]):
+                out.pop()
+            out.append(p)
+        return out[:-1]
+    return chain(points) + chain(points[::-1])
+
+
+def left_arm(k, piece, rows=((0.32, -76, 58), (0.72, -70, 70))):
+    """Two belts of nine shotgun shells, brass toward the hand. rows: how far down the arm, and the first and last shell's degrees round it (the upper arm has a
+    hole past 70). The strap goes right round the end shells and down to the armor: laid from above it left the last one bare in first person (owner)."""
     k.go(piece, "LArm_ForeArm1")
     f = k.limb("LArm_ForeArm1", "LArm_Hand", piece, ())
-    for share in rows:
-        for i in range(9):
-            p, out, along = f(share, -70 + 140 * i / 8)
-            k.prop(M["SHELL"], add(p, out, 1.2), tuple(-q for q in along), out, 1.5, shapes=[0])
-        p, out, along = f(share, 0)
-        k.belt(add(p, out, -4), along, out, 11, 1.7)
+    ends = [place["to_model"](k.bones[n], (0, 0, 0)) for n in ("LArm_ForeArm1", "LArm_Hand")]
+    for share, first, last in rows:
+        middle = tuple(p + (q - p) * share for p, q in zip(*ends))
+        spots = [f(share, first + (last - first) * i / 8) for i in range(9)]
+        far = [dot(add(p, middle, -1), out) for p, out, _ in spots]
+        far = [max(r, min(far[max(i - 1, 0)], far[min(i + 1, 8)])) for i, r in enumerate(far)]      # no shell sinks into a dip between its neighbors
+        if min(far) < 5:
+            raise SystemExit("FAIL: a shell on %s has no armor under it" % piece)
+        _, top, along = f(share, 0)
+        side = cross(along, top)
+        flat = lambda v: (dot(add(v, middle, -1), side), dot(add(v, middle, -1), top))
+        round_them = []
+        for r, (_, out, _) in zip(far, spots):
+            at = add(middle, out, r + 1.2)
+            k.prop(M["SHELL"], at, tuple(-q for q in along), out, 1.5, shapes=[0])
+            off = [add(v, at, -1) for v in k.on[piece][-1][0][1][0]["verts"]]
+            case = max(math.sqrt(max(0.0, dot(v, v) - dot(v, along) ** 2)) for v in off if dot(v, along) < 0)      # the red end: the brass rim is wider
+            x, z = flat(at)
+            round_them += [(x + case * math.cos(a), z + case * math.sin(a)) for a in (math.tau * n / 16 for n in range(16))]
+        line = hull(round_them)
+        gap = max(range(len(line)), key=lambda n: math.dist(line[n - 1], line[n]) if line[n][1] + line[n - 1][1] < 2 * max(z for _, z in line) - 8 else 0)      # under the arm
+        line = line[gap:] + line[:gap]
+        tails = []
+        for degrees, r in ((first - 24, far[0]), (last + 24, far[-1])):
+            p, out, _ = f(share, degrees)
+            seat = dot(add(p, middle, -1), out)
+            tails.append(flat(add(middle, out, seat if seat > 5 else r - 1)))
+        if tails[0][0] > tails[1][0]:
+            tails.reverse()
+        k.on[piece].append((strap(k.leather, [], middle, along, top, 0, 1.7, taut=[tails[0]] + line + [tails[1]]), k.bone))
 
 
 def right_arm(k, piece, share=0.45, wheel=0.7, grille=0.36):
@@ -203,7 +242,7 @@ def kit(k):
     top = max(v[2] for s in k.solid["Helmet"] for v in s["verts"] if abs(v[0]) < 3 and abs(v[1] + 1) < 6)
     k.prop(M["CAR"], (0, -1, top - 0.4), (0, 0, 1), (1, 0, 0), 0.8, middle=(.5, .5, 0))
     k.belt((0, -1, top - 3), (0, 1, 0), (0, 0, 1), 7.5, 1.6)
-    left_arm(k, "BrickArm"), left_arm(k, "BrickArm_1st", (0.2, 0.52))      # the first-person arms are shorter
+    left_arm(k, "BrickArm"), left_arm(k, "BrickArm_1st", ((0.2, -70, 70), (0.52, -70, 70)))      # the first-person arms are shorter
     right_arm(k, "BladedArm"), right_arm(k, "BladedArm_1st", 0.36, 0.5, 0.24)      # and a smaller wheel, to keep it out of the view
     k.go("LeftLeg", "LLeg_Thigh")
     f = k.limb("LLeg_Thigh", "LLeg_Calf", "LeftLeg", ())
