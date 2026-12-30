@@ -98,11 +98,11 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 
 ## Pack Pouncer: leap, blast, claw
 
-Leap in, both vents go off, claw them so they bleed, and a kill sends the rest running.
+**Its defense is fear and jumping (owner).** Leap in, both vents go off, claw them so they bleed, and a kill sends the rest running.
 
 | Piece | Now | Draft |
 |---|---|---|
-| Helmet | Bite: punches bleed | Fear: a kill makes enemies nearby run (owner: maybe; the effect is Dark Whisperer's today) |
+| Helmet | Bite: punches bleed | **Fear** (owner): a kill makes enemies nearby run (proposed trigger; the effect is Dark Whisperer's today) |
 | Torso | Leap, 3x jump; three short coughs of jet flame | Leap stays, with a small jetpack burst on the jump (owner). It exists and was played 2026-12-24 (`PouncerSputter.psc`); proposed: one bigger burst instead of three coughs |
 | Arms | Hydraulic Bracers | **Rusty Knuckles on both, tuned (owner): each arm 3 bleed a second for 4 seconds** |
 | Legs | Explosive Vent on both | No change: **the blast on both is the trick, then punch** (owner) |
@@ -118,7 +118,7 @@ Leap in, both vents go off, claw them so they bleed, and a kill sends the rest r
 2. Does tighter hip fire work from an arm, and does it reach the torso's own shotguns?
 3. Does faster reload work on the harpoon gun, in first and third person?
 4. Does a spinning Shredder minigun set off Scrappy's shotguns? `Defend.psc` listens for `HitFrame` whenever a gun is out. Wear the torso, carry shells, spin it beside something.
-5. Pack Pouncer: do the two arms' bleeds add up, and does each punch add to the last?
+5. **Must work (owner):** with both of Pack Pouncer's arms on, the two bleeds add up. Also: does each punch add to the last?
 
 ## Said about the other suits, not worked out yet (owner)
 
