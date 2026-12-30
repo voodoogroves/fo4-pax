@@ -5,7 +5,7 @@
 
 | Piece | The one thing it does | From |
 |---|---|---|
-| Helmet | **Fear:** a kill makes enemies within about 8.5 m of it run for 10 seconds, every 20 seconds at most; friends are left alone | Ours, the Yao Guai roar's effect |
+| Helmet | **Fear:** a kill makes enemies within about 10 m of you run for 10 seconds, every 20 seconds at most; friends are left alone | Ours, the Yao Guai roar's effect |
 | Torso | **Leap:** every jump is 3 times as high, with one jet burst | Ours |
 | Left arm | **Bleed:** punches bleed 4 a second for 3 seconds; 8 with both arms | Our own Rusty Knuckles (vanilla: 3, and 6 with both) |
 | Right arm | The same | The same |
@@ -26,6 +26,7 @@ No tether: every piece works without the Pouncer torso.
 - **Leap is on every jump** (owner), so most jumps set off the power armor landing and both vents. The jump bonus was dropped once for that; bringing it back is on purpose. 3x is the starting guess, 4x the other choice (`LEAP` in `build/bearowl.py`).
 - **One jet burst at each jump** (owner, 2026-12-30; it was three coughs and a hiss): the vanilla jetpack's flame for 0.7 seconds. Looks only (`PouncerSputter.psc`, `Lit`).
 - **Every punch adds another bleed** (played 2026-12-30, on Very Hard, which halves damage: one punch read 2 a second with one arm and 4 with both, three punches 12, a flurry 19). At full strength a flurry should be about 40 a second. Punches only.
+- **Fear goes off as the enemy begins to die** (`OnDying`), on a list of nearby enemies made beforehand: the first version waited for `OnKill` and then looked for them, and it was late in play (owner, 2026-12-30). The running itself works (played).
 - **Fear picks out enemies** as Pharos's flash does, so companions and settlers should not run. A kill with nobody near does not use it up.
 - **Gone:** the jetpack, Kinetic Dynamo, Detect Life, Optimized Bracers (owner, 2026-12-24); Hydraulic Bracers and the helmet's Bite (2026-12-30).
 - **The thruster nozzles stay** on the torso's model, and its recipe still costs what a jetpack does (proposed): the leap has to cost something.
