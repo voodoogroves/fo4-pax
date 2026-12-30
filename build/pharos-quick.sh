@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quick Pharos rebuild: his paint, models, scripts and the plugin, then install. For when only Pharos changed; build.sh calls this with --models-only for the rest.
-# Needs a finished build.sh run first (the extracted T-51, its paint sources and the sentry launchers sit in ~/Games/pax-build/extracted).
+# Needs a finished build.sh run first (the extracted T-51 and its paint sources sit in ~/Games/pax-build/extracted).
 # Usage: build/pharos-quick.sh [--no-install | --models-only]
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -31,16 +31,13 @@ from diver "$DATA/DLCCoast - Main.ba2" $SUITNIF/mhelmet.nif $SUITNIF/moutfit.nif
 from tesla "$DATA/DLCRobot - Main.ba2" meshes/actors/dlc01/powerarmor/characterassets/mods/pa_t60_tesla_{l,r}arm.nif
 from legs "$DATA/Fallout4 - Meshes.ba2" meshes/setdressing/boats/anchorstatic.nif
 from legs "$DATA/DLCCoast - Main.ba2" meshes/dlc03/setdressing/boatingbuoy/buoyhangsm01.nif
-from sights "$DATA/Fallout4 - Meshes.ba2" meshes/weapons/reconscope/recon_pistol_scope.nif meshes/weapons/handmade/scopes/pipereflexgow.nif
+from paint "$DATA/DLCCoast - Main.ba2" materials/dlc03/armor/divingsuit/divingsuithelmet.bgsm
+from paint "$DATA/DLCCoast - Textures.ba2" textures/dlc03/armor/divingsuit/divingsuithelmet_{d,n}.dds
 from real "$DATA/Fallout4 - Meshes.ba2" meshes/setdressing/habitat/raidercampropeknotlg.nif
 from flash "$DATA/Fallout4 - Meshes.ba2" meshes/effects/explosiongrenadeemp.nif
-# the Manwell rifle is Creation Club content, which Mod Organizer keeps in its overwrite folder (docs/compatibility.md)
-MANWELL="$DATA/ccsbjfo4002_manwellrifle - main.ba2"
-[ -f "$MANWELL" ] || MANWELL="$MO2/overwrite/ccsbjfo4002_manwellrifle - main.ba2"
-from sights "$MANWELL" meshes/creationclub/ccsbjfo4002/manwellrifle/scope_1.nif
-from paint "$DATA/Fallout4 - Materials.ba2" materials/actors/powerarmor/t51{arm,armg,body,helmet,leg}01.bgsm materials/actors/robot/sentry/sentryshoulderlauncher.bgsm \
+from paint "$DATA/Fallout4 - Materials.ba2" materials/actors/powerarmor/t51{arm,armg,body,helmet,leg}01.bgsm \
 	materials/architecture/unique/lighthouse/lighthousedetails01.bgsm
-for f in actors/powerarmor/pa_palette_d actors/powerarmor/pat51_palette_d actors/sentrybot/shoulderlauncher_d architecture/unique/lighthouse/lighthousedetails01_d; do
+for f in actors/powerarmor/pa_palette_d actors/powerarmor/pat51_palette_d architecture/unique/lighthouse/lighthousedetails01_d; do
 	[ -f "$W/paint/textures/$f.dds" ] && continue
 	for a in "$DATA/Fallout4 - Textures"*.ba2; do (mkdir -p "$W/paint" && cd "$W/paint" && "$BAUNPACK" "$a" -- "textures/$f.dds" > /dev/null 2>&1) || true; done
 	[ -f "$W/paint/textures/$f.dds" ] || { echo "FAIL: textures/$f.dds is in no texture archive" >&2; exit 1; }
@@ -64,12 +61,10 @@ finish() {  # wait for them all; show the log of any that failed
 }
 declare -A JOBS=()
 SUIT="$REPO/models/writepharossuit.py"
-# The beacon stands upright (owner, 2026-12-25: leaning, it hung in front of the launchers), its pole ending between them, with the launch tubes cut to 45%
-# (owner, same day: "go with the short one"). FOOT and the lantern's floor move together.
-FOOT=89
+# The beacon stands beside the left canister and leans as it does; no launchers (owner, 2026-12-30). Its places are in models/mockup_pharoslamp.py.
 torso() {
-	python3 -I "$REPO/models/writepharos.py" "$MESHES" "$W/src/$POLE" "$NEW/torso0.nif" 0 --foot $FOOT --y -27 --cut 119 --tubes 0.45 \
-		--housing "$W/housing/$HOUSE" --housing-scale 0.038 --housing-base $((FOOT + 86)) --flame 1.0 --halo 10 --glow 4
+	python3 -I "$REPO/models/writepharos.py" "$MESHES" "$W/src/$POLE" "$NEW/torso0.nif" 0 --beside \
+		--housing "$W/housing/$HOUSE" --housing-scale 0.038 --flame 1.0 --halo 10 --glow 4
 	python3 -I "$SUIT" "$NEW/torso0.nif" "$NEW/PharosTorso.nif" body
 }
 run torso torso
@@ -81,21 +76,22 @@ for pair in larm:LeftArm rarm:RightArm; do      # first person: the plain T-51's
 	run "${pair##*:}1st" python3 -I "$SUIT" "$CHAR/mods/pa_t51_${pair%%:*}_1st.nif" "$NEW/Pharos${pair##*:}_1st.nif" plain
 done
 # the light, in the middle of the lantern's flame (LANTERN in writepharossuit.py, which hangs the helmet's lamp point there, on the chest); 3520 is BEACON_INDEX in build/pharos.py
-run lamp python3 -I "$REPO/models/writebeacon.py" "$CHAR/mods/pa_t51_headlamp.nif" "$NEW/PharosLamp.nif" 3520 --own 0,-27,184 "$NEW/PharosHelmet.nif" "$CHAR/skeleton.nif"
+run lamp python3 -I "$REPO/models/writebeacon.py" "$CHAR/mods/pa_t51_headlamp.nif" "$NEW/PharosLamp.nif" 3520 --own "$(python3 -I "$REPO/models/mockup_pharoslamp.py" --lantern)" "$NEW/PharosHelmet.nif" "$CHAR/skeleton.nif"
 run paint python3 -I "$REPO/models/makepharos.py" "$W/paint" "$NEW/paint"
+run helmet python3 -I "$REPO/models/healhelmet.py" "$W/paint" "$NEW/paint"      # the texture under the valve he does not wear
 run flash python3 -I "$REPO/models/writeflash.py" "$W/flash/meshes/effects/explosiongrenadeemp.nif" "$NEW/PharosFlash.nif"
 finish
 if [ "${1:-}" != "--models-only" ]; then
 	python3 -I "$REPO/build/build_plugin.py" "$NEW/PAX.esp" > /dev/null
-	"$REPO/build/compile.sh" PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon
+	"$REPO/build/compile.sh" PAX:PharosFlash PAX:PharosBeacon
 fi
 # everything is made: only now touch the mod
 mkdir -p "$MOD/Meshes/PAX/"{Effects,Armor} "$MOD/Scripts/PAX" "$MOD/Materials/PAX" "$MOD/Textures/PAX"
-rm -f {"$MOD","$MO2/mods/PAX"}/Meshes/PAX/Armor/PharosTorsoShort.nif      # the torso test's second length
+rm -f {"$MOD","$MO2/mods/PAX"}/{Meshes/PAX/Armor/PharosTorsoShort.nif,Materials/PAX/PharosLauncher.bgsm,Textures/PAX/PharosLauncher_d.dds,Scripts/PAX/PharosFlashHit.pex}      # the torso test's second length; the launchers' paint
 cp "$NEW/PharosFlash.nif" "$MOD/Meshes/PAX/Effects/"
 cp "$NEW"/Pharos{Torso,LeftArm,RightArm,LeftLeg,RightLeg,Helmet,Lamp,LeftArm_1st,RightArm_1st}.nif "$MOD/Meshes/PAX/Armor/"
 cp -r "$NEW/paint/." "$MOD/"
 [ "${1:-}" = "--models-only" ] && { echo "Pharos's models and paint are in $MOD"; exit 0; }
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{PharosFlash,PharosFlashHit,PharosBeacon}.pex "$MOD/Scripts/PAX/"
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{PharosFlash,PharosBeacon}.pex "$MOD/Scripts/PAX/"
 mv -f "$NEW/PAX.esp" "$MOD/PAX.esp"
 [ "${1:-}" = "--no-install" ] || "$REPO/build/install-mo2.sh"

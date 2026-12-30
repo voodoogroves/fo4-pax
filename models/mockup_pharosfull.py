@@ -14,6 +14,7 @@ import argparse
 import math
 import os
 import runpy
+import struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -35,6 +36,12 @@ N = {name: i + 1 for i, (name, _) in enumerate(PALETTE)}
 def recolour(parts, names):
     """Parts from another mockup, whose colour numbers mean something else there."""
     return [(N[names[c]], p) for c, p in parts]
+
+
+def uv_of(path, name):
+    """Every point's place on the texture, as the model file holds it."""
+    data = runpy.run_path(os.path.join(HERE, "writeleg.py"))["claw"]["shape_data"](Nif(path), name)
+    return [struct.unpack_from("<2e", raw, 8) for raw in data["vertices"]]
 
 
 def tube_lean(launchers):
@@ -99,24 +106,134 @@ def one_lamp(side, bones, scale):
     return [(N["iron"], collar), (N["port" if side < 0 else "starboard"], (dome, tris))]
 
 
-def arm_parts(side, bones):
-    """One forearm: the bare arm's parts, and what is mounted on it (gauges and recon scope left, long scope and reflex sight right)."""
+def arm_parts(side, bones, scopes=True):
+    """One forearm: the bare arm's parts, and what is mounted on it (gauges and recon scope left, long scope and reflex sight right; scopes=False: the gauges and valve left, the diver valve and its hose right)."""
     arm, cuff, c, axis = sights["forearm"](side, bones)
     solid = [p for _, p in arm]
     if side > 0:
-        return solid, recolour(sights["scopes"](side, c, axis, solid), {sights["SCOPE"]: "iron", sights["REFLEX"]: "glow", sights["FOOT"]: "helmet"})
+        return solid, arm_valve(bones, c, axis, solid) if not scopes else recolour(sights["scopes"](side, c, axis, solid), {sights["SCOPE"]: "iron", sights["REFLEX"]: "glow", sights["FOOT"]: "helmet"})
     big = ph["scaled"](cuff, 0, 1.3)[1]                  # gauges to the front, the scope beside them
     gauges = ph["arm_gauges"](big, 1.0, 1.0, 0.14, (-0.25, 1.0, 0.0), [v for q, _ in solid for v in q["verts"]])[0]
     return solid, (recolour(gauges, {ph["CHROME"]: "stone", ph["BRONZE"]: "helmet", ph["VANE"]: "verdigris"})
-                   + recolour(sights["scopes"](side, c, axis, solid), {sights["SCOPE"]: "iron", sights["FOOT"]: "helmet"}))
+                   + ([] if not scopes else recolour(sights["scopes"](side, c, axis, solid), {sights["SCOPE"]: "iron", sights["FOOT"]: "helmet"})))
 
 
-def diver_head(bones, scale=1.35):
-    """The diver helmet on the suit, grown about its middle: its parts, and that middle."""
+
+
+def valve_of(q):
+    """The grown diver helmet's right-hand valve: the triangles of its wheel, of its stem (part of the dome) and of the hose that hung from it."""
+    V, loose = q["verts"], ph["loose_parts"](q, False)
+    span = lambda g: (min(V[i][0] for t in g for i in t), max(V[i][0] for t in g for i in t))
+    dome = max(loose, key=len)
+    wheel = [g for g in loose if span(g)[0] > 19.0]
+    hose = [g for g in loose if g is not dome and span(g)[0] < -10.0 and span(g)[1] > 17.0]
+    stem = [t for t in dome if max(V[i][0] for i in t) > 15.0]
+    if len(wheel) != 1 or len(hose) != 1 or not 20 < len(stem) < 200:
+        raise SystemExit("FAIL: the diver helmet's valve is not as expected: %d wheels, %d hoses, stem %d" % (len(wheel), len(hose), len(stem)))
+    return wheel[0], stem, hose[0], dome
+
+
+def stem_rim(V, stem):
+    """The edges the valve's stem stands on, and their middle."""
+    spot, edges = lambda i: tuple(round(x, 2) for x in V[i]), {}
+    for t in stem:
+        for i, j in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            edges.setdefault(frozenset((spot(i), spot(j))), []).append((i, j))
+    rim = [e[0] for e in edges.values() if len(e) == 1 and max(V[i][0] for i in e[0]) < 15.0]
+    if not 5 < len(rim) < 40:
+        raise SystemExit("FAIL: the valve stem's rim has %d edges" % len(rim))
+    return rim, tuple(sum(V[i][k] for i, _ in rim) / len(rim) for k in range(3))
+
+
+def without_valve(q):
+    """The grown diver helmet as parts, its right-hand valve and hose gone (they clipped the shoulder pad; the valve is on the right forearm now: owner, 2026-12-30):
+    the hole where the valve's stem stood is closed with the dome's own points, so its texture and shading run on across it."""
+    V = q["verts"]
+    wheel, stem, hose, dome = valve_of(q)
+    gone = {tuple(t) for t in stem + wheel + hose}
+    rim, mid = stem_rim(V, stem)
+    skin = {i for t in dome if tuple(t) not in gone for i in t}
+    edge = {min(skin, key=lambda i: math.dist(V[i], V[e[0]])) for e in rim}      # the dome has its own point at each corner of the hole
+    if len(edge) != len(rim) or max(min(math.dist(V[i], V[e[0]]) for i in edge) for e in rim) > 0.05:
+        raise SystemExit("FAIL: the dome's edge does not match the valve stem's")
+    edge = sorted(edge, key=lambda i: math.atan2(V[i][2] - mid[2], V[i][1] - mid[1]))      # round it, seen from the wearer's right: this way the faces look out
+    low, high, patch = 0, len(edge) - 1, []
+    while high - low > 1:                                  # rungs from side to side, so no corner gets a fan of slivers
+        patch.append((edge[low], edge[low + 1], edge[high]))
+        low += 1
+        if high - low > 1:
+            patch.append((edge[low], edge[high - 1], edge[high]))
+            high -= 1
+    return [(q, [t for t in q["tris"] if tuple(t) not in gone] + patch)]
+
+
+ARM_VALVE = (-4.0, 0.6, -19.0)                           # on the right forearm: where the valve stands along it (0 the middle of the cuff, minus toward the hand), its size, and where the hose plugs in
+HOSE_STRIP = (0.904, 0.991, 0.42, 0.0133)                # the diver hose's place on its texture: round it from u to u, along it from v, and v per unit
+
+
+def arm_valve(bones, c, axis, solid):
+    """A copy of the diver helmet's valve on the outside of the right forearm, its hose looping toward the hand and plugging into the arm (owner, 2026-12-30)."""
+    norm, cross = cb["norm"], cb["cross"]
+    dot = lambda a, b: sum(x * y for x, y in zip(a, b))
+    d = dot((1.0, 0.15, 0.0), axis)
+    out = norm(tuple(x - d * y for x, y in zip((1.0, 0.15, 0.0), axis)))
+    across = cross(axis, out)
+    flat = [[tuple(dot([v[k] - c[k] for k in range(3)], e) for e in (axis, across, out)) for v in (q["verts"][i] for i in t)] for q, ts in solid for t in ts]
+
+    def on(t, s=0.03):
+        """The arm's outer skin at t along it."""
+        hits = []
+        for a, b, e in flat:
+            det = (b[0] - a[0]) * (e[1] - a[1]) - (e[0] - a[0]) * (b[1] - a[1])
+            if abs(det) > 1e-9:
+                m, n = ((t - a[0]) * (e[1] - a[1]) - (e[0] - a[0]) * (s - a[1])) / det, ((b[0] - a[0]) * (s - a[1]) - (t - a[0]) * (b[1] - a[1])) / det
+                if m >= 0 and n >= 0 and m + n <= 1:
+                    hits.append(a[2] + m * (b[2] - a[2]) + n * (e[2] - a[2]))
+        return tuple(c[k] + axis[k] * t + across[k] * s + out[k] * max(hits) for k in range(3))
+    q = grown_helmet(bones)[0][0]
+    wheel, stem, _, _ = valve_of(q)
+    where, size, plug = ARM_VALVE
+    step = lambda p, up, along=0.0: tuple(p[k] + out[k] * up + axis[k] * along for k in range(3))
+    foot, end = on(where), on(plug)
+    parts = [put((q, stem + wheel), N["verdigris"], out, across, axis, (size,) * 3, step(foot, -0.4), anchor=stem_rim(q["verts"], stem)[1])]
+    # the hose: from the stem's side, a loop, straight down into a copper collar
+    p = (step(foot, 2.2, -0.8), step(foot, 2.6, -8.0), step(end, 6.5, 1.0), step(end, -0.6))
+    path = [tuple((1 - t) ** 3 * p[0][k] + 3 * (1 - t) ** 2 * t * p[1][k] + 3 * (1 - t) * t * t * p[2][k] + t ** 3 * p[3][k] for k in range(3)) for t in (i / 20 for i in range(21))]
+    u0, u1, v0, per = HOSE_STRIP
+    pts, ways, uvs, tris, run, sides, radius = [], [], [], [], 0.0, 10, 0.85
+    for i, x in enumerate(path):
+        run += math.dist(x, path[i - 1]) if i else 0.0
+        way = norm(tuple(a - b for a, b in zip(path[min(i + 1, 20)], path[max(i - 1, 0)])))
+        side = across                                      # the whole loop lies in the plane it is square to
+        up = cross(way, side)
+        for s in range(sides + 1):
+            a = 2 * math.pi * s / sides
+            w = tuple(math.cos(a) * side[k] + math.sin(a) * up[k] for k in range(3))
+            pts.append(tuple(x[k] + radius * w[k] for k in range(3)))
+            ways.append(w)
+            uvs.append((u0 + (u1 - u0) * s / sides, v0 + run * per))
+        if i:
+            for s in range(sides):
+                a, k = (i - 1) * (sides + 1) + s, sides + 1
+                tris += [(a, a + 1, a + k), (a + 1, a + k + 1, a + k)]
+    parts.append((N["verdigris"], ({"verts": pts, "tris": tris, "weights": [], "bones": [], "made": ((ph["DIVER"], q["name"]), uvs, ways)}, tris)))
+    parts.append((N["helmet"], ph["gauge"]("small", 1.5, end, axis, out, height=0.9)[1]))
+    print("arm valve: %.1f tall on the forearm, hose %.1f long" % (max(dot([v[k] - foot[k] for k in range(3)], out) for v in (parts[0][1][0]["verts"][i] for t in stem + wheel for i in t)), run))
+    return parts
+
+
+def grown_helmet(bones, scale=1.35):
+    """The diver helmet's shapes, grown about its middle, and that middle."""
     head = place["posed"](ph["DIVER"], bones)
     pts = [v for q in head for v in q["verts"]]
     mid = tuple(sum(v[k] for v in pts) / len(pts) for k in range(3))
-    return [(N["helmet"], (dict(q, verts=[tuple(mid[k] + (p[k] - mid[k]) * scale for k in range(3)) for p in q["verts"]]), q["tris"])) for q in head], mid
+    return [dict(q, verts=[tuple(mid[k] + (p[k] - mid[k]) * scale for k in range(3)) for p in q["verts"]]) for q in head], mid
+
+
+def diver_head(bones, scale=1.35):
+    """The diver helmet on the suit, grown about its middle, without its valve: its parts, and that middle."""
+    grown, mid = grown_helmet(bones, scale)
+    return [(N["helmet"], p) for q in grown for p in without_valve(q)], mid
 
 
 def diver_tank(bones):

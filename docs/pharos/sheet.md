@@ -1,28 +1,29 @@
 # Pharos: build sheet
 
 **Job:** a walking lighthouse: stay in the light and you are safe, come at it and you are blinded.
-**Frame:** T-51. **State:** prototype; done enough as a prototype (owner, 2026-12-25): all six pieces built, look and effects played.
-**Look:** bronze and verdigris, diver helmet, a lit beacon behind the head, the sentry launcher tubes on the back, diver tank low on the back, a small red lamp in the middle of the left shoulder pad and a green one on the right. The whole suit: `models/mockup_pharosfull.py`.
-
-Agreed with the owner, 2026-12-25. All of it is built; what was played says so below.
+**Frame:** T-51. **State:** prototype, second look (owner, 2026-12-30): look and abilities built, played and working.
+**Look:** bronze and verdigris, diver helmet, the lighthouse lamp beside the left canister and leaning as it does, four glowing lamps on the chest, diver tank low on the back, a small red lamp on the left shoulder pad and a green one on the right. No launchers, no scopes. Gauges and a valve on the left forearm, a valve with its hose on the right. `models/mockup_pharoslamp.py`.
 
 | Piece | The one thing it does | From |
 |---|---|---|
 | Helmet | **Beacon:** friendly people nearby get more damage and energy resistance | Ours |
-| Torso | **Flash:** a block or a gun bash fires two flashbangs that stagger enemies. Medic Pump beside it | Ours; Medic Pump is in its own slot |
-| Left arm | Recon Sensors: sighted aiming marks enemies with a compass pip | Moved from the helmet |
-| Right arm | Sensor Array: more Perception | Moved from the helmet |
+| Torso | **Flash:** a hit that leaves you under 40% health uses a Stimpak, and the lamp flashes and staggers enemies within 5 m | Ours, in place of the Medic Pump |
+| Left arm | Reload 25% faster | Scrappy's effect, larger |
+| Right arm | Recon Sensors: sighted aiming marks enemies with a compass pip | Moved from the helmet |
 | Legs | Calibrated Shocks: carry more | Its own slot; no change |
 
-**Numbers:** Lining E, a tier under Bulwark's F: it isn't a paper lighthouse. Starting guesses (proposed): beacon +50 / +50 within 14 m; flash at most every 10 seconds.
+**The flash (owner, 2026-12-30):** hit threshold, use a Stimpak, defensive response. Stimpaks are the limiter: none left, no flash; no cooldown of our own (a preference, not a rule). It is triggered as the Medic Pump is, at a different point, and like it waits 5 seconds after a Stimpak before it looks again. Aegis may take the same model later.
+
+**Numbers:** Lining E, a tier under Bulwark's F: it isn't a paper lighthouse. Beacon +50 / +50 within 14 m. Starting guesses (proposed): 40% health, reload 25% (Scrappy 15%, Quick Hands 35%).
 
 **Material:** Photovoltaic: AP comes back faster in sunlight, outdoors, 6:00 to 18:00, on each piece.
 
-Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_APSunRegen` `0x00203A15`. Built 2026-12-26 (`build/materials.py`, `0x03000B68`), not played.
+Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_APSunRegen` `0x00203A15`. Built 2026-12-26 (`build/materials.py`, `0x03000B68`), played and working 2026-12-30.
 
-**Draft, 2026-12-30:** no launchers, a lamp off center, lights on the torso, gun arms. Not settled, do not build; the lamp mockups are wanted: [`../second-look.md`](../second-look.md).
 
 ## Details
+**From before the second look (2026-12-25).** What it says about launchers, flashbangs, scopes, the beacon's place and the Manwell is history; the table above is right.
+
 - **The beacon's shelter:** every 5 seconds the helmet's script gives each friend within 14 m a spell of +50 / +50 that lasts 8, so it fades soon after they leave (`papyrus/PAX/PharosBeacon.psc`). Friends are whoever is not hostile, as for Bulwark's Guardian.
 - **Paint** (`models/makepharos.py`): the T-51 in bronze with verdigris in its hollows, matched to the Far Harbor diving suit, whose helmet and tank keep their own texture. The launchers and the lantern are tinted to match. A vanilla paint cannot change it.
 - **Recon Sensors work from the arm** (played 2026-12-25): vanilla's script only asks whether the player has the effect.
@@ -50,8 +51,12 @@ Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy
 4. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
-- [ ] The material works: AP comes back faster in sunlight, outdoors, 6:00 to 18:00, on each piece
-- [ ] The workbench offers nothing to swap, paint included
+- [x] Hit under 40% health with a Stimpak: one is used, the lamp flashes, enemies within 5 m stagger, friends do not
+- [x] The same with no Stimpaks: nothing happens
+- [x] Reload is faster with the left arm, on the harpoon gun too
+- [x] Aiming down sights marks enemies with the right arm on (all four: owner, 2026-12-30)
+- [x] The material works: AP comes back faster in sunlight, outdoors, 6:00 to 18:00, on each piece (owner, 2026-12-30)
+- [x] The workbench offers nothing to swap, paint included (owner, 2026-12-30)
 
 ## Open
 - Does the anchor clip the foot when walking? It hangs down to z 17.7, near the ankle.

@@ -27,7 +27,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 ## Files
 - All under our own folders: `Meshes\PAX` (60 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`Defend`, `CherryLauncher`, `SuperDisguise`, `SuperPiece`, `SuperHelmet`, `TorsoVolley`, `SentryTaunt`, `BerserkerRoar`, `PouncerSputter`, `WhispererPulse`, `WhispererReach`, `WhispererRoar`). No vanilla path is replaced.
 - The build needs Nuka-World and the handmade shotgun Creation Club content (README). Whether the shipped files need them to run is not checked, except: the Big Brother helmet's cowl uses Far Harbor's textures (handoff, 2026-12-01).
-- **Pharos uses other content's textures and materials** (2026-12-25), so without them those parts show wrong: Far Harbor (diver helmet, tank, beacon pole, buoy), Automatron (the running lights' holders) and the Creation Club **Manwell Rifle** (`ccSBJFO4002`, the long scope on the right forearm). Far Harbor is a master of the plugin since 2026-12-29, so the game says so when it is missing; the other two are not. **Dark Whisperer** uses Far Harbor too (whale bones, blight).
+- **Pharos uses other content's textures and materials** (2026-12-25), so without them those parts show wrong: Far Harbor (diver helmet, tank, beacon pole, buoy) and Automatron (the running lights' holders). The Creation Club Manwell Rifle is no longer used: the long scope is gone (2026-12-30). Far Harbor is a master of the plugin since 2026-12-29, so the game says so when it is missing; Automatron is not. **Dark Whisperer** uses Far Harbor too (whale bones, blight).
 
 ## Where PAX reaches into the vanilla game
 | What | How | Who could notice |

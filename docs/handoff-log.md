@@ -2,6 +2,12 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-30: Pharos before his second look
+
+Replaced the same day by a lamp beside the canister, chest lamps, a Stimpak flash, a reload arm and a marking arm ([`pharos/sheet.md`](pharos/sheet.md)). Until then:
+
+- **Done enough as a prototype (owner, 2026-12-25).** All six pieces are in PAX; the look and every effect were played and work: beacon light, flicker and +50 for friends, flash, Medic Pump, Recon Sensors, Perception, carry weight, the head and hair in the helmet. The light gives you away when you sneak, which is the suit's cost.
+
 ## 2026-12-30: Scrappy Raider, what the handoff said before the second look
 
 - **State:** the new layout in [`sheet.md`](scrappy/sheet.md) is built and installed. **Played and working (2026-12-24):** the shotguns on a block and on a gun bash. The rest is not played. Models and look did not change.
