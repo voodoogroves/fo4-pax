@@ -1,9 +1,9 @@
 # Scrappy Raider: handoff
 
 Phase: Prototype
-Updated: 2026-12-30. Branch `feature/scrappy-second-look`, worktree `work/wt-scrappy`, PR open.
+Updated: 2026-12-30. No active branch; merged in PR #187.
 
-- **State:** the second look in [`sheet.md`](sheet.md) is built and installed. **Working in game (owner, 2026-12-30):** the name, the traffic light's glow, the car grille, the two blasts, first person, the reload, the hip fire. **Not seen yet:** the shell straps, redone after the play so they go round the last shell. From before, played: the shotguns fire on a block and on a gun bash (one gun then).
+- **State:** the second look in [`sheet.md`](sheet.md) is built and installed. **Working in game (owner, 2026-12-30):** the name, the traffic light's glow, the car grille, the two blasts, first person, the reload, the hip fire. The shell straps too. From before, played: the shotguns fire on a block and on a gun bash (one gun then).
 - **Files:** `build/scrappy-quick.sh` (everything), `build/build_plugin.py` (`SLOT`, `HIDDEN`, `BUNDLE`, `gun_arms`), `models/writeleg.py` (the bases), `models/writescrappylook.py` (the second look; `kit` places everything), `models/makescrappy.py` (paint), `papyrus/PAX/TorsoVolley.psc` (on `Defend.psc`).
 
 ## Next

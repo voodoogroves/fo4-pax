@@ -47,7 +47,7 @@ The second look is **built 2026-12-30 and read back from the plugin.** What is l
 - [ ] With one shell left, one blast
 - [x] Reload is faster with the left arm on (owner, 2026-12-30)
 - [x] Hip fire is tighter with the right arm on (owner, 2026-12-30)
-- [ ] The shell straps go round the last shell, in first and third person
+- [x] The shell straps go round the last shell (owner, 2026-12-30)
 - [x] First person: no shotguns in view; the wheel and the shells stay out of the way (owner, 2026-12-30)
 - [x] The three lenses glow, the car grille is chrome, and new pieces say just "Scrappy" (owner, 2026-12-30)
 - [ ] The traffic light and the toy car clear the shoulders and head when moving
