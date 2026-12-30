@@ -12,7 +12,7 @@ From a chat on the phone, 2026-12-28. **Options, not decisions: nothing is built
 | **Core Return** | The fusion core goes back to your inventory when you step out | open | 1 | proposed; mostly the same job as Keyed Ignition |
 | **Quick Release** | Get in and out much faster | open | 1 | proposed |
 | **Flat Pack** | Pick up your parked suit, carry it, set it down where you want it | open | 2 | proposed |
-| **Homing Signal** | Call your parked suit to you, for core charge | open | 2 | proposed; the backup to Flat Pack |
+| ~~Homing Signal~~ | Call your parked suit to you | | | Off the list (2026-12-29): only Mercury can be summoned ([`../collection/war-and-peace.md`](../collection/war-and-peace.md)). A recall mod for other suits may come later (owner) |
 
 Names other than the first two, and all requirements and points, are proposed. The owner wants the first six (all but Flat Pack) kept as options; Flat Pack was suggested right after.
 
