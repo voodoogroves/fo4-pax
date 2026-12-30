@@ -3,14 +3,14 @@
 
 Each piece is a copy of a vanilla X-01 piece with our model (models/writebearowl.py: PAX\\Armor\\BearOwl*.nif), the matching name
 ("X-01" reads the word in docs/bearowl/text.md) and a default combination of vanilla mods, locked the Cherry Bomb way:
-  - a vanilla X-01 Misc mod sits in the slot on the arms (Hydraulic Bracers) and legs (Explosive Vent); the torso's and helmet's stay empty (`SLOT`);
+  - a Misc mod sits in the slot on the arms (our own Rusty Knuckles, `claws`) and legs (the vanilla Explosive Vent); the torso's and helmet's stay empty (`SLOT`);
   - Lining D replaces Lining A on the locked pieces (`LINING`);
   - every "ma_" keyword but X-01 and Material is stripped, so the workbench offers nothing to swap but paint (which materials.py then takes away);
-  - what makes the suit special is on a worn enchantment: the torso's leap (`leap`), and Rusty Knuckles' bleed on the helmet (`HIDDEN`).
+  - what makes the suit special is on a worn enchantment: the torso's leap (`leap`). The helmet has nothing until its fear is built.
 What each piece does: docs/bearowl/sheet.md. Nothing is tethered.
 Recipes sit on the PAX tab and use up the matching X-01 piece, one Pack item and the summed vanilla recipes of every mod.
-Ids are fixed and never reused. Retired: `0x0300093F`, `0x03000940`, `0x03000942`, `0x03000943` and `0x03000950` (the arms' hidden mods and unused leg bundles).
-The leap's effect and the helmet's enchantment are `0x03000A74` and `0x03000A75`; the sputter's effect is `0x03000A76`. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
+Ids are fixed and never reused. Retired: `0x0300093F`, `0x03000940`, `0x03000942`, `0x03000943` and `0x03000950` (the arms' hidden mods and unused leg bundles), and `0x0300094F` (the helmet's bleed).
+The leap's effect is `0x03000A74`; `0x03000A75` was the helmet's enchantment, kept for its fear; the sputter's effect is `0x03000A76`. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
 Cherry Bomb's block; the file's high byte is 03 (three masters; Nuka-World's Pack items read 01xxxxxx).
 Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece".
 """
@@ -48,24 +48,30 @@ VARIANTS = ((0x00154AC4, 0x001681ED, (0x03000922, 0x03000923, 0x03000924, 0x0300
 # uses up; the perk checks. Perks are copied from the vanilla recipes: Blacksmith02, Blacksmith03, Science03, Science04, Armorer04.
 # The torso still costs what the jetpack does: its nozzles stay on the model, and the leap has to cost something.
 JETPACK, KNUCKLES = 0x18357C, 0x1CCE17             # PA_X01_Torso_Misc_JetPack, PA_X01_Arm_Misc_Bleed (Rusty Knuckles)
+# The arms' bleed: our copy of Rusty Knuckles. Each arm's mod adds 1 to vanilla's own count of bleeding arms, and the spell reads it, as vanilla's does
+# (3 a second for one arm, 6 for two). Never put the vanilla mod on another piece of this suit: a count of 3 matches neither.
+BLEED, BLEED_SECONDS = {1: 4.0, 2: 8.0}, 3               # damage a second by how many arms (owner, 2026-12-30)
+BLEED_PERK, BLEED_SPELL, BLEED_EFFECT, BLEED_ENCH, BLEED_MOD = 0x03000A96, 0x03000A97, 0x03000A98, 0x03000A99, 0x03000A9A
+READOUT = True                                           # for testing only: the right arm says what your enemy loses each second (PAX:BleedReadout). False for a release
+READOUT_EFFECT, READOUT_ENCH = 0x03000A9B, 0x03000A9C
 PACK = 0x01000000    # DLCNukaWorld.esm is our second master, so its records read 01xxxxxx
-EXTRA = {"right arm": (None, (0x203747,), PACK | 0x2740D, (0x264D8,)),
-         "left arm": (None, (0x203747,), PACK | 0x2740B, (0x264D8,)),
+EXTRA = {"right arm": (READOUT_ENCH if READOUT else None, (KNUCKLES,), PACK | 0x2740D, (0x4B26A,)),
+         "left arm": (None, (KNUCKLES,), PACK | 0x2740B, (0x4B26A,)),
          "torso": (0x03000941, (JETPACK,), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
          "left leg": (None, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
          "right leg": (None, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
-         "helmet": (0x03000A75, (KNUCKLES,), PACK | 0x27709, (0x4B26A,))}
+         "helmet": (None, (KNUCKLES,), PACK | 0x27709, (0x4B26A,))}
 
 
 # The vanilla mod in each piece's Misc slot (replacing the null placeholder 0x77D3A; MISC_NULL leaves it empty), and the ones
 # whose effects ride on the piece's own enchantment instead.
 MISC_NULL = 0x77D3A
-SLOT = {"right arm": 0x203747, "left arm": 0x203747, "torso": MISC_NULL, "left leg": 0x1D0271, "right leg": 0x1D0271,
+SLOT = {"right arm": BLEED_MOD, "left arm": BLEED_MOD, "torso": MISC_NULL, "left leg": 0x1D0271, "right leg": 0x1D0271,
         "helmet": MISC_NULL}
 # Lining D in place of Lining A (vanilla ids) on the locked pieces, which lose the lining slot: +60 DR and +60 ER a piece.
 LINING = {0x77DA8: 0x1834EA, 0x77DA5: 0x1834DA, 0x77DA7: 0x1834DE,      # torso, arm, leg: Lining A: Lining D
           0x77DA6: 0x1834D6}                                             # helmet (Lining D reads "Mk. IV" in game)
-HIDDEN = {"helmet": (KNUCKLES,)}
+HIDDEN = {}
 # The leap: a value effect on JumpHeightMult, on every jump. Its data is the Creation Club Moon Boots' effect with that stat, as the assault
 # suit's jump (there the stat read 2.5 at 2.5, in game; fo4-armor-records-from-scratch). In power armor it is not played yet.
 LEAP_EFFECT, LEAP = 0x03000A74, 3.0            # LEAP: 3x, a starting guess (owner: 3x or 4x)
@@ -126,6 +132,41 @@ def leap(own_id, edid):
                                              u32("EFID", LEAP_EFFECT), sub("EFIT", struct.pack("<fII", LEAP, 0, 0)),
                                              u32("EFID", SPUTTER_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))])),
             effect, script_effect(SPUTTER_EFFECT, edid + "SputterEffect", "PAX:PouncerSputter", "Leap")]
+
+
+def claws():
+    """The arms' mod and what hangs on it: mod, enchantment, effect, perk (unarmed hits only), spell. Each is a copy of vanilla's, pointed at the next."""
+    def swapped(data, old, new):
+        if data.count(struct.pack("<I", old)) != 1:
+            raise SystemExit("FAIL: Rusty Knuckles is not laid out as expected")
+        return data.replace(struct.pack("<I", old), struct.pack("<I", new))
+    ench, effect, perk, spell = 0x248490, 0x24848F, 0x24848E, 0x24848D      # PA_CommonArm: what vanilla's X-01 arm mods share
+    mod = record("OMOD", BLEED_MOD, b"".join([text("EDID", "PAXBearOwlBleedMod"), text("FULL", "Bleeding Claws"), text("DESC", ""),
+                                              sub("DATA", swapped(dict(vanilla("OMOD", KNUCKLES))["DATA"], ench, BLEED_ENCH))]))
+    worn = record("ENCH", BLEED_ENCH, b"".join([text("EDID", "PAXBearOwlBleedEnch"), sub("OBND", bytes(12)), text("FULL", "Bleeding Claws"),
+                                                sub("ENIT", dict(vanilla("ENCH", ench))["ENIT"]), u32("EFID", BLEED_EFFECT), sub("EFIT", struct.pack("<fII", 1.0, 0, 0))]))
+    gives = record("MGEF", BLEED_EFFECT, b"".join([text("EDID", "PAXBearOwlBleedEffect"), text("FULL", "Bleeding Claws"),
+                                                   sub("DATA", swapped(dict(vanilla("MGEF", effect))["DATA"], perk, BLEED_PERK)), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    own_words = {"EDID": b"PAXBearOwlBleedPerk\0", "FULL": b"Bleeding Claws\0", "DESC": b"\0"}
+    hits = record("PERK", BLEED_PERK, b"".join(sub(t, own_words.get(t) or (swapped(d, spell, BLEED_SPELL) if t == "EPFD" else d)) for t, d in vanilla("PERK", perk)))
+    source, parts = vanilla("SPEL", spell), []
+    counts = [struct.unpack_from("<f", d, 4)[0] for t, d in source if t == "CTDA"]
+    if counts[:2] != [1.0, 2.0]:
+        raise SystemExit("FAIL: vanilla's bleed does not count one arm, then two")
+    checks = [d for t, d in source if t == "CTDA"]
+    damage = next(d for t, d in source if t == "EFID")
+    for check, (_, size) in zip(checks, sorted(BLEED.items())):
+        parts += [sub("EFID", damage), sub("EFIT", struct.pack("<fII", size, 0, BLEED_SECONDS)), sub("CTDA", check)]
+    head = dict(source)
+    bleed = record("SPEL", BLEED_SPELL, b"".join([text("EDID", "PAXBearOwlBleedSpell"), sub("OBND", bytes(12)), text("FULL", "Bleeding Claws"),
+                                                  *([sub("ETYP", head["ETYP"])] if "ETYP" in head else []), text("DESC", ""), sub("SPIT", head["SPIT"])] + parts))
+    made = [("OMOD", [mod]), ("ENCH", [worn]), ("MGEF", [gives]), ("PERK", [hits]), ("SPEL", [bleed])]
+    if READOUT:
+        made += [("MGEF", [script_effect(READOUT_EFFECT, "PAXBearOwlReadoutEffect", "PAX:BleedReadout", "Bleed Readout")]),
+                 ("ENCH", [record("ENCH", READOUT_ENCH, b"".join([
+                     text("EDID", "PAXBearOwlReadoutEnch"), sub("OBND", bytes(12)), text("FULL", "Bleed Readout"), sub("ENIT", dict(vanilla("ENCH", 0x125C84))["ENIT"]),
+                     u32("EFID", READOUT_EFFECT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))])]
+    return made
 
 
 def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
@@ -191,4 +232,4 @@ def groups():
     return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [m[0] for m in made]),
             ("ENCH", [x for b in both for x in b[1] if x[:4] == b"ENCH"]),
-            ("MGEF", [x for b in both for x in b[1] if x[:4] == b"MGEF"])]
+            ("MGEF", [x for b in both for x in b[1] if x[:4] == b"MGEF"])] + claws()
