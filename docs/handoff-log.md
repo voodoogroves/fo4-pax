@@ -2,6 +2,23 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-30: Scrappy Raider, what the handoff said before the second look
+
+- **State:** the new layout in [`sheet.md`](scrappy/sheet.md) is built and installed. **Played and working (2026-12-24):** the shotguns on a block and on a gun bash. The rest is not played. Models and look did not change.
+- **Files:** `build/build_plugin.py` (`SLOT`, `HIDDEN`, `BUNDLE`), `models/writeleg.py`, `papyrus/PAX/TorsoVolley.psc` (on `Defend.psc`)
+- **What it should be:** [`sheet.md`](scrappy/sheet.md).
+
+**Next, then:**
+**No launch per change:** the checks are on the list in [`../play-session.md`](play-session.md).
+
+1. The sheet's play checklist, in the one check session.
+2. The descriptions in [`text.md`](scrappy/text.md) are drafts for the owner.
+3. Ask the owner about recipe perks (sheet, "Open").
+
+**Know first, then:**
+- **Take the old pieces off before loading this build, then craft new ones on a clean save.**
+- Backup from before: `work/backups/PAX-before-scrappy-new-layout.esp`.
+
 ## 2026-12-26: Sapper, Handy settled, pouches moved, longer sight (PR #131)
 Played by the owner. The longer throws worked but the aiming arc did not follow, so they are out. Tool damage works on the Pipe Wrench, both Sledgehammers (the Pack's is a record of its own and was added), the Saw Blade Launcher (97 to 121) and the Nail Gun (11 to 13), which proves `IsInList` with a list a script fills. The chest pouches moved from the wearer's right to the middle, over the logo: approved. Cars light up; the sight went from 28 m to 100 m, near things first: fine in play. The rest of the fit and the material's +1 Perception: good.
 

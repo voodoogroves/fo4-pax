@@ -35,7 +35,7 @@ string Function Name(int n) global
 	elseif n == 5
 		return "Dark Whisperer"
 	elseif n == 6
-		return "Scrappy Raider"
+		return "Scrappy"
 	elseif n == 7
 		return "Sapper"
 	endif

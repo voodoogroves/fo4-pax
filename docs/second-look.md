@@ -35,9 +35,9 @@ It need not be a puncher: its block is also a gun (owner). "Maybe" settled (owne
 | Piece | Now | Draft |
 |---|---|---|
 | Helmet | BioCommMesh, headlamp | No change |
-| Torso | Shotguns on a block or gun bash, Optimized Bracers | Shotguns on a block or gun bash, two shells at once (proposed; two shotguns: "maybe", owner). No Optimized Bracers (proposed) |
-| Left arm | Hydraulic Bracers | Recoil reduction (proposed) |
-| Right arm | Hydraulic Bracers | Tighter hip fire (proposed) |
+| Torso | Shotguns on a block or gun bash, Optimized Bracers | Shotguns on a block or gun bash: **more pellets, not more damage a pellet (owner)**. Two real loads, 9 pellets of 5 each, a split second apart, a shell each, the number of guns one setting (proposed). No Optimized Bracers (proposed) |
+| Left arm | Hydraulic Bracers | Faster reload, 15% (recoil has no clean way, see "To check on the Deck") |
+| Right arm | Hydraulic Bracers | Tighter hip fire, **15% (owner)** |
 | Legs | Calibrated Shocks | No change |
 
 - **Keep the double health on every piece (owner).** It is written on the pieces themselves (`TORSO`, `ARM` and `LIMB` in `build/build_plugin.py`, then +10% in `build/materials.py`), not on an arm mod, so new arm mods must leave those numbers alone. Built today at about two and a half times a Raider II piece.
@@ -46,8 +46,7 @@ It need not be a puncher: its block is also a gun (owner). "Maybe" settled (owne
 - **Open, for Scrappy's session:** are the shotguns strong enough to hold the torso alone? On 2026-12-24 they were not (owner). They work as they do now because an earlier version stacked too much with the bleed and poison the suit had then (owner, 2026-12-30); the draft has neither, so they may get another look.
 - **Read from the script, not played:** eight of the nine pellets are fired from invisible points, not by the wearer, and `TorsoVolley.psc` sets their spread. So the right arm's tighter hip fire probably does not reach them.
 - **Some looks will likely be redone (owner):** the brick and the blade on the arms matter less on a gun suit. A lot of work went into them, so keep the models and their scripts (proposed): they could suit a melee suit or Kaiju later.
-- **Arm looks to try (proposed):** left, a padded rest or strap that steadies the gun; right, a welded brace along the forearm. The rest of the suit stays.
-- **If it is settled,** the sheet's job line and the recipes change too: the sledgehammer and machete are ingredients today.
+- **Built, installed and played 2026-12-30, the effects all work (owner):** two shotguns a split second apart instead of Optimized Bracers, reload 15% on the left arm, hip fire 15% on the right, and the new look (orange guns, shell belts, steering wheel over a car grille, traffic light, toy car, bowling pin, kettle; no traffic cone, owner). What it does now: [`scrappy/sheet.md`](scrappy/sheet.md).
 
 ## Pharos: a harpooner in a lighthouse
 
@@ -121,8 +120,12 @@ One idea, not discussed (proposed): the two never meet today, so let tools **pla
 
 ## To check on the Deck
 
-1. Do recoil and reload speed work from an arm without the script extender? Nexus mods do both: ACTUALIZED Power Armor Mechanics (69751) for recoil, Power Armor Enhancements (21708) for reload. The offline Creation Kit wiki lists a perk entry point for hip-fire spread, but none was found for recoil or reload speed, so try these two in the first suit session that needs one.
-2. Does tighter hip fire work from an arm, and does it reach the torso's own shotguns?
+1. **Recoil, hip fire and reload without the script extender: answered from the game files, 2026-12-30; hip fire and reload then played, both work.**
+   - **Hip fire: yes.** Perk entry point 134, "Mod Cone-of-fire Mult". Vanilla uses it in Steady Aim (x0.8, x0.6; only when not aiming, and never shotguns), Commando and Heavy Gunner (x0.9, x0.8). An arm gives a hidden perk the way our other pieces do. Entries that multiply stack, with those perks and with a second arm, if each arm has its own perk.
+   - **Reload: yes, probably.** Quick Hands is an ability with effect `AbFortifyReloadSpeedMult` (`00127560`) at 0.35 on hidden actor value `0x2D3`. A worn effect should set the same value; that is not tried.
+   - **Recoil: no clean way found.** The game's list of perk entry points has none, and neither do its actor values. Recoil is on the gun: its mods and its aim model. One mod on Bethesda.net, Power Armored Gunplay, scripts a hidden mod onto the gun in hand and takes it off again (search summary). That changes the player's own guns: the wiki says it fails when you carry two of the same gun and reloads the gun's model, and a missed removal might leave the mod on. Nexus 70343 is said to reduce recoil through the power armor frame; how is not known (Nexus refuses automated reads).
+   - **Stabilized is not recoil:** it is entry point 102, scope sway only.
+2. **Hip fire and reload from an arm: both work (owner, 2026-12-30).** (Whether it reaches the torso's own shotguns: probably not, see Scrappy.)
 3. Does faster reload work on the harpoon gun, in first and third person?
 4. Does a spinning Shredder minigun set off Scrappy's shotguns? `Defend.psc` listens for `HitFrame` whenever a gun is out. Wear the torso, carry shells, spin it beside something.
 5. **Must work (owner):** with both of Pack Pouncer's arms on, the two bleeds add up. Also: does each punch add to the last?
