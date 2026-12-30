@@ -52,7 +52,10 @@ Design only, nothing built. **(owner)** the owner said it; **(proposed)** the as
 
 **The idea (owner):** Aegis is a T-51 you convert and build up from Pax's notes, not a finished suit you find. A converted piece gets some of the new look and an Aegis slot; Aegis parts go in the slot. Converting takes a training investment and materials.
 
-- **Which T-51 (proposed, owner leans that way):** any T-51, not only Pax's own. Replaces "only one, never crafted" for Aegis. Kaiju stays one of a kind (proposed).
+- **Which T-51: only Pax's own, so there is one Aegis (owner leaning, 2026-12-29; not final).** Replaces the 2026-12-28 lean toward any T-51. With Mercury and Kaiju, the rule would be: the three story suits are one of a kind, everything else in PAX is for crafting. Bulwark is the one to hand out to settlers.
+  - If it stays (proposed): each limb converts once and the recipe is then gone; training buys progress on this one suit, in a few larger steps; no Aegis slot for other frames, as Mercury is the X-01.
+  - Guard against losing a piece (proposed): unique pieces cannot be scrapped, or the recipe comes back when a piece is gone.
+  - One repair option for all three suits (proposed): it swaps an old piece for the current version after an update, since none can be crafted anew.
 - **What you find (owner):** Pax's unfinished suit and the notes, in the container. **Helmet and torso converted, the four limbs plain T-51.** You can wear it home. Proposed: both Aegis slots empty, so the shoulders start bare.
 - **Order (proposed):** find the suit and notes; learn the first training and fit a part; convert the limbs one by one; the same on any other T-51.
 - **Two slots a piece:** the Aegis slot, and the ordinary T-51 mod slot with its curated list ([`mods.md`](mods.md)).

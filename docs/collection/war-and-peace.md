@@ -104,6 +104,6 @@ An old Railroad safehouse fits this step better than Mercury's spot (proposed). 
 ## Open
 - The hiding place.
 - What happened to Pax after the barge? Proposed: never answered; the empty suit is the last trace.
-- Is Aegis unique too? The plan so far lets you convert any T-51 ([`../juggernaut/notes.md`](../juggernaut/notes.md)).
+- Is Aegis unique too? The owner leans yes (2026-12-29), not final ([`../juggernaut/notes.md`](../juggernaut/notes.md), "Aegis as a conversion").
 - If the player skips Aegis, does anything change in the Kaiju fight?
 - What if the player finds the barge or the lair first? Proposed: the container opens at any time and the quest catches up; the lair stays shut until the barge note is read.
