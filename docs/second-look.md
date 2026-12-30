@@ -40,6 +40,7 @@ It need not be a puncher: its block is also a gun (owner). "Maybe" settled (owne
 | Right arm | Hydraulic Bracers | Tighter hip fire (proposed) |
 | Legs | Calibrated Shocks | No change |
 
+- **Keep the double health on every piece (owner).** It is written on the pieces themselves (`TORSO`, `ARM` and `LIMB` in `build/build_plugin.py`, then +10% in `build/materials.py`), not on an arm mod, so new arm mods must leave those numbers alone. Built today at about two and a half times a Raider II piece.
 - **Turned down:** a second shotgun fired by the left arm (owner).
 - **The text says two shotguns fire, the script fires one blast for one shell** (`TorsoVolley.psc`). Two shells would make the text true.
 - **Open:** are the shotguns strong enough to hold the torso alone? On 2026-12-24 they were not (owner).
