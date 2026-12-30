@@ -116,11 +116,40 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 - **Use our own copies, one per arm** (proposed): two of the vanilla mod may count once, and its numbers cannot change without changing every Rusty Knuckles in the game.
 - **Given up:** 30 unarmed damage from the two Hydraulic Bracers.
 
-## Sapper: maybe a larger rebuild
+## Sapper: the explosives suit, rebuilt on a T-45
 
-Not worked out. **Maybe a larger rebuild (owner):** the suit feels lifeless. The tool idea and the bomb sight are liked and stay (owner).
+**A draft, from the phone, 2026-12-30. Not settled; do not build past the test below.**
 
-One idea, not discussed (proposed): the two never meet today, so let tools **plant charges**. A tool hit or a Railway Rifle spike sticks a small charge to an enemy; it goes off a few seconds later and sets off whatever the sight has lit up nearby.
+**What was wrong (owner):** the Mr. Handy arm took a lot of time and is static and lifeless, and the two ideas, tools and bombs, never gelled. The fun parts of the first engineer idea (self repair, longer reach) needed the script extender.
+
+**Now:** a kit for explosives: grenade launcher, missile launcher, Fat Man, Broadsider, grenades and mines (owner). A T-45, so it can be an early suit (owner's idea).
+
+| Piece | Draft | Who | State |
+|---|---|---|---|
+| Helmet | Bomb sight, no change | owner | Built |
+| Torso | At low health, use a Stimpak and drop a frag at your feet. As Pharos does with its flash | owner, "an option" | New |
+| Left arm | Faster reload: the launchers all reload slowly | owner | Built for Scrappy and Pharos; not played on the launchers |
+| Right arm | **Catch,** below | owner's idea | Test first |
+| Left leg | Dense, as on Aegis and Kaiju. Today on the left arm | owner asked for it on a leg | Built, moves |
+| Right leg | Calibrated Shocks. Today on the left leg | owner, "maybe" | Built, moves |
+
+- **What goes (proposed):** the Handy arm, the tool damage, Optimized Bracers, the stagger reduction on the leg. The tools can stay as looks, on the belt and forearm.
+- **Lost with the T-51:** the Railroad paint and its +1 Perception, which only that frame has. A T-45 needs another material.
+- **Look (proposed):** bomb disposal: a big collar, a thick chest, scorched paint, charges and wire on the belt. Nothing on the back.
+
+**Catch (owner's idea):** a thrown grenade that reaches you has a chance to be caught and kept.
+- How (proposed): in a fight, look for live grenades within about 2 m. On a catch, delete the live one, give the player that grenade, show a message. 50% to start. No throwing back by itself: the player throws it.
+- Not `OnHit`: that comes from the blast, too late *(expected, not tested)*. What bursts on contact, such as a Molotov, cannot be caught.
+- **The test, before anything else:** the sight already finds armed mines, which are projectile records. Add a thrown frag's projectile to its list and throw one. If it lights up in the air, try deleting it. Not known: whether the search sees grenades in flight, and whether it is fast enough.
+- **If it fails:** a gun bash that pushes enemies back a few meters. The owner likes it and is thinking about it. Aegis's ram plate already pushes.
+
+**The dropped frag:**
+- **See what a real one does to the wearer first (owner);** armor and Dense may make it small. Worked out from the damage formula as remembered, 150 damage against 740 DR: about 42, 21 with Dense, 16 with Blast Drill too; about 41 with that and Demolition Expert doubling it. Check a low level character and broken pieces.
+- It can hurt friends. **Maybe (from the owner's bomb disposal idea):** friends near you take less damage from explosions, as an aura like Pharos's beacon. Entry point 124 "Mod Incoming Explosion Damage"; whether it works on other people is not tested.
+
+**Turned down (owner):** a charge or grenade set by a hit, and not from an arm; bigger blasts and crippling blasts, too close to the perks.
+
+**Also offered for the right arm, no answer:** Bomb Maker (makes a frag or mine now and then, stops at three carried); a chance that a launcher shot costs no ammo.
 
 ## To check on the Deck
 

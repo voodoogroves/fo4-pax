@@ -1,5 +1,7 @@
 # Sapper: handoff
 
+**2026-12-30: a rebuild on a T-45 is being drafted ([`../second-look.md`](../second-look.md), "Sapper"). Do not polish today's suit until the owner settles it. First step: the grenade test there.**
+
 Phase: Prototype
 Updated: 2026-12-27. Branch `feature/sapper-dressing`, worktree `work/wt-sapper`; models installed; round 1 played, round 2 not. Everything before it is in `main` (PRs #120 to #123, #131).
 
