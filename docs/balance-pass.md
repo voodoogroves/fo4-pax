@@ -12,7 +12,9 @@ Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it a
 
 Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, Padded, Pneumatic). That made them alike, and it used up what the training should offer. (owner)
 
-## Rules
+## Guidelines
+
+These can change suit by suit ([`production-spec.md`](production-spec.md), "Rules and guidelines"). What stacks is settled in each suit's own session.
 
 1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special (proposed), but only if it is strong enough: Welded Rebar on Berserker's T-60 was far from special, a weaker Reactive Plates (10% of melee damage sent back, not 50%). Berserker's torso has the ordinary Reactive Plates since 2026-12-28 (owner): a melee suit has to be punishing.
 2. **One thing per piece.** (owner) A thing is one idea, and it can be a collection of tools: Dark Whisperer's helmet makes enemies flee and raises the chance to pacify, and both get into people's heads. The test: can you say what the piece is for in a few words? A piece may be left plain (proposed). Dark Whisperer's stealth runs through every piece.
@@ -35,21 +37,21 @@ Bulwark and Berserker had been filled with ordinary armor mods (Dense, Braced, P
 
 A mod on the slot the game made it for needs no home slot (Optimized Bracers on an arm).
 
-**Limbs and helmets that do not fit rules 1 and 5:**
+**Limbs and helmets that do not fit guidelines 1 and 5:**
 
 | Piece | What happens |
 |---|---|
 | Big Brother's three +1 Strength limbs | Allowed, not tethered |
 | Cherry Bomb's Kinetic Servos (arms) and Optimized Servos (helmet) | Allowed, not tethered: odd placement is what makes it itself |
 | Scrappy Raider's Optimized Bracers (torso) | Allowed: the shotguns are not strong enough alone (owner) |
-| Dark Whisperer's stealth on every piece | Allowed, the exception in rule 2 |
+| Dark Whisperer's stealth on every piece | Allowed, the exception in guideline 2 |
 
 ### The tether goes
 
-**Dropped by the owner for every suit, 2026-12-24.** First on condition that the rules above hold, then outright, for all of them. It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two special things (one torso, one helmet). The rest are ordinary mods, or one of the exceptions listed above. Big Brother's disguise still needs all six pieces.
+**Dropped by the owner for every suit, 2026-12-24.** First on condition that the guidelines above hold, then outright, for all of them. It reverses the 2026-12-22 and 2026-12-23 decisions. Nobody can wear more than two special things (one torso, one helmet). The rest are ordinary mods, or one of the exceptions listed above. Big Brother's disguise still needs all six pieces.
 
 - **A suit keeps its tether until its new layout is built.** Take it out in the same change.
-- The build could enforce this (proposed): fail when a special effect is on a limb, or a moved mod is off its home slot, and it is not in the exceptions. It would replace the planned "no tether" check.
+- The build could list these without failing (proposed): a special effect on a limb, or a moved mod off its home slot, that is not in the exceptions. It would replace the planned "no tether" check.
 
 ## The nine suits
 
