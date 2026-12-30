@@ -7,8 +7,8 @@ MOD="${PAX_BUILD:-$HOME/Games/pax-build}/PAX"
 NEW="$(mktemp -d)"
 trap 'rm -rf "$NEW"' EXIT
 python3 -I "$REPO/build/build_plugin.py" "$NEW/PAX.esp" > /dev/null
-"$REPO/build/compile.sh" PAX:PouncerSputter PAX:BleedReadout
+"$REPO/build/compile.sh" PAX:PouncerSputter PAX:PouncerFear
 mkdir -p "$MOD/Scripts/PAX"
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{PouncerSputter,BleedReadout}.pex "$MOD/Scripts/PAX/"      # BleedReadout: for testing only (READOUT in bearowl.py)
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{PouncerSputter,PouncerFear}.pex "$MOD/Scripts/PAX/"
 mv -f "$NEW/PAX.esp" "$MOD/PAX.esp"
 [ "${1:-}" = "--no-install" ] || "$REPO/build/install-mo2.sh"

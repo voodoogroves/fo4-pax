@@ -6,11 +6,11 @@ Each piece is a copy of a vanilla X-01 piece with our model (models/writebearowl
   - a Misc mod sits in the slot on the arms (our own Rusty Knuckles, `claws`) and legs (the vanilla Explosive Vent); the torso's and helmet's stay empty (`SLOT`);
   - Lining D replaces Lining A on the locked pieces (`LINING`);
   - every "ma_" keyword but X-01 and Material is stripped, so the workbench offers nothing to swap but paint (which materials.py then takes away);
-  - what makes the suit special is on a worn enchantment: the torso's leap (`leap`). The helmet has nothing until its fear is built.
+  - what makes the suit special is on a worn enchantment: the torso's leap (`leap`). The helmet's fear on a kill (`fear`).
 What each piece does: docs/bearowl/sheet.md. Nothing is tethered.
 Recipes sit on the PAX tab and use up the matching X-01 piece, one Pack item and the summed vanilla recipes of every mod.
 Ids are fixed and never reused. Retired: `0x0300093F`, `0x03000940`, `0x03000942`, `0x03000943` and `0x03000950` (the arms' hidden mods and unused leg bundles), and `0x0300094F` (the helmet's bleed).
-The leap's effect is `0x03000A74`; `0x03000A75` was the helmet's enchantment, kept for its fear; the sputter's effect is `0x03000A76`. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
+The leap's effect is `0x03000A74`; `0x03000A75`, the helmet's old enchantment, is retired; the sputter's effect is `0x03000A76`. They are the test mod's (PAXBearOwlTest, 0x903 to 0x935) moved up by 0x1F so they clear
 Cherry Bomb's block; the file's high byte is 03 (three masters; Nuka-World's Pack items read 01xxxxxx).
 Lessons: Alexandria fo4-modular-armor-mods, "Fixed mods on a piece".
 """
@@ -52,15 +52,19 @@ JETPACK, KNUCKLES = 0x18357C, 0x1CCE17             # PA_X01_Torso_Misc_JetPack, 
 # (3 a second for one arm, 6 for two). Never put the vanilla mod on another piece of this suit: a count of 3 matches neither.
 BLEED, BLEED_SECONDS = {1: 4.0, 2: 8.0}, 3               # damage a second by how many arms (owner, 2026-12-30)
 BLEED_PERK, BLEED_SPELL, BLEED_EFFECT, BLEED_ENCH, BLEED_MOD = 0x03000A96, 0x03000A97, 0x03000A98, 0x03000A99, 0x03000A9A
-READOUT = True                                           # for testing only: the right arm says what your enemy loses each second (PAX:BleedReadout). False for a release
+READOUT = False                                          # for testing only: the right arm says what your enemy loses each second (PAX:BleedReadout). False for a release
 READOUT_EFFECT, READOUT_ENCH = 0x03000A9B, 0x03000A9C
+# The helmet's fear: our script finds the enemies near a kill and puts our copy of the Yao Guai roar's fear on each (as Pharos's flash does its stagger).
+# 100: the game may read the size as the highest level it works on (a guess), so it is above any level met; the roar has 25.
+FEAR_ENCH, FEAR_SCRIPT, FEAR_EFFECT, FEAR_SPELL = 0x03000A9D, 0x03000A9E, 0x03000A9F, 0x03000AA0      # PouncerFear.psc asks for the spell by number
+FEAR_SIZE, FEAR_SECONDS = 100.0, 10
 PACK = 0x01000000    # DLCNukaWorld.esm is our second master, so its records read 01xxxxxx
 EXTRA = {"right arm": (READOUT_ENCH if READOUT else None, (KNUCKLES,), PACK | 0x2740D, (0x4B26A,)),
          "left arm": (None, (KNUCKLES,), PACK | 0x2740B, (0x4B26A,)),
          "torso": (0x03000941, (JETPACK,), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
          "left leg": (None, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
          "right leg": (None, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
-         "helmet": (None, (KNUCKLES,), PACK | 0x27709, (0x4B26A,))}
+         "helmet": (FEAR_ENCH, (KNUCKLES,), PACK | 0x27709, (0x4B26A,))}
 
 
 # The vanilla mod in each piece's Misc slot (replacing the null placeholder 0x77D3A; MISC_NULL leaves it empty), and the ones
@@ -169,6 +173,22 @@ def claws():
     return made
 
 
+def fear():
+    """The helmet's worn enchantment with its script, and the fear that script hands out."""
+    source, roar = dict(vanilla("MGEF", 0x106FBA)), 0x1073CC           # YaoGuaiRoarFearEffect, and its screen shake
+    data = bytearray(source["DATA"])
+    if struct.unpack_from("<I", data, 64)[0] != 7 or struct.unpack_from("<3I", data, 76) != (roar, 1, 0):
+        raise SystemExit("FAIL: the Yao Guai's fear is not laid out as expected")
+    struct.pack_into("<3I", data, 76, 0, 1, 1)                          # no shake; given by touch, not on oneself
+    contact = dict(vanilla("SPEL", 0x24848D))["SPIT"]                    # vanilla's bleed spell: fire and forget, by touch
+    return [("MGEF", [script_effect(FEAR_SCRIPT, "PAXBearOwlFearScript", "PAX:PouncerFear", "Fear"),
+                      record("MGEF", FEAR_EFFECT, b"".join([text("EDID", "PAXBearOwlFearEffect"), text("FULL", "Fear"), sub("DATA", bytes(data)), sub("SNDD", b""), sub("DNAM", bytes(4))]))]),
+            ("SPEL", [record("SPEL", FEAR_SPELL, b"".join([text("EDID", "PAXBearOwlFearSpell"), sub("OBND", bytes(12)), text("FULL", "Fear"), text("DESC", ""), sub("SPIT", contact),
+                                                           u32("EFID", FEAR_EFFECT), sub("EFIT", struct.pack("<fII", FEAR_SIZE, 0, FEAR_SECONDS))]))]),
+            ("ENCH", [record("ENCH", FEAR_ENCH, b"".join([text("EDID", "PAXBearOwlFearEnch"), sub("OBND", bytes(12)), text("FULL", "Fear"),
+                                                          sub("ENIT", dict(vanilla("ENCH", 0x125C84))["ENIT"]), u32("EFID", FEAR_SCRIPT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))])]
+
+
 def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
     own_mod, own, recipe, rules_id = ids
     mod = dict(vanilla("OMOD", vanilla_mod))
@@ -232,4 +252,4 @@ def groups():
     return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
             ("OMOD", [m[0] for m in made]),
             ("ENCH", [x for b in both for x in b[1] if x[:4] == b"ENCH"]),
-            ("MGEF", [x for b in both for x in b[1] if x[:4] == b"MGEF"])] + claws()
+            ("MGEF", [x for b in both for x in b[1] if x[:4] == b"MGEF"])] + claws() + fear()
