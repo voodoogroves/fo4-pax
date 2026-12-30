@@ -1,6 +1,6 @@
 # Mercury (the overclock X-01): notes
 
-Phase: Concept, after 1.0. Looks first; mechanics later (owner, 2026-12-29). A look test is in the MO2 mod `PAX2` (2026-12-29); its first round was seen in the game. No abilities. **(owner)** the owner said it; **(proposed)** the assistant suggested it.
+Phase: Concept, after 1.0. Looks first; mechanics later (owner, 2026-12-29). The look is built, played and approved, in the MO2 mod `PAX2`; no abilities. Where it stands: [`handoff.md`](handoff.md). **(owner)** the owner said it; **(proposed)** the assistant suggested it.
 
 Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now [`../tesla/notes.md`](../tesla/notes.md), and **this suit has no guns**.
 
@@ -175,6 +175,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **How it shines:** the game's X-01 paint reflects a dim picture of an Institute room. Our four materials use the bright picture of the same room, and the white's shine is turned down by the difference (`DIM` .48), so the white should look as before. The owner saw no change in the white.
 - **The recall beacons are off the suit (owner):** no spot suited them, and the suit already hints at teleporting with its blue lights. Proposed: the beacon item itself gets Mercury's white, chrome and blue.
 - **The dark square on the snout** is gone (owner; played: "looks good"). It was only painted on, part of the game's Institute paint and not of the plain X-01; the white below it is copied over (`unpatched()` in `makemercury.py`).
+- **First person stays plain (owner):** the applicators are on the outside of the arms. The first-person arms have the white and the chrome.
 
 ## Proposed looks
 - Satin finish on the white.
@@ -185,7 +186,6 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 ## Open
 - What carries the blue on the chest? The Stealth Boy's white box could (proposed). (The head's green is the eye light.)
-- **The side and back are not looked at yet** (owner: next). The light spots so far come from a front picture only.
 - What the beacon costs to make, and how long the cooldown is.
 - BioCommMesh is on Scrappy's helmet too: fine to share?
 - Whether overclock has a cost (owner: undecided).
