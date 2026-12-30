@@ -12,7 +12,7 @@ float Property Reach = 700.0 AutoReadOnly        ; how near the wearer, 10 m; th
 float Property Look = 1.5 AutoReadOnly           ; seconds between two looks round, only in a fight
 int Property CoolTimer = 1 AutoReadOnly
 int Property LookTimer = 2 AutoReadOnly
-bool Property Testing = true AutoReadOnly        ; say on screen how many were caught and how fast. False for the release build
+bool Property Testing = false AutoReadOnly        ; say on screen how many were caught and how fast. False for the release build
 
 Actor wearer
 Spell fear

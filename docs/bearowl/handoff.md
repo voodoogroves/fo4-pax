@@ -10,10 +10,8 @@ Updated: 2026-12-30. Worktree: `work/wt-pouncer`, branch `feature/pouncer-second
 ## Second look, in progress (2026-12-30)
 Plan: [`../second-look.md`](../second-look.md), "Pack Pouncer". `sheet.md` and `text.md` are up to date with it.
 - **Bleed on the arms: built, played, settled** (owner, 2026-12-30): 4 a second for 3 seconds, 8 with both arms, and every punch adds another.
-- **Fear on a kill: played, fast enough and good** (owner, 2026-12-30). `Testing` in `PouncerFear.psc` is still on.
-- **Built, no word on it yet:** one jet burst (`PouncerSputter.psc`), new words for the arms and helmet, drafts for the owner.
-- The look stays unless the owner says otherwise. The bleed readout is off (`READOUT`).
-- **Built, not played: the Yao Guai's roar with the fear** (owner): its screen jolt and one of two sounds, picked at random until the owner chooses (`roars` in `PouncerFear.psc`).
+- **Fear on a kill, its roar and jolt, and the single jet burst: built, played, settled** (owner, 2026-12-30). The two roars stay at random. Test messages are off.
+- **Left:** the owner's pass over the new words for the arms and helmet (`text.md`), and the open boxes in the sheet's play checklist: companions and settlers, a kill by bleeding, save and reload.
 - **Fear stays on the kill only** (owner, 2026-12-30, once it was quick); fear on the landing was the other idea.
 - Quick rebuild: `build/pouncer-quick.sh`. Plugin from before: `work/backups/PAX-before-pouncer-second-look.esp`.
 
