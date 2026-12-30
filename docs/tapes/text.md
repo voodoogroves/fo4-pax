@@ -93,8 +93,8 @@ hint: A house in the park where the tour never quite ended. Go round the back.
 spot: Grandchester Mystery Mansion, Nuka-World, outside: on the back porch, in the corner left of the door.
 
 ## scrappy raider
-name: PAX Tape - Scrappy Raider
-description: PLACEHOLDER. The Scrappy Raider plans. Craft the suit on the PAX tab at a chemistry station.
+name: PAX Tape - Scrappy
+description: PLACEHOLDER. The Scrappy plans. Craft the suit on the PAX tab at a chemistry station.
 area: Outpost Zimonja
 hint: Look up. Somebody built on the highway in the north.
 spot: The overpass near Outpost Zimonja: up on the road, in the green truck trailer, on the first crate.

@@ -60,17 +60,20 @@ done
 extract "DLCNukaWorld - Textures.ba2" textures/dlc04/clothes/nukaspacegirl/nukaspacegirl_helmet_d.dds
 
 # One model at a time, with a memory cap: together they can fill a Steam Deck. The cap stays in
-# the subshell, since reading the game's master file needs more address space.
+# the subshell, since reading the game's master file needs more address space. These are Scrappy's bases; the finished ones come next.
+rm -rf "$OUT/scrappy-base"
+mkdir -p "$OUT/scrappy-base"
 (
 ulimit -v 2500000
 for pair in torso:ScrappyTorso helmet:ScrappyHelmet left:ScrappyLeftLeg right:ScrappyRightLeg \
 	bladed:ScrappyBladedArm bladed1st:ScrappyBladedArm_1st brick:ScrappyBrickArm brick1st:ScrappyBrickArm_1st; do
 	name="${pair#*:}"
 	echo "model $name"
-	timeout 300 python3 -I "$REPO/models/writeleg.py" "$MESHES" "$MOD/Meshes/PAX/Armor/$name.nif" \
+	timeout 300 python3 -I "$REPO/models/writeleg.py" "$MESHES" "$OUT/scrappy-base/$name.nif" \
 		--piece "${pair%:*}" > "$OUT/$name.log" || { echo "FAIL $name, see $OUT/$name.log"; exit 1; }
 done
 )
+"$REPO/build/scrappy-quick.sh" --models-only
 
 # The Super T45: the green look, the left arm (the T-45 arm with the super mutant gauntlet shield)
 # the right arm (bladed helmet on the shoulder, cloth wrap) the legs (cage knee guard, chain band, cloth) and the torso (heavy armor plate, waistcloth).

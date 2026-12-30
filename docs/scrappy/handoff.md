@@ -1,19 +1,18 @@
 # Scrappy Raider: handoff
 
 Phase: Prototype
-Updated: 2026-12-24. No active branch; everything built is in `main`.
+Updated: 2026-12-30. Branch `feature/scrappy-second-look`, worktree `work/wt-scrappy`, PR open.
 
-- **State:** the new layout in [`sheet.md`](sheet.md) is built and installed. **Played and working (2026-12-24):** the shotguns on a block and on a gun bash. The rest is not played. Models and look did not change.
-- **Files:** `build/build_plugin.py` (`SLOT`, `HIDDEN`, `BUNDLE`), `models/writeleg.py`, `papyrus/PAX/TorsoVolley.psc` (on `Defend.psc`)
-- **What it should be:** [`sheet.md`](sheet.md).
+- **State:** the second look in [`sheet.md`](sheet.md) is built and installed. **Working in game (owner, 2026-12-30):** the name, the traffic light's glow, the car grille. **Not reported yet:** the two blasts, the reload, the hip fire, first person. From before, played: the shotguns fire on a block and on a gun bash (one gun then).
+- **Files:** `build/scrappy-quick.sh` (everything), `build/build_plugin.py` (`SLOT`, `HIDDEN`, `BUNDLE`, `gun_arms`), `models/writeleg.py` (the bases), `models/writescrappylook.py` (the second look; `kit` places everything), `models/makescrappy.py` (paint), `papyrus/PAX/TorsoVolley.psc` (on `Defend.psc`).
 
 ## Next
-**No launch per change:** the checks are on the list in [`../play-session.md`](../play-session.md).
-
-1. The sheet's play checklist, in the one check session.
-2. The descriptions in [`text.md`](text.md) are drafts for the owner.
-3. Ask the owner about recipe perks (sheet, "Open").
+1. The owner plays it: the sheet's checklist.
+2. If two guns feel good, try 3 or 4 (`Guns`).
+3. The three changed descriptions in [`text.md`](text.md) (torso, both arms) are drafts for the owner.
+4. `build.sh` now calls the quick script; a whole `build.sh` run has not been done since.
 
 ## Know first
 - **Take the old pieces off before loading this build, then craft new ones on a clean save.**
-- Backup from before: `work/backups/PAX-before-scrappy-new-layout.esp`.
+- Backup from before: `work/backups/scrappy-before-second-look/` in the main checkout.
+- **`PAX.esp` is one file for every suit:** a build from another branch without this one puts the old Scrappy records back.
