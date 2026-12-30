@@ -1,6 +1,6 @@
 # Mercury (the overclock X-01): handoff
 
-Phase: Concept, after 1.0 (the look is built, played and approved; three abilities in a first test build, not played)
+Phase: Concept, after 1.0 (the look is built, played and approved; three abilities in a first test build, partly played)
 Updated: 2026-12-29. Everything decided and every look round: [`notes.md`](notes.md). There is no sheet yet.
 
 **The look is done for now (owner, 2026-12-29).** Six pieces on the X-01, in `main` (PR #180), installed in the MO2 test mod `PAX2` and seen in the game. The main PAX plugin does not have it.
@@ -10,10 +10,11 @@ Updated: 2026-12-29. Everything decided and every look round: [`notes.md`](notes
 
 ## Next: the mechanics, in a session of their own (owner)
 1. Read "Abilities" in [`notes.md`](notes.md): the table, and what is the owner's and what is only proposed.
-2. **Try the risky ones first:** a test build is in `PAX2` since 2026-12-29 (branch `feature/mercury-mechanics`), **not played**. Craft new pieces, as old ones have no effects.
+2. **Try the risky ones first:** a test build is in `PAX2` since 2026-12-29 (branch `feature/mercury-mechanics`), **partly played**. Craft new pieces, as old ones have no effects.
    - **Chest:** cloaks while crouched, moving or not, no AP cost. **Left leg:** melee in VATS reaches 5 times as far, only out of combat. It does not need Blitz (owner) and multiplies with it: 10 times at rank 1, 15 at rank 2. No script in either.
    - **Recall, by hand:** two aid items, "Mercury Beacon (test)" and "Mercury Recall (test)". Nothing goes off at low health yet, and the right leg does nothing.
-   - To see: does the melee dash in VATS work in a suit at all; does it reach farther with the leg, without Blitz and with it, and stop doing so in combat; does Recall work nearby, from another cell and in a fight.
+   - **Played (owner, 2026-12-29): the leg's longer reach works in the suit.** In Sanctuary, from across the street, Codsworth and the training dummy could be targeted in VATS with the leg and not without it.
+   - To see: does the attack itself carry you there and hit; how far it reaches with Blitz; does it stop in combat; does Recall work nearby, from another cell and in a fight.
 3. **Decided (owner, 2026-12-29):** left arm day, right arm night; left leg Long Blitz, right leg Recall; overclock has no cost; BioCommMesh is shared with Scrappy's helmet; the beacon costs one Institute pulse grenade plus circuitry; Recall's cooldown is one in-game day.
 4. Then a sheet, as the other suits have.
 
