@@ -34,8 +34,8 @@ That Pax **stole** Mercury is the truth for us. Proposed: the game still only hi
 | 2 | **The hiding place** (not picked) | Ransacked and cleared out. A terminal, maybe one you have to power on, has vague project notes and a message from Pax: it was meant to be a stacked set of power armor, and the plans are stolen. Pax thinks he is headed for Lynn Pier, and is taking a spare T-51 to gear up and confront him |
 | 3 | **The barge by Lynn Pier.** It has the robots, and the Red Rocket is right by it | You find Aegis, unfinished, with a note: Pax never wanted to fight, only to make things and defend people, and cannot do it. Someone else is welcome to finish Aegis and try. You get the Aegis plans and where Kaiju is |
 | 4 | **Your choice** | Finish Aegis or not |
-| 5 | **Kaiju** | Beating him gets you his suit, and a hint to where Mercury is |
-| 6 | **Mercury's recall point** (not picked) | You find Mercury, damaged, where it recalled to. Finding it is the unlock for the X-01, with Pax's original notes (owner: "maybe") |
+| 5 | **Kaiju** | Beating him gets you his suit, and Pax's recall grenade |
+| 6 | **Any settlement of yours** | Set the grenade down and Mercury comes to you, damaged and empty (owner) |
 
 ## The friend: Argus
 - **Argus is his name (owner):** a nod to the engineer and to the giant. In Greek myth one Argus built the ship Argo, and another was the hundred-eyed giant.
@@ -47,30 +47,35 @@ That Pax **stole** Mercury is the truth for us. Proposed: the game still only hi
 - **Pax confronted Argus once, in Mercury. It was damaged, and it recalled somewhere.** After Kaiju you get the hint to where, and that may be the X-01's unlock.
 - **How it fits the barge note:** the fight in Mercury came first, and Pax lost. Then came the T-51, built to defend (owner). "I never wanted to fight" comes from someone who tried.
 - **It shows the Recall ability working** before the player has it.
-- **What you find (proposed):** the suit standing open and empty, a dead beacon beside it, no body. That is also all we say about where Pax went.
-- **The way there: a recall grenade Pax left** (owner, 2026-12-29), below. It replaces a hint or a map. A helmet kept as a trophy was turned down: the recall worked, so it took the whole suit (owner).
-- The suit should not be there, or not be findable, until Kaiju is beaten.
+- **What arrives (proposed):** the suit standing open and empty, no body, no fusion core, with a last note from Pax inside. Weathered on one side, with leaves or a nest caught in the frame: it stood somewhere high for a long time. That is also all we say about where Pax went.
+- **How you get it: a recall grenade Pax left, which brings the suit to you** (owner, 2026-12-29), below. A helmet kept as a trophy was turned down: the recall worked, so it took the whole suit (owner).
 
 ## Pax's recall grenade (2026-12-29)
-**Where it takes you (owner):** a building top or a piece of overpass that you can only reach with a jet pack or the console. **The owner is looking for a few.** It is the first place Pax felt free (owner agreed): out in the open, with a lot of sky, no interior. Nobody found Mercury because nobody could get there.
+**It brings Mercury to you, and works only in a settlement (owner).** Replaces the trip to a rooftop or overpass, the same evening. Why: after beating Kaiju you already have your Aegis and his suit to get home, and a surprise trip would mean a hike back. It also needs no spot, no way down and no moving the player.
 
-**The item**
-- Pax's own, already set to that spot: using it takes you there, beside Mercury (owner's idea; the details proposed).
-- An aid item, locked until it is used (owner), so it can't be misused: not dropped, sold or scrapped.
-- Proposed: it asks first ("Use Pax's recall grenade?") and you keep it if you say no; it refuses in a fight; it works for anyone, with or without a suit.
-- Where you get it: Kaiju's lair. Proposed: Pax lost it in the fight, and Argus kept it and never worked out what it did.
-- It shows Recall to the player once, before Mercury gives it to them.
+- **It fits the rule we have:** Recall takes Mercury to its beacon, so the beacon is set at home and the suit comes to it.
+- **Mercury can be summoned and maybe dismissed (owner).** Only Mercury: teleporting is its thing.
+- **There is only one Mercury; you cannot craft another (owner).** Kaiju is one of a kind already.
+- An aid item that looks like a grenade, locked so it can't be misused (owner). Proposed: never used up, so nothing to craft; it cannot be dropped, sold or scrapped.
 
-**The spot, what to check on the Deck**
-- Flat room for the suit, a dead beacon and the player; no quest, enemies or common mod there; the game draws it properly up close.
-- **A way down** for someone on foot: a power armor fall does no harm, but a player without the suit must not be stuck or have to die. Companions too.
-- A player with a jet pack may get there early: Mercury should not be there until Kaiju is beaten.
+**One item, by situation (proposed)**
 
-**Crafted ones (all proposed; the owner was mostly thinking of the one Pax left)**
-- Unlocked by finding Mercury, made at a chemistry station: circuitry, fiber optics, nuclear material, some crystal. No synth component; that is the price of the weapon pack's teleport grenade.
-- The first use marks where you stand; then it takes you back, at low health or by hand, and is spent. One set at a time; it fades after a day. Needs Mercury's recall leg.
+| When you use it | What it does |
+|---|---|
+| On foot, Mercury away | Summons it, a few steps in front of you |
+| On foot, Mercury nearby | Dismisses it. Where it goes is never said |
+| Wearing Mercury | Sets the point the recall leg takes you to |
 
-**Test first:** an item that cannot be dropped until a quest lets go of it; a yes or no box from an aid item used in the Pip-Boy and from a favorites key; moving the player there from an interior, with and without power armor, with a companion.
+- Where you get it: Kaiju's lair. Pax lost it in the fight, and Argus never worked out what it did (proposed).
+- Outside a settlement it says something like "Not here. Somewhere safe," and you keep it (proposed).
+- After the first time: anywhere outdoors, not in a fight (proposed; the owner said only in a settlement). Dismissing does not repair the suit or fill its core.
+- Optional: a dead beacon and a chair on some rooftop only a jet pack reaches. No quest, no marker (proposed).
+
+**Test first**
+1. Does the game keep the same frame when you get in and out, or make a new one? If new, we need another way to know which is Mercury.
+2. Placing the suit in front of the player on uneven ground, with its pieces and their mods kept.
+3. Dismissing it: do the pieces, mods, damage and core survive in a hidden cell and a save?
+4. An item that cannot be dropped, and that stays after it is used.
 
 ## The hiding place, ideas (web, 2026-12-29)
 An old Railroad safehouse fits this step better than Mercury's spot (proposed). **Randolph** had to be abandoned, and no fixed place for it was found, so it might be ours to place. **Augusta** (Kendall Hospital) is the fallen one, with a deathclaw. The Switchboard and Ticonderoga are busy with quests, and Sapper's tape is in Ticonderoga. Medford and University Point (owner's ideas) are not known to be safehouses.
@@ -99,7 +104,6 @@ An old Railroad safehouse fits this step better than Mercury's spot (proposed). 
 ## Open
 - The hiding place.
 - What happened to Pax after the barge? Proposed: never answered; the empty suit is the last trace.
-- Mercury's recall point: the owner is scouting ("Pax's recall grenade").
-- Do you get the damaged suit to repair, the right to build one, or both?
+- Is Aegis unique too? The plan so far lets you convert any T-51 ([`../juggernaut/notes.md`](../juggernaut/notes.md)).
 - If the player skips Aegis, does anything change in the Kaiju fight?
 - What if the player finds the barge or the lair first? Proposed: the container opens at any time and the quest catches up; the lair stays shut until the barge note is read.
