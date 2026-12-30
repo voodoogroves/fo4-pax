@@ -24,7 +24,7 @@ NODE_NUMBER, GREEN = 3521, (87, 217, 120)                  # the number in Mercu
 CLOAK, BLITZ_PERK, BLITZ_EFFECT, BLITZ = 0x01000840, 0x01000841, 0x01000842, 0x01000843
 BEACON_EFFECT, RECALL_EFFECT, BEACON_RECIPE, RECALL_RECIPE, BEACONS, BEACON_ITEM, RECALL_ITEM = (0x01000844 + n for n in range(7))
 WORN = {"Torso": CLOAK, "LeftLeg": BLITZ}                  # the worn enchantment of each piece that has one
-BLITZ_REACH, BLITZ_DISTANCE, MULTIPLY = 5.0, 151, 3        # multiplies the game's own distance, and on top of Blitz's 2 or 3 if you have it; 151: the perk entry "Mod VATS Blitz Max Distance"
+BLITZ_REACH, BLITZ_DISTANCE, MULTIPLY = 2.0, 151, 3        # multiplies the game's own distance, and on top of Blitz's 2 or 3 if you have it; 151: the perk entry "Mod VATS Blitz Max Distance"
 CLOAK_STRENGTH = 50.0                                      # as the power armor Stealth Boy
 IS_MOVING, IS_SNEAKING, IS_IN_COMBAT = 25, 286, 289
 CHAMELEON_ENCH, ADD_PERK_EFFECT, LESS_STAGGER = 0x1F4D16, 0x245AFF, 0x245AFE      # the Chameleon legendary; an effect that gives a perk, and that perk
@@ -50,7 +50,7 @@ def piece(n, part, armor, vmod):
         if tag == "EDID":
             body.append(text("EDID", "PAX2Mercury" + part))
         elif tag == "DESC":
-            body.append(text("DESC", {"Torso": "Test: cloaks while crouched, moving or not. No AP cost.", "LeftLeg": "Test: melee attacks in VATS reach 5 times as far out of combat. Stacks with Blitz."}.get(part, "No ability yet.")))
+            body.append(text("DESC", {"Torso": "Test: cloaks while crouched, moving or not. No AP cost.", "LeftLeg": "Test: melee attacks in VATS reach twice as far out of combat. Stacks with Blitz."}.get(part, "No ability yet.")))
         elif tag == "FULL" and not named:
             named = True
             body.append(text("FULL", name))
