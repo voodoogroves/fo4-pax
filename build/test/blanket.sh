@@ -13,15 +13,15 @@ if [ "${1:-}" != "--build-only" ] && "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /
 	exit 1
 fi
 if [ "${1:-}" = "--remove" ]; then
-	rm -f "$MOD/Scripts/PAX/BlanketTest.pex" "$MO2/mods/PAX/Scripts/PAX/BlanketTest.pex"
+	rm -f "$MOD/Scripts/PAX/"{BlanketTest,BlanketCover}.pex "$MO2/mods/PAX/Scripts/PAX/"{BlanketTest,BlanketCover}.pex
 	exec "$REPO/build/text-quick.sh"
 fi
 NEW="$(mktemp -d)"
 trap 'rm -rf "$NEW"' EXIT
 python3 -I "$REPO/build/test/build_blanket.py" "$NEW/PAX.esp"
-"$REPO/build/compile.sh" PAX:BlanketTest
+"$REPO/build/compile.sh" PAX:BlanketTest PAX:BlanketCover
 [ "${1:-}" != "--build-only" ] || exit 0
 rm -f "$MO2/mods/PAX/Scripts/PAX/CatchTest.pex"
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/BlanketTest.pex" "$MOD/Scripts/PAX/"
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{BlanketTest,BlanketCover}.pex "$MOD/Scripts/PAX/"
 mv -f "$NEW/PAX.esp" "$MOD/PAX.esp"
 "$REPO/build/install-mo2.sh"

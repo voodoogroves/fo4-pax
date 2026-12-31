@@ -16,7 +16,11 @@ string Function Blast(Actor akWho, Perk akPerk, string asLabel) global
 	bool had = akWho.HasPerk(akPerk)
 	akWho.PlaceAtMe(Game.GetForm(0x000E574F))       ; fragGrenadeExplosion
 	Utility.Wait(1.5)
-	string line = asLabel + ": lost " + Tenths(before - akWho.GetValue(health)) + ", perk " + had + "\n"
+	string line = asLabel + ": lost " + Tenths(before - akWho.GetValue(health)) + ", perk " + had
+	If akWho.IsDead()
+		line += ", DEAD"
+	EndIf
+	line += "\n"
 	Utility.Wait(5.0)                               ; back on his feet
 	Return line
 EndFunction
@@ -26,32 +30,43 @@ Function Go() global
 	Perk blanket = Game.GetFormFromFile(0x000009FB, "PAX.esp") as Perk
 	Spell cover = Game.GetFormFromFile(0x000009FD, "PAX.esp") as Spell
 	ActorBase settler = Game.GetForm(0x0017AB92) as ActorBase      ; CaptiveSettler_MaleRough
-	If !blanket || !cover || !settler
+	Spell scripted = Game.GetFormFromFile(0x000009FF, "PAX.esp") as Spell
+	If !blanket || !cover || !scripted || !settler
 		Debug.MessageBox("Blanket test: a record is missing")
 		Return
 	EndIf
-	Debug.Notification("Blanket test: four blasts, about 35 seconds. Stay back")
+	Debug.Notification("Blanket test: four blasts, about 45 seconds. Stay back")
 	Actor who = player.PlaceActorAtMe(settler)
 	float angle = player.GetAngleZ()
 	who.MoveTo(player, 900.0 * Math.Sin(angle), 900.0 * Math.Cos(angle), 20.0)      ; 13 m ahead: the blast reaches 7
 	who.SetRestrained(true)
-	who.SetValue(Game.GetHealthAV(), 1000.0)
+	who.SetEssential(true)
 	Utility.Wait(3.0)
-	string report = Blast(who, blanket, "1, nothing")
-	cover.Cast(who, who)
-	Utility.Wait(1.0)
-	report += Blast(who, blanket, "2, our spell")
-	who.DispelSpell(cover)
-	Utility.Wait(1.0)
-	report += Blast(who, blanket, "3, spell gone")
-	who.AddPerk(blanket)
-	Utility.Wait(1.0)
-	report += Blast(who, blanket, "4, perk by script")
-	bool died = who.IsDead()
+	ActorValue health = Game.GetHealthAV()          ; set after he has loaded: set at once, it did not hold and the first blast killed him (2026-12-31)
+	who.SetValue(health, 1000.0)
+	Utility.Wait(0.5)
+	who.RestoreValue(health, 100000.0)
+	If who.GetValue(health) < 700.0
+		who.ModValue(health, 1000.0)
+		Utility.Wait(0.5)
+	EndIf
+	string report = "His health: " + Tenths(who.GetValue(health)) + "\n"
+	If who.GetValue(health) >= 400.0
+		report += Blast(who, blanket, "1, nothing")
+		cover.Cast(who, who)
+		Utility.Wait(1.0)
+		report += Blast(who, blanket, "2, plain spell")
+		who.DispelSpell(cover)
+		scripted.Cast(who, who)
+		Utility.Wait(1.0)
+		report += Blast(who, blanket, "3, scripted spell")
+		Utility.Wait(4.0)                           ; it lasts 8 seconds
+		report += Blast(who, blanket, "4, run out by itself")
+	Else
+		report += "Too low, no blasts\n"
+	EndIf
+	who.SetEssential(false)
 	who.DisableNoWait()
 	who.Delete()
-	If died
-		report += "He died: numbers are no good\n"
-	EndIf
 	Debug.MessageBox("Blanket test\n" + report)
 EndFunction
