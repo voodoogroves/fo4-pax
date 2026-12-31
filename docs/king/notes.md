@@ -44,7 +44,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 
 - **The level limit** is a condition in the perk itself (`LevelMinusPCLevel < 0`), not a setting. To raise it: a hidden copy of the perk with a looser limit, for those who own the real one, that answers only for enemies the real one refuses. The perk's script only casts the pacify spell on the target, which should make a copy easier (read, not tried). Risk: the prompt may show twice. If it fails, the rod's raised limits cover it. How the vanilla perks work: [`../whisperer/notes.md`](../whisperer/notes.md), "How pacify and incite work" and the "Spike 2" parts, which are newer.
 - Pacify Overhaul ignores the chance bonus ([`../compatibility.md`](../compatibility.md)).
-- **Material: it should reflect Charisma (owner).** Proposed: our own, like the Black Goat's Nightfall: **+3 Charisma, all six pieces on** (0.5 a piece). It takes the place of a Charisma bonus on the crown, so it is not counted twice. The game's own Charisma paints give +1, and Bulwark has one of them (Minuteman). Name open: Majesty, Regalia, Carcosan Stone.
+- **Material: it should reflect Charisma (owner).** Proposed: our own, like the Black Goat's Nightfall: **+3 Charisma, all six pieces on** (0.5 a piece). It takes the place of a Charisma bonus on the crown, so it is not counted twice. The game's own Charisma paints give +1, and Bulwark has one of them (Minuteman). Name: **Carcosan Stone** (agreed 2026-12-31).
 - A Charisma bonus does not unlock perks, and **Charisma does not change the pacify chance** (read from the game's script, 2026-12-16). It helps speech and prices.
 
 ### Helmet
@@ -130,6 +130,22 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - Pax has what they wanted at the second stop, and keeps going. By gold it is not calming anyone, it is control; that is when Pax quits.
 - By the time you wear him, you know what each color of the aura does.
 - Pax's note with the white barrel (proposed words): "It works. Nobody hurt. I could stop here."
+
+## Carcosa (owner's idea; the details are proposed, agreed 2026-12-31)
+**Carcosa is part of the quest, as a person's or a place's name (owner):** an inmate's scribbles say a recipe was found in Carcosa, or the doctor was from there. Nobody agrees on what it is, and Pax keeps trying to pin it down.
+
+| Stop | What it says | What Pax thinks |
+|---|---|---|
+| Medford Memorial | Patient file: "Transferred to Parsons. Home address: Carcosa." | A town |
+| Parsons Asylum | "Learned this in Carcosa." | A school, or a lab |
+| Dunwich Borers | A crate stamped "Carcosa" | A company |
+| Nahant Chapel | "Dr. Carcosa says it's nearly time." | A person |
+| Lonely Chapel | "You're here." | Pax never saw this one |
+
+- Pax's note: "Checked every map I have. No Carcosa. Checked the phone book. Checked the maps again."
+- **The payoff:** as the last vision starts, the game's own message says "Carcosa discovered". Afterwards there is no marker on the map. To test: showing it without a real map marker; if not, a plain message.
+- **The inmate is Hildred Castaigne, his doctor is Dr. Archer:** names from Chambers's own book (1895, free to use), where Castaigne reads the play, believes he will be king, and ends in an asylum. The scribbles are signed "H. Castaigne".
+- **Pax takes him for the doctor,** and praises "Dr. Castaigne's brilliant work" until Nahant: "Found Dr. Castaigne's file. He wasn't the doctor." That is when Pax quits.
 
 ## The trail (order proposed; the hospital, asylum and scribbles are the owner's)
 Places are from wikis and general knowledge, not checked in the game.
