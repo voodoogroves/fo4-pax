@@ -1,7 +1,7 @@
 Scriptname PAX:SentryGuardian extends ActiveMagicEffect
-{Bulwark's torso, Guardian: when the wearer blocks in power armor while in combat, everyone within Radius who is not hostile to the wearer heals
+{Bulwark's left arm, Guardian: when the wearer blocks in power armor while in combat, everyone within Radius who is not hostile to the wearer heals
 Share of their own full health. The wearer is not healed. No cooldown: every block heals (owner, 2026-12-24).
-Runs while the torso is worn: its worn enchantment holds an effect that is a copy of the Medic Pump effect carrying this script.
+Runs while the arm is worn (the torso until 2026-12-31): its worn enchantment holds an effect that is a copy of the Medic Pump effect carrying this script.
 Block detection is as PAX:SentryTaunt.}
 
 float Property Look = 0.1 AutoReadOnly          ; seconds between looks for a block

@@ -9,7 +9,7 @@ The helmet's beacon: every few seconds PharosBeacon.psc gives everyone near who 
 The beacon's light: our own light, light node (ADDN) and lamp model, as each vanilla lamp color has its own, so no vanilla record changes. The lamp hangs on the
 helmet (a light node only works in a headlamp model) and shines from the lantern, whose pole is part of the torso (models/writepharos.py), beside the left canister.
 Recon Sensors: vanilla only asks whether the player has the effect (AliasTargetingScopeScript), so the right arm wears the vanilla enchantment as it is.
-The left arm reloads faster: Scrappy's reload effect (gun_arms in build_plugin.py), larger. Both legs hold the vanilla Calibrated Shocks.
+The left arm reloads faster: Scrappy's reload effect (gun_arms in build_plugin.py), the same size. Both legs hold the vanilla Calibrated Shocks.
 The flash's model is ours too: models/writeflash.py, the pulse grenade's without the electricity.
 Ids: Pharos's block, 0x03000A20 to 0x03000A5F; never reused. Retired: 0x03000A2E, 0x03000A37 and 0x03000A38 (the torso test's second length);
 0x03000A22, 0x03000A23, 0x03000A25 and 0x03000A26 (the flashbangs), 0x03000A44 (the right arm's Sensor Array).
@@ -38,7 +38,7 @@ HEADLAMP_LIGHT, HEADLAMP_NODE, T51_LAMP, T51_TORSO = 0x13A141, 0x176D86, 0x16B6E
 FLICKER = (0.333, 0.25, 0.5)                               # the light's: speed, strength, wobble. The game's candles use 0.333, 0.45, 0.5; ours reaches seven times as far
 BEACON_RADIUS, AMBER = 1800, (255, 190, 100)               # as the wide lamp test, played 2026-12-23
 RECON_ENCH = 0x185922                                      # EnchReconScopeEquipped
-RELOAD = 0.25                                              # added to the reload speed (proposed): Scrappy's arm gives 0.15, the Quick Hands perk 0.35; his gun fires one harpoon at a time
+RELOAD = 0.15                                              # added to the reload speed: the same as Scrappy's and Sapper's (owner, 2026-12-31; was 0.25); the Quick Hands perk gives 0.35
 RECON, SHOCKS, MEDIC = 0x183586, 0x17A5B2, 0x1D0328      # the T-51's own mods: what the recipes ask for, and the legs' mod
 BEACON_RESIST, BEACON_SECONDS = 50.0, 8                    # damage and energy each (proposed); lasts a little longer than the script's 5 seconds between rounds
 RESIST_DAMAGE, RESIST_ENERGY, PLAIN_SPELL = 0x36940, 0x22699F, 0x1FE6AE      # FortifyDamageResist, FortifyResistEnergyFood; the spell whose settings Berserker's cry copies too
@@ -233,7 +233,7 @@ def flash():
 
 
 def reload_arm():
-    """The left arm's worn enchantment: Scrappy's reload effect at our size."""
+    """The left arm's worn enchantment: Scrappy's reload effect."""
     return record("ENCH", RELOAD_ENCH, b"".join([
         text("EDID", "PAXPharosReloadEnch"), sub("OBND", bytes(12)), text("FULL", "Pharos Valve"), sub("ENIT", dict(vanilla("ENCH", cherrybomb.WORN_ENIT))["ENIT"]),
         u32("EFID", RELOAD_EFFECT), sub("EFIT", struct.pack("<fII", RELOAD, 0, 0))]))

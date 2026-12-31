@@ -19,7 +19,7 @@ These can change suit by suit ([`production-spec.md`](production-spec.md), "Rule
 1. **Torso and helmet hold what makes the suit special. Limbs hold ordinary mods.** (owner) A vanilla mod the suit could not normally have also counts as special (proposed), but only if it is strong enough: Welded Rebar on Berserker's T-60 was far from special, a weaker Reactive Plates (10% of melee damage sent back, not 50%). Berserker's torso has the ordinary Reactive Plates since 2026-12-28 (owner): a melee suit has to be punishing.
 2. **One thing per piece.** (owner) A thing is one idea, and it can be a collection of tools: Dark Whisperer's helmet makes enemies flee and raises the chance to pacify, and both get into people's heads. The test: can you say what the piece is for in a few words? A piece may be left plain (proposed). Dark Whisperer's stealth runs through every piece.
 3. **Ordinary mods may repeat across suits; special effects may not.** (proposed)
-4. **Every shield arm is Braced, at vanilla strength** (owner, 2026-12-24): less melee damage while blocking. It replaces our own 15% cut, which showed no benefit in play ([`sentry/notes.md`](sentry/notes.md), "Shield tests"). The shield arms are Bulwark's and Big Brother's left arms.
+4. **Every shield arm is Braced, at vanilla strength** (owner, 2026-12-24; **Bulwark's is not since 2026-12-31**, owner: it holds Guardian): less melee damage while blocking. It replaces our own 15% cut, which showed no benefit in play ([`sentry/notes.md`](sentry/notes.md), "Shield tests"). Only Big Brother's left arm has it now.
 5. **A moved mod always goes to the same slot** (owner, for Medic Pump and Kinetic Dynamo; proposed for the rest). Two moved copies can then never be worn together.
 6. **Training always matters.** It is general, works only in power armor, and stacks with a similar effect on a suit. (owner)
 7. **Stacking is not a big worry.** (owner, 2026-12-24) Two of the same mod across suits may add up. Fix it only if play shows a real problem.
@@ -57,8 +57,8 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 
 | Suit | Helmet | Torso | Left arm | Right arm | Left leg | Right leg |
 |---|---|---|---|---|---|---|
-| **Bulwark** | Block taunt | Guardian: a block in combat heals allies nearby a little | Braced | Optimized Bracers | Kinetic Dynamo | Medic Pump |
-| **Berserker** | War cry, +10% melee damage for 10 s | Reactive Plates (was Welded Rebar until 2026-12-28, owner) | Optimized Bracers | Optimized Bracers | Kinetic Dynamo | Stacking stagger reduction |
+| **Bulwark** (moved 2026-12-31, owner) | Block taunt | Medic Pump | Guardian: a block in combat heals allies nearby a little | Optimized Bracers | Kinetic Dynamo, Dense | Stacking stagger reduction |
+| **Berserker** | War cry, +10% melee damage for 10 s | Reactive Plates (was Welded Rebar until 2026-12-28, owner) | Optimized Bracers | Optimized Bracers | Optimized Servos (owner, 2026-12-31) | Optimized Servos |
 | **Big Brother** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Braced | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
@@ -97,7 +97,7 @@ The owner agreed the list. Fire Suppression's requirement was first proposed the
 - **Fire Suppression moves up** from after 1.0.
 - **Armor wear reduction is out:** the owner says it needs the script extender.
 - **Left out:** Dense and Dark Whisperer's stealth (owner). Padded was a maybe, and came in as Blast Drill on 2026-12-27 (owner).
-- **Stagger tops out at two steps:** one from training, one from Berserker's or Sapper's right leg.
+- **Stagger tops out at two steps:** one from training, one from Bulwark's right leg (2026-12-31).
 - Fire Suppression copies the vanilla immunity perks (`perks/notes.md`, "Fire Suppression Protocols"), not the lining, which checks for something worn.
 
 ## Overlap with the training, 2026-12-27
@@ -106,8 +106,8 @@ Read from the built plugin. The owner would rather no suit did what a training d
 
 | Training | Suits that do the same | What happens |
 |---|---|---|
-| Stability Compensators | Berserker, Sapper, Aegis, Kaiju | Meant to stack (owner) |
-| Blast Drill | Sapper, Aegis and Kaiju have Dense (half blast damage) | Should multiply: 37.5% of the damage gets through with both. Worked out, not played |
+| Stability Compensators | Bulwark, Aegis, Kaiju | Meant to stack (owner) |
+| Blast Drill | Bulwark, Sapper, Aegis and Kaiju have Dense (half blast damage) | Should multiply: 37.5% of the damage gets through with both. Worked out, not played |
 | Crushing Blows | Kaiju's left arm ignores the same 10% | Open; Kaiju is not confirmed for 1.0 |
 | Servo Control, Fire Suppression | None | Fine |
 | Looming Presence | None. Dark Whisperer's +10 is for Intimidation with a gun, not speech | Fine |

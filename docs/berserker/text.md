@@ -32,17 +32,17 @@ abilities: Optimized Bracers.
 
 ## left leg
 name: Berserker Left Leg
-description: A T-60 left leg in a sentry bot's war plate, with spikes up the shin. Kinetic Dynamo: every hit you take gives you back AP, so let them come.
-abilities: Kinetic Dynamo.
+description: A T-60 left leg in a sentry bot's war plate, with spikes up the shin. Optimized Servos: sprinting costs less AP, so go to them.
+abilities: Optimized Servos: sprinting costs less AP.
 lining name: Lining F
 lining description: Lining F armor.
 
 ## right leg
 name: Berserker Right Leg
-description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin. Pneumatic: hits have a harder time staggering you.
-abilities: Pneumatic, our own copy: one step less stagger, and it adds to the training.
-lining name: Lining F, Pneumatic
-lining description: Lining F armor, Pneumatic: harder to stagger.
+description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin. Optimized Servos: sprinting costs less AP.
+abilities: Optimized Servos: sprinting costs less AP.
+lining name: Lining F
+lining description: Lining F armor.
 
 ## helmet
 name: Berserker Helmet
