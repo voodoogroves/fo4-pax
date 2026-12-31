@@ -15,13 +15,13 @@ material: Nightfall coating: AP comes back faster outdoors at night, more with e
 
 ## torso
 name: Black Goat Torso
-description: Fall under a fifth of your health and the enemies closest to you go mad and turn on each other. You take half damage, and time slows.
-abilities: Under 20% health: enemies close to you go mad for 30 seconds, half damage, slowed time.
+description: Fall under a fifth of your health and the enemies closest to you go mad and turn on each other. Emergency Protocols: you take half damage and move faster.
+abilities: Under 20% health: enemies close to you go mad for 30 seconds. Emergency Protocols: half damage, 25% faster.
 
 ## left arm
 name: Black Goat Left Arm
-description: Your punches poison.
-abilities: Punches poison, 5 damage a second for 5 seconds; more punches restart it, they do not stack.
+description: Your punches hit harder.
+abilities: Hydraulic Bracers: +15 punch damage.
 
 ## right arm
 name: Black Goat Right Arm
@@ -30,13 +30,13 @@ abilities: Punches bleed, 4 damage a second for 3 seconds, 8 on enemies gone mad
 
 ## left leg
 name: Black Goat Left Leg
-description: Sprinting costs fewer Action Points.
-abilities: Optimized Servos.
+description: Your punches hit harder.
+abilities: Hydraulic Bracers: +15 punch damage.
 
 ## right leg
 name: Black Goat Right Leg
-description: Sprinting costs fewer Action Points.
-abilities: Optimized Servos.
+description: Power attacks cost fewer Action Points.
+abilities: Optimized Bracers.
 
 ## helmet
 name: Black Goat Helmet

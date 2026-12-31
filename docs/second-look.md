@@ -77,8 +77,8 @@ A spooky, Lovecraftian being of branches, horns and bones that brings madness (o
 | Piece | Now | Draft |
 |---|---|---|
 | Helmet | A kill made enemies flee; +10 to pacify | **Settled and built 2026-12-30 (owner):** a kill drives those close to it mad for 30 seconds, no level cap |
-| Torso | Frenzy pulse on a block or bash; the escape | **Settled and built 2026-12-30 (owner):** low health does the same round the wearer; the escape stays, the block or bash trigger is gone |
-| Limbs | Stealth; Sleek on the legs | **Settled and built 2026-12-30 (owner):** no stealth. Punches bleed (more on the mad) and poison; Optimized Servos on both legs |
+| Torso | Frenzy pulse on a block or bash; the escape | **Settled and built 2026-12-30 (owner):** low health does the same round the wearer, with vanilla's Emergency Protocols; the slowed time and the block or bash trigger are gone |
+| Limbs | Stealth; Sleek on the legs | **Settled and built 2026-12-30 (owner):** no stealth. **The dedicated puncher, as Cherry Bomb is the sprinter:** punches bleed (more on the mad), Hydraulic Bracers on the left arm and left leg, Optimized Bracers on the right leg |
 
 **Its defense is fear, and the way it shows is frenzy (owner: "we frenzy").** Enemies panic and turn on each other; they do not flee. So both the kill and the escape (proposed) use frenzy, and fleeing stays free for Pack Pouncer.
 
