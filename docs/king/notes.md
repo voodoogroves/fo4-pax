@@ -1,6 +1,6 @@
 # The King in Yellow: a suit and a quest, ideas
 
-From the phone, 2026-12-30. **For 2.5 or 3.0 (owner). Nothing is built, checked or settled.** **(owner)** the owner said it or agreed; **(proposed)** the assistant's; *(web)* read on a mod page.
+From the phone, 2026-12-30. **PAX episode 3 (owner, 2026-12-31; episode 2 is Kaiju, Aegis and Mercury). Nothing is built or settled.** The darts, Dunwich, the royal voice lines and Maxson's cape were looked up in the game files on 2026-12-31: **[`lookups.md`](lookups.md)**, which wins over the guesses here. **(owner)** the owner said it or agreed; **(proposed)** the assistant's; *(web)* read on a mod page.
 
 The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black-goat.md)). From the old stories of Robert W. Chambers (1895), where a play drives whoever reads it mad.
 
@@ -47,7 +47,17 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - **Material: it should reflect Charisma (owner).** Proposed: our own, like the Black Goat's Nightfall: **+3 Charisma, all six pieces on** (0.5 a piece). It takes the place of a Charisma bonus on the crown, so it is not counted twice. The game's own Charisma paints give +1, and Bulwark has one of them (Minuteman). Name: **Carcosan Stone** (agreed 2026-12-31).
 - A Charisma bonus does not unlock perks, and **Charisma does not change the pacify chance** (read from the game's script, 2026-12-16). It helps speech and prices.
 
+### No core, and a mask that never breaks (owner's idea, agreed 2026-12-31: "appropriately creepy")
+- **Nothing powers him.** No fusion core drain, and if we can, no core needed. Where the core goes there is only smooth stone (proposed).
+  - **Never drains, likely:** the wearer's own drain rate, `PABatteryDamageRate` `0015A8B2`, at 0 while he is worn and put back after. Players report that 0 by console stops the drain *(web)*. It is on the player, not a global setting. Untested by us; check the jet pack, sprinting, VATS and getting hit.
+  - **Not needed, harder:** with no drain the suit still wants a core in it *(web, one mod's page)*. To try: he carries a hidden one of his own. It must not be possible to pull it out and sell it again and again. Companions already need none *(web)*.
+- **All six pieces at A, never breaking (owner's pick, 2026-12-31, knowing it is a stretch and may not work).** He is stone and does not dent, but every hit gets through to you. You never repair him; the only thing that wears out is you. **If it fails: only the mask (the helmet) never breaks,** and the rest cracks and falls away as usual.
+  - **For the mask alone:** very high health on that piece, the way Scrappy and Aegis have extra. It still wears, too slowly to matter. No true per-piece switch was found.
+  - **For the whole suit:** `PowerArmorPreventArmorDamageKeyword` `001EDF43`, which Paladin Danse has, stops wear on the whole suit. A script may be able to add it to the player while he is worn, and take it off after; untested, so test it first.
+- **If a piece does not break, leave it at A (owner).** Read as the lining: the weakest level, A, and not F. So it protects little but never goes.
+
 ### Helmet
+- **Newer, and it wins over the proposals here: [`crown.md`](crown.md)** (owner, 2026-12-31). The head is the Disciples' heavy hood in yellow with a blank face of pale enamel plates; the crown is mixed iron spikes on an oval hoop. Pictures only so far, nothing built.
 - **It has to be able to wear a crown and a mask; if the helmet needs changing for that, we change it (owner).**
 - Proposed: a trimmed T-60 helmet. The crown is the Sign: two tall spires behind, two short ones in front, slightly wider. The mask covers the whole front, snout and lamp too: smooth, pale, dark eye holes, no mouth. Check the first-person view.
 
@@ -112,6 +122,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - Chambers never drew it. He gives only a clasp of black onyx with a symbol in gold that belongs to no human script *(web)*.
 - **Do not use the well-known three-armed swirl:** it is from the Call of Cthulhu game (Kevin Ross, 1989), and Chaosium says it needs their permission *(web)*. Draw our own.
 - **Ours (owner): four points.** Two large ones at the back, two shorter ones at the front, slightly wider than the back. Two or three bars join the tall ones, one or two the short ones. Simple line art; made with sticks, bones or metal spikes. A crown first, then an empty chair. Pax: "It's a chair."
+- **Picked (owner, 2026-12-31): metal spikes on the armor, sticks and bone for the crown made by hand: [`crown.md`](crown.md).** The next line is from before that.
 - **Sketches: [`sign.svg`](sign.svg).** Number 1, the plain one, where it is drawn or scratched; the real thing is **3 (sticks and bone) or 4 (metal spikes), not picked yet** (owner, not set either way; to be seen on the Deck). Proposed: bone when you make it, metal on the finished armor. Number 2 was turned down.
 - **Proposed:** the throne has the same shape at full size, so the Sign was a drawing of the throne all along. The plain mark is scratched at the asylum, on a note at Nahant Chapel, and faintly on Lonely Chapel's door.
 
@@ -207,6 +218,23 @@ Places are from wikis and general knowledge, not checked in the game.
 - **An off switch** on the master tape, for those who have had enough.
 - To test: turning a parked suit while the player is away.
 
+### He follows you, with your spouse's voice: A STRONG MAYBE (owner)
+**A maybe, not part of the plan. Do not build it without asking the owner.**
+- **The owner's idea:** not unlike the Sentinel, whose abilities are too strange; he just follows you, and uses Nate and Nora voice lines.
+- **The voice:** the one you do not play as. Every player line is recorded for both, so theirs are in the game, unheard. Other mods have made a spouse companion from reused player lines *(web)*.
+- **Following (proposed): he is just there.** You never see him move: across the street when you come out, by the door when you wake. Moved only while you are not looking. A truly walking suit is possible (the Creation Club Sentinel does it), but players report it goes down fast and sometimes turns hostile *(web)*, and he would have to change back and forth between a suit and a person.
+- **When he speaks (proposed):** rarely and quietly, from where he stands, never in a fight, never while you wear him. Ordinary lines: a hello, a worried question, half a thought.
+- Playing a base game voice line from a script is the same open question as Codsworth's and Big Brother's.
+
+**What each stretch falls back to:**
+
+| Idea | If it fails |
+|---|---|
+| All six pieces at A, never breaking | Only the mask, with very high health |
+| No core needed | He has a core, but it never drains |
+| Following you | He faces another way when you come back |
+| The voice | The notes do the talking |
+
 ### Who calls you King (owner's idea)
 - **"Your Majesty" is the first choice (owner):** nice, and it fits anyone in the suit. Majesty is not among Codsworth's recorded names *(web)*, so:
   - **Written, always (agreed 2026-12-31):** everyone who writes to you starts using it. A scrap at your feet: "Your Majesty dropped this." On your bed in a settlement: "We moved the chair, Your Majesty, as you asked." You never asked.
@@ -218,7 +246,7 @@ Places are from wikis and general knowledge, not checked in the game.
 - Proposed, agreed 2026-12-31: only after the throne, while you wear the suit or he is near it, and only once or twice. He has no idea he did it.
 - **Everyone else is silent (proposed, agreed):** settlers stop talking when you walk in wearing him, or turn to face you.
 - **For the Deck to check (owner is asking it):**
-  1. Codsworth's King and Queen recordings: where the files are, and which title goes in front for a man and for a woman ("Mister King" is the owner's; the one with Queen is not known).
+  1. Codsworth's King and Queen recordings: where the files are, and which title goes in front for a man and for a woman (**answered 2026-12-31:** "Mister" or "Miss", with either name).
   2. Making him say one when it is not the player's own name. The game picks it from the name typed at the start. Playing a base game voice file from a script is the same open question as Big Brother's lines ([`../sets/notes.md`](../sets/notes.md), "Disguise voice lines").
   3. Search the game's dialogue text for "my king", "my queen", "my lord", "my lady" and "majesty", said to the player. A web search found none in Fallout 4.
   4. Quieting settlers' small talk and turning them to face the player, only while the suit is on, and undone cleanly after.
