@@ -5,7 +5,7 @@ Each armor is a copy of the vanilla X-01 piece; its default combination swaps th
 our model path), Lining A for Lining D and the empty mod slot for the piece's own mod (`FITTED`); the mod keywords are stripped (no mod slots). Recipes (PAX tab) use up the matching X-01 piece.
 Names and descriptions come from docs/whisperer/text.md. Ids 0x03000959-0x0300098F and
 0x03000A77-0x03000A7A (the worn enchantments of the 2026-12-24 layout), 0x030009D8-0x030009DC (the madness, 2026-12-30; docs/whisperer/sheet.md)
-and 0x03000F00-0x03000F0B (the punches, the script effects), 0x03000F0C (a test readout) and 0x03000F0D-0x03000F0E (the arm mods made to fit a leg). Standard library; game-derived output: keep it out of git."""
+0x03000F08-0x03000F0B (the script effects) and 0x03000F0D-0x03000F0E (the arm mods made to fit a leg). Standard library; game-derived output: keep it out of git."""
 import struct
 from pathlib import Path
 
@@ -36,8 +36,8 @@ MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if (esp.edid(r
 # and the Frenzy and Intimidate grenade ingredients split across the pieces. Nuka-World is the second master, so its fever blossom reads 01xxxxxx.
 # (dirty water was dropped from the right arm 2026-12-17: owner, it only exists in survival mode)
 FEVER, SPRINGS, ANTIFREEZE, DIRTY_WATER, ADHESIVE_, ALUMINUM_ = 0x0101CD24, 0x0001FABC, 0x00060E73, 0x000366BF, 0x0001FAA5, 0x0001FA91
-# The dedicated puncher, as Cherry Bomb is the sprinter (owner, 2026-12-30): every limb is a punching mod. The teeth arm's Rusty Knuckles are our own (punches()), so only
-# their price counts; the others sit in the piece's empty mod slot. The bracers have no leg version, so the legs get copies with a leg mod's target keywords, as Cherry Bomb's CLONES.
+# The dedicated puncher, as Cherry Bomb is the sprinter (owner, 2026-12-30): every limb is a punching mod. All vanilla mods, Rusty Knuckles
+# too (owner: stacking on four limbs is more than enough, no double bleed on the mad), each in the piece's empty mod slot. The bracers have no leg version, so the legs get copies with a leg mod's target keywords, as Cherry Bomb's CLONES.
 KNUCKLES_MOD, HYDRAULIC_MOD, OPTIMIZED_MOD, EMERGENCY_MOD = 0x1CCE17, 0x203747, 0x1CFE47, 0x1D032B      # PA_X01_Arm_Misc_Bleed, _Unarmed, _Optimized; PA_X01_Torso_Misc_Emergency
 X01_LEG_MOD = 0x1D024C                                                  # PA_X01_Leg_Misc_OptimizedServos: whose target keywords the copies take
 HYDRAULIC_LEG, OPTIMIZED_LEG = 0x03000F0D, 0x03000F0E
@@ -202,18 +202,13 @@ def aura(letter):
 SPELL_A = 0x03000977
 BREATH_EFFECT = 0x03000F08       # retired 2026-12-30: 0x03000981 (the pulse) and 0x03000983 (the +10 to pacify)
 TORSO, LARM, RARM, HELMET, LLEG, RLEG = 0x0300095A, 0x0300095D, 0x03000960, 0x03000963, 0x03000966, 0x03000969
-# The mod in each piece's empty slot; the teeth arm and the helmet keep theirs empty, their effect is in the worn enchantment
-FITTED = {TORSO: EMERGENCY_MOD, LARM: HYDRAULIC_MOD, LLEG: HYDRAULIC_LEG, RLEG: OPTIMIZED_LEG}
+# The mod in each piece's empty slot; the helmet keeps its empty one, its effect is in the worn enchantment
+FITTED = {TORSO: EMERGENCY_MOD, RARM: KNUCKLES_MOD, LARM: HYDRAULIC_MOD, LLEG: HYDRAULIC_LEG, RLEG: OPTIMIZED_LEG}
 # The worn enchantment of each piece that needs one of ours. Retired with older layouts, never reuse: 0x03000982, 0x03000A78 (left arm),
 # 0x03000984, 0x03000A79 (right arm), 0x03000988, 0x03000A7A, 0x030009D9 (helmet), 0x03000989, 0x03000A77, 0x030009D8 (torso), 0x0300098A, 0x0300098B (legs), and the stealth effects
 # 0x0300098C and 0x0300098D (stealth is gone from every piece: owner, 2026-12-30). New ids, so an old piece in a save cannot run a new effect under an old number.
-WORN = {TORSO: 0x03000F0A, HELMET: 0x03000F0B, RARM: 0x03000F03}
-PUNCH_PERK, PUNCH_SPELL, TEETH_EFFECT = 0x03000F00, 0x03000F01, 0x03000F02      # retired: 0x03000F04 to 0x03000F07, the tusk's poison
-# What a punch does, with either fist, while the teeth arm is worn (owner, 2026-12-30: bleed, more on the mad; the numbers are proposed)
-BLEED_SECOND, BLEED_SECONDS, MAD_BLEED = 4.0, 3, 4.0            # damage a second, and this much more on the mad; every punch adds another, as Pack Pouncer's
-KNUCKLES_SPELL = 0x24848D                                       # vanilla's X-01 bleed, whose damage effect stacks
-HAS_MAGIC_EFFECT = 214
-READOUT, READOUT_EFFECT = False, 0x03000F0C                      # for testing only: the right arm says what your enemy loses each second (PAX:BleedReadout). False for a release
+WORN = {TORSO: 0x03000F0A, HELMET: 0x03000F0B}
+# Retired 2026-12-30: 0x03000F00 to 0x03000F07 and 0x03000F0C, our own punches (bleed, poison, a test readout). How they worked: docs/whisperer/notes.md, "Our own punch effects"
 MADNESS_EFFECT = 0x03000F09                  # retired with the fear roar, 2026-12-30: 0x03000985 (its explosion), 0x03000986 (its enchantment) and 0x03000987 (its effect)
 KILL_EXPL, SELF_EXPL, MADNESS = 0x030009DA, 0x030009DB, 0x030009DC
 MAD_RADIUS = 300.0      # game units, about 4 m: "a small area" (owner, 2026-12-30). The vanilla frenzy grenades' is 200
@@ -240,35 +235,12 @@ def script_effect(fid, edid, script, name):
 
 def layout():
     """(script effects, worn enchantments) of the six pieces. Madness from two places (owner, 2026-12-30): a kill sets it off round the one who fell (helmet),
-    and dropping under 20% health sets it off round the wearer (torso, whose script also plays the aura), beside vanilla's Emergency Protocols in its mod slot. The teeth arm is in punches(); the other limbs carry a mod (FITTED)."""
+    and dropping under 20% health sets it off round the wearer (torso, whose script also plays the aura), beside vanilla's Emergency Protocols in its mod slot. Every limb carries a vanilla mod (FITTED)."""
     pulse, pulse_on = script_effect(BREATH_EFFECT, "PAXWhispBreathEffect", "PAX:GoatBreath", "Black Goat's Last Breath")
     kill, kill_on = script_effect(MADNESS_EFFECT, "PAXWhispMadnessEffect", "PAX:GoatMadness", "Black Goat's Madness")
     return [pulse, kill], [
         worn(TORSO, "PAXWhispTorsoEnch", "Black Goat's Last Breath", pulse_on),
         worn(HELMET, "PAXWhispHelmetEnch", "Black Goat's Madness", kill_on)]
-
-
-def punches():
-    """The teeth arm: its worn enchantment gives a hidden perk, and the perk puts one spell on whoever an unarmed hit lands on, with either fist: a bleed,
-    twice as much on someone our own madness (or any HalluciGen gas) has hold of. Only one such spell lands per hit, so a second effect goes in this one, not in a spell of its own."""
-    import kaiju
-    damage = next(struct.unpack("<I", d)[0] for t, d in vanilla("SPEL", KNUCKLES_SPELL) if t == "EFID")
-    teeth, punch = "PAXWhispTeeth", "PAXWhispPunch"
-
-    mad = ("CTDA", struct.pack("<B3xfH2xIIIIi", 0x00, 1.0, HAS_MAGIC_EFFECT, FRENZY_EFFECT, 0, 0, 0, -1))      # asked of the one who is hit
-    fields = esp.subs(kaiju.hit_spell(PUNCH_SPELL, punch, "Black Goat's Punch", ())[24:])
-    for effect, size, seconds, checks in ((damage, BLEED_SECOND, BLEED_SECONDS, []),
-                                          (damage, MAD_BLEED, BLEED_SECONDS, [mad])):
-        fields += [("EFID", struct.pack("<I", effect)), ("EFIT", struct.pack("<fII", size, 0, seconds))] + checks
-    made = (kaiju.perk_worn(PUNCH_PERK, TEETH_EFFECT, WORN[RARM], teeth, "Arm of Teeth")
-            + [("SPEL", [record("SPEL", PUNCH_SPELL, b"".join(sub(t, d) for t, d in fields))]),
-               ("PERK", [kaiju.punch_perk(PUNCH_PERK, punch, "Black Goat's Punch", PUNCH_SPELL)])])
-    if READOUT:
-        effect, on = script_effect(READOUT_EFFECT, "PAXWhispReadoutEffect", "PAX:BleedReadout", "Bleed Readout")
-        n = next(k for k, (tag, rs) in enumerate(made) if tag == "ENCH")      # the teeth's own enchantment comes first
-        made[n] = ("ENCH", [record("ENCH", WORN[RARM], made[n][1][0][24:] + on)])
-        made.append(("MGEF", [effect]))
-    return made
 
 
 def madness():
@@ -320,4 +292,4 @@ def groups():
             ("EFSH", [a[0] for a in auras] + [death_shader()]),
             ("MGEF", [a[1] for a in auras] + script_effects),
             ("ENCH", [a[2] for a in auras] + [mad] + worn_enchantments),
-            ("EXPL", mad_blasts), ("INNR", [naming(NAMING, "PAXWhispNaming", {"X-01": WORDS, "X-01 Mk. IV": WORDS}, mod_words=False)])] + punches()
+            ("EXPL", mad_blasts), ("INNR", [naming(NAMING, "PAXWhispNaming", {"X-01": WORDS, "X-01 Mk. IV": WORDS}, mod_words=False)])]

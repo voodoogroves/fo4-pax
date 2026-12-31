@@ -8,14 +8,14 @@
 |---|---|---|
 | Helmet | **Madness on a kill:** enemies within about 4 m of the one who fell attack whoever is near, for 30 seconds, at any level (no cooldown: the kill is the limit) | Was a fear roar; the +10 to pacify is gone |
 | Torso | **Madness when cornered:** dropping under 20% health does the same round the wearer (no cooldown). With vanilla's **Emergency Protocols:** half damage, 25% faster | The slowed time is gone |
-| Right arm (teeth) | **Rusty Knuckles, ours:** punches bleed, 4 a second for 3 seconds, twice that on the mad; every punch adds another | No change |
+| Right arm (teeth) | **Rusty Knuckles,** the vanilla mod: punches bleed, 3 a second for 3 seconds; every punch adds another | Our own bleed, double on the mad, is gone (owner: four punching limbs are more than enough) |
 | Left arm (tusk) | **Hydraulic Bracers:** +15 punch damage | The poison is gone |
 | Left leg | **Hydraulic Bracers,** an arm mod moved: +15 punch damage | Was Optimized Servos |
 | Right leg | **Optimized Bracers,** an arm mod moved: power attacks cost less AP | Was Optimized Servos |
 
 **How he fights (owner, 2026-12-30):** the dedicated puncher, done as Cherry Bomb is the sprinter: every limb is a punching mod, two of them off their home slot. Pain Train and sprinting belong to Cherry Bomb. No other suit is only about fists: Pack Pouncer leaps, Kaiju marks for his guns, Berserker takes any melee weapon.
 
-**Numbers:** Lining D (owner, 2026-12-30; C before). Bleed and reach are first numbers (proposed): `BLEED_SECOND`, `MAD_RADIUS` in `build/whisperer.py`. The balance pass comes next (owner).
+**Numbers:** Lining D (owner, 2026-12-30; C before). Do not balance him against Kaiju: he is a V2 suit and meant to be stronger (owner). Limbs are vanilla numbers. The reach is a first number (proposed): `MAD_RADIUS` in `build/whisperer.py`. The balance pass comes next (owner).
 
 **Material:** Nightfall (ours): AP comes back faster at night, on each piece.
 
@@ -23,7 +23,7 @@ Why: Photovoltaic with the clock flipped, the opposite of Pharos (owner, 2026-12
 
 No tether: every piece works without the Black Goat torso.
 
-**Played 2026-12-30 (owner), before the puncher layout:** the kill madness, also when a bleed finishes the enemy; the low-health madness; the bleed, about 4 a second and 8 on the mad (readout, Normal). **Not played:** both Hydraulic Bracers adding up, Optimized Bracers on a leg, Emergency Protocols, Lining D, levels over 50, settlers.
+**Played 2026-12-30 (owner), before the puncher layout:** the kill madness, also when a bleed finishes the enemy; the low-health madness; our own bleed, since replaced. **Not played:** vanilla's Rusty Knuckles, both Hydraulic Bracers adding up, Optimized Bracers on a leg, Emergency Protocols, Lining D, levels over 50, settlers.
 
 ## Details
 - **The madness (owner, 2026-12-30):** vanilla's Frenzy effect (HalluciGen Gas Grenade), 30 seconds, no level cap (its strength, 999, is the highest level it works on; the grenades have 50), a small area. No change to the damage they do each other. Reach 300 units.
@@ -31,7 +31,7 @@ No tether: every piece works without the Black Goat torso.
 - **The mad may still attack you:** they go for whoever is near.
 - **The kill madness goes off as the enemy begins to die** (`OnDying` on a list of enemies within 30 m, as Pack Pouncer's fear), not on the late `OnKill`, which is only the spare. Played and works (owner, 2026-12-30).
 - **Cornered** fires once each time the health falls under 20%; it has to rise over it again first. No cooldown beyond that, as Emergency Protocols has none (owner, 2026-12-30).
-- **One punch spell only** (`punches()`): a hit lands just one, so anything more a punch should do goes into the same spell (readout, 2026-12-30, when the tusk still poisoned). Very Hard halves the bleed.
+- **All four limbs are vanilla mods.** Our own bleed and poison, and what they taught us, are kept in [`notes.md`](notes.md), "Our own punch effects".
 - **Punches only:** the limbs' effects need fists, not a weapon, and either fist sets off the bleed. Robots shrug off the madness.
 - **The leg mods** are copies of the X-01 arm mods that fit a leg (`CLONES`).
 - **The aura** comes from the torso's script now, not the left arm's. It lasts 5 minutes and each madness of the torso renews it.
@@ -50,8 +50,8 @@ The layout of 2026-12-24 with the madness of 2026-12-30 is **built and read back
 - [ ] Under 20% health in combat: hits do about half, you are faster, and time does not slow
 - [ ] `getglobalvalue 00249AD9` reads 40, helmet on or off (the old bonus is gone)
 - [ ] Both kinds of madness work after a save, quitting the game and a relaunch
-- [x] **First:** an enemy that dies of the bleed counts as a kill and sets off the helmet
-- [x] Punches bleed, more on the mad
+- [ ] An enemy that dies of the bleed (vanilla's now; ours did) counts as a kill and sets off the helmet
+- [ ] Punches bleed, and each punch adds to the last (newly made right arm)
 - [ ] The Pip-Boy's unarmed damage, or a punch, goes up with the left arm and again with the left leg (newly made pieces)
 - [ ] A power punch costs clearly less AP with the right leg on
 - [ ] Recipes craft; leg frame rate; text reads well
@@ -59,7 +59,7 @@ The layout of 2026-12-24 with the madness of 2026-12-30 is **built and read back
 - [ ] "Done means" list in the production spec
 
 ## Open, none urgent
-- Tune the reach (300) and the bleed.
-- Test messages: `READOUT` in `build/whisperer.py` (the right arm; it also needs `PAX:BleedReadout` compiled) and `Testing` in `GoatBreath.psc`, both off.
+- Tune the reach (300).
+- Test messages: `Testing` in `GoatBreath.psc`, off.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).

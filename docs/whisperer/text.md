@@ -25,8 +25,8 @@ abilities: Hydraulic Bracers: +15 punch damage.
 
 ## right arm
 name: Black Goat Right Arm
-description: Your punches bleed, twice as much on the mad.
-abilities: Punches bleed, 4 damage a second for 3 seconds, 8 on enemies gone mad. Every punch adds another bleed.
+description: Your punches bleed.
+abilities: Rusty Knuckles: punches bleed, 3 damage a second for 3 seconds. Every punch adds another bleed.
 
 ## left leg
 name: Black Goat Left Leg

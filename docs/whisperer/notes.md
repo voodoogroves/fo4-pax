@@ -226,3 +226,12 @@ History and findings. Where it disagrees with [`sheet.md`](sheet.md), the sheet 
   - **Open spikes this adds:** find the mist visual in the game files; copy the smoke hazard and give it the frenzy effect; a light-level condition; whether a looping mist attaches to a suit.
 - Why X-01: the sleek frame gives the biggest contrast with the other four, and the glow is already proven.
 - Needs: Far Harbor (whale bones, skull bowls); Nuka-World if its vines are used.
+
+## Our own punch effects (built and played 2026-12-30, then retired)
+Black Goat's arms had a bleed of our own (4 a second, 8 on the mad) and a poison. The owner chose vanilla's mods instead: four punching limbs are more than enough. The code is `punches()` in `build/whisperer.py` at commit `6b3b512`. For a later suit:
+
+- **Only one spell lands per hit.** With a perk and a spell for each arm, only the poison landed. Put every effect in one spell and let each ask which arm is worn: condition 214 (HasMagicEffect), run on the one who punches.
+- **More damage on the mad works:** the same condition for the frenzy effect `0x000E98E2`, run on the one who is hit.
+- **The damage effect of vanilla's X-01 bleed stacks** (`0x0024848D`); the poison legendary's restarts instead. Ferals resist poison (200).
+- **Very Hard halves the damage** you do, bleeds too. `PAX:BleedReadout` shows what an enemy loses each second.
+- **A save keeps a piece's old worn enchantment:** take the piece off and put it on again after a change.
