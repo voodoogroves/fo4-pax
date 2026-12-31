@@ -3,7 +3,7 @@
 Phase: Prototype
 Updated: 2026-12-31. Branch `feature/sapper-second-look`, worktree `work/wt-sapper`.
 
-**Rebuilt as a T-45 bomb disposal suit (owner's yes on the look and the layout, 2026-12-31).** Built; **not installed yet**: the game was running (2026-12-31). The finished build waits in `~/Games/pax-build/PAX`; close the game, run `build/install-mo2.sh`, and delete the old `SapperHandy`, `BlanketTest` and `BlanketCover` `.pex` from the installed mod; not played. What it does: [`sheet.md`](sheet.md). How it got there: [`../second-look.md`](../second-look.md), "Sapper".
+**Rebuilt as a T-45 bomb disposal suit (owner's yes on the look and the layout, 2026-12-31).** Built; installed in MO2's PAX 2026-12-31; not played. What it does: [`sheet.md`](sheet.md). How it got there: [`../second-look.md`](../second-look.md), "Sapper".
 
 - **Pieces made before 2026-12-31 are the T-51's:** they keep their ids but changed or lost their effects. Craft new ones.
 - **The mod as it was before** is in `~/Games/pax-build/backups/PAX-2026-12-31-before-t45-sapper`.
