@@ -26,9 +26,26 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 
 - **Rules (proposed):** about 20 s apart; the next one is picked right after each pulse, so the color is true; never the same twice in a row; effects of about 5 s, except mind control; each pulse catches some, not all; enemies only, so settlers and companions are safe; it skips anyone you have pacified. Screen edges take the color, with a different whisper for each, because you barely see your own aura.
 - **Leaning gun (owner),** because pacify and intimidate need one: Intimidation wants a ranged weapon aimed at a human below your level *(web)*. The perk stays optional (proposed).
-- **One job a piece (proposed):** helmet runs the clock and shows the next color; torso sets off all five when you are nearly dead; left arm, the generic faster reload (owner, 2026-12-31: fine with the new syringer); right arm, shooting someone the aura caught makes fear, frenzy or mind control last longer; legs, maddened enemies lose track of you.
+- **One job a piece (proposed):** helmet runs the clock and shows the next color; torso sets off all five when you are nearly dead; left arm, the generic faster reload (owner, 2026-12-31: fine with the new syringer); right arm, command (below); legs, maddened enemies lose track of you.
 - **The price (proposed):** thin armor, no damage bonus.
 - **Look (proposed):** a blank pale mask, a tall ragged crown, tattered yellow cloth over gray stone armor, the Sign at the chest.
+
+### He is the Charisma suit (owner)
+- **The aura is madness, the arm is command, the rod is choice** (proposed wording). The aura stays as it is: nothing makes the madness last longer (owner).
+- **The rod stays a syringer, not a mind control gun,** because the syringer is the inspiration (owner). It also gives his other commands (owner).
+- **Right arm (owner's idea): the pacify chance and range the Whisperer once had,** plus a boost to the level limit. Free to use: the Black Goat gave up its +10. It does nothing without the perk (Intimidation, Charisma 10; Wasteland Whisperer, 9). Numbers proposed:
+
+| | Normal | King | State |
+|---|---|---|---|
+| Chance setting (`holdupPacifyChanceGlobal`) | 40 | 60 | Method played on the Whisperer (40 to 50 and back) |
+| Pacify range (`holdupDistanceGlobal`) | 1600, about 23 m | 2400, about 35 m | Never built; a global like the chance, so try the same way. Raise the break distance (3000) too |
+| Incite range (`holdupInciteDistanceGlobal`) | 600, about 9 m | 1400, about 20 m | The same |
+| Level | Below yours | Up to 10 above | Needs a test |
+
+- **The level limit** is a condition in the perk itself (`LevelMinusPCLevel < 0`), not a setting. To raise it: a hidden copy of the perk with a looser limit, for those who own the real one, that answers only for enemies the real one refuses. Risks: our copy has to run the perk's script, and the prompt may show twice. If it fails, the rod's raised limits cover it. How the vanilla perks work: [`../whisperer/notes.md`](../whisperer/notes.md), "How pacify and incite work".
+- Pacify Overhaul ignores the chance bonus ([`../compatibility.md`](../compatibility.md)).
+- **Material: it should reflect Charisma (owner).** Proposed: our own, like the Black Goat's Nightfall: **+3 Charisma, all six pieces on** (0.5 a piece). It takes the place of a Charisma bonus on the crown, so it is not counted twice. The game's own Charisma paints give +1, and Bulwark has one of them (Minuteman). Name open: Majesty, Regalia, Carcosan Stone.
+- A Charisma bonus does not unlock perks, and whether Charisma changes the pacify chance is not known. It helps speech and prices.
 
 ### Helmet
 - **It has to be able to wear a crown and a mask; if the helmet needs changing for that, we change it (owner).**
