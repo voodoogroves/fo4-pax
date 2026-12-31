@@ -2,7 +2,8 @@ Scriptname PAX:BleedReadout extends ActiveMagicEffect
 {For testing only: what the enemy you are punching loses each second, so a bleed can be read off the screen.
 Follows the nearest living enemy that has lost health. When it stops losing any, one line shows its last seconds, oldest first:
 "PAX bleed: 61 8 8 8". One line at the end, not one a second, because the game queues messages and they would lag behind.
-On the right arm of Pack Pouncer (build/bearowl.py, READOUT). Leave it out of a release.}
+"MAD" after "PAX bleed" means the enemy had the frenzy on it when the line began.
+On the right arm of Pack Pouncer (build/bearowl.py, READOUT) or Black Goat (build/whisperer.py, READOUT). Leave it out of a release.}
 
 float Property Reach = 1000.0 AutoReadOnly       ; how far to look for enemies, about 14 m
 int Property Keep = 8 AutoReadOnly               ; how many seconds the line shows
@@ -14,6 +15,8 @@ ActorValue health
 float before
 float beforeTime
 float[] losses
+MagicEffect frenzy
+bool mad
 bool active
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
@@ -23,6 +26,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	wearer = akTarget
 	health = Game.GetHealthAV()
 	losses = new float[0]
+	frenzy = Game.GetForm(0x000E98E2) as MagicEffect      ; the HalluciGen grenade's, which Black Goat uses
 	active = true
 	Debug.Notification("PAX bleed: readout on")
 	StartTimer(1.0, LookTimer)
@@ -66,6 +70,9 @@ EndFunction
 
 Function Say(string end)
 	string line = "PAX bleed:"
+	If mad
+		line = "PAX bleed MAD:"
+	EndIf
 	int i = 0
 	If losses.Length > Keep
 		i = losses.Length - Keep
@@ -109,6 +116,9 @@ Function Look()
 		EndIf
 		enemy = None
 	ElseIf loss > 0.5
+		If losses.Length == 0
+			mad = frenzy && enemy.HasMagicEffect(frenzy)
+		EndIf
 		losses.Add(loss)
 	ElseIf losses.Length > 0
 		Say("")

@@ -76,9 +76,9 @@ A spooky, Lovecraftian being of branches, horns and bones that brings madness (o
 
 | Piece | Now | Draft |
 |---|---|---|
-| Helmet | A kill makes enemies flee; +10 to pacify | A kill makes enemies attack each other (owner), with a cooldown, 20 s to start (proposed). The +10 to pacify goes, on purpose (owner, 2026-12-30). The fear may go to Pack Pouncer (owner: maybe) |
-| Torso | Frenzy pulse on a block or bash; under 20% health, slowed time and half damage | The escape stays (owner). Proposed: dropping under 20% also sends out the frenzy, and the block or bash trigger goes |
-| Limbs | Stealth; Sleek on the legs | Open. The owner is not sure stealth matters here |
+| Helmet | A kill made enemies flee; +10 to pacify | **Settled and built 2026-12-30 (owner):** a kill drives those close to it mad for 30 seconds, no level cap |
+| Torso | Frenzy pulse on a block or bash; the escape | **Settled and built 2026-12-30 (owner):** low health does the same round the wearer; the escape stays, the block or bash trigger is gone |
+| Limbs | Stealth; Sleek on the legs | **Settled and built 2026-12-30 (owner):** no stealth. Punches bleed (more on the mad) and poison; Optimized Servos on both legs |
 
 **Its defense is fear, and the way it shows is frenzy (owner: "we frenzy").** Enemies panic and turn on each other; they do not flee. So both the kill and the escape (proposed) use frenzy, and fleeing stays free for Pack Pouncer.
 
