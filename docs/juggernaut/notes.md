@@ -146,7 +146,8 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 | Hit | It blows up in the air, where it was | Owner |
 | Miss | It goes through and lands where it was going | Owner |
 | Reload | A shoulder that has fired needs a while before it can fire again | Owner; each on its own timer: proposed |
-| Cost | AP, or maybe ammo | Owner; AP: proposed |
+| Cost | AP: **it always fires all three, if there is enough AP for them.** Ammo was the other idea | Owner |
+| Too little AP | It does not fire at all, rather than one or two | Proposed |
 
 - **Barrages are the weakness (proposed):** with both shoulders empty, the third missile in a row gets through.
 - **The chance (proposed):** rolled when the shoulder fires; the shells are for show, since truly hitting a missile in the air would almost never work. One roll for the whole burst does the same as one for each shell. To start:
@@ -159,7 +160,7 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 - **Three from one side should be no harder to code than one from each (proposed):** `ReturnFire.psc` already has a point at each shoulder, three tube places a side, the aim and the thump. The pair would empty both shoulders at once, so nothing is left for a second threat.
 - **Why one quick burst:** a fast missile has to be found only once, not again for every shell.
 - **Whose shot it is:** as far as we know a script cannot ask a projectile who fired it without the script extender. So, two looks: getting closer and going to land near counts, going away does not. That leaves out the wearer's own shots and covers friends standing close. An ally's shot passing by could still be taken for a threat.
-- **Why AP (proposed):** no extra ammo to carry, and it fits the guideline of limiting a strong effect with something the player spends (`../decisions.md`, 2026-12-30). Mercury's cloak showed that AP drained in power armor also drains the fusion core; whether AP taken by a script does too is not tested.
+- **Why AP:** no extra ammo to carry, and it fits the guideline of limiting a strong effect with something the player spends (`../decisions.md`, 2026-12-30). Mercury's cloak showed that AP drained in power armor also drains the fusion core; whether AP taken by a script does too is not tested.
 
 **What we know (Sapper's catch test, played 2026-12-31, [`../second-look.md`](../second-look.md)):** a script finds a thrown frag at once, looks about 7 times a second, and deleting it stops the explosion. Only the player's own frags were tried.
 
