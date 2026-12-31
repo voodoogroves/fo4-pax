@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Which plates of the X-01 go chrome on Mercury's two test sets, as points on the armor's texture sheets (1024). Standard library plus ffmpeg (through mockup_mercury.py).
+"""Which plates of the X-01 go chrome on Mercury, as points on the armor's texture sheets (1024). Standard library plus ffmpeg (through mockup_mercury.py).
 
-  python3 -I models/mercuryplates.py        # checks that no chrome plate shares its texture with a white one, and draws both to work/renders/mercury/chrome2
+  python3 -I models/mercuryplates.py        # checks that no chrome plate shares its texture with a white one, and draws the suit to work/renders/mercury/chrome2; "over" draws the look not chosen
 
 The armor's models are made of separate plates; each is known here by how many triangles it has.
 """
-import collections, os, runpy
+import collections, os, runpy, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHEET = 1024
@@ -19,8 +19,9 @@ PANELS = {"leg": {"hip plate": [[(743, 527), (750, 445), (768, 408), (795, 382),
                                 [(364, 838), (425, 838), (455, 872), (460, 962), (370, 956)]],
                   "thigh panel": [[(0, 856), (30, 850), (75, 850), (112, 860), (142, 882), (160, 915), (171, 966), (100, 984), (48, 1023), (0, 998)]],
                   "lower calf": [[(779, 0), (1023, 0), (1023, 262), (962, 298), (812, 312), (800, 262), (784, 246), (778, 62)]]}}
-LOOKS = {"MercUnd": {"body": ("back", "groin", "seat", "skirt"), "arm": ("upper arm", "skirt"), "leg": ("heel", "knee disc", "hip plate", "thigh panel", "lower calf")},      # chrome under white plates
-         "MercOvr": {"body": ("collar",), "arm": ("forearm", "shoulder"), "leg": ("foot", "knee disc")}}      # chrome over a white base
+LOOKS = {"under": {"body": ("back", "groin", "seat", "skirt"), "arm": ("upper arm", "skirt"), "leg": ("heel", "knee disc", "hip plate", "thigh panel", "lower calf")},      # chrome under white plates: the owner's pick, 2026-12-31
+         "over": {"body": ("collar",), "arm": ("forearm", "shoulder"), "leg": ("foot", "knee disc")}}      # chrome over a white base: played beside it, not chosen
+PICK = "under"
 
 
 def plates(shape):
@@ -78,8 +79,8 @@ def grown(points, blocked, by=3):
     return points
 
 
-def chosen(piece, m=None):
-    """{look: [the points of each chrome plate]} for a sheet."""
+def chosen(piece, m=None, look=PICK):
+    """The points of each chrome plate of a sheet, as a list."""
     m = m or runpy.run_path(os.path.join(HERE, "mockup_mercury.py"))
     place, names, others, seen = m["place"], collections.defaultdict(set), set(), set()
     for shape in place["posed"](m["PA"] + "mods/pa_x1_%s.nif" % MODEL[piece], place["skeleton"](m["PA"] + "skeleton.nif")):
@@ -94,40 +95,36 @@ def chosen(piece, m=None):
     for name, outlines in PANELS.get(piece, {}).items():
         names[name] = set().union(*map(within, outlines)) & names["leg"]
         names["leg"] = names["leg"] - names[name]
-    out = {}
-    for look, pick in LOOKS.items():
-        white = others.union(*(p for n, p in names.items() if n not in pick[piece]))
-        for n in pick[piece]:
-            shared = sum(not (piece == "body" and x >= 722 and y < 216) for x, y in names[n] & white)      # that strip is bare metal, chrome already
-            print("%s %s %s: %d points, %d shared with white" % (look, piece, n, len(names[n]), shared))
-            if shared > .02 * len(names[n]):
-                raise SystemExit("FAIL: that plate cannot go chrome alone")
-        out[look] = [grown(names[n], white) - white for n in pick[piece]]
-    return out
+    pick = LOOKS[look][piece]
+    white = others.union(*(p for n, p in names.items() if n not in pick))
+    for n in pick:
+        shared = sum(not (piece == "body" and x >= 722 and y < 216) for x, y in names[n] & white)      # that strip is bare metal, chrome already
+        print("%s %s: %d points, %d shared with white" % (piece, n, len(names[n]), shared))
+        if shared > .02 * len(names[n]):
+            raise SystemExit("FAIL: that plate cannot go chrome alone")
+    return [grown(names[n], white) - white for n in pick]
 
 
 def main():
     m = runpy.run_path(os.path.join(HERE, "mockup_mercury.py"))
     res = m["T"]["_view"].__globals__["SIZE"]
-    marks = {piece: chosen(piece, m) for piece in PLATES}
-    kit = m["look"](True)
-    for look in LOOKS:
-        masks, done, new = {p: set().union(*marks[p][look]) for p in PLATES}, {}, []
-        for c, (q, t) in m["suit"](False) + [(c, p) for c, p in kit]:
-            piece = next((p for p, w in (("body", "Torso"), ("body", "Body"), ("arm", "Arm"), ("leg", "Leg")) if c == 1 and w in q["name"]), None)
-            tex = q.get("paint")
-            if piece and isinstance(tex, (bytes, bytearray)) and len(q["verts"]) > 100:
-                if (piece, id(tex)) not in done:
-                    b, k = bytearray(tex), SHEET / res
-                    for x, y in {(int(x / k), int(y / k)) for x, y in masks[piece]}:
-                        i = 3 * (y * res + x)
-                        b[i:i + 3] = bytes(min(255, int(v * .5) + o) for v, o in zip(b[i:i + 3], (2, 8, 20)))
-                    done[piece, id(tex)] = bytes(b)
-                q = dict(q, paint=done[piece, id(tex)])
-            new.append((c, (q, t)))
-        U = m["UP"]
-        os.makedirs(m["OUT"] + "/chrome2", exist_ok=True)
-        m["draw"](new, "chrome2/" + look, 640, [("front", (0, -1, 0), U), ("left", (1, -1, -.2), U), ("side", (1, 0, 0), U), ("back", (0, 1, 0), U), ("back left", (1, 1, -.2), U), ("above", (0, -1, -.8), U)])
+    look, kit = (sys.argv[1:] or [PICK])[0], m["look"](True)
+    masks, done, new = {p: set().union(*chosen(p, m, look)) for p in PLATES}, {}, []
+    for c, (q, t) in m["suit"](False) + [(c, p) for c, p in kit]:
+        piece = next((p for p, w in (("body", "Torso"), ("body", "Body"), ("arm", "Arm"), ("leg", "Leg")) if c == 1 and w in q["name"]), None)
+        tex = q.get("paint")
+        if piece and isinstance(tex, (bytes, bytearray)) and len(q["verts"]) > 100:
+            if (piece, id(tex)) not in done:
+                b, k = bytearray(tex), SHEET / res
+                for x, y in {(int(x / k), int(y / k)) for x, y in masks[piece]}:
+                    i = 3 * (y * res + x)
+                    b[i:i + 3] = bytes(min(255, int(v * .5) + o) for v, o in zip(b[i:i + 3], (2, 8, 20)))
+                done[piece, id(tex)] = bytes(b)
+            q = dict(q, paint=done[piece, id(tex)])
+        new.append((c, (q, t)))
+    U = m["UP"]
+    os.makedirs(m["OUT"] + "/chrome2", exist_ok=True)
+    m["draw"](new, "chrome2/" + look, 640, [("front", (0, -1, 0), U), ("left", (1, -1, -.2), U), ("side", (1, 0, 0), U), ("back", (0, 1, 0), U), ("back left", (1, 1, -.2), U), ("above", (0, -1, -.8), U)])
 
 
 if __name__ == "__main__":

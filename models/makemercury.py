@@ -373,33 +373,25 @@ INKED = 105                                                # as dark as this on 
 
 
 def saved(src, out, piece, path, new):
-    """The sheet as it is, and once more for each of the two test sets with more chrome (mercuryplates.py); the helmet is the same on all."""
+    """The sheet with its bare metal chrome, then its chrome plates too (mercuryplates.py); the helmet has none."""
     light = metal(path, piece)
-    written(src, out, piece, path, new, light, "Mercury")
+    written(src, out, piece, path, new, light)
     if piece == "helmet":
         return
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(out, "Textures/PAX2/Mercury%s_d.dds" % piece.capitalize()), "-frames:v", "1", "-vf", "format=gbrp,scale=1024:1024:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-                         check=True, capture_output=True).stdout
-    fork, jobs = multiprocessing.get_context("fork"), []   # the sets have nothing to do with each other either
-    for look, plates in runpy.run_path(os.path.join(HERE, "mercuryplates.py"))["chosen"](piece).items():
-        more = dict(light)
-        for plate in plates:
-            tone = {p: sum(raw[3 * (p[1] * 1024 + p[0]):3 * (p[1] * 1024 + p[0]) + 3]) / 3 for p in plate if p not in light}
-            mean = sum(tone.values()) / len(tone)
-            more.update((p, mean) for p, v in tone.items() if v > INKED)
-            if piece == "body":
-                x0, y0, x1, y1 = PRINT
-                more.update((p, INK_ON_CHROME if v < 135 else mean) for p, v in tone.items() if x0 <= p[0] < x1 and y0 <= p[1] < y1)
-        jobs.append(fork.Process(target=written, args=(src, out, piece, path, new, more, look)))
-        jobs[-1].start()
-    for job in jobs:
-        job.join()
-    if any(job.exitcode for job in jobs):
-        raise SystemExit("FAIL: the %s sheet's chrome sets were not made" % piece)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(out, "Textures/PAX2/Mercury%s_d.dds" % piece.capitalize()), "-frames:v", "1", "-vf", "format=gbrp,scale=1024:1024:flags=area",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], check=True, capture_output=True).stdout      # the finished lettering has to be seen: read what was just written
+    for plate in runpy.run_path(os.path.join(HERE, "mercuryplates.py"))["chosen"](piece):
+        tone = {(x, y): sum(raw[3 * (y * 1024 + x):3 * (y * 1024 + x) + 3]) / 3 for x, y in plate if (x, y) not in light}
+        mean = sum(tone.values()) / len(tone)
+        light.update((p, mean) for p, v in tone.items() if v > INKED)
+        if piece == "body":
+            x0, y0, x1, y1 = PRINT
+            light.update((p, INK_ON_CHROME if v < 135 else mean) for p, v in tone.items() if x0 <= p[0] < x1 and y0 <= p[1] < y1)
+    written(src, out, piece, path, new, light)
 
 
-def written(src, out, piece, path, new, light, look):
-    name = look + piece.capitalize()
+def written(src, out, piece, path, new, light):
+    name = "Mercury" + piece.capitalize()
     shine = open(path.replace("_d.dds", "_s.dds"), "rb").read()
     if struct.unpack_from("<2I", shine, 12) != (1024, 1024):
         raise SystemExit("FAIL: the %s shine texture is not as expected" % piece)

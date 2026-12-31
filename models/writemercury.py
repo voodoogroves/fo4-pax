@@ -246,14 +246,6 @@ def main():
         if piece in ("larm", "rarm"):                      # first person, for now: the plain arm in white
             nif = Nif(mods % (piece + "_1st"))
             save(nif, [bytes(block_of(nif, i)) for i in range(len(nif.blocks))], [b[0] for b in nif.blocks], painted(nif.strings, name), os.path.join(outdir, "Meshes/PAX2/Mercury", name + "_1st.nif"))
-    for look in runpy.run_path(os.path.join(HERE, "mercuryplates.py"))["LOOKS"]:      # the two test sets with more chrome: the same models, their own paint
-        os.makedirs(os.path.join(outdir, "Meshes/PAX2", look), exist_ok=True)
-        for name in [n for n in PIECES.values() if n != "Helmet"] + ["LeftArm_1st", "RightArm_1st"]:
-            data = open(os.path.join(outdir, "Meshes/PAX2/Mercury", name + ".nif"), "rb").read()
-            if data.count(b"PAX2\\Mercury") != 1 or len(look) != len("Mercury"):
-                raise SystemExit("FAIL: %s should name one Mercury material, and %s be as long a word" % (name, look))
-            with open(os.path.join(outdir, "Meshes/PAX2", look, name + ".nif"), "wb") as f:
-                f.write(data.replace(b"PAX2\\Mercury", b"PAX2\\" + look.encode()))
     looks = {}
     for shape, _ in kit:
         if shape.get("how"):
