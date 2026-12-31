@@ -3,7 +3,7 @@
 Phase: Concept, after 1.0 (the look is built, played and approved; three abilities in a first test build, partly played)
 Updated: 2026-12-31. Everything decided and every look round: [`notes.md`](notes.md). There is no sheet yet.
 
-**The look is approved (owner, 2026-12-31): Chrome Under, "looks much better now and feels more 'mercury'".** Six pieces on the X-01, in `main` (PR #180), installed in the MO2 mod `PAX2`, the home of Aegis, Kaiju and Mercury (owner, 2026-12-31), and seen in the game. The main PAX plugin does not have it.
+**The look is approved (owner, 2026-12-31): Chrome Under, "looks much better now and feels more 'mercury'".** Six pieces on the X-01, in `main` (PR #180), installed in the MO2 mod `PAX2`, where Mercury is worked on until phase 2 goes into PAX (owner, 2026-12-31), and seen in the game. The main PAX plugin does not have it.
 
 - **What it is now:** white Institute paint, gray hoses, chrome on the bare metal, the chest's logo in color, "X01 - P4-10" on the back, a green helmet lamp, twinkling blue LEDs, steady blue ankle pucks, three applicators on each forearm, three sensors on each shin, a Stealth Boy under the chest, a synth component in the collar.
 - **Left out on purpose (owner):** the recall beacons, as no spot suited them; the applicators and LEDs in first person, as they are on the outside of the arms.
@@ -26,6 +26,6 @@ Updated: 2026-12-31. Everything decided and every look round: [`notes.md`](notes
 
 ## Know before touching it
 - **Build and install, game closed:** `build/test/mercury.sh` (`--build-only`, `--install-only`), about 40 seconds. It needs a finished `build.sh` and the unpacked sources in the git-ignored `work/x01/src`.
-- **`PAX2` holds only Mercury so far.** When Aegis and Kaiju move in, one script has to build all three into `PAX2.esp`: `mercury.sh` writes the whole plugin.
+- **`PAX2` holds only Mercury,** and `mercury.sh` writes the whole plugin. Mercury goes into `PAX.esp` for phase 2 (owner, 2026-12-31), with new ids.
 - `models/mockup_mercury.py` sets every part's place and size; `writemercury.py` writes the pieces, lights and lamp; `makemercury.py` paints the textures (lettering, logo, hoses, chrome). Records: `build/test/build_mercury.py`, ids `0x0100081A` to `0x0100082F` (look) and `0x01000840` to `0x0100084A` (abilities) in `PAX2.esp`. Scripts: `papyrus/PAX/Mercury*.psc`.
 - A helmet keeps the lamp it was crafted with: after a change to the lamp, craft a new one. Paint and model changes show on the pieces you have.

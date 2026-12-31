@@ -93,7 +93,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 | `catch` | PAX itself (`catch.sh --remove` takes it out) | Sapper: can a script find a thrown frag in the air and take it away; and what a frag at the feet costs. Script only, no plugin (played once 2026-12-31: found and removed; the blast is to repeat) |
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
-| `mercury` (`build_mercury.py`) | PAX2 | **The mod for Aegis, Kaiju and Mercury (owner, 2026-12-31),** not a free test plugin any more. Mercury is in it; the other two are still in `PAX.esp`. Ids to `0x0100176C` were used by Pax's Place and the hunt's marker test; Mercury's reuse some below `0x0100086F` |
+| `mercury` (`build_mercury.py`) | PAX2 | **Where Mercury is worked on** until it goes into `PAX.esp` for phase 2 (owner, 2026-12-31), so not a free test plugin. Aegis and Kaiju stay in `PAX.esp`. Ids to `0x0100176C` were used by Pax's Place and the hunt's marker test; Mercury's reuse some below `0x0100086F` |
 | `training` | PAX Training Test | The training menu tape, and a perk that works only in power armor (both passed 2026-12-27) |
 | `whisperer` | PAX Whisperer Test | Retired 2026-12-17: folded into main PAX, scripts gone |
 | `widelamp` | PAX Wide Lamp Test | Pharos: the beacon on the T-51 helmet (current; overrides vanilla records, never ship) |
