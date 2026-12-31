@@ -10,7 +10,7 @@ Updated: 2026-12-29. Everything decided and every look round: [`notes.md`](notes
 
 ## Color, round 13 (owner, 2026-12-31): more chrome, in the game to compare
 The owner likes the white but wants more chrome, either on the raised plates or on the layer under them. Both are in `PAX2` as full sets beside the first one (same helmet, same abilities), **not played**:
-- **Mercury Chrome Under:** shoulder skirts, upper arms, back, hips, heels, knee discs, plus the hip plate and the riveted thigh panel (the owner's arrows).
+- **Mercury Chrome Under:** shoulder skirts, upper arms, back, hips, heels, knee discs, plus the hip plate and the riveted thigh panel (the owner's arrows) and the lower back of the calves, which tucks under the band above it. **The owner leans to this one:** more chrome, white armor plates.
 - **Mercury Chrome Over:** collar, shoulder tops, forearms, feet, knee discs; the back's lettering turns white.
 - Which plate goes where: `LOOKS` in `models/mercuryplates.py`; any plate can move from one to the other. Drawn in `work/renders/mercury/chrome2/`. When one wins, it becomes the only set.
 

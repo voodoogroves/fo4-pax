@@ -13,11 +13,13 @@ PLATES = {"body": {904: "chest", 449: "back", 350: "collar", 257: "groin", 204: 
           "arm": {524: "forearm", 260: "shoulder", 126: "upper arm", 106: "upper arm", 122: "skirt"},
           "leg": {933: "leg", 258: "foot", 144: "heel", 62: "knee disc"}}
 MODEL = {"body": "body", "arm": "larm", "leg": "lleg"}     # the right limbs have the same texture
-# Two panels of the leg's one big plate, by their outline on its sheet: the hip plate (side and front) and the riveted one round the thigh's ring
+# Panels of the leg's one big plate, by their outline on its sheet: the hip plate (side and front), the riveted one round the thigh's ring, and the back of
+# the calf below the band it tucks under
 PANELS = {"leg": {"hip plate": [[(743, 527), (750, 445), (768, 408), (795, 382), (832, 368), (880, 368), (940, 380), (978, 400), (996, 432), (1004, 480), (1004, 535), (800, 534)],
                                 [(364, 838), (425, 838), (455, 872), (460, 962), (370, 956)]],
-                  "thigh panel": [[(0, 856), (30, 850), (75, 850), (112, 860), (142, 882), (160, 915), (171, 966), (100, 984), (48, 1023), (0, 998)]]}}
-LOOKS = {"MercUnd": {"body": ("back", "groin", "seat", "skirt"), "arm": ("upper arm", "skirt"), "leg": ("heel", "knee disc", "hip plate", "thigh panel")},      # chrome under white plates
+                  "thigh panel": [[(0, 856), (30, 850), (75, 850), (112, 860), (142, 882), (160, 915), (171, 966), (100, 984), (48, 1023), (0, 998)]],
+                  "lower calf": [[(779, 0), (1023, 0), (1023, 262), (962, 298), (812, 312), (800, 262), (784, 246), (778, 62)]]}}
+LOOKS = {"MercUnd": {"body": ("back", "groin", "seat", "skirt"), "arm": ("upper arm", "skirt"), "leg": ("heel", "knee disc", "hip plate", "thigh panel", "lower calf")},      # chrome under white plates
          "MercOvr": {"body": ("collar",), "arm": ("forearm", "shoulder"), "leg": ("foot", "knee disc")}}      # chrome over a white base
 
 
