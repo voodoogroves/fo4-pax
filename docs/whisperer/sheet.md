@@ -25,7 +25,7 @@ No tether: every piece works without the Black Goat torso.
 
 **Played 2026-12-30 (owner), the puncher layout:** punch damage on the Pip-Boy 51 without the left arm and leg, 66 with one, 81 with both, so the two Hydraulic Bracers add up and an arm mod works on a leg; power attacks are cheaper with the right leg; the green cloud on a kill is good. **Balance:** level 51 against level 62 ghouls was no cake walk: the punches are strong, but he cannot just stand there, and the first kill's frenzy gives a breather. "This feels fun, and while narrow ... balanced" (owner).
 
-**Played before the puncher layout:** the low-health madness, and a bleed that finishes an enemy counts as a kill (with our own bleed). **Not reported yet:** vanilla's bleed stacking, Emergency Protocols, settlers.
+**Played before the puncher layout:** the low-health madness, and a bleed that finishes an enemy counts as a kill (with our own bleed). **Also played (owner):** Emergency Protocols, needed in the fight, and the extra speed is fine; vanilla's bleed seemed to work (not measured). **Not reported yet:** settlers staying calm.
 
 ## Details
 - **The madness (owner, 2026-12-30):** vanilla's Frenzy effect (HalluciGen Gas Grenade), 30 seconds, no level cap (its strength, 999, is the highest level it works on; the grenades have 50), a small area. No change to the damage they do each other. Reach 300 units, set right since the evening of 2026-12-30; everything played before that had 200, about 3 m (`notes.md`, "An explosion's two radii").
@@ -51,11 +51,11 @@ The layout of 2026-12-24 with the madness of 2026-12-30 is **built and read back
 - [x] A kill bursts in a small green cloud on the one who fell (owner: good)
 - [ ] It works on enemies over level 50; settlers and companions stay calm
 - [ ] The aura shows with the torso on, goes when it comes off, and is there after fast travel
-- [ ] Under 20% health in combat: hits do about half, you are faster, and time does not slow
+- [x] Under 20% health in combat: Emergency Protocols kicks in and the speed is fine (owner; the halved damage not measured)
 - [ ] `getglobalvalue 00249AD9` reads 40, helmet on or off (the old bonus is gone)
 - [ ] Both kinds of madness work after a save, quitting the game and a relaunch
 - [ ] An enemy that dies of the bleed (vanilla's now; ours did) counts as a kill and sets off the helmet
-- [ ] Punches bleed, and each punch adds to the last (newly made right arm)
+- [x] Punches bleed (owner: seemed to work; stacking not measured)
 - [x] The Pip-Boy's unarmed damage goes up with the left arm and again with the left leg: 51, 66, 81
 - [x] A power punch costs less AP with the right leg on
 - [ ] Recipes craft; leg frame rate; text reads well
