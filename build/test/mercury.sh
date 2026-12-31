@@ -11,8 +11,10 @@ if [ "${1:-}" != "--install-only" ]; then
 	PLUGIN=$!
 	python3 -I "$REPO/models/makemercury.py" "${REPO%%/work/wt-*}/work/x01/src" "$NEW" &
 	PAINT=$!
+	"$REPO/build/compile.sh" PAX:MercuryTest PAX:MercuryBeaconItem PAX:MercuryRecallItem &
+	SCRIPTS=$!
 	python3 -I "$REPO/models/writemercury.py" "$OUT/extracted" "$NEW"
-	"$REPO/build/compile.sh" PAX:MercuryTest PAX:MercuryBeaconItem PAX:MercuryRecallItem
+	wait "$SCRIPTS"
 	mkdir -p "$NEW/Scripts/PAX"
 	cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"Mercury{Test,BeaconItem,RecallItem}.pex "$NEW/Scripts/PAX/"
 	wait "$PLUGIN"

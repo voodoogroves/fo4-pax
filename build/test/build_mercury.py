@@ -34,11 +34,14 @@ PIECES = [("Torso", 0x154AC8, 0x1681E9), ("LeftArm", 0x154AC3, 0x1681EB), ("Righ
           ("Helmet", 0x154AC5, 0x1681EA), ("LeftLeg", 0x154AC6, 0x1681EC), ("RightLeg", 0x154AC7, 0x1681EE)]
 
 
-def piece(n, part, armor, vmod):
-    own_mod, own, recipe = (FIRST + 3 * n + k for k in range(3))
-    name = "Mercury " + part.replace("Left", "Left ").replace("Right", "Right ")
-    omod = record("OMOD", own_mod, b"".join([text("EDID", "PAX2Mercury%sModel" % part), text("FULL", name), text("DESC", ""),
-                                             text("MODL", "PAX2\\Mercury\\%s.nif" % part), sub("DATA", dict(vanilla("OMOD", vmod))["DATA"])]))
+SETS = [("Mercury", "Mercury", FIRST), ("MercUnd", "Mercury Chrome Under", 0x0100084B), ("MercOvr", "Mercury Chrome Over", 0x0100085D)]      # models' folder, name, first id; two test sets with more chrome (models/mercuryplates.py), same helmet
+
+
+def piece(n, part, armor, vmod, look="Mercury", called="Mercury", first=FIRST):
+    own_mod, own, recipe = (first + 3 * n + k for k in range(3))
+    name = called + " " + part.replace("Left", "Left ").replace("Right", "Right ")
+    omod = record("OMOD", own_mod, b"".join([text("EDID", "PAX2%s%sModel" % (look, part)), text("FULL", name), text("DESC", ""),
+                                             text("MODL", "PAX2\\%s\\%s.nif" % (look, part)), sub("DATA", dict(vanilla("OMOD", vmod))["DATA"])]))
     had = includes(armor, vmod)
     if vmod not in had:
         raise SystemExit("FAIL: %s does not wear its own model mod" % part)
@@ -49,7 +52,7 @@ def piece(n, part, armor, vmod):
     body, named = [], False
     for tag, data in vanilla("ARMO", armor):
         if tag == "EDID":
-            body.append(text("EDID", "PAX2Mercury" + part))
+            body.append(text("EDID", "PAX2" + look + part))
         elif tag == "DESC":
             body.append(text("DESC", {"Torso": "Test: cloaks while sneaking. Moving while sneaking drains action points.", "LeftLeg": "Test: melee attacks in VATS reach twice as far out of combat. Stacks with Blitz."}.get(part, "No ability yet.")))
         elif tag == "FULL" and not named:
@@ -66,7 +69,7 @@ def piece(n, part, armor, vmod):
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag not in ("OBTS", "OBTF", "FULL"):
             body.append(sub(tag, data))
-    cobj = record("COBJ", recipe, b"".join([text("EDID", "PAX2Mercury%sRecipe" % part), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", ""),
+    cobj = record("COBJ", recipe, b"".join([text("EDID", "PAX2%s%sRecipe" % (look, part)), sub("FVPA", struct.pack("<2I", STEEL, 1)), text("DESC", ""),
                                             u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", CATEGORY), u32("INTV", 1)]))
     return omod, record("ARMO", own, b"".join(body)), cobj
 
@@ -123,7 +126,7 @@ def recall_items():
 
 
 def main():
-    omods, armors, recipes = (list(x) for x in zip(*(piece(n, *p) for n, p in enumerate(PIECES))))
+    omods, armors, recipes = (list(x) for x in zip(*(piece(n, *p, *s) for s in SETS for n, p in enumerate(PIECES) if s[2] == FIRST or p[0] != "Helmet")))
     tab = record("KYWD", CATEGORY, b"".join([text("EDID", "PAX2RecipeCategory"), u32("CNAM", 0x00FFFFFF), u32("TNAM", 9), text("FULL", "PAX2")]))
     light, node, (_, lamps) = lamp()
     made = [("KYWD", [tab]), ("ARMO", armors), light, ("COBJ", recipes), node, ("OMOD", omods + lamps)]

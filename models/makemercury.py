@@ -256,36 +256,80 @@ def metal(path, piece):
     return light
 
 
+def bc4(v):
+    """makechrome.py's encode_bc4, worked out instead of searched for: much of a sheet goes through here."""
+    hi, lo = max(v), min(v)
+    if hi == lo:
+        return bytes((hi, lo)) + bytes(6)
+    bits = 0
+    for k in range(16):
+        step = (14 * (hi - v[k]) + hi - lo) // (2 * (hi - lo))      # 0 is hi, 7 is lo
+        bits |= (0 if step == 0 else 1 if step == 7 else step + 1) << 3 * k
+    return bytes((hi, lo)) + bits.to_bytes(6, "little")
+
+
+def whole_color(block, mean):
+    """A color block that is all chrome: its two colors turn, and which point takes which stays."""
+    c0, c1, bits = struct.unpack("<HHI", block)
+    if c0 <= c1:                                           # the kind with black in it: point by point
+        return None
+    out = []
+    for c in (c0, c1):
+        t = max(-30, min(45, round(((((c >> 11) * 255 // 31) + ((c >> 5 & 63) * 255 // 63) + ((c & 31) * 255 // 31)) / 3 - mean) * DETAIL)))
+        r, g, b = (v + t for v in CHROME)
+        out.append(round(r * 31 / 255) << 11 | round(g * 63 / 255) << 5 | round(b * 31 / 255))
+    if out[0] == out[1]:
+        return struct.pack("<HHI", *out, 0)
+    return struct.pack("<HHI", *out, bits) if out[0] > out[1] else struct.pack("<HHI", *out[::-1], bits ^ 0x55555555)
+
+
+def whole_shine(block):
+    """The same for a shine block: full strength, and the gloss follows the paint's own."""
+    if block[0] < block[1]:
+        return None
+    hi, lo = (max(0, min(255, round(205 + (v - 100) * .25))) for v in block[:2])
+    return bytes((255, 255)) + bytes(6) + bytes((hi, lo)) + (bytes(block[2:]) if hi > lo else bytes(6))
+
+
 def chromed(color, shine, light):
-    """The chrome put into a color texture (BC1, 2048) and a shine texture (BC5, 1024), block by block at every stored size."""
+    """A point whose light is INK_ON_CHROME is lettering, white and not chrome. The chrome put into a color texture (BC1, 2048) and a shine texture (BC5, 1024), block by block at every stored size."""
     color, shine, fine = bytearray(color), bytearray(mk["duller"](shine, DIM, 1)), shine
-    double = {(2 * x + a, 2 * y + b): v for (x, y), v in light.items() for a in (0, 1) for b in (0, 1)}
-    levels = [double, light]
+    levels = [None, light]                                 # the largest size takes its points from the next one
     while len(levels) < 9:                                 # down to 8 by 8
         half = {}
         for (x, y), v in levels[-1].items():
             half.setdefault((x // 2, y // 2), []).append(v)
-        levels.append({p: sum(v) / len(v) for p, v in half.items() if len(v) > 1})
+        levels.append({p: INK_ON_CHROME if 2 * v.count(INK_ON_CHROME) >= len(v) else sum(x for x in v if x >= 0) / (len(v) - v.count(INK_ON_CHROME)) for p, v in half.items() if len(v) > 1})
     clamp = lambda v, lo=0, hi=255: max(lo, min(hi, round(v)))
     for data, first, step in ((color, 0, 8), (shine, 1, 16)):
         at = HEAD
         for level in range(first, 9):
             side, blocks = 2048 >> level, {}
-            for (x, y), v in levels[level].items():
-                blocks.setdefault((x // 4, y // 4), {})[y % 4 * 4 + x % 4] = v
+            if level:
+                for (x, y), v in levels[level].items():
+                    blocks.setdefault((x // 4, y // 4), {})[y % 4 * 4 + x % 4] = v
+            else:
+                for (x, y), v in light.items():
+                    k = y % 2 * 8 + x % 2 * 2
+                    blocks.setdefault((x // 2, y // 2), {}).update({k: v, k + 1: v, k + 4: v, k + 5: v})
             for (bx, by), spots in blocks.items():
                 i = at + (by * (side // 4) + bx) * step
+                if len(spots) == 16 and len(set(spots.values())) == 1 and spots[0] != INK_ON_CHROME:      # all of it is one plate's chrome, as most are
+                    whole = whole_color(data[i:i + 8], spots[0]) if step == 8 else whole_shine(fine[i + 8:i + 16])
+                    if whole:
+                        data[i:i + step] = whole
+                        continue
                 if step == 8:
                     px = mc["bc1_block"](data, i)
                     for k, mean in spots.items():
                         t = clamp((sum(px[k]) / 3 - mean) * DETAIL, -30, 45)
-                        px[k] = tuple(c + t for c in CHROME)
+                        px[k] = LETTERS if mean == INK_ON_CHROME else tuple(c + t for c in CHROME)
                     data[i:i + 8] = mk["squeezed"](b"".join(bytes(p) for p in px), 4)[:8]
                 else:
                     strong, gloss, was = mc["bc4_block"](data[i:i + 8]), mc["bc4_block"](data[i + 8:i + 16]), mc["bc4_block"](fine[i + 8:i + 16])
-                    for k in spots:
+                    for k in (k for k, mean in spots.items() if mean != INK_ON_CHROME):
                         strong[k], gloss[k] = 255, clamp(205 + (was[k] - 100) * .25)
-                    data[i:i + 16] = mc["encode_bc4"](strong) + mc["encode_bc4"](gloss)
+                    data[i:i + 16] = bc4(strong) + bc4(gloss)
             at += (side // 4) ** 2 * step
     return bytes(color), bytes(shine)
 
@@ -324,14 +368,44 @@ def unpatched(data, first, step):
     return new
 
 
+INK_ON_CHROME, LETTERS, PRINT = -1, (196, 194, 190), (966, 485, 1001, 575)      # lettering on chrome turns white, as dark on chrome cannot be read; where the back's lettering is, at 1024
+INKED = 105                                                # as dark as this on a white plate is lettering, a rivet or a painted line: it stays, also on chrome
+
+
 def saved(src, out, piece, path, new):
-    name = "Mercury" + piece.capitalize()
+    """The sheet as it is, and once more for each of the two test sets with more chrome (mercuryplates.py); the helmet is the same on all."""
+    light = metal(path, piece)
+    written(src, out, piece, path, new, light, "Mercury")
+    if piece == "helmet":
+        return
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(out, "Textures/PAX2/Mercury%s_d.dds" % piece.capitalize()), "-frames:v", "1", "-vf", "format=gbrp,scale=1024:1024:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         check=True, capture_output=True).stdout
+    fork, jobs = multiprocessing.get_context("fork"), []   # the sets have nothing to do with each other either
+    for look, plates in runpy.run_path(os.path.join(HERE, "mercuryplates.py"))["chosen"](piece).items():
+        more = dict(light)
+        for plate in plates:
+            tone = {p: sum(raw[3 * (p[1] * 1024 + p[0]):3 * (p[1] * 1024 + p[0]) + 3]) / 3 for p in plate if p not in light}
+            mean = sum(tone.values()) / len(tone)
+            more.update((p, mean) for p, v in tone.items() if v > INKED)
+            if piece == "body":
+                x0, y0, x1, y1 = PRINT
+                more.update((p, INK_ON_CHROME if v < 135 else mean) for p, v in tone.items() if x0 <= p[0] < x1 and y0 <= p[1] < y1)
+        jobs.append(fork.Process(target=written, args=(src, out, piece, path, new, more, look)))
+        jobs[-1].start()
+    for job in jobs:
+        job.join()
+    if any(job.exitcode for job in jobs):
+        raise SystemExit("FAIL: the %s sheet's chrome sets were not made" % piece)
+
+
+def written(src, out, piece, path, new, light, look):
+    name = look + piece.capitalize()
     shine = open(path.replace("_d.dds", "_s.dds"), "rb").read()
     if struct.unpack_from("<2I", shine, 12) != (1024, 1024):
         raise SystemExit("FAIL: the %s shine texture is not as expected" % piece)
     if piece == "helmet":
         new, shine = unpatched(new, 0, 8), bytes(unpatched(shine, 1, 16))
-    new, shine = chromed(new, shine, metal(path, piece))
+    new, shine = chromed(new, shine, light)
     with open(os.path.join(out, "Textures/PAX2/%s_s.dds" % name), "wb") as f:
         f.write(shine)
     with open(os.path.join(out, "Textures/PAX2/%s_d.dds" % name), "wb") as f:
