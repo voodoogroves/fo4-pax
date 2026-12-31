@@ -199,7 +199,7 @@ Places are from wikis and general knowledge, not checked in the game.
 - **A book:** the play. Act 1 is there from the start. Act 2 is blank, until it is not.
 - **The suit nearby:** left alone, he faces another way when you come back; a chair has been set in front of him; a scrap lies at his feet. Settlers and the settlement are never harmed.
 - **The last three (agreed 2026-12-31; "nice and weird"). Not from Pax (owner):**
-  1. A stranger's note, in a hand you have never seen: "You can take it off now." Under it, in yours: "I'm not wearing it." (In the old play a stranger is told to unmask, and says he wears no mask.)
+  1. A stranger's note, in a hand you have never seen: "You can take it off now, Your Majesty." Under it, in yours: "I'm not wearing it." (In the old play a stranger is told to unmask, and says he wears no mask.)
   2. Act 2 of the book fills in, every line in your handwriting.
   3. Your spouse's words in your handwriting: **"There you are. I saved you a seat."** The same words for Nate or Nora.
 - **Then nothing, ever again,** so it stays a story and not litter. The suit stops moving, and the last chair stays where it is, empty and facing him.
@@ -208,6 +208,12 @@ Places are from wikis and general knowledge, not checked in the game.
 - To test: turning a parked suit while the player is away.
 
 ### Who calls you King (owner's idea)
+- **"Your Majesty" is the first choice (owner):** nice, and it fits anyone in the suit. Majesty is not among Codsworth's recorded names *(web)*, so:
+  - **Written, always (agreed 2026-12-31):** everyone who writes to you starts using it. A scrap at your feet: "Your Majesty dropped this." On your bed in a settlement: "We moved the chair, Your Majesty, as you asked." You never asked.
+  - **Not in the very last note:** your spouse would not call you that.
+  - **Spoken, if the game has it:** any voice will do, played as a whisper from nowhere. See 3 below; **do that one first.**
+  - No AI copy of an actor's voice (proposed, agreed).
+- **"Mister King" is the backup,** if no spoken "majesty" turns up.
 - **Codsworth says "Mister King" (owner).** King and Queen are both among his recorded names *(web)*: https://fallout.fandom.com/wiki/Codsworth/recognized_names . He seems to be the only one in the game who says the player's name *(web)*.
 - Proposed, agreed 2026-12-31: only after the throne, while you wear the suit or he is near it, and only once or twice. He has no idea he did it.
 - **Everyone else is silent (proposed, agreed):** settlers stop talking when you walk in wearing him, or turn to face you.
