@@ -62,11 +62,12 @@ Names other than the first two, and all requirements and points, are proposed. T
 
 ## The first test: played 2026-12-31, it works
 
-`build/test/atease.sh` makes `PAXAtEase.esp` in the MO2 mod "PAX Training Test": the human entries copied to the power armor race, third person only. Beds, chairs, stools and couches ask for one keyword, crafting benches for another; `cgf "PAX:AtEaseTest.Learn"` gives both, `Forget` takes them back. The sleeping bag asks for nothing, so it is the control: if it works and a bed does not, the lock is at fault.
+`build/test/atease.sh` makes `PAXAtEase.esp` in the MO2 mod "PAX Training Test": the human entries copied to the power armor race, third person only. Beds, chairs, stools and couches ask for one keyword, crafting benches for another; `cgf "PAX:AtEaseTest.Learn"` gives both, `Forget` takes them back. In the first two rounds floor beds (sleeping bag, mattress) asked for nothing, as the control; now they are locked too.
 
-**Played (owner, 2026-12-31):** a floor mattress, a bunk bed, the first workshop bed and a sleeping bag all work, and so do chairs, benches to sit on, couches and crafting. Sitting and crafting look wrong: the shoulders fly away. Not reported: whether beds refuse before `Learn`, and the rest bonus.
+**Played (owner, 2026-12-31):** a floor mattress, a bunk bed, the first workshop bed and a sleeping bag all work, and so do chairs, benches to sit on, couches and crafting. Sitting and crafting look wrong: the shoulders fly away. **The lock works both ways, on a new save:** bed, bunk bed, couch, bench and chair refuse after `Forget` and work after `Learn`. Not reported: the rest bonus.
 
-- **Crafting, second round (built, not played):** the benches now use the game's own power armor clips, a different one each to compare: weapons hammering, armor welding, chemistry the wall terminal, stove a wrench, other cooking the suit repair. The list is `BENCHES` in `build/test/build_atease.py`.
+- **Crafting, second round (played): refused,** chemistry and armor. The human entry with only its folder changed to a power armor one does not work. Probably (not proven) because the game has a prebuilt index (`AnimTextData`) only for the behavior and folder pairs it uses itself.
+- **Crafting, third round (built, not played):** a power armor folder with the behavior the game pairs it with. Weapons hammering, chemistry the wall terminal, stove a wrench, ground pot welding, spit and wood fire the suit repair. The armor bench has the human entry again, as the control. To see: does the crafting menu open without the crafting behavior? The list is `BENCHES` in `build/test/build_atease.py`.
 - **Chairs:** the base game's animation archive has no sitting clip for power armor, so they need a clip of our own.
 
 ## Test first

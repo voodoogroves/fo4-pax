@@ -5,9 +5,10 @@
 
 Power armor is its own race, and a race can use furniture only through an animation entry that names that furniture's keyword. This copies the human
 entries (HumanRaceSubGraphData) into PowerArmorRace, each asking for a keyword of ours on the actor, which PAX:AtEaseTest.Learn gives the player.
-The sleeping bag is the control: its entry asks for nothing, so it should always work. If it works and a bed does not, the lock is at fault, not the entry.
 Sitting uses the human animations, which tear the shoulders off the suit (played 2026-12-31); the game has no sitting one for power armor.
-The benches use the game's own power armor animations instead (BENCHES), a different one each to compare. Needs only Fallout4.esm. It edits the power armor race: only one mod's edit
+The benches use the game's own power armor animations instead (BENCHES), a different one each to compare, with the behavior the game pairs them with: the crafting
+behavior on those folders was refused (played 2026-12-31), probably because the game has a prebuilt index (AnimTextData) only for pairs it uses itself.
+The armor bench keeps the human entry, which is known to work, as the control. Needs only Fallout4.esm. It edits the power armor race: only one mod's edit
 of that counts, so never a part of PAX.esp. Design: docs/training/always-armored.md. Game-derived output: keep it out of git.
 """
 import struct
@@ -20,16 +21,15 @@ from cherrybomb import GAME, esp  # noqa: E402
 
 AT_EASE, FINE = 0x01000800, 0x01000801                   # our keywords
 POWER_ARMOR_RACE, HUMAN_ENTRIES = 0x0001D31E, 0x00166729
-CONTROL = {"AnimFurnFloorBedAnims"}
 LOCKED = {
-    AT_EASE: {"AnimFurnBedAnims", "AnimFurnChairSitAnims", "AnimFurnChairWithTable", "AnimFurnBarStool", "AnimFurnStoolWithBar", "AnimFurnCouch"},
+    AT_EASE: {"AnimFurnBedAnims", "AnimFurnFloorBedAnims", "AnimFurnChairSitAnims", "AnimFurnChairWithTable", "AnimFurnBarStool", "AnimFurnStoolWithBar", "AnimFurnCouch"},
     FINE: {"AnimFurnWorkbenchWeapons", "AnimFurnWorkbenchArmorA", "AnimFurnWorkbenchChemistryA", "AnimFurnCookingGroundPot", "AnimFurnWorkbenchCookingSpit",
            "AnimFurnWorkbenchCookingStove", "AnimFurnWoodCookingFire"},
 }
 MOVES = "Actors\\PowerArmor\\Animations\\Furniture\\"
 BENCHES = {                                              # each has EnterFromStand, PoseA_Idle1 and ExitToStand, the three a bench needs
-    "AnimFurnWorkbenchWeapons": "FixFurniture\\Stand_Hammer_Horizontal", "AnimFurnWorkbenchArmorA": "WeldingMedium", "AnimFurnWorkbenchChemistryA": "WallTerminal",
-    "AnimFurnCookingGroundPot": "RepairPowerArmor", "AnimFurnWorkbenchCookingSpit": "RepairPowerArmor", "AnimFurnWorkbenchCookingStove": "FixFurniture\\Stand_Wrench_Horizontal",
+    "AnimFurnWorkbenchWeapons": "FixFurniture\\Stand_Hammer_Horizontal", "AnimFurnWorkbenchChemistryA": "WallTerminal",
+    "AnimFurnCookingGroundPot": "WeldingMedium", "AnimFurnWorkbenchCookingSpit": "RepairPowerArmor", "AnimFurnWorkbenchCookingStove": "FixFurniture\\Stand_Wrench_Horizontal",
     "AnimFurnWoodCookingFire": "RepairPowerArmor",
 }
 ENTRY = ("SAKD", "STKD", "SGNM", "SAPT", "SRAF")         # one animation entry: actor keywords, furniture keywords, behavior, folders, flags (last)
@@ -52,6 +52,7 @@ def added():
     """The human entries we want: third person, for anyone or for women, with our keyword in front."""
     keywords = {i: esp.edid(f) for _, i, f in esp.records(str(GAME), {"KYWD"})}
     races = {i: f for _, i, f in esp.records(str(GAME), {"RACE"})}
+    own = {tuple(d for t, d in item if t == "SAPT"): next(d for t, d in item if t == "SGNM") for item in entries(races[POWER_ARMOR_RACE]) if item[-1][1] == THIRD_PERSON}
     out, found = [], set()
     for item in entries(races[HUMAN_ENTRIES]):
         actor, target = ([keywords.get(struct.unpack("<I", d)[0]) for t, d in item if t == tag] for tag in ("SAKD", "STKD"))
@@ -59,11 +60,12 @@ def added():
             continue
         lock = next((k for k, names in LOCKED.items() if target[0] in names), None)
         if target[0] in BENCHES:
-            item = [(t, (MOVES + BENCHES[target[0]]).encode() + b"\0") if t == "SAPT" else (t, d) for t, d in item]
-        if lock or target[0] in CONTROL:
-            out += ([("SAKD", struct.pack("<I", lock))] if lock else []) + item
+            folder = (MOVES + BENCHES[target[0]]).encode() + b"\0"
+            item = [(t, {"SAPT": folder, "SGNM": own[(folder,)]}.get(t, d)) for t, d in item]      # a pair the game has: KeyError if not
+        if lock:
+            out += [("SAKD", struct.pack("<I", lock))] + item
             found.add(target[0])
-    missing = (CONTROL | set().union(*LOCKED.values())) - found
+    missing = set().union(*LOCKED.values()) - found
     if missing:
         raise SystemExit("FAIL: no human entry for %s" % sorted(missing))
     return races[POWER_ARMOR_RACE], out
