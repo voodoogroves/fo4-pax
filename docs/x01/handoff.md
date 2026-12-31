@@ -3,16 +3,16 @@
 Phase: Concept, after 1.0 (the look is built, played and approved; three abilities in a first test build, partly played)
 Updated: 2026-12-29. Everything decided and every look round: [`notes.md`](notes.md). There is no sheet yet.
 
-**The look was approved on 2026-12-29; more chrome is being tried since 2026-12-31 (below).** Six pieces on the X-01, in `main` (PR #180), installed in the MO2 test mod `PAX2` and seen in the game. The main PAX plugin does not have it.
+**The look is approved (owner, 2026-12-31): Chrome Under, "looks much better now and feels more 'mercury'".** Six pieces on the X-01, in `main` (PR #180), installed in the MO2 test mod `PAX2` and seen in the game. The main PAX plugin does not have it.
 
 - **What it is now:** white Institute paint, gray hoses, chrome on the bare metal, the chest's logo in color, "X01 - P4-10" on the back, a green helmet lamp, twinkling blue LEDs, steady blue ankle pucks, three applicators on each forearm, three sensors on each shin, a Stealth Boy under the chest, a synth component in the collar.
 - **Left out on purpose (owner):** the recall beacons, as no spot suited them; the applicators and LEDs in first person, as they are on the outside of the arms.
 
-## Color, round 13 (owner, 2026-12-31): more chrome, in the game to compare
-The owner likes the white but wants more chrome, either on the raised plates or on the layer under them. Both are in `PAX2` as full sets beside the first one (same helmet, same abilities), **not played**:
-- **Mercury Chrome Under:** shoulder skirts, upper arms, back, hips, heels, knee discs, plus the hip plate and the riveted thigh panel (the owner's arrows) and the lower back of the calves, which tucks under the band above it. **The owner leans to this one:** more chrome, white armor plates.
-- **Mercury Chrome Over:** collar, shoulder tops, forearms, feet, knee discs; the back's lettering turns white.
-- Which plate goes where: `LOOKS` in `models/mercuryplates.py`; any plate can move from one to the other. Drawn in `work/renders/mercury/chrome2/`. When one wins, it becomes the only set.
+## Color, round 13 (owner, 2026-12-31): Chrome Under is the look
+The owner likes the white but wanted more chrome. Two sets are in `PAX2` beside the all-white one (same helmet, same abilities):
+- **Mercury Chrome Under, played and approved, helmet unchanged:** shoulder skirts, upper arms, back, hips, heels, knee discs, plus the hip plate and the riveted thigh panel (the owner's arrows) and the lower back of the calves, which tucks under the band above it. The rule: chrome body, white armor plates.
+- **Mercury Chrome Over, not chosen:** collar, shoulder tops, forearms, feet, knee discs; the back's lettering turns white.
+- Which plate goes where: `LOOKS` in `models/mercuryplates.py`; any plate can move from one to the other. Drawn in `work/renders/mercury/chrome2/`. To do at the next build: make Chrome Under the plain "Mercury" and drop the other two.
 
 ## Next: the mechanics, after the color (owner)
 **Every piece gets two things,** as Mercury, Kaiju and Aegis are end-game suits (owner, 2026-12-31). The second one on each piece is not designed; the arms wait for that.

@@ -60,7 +60,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 ## Looks (owner, 2026-12-29, ideas)
 - **Style rules:**
-  - Plating is always white. (Being changed, owner, 2026-12-31: some plates go chrome; two versions are in test, see the handoff.)
+  - Armor plates are white; the layer under them is chrome (owner, 2026-12-31, played; `LOOKS` in `models/mercuryplates.py`). Replaces "plating is always white".
   - Metal is always chrome, internal metal and highlights included. (Replaces the proposal of chrome only where it moves or vents.)
   - Hoses and rubber are dark gray, as the owner thinks the default helmet has them (to check).
   - **The color accents are the orange sections the applicators and sensors already have** (as the owner remembers; to check), recolored to the piece: red on the arms' applicators, or left as their orange-red; green on the thighs' sensors. Matching the logo's Vitruvian peace symbol.
