@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Mock up Sapper's rebuild on a T-45, a bomb disposal suit (docs/second-look.md, "Sapper"). Real textures; no game model is written. Standard library.
+
+  python3 -I mockup_sapper45.py NAME [pad=bag|cot|none] [tint=none|olive|soot] [thick=1.0] [collar=1.9] [neck=1] [upper=1] [size=620] [close=1]
+
+pad: what covers the limbs. bag: the quilted sleeping bag, cot: the army cot's mattress, both wrapped round the limb over the armor and strapped
+(heavy combat armor's limb plates, made larger, were tried and do not sit on a T-45). tint: the cloth's color. neck=1: a rolled pad under the chin, upper=1: pads on the upper arms. thick: how thick the soft pads are. close=1: from the hips up.
+The parts come from work/sapper/src (baunpack), the placing (`put`, `strap`) from writesappersuit.py. Straps are flat brown here. Pictures go to
+work/renders/sapper. Coordinates: X to the wearer's right, Y forward, Z up.
+"""
+import math, os, runpy, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAIN = os.path.dirname(HERE).split("/work/wt-")[0]
+SRC = MAIN + "/work/sapper/src/meshes"
+W = runpy.run_path(os.path.join(HERE, "writesappersuit.py"))
+T = runpy.run_path(os.path.join(HERE, "texfast.py"))
+put, strap, limb, parts_of, place, unit, cross, dot = (W[k] for k in ("put", "strap", "limb", "parts_of", "place", "unit", "cross", "dot"))
+o = dict(pad="bag", tint="none", neck=1, upper=1, thick=1.0, collar=1.9, size=620, close=0)
+name = sys.argv[1]
+for a in sys.argv[2:]:
+    k, v = a.split("=")
+    if k not in o:
+        raise SystemExit("no knob called " + k)
+    o[k] = v if k in ("pad", "tint") else float(v)
+BRUSH = T["paint"]([MAIN + "/work/sapper/src", os.path.expanduser("~/Games/pax-build/extracted"), MAIN + "/work/kaiju/src"])
+for reader in (W["Nif"], place["Nif"]):
+    T["coat"](reader, BRUSH)
+PA = os.path.expanduser("~/Games/pax-build/extracted/meshes/actors/powerarmor/characterassets/")
+bones = place["skeleton"](PA + "skeleton.nif")
+PIECES = ("body", "helmet", "larm", "rarm", "lleg", "rleg")
+armor = {p: place["posed"](PA + "mods/pa_t45_%s.nif" % p, bones) for p in PIECES}
+frame = place["posed"](PA + "frame.nif", bones)
+kit = []
+STRAP, BROWN = 3, (74, 54, 38)
+plus = lambda a, b, k=1.0: tuple(x + k * y for x, y in zip(a, b))
+
+
+TINT = {"none": (1, 1, 1), "olive": (.52, .60, .52), "soot": (.50, .50, .52)}[o["tint"]]
+DYED = {}
+
+
+def dyed(paint):
+    if id(paint) not in DYED:
+        DYED[id(paint)] = bytes(int(c * TINT[n % 3]) for n, c in enumerate(paint))
+    return DYED[id(paint)]
+
+
+def joint(bone):
+    p = (0, 0, 0)
+    for t in bones[bone]:
+        p = place["apply"](t, p)
+    return p
+
+
+def finer(points, uvs, tris, longest):
+    """Split every edge longer than `longest`, so a flat thing can bend."""
+    points, uvs, tris = list(points), list(uvs), list(tris)
+    while True:
+        cut, out = {}, []
+        for t in tris:
+            edges = [(math.dist(points[t[i]], points[t[(i + 1) % 3]]), i) for i in range(3)]
+            far, i = max(edges)
+            if far <= longest:
+                out.append(t)
+                continue
+            a, b, c = t[i], t[(i + 1) % 3], t[(i + 2) % 3]
+            key = (min(a, b), max(a, b))
+            if key not in cut:
+                cut[key] = len(points)
+                points.append(tuple((x + y) / 2 for x, y in zip(points[a], points[b])))
+                uvs.append(tuple((x + y) / 2 for x, y in zip(uvs[a], uvs[b])))
+            m = cut[key]
+            out += [(a, m, c), (m, b, c)]
+        if not cut:
+            return points, uvs, tris
+        tris = out
+
+
+class Ground:
+    """How far a limb's armor reaches from its axis, by height along it and angle round it; hollows bridged."""
+    def __init__(self, shapes, root, axis, out):
+        self.root, self.axis = root, axis
+        self.out = unit(plus(out, axis, -dot(out, axis)))
+        self.side = cross(axis, self.out)
+        far = {}
+        for s in shapes:
+            q = [self.polar(v) for v in s["verts"]]
+            pts = s["verts"]
+            for t in s["tris"]:
+                for i, j, k in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (.34, .33, .33), (.5, .5, 0), (0, .5, .5), (.5, 0, .5)):
+                    h, a, r = self.polar(tuple(i * x + j * y + k * z for x, y, z in zip(*(pts[n] for n in t))))
+                    c = (round(h / 2.5), round(a / 12))
+                    far[c] = max(far.get(c, 0), r)
+        self.far = far
+
+    def polar(self, v):
+        d = plus(v, self.root, -1)
+        x, y = dot(d, self.side), dot(d, self.out)
+        return dot(d, self.axis), math.degrees(math.atan2(x, y)), math.hypot(x, y)
+
+    def at(self, h, a):
+        def cell(i, j):
+            near = [self.far[i + p, j + q] for p in (-1, 0, 1) for q in (-1, 0, 1) if (i + p, j + q) in self.far]
+            return max(near) if near else None
+        i, j = round(h / 2.5), round(a / 12)
+        found = [(r, 1 / (1 + math.hypot(h / 2.5 - i - p, a / 12 - j - q) ** 2)) for p in range(-2, 3) for q in range(-2, 3) for r in [cell(i + p, j + q)] if r]
+        return sum(r * w for r, w in found) / sum(w for _, w in found) if found else 6.0
+
+
+SOFT = {"bag": "furniture/sleepingbag01.nif", "cot": "furniture/militarycot/militarycot01mattress.nif"}
+
+
+def pad(shapes, root, axis, out, low, high, wide, thick, straps=(), most=99):
+    """A soft pad over the armor from height `low` to `high` on the limb, `wide` degrees round it, facing `out`. straps: heights of the bands over it."""
+    ground = Ground([dict(s, tris=[t for t in s["tris"]]) for s in shapes], root, axis, out)
+    s, tris = max(parts_of(SRC, SOFT[o["pad"]] if o["pad"] in SOFT else SOFT["bag"], None), key=lambda p: len(p[1]))
+    used = sorted({i for t in tris for i in t})
+    m = {v: n for n, v in enumerate(used)}
+    pts = [s["verts"][i] for i in used]
+    lo, hi = ([f(p[k] for p in pts) for k in range(3)] for f in (min, max))
+    pts = [tuple((p[k] - lo[k]) / (hi[k] - lo[k]) for k in range(3)) for p in pts]          # 0 to 1 each way
+    real = [(x * 70, y * 135, z * 14) for x, y, z in pts]
+    real, uv, tris = finer(real, [s["uv"][i] for i in used], [tuple(m[i] for i in t) for t in tris], 12)
+    verts, tops = [], {}
+    for x, y, z in real:
+        a, h = wide * (x / 70 - .5), low + (high - low) * y / 135
+        edge = min(1, 7 * min(x / 70, 1 - x / 70, y / 135 * 1.3, 1.3 - y / 135 * 1.3))      # thin at the hem
+        squeeze = 1 - .45 * sum(math.exp(-((h - b) / 1.3) ** 2) for b in straps)
+        r = min(ground.at(h, a), most) + .2 + thick * z / 14 * (.45 + .55 * edge) * squeeze
+        t = math.radians(a)
+        verts.append(plus(plus(plus(root, axis, h), ground.side, r * math.sin(t)), ground.out, r * math.cos(t)))
+    kit.append((4, (dict(verts=verts, tris=tris, uv=uv, paint=dyed(s["paint"]), name="pad"), tris)))
+    for b in straps:
+        band, faces = [], []
+        steps = [wide * 1.08 * (n / 24 - .5) for n in range(25)]
+        for a in steps:
+            inside = abs(a) < wide / 2 * .97
+            r = min(ground.at(b, a), most) + (.65 + thick * .55 if inside else .4)
+            t = math.radians(a)
+            for h in (b - 1.1, b + 1.1):
+                band.append(plus(plus(plus(root, axis, h), ground.side, r * math.sin(t)), ground.out, r * math.cos(t)))
+        for n in range(24):
+            faces += [(2 * n, 2 * n + 1, 2 * n + 2), (2 * n + 1, 2 * n + 3, 2 * n + 2)]
+        kit.append((STRAP, (dict(verts=band, tris=faces, name="strap"), faces)))
+
+
+# the limbs
+for side, s in ((-1, "L"), (1, "R")):
+    leg, arm = armor[s.lower() + "leg"], armor[s.lower() + "arm"]
+    hip, knee, foot = (joint(s + "Leg_" + b) for b in ("Thigh", "Calf", "Foot"))
+    shoulder, elbow, hand = (joint(s + "Arm_" + b) for b in ("UpperArm", "ForeArm1", "Hand"))
+    if side < 0:
+        print("joints", [tuple(round(c, 1) for c in p) for p in (hip, knee, foot, shoulder, elbow, hand)])
+    down, shin, fore = (unit(plus(a, b, -1)) for a, b in ((hip, knee), (knee, foot), (elbow, hand)))
+    long = [math.dist(a, b) for a, b in ((hip, knee), (knee, foot), (elbow, hand))]
+    weigh = lambda shapes, word: [dict(q, tris=[t for t in q["tris"] if word in q["bones"][max(q["weights"][t[0]], key=lambda w: w[1])[0]]]) for q in shapes]
+    if o["pad"] in SOFT:
+        pad(weigh(leg, "Thigh"), knee, down, (side * .55, .85, 0), .20 * long[0], .70 * long[0], 165, 4.0 * o["thick"], (.32 * long[0], .58 * long[0]))
+        pad(weigh(leg, "Calf"), foot, shin, (side * .45, .9, 0), .22 * long[1], .84 * long[1], 190, 3.8 * o["thick"], (.36 * long[1], .70 * long[1]))
+        pad(weigh(arm, "ForeArm"), hand, fore, (side * .95, .1, .3), .20 * long[2], .82 * long[2], 200, 3.4 * o["thick"], (.36 * long[2], .66 * long[2]))
+        if o["upper"]:
+            up = unit(plus(shoulder, elbow, -1))
+            pad(weigh(arm, "UpperArm"), elbow, up, (side * .9, .45, 0), 1.5, 12, 170, 2.8 * o["thick"], (6.5,))
+
+# the torso: an apron over the belly and chest, the collar, the belt
+if o["pad"] != "none":
+    pad([q for q in armor["body"]], (0, 0, 80), (0, 0, 1), (0, 1, 0), 17, 45, 105, 3.6 * o["thick"], (22, 39), most=21)
+    if o["neck"]:
+        pad([q for q in armor["body"]], (0, -4, 118), (0, 0, 1), (0, 1, 0), 8, 16, 170, 4.0 * o["thick"], most=13)
+if o["collar"]:
+    kit += put(parts_of(SRC, "armor/combatarmor/m_torso_heavy.nif", (3,)), (0, -24.5 * o["collar"] / 1.55 + 3, 130), (0, 0, 1), (0, 1, 0), o["collar"], along="collar")
+charge = parts_of(SRC, "props/quest/explosive01.nif", None)
+spool = parts_of(SRC, "props/powercablespool.nif", None)
+mines = parts_of(SRC, "actors/molerat/characterassets/moleratbombvest.nif", None)
+hips = armor["body"]
+W["AXES"]["flat"] = lambda v: (v[0], v[1], v[2])
+W["AXES"]["stand"] = lambda v: (-v[0], v[2], v[1])
+kit += put(charge, (-6.5, 14, 89), (0, 0, 1), (-.1, 1, 0), .62, hips, sink=.4, along="flat", rest=.5)
+kit += put(spool, (6.5, 14, 89), (1, 0, 0), (.1, 1, 0), .62, hips, sink=.4, along="stand", rest=.5)
+
+parts = [(1, (q, q["tris"])) for p in PIECES for q in armor[p]] + [(2, (q, q["tris"])) for q in frame] + kit
+if o["close"]:
+    parts = [(c, (s, [t for t in tr if min(s["verts"][i][2] for i in t) > 84])) for c, (s, tr) in parts]
+    parts = [p for p in parts if p[1][1]]
+print("added triangles", sum(len(tr) for _, (_, tr) in kit))
+views = T["F"]["render"].__globals__["VIEWS"]
+views[2] = ("back left, above", (1, 1, -.35), (0, 0, 1))
+views[5] = ("front right, above", (-1, -1, -.3), (0, 0, 1))
+path = MAIN + "/work/renders/sapper/%s.png" % name
+T["render"](parts, int(o["size"]), path, [(0, (120, 118, 110)), (0, (62, 60, 60)), (0, BROWN), (0, (150, 130, 95))])
+print(path)
