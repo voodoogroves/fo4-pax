@@ -5,7 +5,7 @@
 ## Where it stands
 - **Drawn:** the robe, from every side and in five poses (`models/mockup_kingcloth.py`).
 - **Written as models:** the robe, by `models/writeking.py`, with the hood and crown ([`handoff.md`](handoff.md)). `writekingcloth.py` writes only the older tabard, look B; the new writer uses its helpers.
-- **Installed** in the test mod `PAX3`, not yet looked at.
+- **Built** for the test mod `PAX3`, not installed yet.
 - **Kept out of git**, in this worktree's `work/`: the pictures (`work/renders/king-cloth/`: `7_robe3.png` standing, `8_robe3_poses.png`, `9_robe3_back_close.png`, `10_forearm.png` are the newest) and the study scripts (`work/king-cloth/`).
 
 **Said by the owner (2026-12-31)**
@@ -98,7 +98,7 @@ The tabard's ties. The robe's differ where its section says so: the front below 
 6. Cloth physics in power armor: still only what two mod pages say.
 
 ## The game test
-**Goes in a new test mod, `PAX3` (owner, 2026-12-31).** Installed there now; what to look at is in [`handoff.md`](handoff.md). The plan below was made for the two tabard torsos ("Cloth, spine" and "Cloth, hatch"); with the robe, add its arms and look at the shoulder cloth and the forearm wrap in every step.
+**Goes in a new test mod, `PAX3` (owner, 2026-12-31).** Built, not installed yet; what to look at is in [`handoff.md`](handoff.md). The plan below was made for the two tabard torsos ("Cloth, spine" and "Cloth, hatch"); with the robe, add its arms and look at the shoulder cloth and the forearm wrap in every step.
 
 Clean save, third person first, daylight, then a dark room. One torso, then the other:
 1. Stand and turn: does it look tied on? Any gaps, black or missing patches?
