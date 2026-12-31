@@ -3,7 +3,7 @@
 Phase: Prototype
 Updated: 2026-12-31. Branch `feature/sapper-second-look`, worktree `work/wt-sapper`.
 
-**Rebuilt as a T-45 bomb disposal suit (owner's yes on the look and the layout, 2026-12-31).** Built; installed in MO2's PAX 2026-12-31; not played. What it does: [`sheet.md`](sheet.md). How it got there: [`../second-look.md`](../second-look.md), "Sapper".
+**Rebuilt as a T-45 bomb disposal suit (owner's yes on the look and the layout, 2026-12-31).** Built; installed in MO2's PAX 2026-12-31; the torso and right arm are played and work (owner). What it does: [`sheet.md`](sheet.md). How it got there: [`../second-look.md`](../second-look.md), "Sapper".
 
 - **Pieces made before 2026-12-31 are the T-51's:** they keep their ids but changed or lost their effects. Craft new ones.
 - **The mod as it was before** is in `~/Games/pax-build/backups/PAX-2026-12-31-before-t45-sapper`.
@@ -11,7 +11,7 @@ Updated: 2026-12-31. Branch `feature/sapper-second-look`, worktree `work/wt-sapp
 - Pictures of the finished models: `work/renders/sapper/t45_built.png`, `t45_built_top.png`.
 - The pads and parts add about 20,000 triangles. If the frame rate suffers, the pads are the place to save.
 
-- **First play (owner, 2026-12-31):** the charge and wire spool on the belt clipped badly; both are off (`belt=1` in the mockup brings them back). Built without them, not installed yet: the game was running.
+- **First play (owner, 2026-12-31):** the charge and wire spool on the belt clipped badly; both are off (`belt=1` in the mockup brings them back). Installed without them the same day.
 
 ## Next
 Play the checklist in the [sheet](sheet.md).
