@@ -130,6 +130,72 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 - The five PAX trainings also cost SPECIAL, two of them Agility.
 - A perk for each mod.
 
+## The layout for PAX 2 (chat, 2026-12-31)
+
+**Not built; newer than "Abilities: the layout" below.** Two things on each piece: one built in, one preloaded that the player can swap from the list in [`mods.md`](mods.md).
+
+| Piece | Built in | Preload |
+|---|---|---|
+| Helmet | **Anti-missile launchers** (owner), next section. Was return fire | Sealed Suit ([`../roadmap.md`](../roadmap.md)); Targeting HUD as a swap (owner agreed) |
+| Torso | Countermeasures, no change | Kinetic Dynamo, its usual slot (owner). Core Assembly as a swap, so never both (proposed) |
+| Left arm | Ram plate, no change | Empty, the player chooses (owner) |
+| Right arm | **Marks whoever shoots you** (owner's idea of 2026-12-26, agreed here). Was Reactive Plates | Empty (owner) |
+| Left leg | Dense, no change | Empty (owner) |
+| Right leg | Stagger reduction, no change | Empty (owner) |
+
+- **Arms and legs come empty (owner):** the suit does not need them for its core job, so we do not pre-seed the player's options. It also fits the story: Aegis is found with only the helmet and torso converted.
+- **The arms' look stays (owner):** both forearms with the three tank pods, which "looked good". They no longer stand for Reactive Plates. Braced still waits for a real shield.
+- **Reactive Plates are out (owner):** half the damage back is far too strong for a limb. The self-heal in the countermeasures is fine for a defensive suit.
+- **Kinetic Dynamo feeds the launchers:** getting hit gives the AP that shoots missiles down.
+- **No blast blanket (owner):** auras like that stay with Sapper and Pharos.
+- **Marking (proposed way):** return fire's listening half (`OnHit`, from a distance, hostile) and the mark Kaiju's punch puts on (`ReconScopeEffect`), both played apart. To check: the mark given by a script to someone far away, and that it clears when they die.
+
+## Anti-missile launchers (chat, 2026-12-31): the plan for the helmet
+
+**Not built.** Replaces return fire on the helmet once it works. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not agreed or objected.
+
+**Idea (owner):** the shoulder launchers shoot down grenades and missiles in the air, as a player can in VATS. It came from Sapper, and it protects both the wearer and the people around them. Return fire is liked but "doesn't quite feel 100% right".
+
+**Return fire is kept, not deleted (owner):** script, records and settings stay for use elsewhere. The King in Yellow, or another suit that strikes back, is one idea.
+
+| Part | How | Whose |
+|---|---|---|
+| Trigger | In a fight, a grenade or missile is heading toward the wearer | Heading: proposed. The owner wants enemy fire only, if we can tell |
+| Shot | **One shoulder answers each threat:** its three tubes in quick succession, thump thump thump, then it resolves. The next threat gets the other shoulder. Right first | Owner |
+| Simpler version | Two shots, one from each shoulder: lower chance, maybe easier to code | Owner |
+| Hit | It blows up in the air, where it was. **A real blast:** it hurts whoever is under it | Owner |
+| Miss | It goes through and lands where it was going | Owner |
+| Reload | A shoulder that has fired needs a while before it can fire again | Owner; each on its own timer: proposed |
+| Cost | AP: **it always fires all three, if there is enough AP for them.** Ammo was the other idea | Owner |
+| Too little AP | It does not fire at all, rather than one or two | Proposed |
+
+- **Barrages are the weakness (proposed):** with both shoulders empty, the third missile in a row gets through.
+- **The chance (proposed):** rolled when the shoulder fires; the shells are for show, since truly hitting a missile in the air would almost never work. One roll for the whole burst does the same as one for each shell. To start:
+
+| Chance per shell | Burst of three | Pair |
+|---|---|---|
+| 40% | 78% | 64% |
+| 50% | 88% | 75% |
+
+- **If 78% plays too strong, drop to two shells (owner):** 64% is still far better than nothing. Proposed: make the number of shells a setting at the top of the script, and keep both from the same shoulder.
+- **Three from one side should be no harder to code than one from each (proposed):** `ReturnFire.psc` already has a point at each shoulder, three tube places a side, the aim and the thump. The pair would empty both shoulders at once, so nothing is left for a second threat.
+- **Why one quick burst:** a fast missile has to be found only once, not again for every shell.
+- **Whose shot it is:** as far as we know a script cannot ask a projectile who fired it without the script extender. So, two looks: getting closer and going to land near counts, going away does not. That leaves out the wearer's own shots and covers friends standing close. An ally's shot passing by could still be taken for a threat.
+- **Why AP:** no extra ammo to carry, and it fits the guideline of limiting a strong effect with something the player spends (`../decisions.md`, 2026-12-30). Mercury's cloak showed that AP drained in power armor also drains the fusion core; whether AP taken by a script does too is not tested.
+
+**What we know (Sapper's catch test, played 2026-12-31, [`../second-look.md`](../second-look.md)):** a script finds a thrown frag at once, looks about 7 times a second, and deleting it stops the explosion. Only the player's own frags were tried.
+
+**Test first, in this order**
+1. **A raider with a missile launcher:** does the search find a missile in flight, from an enemy, and soon enough? At 2500 units a second (the sentry's hand missile) it covers about 5 m between looks, so about six looks from 30 m *(calculated)*. The launcher's own missile speed has not been read.
+2. Does deleting that missile stop its explosion, as with the frag?
+3. An enemy's thrown grenade; then what bursts on contact, like a Molotov.
+4. What seven looks a second through a whole fight cost in frame rate. `papyrus/PAX/CatchTest.psc` is the place to start.
+
+**Open**
+- How near is too near to shoot at?
+- What counts: mini nukes, Molotovs, artillery, mines thrown by a script?
+- The numbers: chance, AP and reload time, once played.
+
 ## Abilities: the layout (chat, 2026-12-25; two sessions compared and merged the same evening)
 
 Planning only: nothing built, no records read for it. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not objected. All numbers are starting guesses.
@@ -169,7 +235,7 @@ Planning only: nothing built, no records read for it. **(owner)** the owner said
 - **Ram plate, now a sonic burst and a big stagger (owner, 2026-12-26; played, works):** the throw below locked down two super mutants even at 5.5, not through its timing but because flying, lying and standing up take so long. The look is the mirelurk king's sonic blast (`EXPL` `000EA8F9`, our copy without push, sound or screen effect), one at the arm on every block: half size and without its particles (`models/writeburst.py`), because full size with one more on each enemy was "too much (and too many)" (owner). "The sound is good" as an audible trigger; maybe a bigger "thunk" (owner). **Only on a successful block (owner, 2026-12-26):** "just hitting block staggers everyone", so it now waits for a melee hit caught on the block (`OnHit`; which signal to trust is shown in the test message). Blocks work (owner, 2026-12-26). **Sound: the behemoth step `000F4917`** (owner's pick), out of six tried; the others were the Captain Cosmos sonic rifle, sledgehammer on metal `002313ED`, cryopod bang `001678FF`, Liberty Prime step `000D2AA0` and vault door shut `001A7FEE`. The stagger is 4.0, as Pharos's flash.
 - **Its first version, a throw, built 2026-12-26, played the same day ("wildly amusing", owner; but thrown too far, and never on a bash: it could lock a boss). Now blocks only, no cooldown, force 5.5:** `PushActorAway`, as the game's Pain Train perk does (first at force 8; its is 9), on everyone hostile within 220 units and 60 degrees of straight ahead, found the way Pharos's beacon finds friends. Those with the game's `NoStagger` keyword, behemoths and mirelurk queens get a stagger instead. The first plan was: trigger, proposed: a block or a gun bash (`papyrus/PAX/Defend.psc`), because a gun cannot block. The shove does not need a shield (owner), and the name keeps it out of the "every shield arm is Braced" rule. A clean block already makes a melee attacker recoil (`../sentry/notes.md`), so the shove has to do more, like knocking back everyone in front (proposed).
 - **Reactive Plates** throw 50% of melee damage back; the description says nothing of taking less. Berserker's torso has them too since 2026-12-28.
-  - **To revisit (owner, 2026-12-28):** Aegis may change to Welded Rebar: too weak for Berserker's torso, but still good on a limb here. Berserker is the melee suit and has to be punishing, so it got the Reactive Plates. Welded Rebar is the Raider torso's mod, so an arm needs our own copy with an arm's target keywords, as Reactive Plates has now (`REACTIVE_ARM` in `build/juggernaut.py`); Berserker's old copy (`0x030009D1`) is made for a T-60 torso. Whether Welded Rebar works from an arm is not tested. **How strong:** both raise the same actor value (`0x35F`), Reactive Plates by 50 and Welded Rebar by 10 (read from the game file, 2026-12-28), so Welded Rebar should send back 10%, a fifth as much. Worn together they may add up to 100% with both Reactive Plates, or 60% with Welded Rebar on Aegis *(not tested)*.
+  - **Answered 2026-12-31: gone from Aegis, and no Welded Rebar either;** "The layout for PAX 2" above. **To revisit (owner, 2026-12-28):** Aegis may change to Welded Rebar: too weak for Berserker's torso, but still good on a limb here. Berserker is the melee suit and has to be punishing, so it got the Reactive Plates. Welded Rebar is the Raider torso's mod, so an arm needs our own copy with an arm's target keywords, as Reactive Plates has now (`REACTIVE_ARM` in `build/juggernaut.py`); Berserker's old copy (`0x030009D1`) is made for a T-60 torso. Whether Welded Rebar works from an arm is not tested. **How strong:** both raise the same actor value (`0x35F`), Reactive Plates by 50 and Welded Rebar by 10 (read from the game file, 2026-12-28), so Welded Rebar should send back 10%, a fifth as much. Worn together they may add up to 100% with both Reactive Plates, or 60% with Welded Rebar on Aegis *(not tested)*.
 - **Fire resistance is not on this suit:** it stays with the Fire Suppression training (owner).
 - **Set aside when the sessions were merged (proposed):** the back tubes as a separate melee-hit blast (the ram plate and the burst cover it), Targeting HUD on the helmet (return fire takes the slot), Asbestos Lining (see fire resistance above). **Titan's:** the owner is unsure because it is a legendary mod; Almost Unbreakable is one too, so plain armor health replaces it. **Kinetic Dynamo:** dropped by the owner.
 - **No added cost, and no slowdown** (owner, 2026-12-25): it is slower by absence. Other suits get more AP to sprint, or sprint faster; this one gets nothing for speed or AP. Keep it that way when filling slots.

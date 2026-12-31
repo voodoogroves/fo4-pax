@@ -1,7 +1,7 @@
 # Aegis (was Juggernaut): handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; PR #113 (ram plate, calves) merged 2026-12-26; PR #114 (countermeasures) merged the same day; PR #116 (return fire, stronger countermeasures) merged the same day. All three special effects are done.
+Updated: 2026-12-31 (plan only, from a phone chat). Last build 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; PR #113 (ram plate, calves) merged 2026-12-26; PR #114 (countermeasures) merged the same day; PR #116 (return fire, stronger countermeasures) merged the same day. All three special effects are done.
 
 - **First real build, played 2026-12-25:** "imposing and awesome" (owner). Right arm great, left arm not so much; the legs too big and clipping when running; the helmet lamp buried.
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
@@ -22,7 +22,9 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 3. The gold trim looks good in game (owner, 2026-12-26). Paint: `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 4. **Newest plan (owner, 2026-12-28), after 1.0, not built:** Aegis is converted from a T-51 with Pax's notes, helmet and torso already done when found: [`notes.md`](notes.md), "Aegis as a conversion".
 5. **Design in progress, no build until the owner says so:** the seven-point unlock system ([`notes.md`](notes.md), "The system") and the mod list the owner edits ([`mods.md`](mods.md)).
-6. **Revisit the right arm (owner, 2026-12-28):** may change from Reactive Plates to Welded Rebar, now that Berserker's torso has Reactive Plates. Not decided, nothing changed: [`notes.md`](notes.md), "Reactive Plates".
+6. **The new layout, two things a piece (owner, 2026-12-31), not built:** the right arm marks whoever shoots you instead of Reactive Plates, the helmet and torso have a preload, and the arms and legs an empty slot: [`notes.md`](notes.md), "The layout for PAX 2".
+
+7. **New plan for the helmet (owner, 2026-12-31), not built:** the shoulder launchers shoot down grenades and missiles. Return fire's script and records are kept for another use. Test that a script can find an enemy's missile in flight before building anything: [`notes.md`](notes.md), "Anti-missile launchers".
 
 **Test commands given to the owner:** melee raider `player.placeatme 19562 1`, grenades `player.additem eebed 10`, melee super mutant `player.placeatme edcd6 1`; compare with the leg on and off; pieces may need crafting again.
 

@@ -2,20 +2,24 @@
 
 One mod per piece, on top of the piece's own bonus. Why and how it unlocks: [`notes.md`](notes.md), "The system". Nothing here is built or tested. Started in chat, 2026-12-26; perks are the assistant's suggestions unless marked (owner), and most are still blank.
 
+**Preloads since 2026-12-31:** Sealed Suit on the helmet, Kinetic Dynamo on the torso; arms and legs come empty for the player to choose (owner) ([`notes.md`](notes.md), "The layout for PAX 2"). The rows below are the swaps.
+
 To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Direction" is only a guide to what a build would pick.
 
-## Helmet (own bonus: return fire)
+## Helmet (own bonus: anti-missile launchers; was return fire)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
+| **Sealed Suit (preload)** | Defense | Ours, not built | | Poison resistance, breathing underwater, no radiation from food and drink |
+| Targeting HUD | Utility | Vanilla | | Living things glow |
 | Rusty Knuckles | Offense | Vanilla, moved | | Punches bleed |
-| Recon Sensors | Utility | Vanilla | | Marks what you aim at; the launchers fire at marks (planned, [`notes.md`](notes.md), "The system") |
-| Recon Sensors, reactive (owner; name open) | Defense | Ours, not built | | Marks whoever hits you with a ranged attack |
+| Recon Sensors | Utility | Vanilla | | Marks what you aim at; the launchers were to fire at marks, before the anti-missile plan |
 | Tesla (owner) | Offense | As the X-02's helmet | | Makes the torso's aura stronger; does nothing without it |
 | Intimidation mod | Defense | Ours, not designed | Intimidation (owner) | Late game; Lady Killer / Black Widow leads into it |
 
 ## Torso (own bonus: countermeasures)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
+| **Kinetic Dynamo (preload)** (owner) | Defense | Vanilla | | Hits give AP, which the launchers spend |
 | Motion-Assist Servos | Offense | Vanilla | | +2 Strength |
 | Tesla Coils (owner) | Offense | Vanilla | | The aura |
 | Core Assembly | Utility | Vanilla | | Faster AP |
@@ -31,7 +35,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Sensor Array | Utility | Vanilla, moved | | More Perception |
 | Braced | Defense | Regular armor | | **Only if a shield is added** (owner, 2026-12-26); the ram plate is not one |
 
-## Right arm (own bonus: Reactive Plates)
+## Right arm (own bonus: marks whoever shoots you; was Reactive Plates)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
 | Hydraulic Bracers (owner) | Offense | Vanilla | | |
@@ -46,7 +50,6 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Tesla (owner) | Offense | As the X-02's legs | | Yes on legs and helmet, like the X-02 (owner, 2026-12-26). Makes the torso's aura stronger; does nothing without it |
 | Calibrated Shocks | Utility | Vanilla | | Carry more |
 | Kinetic Servos (owner) | Utility | Vanilla | | AP comes back faster while moving |
-| Kinetic Dynamo | Defense | Vanilla, moved | | Hits give AP |
 
 ## Right leg (own bonus: stagger reduction)
 | Mod | Direction | From | Perk to ask for | Notes |
@@ -61,7 +64,7 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 
 | Stack | Pieces | Worry | First answer (proposed) |
 |---|---|---|---|
-| AP: Core Assembly, Kinetic Servos twice, Kinetic Dynamo | Torso, legs | Endless power attacks with Optimized Bracers | Both legs are spent on it, since Dynamo and Servos share the left leg. Play it before changing anything |
+| AP: Core Assembly or Kinetic Dynamo, and Kinetic Servos twice | Torso, legs | Endless power attacks with Optimized Bracers, and launchers that never run dry | Dynamo and Core Assembly share the torso, so never both; the launchers' AP cost is the first thing to raise. Play it before changing anything |
 | Tesla on every piece | All six | A strong aura | One aura that the other pieces boost, the X-02's way; it uses up every mod |
 | Two Explosive Vents and the 2x jump | Torso, legs | None: a jump at 2 does not set off the landing (owner, played 2026-12-26), so the vents still need a real drop | Keep both vents; keep the jump at 2, below 3 |
 | Damage cuts: Braced, countermeasures (25%), Dense, the Blast Drill training | Left arm, torso, left leg | Hard to kill already without mods | No more plain damage cuts on this list |
