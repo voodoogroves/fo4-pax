@@ -25,8 +25,8 @@
 ## Play checklist
 - [ ] The look: olive, khaki pads, nothing floating or cutting through when walking, sprinting, crouching, and when the suit stands empty
 - [ ] First person: the arms are olive
-- [ ] The torso: Stimpak, then the frag, and the wearer lives through it
-- [ ] The right arm covers a real companion ("friends covered" shows)
+- [x] The torso: Stimpak, then the frag (owner, 2026-12-31)
+- [x] The right arm covers a real companion: the message shows and a thrown frag hurt Codsworth less (owner, 2026-12-31)
 - [ ] Reload is faster on a launcher (missile launcher, Fat Man)
 - [ ] The sight still lights things up; the lamp works
 - [ ] +1 Endurance with all six on, gone with one off
