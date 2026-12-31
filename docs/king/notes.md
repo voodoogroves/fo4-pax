@@ -51,9 +51,9 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - **Nothing powers him.** No fusion core drain, and if we can, no core needed. Where the core goes there is only smooth stone (proposed).
   - **Never drains, likely:** the wearer's own drain rate, `PABatteryDamageRate` `0015A8B2`, at 0 while he is worn and put back after. Players report that 0 by console stops the drain *(web)*. It is on the player, not a global setting. Untested by us; check the jet pack, sprinting, VATS and getting hit.
   - **Not needed, harder:** with no drain the suit still wants a core in it *(web, one mod's page)*. To try: he carries a hidden one of his own. It must not be possible to pull it out and sell it again and again. Companions already need none *(web)*.
-- **Only the mask (the helmet) never breaks (proposed).** The rest cracks and falls away as usual.
-  - **By piece:** very high health on that piece, the way Scrappy and Aegis have extra. It still wears, too slowly to matter. No true per-piece switch was found.
-  - **By wearer:** `PowerArmorPreventArmorDamageKeyword` `001EDF43`, which Paladin Danse has, stops wear on the whole suit. A script may be able to add it while he is worn; untested, and more than we want here.
+- **All six pieces at A, never breaking (owner's pick, 2026-12-31, knowing it is a stretch and may not work).** He is stone and does not dent, but every hit gets through to you. You never repair him; the only thing that wears out is you. **If it fails: only the mask (the helmet) never breaks,** and the rest cracks and falls away as usual.
+  - **For the mask alone:** very high health on that piece, the way Scrappy and Aegis have extra. It still wears, too slowly to matter. No true per-piece switch was found.
+  - **For the whole suit:** `PowerArmorPreventArmorDamageKeyword` `001EDF43`, which Paladin Danse has, stops wear on the whole suit. A script may be able to add it to the player while he is worn, and take it off after; untested, so test it first.
 - **If a piece does not break, leave it at A (owner).** Read as the lining: the weakest level, A, and not F. So it protects little but never goes.
 
 ### Helmet
@@ -215,6 +215,23 @@ Places are from wikis and general knowledge, not checked in the game.
 - Why: the mask shows someone you lost, and the chair has been there all along (the Sign, the throne, the drawings). It never says whether they are out there or you wrote it yourself.
 - **An off switch** on the master tape, for those who have had enough.
 - To test: turning a parked suit while the player is away.
+
+### He follows you, with your spouse's voice: A STRONG MAYBE (owner)
+**A maybe, not part of the plan. Do not build it without asking the owner.**
+- **The owner's idea:** not unlike the Sentinel, whose abilities are too strange; he just follows you, and uses Nate and Nora voice lines.
+- **The voice:** the one you do not play as. Every player line is recorded for both, so theirs are in the game, unheard. Other mods have made a spouse companion from reused player lines *(web)*.
+- **Following (proposed): he is just there.** You never see him move: across the street when you come out, by the door when you wake. Moved only while you are not looking. A truly walking suit is possible (the Creation Club Sentinel does it), but players report it goes down fast and sometimes turns hostile *(web)*, and he would have to change back and forth between a suit and a person.
+- **When he speaks (proposed):** rarely and quietly, from where he stands, never in a fight, never while you wear him. Ordinary lines: a hello, a worried question, half a thought.
+- Playing a base game voice line from a script is the same open question as Codsworth's and Big Brother's.
+
+**What each stretch falls back to:**
+
+| Idea | If it fails |
+|---|---|
+| All six pieces at A, never breaking | Only the mask, with very high health |
+| No core needed | He has a core, but it never drains |
+| Following you | He faces another way when you come back |
+| The voice | The notes do the talking |
 
 ### Who calls you King (owner's idea)
 - **"Your Majesty" is the first choice (owner):** nice, and it fits anyone in the suit. Majesty is not among Codsworth's recorded names *(web)*, so:
