@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Mock up Sapper's rebuild on a T-45, a bomb disposal suit (docs/second-look.md, "Sapper"). Real textures; no game model is written. Standard library.
 
-  python3 -I mockup_sapper45.py NAME [pad=bag|cot|none] [tint=none|olive|soot] [thick=1.0] [collar=1.9] [neck=1] [upper=1] [size=620] [close=1]
+  python3 -I mockup_sapper45.py NAME [pad=bag|cot|none] [tint=khaki|none|olive|soot] [body=.9] [sight=1] [thick=1.0] [collar=1.9] [neck=1] [upper=1] [size=620] [close=1]
 
 pad: what covers the limbs. bag: the quilted sleeping bag, cot: the army cot's mattress, both wrapped round the limb over the armor and strapped
-(heavy combat armor's limb plates, made larger, were tried and do not sit on a T-45). tint: the cloth's color. neck=1: a rolled pad under the chin, upper=1: pads on the upper arms. thick: how thick the soft pads are. close=1: from the hips up.
+(heavy combat armor's limb plates, made larger, were tried and do not sit on a T-45). tint: the cloth's color. body: the row of the game's
+power armor palette the T-45 wears (.9 is its Military paint, 0 bare steel). sight=1: the bomb sight over the left eye (the T-45's lamp is on the right). neck=1: a rolled pad under the chin, upper=1: pads on the upper arms. thick: how thick the soft pads are. close=1: from the hips up.
 The parts come from work/sapper/src (baunpack), the placing (`put`, `strap`) from writesappersuit.py. Straps are flat brown here. Pictures go to
 work/renders/sapper. Coordinates: X to the wearer's right, Y forward, Z up.
 """
@@ -16,7 +17,7 @@ SRC = MAIN + "/work/sapper/src/meshes"
 W = runpy.run_path(os.path.join(HERE, "writesappersuit.py"))
 T = runpy.run_path(os.path.join(HERE, "texfast.py"))
 put, strap, limb, parts_of, place, unit, cross, dot = (W[k] for k in ("put", "strap", "limb", "parts_of", "place", "unit", "cross", "dot"))
-o = dict(pad="bag", tint="none", neck=1, upper=1, thick=1.0, collar=1.9, size=620, close=0)
+o = dict(pad="bag", tint="khaki", body=.9, sight=1, neck=1, upper=1, thick=1.0, collar=1.9, size=620, close=0)
 name = sys.argv[1]
 for a in sys.argv[2:]:
     k, v = a.split("=")
@@ -24,6 +25,20 @@ for a in sys.argv[2:]:
         raise SystemExit("no knob called " + k)
     o[k] = v if k in ("pad", "tint") else float(v)
 BRUSH = T["paint"]([MAIN + "/work/sapper/src", os.path.expanduser("~/Games/pax-build/extracted"), MAIN + "/work/kaiju/src"])
+plain_read, pixels = BRUSH.read, T["P"]["pixels"]
+
+
+def painted(key, nif, textures):
+    """The T-45's own materials in another row of the palette."""
+    if o["body"] and "powerarmor/t45" in key and "decal" not in key:
+        img = pixels(BRUSH.files["textures/actors/powerarmor/%s_d.dds" % os.path.basename(key)[:-5]])
+        at = min(127, int(o["body"] * 128)) * 384
+        row = pixels(BRUSH.files["textures/actors/powerarmor/pa_palette_d.dds"], 128, 128)[at:at + 384]
+        return b"".join(row[(c >> 1) * 3:(c >> 1) * 3 + 3] for c in img[::3])
+    return plain_read(key, nif, textures)
+
+
+BRUSH.read = painted
 for reader in (W["Nif"], place["Nif"]):
     T["coat"](reader, BRUSH)
 PA = os.path.expanduser("~/Games/pax-build/extracted/meshes/actors/powerarmor/characterassets/")
@@ -36,13 +51,15 @@ STRAP, BROWN = 3, (74, 54, 38)
 plus = lambda a, b, k=1.0: tuple(x + k * y for x, y in zip(a, b))
 
 
-TINT = {"none": (1, 1, 1), "olive": (.52, .60, .52), "soot": (.50, .50, .52)}[o["tint"]]
+TINT = {"none": (1, 1, 1), "khaki": (1.0, .98, .86), "olive": (.52, .60, .52), "soot": (.50, .50, .52)}[o["tint"]]
 DYED = {}
 
 
 def dyed(paint):
     if id(paint) not in DYED:
-        DYED[id(paint)] = bytes(int(c * TINT[n % 3]) for n, c in enumerate(paint))
+        fade = .5 if o["tint"] == "khaki" else 0            # the sleeping bag is an orange tan: half its color out
+        gray = [sum(paint[n:n + 3]) / 3 for n in range(0, len(paint), 3)]
+        DYED[id(paint)] = bytes(min(255, int((c + fade * (gray[n // 3] - c)) * TINT[n % 3])) for n, c in enumerate(paint))
     return DYED[id(paint)]
 
 
@@ -173,6 +190,8 @@ if o["collar"]:
 charge = parts_of(SRC, "props/quest/explosive01.nif", None)
 spool = parts_of(SRC, "props/powercablespool.nif", None)
 mines = parts_of(SRC, "actors/molerat/characterassets/moleratbombvest.nif", None)
+if o["sight"]:
+    kit += put(parts_of(SRC, "weapons/railwayrifle/reflexsight.nif", None), (-4.2, 1.0, 147.6), (0, 0, 1), (0, 1, 0), 1.5, along="collar")
 hips = armor["body"]
 W["AXES"]["flat"] = lambda v: (v[0], v[1], v[2])
 W["AXES"]["stand"] = lambda v: (-v[0], v[2], v[1])

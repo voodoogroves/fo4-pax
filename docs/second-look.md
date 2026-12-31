@@ -138,7 +138,7 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 
 ## Sapper: the explosives suit, rebuilt on a T-45
 
-**Layout settled 2026-12-31 (owner), the table below. Next: mockups of the look, and no build until the owner likes one.** Look: bomb disposal, thick on the arms and legs too (owner). Still open: the material.
+**Layout settled 2026-12-31 (owner), the table below. Next: mockups of the look, and no build until the owner likes one.** Look: bomb disposal, thick on the arms and legs too (owner). Colors (owner: a khaki and olive mix, the assistant's pick which way round): olive body, the green of the T-45's own Military paint (palette row .9), and khaki padding. Material: not Explosive Shielding, Dense already does that (owner); Titanium Plating proposed (+10% health on each piece).
 
 **What was wrong (owner):** the Mr. Handy arm took a lot of time and is static and lifeless, and the two ideas, tools and bombs, never gelled. The fun parts of the first engineer idea (self repair, longer reach) needed the script extender.
 
