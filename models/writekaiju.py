@@ -24,6 +24,7 @@ plain_data = jug["shape_data"]
 PIECES = {"body": "Torso", "larm": "LeftArm", "rarm": "RightArm", "lleg": "LeftLeg", "rleg": "RightLeg", "helmet": "Helmet"}
 GLOW = runpy.run_path(os.path.join(HERE, "writehat.py"))["glow_shader"]      # the lit bulb proved in the game on the training hat
 EYES = (1.0, .9, .04), (1.0, 1.0, .5), (.01, .006, 0)      # the lens, its bright middle, the slit
+SET = "PAXKaiju"                                           # how the added shapes are named; writesapper45.py uses `write` with its own
 RUST, VENOM = "materials\\PAX\\KaijuRust.bgsm", "materials\\PAX\\KaijuVenom.bgsm"
 GUNMETAL = "materials\\weapons\\handmade\\piperifle\\piperifle.bgsm"      # the receiver names no material; this one holds its palette
 TILE = 1 / 28                                              # how much of the rust sheet a made-up face shows per unit
@@ -164,7 +165,7 @@ def write(piece, model, out, parts, bones, template):
     for number, ((mark, bone), (src, shader_at, look, verts, tris)) in enumerate(groups.items()):
         node = next(i for i in range(kept) if names[i] in NODES and base.av_object(i)[0] == bone)
         first = len(blocks)
-        body = [("BSTriShape", shape_block(string("PAXKaiju:%d" % number), flags, verts, tris, first + 1, first + 3, -1)),
+        body = [("BSTriShape", shape_block(string("%s:%d" % (SET, number)), flags, verts, tris, first + 1, first + 3, -1)),
                 ("BSSkin::Instance", ints(0, first + 2) + struct.pack("<I", 1) + ints(node) + struct.pack("<I", 0)),
                 ("BSSkin::BoneData", struct.pack("<I17f", 1, *sphere([v[0] for v in verts]), 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1))]
         if mark.startswith("eye "):

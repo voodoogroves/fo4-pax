@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build PAX2.esp, a throwaway test: Mercury, the white X-01 with its Institute parts and lights, and a first try at three of its abilities (docs/x01/notes.md).
+"""Build PAX2.esp, the mod for Aegis, Kaiju and Mercury. So far only Mercury, the white X-01 with its Institute parts and lights, and a first try at three of its abilities (docs/x01/notes.md).
 
   python3 -I -B build/test/build_mercury.py OUT.esp
 
 Six pieces copied from the vanilla X-01. Built in: the chest cloaks while you sneak and drains AP while you move, the left leg lengthens melee reach in VATS while you are not in combat, with or without the Blitz perk. The right leg has nothing
 yet: its Recall is tried by hand with two aid items, a beacon to set and a recall to use (papyrus/PAX/MercuryTest.psc has their ids). The rest are plain.
  Each costs 1 steel, in the "PAX2" tab of the chemistry station.
-A light plugin on Fallout4.esm alone. Ids 0x0100081A to 0x0100082F and 0x01000840 to 0x0100084F; build_pax2.py (Pax's Place) had this mod before and never used those. Standard library.
+A light plugin on Fallout4.esm alone. Ids 0x0100081A to 0x0100082F and 0x01000840 to 0x0100084F. Standard library.
 """
 import os
 import struct

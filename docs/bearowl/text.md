@@ -21,13 +21,13 @@ abilities: Leap: every jump is 3 times as high.
 
 ## left arm
 name: Pack Pouncer Left Arm
-description: Fur, feathers and blades down the forearm. Hydraulic Bracers: +15 unarmed damage.
-abilities: Hydraulic Bracers.
+description: Fur, feathers and blades down the forearm. Your punches bleed for 3 seconds, and every punch adds more. With both arms on it bleeds twice as much.
+abilities: Punches bleed, 4 damage a second for 3 seconds; both arms together 8. Every punch adds another bleed.
 
 ## right arm
 name: Pack Pouncer Right Arm
-description: Fur, feathers and blades down the forearm. Hydraulic Bracers: +15 unarmed damage.
-abilities: Hydraulic Bracers.
+description: Fur, feathers and blades down the forearm. Your punches bleed for 3 seconds, and every punch adds more. With both arms on it bleeds twice as much.
+abilities: Punches bleed, 4 damage a second for 3 seconds; both arms together 8. Every punch adds another bleed.
 
 ## left leg
 name: Pack Pouncer Left Leg
@@ -41,5 +41,5 @@ abilities: Explosive Vent.
 
 ## helmet
 name: Pack Pouncer Helmet
-description: Fur, feathers and a mask with a beak. Bite: your punches make enemies bleed.
-abilities: Bite: punches bleed, as Rusty Knuckles.
+description: Fur, feathers and a mask with a beak. Fear: when you kill something, the enemies near it run.
+abilities: Fear: a kill makes enemies near it run for 10 seconds, every 20 seconds at most. Friends are left alone.

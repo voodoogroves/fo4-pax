@@ -10,7 +10,7 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 
 | Set | Built? | In 1.0 |
 |---|---|---|
-| Scrappy Raider, Big Brother, Cherry Bomb, Pack Pouncer, Dark Whisperer, Bulwark, Berserker | Yes | Yes |
+| Scrappy Raider, Big Brother, Cherry Bomb, Pack Pouncer, Black Goat (was Dark Whisperer), Bulwark, Berserker | Yes | Yes |
 | Sapper | Six pieces built, not played | Yes |
 | Pharos | Beacon test only | Yes |
 | Nuka-World sentry | Paused | No |
@@ -47,5 +47,6 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 - **A Sealed Suit helmet mod for ordinary power armor** (owner, 2026-12-28; name proposed): nothing bad gets in. Better poison resistance, breathing underwater (you can drown in power armor), and no radiation from food and drink, Nuka-Cola included. A step up from the vanilla Rad Scrubbers, fitted at the workbench, not a training. It takes in the earlier idea of our own Rad Scrubbers ([`sets/notes.md`](sets/notes.md), with the records read). Poison resistance also helps against Kaiju's punches. The suggested helmet mod for the overclock X-01 ([`x01/notes.md`](x01/notes.md)).
 - **Training:** Force Entry (bash open locks up to your Basher rank; the first one after 1.0, proposed), Suit Intrusion, Actuator Overclock ([`perks/notes.md`](perks/notes.md)).
 - **2.0, "Pax: War and Peace" (owner, 2026-12-29; working name):** a new note at Pax's Place starts the Aegis repair and the Kaiju hunt ([`collection/hunt.md`](collection/hunt.md), "2.0").
+- **2.5 or 3.0, the King in Yellow** (owner, 2026-12-30): a madness suit Pax stopped working on, and a quest that tells you not to ([`king/notes.md`](king/notes.md)).
 - **Always armored:** convenience trainings (sleep and craft in power armor, nobody takes your suit, and more). Options, when not decided ([`training/always-armored.md`](training/always-armored.md)).
 - **Bigger things:** the raider boss Kaiju and guns that fire at marked targets ([`kaiju/`](kaiju/notes.md), [abilities, fight and places](kaiju/abilities.md)), overclocks ([`overclocks/`](overclocks/notes.md)), shoulder launchers ([`secondary-weapons/`](secondary-weapons/notes.md)), the repair bot BARB1E ([`repair-bot/`](repair-bot/notes.md)), turret mines and moving parts ([`future/`](future/notes.md)).

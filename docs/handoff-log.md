@@ -2,6 +2,104 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-31: Sapper as a T-51, before he became a T-45
+
+Replaced by the bomb disposal suit ([`sapper/sheet.md`](sapper/sheet.md)). The T-51 models are still written by `models/writesapper.py` and `models/writesappersuit.py` (other suits borrow from both); its records are in git, `build/sapper.py` before this date. What his handoff and sheet said until then, whole:
+
+**The handoff**
+
+**2026-12-30: a rebuild on a T-45 is being drafted ([`../second-look.md`](second-look.md), "Sapper"). Do not polish today's suit until the owner settles it. First step: the grenade test there.**
+
+**2026-12-31: that test is played and passed,** but Catch is set aside: the right arm now protects friends from explosions (results and plan in the second look). That works on a living settler (`build/test/blanket.sh`; still in the installed PAX, `--remove` takes it out). The T-45 layout is settled. Look: olive body, khaki quilted pads strapped over the armor; mockup `models/mockup_sapper45.py`, pictures `work/renders/sapper/t45_c_views.png` and `t45_c.png`, waiting for the owner's yes. Material: Titanium Plating proposed (Explosive Shielding turned down). Branch `feature/sapper-second-look`, worktree `work/wt-sapper`; `build/test/catch.sh`, script `papyrus/PAX/CatchTest.psc`. Console: `cgf "PAX:CatchTest.Go"` (three thrown frags) and `cgf "PAX:CatchTest.Blast"` (a frag at the feet).
+
+Phase: Prototype
+Updated: 2026-12-27. Branch `feature/sapper-dressing`, worktree `work/wt-sapper`; models installed; round 1 played, round 2 not. Everything before it is in `main` (PRs #120 to #123, #131).
+
+- **New (owner's three tweaks):** chest pouches back at the bottom right with the logo in sight (the holotape will be near the Railroad, so it is no surprise); the lamp off the helmet and on the front of the right shoulder; a belt with three bags. Forearms and legs unchanged. Played and good (owner, 2026-12-27).
+- **Round 2, not played:** the lamp sunk 2 deeper; the satchel moved from the round valve on the back, which turns when you get in, to the right back tank.
+- **How the lamp moves:** the helmet's `p-Headlamp` point hangs on `R_Pauldron` (`shoulder_lamp`, `LAMP`), as Aegis's hangs on the chest. The helmet's model never had that bone, so it is added, and a leather band uses it. **Works in game** (owner, 2026-12-27).
+- The lamp belongs to the helmet: no helmet, no lamp.
+
+- **Played and good (owner):** Handy, +25% damage on every tool tried; the sight's glow (look 2), and cars light up; the sight at 100 m (cars, a tank and a trap bomb in Sanctuary all light up); the whole fit (before this round); the Railroad material's +1 Perception.
+- Longer throws are dropped ([`notes.md`](sapper/notes.md) says why).
+- Quick rebuild: `build/sapper-quick.sh`. Records: `build/sapper.py`. Models: `models/writesappersuit.py`; every strapped part is one line in `kit`.
+- Pictures: `work/renders/sapper/suit_10.png` (whole suit, before the pouches moved), `suit_11_chest.png` (pouches over the logo), `suit_14.png` and `suit_14_close.png` (now).
+
+### Left to check
+Round 2 above, in the [sheet](sapper/sheet.md)'s checklist. Look only if something seems off: Dense, Optimized Bracers, Calibrated Shocks and stagger (the same as on other suits).
+
+### Open for the owner
+- Should cars light up? A street has many.
+- The words in [`text.md`](sapper/text.md) are a first draft.
+
+Pieces made before 2026-12-26 keep, or lose, their old effect: craft new ones. New ids: next free in Sapper's block is `0x03000A00`.
+
+**The sheet**
+
+**Job:** see what will blow up, set it off from far away, and shrug off the blast.
+**Frame:** T-51. **State:** all six pieces built; Handy, the sight, the first fit and the material played and good (2026-12-26); the pouches and the lamp on the shoulder played and good (2026-12-27); the satchel's new place and the lamp sunk deeper are not played.
+**Look:** the game's black Railroad paint, fixed (the models name it, so no other paint changes it). Tidy, strapped-on tools, not junk. One Mr. Handy arm over the left shoulder. A bomb-suit neck guard. Tools on a limb lie along its bone (owner, 2026-12-26).
+
+| Piece | Effect | Look |
+|---|---|---|
+| Torso | **Handy:** tools hit harder | Mr. Handy arm, heavy combat armor's neck protector, two pouches at the bottom of the chest plate on the wearer's right, the Railroad's logo in sight (owner, 2026-12-27); a leather belt with a flat ammo bag, a medium and a small pouch; a satchel on end, strapped to the wearer's right back tank (never over the round valve in the middle of the back: it turns when you get in; owner, 2026-12-27); two small fire extinguishers strapped across the lower back |
+| Helmet | **Hazard sight:** things that explode light up | The Railway Rifle's reflex sight over the right eye; the headlamp sits sunk into the front of the right shoulder (owner: off the helmet, 2026-12-27) |
+| Left arm | Dense: explosions hurt less | Screwdriver and wire cutters (the smithing tongs, made small; the game has no cutters), strapped down |
+| Right arm | Optimized Bracers: power attacks cost fewer Action Points | Wrench, strapped down |
+| Left leg | Calibrated Shocks: carry more | Operator sledgehammer between the front and side of the thigh, pouch on the calf |
+| Right leg | Stagger reduction (Berserker's, a right leg too) | Operator wrench between the front and side of the thigh, pouch on the calf |
+
+**Numbers:** all starting guesses. Lining C on every piece. Tools +25% damage. Sight 7000 units (about 100 m; 2000 was too short in play), at most 40 things lit, nearest 21 m first, looks again every 2 s.
+**Tools:** Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer (the Pack's too), Anchor Hammer, Railway Rifle; the Creation Club Nail Gun and Saw Blade Launcher if that pack is installed (it is not required).
+**Lit up:** armed mines, trap bombs, gas, oxygen and fuel tanks, cars: 99 records from the base game and Nuka-World.
+**Recipes:** the T-51 piece, Lining C and the mods' vanilla recipes, and materials for the tools the piece wears. The torso also asks for 3 fragmentation grenades.
+
+**Material:** Railroad: +1 Perception, needs all six pieces on.
+
+Why: the T-51 was picked because only it has this paint. Explosive Shielding was the other choice; the planned Dense arm already covers blasts (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_Railroad` `0x0023AB91`. Built 2026-12-26 (`build/materials.py`, `0x03000B67`), played and working the same day.
+
+**Note, 2026-12-30:** maybe a larger rebuild; nothing decided: [`../second-look.md`](second-look.md).
+
+### Gaps
+1. Not everything is played; what is left is in [`handoff.md`](sapper/handoff.md).
+2. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
+
+### Play checklist
+- [x] The material works: +1 Perception, needs all six pieces on
+- [x] The lamp on the right shoulder works
+- [x] The pouches look good
+- [ ] The lamp, sunk 2 deeper, no longer sticks out and still lights ahead
+- [ ] The satchel is clear of the valve, the hand and the Handy arm when getting in and out
+- [ ] The workbench offers nothing to swap, paint included
+
+### Open
+- Should cars light up? A street has many.
+
+Notes: [`notes.md`](sapper/notes.md). Text: [`text.md`](sapper/text.md).
+
+## 2026-12-30: Pharos before his second look
+
+Replaced the same day by a lamp beside the canister, chest lamps, a Stimpak flash, a reload arm and a marking arm ([`pharos/sheet.md`](pharos/sheet.md)). Until then:
+
+- **Done enough as a prototype (owner, 2026-12-25).** All six pieces are in PAX; the look and every effect were played and work: beacon light, flicker and +50 for friends, flash, Medic Pump, Recon Sensors, Perception, carry weight, the head and hair in the helmet. The light gives you away when you sneak, which is the suit's cost.
+
+## 2026-12-30: Scrappy Raider, what the handoff said before the second look
+
+- **State:** the new layout in [`sheet.md`](scrappy/sheet.md) is built and installed. **Played and working (2026-12-24):** the shotguns on a block and on a gun bash. The rest is not played. Models and look did not change.
+- **Files:** `build/build_plugin.py` (`SLOT`, `HIDDEN`, `BUNDLE`), `models/writeleg.py`, `papyrus/PAX/TorsoVolley.psc` (on `Defend.psc`)
+- **What it should be:** [`sheet.md`](scrappy/sheet.md).
+
+**Next, then:**
+**No launch per change:** the checks are on the list in [`../play-session.md`](play-session.md).
+
+1. The sheet's play checklist, in the one check session.
+2. The descriptions in [`text.md`](scrappy/text.md) are drafts for the owner.
+3. Ask the owner about recipe perks (sheet, "Open").
+
+**Know first, then:**
+- **Take the old pieces off before loading this build, then craft new ones on a clean save.**
+- Backup from before: `work/backups/PAX-before-scrappy-new-layout.esp`.
+
 ## 2026-12-26: Sapper, Handy settled, pouches moved, longer sight (PR #131)
 Played by the owner. The longer throws worked but the aiming arc did not follow, so they are out. Tool damage works on the Pipe Wrench, both Sledgehammers (the Pack's is a record of its own and was added), the Saw Blade Launcher (97 to 121) and the Nail Gun (11 to 13), which proves `IsInList` with a list a script fills. The chest pouches moved from the wearer's right to the middle, over the logo: approved. Cars light up; the sight went from 28 m to 100 m, near things first: fine in play. The rest of the fit and the material's +1 Perception: good.
 

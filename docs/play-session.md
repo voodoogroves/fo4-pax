@@ -16,8 +16,10 @@ Owner, 2026-12-24: launching the game is slow and painful, so **everything alrea
 
 ## The session
 
+**Five suits wait (2026-12-30):** Scrappy Raider, Pharos, Dark Whisperer, Pack Pouncer and Sapper may change in the [second look](second-look.md). Leave them out, also of the "All" lines below, until each one is settled. Bulwark, Berserker, Cherry Bomb, Big Brother, the tapes and the training can be checked now.
+
 1. One clean save, one build with everything in it, test messages on.
-2. Unlock the suits first: `cgf "PAX:Tapes.FindAll"`. Craft all six pieces of every suit in one go. That covers every recipe.
+2. Unlock the suits first: `cgf "PAX:Tapes.FindAll"`. Craft all six pieces of every suit being checked in one go. That covers their recipes.
 3. Wear one suit at a time and go down its list. Write down what fails and keep going; do not stop to fix.
 4. Fix everything found in one batch, then one short second session for only what failed.
 5. Turn the test messages off for the release build.
@@ -38,7 +40,7 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Places | The second lap: all ten tapes lie flat on their surface, not floating, sunk or missing, and can be taken without stealing. Overpass trailer, Fort Hagen camp, Big John's Red Rocket, Grandchester mansion's back porch, the crate on the Far Harbor pier, Cherry Bomb billboard, the work table in Pax's Place (training), Ticonderoga lobby, Nuka-World market street, Weston roof | |
 | Places | A tape stays put when a grenade goes off beside it, and can still be taken afterwards | |
 | Pax's Place | Now in PAX (it passed in the test plugin). `coc PAXPlace` or the ladder in the Back Bay garage: everything where it was, only one ladder; out by the roof door and back; down the trapdoor; a companion follows; save inside and reload; the stove, chemistry station, cabinets and stand still look wiped down; the PAX tab is on its chemistry station | |
-| Recipes | The new ingredients show at the chemistry station: 3 Nuka-Cherry on Cherry Bomb's torso, Fury on Berserker's, 3 frag grenades on Sapper's, Orange Mentats on Pharos's right arm (added 2026-12-28). No teddy bear, pot or hubcap recipes on the PAX tab | |
+| Recipes | The new ingredients show at the chemistry station: 3 Nuka-Cherry on Cherry Bomb's torso, Fury on Berserker's, 3 frag grenades on Sapper's. No teddy bear, pot or hubcap recipes on the PAX tab | |
 | Training | Setup: `cgf "PAX:Tapes.DropTraining"` and take it (it gives PAX Field Notes and opens the training), then `cgf "PAX:Training.GiveNeeds"` for the six perks. Out of power armor. **Peace Dividends:** Invest takes one from the stat you pick and the count goes up; a stat that is exactly what one of your perks needs shows "is holding up a perk" and its page names it; Refund takes one dividend and gives one perk point; the count stays after a save and load. Each page: Confirm takes one dividend, the perk shows in the Pip-Boy; with none it says so; without the needed perk, no Confirm and the page says why | Peace Dividends played and working (owner, 2026-12-28): invest, blocked in power armor, blocked on a point that holds up a perk, off the list at 1, refund, buying once, no Confirm without the needed perk, count and training kept after save and load. Not reported: whether the "holding up a perk" page names the right perk. All five learned at the old price, 2026-12-27. Not reported: the wording of the pages |
 | Training | Blast Drill (replaced Guard Stance): learn it, then the same grenade at your feet costs about a quarter less health in power armor than before. With Sapper's Dense arm, less again | |
 | Training | Looming Presence: the page and perk are there. Save before a speech check and try it about ten times in power armor, before and after learning: it should work more often after. Clearest with Heavy Gunner 3 (+15). **First with the +100 test** (`build/test/looming.sh`, MO2 mod "PAX Training Test" above PAX): hard checks should always work in the suit. Vault 81's door ("Help a Vault dweller?") is one hard check with none before it, but you talk to an intercom, not a person: it had no effect there on 2026-12-27, before the fix that also covers those. Judge by a person first: Abbot in Diamond City (Painting the Town) goes easy, medium, hard | **Works on a person, 2026-12-27:** the +100 test, Charisma 1, in power armor: Abbot said yes to easy, medium and hard, three times over. Not reported: Abbot on foot. **Works on Vault 81's intercom with the fix**, twice out of two, same day |
@@ -50,8 +52,8 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Bulwark | The play checklist in its [sheet](sentry/sheet.md) | |
 | Berserker | The play checklist in its [sheet](berserker/sheet.md) | |
 | Big Brother | The play checklist in its [sheet](super/sheet.md) | |
-| Pack Pouncer | The play checklist in its [sheet](bearowl/sheet.md); the leap and the sputter are done | |
-| Dark Whisperer | The play checklist in its [sheet](whisperer/sheet.md); the cooldowns after a relaunch | |
+| Pack Pouncer | **Waits for the [second look](second-look.md)** (2026-12-30). The play checklist in its [sheet](bearowl/sheet.md); the leap and the sputter are done | |
+| Dark Whisperer | **Waits for the [second look](second-look.md)** (2026-12-30). The play checklist in its [sheet](whisperer/sheet.md); the cooldowns after a relaunch | |
 | Cherry Bomb | The play checklist in its [sheet](cherrybomb/sheet.md) | |
-| Scrappy Raider | The play checklist in its [sheet](scrappy/sheet.md) | |
+| Scrappy Raider | **Waits for the [second look](second-look.md)** (2026-12-30). The play checklist in its [sheet](scrappy/sheet.md) | |
 | Kaiju (not in 1.0) | The play checklists in his [sheet](kaiju/sheet.md) and [abilities](kaiju/abilities.md) | |

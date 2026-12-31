@@ -10,7 +10,7 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
 - **Played in the test plugin (owner):** a find starts it, the marker leads to the garage ladder, and with every suit found it completes. The markers in between were too far from the tapes, so **each now leads to the tape itself** (owner). Played at Grandchester, works. The way to another land stays on the game's own markers (owner: fine).
 - **Finishing gives 200 XP and a closing message** (owner's idea; words are placeholders, `hunt done` in `../tapes/text.md`). Played, works.
 - **The training tape is at Pax's Place,** on the work table's front edge. Played: the spot is good and it can be taken (owner).
-- **PAX2 is free** for another session: an empty plugin, `build/test/build_pax2.py`, which says how to use it.
+- **PAX2 is taken** since 2026-12-31: the mod for Aegis, Kaiju and Mercury.
 - Pharos's tape is on the crate on the Far Harbor pier, and taking it by hand works, as it does for most of the other suits' tapes over many tests (owner). His helmet's 1 Condensed Fog is not played.
 - **Installed 2026-12-29, 14:07:** PAX and the empty PAX2; PAX again with the new markers. Backups: `~/Games/pax-build/backup-installed-1229-1406/` (the test version) and `backup-installed-1229-1410/`.
 - **In `main` since 2026-12-29** (PR #173, #175, #177 and #178).

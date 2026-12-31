@@ -154,19 +154,21 @@ def put(parts, at, up, out, scale, armor=None, sink=0.3, mirror=False, along="y"
     return [(3, (dict(s, verts=[move(v) for v in s["verts"]]), [(t[0], t[2], t[1]) for t in tris] if mirror else tris)) for s, tris in parts]
 
 
-def strap(leather, under, at, up, out, half, width=2.2, thick=0.35):
-    """A band across the limb at `at`, `half` long each way, tight over everything in `under`. It wears the texture of `leather`, a game strap."""
+def strap(leather, under, at, up, out, half, width=2.2, thick=0.35, taut=None):
+    """A band across the limb at `at`, `half` long each way, tight over everything in `under`. It wears the texture of `leather`, a game strap.
+    `taut`: the band's own line instead, as (side, out) points from `at`, left to right as seen from outside."""
     out = unit(out)
     up = unit(tuple(u - dot(up, out) * o for u, o in zip(up, out)))
     side = cross(up, out)
-    steps = [half * (n / 16 - 1) for n in range(33)]
-    rows = [heights(under, at, side, up, out, [(x, y) for x in steps], low=-10) for y in (-width / 2, 0, width / 2)]
-    line = [(x, max(z)) for x, *z in zip(steps, *rows) if None not in z]
-    taut = []                                              # the outline seen from outside, hollows bridged
-    for p in line:
-        while len(taut) > 1 and (taut[-1][0] - taut[-2][0]) * (p[1] - taut[-2][1]) >= (taut[-1][1] - taut[-2][1]) * (p[0] - taut[-2][0]):
-            taut.pop()
-        taut.append(p)
+    if taut is None:
+        steps = [half * (n / 16 - 1) for n in range(33)]
+        rows = [heights(under, at, side, up, out, [(x, y) for x in steps], low=-10) for y in (-width / 2, 0, width / 2)]
+        line = [(x, max(z)) for x, *z in zip(steps, *rows) if None not in z]
+        taut = []                                          # the outline seen from outside, hollows bridged
+        for p in line:
+            while len(taut) > 1 and (taut[-1][0] - taut[-2][0]) * (p[1] - taut[-2][1]) >= (taut[-1][1] - taut[-2][1]) * (p[0] - taut[-2][0]):
+                taut.pop()
+            taut.append(p)
     way = [0.0]
     for p, q in zip(taut, taut[1:]):
         way.append(way[-1] + math.dist(p, q))

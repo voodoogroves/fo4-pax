@@ -16,18 +16,18 @@ material: Photovoltaic coating: AP comes back faster in sunlight, more with ever
 
 ## torso
 name: Pharos Torso
-description: A lighthouse on your back, with a launcher tube on either side. Block, or bash with a gun, and two flashbangs leave your enemies reeling. Has a Medic Pump.
-abilities: A block or a gun bash fires two flashbangs that stagger enemies in front of you and do no damage, at most every 10 seconds. Medic Pump.
+description: A lighthouse on your back and lamps on your chest. When a hit leaves you badly hurt it uses a Stimpak, and the lamp flashes and staggers enemies around you.
+abilities: A hit under 40% health uses a Stimpak, and a flash staggers enemies within 5 m. No Stimpak, no flash. Replaces the Medic Pump.
 
 ## left arm
 name: Pharos Left Arm
-description: Gauges, a valve and a recon scope. Aim down your sights at an enemy to mark them.
-abilities: Recon Sensors: sighted aiming marks enemies with a compass pip.
+description: Gauges and a valve keep the pressure up: 25% faster reload.
+abilities: Reload 25% faster.
 
 ## right arm
 name: Pharos Right Arm
-description: A long scope and a glowing sight, so nothing sails past you. Increases Perception.
-abilities: Sensor Array: more Perception.
+description: A valve and its hose, off an old diver's helmet. Aim down your sights at an enemy to mark them.
+abilities: Recon Sensors: sighted aiming marks enemies with a compass pip.
 
 ## left leg
 name: Pharos Left Leg

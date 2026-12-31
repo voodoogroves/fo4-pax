@@ -170,7 +170,7 @@ ARM = (LEG_HEALTH, LEG_ARMOR, LEG_ENERGY, 0x0018418A, "co_PA_Raider_Arm_Lining_B
 HELM = (200, 100, 50, 0x00184189, "co_PA_Raider_Helmet_Lining_B", 6)
 HEADLAMP = 0x001CFE4B                       # OMOD PA_Raider_Helmet_Headlamp, in the vanilla helmet
 BLADED_NAMING = 0x0300086D                  # its names read "Scrappy Raider Bladed"
-SLEDGEHAMMER = 0x000E7AB9                   # WEAP Sledgehammer
+SHOTGUN_SHELL = 0x0001F673                  # AMMO, the belts on the left arm
 ALARM_CLOCK, BASEBALL_GLOVE = 0x00059B27, 0x00059A77   # MISC, worn behind the bladed arm's shoulder
 DOG_BOWL = 0x00059A7E                       # MISC, behind the brick arm's shoulder, with a lunchbox (which breaks down into nothing: 2 steel)
 DOUBLE_BARREL = 0x00092217                  # WEAP DoubleBarrelShotgun, for the torso's guns
@@ -180,15 +180,18 @@ BRICK_NAMING = 0x03000893
 # worn enchantment (BUNDLE, built in build()), and every ma_ keyword but the suit's is stripped, so the workbench offers
 # nothing to swap. Keyed by the piece's name.
 RAIDER_SUIT = 0x00078593                            # ma_PA_Raider, the only mod keyword the pieces keep
-HYDRAULIC, SHOCKS, OPTIMIZED = 0x0020374A, 0x001D0272, 0x001D0325   # vanilla Raider Misc mods
+SHOCKS = 0x001D0272                                 # Calibrated Shocks, the vanilla Raider Misc mod
 BIOCOMM = 0x001957FB                                # BioCommMesh, ordinary raider armor's torso mod: chems last 50% longer
-SLOT = {"Scrappy Raider Left Leg": SHOCKS, "Scrappy Raider Right Leg": SHOCKS,
-        "Scrappy Raider Bladed Right Arm": HYDRAULIC, "Scrappy Raider Brick Left Arm": HYDRAULIC}
+SLOT = {"Scrappy Raider Left Leg": SHOCKS, "Scrappy Raider Right Leg": SHOCKS}
 # The helmet: BioCommMesh, which power armor cannot get (owner, 2026-12-27; it was Rusty Knuckles, the bleed, which Pack Pouncer has).
-# Optimized Bracers join the shotguns on the torso, which were not strong enough alone.
-HIDDEN = {"Scrappy Raider Helmet": (BIOCOMM,), "Scrappy Raider Torso": (OPTIMIZED,)}
-BUNDLE = {"Scrappy Raider Helmet": 0x03000A7B, "Scrappy Raider Torso": 0x03000A7F}
-BUNDLE_EFFECT = {"Scrappy Raider Helmet": 0x030009D7, "Scrappy Raider Torso": 0x03000A7E}   # the effect that sets the mod's actor value
+# The torso is its two shotguns and nothing else (owner, 2026-12-30); 0x03000A7E, Optimized Bracers' effect, is retired.
+HIDDEN = {"Scrappy Raider Helmet": (BIOCOMM,), "Scrappy Raider Torso": ()}
+BUNDLE = {"Scrappy Raider Helmet": 0x03000A7B, "Scrappy Raider Torso": 0x03000A7F, "Scrappy Raider Brick Left Arm": 0x03000A91, "Scrappy Raider Bladed Right Arm": 0x03000A93}
+BUNDLE_EFFECT = {"Scrappy Raider Helmet": 0x030009D7}   # the effect that sets the mod's actor value
+# The gun arms (owner, 2026-12-30). Left: reload speed, the way Quick Hands gives it. Right: hip-fire spread, the way Steady Aim does, shotguns included.
+RELOAD_EFFECT, HIP_EFFECT, HIP_PERK = 0x03000A92, 0x03000A94, 0x03000A95
+RELOAD, HIP_SPREAD = 0.15, 0.85                     # added to the reload speed; what the spread is multiplied by
+QUICK_HANDS_EFFECT, CONE_OF_FIRE, IN_IRON_SIGHTS = 0x00127560, 134, 773      # AbFortifyReloadSpeedMult; perk entry point; condition function
 # Retired with the old layout, never reuse: 0x03000951 to 0x03000954 (the bladed arm's and the helmet's bundles), 0x03000894 to 0x03000896 (the brick arm's armor ignore),
 # 0x030008C1 (the torso's enchantment with the guns alone), 0x03000A7C (a left leg bundle, installed for an hour) and 0x03000A7D (the helmet's bleed).
 SCRAPPY = settext.read_text("scrappy")               # names and descriptions: docs/scrappy/text.md
@@ -208,13 +211,13 @@ LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our m
     # sign and plastic for the bird. One shotgun stands for the guns built into it.
     ((0x03000867, 0x03000868, 0x03000869), 0x00140C57, 0x00137B7C, r"PAX\Armor\ScrappyTorso.nif",
      ("PAXScrapTorsoModel", "PAXScrapTorso", "PAXScrapTorsoRecipe"),
-     "Scrappy Raider Torso", ((PLASTIC, 6), (DOUBLE_BARREL, 1)), TORSO),
+     "Scrappy Raider Torso", ((PLASTIC, 6), (DOUBLE_BARREL, 1), (STEEL, 4)), TORSO),
     ((0x0300086A, 0x0300086B, 0x0300086C), 0x00140C53, 0x00137B7F, r"PAX\Armor\ScrappyBladedArm.nif",
      ("PAXScrapBladedModel", "PAXScrapBladedArm", "PAXScrapBladedRecipe"),
-     "Scrappy Raider Bladed Right Arm", ((MACHETE, 1), (ALARM_CLOCK, 1), (BASEBALL_GLOVE, 1)), ARM),
+     "Scrappy Raider Bladed Right Arm", ((STEEL, 6), (ALARM_CLOCK, 1), (BASEBALL_GLOVE, 1)), ARM),
     ((0x03000890, 0x03000891, 0x03000892), 0x00140C52, 0x00137B7D, r"PAX\Armor\ScrappyBrickArm.nif",
      ("PAXScrapBrickModel", "PAXScrapBrickArm", "PAXScrapBrickRecipe"),
-     "Scrappy Raider Brick Left Arm", ((SLEDGEHAMMER, 1), (DOG_BOWL, 1), (STEEL, 2)), ARM),
+     "Scrappy Raider Brick Left Arm", ((SHOTGUN_SHELL, 18), (DOG_BOWL, 1), (STEEL, 2)), ARM),
     # The helmet wears a road sign, no inventory item: the extra steel in HELM pays for it.
     ((0x030008A0, 0x030008A1, 0x030008A2), 0x00140C54, 0x00137B7B, r"PAX\Armor\ScrappyHelmet.nif",
      ("PAXScrapHelmetModel", "PAXScrapHelmet", "PAXScrapHelmetRecipe"),
@@ -377,7 +380,7 @@ def attached_script(name):
 
 
 def torso_effects():
-    """The guns' script effect, and its EFID/EFIT pair for the torso's worn enchantment (BUNDLE), which also holds Optimized Bracers."""
+    """The guns' script effect, and its EFID/EFIT pair for the torso's worn enchantment (BUNDLE)."""
     def vanilla(kind, wanted):
         return next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted)
     medic = dict(vanilla("MGEF", MEDIC_EFFECT))
@@ -390,6 +393,36 @@ def torso_effects():
     if struct.unpack("<I", ench["EFID"])[0] != MEDIC_EFFECT:
         raise SystemExit("FAIL: the Medic Pump's enchantment is not as expected")
     return effect, u32("EFID", OWN_VOLLEY_EFFECT) + sub("EFIT", ench["EFIT"])
+
+
+def gun_arms():
+    """The arms' two effects, the hip-fire perk, and a worn enchantment for each arm."""
+    import berserker
+    def vanilla(kind, wanted):
+        return dict(next(fields for _, formid, fields in esp.records(str(GAME), {kind}) if formid == wanted))
+    data = bytearray(vanilla("MGEF", QUICK_HANDS_EFFECT)["DATA"])
+    flags, actor_value = struct.unpack_from("<I", data)[0], struct.unpack_from("<I", data, 68)[0]
+    if (flags, actor_value) != (0xA02, 0x2D3):
+        raise SystemExit("FAIL: Quick Hands' reload effect is not as expected")
+    struct.pack_into("<I", data, 0, flags | 0x8000)         # hidden in the Pip-Boy
+    reload_effect = record("MGEF", RELOAD_EFFECT, b"".join([
+        text("EDID", "PAXScrapReloadEffect"), text("FULL", "Shell Belts"), sub("DATA", bytes(data)), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    data, old = vanilla("MGEF", berserker.PNEUMATIC_EFFECT)["DATA"], struct.pack("<I", berserker.PNEUMATIC_PERK)
+    if data.count(old) != 1:
+        raise SystemExit("FAIL: the Pneumatic effect is not as expected")
+    hip_effect = record("MGEF", HIP_EFFECT, b"".join([
+        text("EDID", "PAXScrapHipFireEffect"), text("FULL", "Steering Wheel"), sub("DATA", data.replace(old, struct.pack("<I", HIP_PERK))), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    perk = record("PERK", HIP_PERK, b"".join([
+        text("EDID", "PAXScrapHipFirePerk"), text("FULL", "Steering Wheel"), text("DESC", "Tighter hip fire."), sub("DATA", bytes((0, 0, 1, 0, 1))),
+        sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((CONE_OF_FIRE, 3, 2))), sub("PRKC", b"\0"),      # 3: multiply; only while not aiming
+        sub("CTDA", struct.pack("<B3xfH2xIIIIi", 0, 0.0, IN_IRON_SIGHTS, 0, 0, 0, 0, -1)),
+        sub("EPFT", b"\x01"), sub("EPFB", bytes(2)), sub("EPFD", struct.pack("<f", HIP_SPREAD)), sub("PRKF", b"")]))
+    enit = vanilla("ENCH", 0x125C84)["ENIT"]                # a plain worn enchantment, as in bearowl.locked_enchantment
+    worn = [record("ENCH", BUNDLE[name], b"".join([text("EDID", edid), sub("OBND", bytes(12)), text("FULL", full), sub("ENIT", enit),
+                                                   u32("EFID", effect), sub("EFIT", struct.pack("<fII", size, 0, 0))]))
+            for name, edid, full, effect, size in (("Scrappy Raider Brick Left Arm", "PAXScrapReloadEnch", "Shell Belts", RELOAD_EFFECT, RELOAD),
+                                                   ("Scrappy Raider Bladed Right Arm", "PAXScrapHipFireEnch", "Steering Wheel", HIP_EFFECT, 1.0))]
+    return [reload_effect, hip_effect], perk, worn
 
 
 MEDIC_ABILITY = 0x0004C93A                          # SPEL AbPerkNightPerson, whose settings an ability copies
@@ -467,8 +500,10 @@ def build(extra=()):
     import bearowl                                              # Pack Pouncer, X-01 (build/bearowl.py); its locked_enchantment is ours too
     bundles = []
     for name, mods in HIDDEN.items():
-        bundles += bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, BUNDLE_EFFECT[name], guns if name.endswith("Torso") else b"")[0]
-    groups = [("KYWD", [category_keyword()]), ("MGEF", [torso_effect]),
+        bundles += bearowl.locked_enchantment(BUNDLE[name], "PAXScrap" + name.split()[-1], mods, BUNDLE_EFFECT.get(name), guns if name.endswith("Torso") else b"")[0]
+    arm_effects, arm_perk, arm_enchants = gun_arms()
+    bundles += arm_enchants
+    groups = [("KYWD", [category_keyword()]), ("MGEF", [torso_effect, *arm_effects]), ("PERK", [arm_perk]),
               ("AMDL", [volley_aim]), ("WEAP", [volley_weapon]), ("ARMO", legs),
               ("COBJ", leg_recipes),
               ("OMOD", leg_mods), ("INNR", names)]

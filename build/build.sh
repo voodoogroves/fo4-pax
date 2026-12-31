@@ -60,17 +60,20 @@ done
 extract "DLCNukaWorld - Textures.ba2" textures/dlc04/clothes/nukaspacegirl/nukaspacegirl_helmet_d.dds
 
 # One model at a time, with a memory cap: together they can fill a Steam Deck. The cap stays in
-# the subshell, since reading the game's master file needs more address space.
+# the subshell, since reading the game's master file needs more address space. These are Scrappy's bases; the finished ones come next.
+rm -rf "$OUT/scrappy-base"
+mkdir -p "$OUT/scrappy-base"
 (
 ulimit -v 2500000
 for pair in torso:ScrappyTorso helmet:ScrappyHelmet left:ScrappyLeftLeg right:ScrappyRightLeg \
 	bladed:ScrappyBladedArm bladed1st:ScrappyBladedArm_1st brick:ScrappyBrickArm brick1st:ScrappyBrickArm_1st; do
 	name="${pair#*:}"
 	echo "model $name"
-	timeout 300 python3 -I "$REPO/models/writeleg.py" "$MESHES" "$MOD/Meshes/PAX/Armor/$name.nif" \
+	timeout 300 python3 -I "$REPO/models/writeleg.py" "$MESHES" "$OUT/scrappy-base/$name.nif" \
 		--piece "${pair%:*}" > "$OUT/$name.log" || { echo "FAIL $name, see $OUT/$name.log"; exit 1; }
 done
 )
+"$REPO/build/scrappy-quick.sh" --models-only
 
 # The Super T45: the green look, the left arm (the T-45 arm with the super mutant gauntlet shield)
 # the right arm (bladed helmet on the shoulder, cloth wrap) the legs (cage knee guard, chain band, cloth) and the torso (heavy armor plate, waistcloth).
@@ -121,7 +124,7 @@ for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg; do
 done
 cp "$PA/pa_t51_body_1st.nif" "$CB/CherryBombTorso_1st.nif" 2>/dev/null || true
 
-# The Sapper T-51: the Handy's pincer arm on the back plate, a neck guard, and tools strapped on all six pieces.
+# Sapper on the T-45: olive paint, khaki pads strapped on, a blast collar, the bomb sight.
 "$REPO/build/sapper-quick.sh" --models-only
 
 # Sentry on the T-60: sentry-bot arms, legs and chest plate, a manhole-cover shield. The helmet stays the T-60's. First person is the plain T-60's.
@@ -184,10 +187,7 @@ mkdir -p "$X01" "$AURA"
 (cd "$AURA" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- meshes/effects/shaderparticles/legendaryradiationfxsp.nif > /dev/null)
 WH="$MOD/Meshes/PAX/Whisperer"
 mkdir -p "$WH"
-python3 -I "$REPO/models/makedark.py" "$X01" "$MESHES/textures/actors/powerarmor/pa_palette_d.dds" "$MOD" green
-for pair in body:Torso larm:LeftArm rarm:RightArm helmet:Helmet lleg:LeftLeg rleg:RightLeg; do
-	python3 -I "$REPO/models/writewhisperer.py" "$MESHES" "$WH/${pair##*:}.nif" --piece "${pair%%:*}"
-done
+"$REPO/build/whisperer-quick.sh" --models-only
 python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_larm_1st.nif" "$WH/LeftArm_1st.nif"
 python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_rarm_1st.nif" "$WH/RightArm_1st.nif"
 [ -f "$XA/pa_x1_body_1st.nif" ] && python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_body_1st.nif" "$WH/Torso_1st.nif"
@@ -207,8 +207,8 @@ python3 -I "$REPO/models/writeglow.py" "$W/plants" "$MOD" 3
 "$REPO/build/paxsplace-clean.sh"
 
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
-"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:WhispererPulse PAX:WhispererReach PAX:WhispererRoar PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PharosFlash PAX:PharosFlashHit PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff PAX:KaijuGuns PAX:SapperHandy PAX:SapperSight PAX:Training Fragments:Terminals:PAXTraining Fragments:Terminals:PAXDividends PAX:Tapes PAX:Hunt PAX:SuitTape Fragments:Terminals:PAXTapes
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,WhispererPulse,WhispererReach,WhispererRoar,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter,PharosFlash,PharosFlashHit,PharosBeacon,RamPlate,Countermeasures,ReturnFire,ReturnFireHit,SmokePuff,KaijuGuns,SapperHandy,SapperSight,Training,Tapes,Hunt,SuitTape}.pex "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:Defend PAX:CherryLauncher PAX:CherryFlareHit PAX:TorsoVolley PAX:SuperPiece PAX:SuperHelmet PAX:SuperDisguise PAX:GoatBreath PAX:GoatMadness PAX:SentryTaunt PAX:SentryGuardian PAX:BerserkerRoar PAX:PouncerSputter PAX:PouncerFear PAX:PharosFlash PAX:PharosBeacon PAX:RamPlate PAX:Countermeasures PAX:ReturnFire PAX:ReturnFireHit PAX:SmokePuff PAX:KaijuGuns PAX:SapperDrop PAX:SapperBlanket PAX:SapperSight PAX:Training Fragments:Terminals:PAXTraining Fragments:Terminals:PAXDividends PAX:Tapes PAX:Hunt PAX:SuitTape Fragments:Terminals:PAXTapes
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{Defend,CherryLauncher,CherryFlareHit,TorsoVolley,SuperPiece,SuperHelmet,SuperDisguise,GoatBreath,GoatMadness,SentryTaunt,SentryGuardian,BerserkerRoar,PouncerSputter,PouncerFear,PharosFlash,PharosBeacon,RamPlate,Countermeasures,ReturnFire,ReturnFireHit,SmokePuff,KaijuGuns,SapperDrop,SapperBlanket,SapperSight,Training,Tapes,Hunt,SuitTape}.pex "$MOD/Scripts/PAX/"
 mkdir -p "$MOD/Scripts/Fragments/Terminals"
 cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/Fragments/Terminals/"{PAXTraining,PAXDividends,PAXTapes}.pex "$MOD/Scripts/Fragments/Terminals/"
 echo "built $MOD"

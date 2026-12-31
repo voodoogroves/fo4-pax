@@ -8,39 +8,39 @@ Edit the words after each colon. Keep every text on one line.
 - `material` is added to the end of the torso's description. `material name` is the name on that mod (a first draft by the assistant, 2026-12-26).
 
 ## general
-word: Scrappy Raider
-word bladed: Scrappy Raider
-word brick: Scrappy Raider
+word: Scrappy
+word bladed: Scrappy
+word brick: Scrappy
 recipe: Uses up a Raider piece, yours or one in the workshop. Nothing from it carries over. Keep any you value out of both.
 material name: Titanium Plating
 material: Titanium plating: 10% more armor health on every piece.
 
 ## torso
-name: Scrappy Raider Torso
-description: Two shotguns in the chest fire a spread when you block, or bash with a gun, one shell a time. Optimized Bracers: power attacks cost less.
-abilities: A block or a gun bash fires the shotguns, one shell each time. Optimized Bracers.
+name: Scrappy Torso
+description: Two shotguns in the chest fire one after the other when you block, or bash with a gun, one shell each.
+abilities: A block or a gun bash fires two shotguns a split second apart, one shell each.
 
 ## left arm
-name: Scrappy Raider Left Arm
-description: Hydraulic Bracers: +15 unarmed damage.
-abilities: Hydraulic Bracers.
+name: Scrappy Left Arm
+description: Shell belts: 15% faster reload.
+abilities: Reload 15% faster.
 
 ## right arm
-name: Scrappy Raider Right Arm
-description: Hydraulic Bracers: +15 unarmed damage.
-abilities: Hydraulic Bracers.
+name: Scrappy Right Arm
+description: Steering wheel: 15% tighter hip fire, shotguns included.
+abilities: Hip-fire spread 15% smaller, shotguns included.
 
 ## left leg
-name: Scrappy Raider Left Leg
+name: Scrappy Left Leg
 description: Calibrated Shocks: you can carry more.
 abilities: Calibrated Shocks.
 
 ## right leg
-name: Scrappy Raider Right Leg
+name: Scrappy Right Leg
 description: Calibrated Shocks: you can carry more.
 abilities: Calibrated Shocks.
 
 ## helmet
-name: Scrappy Raider Helmet
+name: Scrappy Helmet
 description: BioCommMesh: chems last 50% longer. The headlamp is built in.
 abilities: BioCommMesh: chems last 50% longer. Headlamp.

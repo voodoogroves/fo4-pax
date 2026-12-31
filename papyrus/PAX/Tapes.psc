@@ -33,9 +33,9 @@ string Function Name(int n) global
 	elseif n == 4
 		return "Pack Pouncer"
 	elseif n == 5
-		return "Dark Whisperer"
+		return "Black Goat"
 	elseif n == 6
-		return "Scrappy Raider"
+		return "Scrappy"
 	elseif n == 7
 		return "Sapper"
 	endif
