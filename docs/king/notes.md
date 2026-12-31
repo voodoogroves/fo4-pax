@@ -59,8 +59,18 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 ### The light
 - **A light all around him like Pharos's, less warm and more baleful (owner). It casts strange shadows, and maybe sits inside the crown (owner).**
 - Proposed: a sour, greenish yellow, dimmer than Pharos, with a slow, uneven flicker. It keeps one color; only the cracks change.
-- **Shadows (proposed):** the game's headlamp light casts none (`../juggernaut/handoff.md`, "The lamp"), so paint them into the light: a light's mask picture (gobo) with the long shadows of the crown's four spires. An all-round light's picture is laid out in two halves ([`../pharos/notes.md`](../pharos/notes.md), "No flashlight mask"). Painted shadows can be wrong on purpose: five spires instead of four, or an empty chair. They turn with him; they do not react to walls and people as real ones do. Untried.
+- **Shadows, painted (proposed; real ones are below):** the game's headlamp light casts none as it is set (`../juggernaut/handoff.md`, "The lamp"), so paint them into the light: a light's mask picture (gobo) with the long shadows of the crown's four spires. An all-round light's picture is laid out in two halves ([`../pharos/notes.md`](../pharos/notes.md), "No flashlight mask"). Painted shadows can be wrong on purpose: five spires instead of four, or an empty chair. They turn with him; they do not react to walls and people as real ones do. Untried.
 - **The price:** with Pharos's light on, enemies find you near instantly (played). So the light can be turned off to sneak; it works against his legs, which make enemies lose track of you.
+
+### Strange shadows (owner's idea)
+**Lights that do cast shadows: you cast two, or there are a bunch of sticks or a crown shape; on a random timer, so not all the time (owner).**
+- **Real shadows are possible:** a small mod only adds a shadow flag to the Pip-Boy light and the headlamps, power armor too. Its page calls all-round shadows a bit glitchy, mostly in third person, and spotlight ones far cleaner *(web)*: https://www.nexusmods.com/fallout4/mods/281
+- **The lean (proposed, agreed 2026-12-31): a hidden light now and then.** It appears low behind the wearer for about 5 s and is gone. It stays where it appeared: a light that follows the player by script was tried on Pharos and rejected.
+  - A second you, pointing the wrong way: a real shadow.
+  - A giant crown up the wall: the same light, lower.
+  - Sticks, or an empty chair: a picture in the light, since nothing real casts it.
+- Every 3 to 8 minutes, out of combat, indoors or at night.
+- To test: the cost on the Deck; whether the crown's own spires throw shadows from a light inside it.
 
 **To test:** changing the aura's color cleanly (perhaps five glows, one on at a time); how the game builds the Pax, Yellow Belly, Berserk and Lock Joint darts, and their level limits; whether a shot ends the stare.
 
@@ -181,12 +191,23 @@ Places are from wikis and general knowledge, not checked in the game.
 - Is there an animation for holding out the crown? If not, the figure sits still and tilts its head.
 - Does the suit switch on cleanly behind the player?
 
+## Afterwards: strange things (owner's idea)
+**Other strange things happen in the suit, or with the suit nearby. After you have sat on the throne, something hidden eventually drops notes, scraps of paper, drawings or books around you (owner).** The rest is proposed and not discussed yet.
+- **A fixed set, about 12, in order, each once.** One every few game days, near where you wake up or in a room you come back to; never in combat, never while you look. They weigh nothing, and one you leave behind goes away by itself.
+- **The handwriting changes:** first H. Castaigne's, then nobody's, and the last ones are yours. "I don't remember writing this."
+- **Drawings:** scraps lying face up with the Sign, a chair, a figure with too many shadows.
+- **A book:** the play. Act 1 is there from the start. Act 2 is blank, until it is not.
+- **The suit nearby:** left alone, he faces another way when you come back; a chair has been set in front of him; a scrap lies at his feet. Settlers and the settlement are never harmed.
+- **The last one ends it,** so it stays a story and not litter.
+- **An off switch** on the master tape, for those who have had enough.
+- To test: turning a parked suit while the player is away.
+
 ## A line to plant in 1.0
 On the terminal at Pax's Place, with no explanation:
 
 > PROJECT: YELLOW. Status: STOPPED. TOO CRAZY. DO NOT PURSUE.
 
-- The owner said yes to noting it. Not in `../tapes/text.md`, whose words the owner is writing.
+- The owner likes it as a dead end and a hint (2026-12-31). Not in `../tapes/text.md`, whose words the owner is writing.
 - To check: the terminal there is a base game one (`000F616A` in `build/paxsplace.py`). It may need a terminal of our own to hold our words.
 
 ## Cloth: tabards and cloaks to look at (owner's idea)
