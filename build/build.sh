@@ -124,7 +124,7 @@ for pair in larm:LeftArm rarm:RightArm lleg:LeftLeg rleg:RightLeg; do
 done
 cp "$PA/pa_t51_body_1st.nif" "$CB/CherryBombTorso_1st.nif" 2>/dev/null || true
 
-# Sapper on the T-45: olive paint, khaki pads strapped on, a blast collar, a charge and a wire spool, the bomb sight.
+# Sapper on the T-45: olive paint, khaki pads strapped on, a blast collar, the bomb sight.
 "$REPO/build/sapper-quick.sh" --models-only
 
 # Sentry on the T-60: sentry-bot arms, legs and chest plate, a manhole-cover shield. The helmet stays the T-60's. First person is the plain T-60's.

@@ -41,11 +41,11 @@ VANILLA_HAZARDS = 0x18BC50                                 # terminalHackerTurre
 BLASTS = {"ExplosionTrapGas", "ExplosionGasCanister", "OxygenTankExplosion", "VaultOxygenTankExplosion", "BarrelTankExplosion", "BarrelTankExplosion02",
           "BarrelTankExplosion02Vert", "CarExplosion"}
 FRAG_GRENADE = 0x0EEBED                                    # three for the torso (owner, 2026-12-27)
-CLOTH, LEATHER, SPRINGS, COPPER = 0x1223C7, 0x1FAAE, 0x1FABC, 0x1FA9C      # components: the padding, its straps, the reload, the wire (proposed)
+CLOTH, LEATHER, SPRINGS = 0x1223C7, 0x1FAAE, 0x1FABC      # components: the padding, its straps, the reload (proposed)
 
 # section of text.md: editor id, our model mod, the piece, its recipe, model, Misc mod, whose recipes the mods cost, worn enchantment, extra parts
 PIECES = {
-    "torso": ("PAXSapperTorso", 0x03000955, 0x03000956, 0x03000957, "SapperTorso", None, (MEDIC_PUMP,), DROP_ENCH, ((FRAG_GRENADE, 3), (CLOTH, 10), (LEATHER, 4), (COPPER, 4))),
+    "torso": ("PAXSapperTorso", 0x03000955, 0x03000956, 0x03000957, "SapperTorso", None, (MEDIC_PUMP,), DROP_ENCH, ((FRAG_GRENADE, 3), (CLOTH, 10), (LEATHER, 4))),
     "left arm": ("PAXSapperArmLeft", 0x030009E0, 0x030009E1, 0x030009E2, "SapperLeftArm", None, (), RELOAD_ENCH, ((CLOTH, 6), (LEATHER, 3), (SPRINGS, 4))),
     "right arm": ("PAXSapperArmRight", 0x030009E3, 0x030009E4, 0x030009E5, "SapperRightArm", None, (DENSE_COST,), COVER_ENCH, ((CLOTH, 6), (LEATHER, 3))),
     "left leg": ("PAXSapperLegLeft", 0x030009E6, 0x030009E7, 0x030009E8, "SapperLeftLeg", None, (DENSE_COST,), None, ((CLOTH, 8), (LEATHER, 3))),

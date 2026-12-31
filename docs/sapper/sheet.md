@@ -6,7 +6,7 @@
 
 | Piece | Effect | Look |
 |---|---|---|
-| Torso | **Dead drop:** a hit that finds the wearer under 40% health uses a Stimpak, and a frag goes off at their feet 1.5 s later. No Stimpak, no frag | A quilted pad over the chest, a rolled one under the chin, the heavy combat armor's neck guard as a blast collar, a demolition charge and a spool of wire on the belt. Nothing on the back |
+| Torso | **Dead drop:** a hit that finds the wearer under 40% health uses a Stimpak, and a frag goes off at their feet 1.5 s later. No Stimpak, no frag | A quilted pad over the chest, a rolled one under the chin, the heavy combat armor's neck guard as a blast collar. Nothing on the back, and nothing on the belt: a charge and a wire spool there cut into the legs, groin and pads (owner, played 2026-12-31) |
 | Helmet | **Hazard sight:** things that explode light up | The Railway Rifle's reflex sight over the left eye; the T-45's own lamp on the right |
 | Left arm | Faster reload, 15% | Pads on the upper arm and forearm |
 | Right arm | **Blast blanket:** friends within 14 m take half damage from explosions. Not the wearer | Pads on the upper arm and forearm |
@@ -17,7 +17,7 @@
 **Numbers:** all starting guesses. Lining C on every piece. Low health 40%, looks again 5 s after a Stimpak (as Pharos). Blanket every 5 s, lasts 8 s. Sight 7000 units (about 100 m), at most 40 things lit, nearest 21 m first, looks again every 2 s.
 **The fuse is 1.5 s (proposed):** the blast hurts the wearer too, and the Stimpak needs a head start. A bare frag cost 150 of 295 health in a vault suit and about 50 in power armor (both played); Dense halves it.
 **Lit up:** armed mines, trap bombs, gas, oxygen and fuel tanks, cars: 99 records from the base game and Nuka-World.
-**Recipes:** the T-45 piece, Lining C and the mods' vanilla recipes, cloth and leather for the pads (proposed), springs for the reload, copper wire and 3 fragmentation grenades for the torso. The torso asks for Science! 4, as the Medic Pump does: **late for an early suit, the owner's call.**
+**Recipes:** the T-45 piece, Lining C and the mods' vanilla recipes, cloth and leather for the pads (proposed), springs for the reload, and 3 fragmentation grenades for the torso. The torso asks for Science! 4, as the Medic Pump does: **late for an early suit, the owner's call.**
 
 ## Gaps
 1. Nothing here is played as a suit yet; the list below.

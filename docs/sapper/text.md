@@ -16,7 +16,7 @@ material: Wear all six pieces for +1 Endurance.
 
 ## torso
 name: Sapper Torso
-description: Quilted padding, a blast collar and a spare charge. When Health is low, uses a Stimpak and drops a frag grenade at your feet. No Stimpak, no frag.
+description: Quilted padding and a blast collar. When Health is low, uses a Stimpak and drops a frag grenade at your feet. No Stimpak, no frag.
 abilities: Dead drop: a hit that finds you under 40% Health uses a Stimpak; a frag goes off at your feet 1.5 seconds later. It hurts you too, less with the left leg on. No Stimpak, no frag.
 
 ## left arm

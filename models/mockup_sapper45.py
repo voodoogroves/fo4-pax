@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Mock up Sapper's rebuild on a T-45, a bomb disposal suit (docs/second-look.md, "Sapper"). Real textures; no game model is written. Standard library.
 
-  python3 -I mockup_sapper45.py NAME [pad=bag|cot|none] [tint=khaki|none|olive|soot] [body=.9] [sight=1] [thick=1.0] [collar=1.9] [neck=1] [upper=1] [size=620] [close=1] [dry=1]
+  python3 -I mockup_sapper45.py NAME [pad=bag|cot|none] [tint=khaki|none|olive|soot] [body=.9] [sight=1] [thick=1.0] [collar=1.9] [neck=1] [upper=1] [size=620] [close=1] [dry=1] [belt=1]
 
 pad: what covers the limbs. bag: the quilted sleeping bag, cot: the army cot's mattress, both wrapped round the limb over the armor and strapped
 (heavy combat armor's limb plates, made larger, were tried and do not sit on a T-45). tint: the cloth's color. body: the row of the game's
-power armor palette the T-45 wears (.9 is its Military paint, 0 bare steel). sight=1: the bomb sight over the left eye (the T-45's lamp is on the right). neck=1: a rolled pad under the chin, upper=1: pads on the upper arms. thick: how thick the soft pads are. close=1: from the hips up.
+power armor palette the T-45 wears (.9 is its Military paint, 0 bare steel). sight=1: the bomb sight over the left eye (the T-45's lamp is on the right). neck=1: a rolled pad under the chin, upper=1: pads on the upper arms. belt=1: the charge and wire spool on the belt, off since they cut into the legs, groin and pads in play (owner, 2026-12-31). thick: how thick the soft pads are. close=1: from the hips up.
 The parts come from work/sapper/src (baunpack), the placing (`put`, `strap`) from writesappersuit.py. Every part names its bone (`on`), for writesapper45.py, which runs this with dry=1 (no picture). Straps are flat brown here. Pictures go to
 work/renders/sapper. Coordinates: X to the wearer's right, Y forward, Z up.
 """
@@ -17,7 +17,7 @@ SRC = MAIN + "/work/sapper/src/meshes"
 W = runpy.run_path(os.path.join(HERE, "writesappersuit.py"))
 T = runpy.run_path(os.path.join(HERE, "texfast.py"))
 put, strap, limb, parts_of, place, unit, cross, dot = (W[k] for k in ("put", "strap", "limb", "parts_of", "place", "unit", "cross", "dot"))
-o = dict(pad="bag", tint="khaki", body=.9, sight=1, neck=1, upper=1, thick=1.0, collar=1.9, size=620, close=0, dry=0)
+o = dict(pad="bag", tint="khaki", body=.9, sight=1, neck=1, upper=1, thick=1.0, collar=1.9, size=620, close=0, dry=0, belt=0)
 name = sys.argv[1]
 for a in sys.argv[2:]:
     k, v = a.split("=")
@@ -202,8 +202,10 @@ if o["sight"]:
 hips = armor["body"]
 W["AXES"]["flat"] = lambda v: (v[0], v[1], v[2])
 W["AXES"]["stand"] = lambda v: (-v[0], v[2], v[1])
-kit += ride("Pelvis", charge, (-6.5, 14, 89), (0, 0, 1), (-.1, 1, 0), .62, hips, sink=.4, along="flat", rest=.5)
-kit += ride("Pelvis", spool, (6.5, 14, 89), (1, 0, 0), (.1, 1, 0), .62, hips, sink=.4, along="stand", rest=.5)
+if o["belt"]:
+    kit += ride("Pelvis", charge, (-6.5, 14, 89), (0, 0, 1), (-.1, 1, 0), .62, hips, sink=.4, along="flat", rest=.5)
+if o["belt"]:
+    kit += ride("Pelvis", spool, (6.5, 14, 89), (1, 0, 0), (.1, 1, 0), .62, hips, sink=.4, along="stand", rest=.5)
 
 if not o["dry"]:
     parts = [(1, (q, q["tris"])) for p in PIECES for q in armor[p]] + [(2, (q, q["tris"])) for q in frame] + kit
