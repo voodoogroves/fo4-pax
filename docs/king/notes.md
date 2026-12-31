@@ -28,20 +28,20 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - **Leaning gun (owner),** because pacify and intimidate need one: Intimidation wants a ranged weapon aimed at a human below your level *(web)*. The perk stays optional (proposed).
 - **One job a piece (proposed):** helmet runs the clock and shows the next color; torso sets off all five when you are nearly dead; left arm, faster reload, or tighter hip fire if that does not work on his gun; right arm, shooting someone the aura caught makes fear, frenzy or mind control last longer; legs, maddened enemies lose track of you.
 - **The price (proposed):** thin armor, no damage bonus.
-- **Look (proposed):** a blank pale mask, a tall ragged crown, tattered yellow cloth over plain dark armor, the Sign at the chest.
+- **Look (proposed):** a blank pale mask, a tall ragged crown, tattered yellow cloth over gray stone armor, the Sign at the chest.
 
 **To test:** changing the aura's color cleanly (perhaps five glows, one on at a time); how the game builds the Pax, Yellow Belly, Berserk and Lock Joint darts, and their level limits; whether a shot ends the stare.
 
 ## The rod: his syringer
 - **A new weapon that works like Fallout 76's: the dart type is set on the gun, so reloads are just reloads (owner).** Level limits raised (owner). Slow reload is fine (owner).
-- In 76 the barrel sets it, and the gun fires plain syringes *(web)*. Proposed: five barrels, one for each color. The base game's syringer is left alone.
+- In 76 the barrel sets it, and the gun fires plain syringes *(web)*. Proposed: five barrels, one for each color, found along the trail. The base game's syringer is left alone.
 - **To test:** does faster reload work on it? One guide says Quick Hands does not, the wikis say it works on all guns *(web)*. That perk's speed bonus can also stop on getting in or out of power armor until the weapon is equipped again *(web)*, so **check every PAX left arm with faster reload for the same thing.**
 
 ## The quest: "Do Not Pursue" (proposed)
 - The notes are warnings, not hints, and each one gives away the next place by accident.
 - The objectives argue: "Stop." "Leave it alone." "(Optional) Go home." "Fine."
 - The tape: Pax never recorded a second act, and there is one on it.
-- **A real way out:** at each item you can make it, or "give up; this is crazy" (owner). The last choice is at the throne (owner). Giving up ends the quest with a thank-you and something small (proposed).
+- **A real way out:** at each item you can make it, or "give up; this is crazy" (owner). The last choice is at the throne (owner). Giving up ends the quest with a thank-you, and you keep the rod and every barrel found so far (proposed), so walking away is a real choice.
 - **The last objective is "Oops."** (the owner's word)
 - The place is now a chapel, not a ruined theater (see the trail). Apart from War and Peace: that story is three suits and three answers.
 - For Pax: there they cannot choose; here they chose, at once, and were right.
@@ -70,7 +70,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - Chambers never drew it. He gives only a clasp of black onyx with a symbol in gold that belongs to no human script *(web)*.
 - **Do not use the well-known three-armed swirl:** it is from the Call of Cthulhu game (Kevin Ross, 1989), and Chaosium says it needs their permission *(web)*. Draw our own.
 - **Ours (owner): four points.** Two large ones at the back, two shorter ones at the front, slightly wider than the back. Two or three bars join the tall ones, one or two the short ones. Simple line art; made with sticks, bones or metal spikes. A crown first, then an empty chair. Pax: "It's a chair."
-- **Sketches: [`sign.svg`](sign.svg).** Number 1, the plain one, where it is drawn or scratched; the real thing is **3 (sticks and bone) or 4 (metal spikes), not picked yet** (owner). Number 2 was turned down.
+- **Sketches: [`sign.svg`](sign.svg).** Number 1, the plain one, where it is drawn or scratched; the real thing is **3 (sticks and bone) or 4 (metal spikes), not picked yet** (owner, not set either way; to be seen on the Deck). Proposed: bone when you make it, metal on the finished armor. Number 2 was turned down.
 - **Proposed:** the throne has the same shape at full size, so the Sign was a drawing of the throne all along. The plain mark is scratched at the asylum, on a note at Nahant Chapel, and faintly on Lonely Chapel's door.
 
 ### The cloak (owner)
@@ -80,7 +80,24 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 
 ### Yellow cloth or yellow armor
 - **If the cloth is yellow, the suit is draped in cloth. If the cloth and cape are just burlap or cotton, the armor is yellow (owner).**
-- **Proposed:** yellow cloth over dark armor, because it matches the cloak the player makes. Yellow armor with a few burlap rags is the backup, if the tabard test looks bad.
+- **Going with yellow cloth over ash gray armor (agreed 2026-12-31), with a stone texture (owner likes it):** a statue in an old chapel. White would hide the mask, the one pale thing on him; yellow would swallow the cloth. Yellow armor with a few burlap rags is the backup, if the tabard test looks bad.
+- **Stone (proposed):** worn, with fine cracks and dust in the hollows, not shiny. Look for a statue or old stone texture in the game's own files first. Keep it apart from Pharos, who is a bronze statue.
+
+## A recipe at every step (owner's idea; the table is proposed, agreed 2026-12-31)
+**Pax was looking into syringers and got sucked into the King (owner).** Each stop gives something useful, and something better left alone.
+
+| Stop | Useful: a barrel for the rod | Crazy: the King |
+|---|---|---|
+| HalluciGen | Red, frenzy: the gas that went wrong | Nothing yet |
+| Medford Memorial | The rod itself, and white, stare: it works | A strange patient file |
+| Parsons Asylum | Green, fear | The mask |
+| Dunwich Borers | Violet, collapse | The crown |
+| Nahant Chapel | Gold, mind control | The cloak, then the Sign |
+| Lonely Chapel | Nothing left to learn | The throne |
+
+- Pax has what they wanted at the second stop, and keeps going. By gold it is not calming anyone, it is control; that is when Pax quits.
+- By the time you wear him, you know what each color of the aura does.
+- Pax's note with the white barrel (proposed words): "It works. Nobody hurt. I could stop here."
 
 ## The trail (order proposed; the hospital, asylum and scribbles are the owner's)
 Places are from wikis and general knowledge, not checked in the game.
@@ -130,7 +147,7 @@ On the terminal at Pax's Place, with no explanation:
   - **Look at, if installed:** which bones the tabard and back cape are tied to; whether the hood is part of the helmet; crouch, sprint, getting in and out; first person.
   - **First person:** pieces float there; a separate mod fixes it for this one and for Flag Capes V2: https://www.nexusmods.com/fallout4/mods/110715 . So check first person from the start.
   - **Its models are not ours to use** without asking the author, PrincessAries (from a patch's page; the mod's own permissions were not seen in full).
-  - **Frame (proposed):** a T-60 for the King too: broad shoulders for cloth to hang from.
+  - **Frame (proposed; asked again 2026-12-31, still the lean):** a T-60. Broad shoulders for cloth to hang from, big flat plates that can pass for carved blocks, the cape and tabard mods to learn from are made for it, and only Bulwark and Berserker use it. The runner-up is a T-51, rounder and more like a sculpture, but four suits have it and one of them is Pharos.
 - **Power Armor Flag Capes V2** *(web)*: capes for the left and right arms of every vanilla frame, in the arm's Misc slot. Its page says they go rigid and lift when the suit is opened. https://www.nexusmods.com/fallout4/mods/101931 . The first version was left arm only, because each frame needs its own weights: https://www.nexusmods.com/fallout4/mods/86169
 - **T-60 Shoulder Cape,** right arm version *(web)*: https://www.nexusmods.com/fallout4/mods/71589
 - **A cape model in the base game's own files,** which a modder thinks is unused *(web)*: https://www.nexusmods.com/fallout4/mods/3629 . Textures under `Armor/KnightUnderArmor`. Ours to use, unlike the mods' models.
