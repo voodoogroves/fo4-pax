@@ -19,6 +19,8 @@ A special case (owner, 2026-12-25): it may break some PAX rules and may not be i
 
 **After 1.0 (owner, 2026-12-28), not built:** a T-51 converted piece by piece from Pax's notes, with an Aegis slot: [`notes.md`](notes.md), "Aegis as a conversion".
 
+**The next layout (owner, 2026-12-31), not built:** two things a piece, and no more Reactive Plates: [`notes.md`](notes.md), "The layout for PAX 2". The table above is what is built today.
+
 **Planned for the helmet (owner, 2026-12-31), not built:** the shoulder launchers shoot down grenades and missiles instead of answering shooters; return fire is kept for another use: [`notes.md`](notes.md), "Anti-missile launchers".
 
 **Planned on top (owner, 2026-12-26), not built:** a license and one SPECIAL point per piece, and a choice of mod on each: [`notes.md`](notes.md), "The system", and [`mods.md`](mods.md).
