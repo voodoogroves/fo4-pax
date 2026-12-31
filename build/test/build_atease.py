@@ -6,7 +6,8 @@
 Power armor is its own race, and a race can use furniture only through an animation entry that names that furniture's keyword. This copies the human
 entries (HumanRaceSubGraphData) into PowerArmorRace, each asking for a keyword of ours on the actor, which PAX:AtEaseTest.Learn gives the player.
 The sleeping bag is the control: its entry asks for nothing, so it should always work. If it works and a bed does not, the lock is at fault, not the entry.
-The animations are the human ones, so sitting and crafting may look wrong. Needs only Fallout4.esm. It edits the power armor race: only one mod's edit
+Sitting uses the human animations, which tear the shoulders off the suit (played 2026-12-31); the game has no sitting one for power armor.
+The benches use the game's own power armor animations instead (BENCHES), a different one each to compare. Needs only Fallout4.esm. It edits the power armor race: only one mod's edit
 of that counts, so never a part of PAX.esp. Design: docs/training/always-armored.md. Game-derived output: keep it out of git.
 """
 import struct
@@ -24,6 +25,12 @@ LOCKED = {
     AT_EASE: {"AnimFurnBedAnims", "AnimFurnChairSitAnims", "AnimFurnChairWithTable", "AnimFurnBarStool", "AnimFurnStoolWithBar", "AnimFurnCouch"},
     FINE: {"AnimFurnWorkbenchWeapons", "AnimFurnWorkbenchArmorA", "AnimFurnWorkbenchChemistryA", "AnimFurnCookingGroundPot", "AnimFurnWorkbenchCookingSpit",
            "AnimFurnWorkbenchCookingStove", "AnimFurnWoodCookingFire"},
+}
+MOVES = "Actors\\PowerArmor\\Animations\\Furniture\\"
+BENCHES = {                                              # each has EnterFromStand, PoseA_Idle1 and ExitToStand, the three a bench needs
+    "AnimFurnWorkbenchWeapons": "FixFurniture\\Stand_Hammer_Horizontal", "AnimFurnWorkbenchArmorA": "WeldingMedium", "AnimFurnWorkbenchChemistryA": "WallTerminal",
+    "AnimFurnCookingGroundPot": "RepairPowerArmor", "AnimFurnWorkbenchCookingSpit": "RepairPowerArmor", "AnimFurnWorkbenchCookingStove": "FixFurniture\\Stand_Wrench_Horizontal",
+    "AnimFurnWoodCookingFire": "RepairPowerArmor",
 }
 ENTRY = ("SAKD", "STKD", "SGNM", "SAPT", "SRAF")         # one animation entry: actor keywords, furniture keywords, behavior, folders, flags (last)
 THIRD_PERSON = bytes.fromhex("02000000")
@@ -51,6 +58,8 @@ def added():
         if len(target) != 1 or item[-1][1] != THIRD_PERSON or actor not in ([], ["Female"]):
             continue
         lock = next((k for k, names in LOCKED.items() if target[0] in names), None)
+        if target[0] in BENCHES:
+            item = [(t, (MOVES + BENCHES[target[0]]).encode() + b"\0") if t == "SAPT" else (t, d) for t, d in item]
         if lock or target[0] in CONTROL:
             out += ([("SAKD", struct.pack("<I", lock))] if lock else []) + item
             found.add(target[0])

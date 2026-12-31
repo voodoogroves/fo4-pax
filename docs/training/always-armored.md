@@ -60,9 +60,14 @@ Names other than the first two, and all requirements and points, are proposed. T
 - **Prior art needs F4SE:** Power Armor Recall System (Nexus 108813) lists it as a requirement. It takes 3 to 25% of the parked suit's core, more from farther away, with a 3 minute cooldown. So ours would have to find its own way, or be dropped.
 - **To find:** remembering the last frame, moving it with its pieces and core intact from a place that is not loaded, and draining part of a core (Kaiju's notes ask that too).
 
-## The first test: built 2026-12-31, not played
+## The first test: played 2026-12-31, it works
 
-`build/test/atease.sh` makes `PAXAtEase.esp` in the MO2 mod "PAX Training Test": the human entries copied to the power armor race, third person only, with the human animations. Beds, chairs, stools and couches ask for one keyword, crafting benches for another; `cgf "PAX:AtEaseTest.Learn"` gives both, `Forget` takes them back. The sleeping bag asks for nothing, so it is the control: if it works and a bed does not, the lock is at fault.
+`build/test/atease.sh` makes `PAXAtEase.esp` in the MO2 mod "PAX Training Test": the human entries copied to the power armor race, third person only. Beds, chairs, stools and couches ask for one keyword, crafting benches for another; `cgf "PAX:AtEaseTest.Learn"` gives both, `Forget` takes them back. The sleeping bag asks for nothing, so it is the control: if it works and a bed does not, the lock is at fault.
+
+**Played (owner, 2026-12-31):** a floor mattress, a bunk bed, the first workshop bed and a sleeping bag all work, and so do chairs, benches to sit on, couches and crafting. Sitting and crafting look wrong: the shoulders fly away. Not reported: whether beds refuse before `Learn`, and the rest bonus.
+
+- **Crafting, second round (built, not played):** the benches now use the game's own power armor clips, a different one each to compare: weapons hammering, armor welding, chemistry the wall terminal, stove a wrench, other cooking the suit repair. The list is `BENCHES` in `build/test/build_atease.py`.
+- **Chairs:** the base game's animation archive has no sitting clip for power armor, so they need a clip of our own.
 
 ## Test first
 
