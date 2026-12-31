@@ -4,7 +4,7 @@ Imported by build_plugin.build(). Words: docs/training/text.md. Design: docs/lor
 No script runs while you play: every effect is a perk entry or an ability with the condition "wears ArmorTypePower", which is true in a bare frame too
 (played 2026-12-27). A page shows only one text, the first that fits, so each state has a full text of its own. Confirm runs PAX:Training.Learn through
 the terminal's fragment script; check() stops the build if the numbers there are not the ones here.
-Price (owner, 2026-12-28): one Peace Dividend each. A dividend is bought with a point of any SPECIAL stat from 2 to 10 and refunded as a perk point; the count is
+Price (owner, 2026-12-28): one Peace Dividend each, but two for Looming Presence, because it grows (2026-12-31): PRICE. A dividend is bought with a point of any SPECIAL stat from 2 to 10 and refunded as a perk point; the count is
 our own global, because no script can read the game's unspent perk points (docs/perks/points.md).
 Ids: 0x03000C00 to 0x03000C0F, 0x03000C3F to 0x03000C41 and 0x03000C60 to 0x03000C6C (dividends); never reused. Retired: 0x03000C02, 0x03000C05 and 0x03000C06, Guard Stance (played, then replaced by Blast Drill,
 owner, 2026-12-27: the shields keep Braced and a suit should not repeat a training). No helmet is needed to train (owner, 2026-12-27).
@@ -32,7 +32,7 @@ GET_GLOBAL_VALUE = 74
 SPECIAL = {0x2C2: "Strength", 0x2C3: "Perception", 0x2C4: "Endurance", 0x2C5: "Charisma", 0x2C6: "Intelligence", 0x2C7: "Agility", 0x2C8: "Luck"}
 LOWEST, HIGHEST = 1.0, 10.0                              # a stat can be invested above the first, up to the second: the perk chart sells none back above 10
 
-# key in text.md: (our perk, the perk it needs, that perk's name). Each costs one Peace Dividend.
+# key in text.md: (our perk, the perk it needs, that perk's name). What each costs: PRICE.
 ROWS = {
     "stability compensators": (0x03000C00, 0x0004C92D, "AdamantiumSkeleton01", "Adamantium Skeleton 1"),
     "crushing blows": (0x03000C01, 0x00065DF9, "Basher01", "Basher 1"),
@@ -41,6 +41,7 @@ ROWS = {
     "fire suppression": (0x03000C04, 0x000CA99D, "Refractor01", "Refractor 1"),
     "looming presence": (0x03000C40, 0x0004A0D6, "HeavyGunner01", "Heavy Gunner 1"),
 }
+PRICE = {key: 2 if key == "looming presence" else 1 for key in ROWS}      # Peace Dividends; the same numbers are in PAXTraining.psc, and check() compares them
 IGNORED_ARMOR, BLAST, STEADIER = 0.10, 0.75, 0.04       # Crushing Blows, Blast Drill (what is left of the damage), Servo Control
 STAGGER, TARGET_ARMOR, SCOPE, SPELL_MAGNITUDE, EXPLOSION, PERSUASION = 0x21, 0x25, 0x66, 0x29, 0x7C, 0x5F      # perk entry points
 SET, ADD, MULTIPLY = 1, 2, 3                             # what an entry does with its number
@@ -89,8 +90,8 @@ def check():
     if (padded["DATA"], padded["EPFD"]) != (bytes((EXPLOSION, MULTIPLY, 1)), struct.pack("<f", BLAST)):
         raise SystemExit("FAIL: Padded is not as expected")
     source = (SOURCES / "Fragments/Terminals/PAXTraining.psc").read_text()
-    pays = re.findall(r"Function Fragment_Terminal_(\d\d)\(.*?PAX:Training\.Learn\((0x\w+)\)", source, re.S)
-    if [(int(n), int(p, 16)) for n, p in pays] != [(n + 1, row[0] & 0xFFF) for n, row in enumerate(ROWS.values())]:
+    pays = re.findall(r"Function Fragment_Terminal_(\d\d)\(.*?PAX:Training\.Learn\((0x\w+), (\d+)\)", source, re.S)
+    if [(int(n), int(p, 16), int(price)) for n, p, price in pays] != [(n + 1, row[0] & 0xFFF, PRICE[key]) for n, (key, row) in enumerate(ROWS.items())]:
         raise SystemExit("FAIL: PAXTraining.psc does not match the trainings in build/training.py")
     from cherrybomb import GAME, esp
     names = {i: esp.edid(f) for _, i, f in esp.records(str(GAME), {"AVIF"}) if i in SPECIAL}
@@ -190,17 +191,19 @@ def with_count(words, conditions=()):
 def page(n, key):
     perk, needs, _, needs_name = ROWS[key]
     words = WORDS[key]
-    offer = "%s Costs 1 Peace Dividend. Needs %s." % (words["description"], needs_name)
+    price = PRICE[key]
+    offer = "%s Costs %d Peace Dividend%s. Needs %s." % (words["description"], price, "" if price == 1 else "s", needs_name)
     new, out = on_player(HAS_PERK, perk, 0.0), on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 0.0)
     ready = on_player(HAS_PERK, needs, 1.0)
-    can = [new, out, ready, have(1.0, AT_LEAST)]
+    can = [new, out, ready, have(float(price), AT_LEAST)]
     return terminal(PAGES[n], "PAXTrainingPage%d" % (n + 1), words["name"], "Advanced Training", [
         (offer, can),
         (words["description"] + " Learned. See Perks in your Pip-Boy.", [on_player(HAS_PERK, perk, 1.0)]),
         (offer + " Get out of your power armor first.", [new, on_player(WORN_HAS_KEYWORD, POWER_ARMOR, 1.0)]),
         (offer + " You don't have that perk yet.", [new, out, on_player(HAS_PERK, needs, 0.0)]),
         (offer + " You have none. Invest a SPECIAL point under Peace Dividends.", [new, out, ready, have(0.0)]),
-    ], [("Confirm training (-1 Dividend)", 6, n + 1, 0, can), ("Return", 5, 10, 0, [])], fragment(n + 1))
+        *[(offer + " You have only %d. Invest a SPECIAL point under Peace Dividends." % n, [new, out, ready, have(float(n))]) for n in range(1, price)],
+    ], [("Confirm training (-%d Dividend%s)" % (price, "" if price == 1 else "s"), 6, n + 1, 0, can), ("Return", 5, 10, 0, [])], fragment(n + 1))
 
 
 def held(stat, rows, yes):
@@ -254,7 +257,7 @@ def groups():
         text("EDID", "PAXTraining" + key.title().replace(" ", "")), text("FULL", WORDS[key]["name"]), text("DESC", WORDS[key]["description"]),
         sub("DATA", bytes((0, 0, 1, 0, 0))), does[key]])) for key in ROWS]
     training = terminal(TRAINING_MENU, "PAXTrainingMenu", "Advanced Training", "Advanced Training", 
-        with_count("Each one costs a Peace Dividend. They work in any power armor, even a bare frame."),
+        with_count("Each one costs Peace Dividends; its page says how many. They work in any power armor, even a bare frame."),
         [(WORDS[DIVIDEND_WORDS]["name"], 4, 20, DIVIDEND_PAGE, [])] + [(WORDS[key]["name"], 4, n + 1, PAGES[n], []) for n, key in enumerate(ROWS)] + [("Return", 5, 10, 0, [])])
     menu = terminal(MENU, "PAXMasterMenu", tape, tape, [(tapes.say("first page"), [])], tapes.menu_items(("Advanced Training", TRAINING_MENU)))
     own = {"EDID": b"PAXMasterTape\0", "FULL": tape.encode() + b"\0"}

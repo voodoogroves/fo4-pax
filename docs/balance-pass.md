@@ -79,7 +79,7 @@ Every suit's section has moved to its sheet.
 
 **One rank each** (owner). Every training is our own perk with a "wearing power armor" condition, no script and no F4SE. Being our own copy is what lets it add to a suit's version: the vanilla Pneumatic is a one-rank perk, so a second one should add nothing.
 
-**Each costs one Peace Dividend** (owner, 2026-12-28; [`perks/points.md`](perks/points.md)), not a fixed stat.
+**Each costs one Peace Dividend, Looming Presence two because it grows** (owner, 2026-12-28 and 2026-12-31; [`perks/points.md`](perks/points.md)), not a fixed stat.
 
 | Training | Copy of | Effect | Needs |
 |---|---|---|---|

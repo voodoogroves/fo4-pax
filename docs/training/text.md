@@ -3,7 +3,7 @@
 Edit the words after each colon. Keep every text on one line.
 
 - `word` is the tape's name in your inventory. `name` is the training's name on the tape and in the Pip-Boy. `description` shows in both places.
-- The build adds the cost and the perk it needs after the description on the tape ("Costs 1 Peace Dividend. Needs Adamantium Skeleton 1."), so leave them out here.
+- The build adds the cost and the perk it needs after the description on the tape (for example "Costs 1 Peace Dividend. Needs Adamantium Skeleton 1."), so leave them out here.
 - `abilities` is the plan in plain words. It does not show in the game.
 - `peace dividends` is the shop: `description` is the explainer, `invest` and `refund` are its two pages. The build adds "You have 2 Peace Dividends." after each.
 - To see a change: close the game, then run `build/text-quick.sh`.

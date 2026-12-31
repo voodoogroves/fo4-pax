@@ -2,11 +2,13 @@
 
 From a chat on the phone, 2026-12-28. **Options, not decisions: nothing is built or tested, and the owner has not picked when.** **(owner)** the owner's idea; **(proposed)** the assistant's.
 
+**First: At Ease and Fine Manipulation (owner, 2026-12-31: the most useful two), chairs included.**
+
 **The idea (owner):** trainings that save hassle instead of multiplying damage. They let you stay in the suit, and stop you losing it.
 
 | Training | What it does | Needs | Points | From |
 |---|---|---|---|---|
-| **At Ease** | Sleep in beds without leaving your power armor, with the same benefit | Strong Back 1 | 1 | owner; chairs, to wait, proposed |
+| **At Ease** | Sleep in beds, and sit in chairs, without leaving your power armor; sleep gives the same benefit | Strong Back 1 | 1 | owner; that chairs belong to this one is proposed |
 | **Fine Manipulation** | Use crafting benches in power armor | Armorer 1 | 1 | owner |
 | **Keyed Ignition** | When you step out, nobody else can take the suit, even with a core in it | open | 1 | proposed |
 | **Core Return** | The fusion core goes back to your inventory when you step out | open | 1 | proposed; mostly the same job as Keyed Ignition |

@@ -10,15 +10,15 @@ GlobalVariable Function Dividends() global
 	return Ours(0xC60) as GlobalVariable
 EndFunction
 
-; Confirm: one dividend for the perk. The page already hides Confirm when this would fail. Paid first, so a second press finds nothing to spend.
-Function Learn(int perkId) global
+; Confirm: the price in dividends for the perk. The page already hides Confirm when this would fail. Paid first, so a second press finds nothing to spend.
+Function Learn(int perkId, int price) global
 	Actor player = Game.GetPlayer()
 	Perk training = Ours(perkId) as Perk
 	GlobalVariable held = Dividends()
-	if !training || player.HasPerk(training) || held.GetValue() < 1.0
+	if !training || player.HasPerk(training) || held.GetValue() < price
 		return
 	endif
-	held.SetValue(held.GetValue() - 1.0)
+	held.SetValue(held.GetValue() - price)
 	player.AddPerk(training)
 EndFunction
 
@@ -80,23 +80,23 @@ Function Need(int perkId) global
 	endif
 EndFunction
 
-; Console, for testing: take all six back, a dividend for each.
+; Console, for testing: take all six back, for their full price (build/training.py, PRICE).
 Function Reset() global
-	Forget(0xC00)
-	Forget(0xC01)
-	Forget(0xC3F)
-	Forget(0xC03)
-	Forget(0xC04)
-	Forget(0xC40)
+	Forget(0xC00, 1)
+	Forget(0xC01, 1)
+	Forget(0xC3F, 1)
+	Forget(0xC03, 1)
+	Forget(0xC04, 1)
+	Forget(0xC40, 2)
 	Status()
 EndFunction
 
-Function Forget(int perkId) global
+Function Forget(int perkId, int price) global
 	Actor player = Game.GetPlayer()
 	Perk training = Ours(perkId) as Perk
 	if player.HasPerk(training)
 		player.RemovePerk(training)
-		Dividends().SetValue(Dividends().GetValue() + 1.0)
+		Dividends().SetValue(Dividends().GetValue() + price)
 	endif
 EndFunction
 
