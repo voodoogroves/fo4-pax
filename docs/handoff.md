@@ -32,7 +32,9 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 
 [Kaiju](kaiju/handoff.md) (T-45, the raider boss) is a prototype and not in 1.0: the player's suit is in the plugin, its look and main effects played ([sheet](kaiju/sheet.md)); the boss is only planned.
 
-[Mercury](x01/handoff.md) (X-01, the overclock suit) is a concept and not in 1.0: its look is built, played and approved in the test mod `PAX2`; the mechanics are next.
+[Mercury](x01/handoff.md) (X-01, the overclock suit) is a concept and not in 1.0: its look is built, played and approved; the first abilities are being tested.
+
+**`PAX2` is the mod for Aegis, Kaiju and Mercury** (owner, 2026-12-31). Mercury is in it. **Aegis and Kaiju still have to move out of `PAX.esp`:** their records (`build/juggernaut.py`, `build/kaiju.py`), their scripts, which look things up in "PAX.esp" by name, and their models' steps in `build.sh`. Their ids change, so pieces in a save are lost. A session of its own.
 
 The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
 
@@ -47,7 +49,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 5. Sapper: rebuilt on a T-45, to be played ([handoff](sapper/handoff.md)). Pharos: only the words are left ([handoff](pharos/handoff.md)).
 6. **Tapes and training** are in `main` and played (owner, 2026-12-28): ten tapes in the world, every spot checked ([tape plan](collection/tape-plan.md)), in hazard orange and bone; six trainings, paid with Peace Dividends ([points](perks/points.md)). Left: the words, in a session of their own ([tapes](tapes/text.md), [training](training/text.md)).
 7. **The one check session:** [`play-session.md`](play-session.md). The five suits in the second look wait until they are settled; the other four, the tapes and the training can be checked any time.
-8. **The scavenger hunt:** in PAX with Pax's Place, played ([handoff](hunt/handoff.md)). The test plugin PAX2 now holds Mercury's look.
+8. **The scavenger hunt:** in PAX with Pax's Place, played ([handoff](hunt/handoff.md)). PAX2 is no longer free for tests.
 
 ## Not PAX
 
@@ -66,4 +68,3 @@ Tapes and the master holotape, the advanced training, and the scavenger hunt ([`
 - **Reshaping a built suit needs no launch:** its checks go on the list in [`play-session.md`](play-session.md), and everything is crafted and checked in one session at the end (owner, 2026-12-24). One change per round is only for fitting and modeling. Say what was played and what was not.
 
 ## Cleanup for later
-
