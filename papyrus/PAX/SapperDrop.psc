@@ -1,6 +1,6 @@
 Scriptname PAX:SapperDrop extends ActiveMagicEffect
-{Sapper's torso: a hit that finds the wearer under Low health uses a Stimpak, and a frag drops at their feet and goes off Fuse seconds later. No Stimpak, no frag: they are
-the only limit, as on Pharos (PAX:PharosFlash, which this follows). The fuse gives the Stimpak a head start on the blast, which hurts the wearer too.
+{Sapper's torso: a hit that finds the wearer under Low health uses a Stimpak, and one of their own frag grenades goes off at their feet Fuse seconds later. Each needs its
+own item and works without the other (owner, 2026-12-31); the supplies are the only limit, as on Pharos (PAX:PharosFlash, which this follows). The fuse gives the Stimpak a head start on the blast, which hurts the wearer too.
 Runs while the torso is worn: an effect of its worn enchantment (build/sapper.py).}
 
 ; Settings (script constants: changing them needs only a recompile)
@@ -14,6 +14,7 @@ int Property PauseTimer = 2 AutoReadOnly
 Actor wearer
 ActorValue health
 Potion stimpak
+Weapon frag
 Explosion blast
 bool active
 
@@ -24,8 +25,9 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	wearer = akTarget
 	health = Game.GetHealthAV()
 	stimpak = Game.GetForm(0x00023736) as Potion
+	frag = Game.GetForm(0x000EEBED) as Weapon          ; fragGrenade
 	blast = Game.GetForm(0x000E574F) as Explosion      ; fragGrenadeExplosion
-	If !health || !stimpak || !blast
+	If !health || !stimpak || !frag || !blast
 		Debug.Notification("Sapper drop: something is missing")
 		Return
 	EndIf
@@ -47,12 +49,18 @@ Event OnHit(ObjectReference akTarget, ObjectReference akAggressor, Form akSource
 	If !active
 		Return
 	EndIf
-	If !wearer.IsDead() && wearer.GetValuePercentage(health) < Low && wearer.GetItemCount(stimpak) > 0
+	bool heal = wearer.GetItemCount(stimpak) > 0
+	bool drop = wearer.GetItemCount(frag) > 0
+	If !wearer.IsDead() && wearer.GetValuePercentage(health) < Low && (heal || drop)
 		StartTimer(Pause, PauseTimer)
-		wearer.EquipItem(stimpak, false, true)
-		StartTimer(Fuse, FuseTimer)
+		If heal
+			wearer.EquipItem(stimpak, false, true)
+		EndIf
+		If drop
+			StartTimer(Fuse, FuseTimer)
+		EndIf
 		If Testing
-			Debug.Notification("Sapper drop: Stimpak used, frag out")
+			Debug.Notification("Sapper drop: Stimpak " + heal + ", frag " + drop)
 		EndIf
 	Else
 		RegisterForHitEvent(wearer)
@@ -64,7 +72,8 @@ Event OnTimer(int aiTimerID)
 		Return
 	EndIf
 	If aiTimerID == FuseTimer
-		If !wearer.IsDead()
+		If !wearer.IsDead() && wearer.GetItemCount(frag) > 0      ; still there: it may have been thrown since
+			wearer.RemoveItem(frag, 1, true)
 			wearer.PlaceAtMe(blast)
 		EndIf
 	ElseIf aiTimerID == PauseTimer

@@ -13,6 +13,8 @@ Updated: 2026-12-31. Branch `feature/sapper-second-look`, worktree `work/wt-sapp
 
 - **First play (owner, 2026-12-31):** the charge and wire spool on the belt clipped badly; both are off (`belt=1` in the mockup brings them back). Installed without them the same day.
 
+- **The frag comes out of the wearer's pack** (owner, 2026-12-31): the Stimpak and the frag are each checked first, separately. Take the torso off and on once after this update, so the script starts fresh.
+
 ## Next
 Play the checklist in the [sheet](sheet.md).
 
