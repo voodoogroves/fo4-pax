@@ -2,12 +2,12 @@
 """The Sapper T-45 set's records, for build_plugin.py: six craftable pieces, their locked mods and recipes (docs/sapper/sheet.md). Standard library.
 
 Each piece is a copy of a vanilla T-45 piece with our model (models/writesapper45.py: PAX\\Armor\\Sapper*.nif), the matching name ("T-45" reads the word in
-docs/sapper/text.md) and one default combination of mods, locked the usual way (build/kaiju.py): Lining C, one Misc mod or none, and the null material,
+docs/sapper/text.md) and one default combination of mods, locked the usual way (build/kaiju.py): Lining C, E on the legs, one Misc mod or none, and the null material,
 which materials.py swaps for his own.
   - torso: at low health a Stimpak, and a frag at the wearer's feet (papyrus/PAX/SapperDrop.psc);
   - helmet: the hazard sight (papyrus/PAX/SapperSight.psc), which lights up everything in the list `hazards` makes;
   - left arm: faster reload, Scrappy's effect; right arm: friends nearby take half damage from explosions (papyrus/PAX/SapperBlanket.psc casts `blanket`);
-  - left leg: Dense, in our copy of its Lining C; right leg: the T-45's own Calibrated Shocks;
+  - left leg: Dense, in our copy of its Lining E; right leg: the T-45's own Calibrated Shocks;
   - all six on: +1 Endurance (`endurance`, the game's Strength paint turned to the Endurance values vanilla has and never uses).
 Recipes: the T-45 piece, the vanilla recipes of its lining and mods, and what it wears.
 Ids: 0x03000955 to 0x03000958 (the torso's, and the naming rules for all six), then Sapper's block, 0x030009E0 to 0x03000A1F; never reused.
@@ -26,6 +26,7 @@ from supert45 import LINING_A, LINING_C, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES 
 
 TEXT = settext.read_text("sapper")
 NAMING, DENSE_LINING = 0x03000958, 0x030009EF
+LINING = {**LINING_C, "left leg": 0x182D19, "right leg": 0x182D19}      # Lining E on the legs: blasts mostly hit those (owner, 2026-12-31)
 SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x030009F6, 0x030009F7, 0x030009F8
 BLANKET_PERK, BLANKET_EFFECT, BLANKET_SPELL = 0x030009FB, 0x030009FC, 0x030009FD      # the script asks for the spell by number
 DROP_EFFECT, DROP_ENCH, COVER_EFFECT, COVER_ENCH = 0x03000A00, 0x03000A01, 0x03000A02, 0x03000A03
@@ -54,14 +55,14 @@ PIECES = {
 
 
 def dense_lining():
-    """Lining C for the leg with Dense's two effect entries added at the end (as juggernaut.dense_lining)."""
+    """Lining E for the leg with Dense's two effect entries added at the end (as juggernaut.dense_lining)."""
     borrowed = dict(vanilla("OMOD", DENSE))["DATA"][-48:]
     if [struct.unpack_from("<I", borrowed, at)[0] for at in (12, 36)] != [0x245B03, 0x245B02]:
         raise SystemExit("FAIL: the vanilla Dense mod is not as expected")
-    data = bytearray(dict(vanilla("OMOD", LINING_C["left leg"]))["DATA"] + borrowed)
+    data = bytearray(dict(vanilla("OMOD", LINING["left leg"]))["DATA"] + borrowed)
     struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + 2)
-    words = {"EDID": b"PAXSapperLiningDense\0", "FULL": b"Lining C, Dense\0", "DESC": b"Lining C armor with Dense plating: explosions hurt less.\0", "DATA": bytes(data)}
-    return record("OMOD", DENSE_LINING, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", LINING_C["left leg"])))
+    words = {"EDID": b"PAXSapperLiningDense\0", "FULL": b"Lining E, Dense\0", "DESC": b"Lining E armor with Dense plating: explosions hurt less.\0", "DATA": bytes(data)}
+    return record("OMOD", DENSE_LINING, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", LINING["left leg"])))
 
 
 def blanket():
@@ -151,7 +152,7 @@ def piece(vanilla_piece, vanilla_model, part):
     mods = [own_mod if m == vanilla_model else m for m in includes(vanilla_piece, vanilla_model) if m in OMODS]
     if mods.count(own_mod) != 1 or len(LINING_A.intersection(mods)) != 1 or mods.count(MISC_NULL) != 1:
         raise SystemExit("FAIL: %s: no model, lining or empty Misc slot to swap" % edid)
-    lining = DENSE_LINING if part == "left leg" else LINING_C[part]
+    lining = DENSE_LINING if part == "left leg" else LINING[part]
     mods = [lining if m in LINING_A else misc or m if m == MISC_NULL else m for m in mods]
     combination = struct.pack("<II", len(mods), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0) + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in mods)
     body, named = [], False
@@ -174,7 +175,7 @@ def piece(vanilla_piece, vanilla_model, part):
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]
         elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
             body.append(sub(tag, data))
-    total, perks = mod_costs({LINING_C[part], *priced})
+    total, perks = mod_costs({LINING[part], *priced})
     for item, n in extras:
         total[item] = total.get(item, 0) + n
     checks = sentry.perk_checks(perks, edid)
@@ -193,4 +194,4 @@ def groups():
     word = TEXT["general"]["word"]
     return worn() + sight() + blanket() + [
         ("OMOD", [m[0] for m in made] + [dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]), ("ENCH", [endurance()]),
-        ("INNR", [naming(NAMING, "PAXSapperTorsoNaming", {"T-45": word, "T-45c": word}, mod_words=False)])]      # Lining C reads "T-45c"
+        ("INNR", [naming(NAMING, "PAXSapperTorsoNaming", {"T-45": word, "T-45c": word, "T-45e": word}, mod_words=False)])]      # Lining C reads "T-45c", E "T-45e"

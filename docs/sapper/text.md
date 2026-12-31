@@ -10,7 +10,7 @@ Edit the words after each colon. Keep every text on one line.
 
 ## general
 word: Sapper
-recipe: Uses up the matching T-45 piece and the padding strapped to it, plus the parts for a Lining C and for any mod built in.
+recipe: Uses up the matching T-45 piece and the padding strapped to it, plus the parts for the lining and for any mod built in.
 material name: Bomb Squad Finish
 material: Wear all six pieces for +1 Endurance.
 
