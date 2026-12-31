@@ -47,6 +47,15 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - **Material: it should reflect Charisma (owner).** Proposed: our own, like the Black Goat's Nightfall: **+3 Charisma, all six pieces on** (0.5 a piece). It takes the place of a Charisma bonus on the crown, so it is not counted twice. The game's own Charisma paints give +1, and Bulwark has one of them (Minuteman). Name: **Carcosan Stone** (agreed 2026-12-31).
 - A Charisma bonus does not unlock perks, and **Charisma does not change the pacify chance** (read from the game's script, 2026-12-16). It helps speech and prices.
 
+### No core, and a mask that never breaks (owner's idea, agreed 2026-12-31: "appropriately creepy")
+- **Nothing powers him.** No fusion core drain, and if we can, no core needed. Where the core goes there is only smooth stone (proposed).
+  - **Never drains, likely:** the wearer's own drain rate, `PABatteryDamageRate` `0015A8B2`, at 0 while he is worn and put back after. Players report that 0 by console stops the drain *(web)*. It is on the player, not a global setting. Untested by us; check the jet pack, sprinting, VATS and getting hit.
+  - **Not needed, harder:** with no drain the suit still wants a core in it *(web, one mod's page)*. To try: he carries a hidden one of his own. It must not be possible to pull it out and sell it again and again. Companions already need none *(web)*.
+- **Only the mask (the helmet) never breaks (proposed).** The rest cracks and falls away as usual.
+  - **By piece:** very high health on that piece, the way Scrappy and Aegis have extra. It still wears, too slowly to matter. No true per-piece switch was found.
+  - **By wearer:** `PowerArmorPreventArmorDamageKeyword` `001EDF43`, which Paladin Danse has, stops wear on the whole suit. A script may be able to add it while he is worn; untested, and more than we want here.
+- **If a piece does not break, leave it at A (owner).** Read as the lining: the weakest level, A, and not F. So it protects little but never goes.
+
 ### Helmet
 - **It has to be able to wear a crown and a mask; if the helmet needs changing for that, we change it (owner).**
 - Proposed: a trimmed T-60 helmet. The crown is the Sign: two tall spires behind, two short ones in front, slightly wider. The mask covers the whole front, snout and lamp too: smooth, pale, dark eye holes, no mouth. Check the first-person view.
