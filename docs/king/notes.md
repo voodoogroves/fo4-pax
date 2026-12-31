@@ -69,7 +69,18 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 ### The Yellow Sign
 - Chambers never drew it. He gives only a clasp of black onyx with a symbol in gold that belongs to no human script *(web)*.
 - **Do not use the well-known three-armed swirl:** it is from the Call of Cthulhu game (Kevin Ross, 1989), and Chaosium says it needs their permission *(web)*. Draw our own.
-- **Ours (proposed):** a few uneven strokes that read as a crown, or as an empty chair with a tall broken back. Pax: "It's a chair."
+- **Ours (owner): four points.** Two large ones at the back, two shorter ones at the front, slightly wider than the back. Two or three bars join the tall ones, one or two the short ones. Simple line art; made with sticks, bones or metal spikes. A crown first, then an empty chair. Pax: "It's a chair."
+- **Sketches: [`sign.svg`](sign.svg).** Number 1, the plain one, where it is drawn or scratched; the real thing is **3 (sticks and bone) or 4 (metal spikes), not picked yet** (owner). Number 2 was turned down.
+- **Proposed:** the throne has the same shape at full size, so the Sign was a drawing of the throne all along. The plain mark is scratched at the asylum, on a note at Nahant Chapel, and faintly on Lonely Chapel's door.
+
+### The cloak (owner)
+- **Maxson's, in yellow instead of red, with the Brotherhood medallion made black with the gold four-pointed Sign.** Read as the unused cape in the game's files (under "Cloth"), not his battlecoat; the owner has not said otherwise.
+- **Two steps:** first made with no symbol, in dusty yellow or whatever our cloth color will be. Then the Sign is put on it.
+- To check: whether the medallion is painted on the cape or a piece of its own. The cape clips through most clothes *(web)*.
+
+### Yellow cloth or yellow armor
+- **If the cloth is yellow, the suit is draped in cloth. If the cloth and cape are just burlap or cotton, the armor is yellow (owner).**
+- **Proposed:** yellow cloth over dark armor, because it matches the cloak the player makes. Yellow armor with a few burlap rags is the backup, if the tabard test looks bad.
 
 ## The trail (order proposed; the hospital, asylum and scribbles are the owner's)
 Places are from wikis and general knowledge, not checked in the game.

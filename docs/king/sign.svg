@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="220" viewBox="0 0 570 220" font-family="sans-serif" font-size="14" text-anchor="middle">
+<title>The Yellow Sign: drawn, sticks and bone, metal spikes</title>
+<rect width="570" height="220" fill="#ffffff"/>
+<g fill="#17140f" stroke="#a8842c" stroke-width="3"><circle cx="100" cy="100" r="78"/><circle cx="285" cy="100" r="78"/><circle cx="470" cy="100" r="78"/></g>
+<g transform="translate(100 104)" stroke="#e2b53c" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-19 18L-22 -58M19 18L22 -58M-37 48L-40 -4M37 48L40 -4M-21 -36H21M-20 -18H20M-19 0H19M-38 26H38"/></g>
+<g transform="translate(285 104)" stroke="#e2b53c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-17 20L-21 -14L-18 -34L-25 -60M20 18L17 -10L23 -30L20 -50M-36 50L-39 22L-36 8L-43 -6M37 47L35 24L41 10L39 -1M-29 -33L29 -38M-27 -10L25 -14M-46 23L45 27M-43 39L42 36"/></g>
+<g transform="translate(470 104)" fill="#e2b53c"><path d="M-24 -62L-15 20H-23ZM25 -54L23 20H15ZM-44 -8L-33 50H-41ZM43 -2L41 50H33Z"/><path d="M-26 -37L25 -34V-30L-26 -32ZM-25 -19L25 -18V-13L-25 -14ZM-25 0L25 -1V4L-25 5ZM-46 25L46 23V29L-46 30Z"/></g>
+<g fill="#222222"><text x="100" y="204">1. Drawn</text><text x="285" y="204">3. Sticks and bone</text><text x="470" y="204">4. Metal spikes</text></g>
+</svg>
