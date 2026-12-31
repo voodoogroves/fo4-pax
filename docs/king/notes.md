@@ -1,6 +1,6 @@
 # The King in Yellow: a suit and a quest, ideas
 
-From the phone, 2026-12-30. **For 2.5 or 3.0 (owner). Nothing is built, checked or settled.** **(owner)** the owner said it or agreed; **(proposed)** the assistant's; *(web)* read on a mod page.
+From the phone, 2026-12-30. **PAX episode 3 (owner, 2026-12-31; episode 2 is Kaiju, Aegis and Mercury). Nothing is built or settled.** The darts, Dunwich, the royal voice lines and Maxson's cape were looked up in the game files on 2026-12-31: **[`lookups.md`](lookups.md)**, which wins over the guesses here. **(owner)** the owner said it or agreed; **(proposed)** the assistant's; *(web)* read on a mod page.
 
 The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black-goat.md)). From the old stories of Robert W. Chambers (1895), where a play drives whoever reads it mad.
 
@@ -244,7 +244,7 @@ Places are from wikis and general knowledge, not checked in the game.
 - Proposed, agreed 2026-12-31: only after the throne, while you wear the suit or he is near it, and only once or twice. He has no idea he did it.
 - **Everyone else is silent (proposed, agreed):** settlers stop talking when you walk in wearing him, or turn to face you.
 - **For the Deck to check (owner is asking it):**
-  1. Codsworth's King and Queen recordings: where the files are, and which title goes in front for a man and for a woman ("Mister King" is the owner's; the one with Queen is not known).
+  1. Codsworth's King and Queen recordings: where the files are, and which title goes in front for a man and for a woman (**answered 2026-12-31:** "Mister" or "Miss", with either name).
   2. Making him say one when it is not the player's own name. The game picks it from the name typed at the start. Playing a base game voice file from a script is the same open question as Big Brother's lines ([`../sets/notes.md`](../sets/notes.md), "Disguise voice lines").
   3. Search the game's dialogue text for "my king", "my queen", "my lord", "my lady" and "majesty", said to the player. A web search found none in Fallout 4.
   4. Quieting settlers' small talk and turning them to face the player, only while the suit is on, and undone cleanly after.
