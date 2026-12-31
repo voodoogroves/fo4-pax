@@ -14,6 +14,9 @@ Updated: 2026-12-27. Not in the first release. Look: [`notes.md`](notes.md), "Th
 1. **Finish playing the effects** (the legs, rebar, Medic Pump, HUD): the checklist in [`abilities.md`](abilities.md), "Built". Craft new pieces on the `PAX` tab, after `set PAXShowSingleSets to 1` in the console (his recipes are hidden from players since 2026-12-27); the test mod's do not carry over.
 2. **The shoulder guns:** 20 shots a gun in about 1.6 s, the owner likes the strength. Left: the guns' open lines in the checklist. `Testing` in `KaijuGuns.psc` shows messages. Then the effects on an NPC: [`abilities.md`](abilities.md), "Test first".
 3. **Finish the player's suit (owner, 2026-12-27):** built; what is left is the gaps in [`sheet.md`](sheet.md), mainly "only one, ever".
+4. **Check that both arms' punches land with both arms on** (noted 2026-12-30, from Black Goat; not tested on Kaiju). His arms are built as Black Goat's first ones were, a perk and a spell for each (`limbs()` in `build/kaiju.py`), and there only one arm's spell landed on a hit. The venom and the mark were each played and working, so it may be fine.
+   - **Check:** both arms on, punch one enemy: does it get the mark and also take the venom?
+   - **If only one lands:** one spell for both arms, each effect asking which arm is worn, as `punches()` in `build/whisperer.py` did at commit `6b3b512` (Black Goat has since gone vanilla). `PAX:BleedReadout` shows an enemy's losses each second.
 
 ## Know before touching it
 - Rebuild and install, game closed: `build/kaiju-quick.sh`, under a minute; `--records` for the plugin and script only. His sources are unpacked into the git-ignored `work/kaiju/src`.
