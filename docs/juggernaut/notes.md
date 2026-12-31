@@ -143,7 +143,7 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 | Trigger | In a fight, a grenade or missile is heading toward the wearer | Heading: proposed. The owner wants enemy fire only, if we can tell |
 | Shot | **One shoulder answers each threat:** its three tubes in quick succession, thump thump thump, then it resolves. The next threat gets the other shoulder. Right first | Owner |
 | Simpler version | Two shots, one from each shoulder: lower chance, maybe easier to code | Owner |
-| Hit | It blows up in the air, where it was | Owner |
+| Hit | It blows up in the air, where it was. **A real blast:** it hurts whoever is under it | Owner |
 | Miss | It goes through and lands where it was going | Owner |
 | Reload | A shoulder that has fired needs a while before it can fire again | Owner; each on its own timer: proposed |
 | Cost | AP: **it always fires all three, if there is enough AP for them.** Ammo was the other idea | Owner |
@@ -157,6 +157,7 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 | 40% | 78% | 64% |
 | 50% | 88% | 75% |
 
+- **If 78% plays too strong, drop to two shells (owner):** 64% is still far better than nothing. Proposed: make the number of shells a setting at the top of the script, and keep both from the same shoulder.
 - **Three from one side should be no harder to code than one from each (proposed):** `ReturnFire.psc` already has a point at each shoulder, three tube places a side, the aim and the thump. The pair would empty both shoulders at once, so nothing is left for a second threat.
 - **Why one quick burst:** a fast missile has to be found only once, not again for every shell.
 - **Whose shot it is:** as far as we know a script cannot ask a projectile who fired it without the script extender. So, two looks: getting closer and going to land near counts, going away does not. That leaves out the wearer's own shots and covers friends standing close. An ally's shot passing by could still be taken for a threat.
@@ -171,7 +172,6 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 4. What seven looks a second through a whole fight cost in frame rate. `papyrus/PAX/CatchTest.psc` is the place to start.
 
 **Open**
-- The burst in the air: the real explosion, which can still hurt whoever is under it, or a harmless one?
 - How near is too near to shoot at?
 - What counts: mini nukes, Molotovs, artillery, mines thrown by a script?
 - The numbers: chance, AP and reload time, once played.
