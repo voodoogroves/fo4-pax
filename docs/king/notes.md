@@ -198,7 +198,12 @@ Places are from wikis and general knowledge, not checked in the game.
 - **Drawings:** scraps lying face up with the Sign, a chair, a figure with too many shadows.
 - **A book:** the play. Act 1 is there from the start. Act 2 is blank, until it is not.
 - **The suit nearby:** left alone, he faces another way when you come back; a chair has been set in front of him; a scrap lies at his feet. Settlers and the settlement are never harmed.
-- **The last one ends it,** so it stays a story and not litter.
+- **The last three (agreed 2026-12-31; "nice and weird"). Not from Pax (owner):**
+  1. A stranger's note, in a hand you have never seen: "You can take it off now." Under it, in yours: "I'm not wearing it." (In the old play a stranger is told to unmask, and says he wears no mask.)
+  2. Act 2 of the book fills in, every line in your handwriting.
+  3. Your spouse's words in your handwriting: **"There you are. I saved you a seat."** The same words for Nate or Nora.
+- **Then nothing, ever again,** so it stays a story and not litter. The suit stops moving, and the last chair stays where it is, empty and facing him.
+- Why: the mask shows someone you lost, and the chair has been there all along (the Sign, the throne, the drawings). It never says whether they are out there or you wrote it yourself.
 - **An off switch** on the master tape, for those who have had enough.
 - To test: turning a parked suit while the player is away.
 
