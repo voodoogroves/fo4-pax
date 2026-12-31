@@ -19,4 +19,4 @@ From the phone, 2026-12-30. **Ideas only, for whoever builds the new look; the b
 Outside Parsons State Insane Asylum, instead of the transit center or the Museum of Witchcraft. Not checked: its guards, and the quest there.
 
 ## Later: the King in Yellow
-If there is a black goat, there has to be a king, in yellow (owner). A second madness suit, after 1.0 (proposed). Being talked through; nothing settled.
+If there is a black goat, there has to be a king, in yellow (owner). A second madness suit, after 1.0 (proposed). Its own page: [`../king/notes.md`](../king/notes.md).
