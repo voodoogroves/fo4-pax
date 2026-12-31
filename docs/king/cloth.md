@@ -1,26 +1,22 @@
 # The King's cloth: findings
 
-2026-12-31. A sketch: **nothing has been seen in the game.** The newest look is the belted robe below ("The robe"), shaped by the owner over four rounds of pictures; the final yes and the build are still open. (*read*) seen in the game's files; (*render*) seen only in our pictures. The idea behind it: [`notes.md`](notes.md), "Cloth".
+2026-12-31. A sketch: **nothing has been seen in the game.** The newest look is the belted robe below ("The robe"), shaped by the owner over four rounds of pictures; the owner had it built as a rough suit; the game decides. (*read*) seen in the game's files; (*render*) seen only in our pictures. The idea behind it: [`notes.md`](notes.md), "Cloth".
 
 ## Where it stands
 - **Drawn:** the robe, from every side and in five poses (`models/mockup_kingcloth.py`).
-- **Written as models:** only the older tabard, look B. The writer does not know the robe.
-- **Not made:** the `PAX3` plugin. Nothing is installed.
+- **Written as models:** the robe, by `models/writeking.py`, with the hood and crown ([`handoff.md`](handoff.md)). `writekingcloth.py` writes only the older tabard, look B; the new writer uses its helpers.
+- **Installed** in the test mod `PAX3`, not yet looked at.
 - **Kept out of git**, in this worktree's `work/`: the pictures (`work/renders/king-cloth/`: `7_robe3.png` standing, `8_robe3_poses.png`, `9_robe3_back_close.png`, `10_forearm.png` are the newest) and the study scripts (`work/king-cloth/`).
 
 **Said by the owner (2026-12-31)**
 - More than a tabard: cloth round the sides of the chest, a long moth-eaten strip down the front, a rag belt high on the waist, a split back with a rear piece, and shoulder cloth from under the upper plates, different on each side.
 - The opening round the wheel must not look like a symmetric window; it only has to clear the wheel.
 - The first short, clean front was turned down; so was a belt low enough to lie on the legs.
-- One forearm wrap, on the left, was asked for as a picture. Bare shins and a bare right forearm are the assistant's proposal, not yet answered.
+- One forearm wrap, on the left, was asked for as a picture. Bare shins and a bare right forearm are the assistant's proposal; the owner had it built that way.
 - The T-60 is the lean, not final. The test goes in `PAX3`, not `PAX2`.
 - The helmet and crown belong to [`crown.md`](crown.md); the cloth starts below the collar. Whether the two touch at the top of the back has not been looked at.
 
-**Next**
-1. The owner's yes on the look and on building it.
-2. Teach the writer the robe: the torso and both arms, two cloth textures, the spine and thigh bones on the torso, the plain copies for first person.
-3. Thin the cloth: 58,000 triangles in the mockup against 34,600 for the whole suit and frame, mostly from the fine cutting of the torn back edges.
-4. The `PAX3` plugin, the crown and the robe together if both are ready.
+**Next:** [`handoff.md`](handoff.md).
 
 ## The cloth: raider tents (base game, *read*)
 `setdressing/habitat/raidercamptentcloth01` to `07` (`Fallout4 - Meshes.ba2`), textures `HabitatCloth01` to `04`. Gray, so it takes our yellow by multiplying; folds, holes, loose threads and ragged edges are already in the texture.
@@ -46,14 +42,14 @@
 
 Colors: yellow 222, 168, 62; the gray in the pictures is only a tint, not the stone texture.
 
-### The robe (owner's direction, 2026-12-31; fourth round, waiting for a yes)
-`--look robe`, the default of the mockup. **The model writer does not make it yet:** the models on disk are still look B.
+### The robe (owner's direction, 2026-12-31; fourth round, the one built)
+`--look robe`, the default of the mockup. `models/writeking.py` writes it.
 
 - **Front, two layers:** a wide ragged cloth (07) round the sides of the chest, and over it the long moth-eaten strip (06, as in look A). The chest handles stick out through it.
 - **Belt:** a twisted rag with a knot and two loose ends, all the way round. Heights: 103 in front, 109 at the sides, 99 at the back, under the wheel. The thigh plates reach 106 at the sides, so a level belt lies on the legs; Strength in Steel's runs at about 102 in front and 107 at the sides. The band and knot are our own shape in the tent cloth's texture.
 - **Back:** two strips (06) cover the back up to the pipe, open round the wheel and close again below it. The opening is uneven on purpose: the wearer's right side comes in close to the wheel, the left is torn away higher up, and both edges are bitten ragged (`NEAR`, `WIDE`, `tear`). Nearest cloth at wheel height is 7.6 from the middle; the wheel reaches 7.4, so nothing may come closer. They end above the knee. A third piece (05) covers the backside from under the belt.
 - **Shoulders:** cloth over the whole lower shoulder plate, its top edge hidden under the upper one, ending above the elbow; a different one each side (05 right, 06 left). Under each, at the back, a second darker rag fills the gap toward the body (06 right, 05 left). All of it rides the pauldron bone, as both plates do. It belongs to the arm pieces, so the test needs arms too.
-- **Left forearm wrap** (mockup only, waiting for a yes): two ragged strips wound tight round the plate and a short torn end at the wrist, all on `LArm_ForeArm1`. The right forearm and both shins stay bare. The end is stiff: with the arm raised (`--pose aim`) it points along the forearm toward the hand, so it is kept short. To see in game: whether it gets in the way of a weapon in first person, and whether the forearm plate's second bone (`LArm_ForeArm_Armor`) ever moves apart from the first.
+- **Left forearm wrap:** two ragged strips wound tight round the plate and a short torn end at the wrist, all on `LArm_ForeArm1`. The right forearm and both shins stay bare. The end is stiff: with the arm raised (`--pose aim`) it points along the forearm toward the hand, so it is kept short. To see in game: whether it gets in the way of a weapon in first person, and whether the forearm plate's second bone (`LArm_ForeArm_Armor`) ever moves apart from the first.
 - **Front below the belt follows the thighs** (`--low legs`), split down the middle like a coat. On the spine (`--low spine`) the thighs came right through it in a crouch. This replaces the spine for that part in the table below.
 - **Two textures** (`HabitatCloth03` and `04`), so two materials.
 
@@ -97,12 +93,12 @@ The tabard's ties. The robe's differ where its section says so: the front below 
 1. That it loads, and that the two added spine bones work on a torso.
 2. Walk, crouch, sprint, jump: clipping, stiffness, hip sway.
 3. Getting in and out: the back stretching, and the hand reaching the wheel through the cloth.
-4. First person. The game has no first-person torso. Ours is the plain T-60 torso as `ClothTorso_1st.nif`; the name trick is proven on arms only.
+4. First person. The game has no first-person torso. `writeking.py` makes no first-person torso, as on our other suits; the tabard writer saves a plain one as `ClothTorso_1st.nif`, untested.
 5. The yellow in game light, and the cost of the cloth on the Deck.
 6. Cloth physics in power armor: still only what two mod pages say.
 
 ## The game test
-**Goes in a new test mod, `PAX3` (owner, 2026-12-31).** Needs first: its plugin. Not written yet. The plan below was made for the two tabard torsos ("Cloth, spine" and "Cloth, hatch"); with the robe, add its arms and look at the shoulder cloth and the forearm wrap in every step.
+**Goes in a new test mod, `PAX3` (owner, 2026-12-31).** Installed there now; what to look at is in [`handoff.md`](handoff.md). The plan below was made for the two tabard torsos ("Cloth, spine" and "Cloth, hatch"); with the robe, add its arms and look at the shoulder cloth and the forearm wrap in every step.
 
 Clean save, third person first, daylight, then a dark room. One torso, then the other:
 1. Stand and turn: does it look tied on? Any gaps, black or missing patches?

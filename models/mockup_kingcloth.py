@@ -33,14 +33,15 @@ LOOKS = {"strip": {"front": dict(cloth=6, hooks=(13.5, 132.5), long=1.12, turn=F
 
 
 def finer(part, longest):
-    """The part with every edge at most `longest`, texture places in between."""
+    """The part with every edge at most `longest`, texture places in between. `longest` may be a rule: it gets the edge's middle, so neighbors always agree."""
+    limit = longest if callable(longest) else lambda m: longest
     V, UV, T, mid = list(part["verts"]), list(part["uv"]), list(part["tris"]), {}
     while True:
         cut = {}
         for t in T:
             for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
                 e = (min(a, b), max(a, b))
-                if e not in cut and math.dist(V[a], V[b]) > longest:
+                if e not in cut and math.dist(V[a], V[b]) > limit(tuple((x + y) / 2 for x, y in zip(V[a], V[b]))):
                     cut[e] = len(V)
                     V.append(tuple((x + y) / 2 for x, y in zip(V[a], V[b])))
                     UV.append(tuple((x + y) / 2 for x, y in zip(UV[a], UV[b])))
@@ -175,6 +176,7 @@ ROBE = dict(under=dict(cloth=7, half=29.0, top=133.0, long=.49, turn=True, folds
 BELT, UNDER = (170, 122, 52), (196, 144, 54)
 # the left forearm. strips: height of the middle at its two ends (0 the wrist joint), the direction it starts in, turns, width, how far off the arm, a number for its tears, color
 FORE = dict(strips=((18.0, 2.5, 20, 4.2, 5.4, .3, 2, YELLOW), (4.5, 15.0, 75, 1.4, 3.8, 1.0, 9, UNDER)), end=dict(start=-38, cloth=6, half=3.4, top=3.5, long=1.6, turn=False, folds=.6, crop=.6, off=1.0))
+STEP = 3.4                                                # how finely the cloth is cut, in units; the torn edges are cut finer
 TURN = 120                                                # directions round the body: 0 is ahead, a quarter of them later is the wearer's right
 
 
@@ -331,7 +333,7 @@ def wrapped(wrap, name, start, cloth, half, top, long, turn, folds, col=YELLOW, 
     V = part["verts"]
     left, right = (max(V, key=lambda v: v[2] + s * v[1]) for s in (-1, 1))
     scale, middle, high = 2 * half / (right[1] - left[1]), (left[1] + right[1]) / 2, (left[2] + right[2]) / 2
-    part = finer(dict(part, verts=[((v[1] - middle) * scale * (-1 if turn else 1), 0.0, (high - v[2]) * scale * long) for v in V]), 2.2)
+    part = finer(dict(part, verts=[((v[1] - middle) * scale * (-1 if turn else 1), 0.0, (high - v[2]) * scale * long) for v in V]), STEP)
     if crop:                                               # only its lower part, with the ragged hem; the straight cut is hidden
         cut = crop * max(v[2] for v in part["verts"])
         keep = [t for t in part["tris"] if max(part["verts"][i][2] for i in t) > cut]
@@ -339,7 +341,7 @@ def wrapped(wrap, name, start, cloth, half, top, long, turn, folds, col=YELLOW, 
         at = {i: n for n, i in enumerate(used)}
         part = dict(part, verts=[(part["verts"][i][0], 0.0, max(0.0, part["verts"][i][2] - cut)) for i in used], uv=[part["uv"][i] for i in used], tris=[tuple(at[i] for i in t) for t in keep])
     if torn:                                               # its inner edge eaten away
-        part = tear(finer(part, 1.1), lambda v: half + way * v[0] - .05 - notch(v[2], *torn))
+        part = tear(finer(part, lambda m: 1.2 if half + way * m[0] < 9 else STEP), lambda v: half + way * v[0] - .05 - notch(v[2], *torn))
 
     def across(z, x):
         """How far from the middle a cloth point lies at a height."""
