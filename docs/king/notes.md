@@ -33,9 +33,14 @@ On the terminal at Pax's Place, with no explanation:
 
 ## Cloth: tabards and cloaks to look at (owner's idea)
 - **Moving cloth is probably out:** two mods say power armor takes no cloth physics from a crafted part, so their capes are tied by hand to the armor's own bones *(web)*. That is also how the Whisperer's drapes are made.
+- **Strength in Steel, Brotherhood T60 Overhaul** (owner's find; *(web)*, not opened): the closest to what he needs. Tabards, a cloth sash, a cape on the back, a hood. https://www.nexusmods.com/fallout4/mods/99283
+  - **Look at, if installed:** which bones the tabard and back cape are tied to; whether the hood is part of the helmet; crouch, sprint, getting in and out; first person.
+  - **First person:** pieces float there; a separate mod fixes it for this one and for Flag Capes V2: https://www.nexusmods.com/fallout4/mods/110715 . So check first person from the start.
+  - **Its models are not ours to use** without asking the author, PrincessAries (from a patch's page; the mod's own permissions were not seen in full).
+  - **Frame (proposed):** a T-60 for the King too: broad shoulders for cloth to hang from.
 - **Power Armor Flag Capes V2** *(web)*: capes for the left and right arms of every vanilla frame, in the arm's Misc slot. Its page says they go rigid and lift when the suit is opened. https://www.nexusmods.com/fallout4/mods/101931 . The first version was left arm only, because each frame needs its own weights: https://www.nexusmods.com/fallout4/mods/86169
 - **T-60 Shoulder Cape,** right arm version *(web)*: https://www.nexusmods.com/fallout4/mods/71589
 - **A cape model in the base game's own files,** which a modder thinks is unused *(web)*: https://www.nexusmods.com/fallout4/mods/3629 . Textures under `Armor/KnightUnderArmor`. Ours to use, unlike the mods' models.
 - Learn how they behave; make our own models.
 - **From the Whisperer** ([`../whisperer/notes.md`](../whisperer/notes.md)): its hood was tried many ways and parked, and vines tied to the wrong bone moved with the hips. Hang cloth from the shoulders, back and waist, tied to the chest and spine.
-- **To try first (proposed):** one tattered yellow tabard, front and back, on a plain suit: walk, crouch, sprint, get in and out.
+- **To try first (proposed):** one tattered yellow tabard, front and back, on a plain suit: walk, crouch, sprint, get in and out, and look in first person.
