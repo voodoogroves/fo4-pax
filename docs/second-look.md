@@ -138,7 +138,7 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 
 ## Sapper: the explosives suit, rebuilt on a T-45
 
-**A draft, from the phone, 2026-12-30. Not settled; do not build past the test below.**
+**Settled and built 2026-12-31 (owner):** [`sapper/sheet.md`](sapper/sheet.md) is right where it differs from the draft below. Not played yet. Material: +1 Endurance (owner), not Explosive Shielding (Dense already does that, owner) or Titanium Plating.
 
 **What was wrong (owner):** the Mr. Handy arm took a lot of time and is static and lifeless, and the two ideas, tools and bombs, never gelled. The fun parts of the first engineer idea (self repair, longer reach) needed the script extender.
 
@@ -149,7 +149,7 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 | Helmet | Bomb sight, no change | owner | Built |
 | Torso | At low health, use a Stimpak and drop a frag at your feet. As Pharos does with its flash | owner, "an option" | New |
 | Left arm | Faster reload: the launchers all reload slowly | owner | Built for Scrappy and Pharos; not played on the launchers |
-| Right arm | **Catch,** below | owner's idea | Test first |
+| Right arm | **Protect the people around you from explosions** (2026-12-31): friends nearby take half blast damage (proposed number). Replaces Catch, below | owner's idea | The protection is proven on a settler; the arm is not built |
 | Left leg | Dense, as on Aegis and Kaiju. Today on the left arm | owner asked for it on a leg | Built, moves |
 | Right leg | Calibrated Shocks. Today on the left leg | owner, "maybe" | Built, moves |
 
@@ -157,7 +157,15 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 - **Lost with the T-51:** the Railroad paint and its +1 Perception, which only that frame has. A T-45 needs another material.
 - **Look (proposed):** bomb disposal: a big collar, a thick chest, scorched paint, charges and wire on the belt. Nothing on the back.
 
-**Catch (owner's idea):** a thrown grenade that reaches you has a chance to be caught and kept.
+**Protecting friends (owner, 2026-12-31: "bomb disposal"; the wearer has Dense, "but Blake Abernathy may not have anything"):**
+- How (proposed): Pharos's beacon, 14 m, with another spell: one that gives friends a perk like Dense's. Read from the files: Dense is a perk, `mod_armor_Explosion2Perk` (`00245B04`), entry point 124 at x0.5. Vanilla has a second one, `VertibirdReduceExplosionDamage` (`0022B62C`), the same x0.5; who carries it was not looked up.
+- **Works (played 2026-12-31):** a living settler lost 141 to a frag with nothing, 66 with an 8 second spell that carries the perk, and 141 again once it was gone (he healed about 9 in between: 150 and 75). The plain spell is enough, no script on the friend. Records: `blanket` in `build/sapper.py`; the test itself is in git at `00e2b91`. Not tried: a real companion, or a spell cast again every few seconds.
+- It would also soften the wearer's own launchers and the dropped frag.
+- **Spare:** grenades near you fizzle out. The method is proven (below).
+
+**Test results, 2026-12-31 (played):** a thrown frag is found at once, about 7 looks a second, and deleting it stops it: neither of two exploded. Only the player's own throws were tried. A frag's bare explosion at the feet cost 150 of 295 health in a vault suit.
+
+**Catch (owner's idea; set aside 2026-12-31):** a thrown grenade that reaches you has a chance to be caught and kept.
 - How (proposed): in a fight, look for live grenades within about 2 m. On a catch, delete the live one, give the player that grenade, show a message. 50% to start. No throwing back by itself: the player throws it.
 - Not `OnHit`: that comes from the blast, too late *(expected, not tested)*. What bursts on contact, such as a Molotov, cannot be caught.
 - **The test, before anything else:** the sight already finds armed mines, which are projectile records. Add a thrown frag's projectile to its list and throw one. If it lights up in the air, try deleting it. Not known: whether the search sees grenades in flight, and whether it is fast enough.
