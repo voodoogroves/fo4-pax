@@ -18,7 +18,7 @@ from cherrybomb import vanilla
 from training import SOURCES, fragment, terminal
 
 SUITS = (("bulwark", "PAXSentry"), ("berserker", "PAXBerserker"), ("big brother", "PAXSuper"), ("cherry bomb", "PAXCherryBomb"), ("pack pouncer", "PAXBearOwl"),
-         ("dark whisperer", "PAXWhisp"), ("scrappy raider", "PAXScrap"), ("sapper", "PAXSapper"), ("pharos", "PAXPharos"))      # section in text.md, how its pieces' editor ids start
+         ("black goat", "PAXWhisp"), ("scrappy raider", "PAXScrap"), ("sapper", "PAXSapper"), ("pharos", "PAXPharos"))      # section in text.md, how its pieces' editor ids start
 FIRST_TAPE, FIRST_FLAG, FIRST_SECTION, INTRO, SPOILERS, FIRST_SPOILER, FIRST_SPOT = (
     0x03000C42, 0x03000C19, 0x03000C22, 0x03000C2B, 0x03000C2C, 0x03000C2D, 0x03000C36)
 TRAINING_FLAG, TRAINING_SPOILER, TRAINING_SPOT, TRAINING_TAPE, TRAINING = 0x03000C4B, 0x03000C4E, 0x03000C4F, 0x03000C50, "advanced training"

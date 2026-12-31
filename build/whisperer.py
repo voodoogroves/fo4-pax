@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Dark Whisperer (Bone / Horror / Glowing), six X-01 pieces: records for build_plugin.build() to merge, as build/bearowl.py.
+"""The Black Goat (the Dark Whisperer until 2026-12-30; files and ids keep the old name) (Bone / Horror / Glowing), six X-01 pieces: records for build_plugin.build() to merge, as build/bearowl.py.
 
 Each armor is a copy of the vanilla X-01 piece; its default combination swaps the vanilla model mod for our own mod (vanilla OMOD data,
 our model path) and Lining A for Lining C; the mod keywords are stripped (no mod slots). Recipes (PAX tab) use up the matching X-01 piece.
@@ -277,15 +277,15 @@ def layout():
     script also plays the aura) and the getaway. The helmet works on minds: the fear roar on a kill and +10 to the chance to pacify. The arms are stealth
     only; both legs are Sleek too."""
     pulse, pulse_on = script_effect(PULSE_EFFECT, "PAXWhispPulseEffect", "PAX:WhispererPulse", "Incite Pulse")
-    reach, reach_on = script_effect(REACH_EFFECT, "PAXWhispReachEffect", "PAX:WhispererReach", "Whisperer's Reach")
-    fear, fear_on = script_effect(ROAR_EFFECT, "PAXWhispRoarEffect", "PAX:WhispererRoar", "Whisperer's Roar")
+    reach, reach_on = script_effect(REACH_EFFECT, "PAXWhispReachEffect", "PAX:WhispererReach", "Black Goat's Reach")
+    fear, fear_on = script_effect(ROAR_EFFECT, "PAXWhispRoarEffect", "PAX:WhispererRoar", "Black Goat's Roar")
     return [pulse, reach, fear], [
-        worn(TORSO, "PAXWhispTorsoEnch", "Whisperer's Last Breath", pulse_on + getaway() + shared()),
-        worn(HELMET, "PAXWhispHelmetEnch", "Whisperer's Roar", fear_on + reach_on + shared()),
-        worn(LARM, "PAXWhispLArmEnch", "Whisperer's Hush", shared()),
-        worn(RARM, "PAXWhispRArmEnch", "Whisperer's Hush", shared()),
-        worn(LLEG, "PAXWhispQuiet%X" % LLEG, "Whisperer's Hush", shared(True)),
-        worn(RLEG, "PAXWhispQuiet%X" % RLEG, "Whisperer's Hush", shared(True))]
+        worn(TORSO, "PAXWhispTorsoEnch", "Black Goat's Last Breath", pulse_on + getaway() + shared()),
+        worn(HELMET, "PAXWhispHelmetEnch", "Black Goat's Roar", fear_on + reach_on + shared()),
+        worn(LARM, "PAXWhispLArmEnch", "Black Goat's Hush", shared()),
+        worn(RARM, "PAXWhispRArmEnch", "Black Goat's Hush", shared()),
+        worn(LLEG, "PAXWhispQuiet%X" % LLEG, "Black Goat's Hush", shared(True)),
+        worn(RLEG, "PAXWhispQuiet%X" % RLEG, "Black Goat's Hush", shared(True))]
 
 
 def roar():
@@ -307,7 +307,7 @@ def roar():
         body.append(sub(tag, data))
     expl = record("EXPL", ROAR_EXPL, b"".join(body))
     fear = record("ENCH", ROAR_FEAR, b"".join([
-        text("EDID", "PAXWhispRoarFear"), sub("OBND", bytes(12)), text("FULL", "Whisperer's Roar"),
+        text("EDID", "PAXWhispRoarFear"), sub("OBND", bytes(12)), text("FULL", "Black Goat's Roar"),
         sub("ENIT", dict(vanilla("ENCH", FRENZY_ENCH))["ENIT"]), u32("EFID", YAO_EFFECT),
         sub("EFIT", struct.pack("<fII", ROAR_MAGNITUDE, 0, ROAR_SECONDS))]))
     return expl, fear

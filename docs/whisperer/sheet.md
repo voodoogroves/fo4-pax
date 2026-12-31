@@ -1,8 +1,8 @@
-# Dark Whisperer: build sheet
+# Black Goat: build sheet
 
 **Job:** a quiet ambusher that spreads dread, with a way out when it goes wrong.
-**Frame:** X-01. **State:** new layout built, not played; locked.
-**Look:** very dark green, vines, horns, glowing plants, purple aura. Fixed.
+**Frame:** X-01. **State:** second look built and played, 2026-12-30; mechanics being rethought.
+**Look:** near-black brown armor, silver-grey dead wood, bleached bone: a stag antler and a ridged goat horn, skulls, an arm of teeth, lit candles, the old purple aura. Done (owner, 2026-12-30).
 
 | Piece | The one thing it does | From |
 |---|---|---|
@@ -18,7 +18,7 @@
 
 Why: Photovoltaic with the clock flipped, the opposite of Pharos (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: a copy of `EnchPA_PhotovotaicCoating` `0x0007C712` with its hours turned round: 18:00 to 6:00 instead of 6:00 to 18:00. Built 2026-12-26 (`build/materials.py`, `0x03000B64`), not played.
 
-No tether: every piece works without the Dark Whisperer torso.
+No tether: every piece works without the Black Goat torso.
 
 **Draft, 2026-12-30:** new effects and a look rebuilt from scratch by Opus. Not settled, do not build; the look brief is ready for rough mockups: [`../second-look.md`](../second-look.md).
 

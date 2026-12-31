@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Dark Whisperer's fixed very dark paint: a palette and four materials, from the player's game files. Standard library.
 
-  python3 -I makedark.py X01MATERIALS PALETTE.dds OUTDIR [green|purple]      write the palette and the four materials
+  python3 -I makedark.py X01MATERIALS PALETTE.dds OUTDIR [bark|green|purple]      write the palette and the four materials
   python3 -I makedark.py --nif IN.nif OUT.nif                               swap the X-01 material names in a plain nif (first-person arms)
 
 X01MATERIALS holds materials/actors/powerarmor/x1{arm,leg,body,helmet}01.bgsm (baunpack from Fallout4 - Materials.ba2); PALETTE.dds is
@@ -21,8 +21,9 @@ import sys
 VARIANTS = {
     "green": dict(hue=145, lo=0.016, hi=0.12, gamma=1.5, sat=0.50),       # about #0b1a12 in the middle
     "purple": dict(hue=275, lo=0.018, hi=0.13, gamma=1.5, sat=0.45),      # about #1a0d26 in the middle
+    "bark": dict(hue=26, lo=0.03, hi=0.24, gamma=1.15, sat=0.24),        # near-black brown, the second look (owner, 2026-12-30)
 }
-DEFAULT = "green"
+DEFAULT = "bark"
 MATERIALS = (("x1arm01", "PA_X01_DarkArm"), ("x1leg01", "PA_X01_DarkLeg"), ("x1body01", "PA_X01_DarkBody"),
              ("x1helmet01", "PA_X01_DarkHelmet"))        # vanilla material, ours
 # the name each nif spells (lower case), and ours

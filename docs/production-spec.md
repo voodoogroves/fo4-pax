@@ -27,7 +27,7 @@ Owner, 2026-12-30. The test: what happens if we ignore it?
 | Big Brother | T-45 | `super`, `supert45.py` | `PAXSuper*` |
 | Cherry Bomb | T-51 | `cherrybomb` | `PAXCherryBomb*` |
 | Pack Pouncer | X-01 | `bearowl` | `PAXBearOwl*` |
-| Dark Whisperer | X-01 | `whisperer` | `PAXWhisp*` |
+| Black Goat (was Dark Whisperer) | X-01 | `whisperer` | `PAXWhisp*` |
 | Bulwark | T-60 | `sentry` | `PAXSentry*` |
 | Berserker | T-60 | `berserker` | `PAXBerserker*` |
 | Sapper | T-51 | `sapper` | `PAXSapper*` |
