@@ -116,10 +116,11 @@ def keyword(edid):
 INTIMIDATION_1 = 0x001D02B5
 
 
-NO_SCIENCE = {"PAXSentryArmLeft", "PAXSentryArmRight", "PAXSentryHelm", "PAXBerserkerArmRight", "PAXBerserkerArmLeft", "PAXBerserkerHelm", "PAXKaijuArmLeft", "PAXKaijuArmRight"}     # the station lists two perks at most (owner, 2026-12-19): the arms drop Lining F's Science 1
+NO_SCIENCE = {"PAXSentryArmLeft", "PAXSentryArmRight", "PAXSentryHelm", "PAXBerserkerArmRight", "PAXBerserkerArmLeft", "PAXBerserkerHelm", "PAXKaijuArmLeft", "PAXKaijuArmRight", "PAXSapperTorso"}     # the station lists two perks at most (owner, 2026-12-19): the arms drop Lining F's Science 1
 
 
-ADD_PERK = {"PAXBerserkerHelm": INTIMIDATION_1, "PAXSentryHelm": INTIMIDATION_1}      # a perk asked for besides the mods' own: the two taunting helmets want Intimidation 1
+MEDIC_2 = 0x6FA1C                                          # Medic02: Sapper's torso asks for it instead of the Medic Pump's Science! 4 (owner, 2026-12-31)
+ADD_PERK = {"PAXBerserkerHelm": INTIMIDATION_1, "PAXSentryHelm": INTIMIDATION_1, "PAXSapperTorso": MEDIC_2}      # a perk asked for besides the mods' own: the two taunting helmets want Intimidation 1
 
 
 def perk_checks(perks, edid):

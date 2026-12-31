@@ -18,7 +18,6 @@ Play the checklist in the [sheet](sheet.md).
 
 ## Open for the owner
 - Should cars light up? A street has many.
-- The torso asks for Science! 4, late for an early suit.
 - The words in [`text.md`](text.md) are a first draft.
 
 New ids: next free in Sapper's block is `0x03000A06`.
