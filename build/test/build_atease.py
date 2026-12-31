@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Build PAXAtEase.esp, a throwaway test for two trainings: At Ease (beds and chairs in power armor) and Fine Manipulation (crafting benches).
+
+  python3 -I build/test/build_atease.py OUT.esp
+
+Power armor is its own race, and a race can use furniture only through an animation entry that names that furniture's keyword. This copies the human
+entries (HumanRaceSubGraphData) into PowerArmorRace, each asking for a keyword of ours on the actor, which PAX:AtEaseTest.Learn gives the player.
+The sleeping bag is the control: its entry asks for nothing, so it should always work. If it works and a bed does not, the lock is at fault, not the entry.
+The animations are the human ones, so sitting and crafting may look wrong. Needs only Fallout4.esm. It edits the power armor race: only one mod's edit
+of that counts, so never a part of PAX.esp. Design: docs/training/always-armored.md. Game-derived output: keep it out of git.
+"""
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from build_plugin import english_strings, group, record, sub, text, u32  # noqa: E402
+from cherrybomb import GAME, esp  # noqa: E402
+
+AT_EASE, FINE = 0x01000800, 0x01000801                   # our keywords
+POWER_ARMOR_RACE, HUMAN_ENTRIES = 0x0001D31E, 0x00166729
+CONTROL = {"AnimFurnFloorBedAnims"}
+LOCKED = {
+    AT_EASE: {"AnimFurnBedAnims", "AnimFurnChairSitAnims", "AnimFurnChairWithTable", "AnimFurnBarStool", "AnimFurnStoolWithBar", "AnimFurnCouch"},
+    FINE: {"AnimFurnWorkbenchWeapons", "AnimFurnWorkbenchArmorA", "AnimFurnWorkbenchChemistryA", "AnimFurnCookingGroundPot", "AnimFurnWorkbenchCookingSpit",
+           "AnimFurnWorkbenchCookingStove", "AnimFurnWoodCookingFire"},
+}
+ENTRY = ("SAKD", "STKD", "SGNM", "SAPT", "SRAF")         # one animation entry: actor keywords, furniture keywords, behavior, folders, flags (last)
+THIRD_PERSON = bytes.fromhex("02000000")
+LOCALIZED = ("FULL", "DESC", "FMRN")
+
+
+def entries(fields):
+    out, now = [], []
+    for tag, data in fields:
+        if tag in ENTRY:
+            now.append((tag, data))
+            if tag == "SRAF":
+                out.append(now)
+                now = []
+    return out
+
+
+def added():
+    """The human entries we want: third person, for anyone or for women, with our keyword in front."""
+    keywords = {i: esp.edid(f) for _, i, f in esp.records(str(GAME), {"KYWD"})}
+    races = {i: f for _, i, f in esp.records(str(GAME), {"RACE"})}
+    out, found = [], set()
+    for item in entries(races[HUMAN_ENTRIES]):
+        actor, target = ([keywords.get(struct.unpack("<I", d)[0]) for t, d in item if t == tag] for tag in ("SAKD", "STKD"))
+        if len(target) != 1 or item[-1][1] != THIRD_PERSON or actor not in ([], ["Female"]):
+            continue
+        lock = next((k for k, names in LOCKED.items() if target[0] in names), None)
+        if lock or target[0] in CONTROL:
+            out += ([("SAKD", struct.pack("<I", lock))] if lock else []) + item
+            found.add(target[0])
+    missing = (CONTROL | set().union(*LOCKED.values())) - found
+    if missing:
+        raise SystemExit("FAIL: no human entry for %s" % sorted(missing))
+    return races[POWER_ARMOR_RACE], out
+
+
+def build():
+    race, new = added()
+    strings = english_strings()
+    last = max(n for n, (tag, _) in enumerate(race) if tag == "SRAF") + 1
+    body = b""
+    for tag, data in race[:last] + new + race[last:]:
+        if tag in LOCALIZED and len(data) == 4:          # the game's file keeps these words in a string table; ours has none
+            key = struct.unpack("<I", data)[0]
+            data = strings[key] + b"\0" if key else b"\0"
+        body += sub(tag, data)
+    words = [record("KYWD", form, text("EDID", edid) + u32("CNAM", 0x00FFFFFF) + u32("TNAM", 0)) for form, edid in ((AT_EASE, "PAXTestAtEase"), (FINE, "PAXTestFineManipulation"))]
+    groups = [group("KYWD", words), group("RACE", [record("RACE", POWER_ARMOR_RACE, body)])]
+    header = record("TES4", 0, sub("HEDR", struct.pack("<fiI", 1.0, 5, 0x802)) + text("CNAM", "voodoogroves") + text("MAST", "Fallout4.esm") + sub("DATA", bytes(8)), flags=0x200)
+    return header + b"".join(groups)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    with open(sys.argv[1], "xb") as f:
+        f.write(build())
+    print(sys.argv[1])

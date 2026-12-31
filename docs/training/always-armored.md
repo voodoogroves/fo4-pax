@@ -1,6 +1,6 @@
 # Always armored: convenience training options
 
-From a chat on the phone, 2026-12-28. **Options, not decisions: nothing is built or tested, and the owner has not picked when.** **(owner)** the owner's idea; **(proposed)** the assistant's.
+From a chat on the phone, 2026-12-28. **Options, not decisions: only a test of the first two is built, nothing is played, and the owner has not picked when.** **(owner)** the owner's idea; **(proposed)** the assistant's.
 
 **First: At Ease and Fine Manipulation (owner, 2026-12-31: the most useful two), chairs included.**
 
@@ -59,6 +59,10 @@ Names other than the first two, and all requirements and points, are proposed. T
 
 - **Prior art needs F4SE:** Power Armor Recall System (Nexus 108813) lists it as a requirement. It takes 3 to 25% of the parked suit's core, more from farther away, with a 3 minute cooldown. So ours would have to find its own way, or be dropped.
 - **To find:** remembering the last frame, moving it with its pieces and core intact from a place that is not loaded, and draining part of a core (Kaiju's notes ask that too).
+
+## The first test: built 2026-12-31, not played
+
+`build/test/atease.sh` makes `PAXAtEase.esp` in the MO2 mod "PAX Training Test": the human entries copied to the power armor race, third person only, with the human animations. Beds, chairs, stools and couches ask for one keyword, crafting benches for another; `cgf "PAX:AtEaseTest.Learn"` gives both, `Forget` takes them back. The sleeping bag asks for nothing, so it is the control: if it works and a bed does not, the lock is at fault.
 
 ## Test first
 
