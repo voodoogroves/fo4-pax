@@ -2,7 +2,7 @@
 
 One mod per piece, on top of the piece's own bonus. Why and how it unlocks: [`notes.md`](notes.md), "The system". Nothing here is built or tested. Started in chat, 2026-12-26; perks are the assistant's suggestions unless marked (owner), and most are still blank.
 
-**Preloads since 2026-12-31:** Sealed Suit, Kinetic Dynamo, Optimized Bracers on both arms, Calibrated Shocks on both legs ([`notes.md`](notes.md), "The layout for PAX 2"). The rows below are the swaps.
+**Preloads since 2026-12-31:** Sealed Suit on the helmet, Kinetic Dynamo on the torso; arms and legs come empty for the player to choose (owner) ([`notes.md`](notes.md), "The layout for PAX 2"). The rows below are the swaps.
 
 To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Direction" is only a guide to what a build would pick.
 

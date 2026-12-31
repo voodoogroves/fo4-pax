@@ -138,11 +138,13 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 |---|---|---|
 | Helmet | **Anti-missile launchers** (owner), next section. Was return fire | Sealed Suit ([`../roadmap.md`](../roadmap.md)); Targeting HUD as a swap (owner agreed) |
 | Torso | Countermeasures, no change | Kinetic Dynamo, its usual slot (owner). Core Assembly as a swap, so never both (proposed) |
-| Left arm | Ram plate, no change | Optimized Bracers (proposed) |
-| Right arm | **Marks whoever shoots you** (owner's idea of 2026-12-26, agreed here). Was Reactive Plates | Optimized Bracers (proposed) |
-| Left leg | Dense, no change | Calibrated Shocks (proposed) |
-| Right leg | Stagger reduction, no change | Calibrated Shocks (proposed) |
+| Left arm | Ram plate, no change | Empty, the player chooses (owner) |
+| Right arm | **Marks whoever shoots you** (owner's idea of 2026-12-26, agreed here). Was Reactive Plates | Empty (owner) |
+| Left leg | Dense, no change | Empty (owner) |
+| Right leg | Stagger reduction, no change | Empty (owner) |
 
+- **Arms and legs come empty (owner):** the suit does not need them for its core job, so we do not pre-seed the player's options. It also fits the story: Aegis is found with only the helmet and torso converted.
+- **The arms' look stays (owner):** both forearms with the three tank pods, which "looked good". They no longer stand for Reactive Plates. Braced still waits for a real shield.
 - **Reactive Plates are out (owner):** half the damage back is far too strong for a limb. The self-heal in the countermeasures is fine for a defensive suit.
 - **Kinetic Dynamo feeds the launchers:** getting hit gives the AP that shoots missiles down.
 - **No blast blanket (owner):** auras like that stay with Sapper and Pharos.

@@ -22,7 +22,7 @@ Updated: 2026-12-31 (plan only, from a phone chat). Last build 2026-12-26. Workt
 3. The gold trim looks good in game (owner, 2026-12-26). Paint: `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 4. **Newest plan (owner, 2026-12-28), after 1.0, not built:** Aegis is converted from a T-51 with Pax's notes, helmet and torso already done when found: [`notes.md`](notes.md), "Aegis as a conversion".
 5. **Design in progress, no build until the owner says so:** the seven-point unlock system ([`notes.md`](notes.md), "The system") and the mod list the owner edits ([`mods.md`](mods.md)).
-6. **The new layout, two things a piece (owner, 2026-12-31), not built:** the right arm marks whoever shoots you instead of Reactive Plates, and every piece has a preload: [`notes.md`](notes.md), "The layout for PAX 2".
+6. **The new layout, two things a piece (owner, 2026-12-31), not built:** the right arm marks whoever shoots you instead of Reactive Plates, the helmet and torso have a preload, and the arms and legs an empty slot: [`notes.md`](notes.md), "The layout for PAX 2".
 
 7. **New plan for the helmet (owner, 2026-12-31), not built:** the shoulder launchers shoot down grenades and missiles. Return fire's script and records are kept for another use. Test that a script can find an enemy's missile in flight before building anything: [`notes.md`](notes.md), "Anti-missile launchers".
 
