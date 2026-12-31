@@ -12,15 +12,14 @@ Updated: 2026-12-31. Everything decided and every look round: [`notes.md`](notes
 **Chrome body, white armor plates; helmet unchanged.** Chrome: shoulder skirts, upper arms, back, hips and hip plates, the riveted thigh panel, knee discs, the lower back of the calves, heels. Chrome on the raised plates instead was played beside it and not chosen. Any plate can change sides: `LOOKS` in `models/mercuryplates.py`, which also draws the suit.
 
 ## Next: the mechanics, after the color (owner)
-**Every piece gets two things,** as Mercury, Kaiju and Aegis are end-game suits (owner, 2026-12-31). The second one on each piece is not designed; the arms wait for that.
-The owner has ideas for them and will bring them.
+**Every piece gets two things,** as Mercury, Kaiju and Aegis are end-game suits (owner, 2026-12-31). **The second ones are settled (2026-12-31), and several first ones moved:** the table in [`notes.md`](notes.md), "Abilities". Next build: that table. The test build described below has the old places.
 1. Read "Abilities" in [`notes.md`](notes.md): the table, and what is the owner's and what is only proposed.
 2. **Try the risky ones first:** a test build is in `PAX2` since 2026-12-29, **partly played**. Craft new pieces, as old ones have no effects.
    - **Chest:** the Chinese Stealth Suit's cloak, as in the Assaultron frame's Infiltration Systems (owner): 50 while sneaking with AP left, and it drains 2 AP only while moving. The first build's free cloak was too strong (owner, 2026-12-31). **Played, works (owner, 2026-12-31):** it drains AP and the fusion core, and stops when AP runs out. **Left leg:** melee in VATS reaches twice as far, only out of combat. It does not need Blitz (owner) and multiplies with it: 4 times at rank 1, 6 at rank 2. No script in either.
    - **Recall, by hand:** two aid items, "Mercury Beacon (test)" and "Mercury Recall (test)". Nothing goes off at low health yet, and the right leg does nothing.
    - **Played (owner, 2026-12-29): the leg's longer reach works in the suit.** In Sanctuary, from across the street, Codsworth and the training dummy could be targeted in VATS with the leg and not without it, with no Blitz perk. That was at 5 times, too far without Blitz (owner: a moderate increase), so it is 2 times now, not played.
    - To see: does the attack itself carry you there and hit; how far it reaches with Blitz; does it stop in combat; does Recall work nearby, from another cell and in a fight.
-3. **Decided (owner, 2026-12-29):** left arm day, right arm night; left leg Long Blitz, right leg Recall; overclock has no cost; BioCommMesh is shared with Scrappy's helmet; the beacon is Pax's own recall grenade, never used up ([`../collection/war-and-peace.md`](../collection/war-and-peace.md)); Recall's cooldown is one in-game day.
+3. **Decided (owner, 2026-12-29):** ~~left arm day, right arm night; left leg Long Blitz, right leg Recall~~ (new places, 2026-12-31: [`notes.md`](notes.md)); overclock has no cost; BioCommMesh is shared with Scrappy's helmet; the beacon is Pax's own recall grenade, never used up ([`../collection/war-and-peace.md`](../collection/war-and-peace.md)); Recall's cooldown is one in-game day.
 4. Then a sheet, as the other suits have.
 
 **Proposed:** the beacon item gets Mercury's white, chrome and blue, now that the suit does not wear one.

@@ -15,10 +15,13 @@ Why: there are fewer paint effects than suits, and Pack Pouncer and Cherry Bomb 
 | Left arm | Punches ignore 10% of armor and mark | Hydraulic Bracers |
 | Right arm | Punches do 10 poison and 3 bleed a second, 5 s, no stacking | Hydraulic Bracers |
 | Left leg | Dense | Explosive Vent |
-| Right leg | Stagger reduction (Berserker's) | Medic Pump |
+| Right leg | Stagger reduction (Berserker's) | Calibrated Shocks (owner, 2026-12-31; **still built with the Medic Pump**) |
 | Helmet | Shoulder guns: 20 shots a gun, 10 damage, 6 s rest | Targeting HUD |
 
-**Two mods a piece** is the owner's rule for him; the 1.0 suits have one thing a piece.
+**Two mods a piece** is the owner's rule for him; the 1.0 suits have one thing a piece. **Since 2026-12-31 the second one is a preload the player can swap,** from a curated list for each piece (not written yet), so those slots have to reopen.
+
+- **No Medic Pump (owner, 2026-12-31):** doubling is fine for utility, but a bit much on some pieces. Whoever wears the suit uses their own Stimpaks, and so does he.
+- **Welded Rebar stays beside the aura (owner):** it sends back only 10% of melee damage. Reactive Plates send back 50%, so they stay off the torso's list.
 
 ## Built 2026-12-27, not played
 - Moved into `PAX.esp`: `build/kaiju.py`, ids `0x03000B80` to `0x03000BFF`, the real recipes, the material. Test messages off.
