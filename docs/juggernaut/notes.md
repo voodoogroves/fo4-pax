@@ -130,6 +130,51 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 - The five PAX trainings also cost SPECIAL, two of them Agility.
 - A perk for each mod.
 
+## Anti-missile launchers (chat, 2026-12-31): the plan for the helmet
+
+**Not built.** Replaces return fire on the helmet once it works. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not agreed or objected.
+
+**Idea (owner):** the shoulder launchers shoot down grenades and missiles in the air, as a player can in VATS. It came from Sapper, and it protects both the wearer and the people around them. Return fire is liked but "doesn't quite feel 100% right".
+
+**Return fire is kept, not deleted (owner):** script, records and settings stay for use elsewhere. The King in Yellow, or another suit that strikes back, is one idea.
+
+| Part | How | Whose |
+|---|---|---|
+| Trigger | In a fight, a grenade or missile is heading toward the wearer | Heading: proposed. The owner wants enemy fire only, if we can tell |
+| Shot | **One shoulder answers each threat:** its three tubes in quick succession, thump thump thump, then it resolves. The next threat gets the other shoulder. Right first | Owner |
+| Simpler version | Two shots, one from each shoulder: lower chance, maybe easier to code | Owner |
+| Hit | It blows up in the air, where it was | Owner |
+| Miss | It goes through and lands where it was going | Owner |
+| Reload | A shoulder that has fired needs a while before it can fire again | Owner; each on its own timer: proposed |
+| Cost | AP, or maybe ammo | Owner; AP: proposed |
+
+- **Barrages are the weakness (proposed):** with both shoulders empty, the third missile in a row gets through.
+- **The chance (proposed):** rolled when the shoulder fires; the shells are for show, since truly hitting a missile in the air would almost never work. One roll for the whole burst does the same as one for each shell. To start:
+
+| Chance per shell | Burst of three | Pair |
+|---|---|---|
+| 40% | 78% | 64% |
+| 50% | 88% | 75% |
+
+- **Three from one side should be no harder to code than one from each (proposed):** `ReturnFire.psc` already has a point at each shoulder, three tube places a side, the aim and the thump. The pair would empty both shoulders at once, so nothing is left for a second threat.
+- **Why one quick burst:** a fast missile has to be found only once, not again for every shell.
+- **Whose shot it is:** as far as we know a script cannot ask a projectile who fired it without the script extender. So, two looks: getting closer and going to land near counts, going away does not. That leaves out the wearer's own shots and covers friends standing close. An ally's shot passing by could still be taken for a threat.
+- **Why AP (proposed):** no extra ammo to carry, and it fits the guideline of limiting a strong effect with something the player spends (`../decisions.md`, 2026-12-30). Mercury's cloak showed that AP drained in power armor also drains the fusion core; whether AP taken by a script does too is not tested.
+
+**What we know (Sapper's catch test, played 2026-12-31, [`../second-look.md`](../second-look.md)):** a script finds a thrown frag at once, looks about 7 times a second, and deleting it stops the explosion. Only the player's own frags were tried.
+
+**Test first, in this order**
+1. **A raider with a missile launcher:** does the search find a missile in flight, from an enemy, and soon enough? At 2500 units a second (the sentry's hand missile) it covers about 5 m between looks, so about six looks from 30 m *(calculated)*. The launcher's own missile speed has not been read.
+2. Does deleting that missile stop its explosion, as with the frag?
+3. An enemy's thrown grenade; then what bursts on contact, like a Molotov.
+4. What seven looks a second through a whole fight cost in frame rate. `papyrus/PAX/CatchTest.psc` is the place to start.
+
+**Open**
+- The burst in the air: the real explosion, which can still hurt whoever is under it, or a harmless one?
+- How near is too near to shoot at?
+- What counts: mini nukes, Molotovs, artillery, mines thrown by a script?
+- The numbers: chance, AP and reload time, once played.
+
 ## Abilities: the layout (chat, 2026-12-25; two sessions compared and merged the same evening)
 
 Planning only: nothing built, no records read for it. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not objected. All numbers are starting guesses.
