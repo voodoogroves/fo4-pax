@@ -4,7 +4,7 @@ Phase: Prototype
 
 Updated 2026-12-31. PAX episode 3 (owner). Branch `feature/king-suit`, worktree `work/wt-king-cloth`. One session works on the King now; the crown and lookup sessions are wrapped up and merged (PRs #213 to #216).
 
-**Where it stands:** a first rough suit is built (`~/Games/pax-build/PAX3`) but **not installed yet**: the game was running. With the game closed: `build/test/king.sh --install-only`, then tick `PAX3` in MO2. **Nobody has seen it in the game.** Looks only: no abilities, no words.
+**Where it stands:** a first rough suit is built and installed in the MO2 mod `PAX3` (tick it there). **Nobody has seen it in the game.** Looks only: no abilities, no words.
 
 | Read | For |
 |---|---|
