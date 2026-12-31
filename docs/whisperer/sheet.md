@@ -1,7 +1,7 @@
 # Black Goat: build sheet
 
 **Job:** the dedicated puncher: he wades in with his fists, and the crowd tears itself apart around him.
-**Frame:** X-01. **State:** second look, 2026-12-30: look done; the puncher layout is built, not played.
+**Frame:** X-01. **State:** second look, 2026-12-30: look done; the puncher layout is played and feels fun and balanced (owner).
 **Look:** near-black brown armor, silver-grey dead wood, bleached bone: a stag antler and a ridged goat horn, skulls, an arm of teeth, lit candles, the old purple aura. Done (owner, 2026-12-30).
 
 | Piece | The one thing it does | From |
@@ -15,7 +15,7 @@
 
 **How he fights (owner, 2026-12-30):** the dedicated puncher, done as Cherry Bomb is the sprinter: every limb is a punching mod, two of them off their home slot. Pain Train and sprinting belong to Cherry Bomb. No other suit is only about fists: Pack Pouncer leaps, Kaiju marks for his guns, Berserker takes any melee weapon.
 
-**Numbers:** Lining D (owner, 2026-12-30; C before). Do not balance him against Kaiju: he is a V2 suit and meant to be stronger (owner). Limbs are vanilla numbers. The reach is a first number (proposed): `MAD_RADIUS` in `build/whisperer.py`. The balance pass comes next (owner).
+**Numbers:** Lining D (owner, 2026-12-30; C before). Do not balance him against Kaiju: he is a V2 suit and meant to be stronger (owner). Limbs are vanilla numbers. The reach is a first number (proposed): `MAD_RADIUS` in `build/whisperer.py`. Balance: feels right (owner, 2026-12-30).
 
 **Material:** Nightfall (ours): AP comes back faster at night, on each piece.
 
@@ -23,7 +23,9 @@ Why: Photovoltaic with the clock flipped, the opposite of Pharos (owner, 2026-12
 
 No tether: every piece works without the Black Goat torso.
 
-**Played 2026-12-30 (owner), before the puncher layout:** the kill madness, also when a bleed finishes the enemy; the low-health madness; our own bleed, since replaced. **Not played:** vanilla's Rusty Knuckles, both Hydraulic Bracers adding up, Optimized Bracers on a leg, Emergency Protocols, Lining D, levels over 50, settlers.
+**Played 2026-12-30 (owner), the puncher layout:** punch damage on the Pip-Boy 51 without the left arm and leg, 66 with one, 81 with both, so the two Hydraulic Bracers add up and an arm mod works on a leg; power attacks are cheaper with the right leg; the green cloud on a kill is good. **Balance:** level 51 against level 62 ghouls was no cake walk: the punches are strong, but he cannot just stand there, and the first kill's frenzy gives a breather. "This feels fun, and while narrow ... balanced" (owner).
+
+**Played before the puncher layout:** the low-health madness, and a bleed that finishes an enemy counts as a kill (with our own bleed). **Not reported yet:** vanilla's bleed stacking, Emergency Protocols, settlers.
 
 ## Details
 - **The madness (owner, 2026-12-30):** vanilla's Frenzy effect (HalluciGen Gas Grenade), 30 seconds, no level cap (its strength, 999, is the highest level it works on; the grenades have 50), a small area. No change to the damage they do each other. Reach 300 units, set right since the evening of 2026-12-30; everything played before that had 200, about 3 m (`notes.md`, "An explosion's two radii").
@@ -46,7 +48,7 @@ The layout of 2026-12-24 with the madness of 2026-12-30 is **built and read back
 ## Play checklist
 - [x] A kill: enemies beside the one who fell turn on each other, about 30 seconds; the next kill does it again
 - [x] Dropping under 20% health: the same round you, with the green cloud; a block or bash does nothing
-- [ ] A kill bursts in a small green cloud on the one who fell: nice, or too much with every kill?
+- [x] A kill bursts in a small green cloud on the one who fell (owner: good)
 - [ ] It works on enemies over level 50; settlers and companions stay calm
 - [ ] The aura shows with the torso on, goes when it comes off, and is there after fast travel
 - [ ] Under 20% health in combat: hits do about half, you are faster, and time does not slow
@@ -54,8 +56,8 @@ The layout of 2026-12-24 with the madness of 2026-12-30 is **built and read back
 - [ ] Both kinds of madness work after a save, quitting the game and a relaunch
 - [ ] An enemy that dies of the bleed (vanilla's now; ours did) counts as a kill and sets off the helmet
 - [ ] Punches bleed, and each punch adds to the last (newly made right arm)
-- [ ] The Pip-Boy's unarmed damage, or a punch, goes up with the left arm and again with the left leg (newly made pieces)
-- [ ] A power punch costs clearly less AP with the right leg on
+- [x] The Pip-Boy's unarmed damage goes up with the left arm and again with the left leg: 51, 66, 81
+- [x] A power punch costs less AP with the right leg on
 - [ ] Recipes craft; leg frame rate; text reads well
 - [ ] The material works: AP comes back faster at night, on each piece
 - [ ] "Done means" list in the production spec
