@@ -1,7 +1,7 @@
 # Sapper: build sheet
 
 **Job:** carry the explosives, stand in the blast, and keep the people around him out of it.
-**Frame:** T-45, so it can be an early suit (owner's idea). **State:** all six pieces built 2026-12-31. Played: the torso (before it used up a frag), the right arm and the Endurance.
+**Frame:** T-45, so it can be an early suit (owner's idea). **State:** all six pieces built 2026-12-31. Played: the torso, the right arm and the Endurance.
 **Look:** bomb disposal. Olive body (the green of the T-45's Military paint), khaki quilted pads strapped over the armor, thick on the arms and legs too (owner). Fixed: the models name our own materials, so no paint changes it.
 
 | Piece | Effect | Look |
@@ -29,8 +29,8 @@
 - [x] The right arm covers a real companion: the message shows and a thrown frag hurt Codsworth less (owner, 2026-12-31)
 - [ ] Reload is faster on a launcher (missile launcher, Fat Man)
 - [ ] The sight still lights things up; the lamp works
-- [ ] The torso uses up a frag; with no frag only the Stimpak, with no Stimpak only the frag
-- [ ] The frag going off next to a settler or companion: do they stay friendly?
+- [x] The torso uses up a frag; with no frag only the Stimpak, with no Stimpak only the frag (owner, 2026-12-31)
+- [x] The frag going off next to a settler: they stay friendly (owner, 2026-12-31)
 - [x] The suit still works after saving and loading (owner, 2026-12-31)
 - [x] +1 Endurance with all six on (owner, 2026-12-31)
 - [ ] The workbench offers nothing to swap, paint included
