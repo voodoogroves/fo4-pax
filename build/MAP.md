@@ -88,6 +88,7 @@ Pack Pouncer's test (`bearowl`) was folded into the main build on 2026-12-13 and
 |---|---|---|
 | `discovery` | PAX Discovery Test (mod deleted 2026-12-13) | Hidden recipes, a tape unlocks one on pickup (passed) |
 | `bash` | PAX itself (`bash.sh --remove` takes it out) | Which signals a bash gives a script (played 2026-12-24: `HitFrame` with a gun out) |
+| `catch` | PAX itself (`catch.sh --remove` takes it out) | Sapper: can a script find a thrown frag in the air and take it away; and what a frag at the feet costs. Script only, no plugin (installed 2026-12-31, not played) |
 | `hat` | PAX Hat Test | The training helmet's model (passed) |
 | `super` | PAX Super Test | The shield and disguise (passed; holds its own `SuperDisguise`) |
 | `pax2` (`build_pax2.py`) | PAX2 | **Empty and free** since 2026-12-29; its docstring says how to use it. Pax's Place and the hunt's marker test were here; ids to `0x0100176C` are used up |

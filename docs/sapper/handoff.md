@@ -2,6 +2,8 @@
 
 **2026-12-30: a rebuild on a T-45 is being drafted ([`../second-look.md`](../second-look.md), "Sapper"). Do not polish today's suit until the owner settles it. First step: the grenade test there.**
 
+**2026-12-31: that test is built and installed, not played.** Branch `feature/sapper-second-look`, worktree `work/wt-sapper`; `build/test/catch.sh`, script `papyrus/PAX/CatchTest.psc`. Console: `cgf "PAX:CatchTest.Go"` (three thrown frags) and `cgf "PAX:CatchTest.Blast"` (a frag at the feet).
+
 Phase: Prototype
 Updated: 2026-12-27. Branch `feature/sapper-dressing`, worktree `work/wt-sapper`; models installed; round 1 played, round 2 not. Everything before it is in `main` (PRs #120 to #123, #131).
 
