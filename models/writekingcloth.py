@@ -221,7 +221,7 @@ def main():
     ap.add_argument("--look", default="torn", choices=mock["LOOKS"])
     ap.add_argument("--back", default="spine", choices=("spine", "hatch"), help="what the lower back panel is tied to (mockup_kingcloth.py, share)")
     args = ap.parse_args()
-    mock["BACK"][0] = args.back
+    mock["BACK"][0], mock["LOW"][0] = args.back, "spine"      # the tabard looks hang from the spine; the thighs are for the robe, which this does not write yet
     folder = os.path.join(args.outdir, "Meshes", "PAX", "King")
     os.makedirs(folder, exist_ok=True)
     write(args.look, os.path.join(folder, "ClothTorso.nif"))
