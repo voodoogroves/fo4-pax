@@ -5,39 +5,39 @@ Edit the words after each colon. Keep every text on one line.
 - `name` and `description` show in the game. `word` starts the piece's name in your inventory. `recipe` shows at the crafting station.
 - `abilities` is the plan in plain words. It does not show in the game. Change it and the next session updates the sheet and the code to match.
 - To see a change: close the game, then run `build/text-quick.sh`. Pieces you already crafted may keep their old text; craft a new one.
-- These words are a first draft by the assistant (2026-12-26); the owner has not been over them yet.
-- `material` is added to the end of the torso's description. `material name` is the name on that mod (a first draft by the assistant, 2026-12-26).
+- These words are a first draft by the assistant (2026-12-31, for the T-45); the owner has not been over them yet.
+- `material` is added to the end of the torso's description. `material name` is the name on that mod (a first draft by the assistant, 2026-12-31).
 
 ## general
 word: Sapper
-recipe: Uses up the matching T-51 piece and the tools strapped to it, plus the parts for a Lining C and for any mod built in.
-material name: Railroad Finish
-material: Wear all six pieces for +1 Perception.
+recipe: Uses up the matching T-45 piece and the padding strapped to it, plus the parts for a Lining C and for any mod built in.
+material name: Bomb Squad Finish
+material: Wear all six pieces for +1 Endurance.
 
 ## torso
 name: Sapper Torso
-description: A blast collar in front, a Mr. Handy arm and two fire extinguishers behind. Tools like wrenches, sledgehammers and the Railway Rifle hit harder.
-abilities: Handy: 25% more damage with tools (Pipe Wrench, Tire Iron, Lead Pipe, Sledgehammer, Anchor Hammer, Railway Rifle, and the Creation Club Nail Gun and Saw Blade Launcher).
+description: Quilted padding, a blast collar and a spare charge. When Health is low, uses a Stimpak and drops a frag grenade at your feet. No Stimpak, no frag.
+abilities: Dead drop: a hit that finds you under 40% Health uses a Stimpak; a frag goes off at your feet 1.5 seconds later. It hurts you too, less with the left leg on. No Stimpak, no frag.
 
 ## left arm
 name: Sapper Left Arm
-description: A screwdriver, wire cutters and a lot of padding. Explosions hurt less.
-abilities: Dense: explosions hurt less.
+description: Padded to the elbow and beyond, with the fingers left free. You reload faster.
+abilities: Reloads are 15% faster.
 
 ## right arm
 name: Sapper Right Arm
-description: A wrench, strapped where you can reach it. Power attacks cost fewer Action Points.
-abilities: Optimized Bracers: power attacks cost fewer Action Points.
+description: Padding enough to share. Explosions hurt nearby friends less.
+abilities: Blast blanket: friends within about 14 meters take half damage from explosions. Not you.
 
 ## left leg
 name: Sapper Left Leg
-description: A sledgehammer on the thigh and a pouch on the calf. You can carry more.
-abilities: Calibrated Shocks: carry more.
+description: Two quilts deep, front and side. Explosions hurt less.
+abilities: Dense: explosions hurt less.
 
 ## right leg
 name: Sapper Right Leg
-description: A big wrench on the thigh and a pouch on the calf. Keeps you steadier when something hits you.
-abilities: Stagger reduction, one step down. Adds to the training's.
+description: Two quilts deep, on springs. You can carry more.
+abilities: Calibrated Shocks: carry more.
 
 ## helmet
 name: Sapper Helmet

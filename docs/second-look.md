@@ -138,7 +138,7 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 
 ## Sapper: the explosives suit, rebuilt on a T-45
 
-**Layout settled 2026-12-31 (owner), the table below. Next: mockups of the look, and no build until the owner likes one.** Look: bomb disposal, thick on the arms and legs too (owner). Colors (owner: a khaki and olive mix, the assistant's pick which way round): olive body, the green of the T-45's own Military paint (palette row .9), and khaki padding. Material: not Explosive Shielding, Dense already does that (owner); Titanium Plating proposed (+10% health on each piece).
+**Settled and built 2026-12-31 (owner):** [`sapper/sheet.md`](sapper/sheet.md) is right where it differs from the draft below. Not played yet. Material: +1 Endurance (owner), not Explosive Shielding (Dense already does that, owner) or Titanium Plating.
 
 **What was wrong (owner):** the Mr. Handy arm took a lot of time and is static and lifeless, and the two ideas, tools and bombs, never gelled. The fun parts of the first engineer idea (self repair, longer reach) needed the script extender.
 
@@ -159,7 +159,7 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 
 **Protecting friends (owner, 2026-12-31: "bomb disposal"; the wearer has Dense, "but Blake Abernathy may not have anything"):**
 - How (proposed): Pharos's beacon, 14 m, with another spell: one that gives friends a perk like Dense's. Read from the files: Dense is a perk, `mod_armor_Explosion2Perk` (`00245B04`), entry point 124 at x0.5. Vanilla has a second one, `VertibirdReduceExplosionDamage` (`0022B62C`), the same x0.5; who carries it was not looked up.
-- **Works (played 2026-12-31):** a living settler lost 141 to a frag with nothing, 66 with an 8 second spell that carries the perk, and 141 again once it was gone (he healed about 9 in between: 150 and 75). The plain spell is enough, no script on the friend. Records: `build/test/build_blanket.py`, `0x030009FB` to `0x030009FD`. Not tried: a real companion, or a spell cast again every few seconds.
+- **Works (played 2026-12-31):** a living settler lost 141 to a frag with nothing, 66 with an 8 second spell that carries the perk, and 141 again once it was gone (he healed about 9 in between: 150 and 75). The plain spell is enough, no script on the friend. Records: `blanket` in `build/sapper.py`; the test itself is in git at `00e2b91`. Not tried: a real companion, or a spell cast again every few seconds.
 - It would also soften the wearer's own launchers and the dropped frag.
 - **Spare:** grenades near you fizzle out. The method is proven (below).
 
