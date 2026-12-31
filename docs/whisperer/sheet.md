@@ -26,7 +26,8 @@ No tether: every piece works without the Black Goat torso.
 **Played 2026-12-30 (owner), before the puncher layout:** the kill madness, also when a bleed finishes the enemy; the low-health madness; our own bleed, since replaced. **Not played:** vanilla's Rusty Knuckles, both Hydraulic Bracers adding up, Optimized Bracers on a leg, Emergency Protocols, Lining D, levels over 50, settlers.
 
 ## Details
-- **The madness (owner, 2026-12-30):** vanilla's Frenzy effect (HalluciGen Gas Grenade), 30 seconds, no level cap (its strength, 999, is the highest level it works on; the grenades have 50), a small area. No change to the damage they do each other. Reach 300 units.
+- **The madness (owner, 2026-12-30):** vanilla's Frenzy effect (HalluciGen Gas Grenade), 30 seconds, no level cap (its strength, 999, is the highest level it works on; the grenades have 50), a small area. No change to the damage they do each other. Reach 300 units, set right since the evening of 2026-12-30; everything played before that had 200, about 3 m (`notes.md`, "An explosion's two radii").
+- **The look:** both kinds burst in the green cloud of the Disciples' frenzy grenade (owner, 2026-12-30); the kill's keeps the dark cloud on the body too.
 - **Who it skips:** you, companions, children, robots, synths and turrets (vanilla's own list), and everyone who is not hostile to you, so settlers are safe (ours).
 - **The mad may still attack you:** they go for whoever is near.
 - **The kill madness goes off as the enemy begins to die** (`OnDying` on a list of enemies within 30 m, as Pack Pouncer's fear), not on the late `OnKill`, which is only the spare. Played and works (owner, 2026-12-30).
@@ -45,6 +46,7 @@ The layout of 2026-12-24 with the madness of 2026-12-30 is **built and read back
 ## Play checklist
 - [x] A kill: enemies beside the one who fell turn on each other, about 30 seconds; the next kill does it again
 - [x] Dropping under 20% health: the same round you, with the green cloud; a block or bash does nothing
+- [ ] A kill bursts in a small green cloud on the one who fell: nice, or too much with every kill?
 - [ ] It works on enemies over level 50; settlers and companions stay calm
 - [ ] The aura shows with the torso on, goes when it comes off, and is there after fast travel
 - [ ] Under 20% health in combat: hits do about half, you are faster, and time does not slow

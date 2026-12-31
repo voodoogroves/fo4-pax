@@ -235,3 +235,6 @@ Black Goat's arms had a bleed of our own (4 a second, 8 on the mad) and a poison
 - **The damage effect of vanilla's X-01 bleed stacks** (`0x0024848D`); the poison legendary's restarts instead. Ferals resist poison (200).
 - **Very Hard halves the damage** you do, bleeds too. `PAX:BleedReadout` shows what an enemy loses each second.
 - **A save keeps a piece's old worn enchantment:** take the piece off and put it on again after a change.
+
+## An explosion's two radii (2026-12-30)
+In an `EXPL` record's `DATA`, offset 36 is the blast's reach and offset 40 is how far its screen effect is felt. Read from vanilla: the frag grenade has 500 and 1000, and the Yao Guai roar's screen-only blast has 0 and 512. We set only offset 40 until this day, so the fear roar (meant 600) and the first madness (meant 300) both reached the frenzy grenade's 200.

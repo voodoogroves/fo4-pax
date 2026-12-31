@@ -245,12 +245,14 @@ def layout():
 
 def madness():
     """Two explosions without damage and the enchantment both carry: vanilla's Frenzy effect for MAD_SECONDS, at any level, only on those hostile to you.
-    The kill's looks like the Yao Guai roar (an empty model and a shake; the script adds the dark cloud); the wearer's own is the Disciples' frenzy grenade's."""
+    Both burst in the green cloud of the Disciples' frenzy grenade (owner, 2026-12-30). The kill's shakes the screen as the Yao Guai roar does, without the grenade's tint, since it comes
+    with every kill; its script adds the dark cloud on the body."""
     yao, out = dict(vanilla("EXPL", YAO_EXPL)), []
     disciples = [r for _, f, r in esp.records(str(NUKA_WORLD), {"EXPL"}) if f == DISCIPLES_EXPL]
     if len(disciples) != 1:
         raise SystemExit("FAIL: the Disciples' frenzy explosion is not in " + str(NUKA_WORLD))
-    for fid, edid, source, look in ((KILL_EXPL, "PAXWhispKillMadness", vanilla("EXPL", FRENZY_EXPL), yao), (SELF_EXPL, "PAXWhispSelfMadness", disciples[0], {})):
+    green = {t: d for t, d in disciples[0] if t in ("MODL", "MODT")}
+    for fid, edid, source, look in ((KILL_EXPL, "PAXWhispKillMadness", vanilla("EXPL", FRENZY_EXPL), {**green, "MNAM": yao["MNAM"]}), (SELF_EXPL, "PAXWhispSelfMadness", disciples[0], {})):
         body = []
         for tag, data in source:
             if tag == "EDID":
@@ -261,7 +263,7 @@ def madness():
                 data = struct.pack("<I", MADNESS)
             elif tag == "DATA":
                 d = bytearray(data)
-                struct.pack_into("<f", d, 40, MAD_RADIUS)
+                struct.pack_into("<2f", d, 36, MAD_RADIUS, MAD_RADIUS)      # the blast's reach, then how far its screen effect is felt
                 data = bytes(d)
             body.append(sub(tag, data))
         out.append(record("EXPL", fid, b"".join(body)))
