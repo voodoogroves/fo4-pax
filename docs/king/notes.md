@@ -57,6 +57,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - **If a piece does not break, leave it at A (owner).** Read as the lining: the weakest level, A, and not F. So it protects little but never goes.
 
 ### Helmet
+- **Newer, and it wins over the proposals here: [`crown.md`](crown.md)** (owner, 2026-12-31). The head is the Disciples' heavy hood in yellow with a blank face of pale enamel plates; the crown is mixed iron spikes on an oval hoop. Pictures only so far, nothing built.
 - **It has to be able to wear a crown and a mask; if the helmet needs changing for that, we change it (owner).**
 - Proposed: a trimmed T-60 helmet. The crown is the Sign: two tall spires behind, two short ones in front, slightly wider. The mask covers the whole front, snout and lamp too: smooth, pale, dark eye holes, no mouth. Check the first-person view.
 
@@ -121,6 +122,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - Chambers never drew it. He gives only a clasp of black onyx with a symbol in gold that belongs to no human script *(web)*.
 - **Do not use the well-known three-armed swirl:** it is from the Call of Cthulhu game (Kevin Ross, 1989), and Chaosium says it needs their permission *(web)*. Draw our own.
 - **Ours (owner): four points.** Two large ones at the back, two shorter ones at the front, slightly wider than the back. Two or three bars join the tall ones, one or two the short ones. Simple line art; made with sticks, bones or metal spikes. A crown first, then an empty chair. Pax: "It's a chair."
+- **Picked (owner, 2026-12-31): metal spikes on the armor, sticks and bone for the crown made by hand: [`crown.md`](crown.md).** The next line is from before that.
 - **Sketches: [`sign.svg`](sign.svg).** Number 1, the plain one, where it is drawn or scratched; the real thing is **3 (sticks and bone) or 4 (metal spikes), not picked yet** (owner, not set either way; to be seen on the Deck). Proposed: bone when you make it, metal on the finished armor. Number 2 was turned down.
 - **Proposed:** the throne has the same shape at full size, so the Sign was a drawing of the throne all along. The plain mark is scratched at the asylum, on a note at Nahant Chapel, and faintly on Lonely Chapel's door.
 

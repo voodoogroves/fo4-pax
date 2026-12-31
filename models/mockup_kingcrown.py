@@ -23,8 +23,11 @@ BRUSH = T["paint"]([SRC, os.path.expanduser("~/Games/pax-build/extracted")])
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
 kind, out = sys.argv[1:3]
-o = dict(size=560, alone=0, suit=0, tall=178, short=165, flare=2.4, rx=11.2, ry=12.9, hoop=150.6, band=1.55, studs=7, skewer=1.2, sroll=0, sflip=0, froll=0, blade=1.3, broll=40, drop=9, bars=0, fbars=-1, antler=.85, aroll=0, twigs=1.0, mask=1, thick=1.0, mixed=1, head=4, hs=1.3, bust=0, lift=5.5, lift2=4, veil=0, cs=0, eyes=0, near=5.6, reach=10, root=3.5)
+o = dict(size=560, alone=0, suit=0, tall=178, short=165, flare=2.4, rx=0, ry=0, egg=-1, hoop=150.6, band=1.55, studs=7, skewer=1.2, sroll=0, sflip=0, froll=0, blade=1.3, broll=40, drop=9, bars=0, fbars=-1, antler=.85, aroll=0, twigs=1.0, mask=1, thick=1.0, mixed=1, head=4, hs=1.3, bust=0, lift=5.5, lift2=4, veil=0, cs=0, eyes=0, near=5.6, reach=10, root=3.5)
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[3:])})
+for k_, fit_, old_ in (("rx", 10.5, 11.2), ("ry", 12.5, 12.9), ("egg", .15, 0)):        # the hoop: fitted to the hood (head=4), rounder on the others
+    if o[k_] <= (0 if k_ != "egg" else -1):
+        o[k_] = fit_ if o["head"] == 4 and kind != "bone" else old_
 FLAT = [(0, c) for c in ((60, 60, 62), (112, 88, 56), (58, 54, 50), (14, 13, 13))]
 HULL, ROPE, WIRE, DARK = 1, 2, 3, 4
 kit, made = [], {}
@@ -163,10 +166,10 @@ def finer(q, step):
 
 
 def oval(deg, grow=0.0, up=0.0):
-    """A point on the hoop: 0 is the front, 90 the wearer's right."""
+    """A point on the hoop: 0 is the front, 90 the wearer's right. `egg` makes it narrower in front than behind."""
     a = math.radians(deg)
     y = -2.0 + (o["ry"] + grow) * math.cos(a)
-    return ((o["rx"] + grow) * math.sin(a), y, o["hoop"] + .15 * y + up)
+    return ((o["rx"] + grow) * math.sin(a) * (1 - o["egg"] * math.cos(a)), y, o["hoop"] + .15 * y + up)
 
 
 def ring(q, a0, a1, girth, how, grow=0.0, up=0.0, wave=0.0, phase=0.0, spin=0, flip=False):

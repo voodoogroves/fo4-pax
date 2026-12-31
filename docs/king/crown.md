@@ -16,7 +16,8 @@ Sketch, 2026-12-31. **Mockup pictures only: no game model, no record, nothing pl
 - It comes apart at the texture seams: the hood, the rim inside it, and the face (two islands, 112 triangles). So each can take its own color. *(read)*
 - **Scale 1.7, at (0, -2, 137.5)** in skeleton space. At that size the hood goes round the whole T-60 helmet except its snout, where the plated face goes instead (measured at 137.5 less 2.5; it was then raised to show the chin over the collar). So the T-60 helmet is left out, not kept inside.
 - The hood's tail goes down inside the chest; the pictures cut it off below Z 118.
-- The iron crown is 1.22 times larger on it, its hoop round the cloth: 41 wide, 37 deep, 41 tall, its tips at Z 193, about 39 above a T-60's own top.
+- **The hoop is an egg-shaped oval, narrower in front, fitted to the hood** (the owner saw it was too round): 25.6 wide and 30.5 deep to the middle of the band, where the cloth is 23.6 by 28.5. The hood itself is a little lopsided, so the gap is not quite even.
+- The iron crown is 1.22 times larger on it than on the sentry helmet: 41 wide, 37 deep, 41 tall, its tips at Z 193, about 39 above a T-60's own top.
 - This gives the King his yellow cloth on the head too, and the blank pale face. **There are no eye holes,** which also settles the owl.
 - Rendered and set aside: the sentry helmet with a plain oval mask (`head=1`); the draped light Disciples hood, with its own cloth face or our mask (2, 3); the player's Assaultron helmet with its four face panels (5; the panels were placed by eye); Dixie's taped mask (6). Also looked at: the Hubologist, Inquisitor, trapper and raider hoods, the Mechanist, synth, diving and lancer helmets, the Pack's masks.
 - The King would need Nuka-World as well as Automatron; PAX already requires both.
@@ -90,3 +91,30 @@ Under `meshes/`, in `Fallout4 - Meshes.ba2` unless marked **Automatron** (`DLCRo
 ## Making the pictures
 
 `python3 -I models/mockup_kingcrown.py bone|iron|gold OUT.png [size=480] [alone=1] [suit=1] [eyes=1] [mixed=0] [near=5.6] [reach=10] [bust=1] [head=4 veil=0|1|3]`; `head` and `veil` are listed in the script. It reads the models above, their materials and their textures from `work/king-crown/src` (unpack with `baunpack`, see Alexandria `fo4-archives`). Pictures: `work/renders/king-crown/`, git-ignored.
+
+## Where this stands (2026-12-31, for the session that takes over)
+
+**Decided by the owner**
+- Iron spikes on the armor, sticks and bone for the handmade crown.
+- It must read as a crown with a hint of a chair, not the other way round; so a hoop at the base, and the hoop fitted to the hood, not round.
+- Mixed sharp metal, not one spike for everything. The two Gorgon blades both sweep up, one out to each side, both points raised. The back spikes stand closer together than first drawn.
+- In the bone crown: branchier and busier, and one tall point is a radstag antler.
+- The Disciples' heavy helmet for the head, sized as if a power armor helmet were in it; its face is metal plates, in pale enamel. No nose.
+
+**Rejected**
+- The first crowns without a hoop ("too CHAIR looking"); a mask with a nose ("owl-ish"). The sentry bot helmet was the owner's own idea, and gave way to the hood.
+- By the assistant, seen in pictures: straight or opposed ribs behind, a separate bar in front on the iron crown, side rails.
+
+**Not confirmed by the owner**
+- The bone crown as it is now: shown after the antler and branches went in, never answered on its own. One low tine of the antler sweeps out to the side and can be turned or trimmed.
+- The seven short spikes round the iron hoop, and the exact yellow of the hood. **The hood's yellow and the cloak's must match** (`cloth.md`); the color in the pictures is a tint made in the script, not a texture.
+- The Gorgon ribs make the crown a looser match for the drawn Sign, whose bars are straight. The assistant's view: fine, since the plain mark is what gets scratched on walls and notes.
+
+**Next step (proposed): a rough model in a test mod,** to answer three things before any finish work: does the hood cut into the collar when he turns his head; do the tall points get in the way in doorways or of the third-person camera; what is seen in first person. The test mod PAX2 holds Mercury's look: ask the owner before using it.
+
+**For the model, still to do**
+- The pieces only pass through each other. They need bolts, wire or welds where they meet.
+- The hoop and the cord have far more triangles than they need.
+- A smaller copy for the regalia item and the throne, and which of the two crowns the throne gets.
+
+**Not in git:** the pictures (`work/renders/king-crown/`; the last ones are `final.png`, `final-alone.png`, `final-bone.png`, `hoop.png`, and `heads.png` for the heads set aside), the unpacked game files (`work/king-crown/src/`), and the throwaway scripts that made the part sheets and measured the fit (`work/king-crown/*.py`), all in the worktree `work/wt-king-crown`. The mockup script needs `src/`; to make it again, unpack the models in the parts table with their materials and diffuse textures.
