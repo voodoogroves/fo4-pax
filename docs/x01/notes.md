@@ -19,22 +19,33 @@ Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now
 - Whether Pax knew, stole or worked it out is never said ([`../lore/notes.md`](../lore/notes.md)).
 
 ## Abilities (chat, 2026-12-29)
-Simplified by the owner. **Special or unusual (owner):** an ordinary effect moved to another piece is unusual, not special, and other suits do that too. Here BioCommMesh and the AP regen are the unusual ones. The legs hold two real specials; the owner likes the two movement effects there. It is mainly about stealth, not the jet pack (owner, leaning).
+Simplified by the owner. **Special or unusual (owner):** an ordinary effect moved to another piece is unusual, not special, and other suits do that too. Here BioCommMesh and the AP regen are the unusual ones. (Until 2026-12-31 the legs held two real specials.) It is mainly about stealth, not the jet pack (owner, leaning).
 
-| Piece | Built in | Whose |
+**The layout since 2026-12-31 (phone chat; owner, or offered by the assistant and agreed). Not built; the test build in `PAX2` still has the old one.**
+
+| Piece | Built in | Preloaded, the player can swap it |
 |---|---|---|
-| Chest | **Courser stealth:** works like the Chinese stealth suit, crouch to cloak | Owner |
-| Head | **BioCommMesh:** chems last 50% longer. The Sealed Suit mod ([`../roadmap.md`](../roadmap.md)) is the suggested choice for its ordinary mod slot | Owner |
-| Arms | **Faster AP regen, one arm by day and one by night,** our own pair, so it is always there but never doubled. Left is day, right is night | Owner |
-| Left leg | **Long Blitz:** more melee range in VATS, with or without the Blitz perk, and stacks with it | Owner |
-| Right leg | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per in-game day | Owner |
+| Helmet | **BioCommMesh:** chems last 50% longer | Sealed Suit ([`../roadmap.md`](../roadmap.md)) |
+| Torso | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per in-game day | **Courser stealth:** our cloak, in place of the game's Stealth Boy mod |
+| Left arm | **Photovoltaic:** the regular effect, AP comes back faster outside in the sun | Optimized Bracers |
+| Right arm | **Long reach** (was Long Blitz): more melee range in VATS, with or without the Blitz perk, and stacks with it | Recon Sensors: aim to mark, as on Pharos's right arm |
+| Left leg | **Kinetic Servos:** AP comes back faster while moving | Overdrive Servos |
+| Right leg | **Kinetic Servos** | Optimized Servos |
 
-- **Courser stealth (owner, 2026-12-31):** the cloak we made for the Assaultron frame (`stealth_ench()` in `fo4-assault-frame/build/buildplugin.py`), based on the Chinese Stealth Suit: no drain while still, AP and fusion core drain while moving. Both effects are vanilla's, no script. The game drains the core for AP spent (`fPowerArmorPowerDrainPerActionPoint`, 0.05); it counts this drain too (played, owner, 2026-12-31). The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. No Stealth Boy in the chest's mod slot. The name is another quiet hint at Pax: coursers cloak and teleport.
+- **What moved (owner):** Recall from the right leg and the long reach from the left leg. Stealth went from built in to preloaded. Why ours: the game's own mod drains 1 AP a second and cloaks only while you stand still, and most people mod it into this kind of cloak anyway.
+- **The night arm is gone (owner):** a preload fills the second slot and one regen is enough. With no night half there is no reason for our own version that works indoors.
+- **Legs (owner):** quicksilver, but not Cherry Bomb, who is flat-out fast on two Overdrives. A leg's choices are Optimized and Overdrive only, one of each to start, and players may swap them. One of each gives about 15% more sprint speed at the normal cost *(web, one player's test)*. It keeps the stealthy observer.
+- **Watch the cloak:** two Kinetic Servos may give AP back about as fast as the cloak takes it (2 while moving), and a free cloak was too strong. If so, raise the drain, which is our own number, not the legs. Core Assembly shares the torso slot, so it can never be worn with the cloak.
+- **To check:** a second mod on a piece whose built-in is a moved vanilla mod (two servos on one leg); whether the long reach works from an arm as it did from the leg.
+
+The bullets below that speak of legs for Recall and the long reach, or of two arms, are older than this table.
+
+- **Courser stealth (owner, 2026-12-31):** the cloak we made for the Assaultron frame (`stealth_ench()` in `fo4-assault-frame/build/buildplugin.py`), based on the Chinese Stealth Suit: no drain while still, AP and fusion core drain while moving. Both effects are vanilla's, no script. The game drains the core for AP spent (`fPowerArmorPowerDrainPerActionPoint`, 0.05); it counts this drain too (played, owner, 2026-12-31). The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. It is the torso's preload since later that day, so it can be swapped out. The name is another quiet hint at Pax: coursers cloak and teleport.
 - **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. 5x was played and is too far without Blitz; the owner wants a moderate increase, so 2x is in test (2026-12-29). **Only while not in combat, as long as the opening is very strong; if play shows it is not, drop the limit (owner, 2026-12-29).** On paper it is: the chest cloaks you on the way in, Ninja 3 adds 7 to the melee sneak attack multiplier, and Blitz 2 has a 3x damage entry (`Ninja03` `000E3705`, `Blitz02`, *read*; how they combine is not tested). Proposed: distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
 - **Recall:** the point expires and is set with an aid item that looks like a grenade (owner), which marks where you stand and can go on a favorites key. Proposed: it lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). **The beacon is Pax's own grenade, never used up, and it also summons Mercury; there is only one Mercury (owner, 2026-12-29):** [`../collection/war-and-peace.md`](../collection/war-and-peace.md), "Pax's recall grenade". It works anywhere because the Institute teleports (owner).
-- **Day and night arms (owner):** two effects of our own, split by the clock only. One works 6:00 to 18:00, the other 18:00 to 6:00, indoors and out. Start from Photovoltaic and Nightfall (`build/materials.py`) and leave out their outdoors condition; those two stay as they are on Pharos and Dark Whisperer.
-- **Two things on each piece (owner, 2026-12-31):** Mercury, Kaiju and Aegis are end-game suits. The table has one each; the second is open.
-- **Balance (owner):** the pairs on the limbs never work at the same moment. One arm by day, one by night; one leg takes you in, the other takes you out. That is the price of the unusual effects. Proposed: since only one arm works at a time, it may need to be stronger than one piece's worth is on Pharos; judge it in play.
+- **[Dropped 2026-12-31] Day and night arms (owner):** two effects of our own, split by the clock only. One works 6:00 to 18:00, the other 18:00 to 6:00, indoors and out. Start from Photovoltaic and Nightfall (`build/materials.py`) and leave out their outdoors condition; those two stay as they are on Pharos and Dark Whisperer.
+- **Two things on each piece (owner, 2026-12-31):** Mercury, Kaiju and Aegis are end-game suits. Both are in the table above.
+- **[Gone with the 2026-12-31 layout] Balance (owner):** the pairs on the limbs never work at the same moment. One arm by day, one by night; one leg takes you in, the other takes you out. That is the price of the unusual effects. Proposed: since only one arm works at a time, it may need to be stronger than one piece's worth is on Pharos; judge it in play.
 - **Settled (owner, 2026-12-29):** overclock has no cost; BioCommMesh is shared with Scrappy's helmet. The beacon's cost (a pulse grenade plus circuitry) fell away the same evening: it is Pax's own grenade, above.
 - **Dropped:** shoulder guns; snapping back to where you stood seconds ago; cheaper jet pack.
 - **Accent colors (owner, 2026-12-29), matching the logo:** head green, chest blue, arms red, legs green. Where they go: "Looks" below.
