@@ -9,7 +9,7 @@ Updated: 2026-12-31. Branch `feature/sapper-second-look`, worktree `work/wt-sapp
 - **The mod as it was before** is in `~/Games/pax-build/backups/PAX-2026-12-31-before-t45-sapper`.
 - Quick rebuild: `build/sapper-quick.sh` (`--records` for numbers and scripts only). Records: `build/sapper.py`. The look: `models/mockup_sapper45.py`, whose knobs the writer `models/writesapper45.py` also takes. Paint: `models/makesapper45.py`. Scripts: `papyrus/PAX/SapperDrop.psc`, `SapperBlanket.psc`, `SapperSight.psc`; the first two show test messages while their `Testing` is true.
 - Pictures of the finished models: `work/renders/sapper/t45_built.png`, `t45_built_top.png`.
-- The pads and parts add about 18,000 triangles. If the frame rate suffers, the pads are the place to save.
+- The pads and parts add about 20,000 triangles. If the frame rate suffers, the pads are the place to save.
 
 - **First play (owner, 2026-12-31):** the charge and wire spool on the belt clipped badly; both are off (`belt=1` in the mockup brings them back). Built without them, not installed yet: the game was running.
 
