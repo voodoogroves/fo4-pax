@@ -12,6 +12,26 @@ Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it a
 | Close, a few tweaks | Pharos, Scrappy Raider |
 | Fun, but need some work | Dark Whisperer, Pack Pouncer, Sapper |
 
+## One role each (owner, 2026-12-30)
+
+"Clear roles and differences" (owner). The balance pass starts from this table. The owner named the first seven roles; the last two rows and the notes under the table are proposed.
+
+| Suit | Role |
+|---|---|
+| Black Goat | Puncher: fists only |
+| Cherry Bomb | Sprinter, the Pain Train suit |
+| Pack Pouncer | Jumper |
+| Bulwark | Blocker and tank; heals friends |
+| Berserker | Reactive tank, any melee weapon |
+| Sapper | Bomber |
+| Big Brother | Super mutant: melee and Strength, and the disguise |
+| Scrappy Raider | Gun suit, shotguns on a block or bash |
+| Pharos | Support: protects the people around him |
+
+- **Watch Black Goat and Pack Pouncer:** Pouncer bleeds harder (4 a second an arm, both arms, against 3 on one arm); the Goat has +30 punch damage and cheaper power attacks. The Goat should win a plain fistfight.
+- **Watch Bulwark and Berserker:** both pull enemies onto themselves in Lining F. What separates them is blocking and healing against killing and hitting back.
+- **Kaiju is not a yardstick:** he is a V2 suit, and those are meant to be stronger (owner).
+
 ## Gun arm mods
 
 Why: power armor's own arm mods are all for punching or power attacks, so a gun suit has nothing to put there (owner).
@@ -77,8 +97,8 @@ A spooky, Lovecraftian being of branches, horns and bones that brings madness (o
 | Piece | Now | Draft |
 |---|---|---|
 | Helmet | A kill made enemies flee; +10 to pacify | **Settled and built 2026-12-30 (owner):** a kill drives those close to it mad for 30 seconds, no level cap |
-| Torso | Frenzy pulse on a block or bash; the escape | **Settled and built 2026-12-30 (owner):** low health does the same round the wearer; the escape stays, the block or bash trigger is gone |
-| Limbs | Stealth; Sleek on the legs | **Settled and built 2026-12-30 (owner):** no stealth. Punches bleed (more on the mad) and poison; Optimized Servos on both legs |
+| Torso | Frenzy pulse on a block or bash; the escape | **Settled and built 2026-12-30 (owner):** low health does the same round the wearer, with vanilla's Emergency Protocols; the slowed time and the block or bash trigger are gone |
+| Limbs | Stealth; Sleek on the legs | **Settled and built 2026-12-30 (owner):** no stealth. **The dedicated puncher, as Cherry Bomb is the sprinter:** Rusty Knuckles on the right arm, Hydraulic Bracers on the left arm and left leg, Optimized Bracers on the right leg |
 
 **Its defense is fear, and the way it shows is frenzy (owner: "we frenzy").** Enemies panic and turn on each other; they do not flee. So both the kill and the escape (proposed) use frenzy, and fleeing stays free for Pack Pouncer.
 

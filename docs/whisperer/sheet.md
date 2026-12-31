@@ -1,20 +1,21 @@
 # Black Goat: build sheet
 
-**Job:** a ram that charges into the middle of them and leaves them fighting each other.
-**Frame:** X-01. **State:** second look, 2026-12-30: look done; what each piece does is built and its main effects are played.
+**Job:** the dedicated puncher: he wades in with his fists, and the crowd tears itself apart around him.
+**Frame:** X-01. **State:** second look, 2026-12-30: look done; the puncher layout is played and feels fun and balanced (owner).
 **Look:** near-black brown armor, silver-grey dead wood, bleached bone: a stag antler and a ridged goat horn, skulls, an arm of teeth, lit candles, the old purple aura. Done (owner, 2026-12-30).
 
 | Piece | The one thing it does | From |
 |---|---|---|
 | Helmet | **Madness on a kill:** enemies within about 4 m of the one who fell attack whoever is near, for 30 seconds, at any level (no cooldown: the kill is the limit) | Was a fear roar; the +10 to pacify is gone |
-| Torso | **Madness when cornered:** dropping under 20% health does the same round the wearer (no cooldown), with half damage and slowed time | A block or bash no longer sets it off |
-| Right arm (teeth) | **Punches bleed,** 4 a second for 3 seconds, twice that on the mad; every punch adds another | Stealth is gone |
-| Left arm (tusk) | **Punches poison,** 5 a second for 5 seconds; a new punch restarts it | Stealth is gone |
-| Legs | Optimized Servos, the vanilla mod: sprinting costs 20% less AP a leg | Sleek is gone |
+| Torso | **Madness when cornered:** dropping under 20% health does the same round the wearer (no cooldown). With vanilla's **Emergency Protocols:** half damage, 25% faster | The slowed time is gone |
+| Right arm (teeth) | **Rusty Knuckles,** the vanilla mod: punches bleed, 3 a second for 3 seconds; every punch adds another | Our own bleed, double on the mad, is gone (owner: four punching limbs are more than enough) |
+| Left arm (tusk) | **Hydraulic Bracers:** +15 punch damage | The poison is gone |
+| Left leg | **Hydraulic Bracers,** an arm mod moved: +15 punch damage | Was Optimized Servos |
+| Right leg | **Optimized Bracers,** an arm mod moved: power attacks cost less AP | Was Optimized Servos |
 
-**How he fights (owner, 2026-12-30):** a melee ram. Sprint in (Pain Train, if you have the perk), punch, move on; a kill sends those round it mad. Not hit much, so no Kinetic Dynamo.
+**How he fights (owner, 2026-12-30):** the dedicated puncher, done as Cherry Bomb is the sprinter: every limb is a punching mod, two of them off their home slot. Pain Train and sprinting belong to Cherry Bomb. No other suit is only about fists: Pack Pouncer leaps, Kaiju marks for his guns, Berserker takes any melee weapon.
 
-**Numbers:** Lining C. Bleed, poison and reach are first numbers (proposed): `BLEED_SECOND`, `POISON_SECOND`, `MAD_RADIUS` in `build/whisperer.py`.
+**Numbers:** Lining D (owner, 2026-12-30; C before). Do not balance him against Kaiju: he is a V2 suit and meant to be stronger (owner). Limbs are vanilla numbers. The reach is a first number (proposed): `MAD_RADIUS` in `build/whisperer.py`. Balance: feels right (owner, 2026-12-30).
 
 **Material:** Nightfall (ours): AP comes back faster at night, on each piece.
 
@@ -22,19 +23,22 @@ Why: Photovoltaic with the clock flipped, the opposite of Pharos (owner, 2026-12
 
 No tether: every piece works without the Black Goat torso.
 
-**Built and played 2026-12-30 (owner):** the kill madness, also when a bleed finishes the enemy; the low-health madness with slowed time; the bleed, about 4 a second and 8 on the mad (readout, Normal); the poison lands, about 1 a second on ferals, which resist it. Not checked: the poison on others, the half damage, the servos, levels over 50, settlers.
+**Played 2026-12-30 (owner), the puncher layout:** punch damage on the Pip-Boy 51 without the left arm and leg, 66 with one, 81 with both, so the two Hydraulic Bracers add up and an arm mod works on a leg; power attacks are cheaper with the right leg; the green cloud on a kill is good. **Balance:** level 51 against level 62 ghouls was no cake walk: the punches are strong, but he cannot just stand there, and the first kill's frenzy gives a breather. "This feels fun, and while narrow ... balanced" (owner).
+
+**Played before the puncher layout:** the low-health madness, and a bleed that finishes an enemy counts as a kill (with our own bleed). **Also played (owner):** Emergency Protocols, needed in the fight, and the extra speed is fine; vanilla's bleed seemed to work (not measured). **Not reported yet:** settlers staying calm.
 
 ## Details
-- **The madness (owner, 2026-12-30):** vanilla's Frenzy effect (HalluciGen Gas Grenade), 30 seconds, no level cap (its strength, 999, is the highest level it works on; the grenades have 50), a small area. No change to the damage they do each other. Reach 300 units.
+- **The madness (owner, 2026-12-30):** vanilla's Frenzy effect (HalluciGen Gas Grenade), 30 seconds, no level cap (its strength, 999, is the highest level it works on; the grenades have 50), a small area. No change to the damage they do each other. Reach 300 units, set right since the evening of 2026-12-30; everything played before that had 200, about 3 m (`notes.md`, "An explosion's two radii").
+- **The look:** both kinds burst in the green cloud of the Disciples' frenzy grenade (owner, 2026-12-30); the kill's keeps the dark cloud on the body too.
 - **Who it skips:** you, companions, children, robots, synths and turrets (vanilla's own list), and everyone who is not hostile to you, so settlers are safe (ours).
 - **The mad may still attack you:** they go for whoever is near.
 - **The kill madness goes off as the enemy begins to die** (`OnDying` on a list of enemies within 30 m, as Pack Pouncer's fear), not on the late `OnKill`, which is only the spare. Played and works (owner, 2026-12-30).
-- **Cornered** fires once each time the health falls under 20%; it has to rise over it again first. No cooldown beyond that, as Emergency Protocols and the slowed time have none (owner, 2026-12-30).
-- **Both arms share one punch spell** (`punches()`), as vanilla's X-01 arms do. With one spell an arm, only the poison landed: a level 32 ghoul on Very Hard lost 17, then 1 a second, mad or not (owner's readout, 2026-12-30). Very Hard halves the bleed, and ferals resist poison well (200).
-- **Punches only:** the arms' effects need fists, not a weapon, and either fist sets off both. Robots shrug off the madness and the poison.
-- **The slowed time** is vanilla's SlowTime spell, 15 seconds, cast by the torso's script together with the madness. The legendary effect that casts it did nothing in play (owner, 2026-12-30).
+- **Cornered** fires once each time the health falls under 20%; it has to rise over it again first. No cooldown beyond that, as Emergency Protocols has none (owner, 2026-12-30).
+- **All four limbs are vanilla mods.** Our own bleed and poison, and what they taught us, are kept in [`notes.md`](notes.md), "Our own punch effects".
+- **Punches only:** the limbs' effects need fists, not a weapon, and either fist sets off the bleed. Robots shrug off the madness.
+- **The leg mods** are copies of the X-01 arm mods that fit a leg (`CLONES`).
 - **The aura** comes from the torso's script now, not the left arm's. It lasts 5 minutes and each madness of the torso renews it.
-- **Recipes, 2026-12-30:** the arms ask for Rusty Knuckles' price and the legs for Optimized Servos', in place of the stealth mods.
+- **Recipes, 2026-12-30:** each piece asks the price of the mod it carries and of Lining D.
 
 ## Gaps
 The layout of 2026-12-24 with the madness of 2026-12-30 is **built and read back from the plugin.** What is left is proof in game.
@@ -44,20 +48,22 @@ The layout of 2026-12-24 with the madness of 2026-12-30 is **built and read back
 ## Play checklist
 - [x] A kill: enemies beside the one who fell turn on each other, about 30 seconds; the next kill does it again
 - [x] Dropping under 20% health: the same round you, with the green cloud; a block or bash does nothing
+- [x] A kill bursts in a small green cloud on the one who fell (owner: good)
 - [ ] It works on enemies over level 50; settlers and companions stay calm
 - [ ] The aura shows with the torso on, goes when it comes off, and is there after fast travel
-- [ ] Under 20% health in combat: time slows and hits do about half; you are not faster. Test without another Martyr's piece on
+- [x] Under 20% health in combat: Emergency Protocols kicks in and the speed is fine (owner; the halved damage not measured)
 - [ ] `getglobalvalue 00249AD9` reads 40, helmet on or off (the old bonus is gone)
 - [ ] Both kinds of madness work after a save, quitting the game and a relaunch
-- [x] **First:** an enemy that dies of the bleed or the poison counts as a kill and sets off the helmet
-- [x] Punches bleed (more on the mad) and poison
-- [ ] Sprinting costs clearly less AP with both legs on (newly made legs)
+- [ ] An enemy that dies of the bleed (vanilla's now; ours did) counts as a kill and sets off the helmet
+- [x] Punches bleed (owner: seemed to work; stacking not measured)
+- [x] The Pip-Boy's unarmed damage goes up with the left arm and again with the left leg: 51, 66, 81
+- [x] A power punch costs less AP with the right leg on
 - [ ] Recipes craft; leg frame rate; text reads well
 - [ ] The material works: AP comes back faster at night, on each piece
 - [ ] "Done means" list in the production spec
 
 ## Open, none urgent
-- Tune the reach (300), the bleed and the poison.
-- Test messages: `READOUT` in `build/whisperer.py` (the right arm; it also needs `PAX:BleedReadout` compiled) and `Testing` in `GoatBreath.psc`, both off.
+- Tune the reach (300).
+- Test messages: `Testing` in `GoatBreath.psc`, off.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md).
