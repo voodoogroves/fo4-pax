@@ -149,7 +149,7 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 | Helmet | Bomb sight, no change | owner | Built |
 | Torso | At low health, use a Stimpak and drop a frag at your feet. As Pharos does with its flash | owner, "an option" | New |
 | Left arm | Faster reload: the launchers all reload slowly | owner | Built for Scrappy and Pharos; not played on the launchers |
-| Right arm | **Protect the people around you from explosions** (2026-12-31): friends nearby take half blast damage (proposed number). Replaces Catch, below | owner's idea | Test on a friend first |
+| Right arm | **Protect the people around you from explosions** (2026-12-31): friends nearby take half blast damage (proposed number). Replaces Catch, below | owner's idea | The protection is proven on a settler; the arm is not built |
 | Left leg | Dense, as on Aegis and Kaiju. Today on the left arm | owner asked for it on a leg | Built, moves |
 | Right leg | Calibrated Shocks. Today on the left leg | owner, "maybe" | Built, moves |
 
@@ -159,7 +159,7 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 
 **Protecting friends (owner, 2026-12-31: "bomb disposal"; the wearer has Dense, "but Blake Abernathy may not have anything"):**
 - How (proposed): Pharos's beacon, 14 m, with another spell: one that gives friends a perk like Dense's. Read from the files: Dense is a perk, `mod_armor_Explosion2Perk` (`00245B04`), entry point 124 at x0.5. Vanilla has a second one, `VertibirdReduceExplosionDamage` (`0022B62C`), the same x0.5; who carries it was not looked up.
-- **Not known: whether the perk works on a friend when a spell gives it.** Test that first.
+- **Works (played 2026-12-31):** a living settler lost 141 to a frag with nothing, 66 with an 8 second spell that carries the perk, and 141 again once it was gone (he healed about 9 in between: 150 and 75). The plain spell is enough, no script on the friend. Records: `build/test/build_blanket.py`, `0x030009FB` to `0x030009FD`. Not tried: a real companion, or a spell cast again every few seconds.
 - It would also soften the wearer's own launchers and the dropped frag.
 - **Spare:** grenades near you fizzle out. The method is proven (below).
 
