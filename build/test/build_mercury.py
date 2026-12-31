@@ -3,7 +3,7 @@
 
   python3 -I -B build/test/build_mercury.py OUT.esp
 
-Six pieces copied from the vanilla X-01. Built in: the chest cloaks while you crouch, the left leg lengthens melee reach in VATS while you are not in combat, with or without the Blitz perk. The right leg has nothing
+Six pieces copied from the vanilla X-01. Built in: the chest cloaks while you sneak and drains AP while you move, the left leg lengthens melee reach in VATS while you are not in combat, with or without the Blitz perk. The right leg has nothing
 yet: its Recall is tried by hand with two aid items, a beacon to set and a recall to use (papyrus/PAX/MercuryTest.psc has their ids). The rest are plain.
  Each costs 1 steel, in the "PAX2" tab of the chemistry station.
 A light plugin on Fallout4.esm alone. Ids 0x0100081A to 0x0100082F and 0x01000840 to 0x0100084F; build_pax2.py (Pax's Place) had this mod before and never used those. Standard library.
@@ -25,8 +25,9 @@ CLOAK, BLITZ_PERK, BLITZ_EFFECT, BLITZ = 0x01000840, 0x01000841, 0x01000842, 0x0
 BEACON_EFFECT, RECALL_EFFECT, BEACON_RECIPE, RECALL_RECIPE, BEACONS, BEACON_ITEM, RECALL_ITEM = (0x01000844 + n for n in range(7))
 WORN = {"Torso": CLOAK, "LeftLeg": BLITZ}                  # the worn enchantment of each piece that has one
 BLITZ_REACH, BLITZ_DISTANCE, MULTIPLY = 2.0, 151, 3        # multiplies the game's own distance, and on top of Blitz's 2 or 3 if you have it; 151: the perk entry "Mod VATS Blitz Max Distance"
-CLOAK_STRENGTH = 50.0                                      # as the power armor Stealth Boy
-IS_MOVING, IS_SNEAKING, IS_IN_COMBAT = 25, 286, 289
+CLOAK_STRENGTH, CLOAK_DRAIN = 50.0, 2.0                    # the Chinese Stealth Suit's, as in fo4-assault-frame's stealth_ench(): the drain only while sneaking and moving
+CHAMELEON, AP_DRAIN, ACTION_POINTS = 0x0976E0, 0x03E060, 0x2D5
+ACTOR_VALUE, IS_MOVING, IS_SNEAKING, IS_IN_COMBAT = 14, 25, 286, 289
 CHAMELEON_ENCH, ADD_PERK_EFFECT, LESS_STAGGER = 0x1F4D16, 0x245AFF, 0x245AFE      # the Chameleon legendary; an effect that gives a perk, and that perk
 STEALTH_BOY, SCRIPT_EFFECT = 0x4F4A6, 0x249F2F             # the item the two are copied from; an aid item's script effect, for its settings
 PIECES = [("Torso", 0x154AC8, 0x1681E9), ("LeftArm", 0x154AC3, 0x1681EB), ("RightArm", 0x154AC4, 0x1681ED),
@@ -50,7 +51,7 @@ def piece(n, part, armor, vmod):
         if tag == "EDID":
             body.append(text("EDID", "PAX2Mercury" + part))
         elif tag == "DESC":
-            body.append(text("DESC", {"Torso": "Test: cloaks while crouched, moving or not. No AP cost.", "LeftLeg": "Test: melee attacks in VATS reach twice as far out of combat. Stacks with Blitz."}.get(part, "No ability yet.")))
+            body.append(text("DESC", {"Torso": "Test: cloaks while sneaking. Moving while sneaking drains action points.", "LeftLeg": "Test: melee attacks in VATS reach twice as far out of combat. Stacks with Blitz."}.get(part, "No ability yet.")))
         elif tag == "FULL" and not named:
             named = True
             body.append(text("FULL", name))
@@ -84,13 +85,11 @@ def lamp():
 
 def worn_abilities():
     """The chest's cloak and the left leg's Long Blitz, both without a script: as (tag, [records]) groups."""
-    cloak = vanilla("ENCH", CHAMELEON_ENCH)
-    moving = [d for t, d in cloak if t == "CTDA" and struct.unpack_from("<H", d, 8)[0] == IS_MOVING]
-    sneaking = [d for t, d in cloak if t == "CTDA" and struct.unpack_from("<H", d, 8)[0] == IS_SNEAKING]
-    if len(moving) != 1 or len(sneaking) != 1:
-        raise SystemExit("FAIL: the Chameleon legendary should ask for crouching and for standing still")
-    new = {"EDID": b"PAX2MercuryCloak\0", "EFIT": struct.pack("<fII", CLOAK_STRENGTH, 0, 0)}
-    cloak = record("ENCH", CLOAK, b"".join(sub(t, new.get(t, d)) for t, d in cloak if d not in moving))      # without "standing still"
+    def when(function, value, of=0, compare=0x00):         # compare: 0x00 equal, 0x40 greater than
+        return sub("CTDA", struct.pack("<B3xfH2xIIIIi", compare, value, function, of, 0, 0, 0, -1))
+    cloak = record("ENCH", CLOAK, b"".join([text("EDID", "PAX2MercuryCloak"), sub("OBND", bytes(12)), text("FULL", "Courser Stealth"), sub("ENIT", dict(vanilla("ENCH", CHAMELEON_ENCH))["ENIT"]),
+                                            u32("EFID", CHAMELEON), sub("EFIT", struct.pack("<fII", CLOAK_STRENGTH, 0, 0)), when(ACTOR_VALUE, 1.0, ACTION_POINTS, 0x40), when(IS_SNEAKING, 1.0),
+                                            u32("EFID", AP_DRAIN), sub("EFIT", struct.pack("<fII", CLOAK_DRAIN, 0, 0)), when(IS_MOVING, 1.0), when(IS_SNEAKING, 1.0)]))
     perk = record("PERK", BLITZ_PERK, b"".join([text("EDID", "PAX2MercuryLongBlitz"), text("FULL", "Long Blitz"), text("DESC", ""), sub("DATA", bytes((0, 0, 1, 0, 1))),
                                                 entry(BLITZ_DISTANCE, MULTIPLY, 2, BLITZ_REACH, first=[asked(IS_IN_COMBAT, 0, 0.0)])]))
     data = dict(vanilla("MGEF", ADD_PERK_EFFECT))["DATA"]
