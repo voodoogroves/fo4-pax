@@ -138,7 +138,7 @@ The owner wants Opus to rebuild the look; Sonnet never quite got the idea. **Sta
 
 ## Sapper: the explosives suit, rebuilt on a T-45
 
-**A draft, from the phone, 2026-12-30. Not settled; do not build past the test below.**
+**Layout settled 2026-12-31 (owner), the table below. Next: mockups of the look, and no build until the owner likes one.** Look: bomb disposal, thick on the arms and legs too (owner). Still open: the material.
 
 **What was wrong (owner):** the Mr. Handy arm took a lot of time and is static and lifeless, and the two ideas, tools and bombs, never gelled. The fun parts of the first engineer idea (self repair, longer reach) needed the script extender.
 
