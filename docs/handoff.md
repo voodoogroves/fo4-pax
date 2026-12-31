@@ -34,7 +34,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 
 [Mercury](x01/handoff.md) (X-01, the overclock suit) is a concept and not in 1.0: its look is built, played and approved; the first abilities are being tested.
 
-**`PAX2` is the mod for Aegis, Kaiju and Mercury** (owner, 2026-12-31). Mercury is in it. **Aegis and Kaiju still have to move out of `PAX.esp`:** their records (`build/juggernaut.py`, `build/kaiju.py`), their scripts, which look things up in "PAX.esp" by name, and their models' steps in `build.sh`. Their ids change, so pieces in a save are lost. A session of its own.
+**Phase 2 (Aegis, Kaiju, Mercury) ships as an update to PAX** (owner, 2026-12-31). Aegis and Kaiju stay in `PAX.esp`, also in 1.0: not placed, recipes hidden (`PAXShowSingleSets`), and nothing has to move. Mercury is worked on in the MO2 mod `PAX2` and goes into PAX for phase 2; its ids change then, so pieces in a save are lost.
 
 The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
 
