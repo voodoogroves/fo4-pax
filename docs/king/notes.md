@@ -26,16 +26,31 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 
 - **Rules (proposed):** about 20 s apart; the next one is picked right after each pulse, so the color is true; never the same twice in a row; effects of about 5 s, except mind control; each pulse catches some, not all; enemies only, so settlers and companions are safe; it skips anyone you have pacified. Screen edges take the color, with a different whisper for each, because you barely see your own aura.
 - **Leaning gun (owner),** because pacify and intimidate need one: Intimidation wants a ranged weapon aimed at a human below your level *(web)*. The perk stays optional (proposed).
-- **One job a piece (proposed):** helmet runs the clock and shows the next color; torso sets off all five when you are nearly dead; left arm, faster reload, or tighter hip fire if that does not work on his gun; right arm, shooting someone the aura caught makes fear, frenzy or mind control last longer; legs, maddened enemies lose track of you.
+- **One job a piece (proposed):** helmet runs the clock and shows the next color; torso sets off all five when you are nearly dead; left arm, the generic faster reload (owner, 2026-12-31: fine with the new syringer); right arm, shooting someone the aura caught makes fear, frenzy or mind control last longer; legs, maddened enemies lose track of you.
 - **The price (proposed):** thin armor, no damage bonus.
 - **Look (proposed):** a blank pale mask, a tall ragged crown, tattered yellow cloth over gray stone armor, the Sign at the chest.
+
+### Helmet
+- **It has to be able to wear a crown and a mask; if the helmet needs changing for that, we change it (owner).**
+- Proposed: a trimmed T-60 helmet. The crown is the Sign: two tall spires behind, two short ones in front, slightly wider. The mask covers the whole front, snout and lamp too: smooth, pale, dark eye holes, no mouth. Check the first-person view.
+
+### Glow in the cracks
+- **Yes, if we can (owner).** Proposed: gray stone until a fight starts, then the cracks glow in the color that is coming next.
+- A glow limited to chosen parts by a glow map worked on the Assaultron suit; as cracks on power armor it is untried ([`../whisperer/notes.md`](../whisperer/notes.md), "Glowing cracks"). It does not light its surroundings.
+- **Test early: changing its color during a fight.** If that fails, the cracks keep one color, and the screen edges and whispers tell what is next.
+
+### The light
+- **A light all around him like Pharos's, less warm and more baleful (owner). It casts strange shadows, and maybe sits inside the crown (owner).**
+- Proposed: a sour, greenish yellow, dimmer than Pharos, with a slow, uneven flicker. It keeps one color; only the cracks change.
+- **Shadows (proposed):** the game's headlamp light casts none (`../juggernaut/handoff.md`, "The lamp"), so paint them into the light: a light's mask picture (gobo) with the long shadows of the crown's four spires. An all-round light's picture is laid out in two halves ([`../pharos/notes.md`](../pharos/notes.md), "No flashlight mask"). Painted shadows can be wrong on purpose: five spires instead of four, or an empty chair. They turn with him; they do not react to walls and people as real ones do. Untried.
+- **The price:** with Pharos's light on, enemies find you near instantly (played). So the light can be turned off to sneak; it works against his legs, which make enemies lose track of you.
 
 **To test:** changing the aura's color cleanly (perhaps five glows, one on at a time); how the game builds the Pax, Yellow Belly, Berserk and Lock Joint darts, and their level limits; whether a shot ends the stare.
 
 ## The rod: his syringer
 - **A new weapon that works like Fallout 76's: the dart type is set on the gun, so reloads are just reloads (owner).** Level limits raised (owner). Slow reload is fine (owner).
 - In 76 the barrel sets it, and the gun fires plain syringes *(web)*. Proposed: five barrels, one for each color, found along the trail. The base game's syringer is left alone.
-- **To test:** does faster reload work on it? One guide says Quick Hands does not, the wikis say it works on all guns *(web)*. That perk's speed bonus can also stop on getting in or out of power armor until the weapon is equipped again *(web)*, so **check every PAX left arm with faster reload for the same thing.**
+- **The generic faster reload is fine for it (owner).** Built and played on Scrappy (15%) and Pharos (25%), on the harpoon gun too, so a one-shot gun should be no problem. Try it on the rod once there is one. The wikis say Quick Hands can lose its speed bonus on getting in or out of power armor until the weapon is equipped again *(web)*; ours uses the same effect, so **check Scrappy and Pharos for it.**
 
 ## The quest: "Do Not Pursue" (proposed)
 - The notes are warnings, not hints, and each one gives away the next place by accident.
