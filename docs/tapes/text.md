@@ -85,9 +85,9 @@ area: Nuka-Town USA
 hint: Take the train to the park and look by the shops.
 spot: Nuka-World, in the street outside the market, near the Pack: on a table with big lidded baskets, beside the scaffold.
 
-## dark whisperer
-name: PAX Tape - Dark Whisperer
-description: PLACEHOLDER. The Dark Whisperer plans. Craft the suit on the PAX tab at a chemistry station.
+## black goat
+name: PAX Tape - Black Goat
+description: PLACEHOLDER. The Black Goat plans. Craft the suit on the PAX tab at a chemistry station.
 area: Grandchester Mystery Mansion
 hint: A house in the park where the tour never quite ended. Go round the back.
 spot: Grandchester Mystery Mansion, Nuka-World, outside: on the back porch, in the corner left of the door.

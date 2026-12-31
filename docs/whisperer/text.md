@@ -1,4 +1,4 @@
-# Dark Whisperer: names, descriptions and abilities
+# Black Goat: names, descriptions and abilities
 
 Edit the words after each colon. Keep every text on one line.
 
@@ -8,37 +8,37 @@ Edit the words after each colon. Keep every text on one line.
 - `material` is added to the end of the torso's description. `material name` is the name on that mod (a first draft by the assistant, 2026-12-26).
 
 ## general
-word: Dark Whisperer
+word: Black Goat
 recipe: Uses up the matching X-01 piece.
 material name: Nightfall Coating
 material: Nightfall coating: AP comes back faster outdoors at night, more with every piece.
 
 ## torso
-name: Dark Whisperer Torso
+name: Black Goat Torso
 description: Shadowed and Muffled. Block, or bash with a gun, to send a frenzy pulse through the enemies nearby. Under a fifth of your health, you take half damage and time slows.
 abilities: Shadowed and Muffled. A block or a gun bash sends out a frenzy pulse, every 30 seconds at most. Under 20% health: half damage, slowed time.
 
 ## left arm
-name: Dark Whisperer Left Arm
+name: Black Goat Left Arm
 description: Shadowed and Muffled: harder to see, harder to hear.
 abilities: Shadowed and Muffled.
 
 ## right arm
-name: Dark Whisperer Right Arm
+name: Black Goat Right Arm
 description: Shadowed and Muffled: harder to see, harder to hear.
 abilities: Shadowed and Muffled.
 
 ## left leg
-name: Dark Whisperer Left Leg
+name: Black Goat Left Leg
 description: Shadowed, Muffled and Sleek: you move faster while sneaking.
 abilities: Shadowed and Muffled, and Sleek (faster while sneaking).
 
 ## right leg
-name: Dark Whisperer Right Leg
+name: Black Goat Right Leg
 description: Shadowed, Muffled and Sleek: you move faster while sneaking.
 abilities: Shadowed and Muffled, and Sleek (faster while sneaking).
 
 ## helmet
-name: Dark Whisperer Helmet
+name: Black Goat Helmet
 description: Shadowed and Muffled. When you make a kill, enemies nearby break and run. Adds 10 to your chance to pacify.
 abilities: Shadowed and Muffled. A kill makes enemies nearby flee, every 20 seconds at most. +10 to the chance to pacify.

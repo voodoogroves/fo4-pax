@@ -187,10 +187,7 @@ mkdir -p "$X01" "$AURA"
 (cd "$AURA" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- meshes/effects/shaderparticles/legendaryradiationfxsp.nif > /dev/null)
 WH="$MOD/Meshes/PAX/Whisperer"
 mkdir -p "$WH"
-python3 -I "$REPO/models/makedark.py" "$X01" "$MESHES/textures/actors/powerarmor/pa_palette_d.dds" "$MOD" green
-for pair in body:Torso larm:LeftArm rarm:RightArm helmet:Helmet lleg:LeftLeg rleg:RightLeg; do
-	python3 -I "$REPO/models/writewhisperer.py" "$MESHES" "$WH/${pair##*:}.nif" --piece "${pair%%:*}"
-done
+"$REPO/build/whisperer-quick.sh" --models-only
 python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_larm_1st.nif" "$WH/LeftArm_1st.nif"
 python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_rarm_1st.nif" "$WH/RightArm_1st.nif"
 [ -f "$XA/pa_x1_body_1st.nif" ] && python3 -I "$REPO/models/makedark.py" --nif "$XA/pa_x1_body_1st.nif" "$WH/Torso_1st.nif"

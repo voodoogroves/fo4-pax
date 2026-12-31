@@ -70,7 +70,7 @@ The pole and the recon sight on the arm felt like a stretch; the all-around ligh
 - **If it is settled:** the Manwell Rifle requirement should go with the long scope, and the right arm's Orange Mentats (there for Perception) need a new home or go.
 - **Open (proposed):** should the beacon shelter the wearer too, perhaps at half strength?
 
-## Dark Whisperer: back to the source
+## Black Goat (was Dark Whisperer): back to the source
 
 A spooky, Lovecraftian being of branches, horns and bones that brings madness (owner). The name can be tweaked (owner); ideas: Whisperwood, Old Growth, The Hollow (proposed). **Newer, names and horns: [`whisperer/black-goat.md`](whisperer/black-goat.md).**
 

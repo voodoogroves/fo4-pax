@@ -21,7 +21,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 3 | [Big Brother](super/handoff.md) | T-45 | New layout built, not played | Play checklist, words, disguise timing | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Launchers played and approved | Play checklist | [sheet](cherrybomb/sheet.md) |
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Second look built, bleed, fear and jet burst played and working | Rest of the play checklist, words | [sheet](bearowl/sheet.md) |
-| 6 | [Dark Whisperer](whisperer/handoff.md) | X-01 | New layout built, not played | Play checklist, words | [sheet](whisperer/sheet.md) |
+| 6 | [Black Goat](whisperer/handoff.md) (was Dark Whisperer) | X-01 | Second look: new look played, mechanics still to settle | Play checklist, words | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | New layout built, shotguns played | Play checklist, words | [sheet](scrappy/sheet.md) |
 | 8 | [Sapper](sapper/handoff.md) | T-51 | Prototype played and good (owner); bags and shoulder lamp played, satchel's new place not | Look at the satchel and the lamp's depth; words; should cars light up | [sheet](sapper/sheet.md) |
 | 9 | [Pharos](pharos/handoff.md) | T-51 | Second look built, look and abilities played and working | Words, `Testing` off | [sheet](pharos/sheet.md) |
