@@ -12,6 +12,26 @@ Tags: **(owner)** the owner said it. **(proposed)** the assistant suggested it a
 | Close, a few tweaks | Pharos, Scrappy Raider |
 | Fun, but need some work | Dark Whisperer, Pack Pouncer, Sapper |
 
+## One role each (owner, 2026-12-30)
+
+"Clear roles and differences" (owner). The balance pass starts from this table. The owner named the first seven roles; the last two rows and the notes under the table are proposed.
+
+| Suit | Role |
+|---|---|
+| Black Goat | Puncher: fists only |
+| Cherry Bomb | Sprinter, the Pain Train suit |
+| Pack Pouncer | Jumper |
+| Bulwark | Blocker and tank; heals friends |
+| Berserker | Reactive tank, any melee weapon |
+| Sapper | Bomber |
+| Big Brother | Super mutant: melee and Strength, and the disguise |
+| Scrappy Raider | Gun suit, shotguns on a block or bash |
+| Pharos | Support: protects the people around him |
+
+- **Watch Black Goat and Pack Pouncer:** Pouncer bleeds harder (4 a second an arm, both arms, against 3 on one arm); the Goat has +30 punch damage and cheaper power attacks. The Goat should win a plain fistfight.
+- **Watch Bulwark and Berserker:** both pull enemies onto themselves in Lining F. What separates them is blocking and healing against killing and hitting back.
+- **Kaiju is not a yardstick:** he is a V2 suit, and those are meant to be stronger (owner).
+
 ## Gun arm mods
 
 Why: power armor's own arm mods are all for punching or power attacks, so a gun suit has nothing to put there (owner).
