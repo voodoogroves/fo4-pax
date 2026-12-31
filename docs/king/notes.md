@@ -37,15 +37,15 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 
 | | Normal | King | State |
 |---|---|---|---|
-| Chance setting (`holdupPacifyChanceGlobal`) | 40 | 60 | Method played on the Whisperer (40 to 50 and back) |
-| Pacify range (`holdupDistanceGlobal`) | 1600, about 23 m | 2400, about 35 m | Never built; a global like the chance, so try the same way. Raise the break distance (3000) too |
+| Chance (`holdupPacifyChanceGlobal`) | 40% | 60% | A flat roll, so the number is the chance. Method played on the Whisperer (40 to 50 and back) |
+| Pacify range (`holdupDistanceGlobal`) | 1600, about 23 m | 2400, about 35 m | **Built and tried once, 2026-12-16: the prompt's edge did not follow, and range was dropped.** That test may have been invalid (the globals had drifted), and Perfect Pacify does set this global to 3200. Worth one clean retest. Raise the break distance (3000) too |
 | Incite range (`holdupInciteDistanceGlobal`) | 600, about 9 m | 1400, about 20 m | The same |
 | Level | Below yours | Up to 10 above | Needs a test |
 
-- **The level limit** is a condition in the perk itself (`LevelMinusPCLevel < 0`), not a setting. To raise it: a hidden copy of the perk with a looser limit, for those who own the real one, that answers only for enemies the real one refuses. Risks: our copy has to run the perk's script, and the prompt may show twice. If it fails, the rod's raised limits cover it. How the vanilla perks work: [`../whisperer/notes.md`](../whisperer/notes.md), "How pacify and incite work".
+- **The level limit** is a condition in the perk itself (`LevelMinusPCLevel < 0`), not a setting. To raise it: a hidden copy of the perk with a looser limit, for those who own the real one, that answers only for enemies the real one refuses. The perk's script only casts the pacify spell on the target, which should make a copy easier (read, not tried). Risk: the prompt may show twice. If it fails, the rod's raised limits cover it. How the vanilla perks work: [`../whisperer/notes.md`](../whisperer/notes.md), "How pacify and incite work" and the "Spike 2" parts, which are newer.
 - Pacify Overhaul ignores the chance bonus ([`../compatibility.md`](../compatibility.md)).
 - **Material: it should reflect Charisma (owner).** Proposed: our own, like the Black Goat's Nightfall: **+3 Charisma, all six pieces on** (0.5 a piece). It takes the place of a Charisma bonus on the crown, so it is not counted twice. The game's own Charisma paints give +1, and Bulwark has one of them (Minuteman). Name open: Majesty, Regalia, Carcosan Stone.
-- A Charisma bonus does not unlock perks, and whether Charisma changes the pacify chance is not known. It helps speech and prices.
+- A Charisma bonus does not unlock perks, and **Charisma does not change the pacify chance** (read from the game's script, 2026-12-16). It helps speech and prices.
 
 ### Helmet
 - **It has to be able to wear a crown and a mask; if the helmet needs changing for that, we change it (owner).**
