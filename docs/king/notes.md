@@ -207,6 +207,17 @@ Places are from wikis and general knowledge, not checked in the game.
 - **An off switch** on the master tape, for those who have had enough.
 - To test: turning a parked suit while the player is away.
 
+### Who calls you King (owner's idea)
+- **Codsworth says "Mister King" (owner).** King and Queen are both among his recorded names *(web)*: https://fallout.fandom.com/wiki/Codsworth/recognized_names . He seems to be the only one in the game who says the player's name *(web)*.
+- Proposed, agreed 2026-12-31: only after the throne, while you wear the suit or he is near it, and only once or twice. He has no idea he did it.
+- **Everyone else is silent (proposed, agreed):** settlers stop talking when you walk in wearing him, or turn to face you.
+- **For the Deck to check (owner is asking it):**
+  1. Codsworth's King and Queen recordings: where the files are, and which title goes in front for a man and for a woman ("Mister King" is the owner's; the one with Queen is not known).
+  2. Making him say one when it is not the player's own name. The game picks it from the name typed at the start. Playing a base game voice file from a script is the same open question as Big Brother's lines ([`../sets/notes.md`](../sets/notes.md), "Disguise voice lines").
+  3. Search the game's dialogue text for "my king", "my queen", "my lord", "my lady" and "majesty", said to the player. A web search found none in Fallout 4.
+  4. Quieting settlers' small talk and turning them to face the player, only while the suit is on, and undone cleanly after.
+- Game audio is never committed.
+
 ## A line to plant in 1.0
 On the terminal at Pax's Place, with no explanation:
 
