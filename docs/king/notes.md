@@ -9,39 +9,78 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 
 ## The suit
 - **Fear, frenzy and stagger, all of it, of everything (owner).** He is a late suit, so he can be crazier (owner).
-- **How (proposed):** the fight is a play, and it gets worse. Act 1, at the start: enemies stagger. Act 2, about 15 s in: each breaks its own way, one runs, one attacks its friends, one stands and stares. Act 3, about 30 s in or when you are nearly dead: everything, on everyone, once; then it starts over.
-- **Parts we have:** Pack Pouncer's fear, the Whisperer's frenzy, the staggers of Aegis and Pharos. New: a script that deals them out and keeps time. At most about 10 people at once.
-- **The price (proposed):** thin armor, no damage bonus, and your own screen goes yellow and sways by Act 3.
-- **One job a piece (proposed, not discussed yet):** helmet runs the acts; torso jumps to Act 3 at low health; left arm, a bash skips to the next act; right arm, a kill in Act 3 makes it last longer; legs, enemies who stare or run lose track of you.
-- **Open:** does it reach friends? Proposed: they may stagger and run, never frenzy, because that could wreck a settlement or a save.
-- **Look (proposed):** a blank pale mask, a tall ragged crown, tattered yellow cloth over plain dark armor.
+- **An aura like Tesla coils, but it cycles through syringer effects (owner).** Replaces the three acts.
+  - **Mind control is on the list (owner).**
+  - **Random; a longer time between pulses, not every second; only in combat (owner).**
+  - **The aura may change color to show what is next (owner, "possibly").**
+  - **It runs on its own clock (owner);** no bash to set it off.
+- **The pulses (proposed):**
+
+| Color | Effect | What happens |
+|---|---|---|
+| Pale white | Stare, like the Pax dart | They stop and lower their weapons |
+| Sickly green | Fear, like Yellow Belly | They run |
+| Red | Frenzy, like Berserk | They attack each other |
+| Violet | Collapse, like Lock Joint | They drop where they stand |
+| Bright gold | Mind control | One enemy fights for you until the next pulse |
+
+- **Rules (proposed):** about 20 s apart; the next one is picked right after each pulse, so the color is true; never the same twice in a row; effects of about 5 s, except mind control; each pulse catches some, not all; enemies only, so settlers and companions are safe; it skips anyone you have pacified. Screen edges take the color, with a different whisper for each, because you barely see your own aura.
+- **Leaning gun (owner),** because pacify and intimidate need one: Intimidation wants a ranged weapon aimed at a human below your level *(web)*. The perk stays optional (proposed).
+- **One job a piece (proposed):** helmet runs the clock and shows the next color; torso sets off all five when you are nearly dead; left arm, faster reload, or tighter hip fire if that does not work on his gun; right arm, shooting someone the aura caught makes fear, frenzy or mind control last longer; legs, maddened enemies lose track of you.
+- **The price (proposed):** thin armor, no damage bonus.
+- **Look (proposed):** a blank pale mask, a tall ragged crown, tattered yellow cloth over plain dark armor, the Sign at the chest.
+
+**To test:** changing the aura's color cleanly (perhaps five glows, one on at a time); how the game builds the Pax, Yellow Belly, Berserk and Lock Joint darts, and their level limits; whether a shot ends the stare.
+
+## The rod: his syringer
+- **A new weapon that works like Fallout 76's: the dart type is set on the gun, so reloads are just reloads (owner).** Level limits raised (owner). Slow reload is fine (owner).
+- In 76 the barrel sets it, and the gun fires plain syringes *(web)*. Proposed: five barrels, one for each color. The base game's syringer is left alone.
+- **To test:** does faster reload work on it? One guide says Quick Hands does not, the wikis say it works on all guns *(web)*. That perk's speed bonus can also stop on getting in or out of power armor until the weapon is equipped again *(web)*, so **check every PAX left arm with faster reload for the same thing.**
 
 ## The quest: "Do Not Pursue" (proposed)
 - The notes are warnings, not hints, and each one gives away the next place by accident.
 - The objectives argue: "Stop." "Leave it alone." "(Optional) Go home." "Fine."
 - The tape: Pax never recorded a second act, and there is one on it.
-- **A real way out:** burn the notes, and the quest is done, with a thank-you and something small. The choice comes on the steps of the last chapel, before you look. Once you have looked, he is yours.
+- **A real way out:** at each item you can make it, or "give up; this is crazy" (owner). The last choice is at the throne (owner). Giving up ends the quest with a thank-you and something small (proposed).
+- **The last objective is "Oops."** (the owner's word)
 - The place is now a chapel, not a ruined theater (see the trail). Apart from War and Peace: that story is three suits and three answers.
 - For Pax: there they cannot choose; here they chose, at once, and were right.
 
-## The mask and Pax
-- **Pax makes or finds a mask (owner)** while visiting places tied to rituals, witchcraft and the occult, looking for spooky things. It gets out of control, and Pax abandons it somewhere (owner). Proposed: finds, not makes.
+## Pax's side of it
+- **Pax is experimenting with non-lethal options (owner),** inspired by their work on the Black Goat and by finding HalluciGen. **Then they question it, and give up (owner).**
 - **Being a synth protected Pax, but also made it hard for Pax to understand (owner, "maybe").**
-- **The mask's rule (proposed):** everyone who looks sees someone they lost. Pax lost no one, so Pax sees only a mask. Never explained: it hints at the secret.
+- **The rule (proposed):** everyone who looks sees someone they lost. Pax lost no one, so Pax sees only a mask, or a chair. Never explained: it hints at the secret.
 - **Pax's notes (proposed words):**
   - "Tested on myself. No effect. Possibly broken."
   - "Fourth helper gone. All four drew the same symbol. I've measured it. It's only a symbol."
   - "Everyone sees something when they look at it. I see a mask. Why do I only see a mask?"
-  - The last one, at Lonely Chapel: "They all say there's someone in the chair. I've looked for hours. It's a chair."
+  - "They all say there's someone in the chair. I've looked for hours. It's a chair."
 
-## The trail (proposed; the owner agreed to save it)
+## The regalia (owner's idea)
+**Pax crafts a crown, a mask, a cloak, the rod, maybe something else; the player can choose to make them too. At the end the items, except the rod, are gone: you have manifested the King's armor (owner).**
+
+| Item | Becomes (proposed) |
+|---|---|
+| Crown and mask | The helmet |
+| Cloak | The torso |
+| The Yellow Sign, as the cloak's clasp (the "something else") | The aura |
+| The rod | Stays in your hand |
+
+### The Yellow Sign
+- Chambers never drew it. He gives only a clasp of black onyx with a symbol in gold that belongs to no human script *(web)*.
+- **Do not use the well-known three-armed swirl:** it is from the Call of Cthulhu game (Kevin Ross, 1989), and Chaosium says it needs their permission *(web)*. Draw our own.
+- **Ours (proposed):** a few uneven strokes that read as a crown, or as an empty chair with a tall broken back. Pax: "It's a chair."
+
+## The trail (order proposed; the hospital, asylum and scribbles are the owner's)
 Places are from wikis and general knowledge, not checked in the game.
-1. **Museum of Witchcraft:** Pax goes looking for costume ideas; all of it is fake. A quest with a deathclaw lives there.
-2. **Pickman Gallery, the North End Graveyard, Cabot House:** close together *(web)*. The helpers start acting strangely, and there is one fresh grave.
-3. **Dunwich Borers:** Pax finds the mask. Its altar is under water, and a suit sinks there with no way out *(web)*, so put our note somewhere dry.
-4. **Nahant Chapel:** Pax's last test, and the first vision. Balconies and a steeple *(web)*; near the Aegis barge.
-5. **Lonely Chapel,** in the northwest: where Pax left it. The second vision, and the suit. Skeletons, brain fungus and a hatch to an army stockpile *(web)*; check what uses it.
+1. **HalluciGen, Inc.:** a riot gas meant to pacify; the test subjects went into a frenzy and killed each other *(web)*. Pax wants to do it right.
+2. **A hospital where you can find a normal syringer (owner).** Proposed: Medford Memorial, by the operating theater *(web)*; it is locked, and full of super mutants. Pax reads something there that leads to the asylum.
+3. **Parsons State Insane Asylum:** scribbled writing. Pax does not know the writer was an inmate (owner). The inside is locked until the last Cabot quest *(web)*, so put it in the yard behind (proposed); there are guards.
+4. **Dunwich Borers (proposed):** where the scribbles lead; the strange yellow metal for the crown. The altar is under water, and a suit sinks there with no way out *(web)*, so keep our things somewhere dry.
+5. **Nahant Chapel (proposed):** the first vision. Pax tests it, asks who wrote the notes, and quits. Near the Aegis barge.
+6. **Lonely Chapel,** in the northwest (proposed): the throne. Pax never got this far. Skeletons, brain fungus and a hatch to an army stockpile *(web)*; check what uses it.
 
+- **Set aside from the first version,** good for side notes: the Museum of Witchcraft, Pickman Gallery, the North End Graveyard, Cabot House.
 - Also looked at: the Forgotten Church (Glowing Sea), Charles View Amphitheater (a cult, used by a Cabot quest), the Combat Zone (once the Orpheum Theatre), Wildwood Cemetery, Old Granary.
 - **A tease (proposed):** a scrap of yellow cloth on Lonely Chapel's door, long before 2.5.
 
@@ -49,8 +88,8 @@ Places are from wikis and general knowledge, not checked in the game.
 **The owner's idea:** you follow the trail and look, there is a cutscene like the ones at Dunwich Borers, and the armor appears behind you. In it, Nate or Nora in prewar dress sits on a throne of bone and scrap wood, wearing a crown. Your spouse or yourself: either, both are spooky (owner). The staging below is proposed.
 
 - **Vision 1, Nahant: your spouse.** Look, flash, the chapel is whole and candlelit. They sit on the throne in clean prewar clothes and the crown, smiling. Flash, an empty chapel. No suit yet: a scrap of yellow cloth and Pax's note.
-- **Vision 2, Lonely Chapel: you.** The same throne and candles, but the figure has your build, prewar clothes and the pale mask. It takes off the crown and holds it out to you. Flash. The throne is empty; you turn around, and the King stands in the doorway, open.
-- About 10 seconds each. No dialogue, no music. The objective says "Fine." only once you turn around.
+- **Vision 2, Lonely Chapel: you.** The same throne and candles, but the figure has your build and prewar clothes, and wears everything you made: crown, mask, cloak and clasp. It takes off the crown and holds it out to you. Flash. The throne is empty, and those items are gone from your pack; you turn around, and the King stands in the doorway, open, wearing them. You did not find him, you made him.
+- About 10 seconds each. No dialogue, no music. The objective says "Oops." only once you turn around.
 - **If one has to go,** keep the second.
 - **Open:** if you leave without him, does he turn up at another stop, never moving while you watch? Once or twice at most.
 
