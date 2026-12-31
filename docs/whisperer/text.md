@@ -15,30 +15,30 @@ material: Nightfall coating: AP comes back faster outdoors at night, more with e
 
 ## torso
 name: Black Goat Torso
-description: Shadowed and Muffled. Block, or bash with a gun, to send a frenzy pulse through the enemies nearby. Under a fifth of your health, you take half damage and time slows.
-abilities: Shadowed and Muffled. A block or a gun bash sends out a frenzy pulse, every 30 seconds at most. Under 20% health: half damage, slowed time.
+description: Fall under a fifth of your health and the enemies closest to you go mad and turn on each other. You take half damage, and time slows.
+abilities: Under 20% health: enemies close to you go mad for 30 seconds, half damage, slowed time.
 
 ## left arm
 name: Black Goat Left Arm
-description: Shadowed and Muffled: harder to see, harder to hear.
-abilities: Shadowed and Muffled.
+description: Your punches poison.
+abilities: Punches poison, 5 damage a second for 5 seconds; more punches restart it, they do not stack.
 
 ## right arm
 name: Black Goat Right Arm
-description: Shadowed and Muffled: harder to see, harder to hear.
-abilities: Shadowed and Muffled.
+description: Your punches bleed, twice as much on the mad.
+abilities: Punches bleed, 4 damage a second for 3 seconds, 8 on enemies gone mad. Every punch adds another bleed.
 
 ## left leg
 name: Black Goat Left Leg
-description: Shadowed, Muffled and Sleek: you move faster while sneaking.
-abilities: Shadowed and Muffled, and Sleek (faster while sneaking).
+description: Sprinting costs fewer Action Points.
+abilities: Optimized Servos.
 
 ## right leg
 name: Black Goat Right Leg
-description: Shadowed, Muffled and Sleek: you move faster while sneaking.
-abilities: Shadowed and Muffled, and Sleek (faster while sneaking).
+description: Sprinting costs fewer Action Points.
+abilities: Optimized Servos.
 
 ## helmet
 name: Black Goat Helmet
-description: Shadowed and Muffled. When you make a kill, enemies nearby break and run. Adds 10 to your chance to pacify.
-abilities: Shadowed and Muffled. A kill makes enemies nearby flee, every 20 seconds at most. +10 to the chance to pacify.
+description: When you make a kill, the enemies closest to it go mad and turn on each other.
+abilities: A kill drives the enemies close to it mad for 30 seconds.

@@ -25,7 +25,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 
 ## Files
-- All under our own folders: `Meshes\PAX` (60 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`Defend`, `CherryLauncher`, `SuperDisguise`, `SuperPiece`, `SuperHelmet`, `TorsoVolley`, `SentryTaunt`, `BerserkerRoar`, `PouncerSputter`, `WhispererPulse`, `WhispererReach`, `WhispererRoar`). No vanilla path is replaced.
+- All under our own folders: `Meshes\PAX` (60 models), `Materials\PAX`, `Textures\PAX`, `Scripts\PAX` (`Defend`, `CherryLauncher`, `SuperDisguise`, `SuperPiece`, `SuperHelmet`, `TorsoVolley`, `SentryTaunt`, `BerserkerRoar`, `PouncerSputter`, `GoatBreath`, `GoatMadness`). No vanilla path is replaced.
 - The build needs Nuka-World and the handmade shotgun Creation Club content (README). Whether the shipped files need them to run is not checked, except: the Big Brother helmet's cowl uses Far Harbor's textures (handoff, 2026-12-01).
 - **Pharos uses other content's textures and materials** (2026-12-25), so without them those parts show wrong: Far Harbor (diver helmet, tank, beacon pole, buoy) and Automatron (the running lights' holders). The Creation Club Manwell Rifle is no longer used: the long scope is gone (2026-12-30). Far Harbor is a master of the plugin since 2026-12-29, so the game says so when it is missing; Automatron is not. **Dark Whisperer** uses Far Harbor too (whale bones, blight).
 
@@ -40,7 +40,7 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
 | Pacify chance | The Whisperer's helmet raises the vanilla global `holdupPacifyChanceGlobal` by 10 while worn and puts the old value back | Pacify Overhaul ignores that global, so the bonus does nothing beside it; Perfect Pacify works with it (both read, not tested) |
 | Friends' resistances | Pharos's helmet gives everyone near who is not hostile +50 damage and energy resistance, by a spell that runs out in seconds | Mods that rebalance settlers or companions |
 | Enemy targeting | Bulwark's block and Berserker's melee kill make enemies already in combat attack the wearer | Mods that change combat AI |
-| Frenzy and fear | The Whisperer's pulse uses Nuka-World's frenzy grenade explosion; its roar uses a copy with the yao guai's fear effect | Mods that change those effects |
+| Frenzy and fear | Black Goat's madness uses the HalluciGen grenade's frenzy effect, on explosions of our own | Mods that change those effects |
 | Hidden perks | Constant enchantments add hidden perks to the wearer for the shield and the on-hit effects | Mods that list or count perks |
 
 ## Planned, not yet built
