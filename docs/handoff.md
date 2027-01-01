@@ -8,7 +8,7 @@ Updated 2026-12-31. Current state only; history is in [`handoff-log.md`](handoff
 
 **Read [`balance-pass.md`](balance-pass.md) before working on any suit or the training** (owner, 2026-12-24). It is the newer plan for what every piece does, it is not built, and it wins over the sheets until each one is updated. Do not run the cold read against the old sheet.
 
-**A second look at the suits started 2026-12-30: [`second-look.md`](second-look.md), a draft.** Work through it one suit at a time, with the owner; what stacks with what is decided there, suit by suit. Bulwark, Berserker, Cherry Bomb and Big Brother work as they are (owner). **Scrappy Raider, Pharos, Dark Whisperer, Pack Pouncer and Sapper may change**, so read their part of it before working on them, and do not build from it until the owner settles that suit.
+**The second look at the suits is built for all nine** ([`second-look.md`](second-look.md) is how it got there; the sheets are right). What is left for 1.0: [`punch-list.md`](punch-list.md).
 
 ## Sets, one at a time
 
@@ -16,14 +16,14 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 
 | # | Set | Frame | State | Work left | Sheet |
 |---|---|---|---|---|---|
-| 1 | [Bulwark](sentry/handoff.md) | T-60 | New layout built, every effect seen working | Test launch, play checklist | [sheet](sentry/sheet.md) |
-| 2 | [Berserker](berserker/handoff.md) | T-60 | New layout built, not played | Play checklist, words, last looks (first person, frame rate, text) | [sheet](berserker/sheet.md) |
-| 3 | [Big Brother](super/handoff.md) | T-45 | New layout built, not played | Play checklist, words, disguise timing | [sheet](super/sheet.md) |
+| 1 | [Bulwark](sentry/handoff.md) | T-60 | Pieces moved round 2026-12-31, not played | Play checklist | [sheet](sentry/sheet.md) |
+| 2 | [Berserker](berserker/handoff.md) | T-60 | Built, not played; new legs 2026-12-31 | Play checklist, words | [sheet](berserker/sheet.md) |
+| 3 | [Big Brother](super/handoff.md) | T-45 | Built, not played; the disguise comes back after 60 seconds (2026-12-31) | Play checklist, words | [sheet](super/sheet.md) |
 | 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Launchers played and approved | Play checklist | [sheet](cherrybomb/sheet.md) |
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Second look built, bleed, fear and jet burst played and working | Rest of the play checklist, words | [sheet](bearowl/sheet.md) |
 | 6 | [Black Goat](whisperer/handoff.md) (was Dark Whisperer) | X-01 | Second look: new look played; the dedicated puncher is played, fun and balanced (owner) | Play checklist, words | [sheet](whisperer/sheet.md) |
-| 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | New layout built, shotguns played | Play checklist, words | [sheet](scrappy/sheet.md) |
-| 8 | [Sapper](sapper/handoff.md) | T-45 | Second look: rebuilt 2026-12-31 as a bomb disposal suit, not played | Play it; words; should cars light up | [sheet](sapper/sheet.md) |
+| 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | Second look built, guns, reload and hip fire played | Rest of the play checklist, words | [sheet](scrappy/sheet.md) |
+| 8 | [Sapper](sapper/handoff.md) | T-45 | Second look: rebuilt 2026-12-31 as a bomb disposal suit, torso and right arm played | Rest of the play checklist, words | [sheet](sapper/sheet.md) |
 | 9 | [Pharos](pharos/handoff.md) | T-51 | Second look built, look and abilities played and working | Words, `Testing` off | [sheet](pharos/sheet.md) |
 
 [Aegis](juggernaut/handoff.md) (T-51, was Juggernaut) is a prototype and not in 1.0: six pieces and three effects built, played and working ([sheet](juggernaut/sheet.md)).
@@ -42,16 +42,11 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 
 ## Next
 
-**What is left for 1.0, besides words and pictures: [`punch-list.md`](punch-list.md)** (2026-12-31). It wins over the list below.
+1. [`punch-list.md`](punch-list.md), from the top: the one list for 1.0.
+2. The owner's text pass, and the review of every recipe and perk ([`recipes.md`](recipes.md)) so the suits sit at well-spread levels.
+3. The check session ([`play-session.md`](play-session.md)): Bulwark, Berserker and Big Brother first.
 
-1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
-2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
-3. **The second look, one suit a session** ([`second-look.md`](second-look.md)): Scrappy Raider, Pharos, Dark Whisperer, Pack Pouncer, Sapper. The first reshaping of all nine is built and in `main`.
-4. **Materials:** built 2026-12-26 for all nine suits (`build/materials.py`), not played; their checks are in the check session.
-5. Sapper: rebuilt on a T-45, to be played ([handoff](sapper/handoff.md)). Pharos: only the words are left ([handoff](pharos/handoff.md)).
-6. **Tapes and training** are in `main` and played (owner, 2026-12-28): ten tapes in the world, every spot checked ([tape plan](collection/tape-plan.md)), in hazard orange and bone; **nine trainings, the list for release** (owner, 2026-12-31; [`roadmap.md`](roadmap.md)), paid with Peace Dividends ([points](perks/points.md)). Not played: Blast Drill, Stability Compensators, Looming Presence's price of two, and the Nuka mixer. Left: the words, in a session of their own ([tapes](tapes/text.md), [training](training/text.md)).
-7. **The one check session:** [`play-session.md`](play-session.md). All nine suits can be checked.
-8. **The scavenger hunt:** in PAX with Pax's Place, played ([handoff](hunt/handoff.md)). PAX2 is no longer free for tests.
+Tapes, training, the hunt and Pax's Place are in and played. PAX2 is taken by Mercury, so it is not free for tests.
 
 ## Not PAX
 
