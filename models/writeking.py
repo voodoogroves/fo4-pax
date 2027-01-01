@@ -4,8 +4,8 @@ iron crown (mockup_kingcrown.py) in place of the T-60's helmet. Standard library
 
   python3 -I models/writeking.py OUTDIR
 
-OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,HelmetChrome,LeftLeg,RightLeg,...Gold,...Violet}.nif with their materials and textures. The legs are the game's own, in stone.
-Gold and Violet (`GLOWS`) have light in the cracks: a see-through copy of the armor just above it (`lights`). Left arm and leg breathe; torso, right arm and right leg crawl.
+OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,HelmetChrome,LeftLeg,RightLeg,...Gold}.nif with their materials and textures. The legs are the game's own, in stone.
+Gold (`GLOWS`) has light crawling up the cracks: see-through copies of the armor just above it (`lights`). A piece in `BREATHES` fades in and out as a whole instead.
 Torso and arms: the vanilla blocks stay byte for byte, but for the root's child list; each cloth's points are stored near one bone and shared among the bones its
 `share` names, and bones the vanilla piece lacks are added as nodes at the root. Helmet: the vanilla shapes keep one tiny triangle each (writepal.py `emptied`), and
 everything rides HEAD. First person: the left arm has the forearm wrap, fitted to the shorter first-person plate; there is no first-person torso, as on our other suits.
@@ -38,7 +38,9 @@ PARTS = {stem: piece.capitalize() for piece, (stem, _) in STONE["PIECES"].items(
 STEMS = {"body": "body", "larm": "arm", "rarm": "arm", "lleg": "leg", "rleg": "leg"}
 STONE_LOOK = "chapel"                                      # the owner's pick, 2027-01-01, over grave: "loses all detail in bright light and kinda fades in dark light"
 # The light in the cracks: the end of the file names -> color and strength. Added to the stone, so much more than 1 turns it white.
-GLOWS = {"Gold": ((1.0, .70, .10), 1.5), "Violet": ((.60, .16, 1.0), 1.5)}
+# Gold is the owner's pick, 2027-01-01 ("amazing"), over violet: (.60, .16, 1.0), 1.5. Crawling is their lean over breathing ("both are awesome").
+GLOWS = {"Gold": ((1.0, .70, .10), 1.5)}
+BREATHES = ()                                              # of body, larm, rarm, lleg, rleg
 BREATH, CRAWL, LIFT = 5.0, 6.0, .12                        # seconds for a breath; for a stretch of light to reach the next; how far the light stands off the stone
 # The tent cloth is gray and halves every color, so our yellow is past 255 (owner's pick, 2027-01-01).
 # (Average on the suit: the first, mustard, 113, 84, 28; this 137, 110, 40. 322, 276, 92 was tried: a raincoat.)
@@ -178,7 +180,7 @@ def lights(model, piece, suit, base, blocks, names, string, flags):
         struct.pack_into("<3e", body, s, *(a + LIFT * b for a, b in zip(p, unit(lean[p]))))
     bones, added = struct.unpack_from("<i", blocks[skin], 4)[0], []
     color, level = GLOWS[suit]
-    breathes = model.split("_")[0] in ("larm", "lleg")
+    breathes = model.split("_")[0] in BREATHES
     for k in (0,) if breathes else (1, 2, 3):
         first, time, steps = len(blocks), BREATH if breathes else CRAWL, 24
         swell = lambda i: (.5 + .5 * math.cos(2 * math.pi * (i / steps - (.5 if breathes else (k - 1) / 3)))) ** 2
