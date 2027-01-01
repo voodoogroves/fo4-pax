@@ -2,7 +2,7 @@
 
 2026-12-31. The one list of what is left before release, **besides the text pass and the pictures**. Tick things here. Where a line says "sheet", the exact steps are in that suit's `sheet.md` checklist; console setup is in [`play-session.md`](play-session.md).
 
-Already played and working is not listed: Sapper's torso and right arm, Pharos's abilities, Black Goat's puncher layout, Scrappy's guns and arms, Pouncer's bleed, fear and jet, Cherry Bomb's launchers, the tapes, Pax's Place, and seven of the trainings' purchase and main effects.
+Already played and working is not listed: Sapper's torso and right arm, Pharos's abilities, Black Goat's puncher layout, Scrappy's guns and arms, Pouncer's bleed, fear and jet, Cherry Bomb's launchers, the tapes, Pax's Place, and five of the nine trainings (the other four are in B4).
 
 ## A. Work at the desk (assistant, no game)
 
