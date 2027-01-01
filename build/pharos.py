@@ -3,16 +3,17 @@
 Each piece is a copy of a vanilla T-51 piece with our model (models/writepharossuit.py: PAX\\Armor\\Pharos*.nif), the matching name ("T-51" reads "Pharos") and one
 default combination of mods, locked the usual way (build/berserker.py): Lining E, one Misc mod, the null material, and nothing to swap at the workbench but paint.
 
-The torso's flash (papyrus/PAX/PharosFlash.psc): a hit that finds the wearer under 40% health uses a Stimpak, as the Medic Pump it replaces does, and the lighthouse
-lamp goes off: a white blast with no damage and no push, only to look at. The script staggers the enemies near, so settlers and companions are left alone.
-The helmet's beacon: every few seconds PharosBeacon.psc gives everyone near who is not hostile a short resistance spell, so it lasts as long as they stay near.
+Since 2027-01-01 (owner) the torso holds the vanilla Medic Pump and the flash is the helmet's.
+The helmet's flash (papyrus/PAX/PharosFlash.psc): when the wearer falls under 30% health, the lighthouse lamp goes off (the helmet, without the torso): a white blast with no damage and no push, only to look at. The script staggers the enemies near, so settlers and companions are left alone.
+The right leg's Hold Steady (the helmet's beacon until 2027-01-01): every few seconds PharosBeacon.psc gives everyone near who is not hostile a short resistance spell, so it lasts as long as they stay near.
 The beacon's light: our own light, light node (ADDN) and lamp model, as each vanilla lamp color has its own, so no vanilla record changes. The lamp hangs on the
 helmet (a light node only works in a headlamp model) and shines from the lantern, whose pole is part of the torso (models/writepharos.py), beside the left canister.
 Recon Sensors: vanilla only asks whether the player has the effect (AliasTargetingScopeScript), so the right arm wears the vanilla enchantment as it is.
-The left arm reloads faster: Scrappy's reload effect (gun_arms in build_plugin.py), the same size. Both legs hold the vanilla Calibrated Shocks.
+The left arm reloads faster: Scrappy's reload effect (gun_arms in build_plugin.py), the same size. The left leg holds the vanilla Calibrated Shocks.
 The flash's model is ours too: models/writeflash.py, the pulse grenade's without the electricity.
 Ids: Pharos's block, 0x04000A20 to 0x04000A5F; never reused. Retired: 0x04000A2E, 0x04000A37 and 0x04000A38 (the torso test's second length);
-0x04000A22, 0x04000A23, 0x04000A25 and 0x04000A26 (the flashbangs), 0x04000A44 (the right arm's Sensor Array).
+0x04000A22, 0x04000A23, 0x04000A25 and 0x04000A26 (the flashbangs), 0x04000A44 (the right arm's Sensor Array);
+0x04000A20 and 0x04000A21 (the flash on the torso), 0x04000A45 and 0x04000A46 (the beacon on the helmet).
 """
 import struct
 
@@ -24,11 +25,12 @@ from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("pharos")
 
-FLASH_EFFECT, FLASH_ENCH, FLASH_BLAST, STAGGER = 0x04000A20, 0x04000A21, 0x04000A24, 0x04000A27
+FLASH_EFFECT, FLASH_ENCH, FLASH_BLAST, STAGGER = 0x04000A4B, 0x04000A4C, 0x04000A24, 0x04000A27
+TORSO_MARK = 0x04000A4A                                    # a keyword on the torso: the flash comes from its lamp when it is worn
 FLASH_LIGHT, FLASH_SCREEN = 0x04000A28, 0x04000A29
 BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x04000A2A, 0x04000A2B, 0x04000A2C, 0x04000A2D
 NAMING, RELOAD_ENCH = 0x04000A34, 0x04000A49                # one set of naming rules for all six; the left arm's worn enchantment
-BEACON_EFFECT, BEACON_ENCH, BEACON_SPELL = 0x04000A45, 0x04000A46, 0x04000A47
+BEACON_EFFECT, BEACON_ENCH, BEACON_SPELL = 0x04000A4D, 0x04000A4E, 0x04000A47
 HELMET_ADDON, VANILLA_ADDON = 0x04000A48, 0x140C48
 # The helmet leaves the whole head free, hair too, as Cherry Bomb's bowl does: the grille shows it. With the T-51's slots there was no head in it, and with
 # only the hair hidden the wearer was bald (owner, both 2026-12-25).
@@ -44,17 +46,19 @@ BEACON_RESIST, BEACON_SECONDS = 50.0, 8                    # damage and energy e
 RESIST_DAMAGE, RESIST_ENERGY, PLAIN_SPELL = 0x36940, 0x22699F, 0x1FE6AE      # FortifyDamageResist, FortifyResistEnergyFood; the spell whose settings Berserker's cry copies too
 
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, Lining E (+80 damage, +80 energy), Misc mod, whose recipe the mod costs, worn enchantment
-PIECES = (("torso", "PAXPharosTorso", 0x140C51, T51_TORSO, TORSO_MOD, 0x04000A30, 0x04000A31, "PharosTorso", 0x179D37, None, MEDIC, FLASH_ENCH),
+PIECES = (("torso", "PAXPharosTorso", 0x140C51, T51_TORSO, TORSO_MOD, 0x04000A30, 0x04000A31, "PharosTorso", 0x179D37, MEDIC, MEDIC, None),
           ("left arm", "PAXPharosArmLeft", 0x140C4C, 0x1739BE, 0x04000A3F, 0x04000A32, 0x04000A33, "PharosLeftArm", 0x179D3D, None, None, RELOAD_ENCH),
           ("right arm", "PAXPharosArmRight", 0x140C4D, 0x1739C0, 0x04000A40, 0x04000A39, 0x04000A3A, "PharosRightArm", 0x179D3D, None, RECON, RECON_ENCH),
           ("left leg", "PAXPharosLegLeft", 0x140C4F, 0x1739BF, 0x04000A41, 0x04000A3B, 0x04000A3C, "PharosLeftLeg", 0x179D40, SHOCKS, SHOCKS, None),
-          ("right leg", "PAXPharosLegRight", 0x140C50, 0x1739C1, 0x04000A42, 0x04000A3D, 0x04000A3E, "PharosRightLeg", 0x179D40, SHOCKS, SHOCKS, None),
-          ("helmet", "PAXPharosHelmet", 0x140C4E, 0x1739BD, 0x04000A43, 0x04000A35, 0x04000A36, "PharosHelmet", 0x179D3A, None, None, BEACON_ENCH))
+          ("right leg", "PAXPharosLegRight", 0x140C50, 0x1739C1, 0x04000A42, 0x04000A3D, 0x04000A3E, "PharosRightLeg", 0x179D40, None, SHOCKS, BEACON_ENCH),
+          ("helmet", "PAXPharosHelmet", 0x140C4E, 0x1739BD, 0x04000A43, 0x04000A35, 0x04000A36, "PharosHelmet", 0x179D3A, None, None, FLASH_ENCH))
+# The torso and the helmet ask for Science 3, level 28, in place of the Medic Pump's Science 4 and the lining's Science 1 (owner, 2027-01-01). {part: {the vanilla recipe's perk: ours}}
+OTHER_PERK = {"torso": {0x16578F: 0x264DB}, "helmet": {0x264D9: 0x264DB}}
 CONDENSED_FOG = 0x0203A2D1                                   # Far Harbor's, our third master (0103A2D1 in its own file): a token on the helmet, whose beacon is the Fog Condenser (owner, 2026-12-29)
 LANTERN, LIGHT_BULB, CAMERA, MAGNIFIER = 0x96A21, 0x5A0D3, 0x59A83, 0x11DA13
 COPPER, LEAD, SPRINGS = 0x1fa9c, 0x1faad, 0x1fabc                             # components
 # The odd parts (proposed): camera flashes, a bulb for each chest lamp, a lantern for the beacon, springs for the reload, a lens to aim by, copper pipe and lead for the anchor
-EXTRAS = {"torso": ((CAMERA, 2), (LIGHT_BULB, 4)), "helmet": ((LANTERN, 1), (cherrybomb.NUCLEAR, 3), (CONDENSED_FOG, 1)), "left arm": ((SPRINGS, 5),), "right arm": ((MAGNIFIER, 1),),
+EXTRAS = {"torso": ((LIGHT_BULB, 4),), "helmet": ((CAMERA, 2), (LANTERN, 1), (cherrybomb.NUCLEAR, 3), (CONDENSED_FOG, 1)), "left arm": ((SPRINGS, 5),), "right arm": ((MAGNIFIER, 1),),
           "left leg": ((COPPER, 5),), "right leg": ((LEAD, 5),)}
 
 PULSE_BLAST, GRENADE_LIGHT, SCREEN = 0x15B07E, 0xD8F99, 0x64C26      # pulseGrenadeExplosion, ExplosionLightGrenadeWhite, ExplosionFlash
@@ -157,13 +161,13 @@ def beacon():
 
 
 def shelter():
-    """What the beacon does for friends: its script on the helmet's worn enchantment, and the spell the script gives them."""
+    """What the beacon does for friends: its script on the right leg's worn enchantment, and the spell the script gives them."""
     for effect, value in ((RESIST_DAMAGE, 0x2E3), (RESIST_ENERGY, 0x2EB)):
         if struct.unpack_from("<I", dict(vanilla("MGEF", effect))["DATA"], 68)[0] != value:
             raise SystemExit("FAIL: a resistance effect is not as expected")
-    effect, worn = sentry.scripted(BEACON_EFFECT, BEACON_ENCH, "PAXPharosBeacon", "PAX:PharosBeacon", "Pharos Beacon")
+    effect, worn = sentry.scripted(BEACON_EFFECT, BEACON_ENCH, "PAXPharosBeacon", "PAX:PharosBeacon", "Hold Steady")
     spell = record("SPEL", BEACON_SPELL, b"".join([
-        text("EDID", "PAXPharosShelter"), sub("OBND", bytes(12)), text("FULL", "Pharos Beacon"), sub("SPIT", dict(vanilla("SPEL", PLAIN_SPELL))["SPIT"])]
+        text("EDID", "PAXPharosShelter"), sub("OBND", bytes(12)), text("FULL", "Hold Steady"), sub("SPIT", dict(vanilla("SPEL", PLAIN_SPELL))["SPIT"])]
         + [d for e in (RESIST_DAMAGE, RESIST_ENERGY) for d in (u32("EFID", e), sub("EFIT", struct.pack("<fII", BEACON_RESIST, 0, BEACON_SECONDS)))]))
     return [("MGEF", [effect]), ("ENCH", [worn]), ("SPEL", [spell])]
 
@@ -190,7 +194,7 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
         elif tag == "INRD":
             body.append(u32("INRD", NAMING))
         elif tag == "KWDA":                                # no mod-association keywords but T-51 and Material: nothing to swap but paint (which materials.py then takes away)
-            keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in cherrybomb.MOD_KEYWORDS]
+            keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in cherrybomb.MOD_KEYWORDS] + ([TORSO_MARK] if part == "torso" else [])
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]
         elif part == "helmet" and tag == "BOD2":
             body.append(sub(tag, struct.pack("<I", HELMET_SLOTS) + data[4:]))
@@ -205,7 +209,10 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
     total, perks = mod_costs({lining} | ({priced} if priced else set()))
     for item, n in EXTRAS[part]:
         total[item] = total.get(item, 0) + n
-    checks = sentry.perk_checks(perks, edid)
+    other = OTHER_PERK.get(part, {})
+    if not set(other) <= set(perks):
+        raise SystemExit("FAIL: %s no longer asks for the perk to replace" % edid)
+    checks = [d[:12] + struct.pack("<I", other.get(struct.unpack_from("<I", d, 12)[0], struct.unpack_from("<I", d, 12)[0])) + d[16:] for d in sentry.perk_checks(perks, edid)]
     if len(checks) > 2:
         raise SystemExit("FAIL: %s asks for %d perks, the station lists two" % (edid, len(checks)))
     cobj = record("COBJ", recipe, b"".join([
@@ -227,9 +234,9 @@ def groups():
 
 
 def flash():
-    """Every record of the flash, as (tag, [records]) groups. The torso wears FLASH_ENCH."""
+    """Every record of the flash, as (tag, [records]) groups. The helmet wears FLASH_ENCH; the keyword is the torso's."""
     effect, worn = sentry.scripted(FLASH_EFFECT, FLASH_ENCH, "PAXPharosFlash", "PAX:PharosFlash", "Pharos Flash")
-    return [("LIGH", [flash_light()]), ("IMAD", [screen_flash()]), ("EXPL", [blast()]), ("SPEL", [stagger()]), ("MGEF", [effect]), ("ENCH", [worn])]
+    return [("KYWD", [record("KYWD", TORSO_MARK, text("EDID", "PAXPharosTorsoWorn") + u32("CNAM", 0x00FFFFFF) + u32("TNAM", 0))]), ("LIGH", [flash_light()]), ("IMAD", [screen_flash()]), ("EXPL", [blast()]), ("SPEL", [stagger()]), ("MGEF", [effect]), ("ENCH", [worn])]
 
 
 def reload_arm():

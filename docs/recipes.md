@@ -16,7 +16,7 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 | Black Goat | 28 | 29 |
 | Scrappy | 1 | 1 |
 | Sapper | 1 | 25 |
-| Pharos | 25 | 41 |
+| Pharos | 25 | 28 |
 
 ## Bulwark
 
@@ -110,12 +110,12 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 
 | Piece | Perks | Level | Stat | Materials |
 |---|---|---|---|---|
-| Torso | Armorer 3, Science 4 | 41 | Strength 3, Intelligence 6 | 1 T-51 Chest Piece, 18 Aluminum, 8 Antiseptic, 8 Circuitry, 15 Adhesive, 10 Nuclear Material, 4 Gear, 4 Spring, 8 Crystal, 4 Glass, 4 Copper, 2 Silver |
+| Torso | Armorer 3, Science 3 | 28 | Strength 3, Intelligence 6 | 1 T-51 Chest Piece, 18 Aluminum, 8 Antiseptic, 8 Circuitry, 15 Adhesive, 10 Nuclear Material, 4 Glass, 4 Copper, 4 Crystal, 2 Silver |
 | Left arm | Science 1, Armorer 3 | 25 | Intelligence 6, Strength 3 | 1 T-51 Left Arm, 12 Aluminum, 4 Circuitry, 8 Adhesive, 5 Spring, 4 Crystal, 4 Nuclear Material, 2 Silver |
 | Right arm | Science 2, Armorer 3 | 25 | Intelligence 6, Strength 3 | 1 T-51 Right Arm, 16 Aluminum, 6 Circuitry, 4 Fiber Optics, 13 Adhesive, 2 Glass, 1 Copper, 6 Crystal, 4 Nuclear Material, 2 Silver |
 | Left leg | Science 2, Armorer 3 | 25 | Intelligence 6, Strength 3 | 1 T-51 Left Leg, 18 Aluminum, 4 Circuitry, 5 Copper, 4 Fiberglass, 11 Adhesive, 4 Crystal, 4 Nuclear Material, 2 Silver |
 | Right leg | Science 2, Armorer 3 | 25 | Intelligence 6, Strength 3 | 1 T-51 Right Leg, 18 Aluminum, 4 Circuitry, 4 Fiberglass, 11 Adhesive, 5 Lead, 4 Crystal, 4 Nuclear Material, 2 Silver |
-| Helmet | Science 1, Armorer 3 | 25 | Intelligence 6, Strength 3 | 1 T-51 Helm, 12 Aluminum, 4 Circuitry, 8 Adhesive, 7 Nuclear Material, 2 Glass, 2 Oil, 3 Steel, 1 Condensed Fog, 4 Crystal, 2 Silver |
+| Helmet | Science 3, Armorer 3 | 28 | Intelligence 6, Strength 3 | 1 T-51 Helm, 12 Aluminum, 4 Circuitry, 8 Adhesive, 7 Nuclear Material, 4 Gear, 4 Spring, 8 Crystal, 2 Glass, 2 Oil, 3 Steel, 1 Condensed Fog, 2 Silver |
 
 ## Trainings
 

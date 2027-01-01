@@ -6,15 +6,18 @@
 
 | Piece | The one thing it does | From |
 |---|---|---|
-| Helmet | **Beacon:** friendly people nearby get more damage and energy resistance | Ours |
-| Torso | **Flash:** a hit that leaves you under 40% health uses a Stimpak, and the lamp flashes and staggers enemies within 5 m | Ours, in place of the Medic Pump |
+| Helmet | **Flash:** falling under 30% health, the lighthouse flashes and staggers enemies within 5 m. Once each time; the health has to rise over 30% again first | Ours; was on the torso, tied to a Stimpak at 40% (owner, 2027-01-01) |
+| Torso | **Medic Pump:** a hit under 50% health uses a Stimpak | The T-51 torso's own vanilla mod (owner, 2027-01-01) |
 | Left arm | Reload 15% faster | Scrappy's effect, the same on all three suits that have it (owner, 2026-12-31; was 25%) |
 | Right arm | Recon Sensors: sighted aiming marks enemies with a compass pip | Moved from the helmet |
-| Legs | Calibrated Shocks: carry more | Its own slot; no change |
+| Left leg | Calibrated Shocks: carry more | Its own slot; no change |
+| Right leg (the anchor) | **Hold Steady:** friendly people within 14 m get +50 damage and energy resistance | Ours; was the helmet's beacon (owner, 2027-01-01). Was Calibrated Shocks |
 
-**The flash (owner, 2026-12-30):** hit threshold, use a Stimpak, defensive response. Stimpaks are the limiter: none left, no flash; no cooldown of our own (a preference, not a rule). It is triggered as the Medic Pump is, at a different point, and like it waits 5 seconds after a Stimpak before it looks again. Aegis may take the same model later.
+**Split (owner, 2027-01-01), built, not played:** the Stimpak stays on the torso as the vanilla Medic Pump, the flash goes to the helmet at 30%, so it is for when the Stimpak was not enough or there is none. It bursts from the lamp on the torso, or from the helmet with another torso on. The helmet keeps its light. **Perks:** Science 3 on the torso and helmet (level 28; the torso asked Science 4), the rest at 25.
 
-**Numbers:** Lining E, a tier under Bulwark's F: it isn't a paper lighthouse. Beacon +50 / +50 within 14 m. Starting guesses (proposed): 40% health, reload 15% (as Scrappy and Sapper; Quick Hands 35%).
+**Before the split, the flash (owner, 2026-12-30):** hit threshold, use a Stimpak, defensive response. Stimpaks are the limiter: none left, no flash; no cooldown of our own (a preference, not a rule). It is triggered as the Medic Pump is, at a different point, and like it waits 5 seconds after a Stimpak before it looks again. Aegis may take the same model later.
+
+**Numbers:** Lining E, a tier under Bulwark's F: it isn't a paper lighthouse. Hold Steady +50 / +50 within 14 m. Starting guesses (proposed): reload 15% (as Scrappy and Sapper; Quick Hands 35%).
 
 **Material:** Photovoltaic: AP comes back faster in sunlight, outdoors, 6:00 to 18:00, on each piece.
 
@@ -51,7 +54,11 @@ Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy
 4. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
 ## Play checklist
-- [x] Hit under 40% health with a Stimpak: one is used, the lamp flashes, enemies within 5 m stagger, friends do not
+- [ ] A hit under 50% health uses a Stimpak (torso)
+- [ ] Falling under 30%: the lamp flashes and enemies stagger, with and without Stimpaks; it goes off again only after healing over 30%
+- [ ] The same with another torso on: the flash comes from the helmet
+- [ ] Hold Steady: friends near get the resistance with the right leg on, and lose it soon after it comes off
+- [x] Before the split: hit under 40% health with a Stimpak: one is used, the lamp flashes, enemies within 5 m stagger, friends do not
 - [x] The same with no Stimpaks: nothing happens
 - [x] Reload is faster with the left arm, on the harpoon gun too
 - [x] Aiming down sights marks enemies with the right arm on (all four: owner, 2026-12-30)
