@@ -12,7 +12,7 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 | Berserker | 39 | 39 |
 | Big Brother | 1 | 28 |
 | Cherry Bomb | 17 | 28 |
-| Pack Pouncer | 16 | 41 |
+| Pack Pouncer | 16 | 28 |
 | Black Goat | 1 | 13 |
 | Scrappy | 1 | 1 |
 | Sapper | 1 | 25 |
@@ -66,12 +66,12 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 
 | Piece | Perks | Level | Stat | Materials |
 |---|---|---|---|---|
-| Torso | Science 4, Armorer 4 | 41 | Intelligence 6, Strength 3 | 1 X-01 Torso, 1 Pack Feather Necklace, 20 Aluminum, 9 Asbestos, 8 Ceramic, 4 Circuitry, 16 Adhesive, 16 Nuclear Material, 5 Rubber |
+| Torso | Science 3 | 28 | Intelligence 6 | 1 X-01 Torso, 1 Pack Feather Necklace, 20 Aluminum, 9 Asbestos, 8 Ceramic, 4 Circuitry, 16 Adhesive, 16 Nuclear Material, 5 Rubber |
 | Left arm | Blacksmith 2 | 16 | Strength 4 | 1 X-01 Left Arm, 1 Pack Left Arm, 12 Aluminum, 10 Ceramic, 3 Circuitry, 11 Adhesive, 4 Rubber, 5 Steel |
 | Right arm | Blacksmith 2 | 16 | Strength 4 | 1 X-01 Right Arm, 1 Pack Right Arm, 12 Aluminum, 10 Ceramic, 3 Circuitry, 11 Adhesive, 4 Rubber, 5 Steel |
 | Left leg | Science 3 | 28 | Intelligence 6 | 1 X-01 Left Leg, 1 Furry Undergarments, 28 Aluminum, 16 Asbestos, 6 Ceramic, 3 Circuitry, 15 Adhesive, 12 Nuclear Material, 4 Rubber |
 | Right leg | Science 3 | 28 | Intelligence 6 | 1 X-01 Right Leg, 1 Patchwork Sweater & Furry Pants, 28 Aluminum, 16 Asbestos, 6 Ceramic, 3 Circuitry, 15 Adhesive, 12 Nuclear Material, 4 Rubber |
-| Helmet | Blacksmith 2 | 16 | Strength 4 | 1 X-01 Helm, 1 Pack Carnival Mask, 12 Aluminum, 10 Ceramic, 3 Circuitry, 11 Adhesive, 4 Rubber, 5 Steel |
+| Helmet | Science 3 | 28 | Intelligence 6 | 1 X-01 Helm, 1 Pack Carnival Mask, 12 Aluminum, 10 Ceramic, 3 Circuitry, 11 Adhesive, 4 Rubber, 5 Steel |
 
 ## Black Goat
 

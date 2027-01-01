@@ -30,7 +30,8 @@ No tether: every piece works without the Pouncer torso.
 - **The roar is the Yao Guai's** (owner; played): its screen jolt, and one of two growls at random. With nobody left to scare it stays silent.
 - **Fear picks out enemies** as Pharos's flash does, so companions and settlers should not run. A kill with nobody near does not use it up.
 - **Gone:** the jetpack, Kinetic Dynamo, Detect Life, Optimized Bracers (owner, 2026-12-24); Hydraulic Bracers and the helmet's Bite (2026-12-30).
-- **The thruster nozzles stay** on the torso's model, and its recipe still costs what a jetpack does (proposed): the leap has to cost something.
+- **The thruster nozzles stay** on the torso's model, and its recipe still costs a jetpack's materials (proposed): the leap has to cost something.
+- **Torso and helmet ask for Science 3, like the legs: level 28** (owner, 2027-01-01; the torso asked Science 4 and Armorer 4, the helmet Blacksmith 2). The arms stay at 16.
 - **Names** carry no word from a built-in mod ("Pack Pouncer Left Arm", not "Hydraulic ..."), as on the other reshaped suits (proposed).
 - **If it still feels plain** (proposed): the first punch within a few seconds of landing hits much harder. Needs a script.
 

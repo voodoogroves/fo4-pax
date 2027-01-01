@@ -61,10 +61,13 @@ FEAR_SIZE, FEAR_SECONDS = 100.0, 10
 PACK = 0x01000000    # DLCNukaWorld.esm is our second master, so its records read 01xxxxxx
 EXTRA = {"right arm": (READOUT_ENCH if READOUT else None, (KNUCKLES,), PACK | 0x2740D, (0x4B26A,)),
          "left arm": (None, (KNUCKLES,), PACK | 0x2740B, (0x4B26A,)),
-         "torso": (0x04000941, (JETPACK,), PACK | 0x3B8A9, (0x16578F, 0x1797EA)),
+         "torso": (0x04000941, (JETPACK,), PACK | 0x3B8A9, (0x16578F,)),
          "left leg": (None, (0x1D0271,), PACK | 0x27423, (0x264DB,)),
          "right leg": (None, (0x1D0271,), PACK | 0x27425, (0x264DB,)),
          "helmet": (FEAR_ENCH, (KNUCKLES,), PACK | 0x27709, (0x4B26A,))}
+# The torso and the helmet ask for Science 3, like the legs, so they come at level 28 (owner, 2027-01-01): in place of the jetpack's Science 4
+# (its Armorer 4 is dropped) and the knuckles' Blacksmith 2. Materials unchanged. {part: {the vanilla recipe's perk: ours}}
+OTHER_PERK = {"torso": {0x16578F: 0x264DB}, "helmet": {0x4B26A: 0x264DB}}
 
 
 # The vanilla mod in each piece's Misc slot (replacing the null placeholder 0x77D3A; MISC_NULL leaves it empty), and the ones
@@ -234,7 +237,7 @@ def variant(piece, vanilla_mod, ids, edid, name, model, word, part):
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *p) for p in parts)),
         text("DESC", TEXT["general"]["recipe"].format(part=part)),
         u32("CNAM", own), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
-        + [sub("CTDA", perks[k]) for k in perks if k in EXTRA[part][3]]))
+        + [sub("CTDA", perks[k][:12] + struct.pack("<I", OTHER_PERK.get(part, {}).get(k, k)) + perks[k][16:]) for k in perks if k in EXTRA[part][3]]))
     made = [omod, armo, cobj, naming(rules_id, edid + "Naming", {"X-01": word, "X-01 Mk. IV": word}, mod_words=False)]   # Lining D shows its own word, not the suit's
     extra = []
     if part in HIDDEN:

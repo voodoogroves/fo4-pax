@@ -1,7 +1,7 @@
 # Pack Pouncer: handoff
 
 Phase: Prototype
-Updated: 2026-12-30. Worktree: `work/wt-pouncer`, branch `feature/pouncer-second-look`.
+Updated: 2027-01-01. Branch `feature/balance-pass`: the torso and helmet now ask for Science 3 (level 28); abilities unchanged.
 
 - **State:** the new layout in [`sheet.md`](sheet.md) is built and installed. **Played and working (2026-12-24):** the leap and the sputtering jetpack. The rest is not played. Models and look did not change.
 - **Files:** `build/bearowl.py` (`LEAP`, `HIDDEN`, `SLOT`), `papyrus/PAX/PouncerSputter.psc`, `models/writebearowl.py`
