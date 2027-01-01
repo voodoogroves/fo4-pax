@@ -42,13 +42,15 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 
 ## Next
 
+**What is left for 1.0, besides words and pictures: [`punch-list.md`](punch-list.md)** (2026-12-31). It wins over the list below.
+
 1. **Bulwark:** the test launch on its new layout ([handoff](sentry/handoff.md)). The cold read is still owed.
 2. **One test launch for the open questions** (proposed), all together: Kinetic Dynamo and Medic Pump from a leg, healing allies nearby, and whatever else in the [balance pass](balance-pass.md) test list the built suits need.
 3. **The second look, one suit a session** ([`second-look.md`](second-look.md)): Scrappy Raider, Pharos, Dark Whisperer, Pack Pouncer, Sapper. The first reshaping of all nine is built and in `main`.
 4. **Materials:** built 2026-12-26 for all nine suits (`build/materials.py`), not played; their checks are in the check session.
 5. Sapper: rebuilt on a T-45, to be played ([handoff](sapper/handoff.md)). Pharos: only the words are left ([handoff](pharos/handoff.md)).
 6. **Tapes and training** are in `main` and played (owner, 2026-12-28): ten tapes in the world, every spot checked ([tape plan](collection/tape-plan.md)), in hazard orange and bone; **nine trainings, the list for release** (owner, 2026-12-31; [`roadmap.md`](roadmap.md)), paid with Peace Dividends ([points](perks/points.md)). Not played: Blast Drill, Stability Compensators, Looming Presence's price of two, and the Nuka mixer. Left: the words, in a session of their own ([tapes](tapes/text.md), [training](training/text.md)).
-7. **The one check session:** [`play-session.md`](play-session.md). The five suits in the second look wait until they are settled; the other four, the tapes and the training can be checked any time.
+7. **The one check session:** [`play-session.md`](play-session.md). All nine suits can be checked.
 8. **The scavenger hunt:** in PAX with Pax's Place, played ([handoff](hunt/handoff.md)). PAX2 is no longer free for tests.
 
 ## Not PAX
