@@ -11,6 +11,8 @@ Updated: 2026-12-27. Not in the first release. Look: [`notes.md`](notes.md), "Th
 - **Not reported on yet:** whether the slit in the eyes shows from a few steps away, whether the poisoned look stays on for minutes, the left arm raised (its shell is 1.7 from the shoulder plate), the tail when seated or running.
 
 ## Next
+**The layout changed (owner, 2027-01-01), not built:** [`sheet.md`](sheet.md), "The next layout". Read it before the points below; it replaces the venom, the gun effect on the helmet, Dense and the Medic Pump, so do not finish playing those.
+
 0. **Swap the right leg's Medic Pump for Calibrated Shocks (owner, 2026-12-31), not built:** recipe, name and words too ([`text.md`](text.md) still has the pump). Why: [`sheet.md`](sheet.md). Skip the pump when playing the effects.
 1. **Finish playing the effects** (the legs, rebar, Medic Pump, HUD): the checklist in [`abilities.md`](abilities.md), "Built". Craft new pieces on the `PAX` tab, after `set PAXShowSingleSets to 1` in the console (his recipes are hidden from players since 2026-12-27); the test mod's do not carry over.
 2. **The shoulder guns:** 20 shots a gun in about 1.6 s, the owner likes the strength. Left: the guns' open lines in the checklist. `Testing` in `KaijuGuns.psc` shows messages. Then the effects on an NPC: [`abilities.md`](abilities.md), "Test first".

@@ -14,6 +14,8 @@
 
 ## The suit: two slots a piece (owner)
 
+**Newer: [`sheet.md`](sheet.md), "The next layout" (owner, 2027-01-01).** The guns go to the arms, the punches mark and no longer poison, and the spines make attackers from behind bleed. The table here is what was built.
+
 | Piece | Slot 1: his own | Slot 2: the mod |
 |---|---|---|
 | Helmet | Shoulder guns (owner) | Targeting HUD: living things glow (owner) |

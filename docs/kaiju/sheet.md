@@ -9,6 +9,29 @@ Effects and why: [`abilities.md`](abilities.md), "Built". Words: [`text.md`](tex
 
 Why: there are fewer paint effects than suits, and Pack Pouncer and Cherry Bomb already have Agility (owner, 2026-12-27). Berserker has Military too. Source: `PA_T45_Material_Military` `0x001979A0`, effect only.
 
+## The next layout (owner, 2027-01-01), not built
+
+| Piece | Locked | Regular slot, what he starts with |
+|---|---|---|
+| Helmet | **Whoever you punch is marked** (moved here: proposed) | Targeting HUD |
+| Torso | **Poison aura** | Welded Rebar |
+| Left arm | **Shoulder gun** | Hydraulic Bracers |
+| Right arm | **Shoulder gun** | Hydraulic Bracers |
+| Left leg | **Spines:** whoever hits him in melee from behind bleeds (owner) | Explosive Vent |
+| Right leg | Stagger reduction | Calibrated Shocks |
+
+- **Keep away from him on every side:** poison around, guns in front, spines behind. Aegis marks whoever hits it, Kaiju marks whoever he hits.
+- **The guns go to the arms (owner),** one each, independent, as on Aegis. They already ride the arm pieces' pauldrons; only the effect sits on the helmet (`papyrus/PAX/KaijuGuns.psc`).
+- **No venom on the punches (owner):** the torso already poisons. The bleed moves to the spines. The 10% armor penetration goes too (proposed), so each piece does one thing.
+- **Spines, numbers (proposed):** the old punch's bleed, 3 a second for 5 s; a new hit restarts it. Direction as in `ReturnFire.psc` (`GetHeadingAngle`). They are the tail and the back fins.
+- **Dense is gone (owner),** as on Aegis.
+- **Regular slots take Raider mods (owner), whatever a Raider suit can take.** From the game files ([`../perks/notes.md`](../perks/notes.md)): no Stealth Boy, Jet Pack, Tesla Bracers, VATS Matrix Overlay or Recon Sensors. The same mod may sit on both arms or both legs.
+- **Reactive Plates are allowed (owner):** he starts with Welded Rebar, and whoever finds out it can be swapped gets the benefit. Watch it beside the aura: it sends back 50%, the rebar 10%.
+- **To do:** he is built on a T-45, so his slots have to offer the Raider set instead of the T-45's.
+- **To test on the boss himself:** the aura, the guns, the spines and the rebar; so far only the player has worn them.
+
+## Built today
+
 | Piece | His own | The mod |
 |---|---|---|
 | Torso | Poison aura, 5 a hit | Welded Rebar |
@@ -18,10 +41,10 @@ Why: there are fewer paint effects than suits, and Pack Pouncer and Cherry Bomb 
 | Right leg | Stagger reduction (Berserker's) | Calibrated Shocks (owner, 2026-12-31; **still built with the Medic Pump**) |
 | Helmet | Shoulder guns: 20 shots a gun, 10 damage, 6 s rest | Targeting HUD |
 
-**Two mods a piece** is the owner's rule for him; the 1.0 suits have one thing a piece. **Since 2026-12-31 the second one is a preload the player can swap,** from a curated list for each piece (not written yet), so those slots have to reopen.
+**Two mods a piece** is the owner's rule for him; the 1.0 suits have one thing a piece. **Since 2026-12-31 the second one is a preload the player can swap,** so those slots have to reopen; since 2027-01-01 to anything a Raider suit takes.
 
 - **No Medic Pump (owner, 2026-12-31):** doubling is fine for utility, but a bit much on some pieces. Whoever wears the suit uses their own Stimpaks, and so does he.
-- **Welded Rebar stays beside the aura (owner):** it sends back only 10% of melee damage. Reactive Plates send back 50%, so they stay off the torso's list.
+- **Welded Rebar stays beside the aura (owner):** it sends back only 10% of melee damage. Reactive Plates send back 50%: allowed as a swap since 2027-01-01, not what he starts with.
 
 ## Built 2026-12-27, not played
 - Moved into `PAX.esp`: `build/kaiju.py`, ids `0x04000B80` to `0x04000BFF`, the real recipes, the material. Test messages off.
