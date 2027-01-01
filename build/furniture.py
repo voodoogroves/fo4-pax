@@ -29,7 +29,7 @@ BENCHES = {                                              # furniture keyword: th
 }
 # DLC benches: (file, the keyword's id there, its name, its id in ours by the order of our masters, the animation)
 DLC_BENCHES = (("DLCNukaWorld.esm", 0x010163FC, "AnimFurnSodaMixingMachine", 0x010163FC, "WallTerminal"),
-               ("DLCRobot.esm", 0x0100283F, "AnimsFurnWorkbenchRobot", 0x0300283F, "WeldingMedium"))
+               ("DLCRobot.esm", 0x0100283F, "AnimsFurnWorkbenchRobot", 0x0300283F, "WallTerminal"))
 ENTRY = ("SAKD", "STKD", "SGNM", "SAPT", "SRAF")         # one entry: actor keywords, furniture keywords, behavior, folders, flags (last)
 THIRD_PERSON = bytes.fromhex("02000000")
 LOCALIZED = ("FULL", "DESC", "FMRN")
