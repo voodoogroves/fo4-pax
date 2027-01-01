@@ -6,7 +6,7 @@ Already played and working is not listed: Sapper's torso and right arm, Pharos's
 
 ## A. Work at the desk (assistant, no game)
 
-- [ ] **A1. Full clean build** with `build/build.sh`, into a separate folder, and compare it with the installed mod. No whole run is on record since Scrappy's build changed (2026-12-30). If it fails or differs, the release cannot be rebuilt.
+- [x] **A1. Full clean build** with `build/build.sh`, run into a separate folder 2026-12-31: it finishes, and matches the installed mod. All 313 files are there; models, materials, textures and plugin are identical, and the 37 scripts do the same (the compiler stamps the time and shuffles the order). One thing not covered: some model scripts read the game's unpacked files from `~/Games/pax-build/extracted` whatever folder is being built, so this was not a test on an empty machine.
 - [x] **A2. Build check for ids** (`build/ids.py`, every plugin build runs it): stops on a duplicate id, or one outside its block. Today's plugin passes; three broken copies were caught.
 - [x] **A3. What the shipped files need** (`build/needs.py`): the base game and DLC, **except Scrappy's torso**, which uses the Creation Club Handmade Shotgun (C7).
 - [x] **A4. "No shells" message:** reworded (C1).
