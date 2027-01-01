@@ -5,7 +5,7 @@ Rule (owner, 2026-12-05): **touch only what we need.** Every change to something
 Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapper torso). Nothing here was tested against other mods.
 
 ## The plugin
-- A light plugin (ESL flagged) with **three masters, Fallout4.esm, DLCNukaWorld.esm and DLCCoast.esm** (Far Harbor since 2026-12-29; Nuka-World since 2026-12-13: Pack Pouncer's recipes use up Pack items from Nuka-World). No Creation Club master yet; they are allowed (owner, 2026-12-24), and each one used gets listed here. All DLC is required for PAX 1.0 (decisions, 2026-12-11).
+- A light plugin (ESL flagged) with **four masters, Fallout4.esm, DLCNukaWorld.esm, DLCCoast.esm and DLCRobot.esm** (Automatron since 2026-12-31, for the robot workbench in Fine Manipulation; Far Harbor since 2026-12-29; Nuka-World since 2026-12-13: Pack Pouncer's recipes use up Pack items from Nuka-World). No Creation Club master yet; they are allowed (owner, 2026-12-24), and each one used gets listed here. All DLC is required for PAX 1.0 (decisions, 2026-12-11).
 - **It overrides only the cells our things lie in (since 2026-12-27), and the Commonwealth worldspace record that comes with an outdoor cell.** Both are the base game's own bytes (the worldspace without its lookup tables); nothing vanilla in them is moved or removed, so precombines and previs stay valid. A mod that edits one of these cells' own record (lighting, water, rebuilt precombines) or the worldspace record should load after PAX. `build/places.py` has the list:
   - `WestonWaterTreatmentExt02` (`0000E431`): the Big Brother tape and four super mutant pieces. 
   - The overpass by Outpost Zimonja (`0000DD0E`, grid -4, 23): the Scrappy Raider tape.
@@ -21,7 +21,8 @@ Counts read from the `PAX.esp` built on 2026-12-20 (seven full sets and the Sapp
   - **Checked 2026-12-27 against 407 plugin files on the owner's machine:** only two edit any of these cells, `ccsbjfo4001-solarflare.esl` (`0000E173`) and `ccsbjfo4002_manwellrifle.esl` (`0000DD0E`). Neither changes anything our copies lose, and nothing of theirs is near a tape.
   - DLCRobot.esm and DLCCoast.esm ship newer visibility data for `0000E438` and `0000E01F`; our copies carry their dates (`VISIBILITY` in `build/places.py`).
 - **An interior of our own, `PAXPlace`** (2026-12-29), with its own navmesh, so the plugin adds one line to the game's navmesh list (`NAVI`), as every mod with an interior does. A Creation Club plugin of the same light kind has one too (`ccFSVFO4007-Halloween`).
-- New records only (own ID range `0x030008xx` to `0x030009xx`, the high byte 03 because there are three masters): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
+- **One vanilla override that others could fight over: the power armor race, `PowerArmorRace` `0001D31E`** (owner, 2026-12-31), for At Ease and Fine Manipulation. Only one mod's edit of it counts; if another's wins, only those two trainings stop working, and if ours wins, the other mod's race change is lost. Of all plugins on the owner's Deck only WarFist.esp has one, with no real change. `build/furniture.py`.
+- New records only (own ID range `0x040008xx` to `0x040009xx`, the high byte 04 because there are four masters): 1 keyword (the "PAX" recipe tab), 18 magic effects, 1 global, 24 enchantments, 3 spells, 2 perks, 43 armor pieces (with 1 armor addon), 55 object mods, 46 recipes, 1 weapon (the torso's volley), 30 naming rules, 3 effect shaders, 1 explosion.
 - Record IDs are fixed and never reused, so saves stay valid across updates.
 
 ## Files

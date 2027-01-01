@@ -10,10 +10,10 @@ Each piece is a copy of a vanilla T-60 piece with our model (models/writeberserk
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint (which materials.py then takes away);
 Nothing is tethered to the torso (dropped by the owner, 2026-12-24). What each piece does: docs/berserker/sheet.md.
 Recipes sit on the PAX tab and use up the matching T-60 piece, Lining F's vanilla recipe, the installed mods' recipes and the robot workbench price of the sentry plates it wears (`PLATES`).
-Names and descriptions: docs/berserker/text.md. Ids `0x030009B3` to `0x030009CA` (four a piece, in the order of PIECES), never reused;
-`0x030009CB` to `0x030009CD` are the war cry, `0x030009D1` to `0x030009D5` the mods and linings, `0x03000A65` the right leg's worn enchantment,
-`0x03000A66` and `0x03000A67` the melee boost's perk and effect, `0x03000A68` the torso's lining, `0x03000A69` and `0x03000A6A` the right leg's
-Pneumatic. Retired: `0x03000A63` and `0x03000A64` (the tether's marker keyword and the left leg's enchantment).
+Names and descriptions: docs/berserker/text.md. Ids `0x040009B3` to `0x040009CA` (four a piece, in the order of PIECES), never reused;
+`0x040009CB` to `0x040009CD` are the war cry, `0x040009D1` to `0x040009D5` the mods and linings, `0x04000A65` the right leg's worn enchantment,
+`0x04000A66` and `0x04000A67` the melee boost's perk and effect, `0x04000A68` the torso's lining, `0x04000A69` and `0x04000A6A` the right leg's
+Pneumatic. Retired: `0x04000A63` and `0x04000A64` (the tether's marker keyword and the left leg's enchantment).
 """
 import struct
 
@@ -27,12 +27,12 @@ TEXT = settext.read_text("berserker")
 SECTION = {"PAXBerserkerTorso": "torso", "PAXBerserkerArmLeft": "left arm", "PAXBerserkerArmRight": "right arm",
            "PAXBerserkerLegLeft": "left leg", "PAXBerserkerLegRight": "right leg", "PAXBerserkerHelm": "helmet"}
 # Per piece: the vanilla piece, its model mod, our four ids (model mod, piece, recipe, naming rules), editor id, model. Vanilla ids as in build/sentry.py.
-PIECES = ((0x00140C42, 0x00055F8B, (0x030009B3, 0x030009B4, 0x030009B5, 0x030009B6), "PAXBerserkerTorso", r"PAX\Armor\BerserkerTorso.nif"),
-          (0x00140C3D, 0x00055F91, (0x030009B7, 0x030009B8, 0x030009B9, 0x030009BA), "PAXBerserkerArmLeft", r"PAX\Armor\BerserkerLeftArm.nif"),
-          (0x00140C45, 0x00055F93, (0x030009BB, 0x030009BC, 0x030009BD, 0x030009BE), "PAXBerserkerArmRight", r"PAX\Armor\BerserkerRightArm.nif"),
-          (0x00140C49, 0x00055F92, (0x030009BF, 0x030009C0, 0x030009C1, 0x030009C2), "PAXBerserkerLegLeft", r"PAX\Armor\BerserkerLeftLeg.nif"),
-          (0x00140C3F, 0x00055F94, (0x030009C3, 0x030009C4, 0x030009C5, 0x030009C6), "PAXBerserkerLegRight", r"PAX\Armor\BerserkerRightLeg.nif"),
-          (0x00140C4A, 0x0003DAFD, (0x030009C7, 0x030009C8, 0x030009C9, 0x030009CA), "PAXBerserkerHelm", r"PAX\Armor\BerserkerHelmet.nif"))
+PIECES = ((0x00140C42, 0x00055F8B, (0x040009B3, 0x040009B4, 0x040009B5, 0x040009B6), "PAXBerserkerTorso", r"PAX\Armor\BerserkerTorso.nif"),
+          (0x00140C3D, 0x00055F91, (0x040009B7, 0x040009B8, 0x040009B9, 0x040009BA), "PAXBerserkerArmLeft", r"PAX\Armor\BerserkerLeftArm.nif"),
+          (0x00140C45, 0x00055F93, (0x040009BB, 0x040009BC, 0x040009BD, 0x040009BE), "PAXBerserkerArmRight", r"PAX\Armor\BerserkerRightArm.nif"),
+          (0x00140C49, 0x00055F92, (0x040009BF, 0x040009C0, 0x040009C1, 0x040009C2), "PAXBerserkerLegLeft", r"PAX\Armor\BerserkerLeftLeg.nif"),
+          (0x00140C3F, 0x00055F94, (0x040009C3, 0x040009C4, 0x040009C5, 0x040009C6), "PAXBerserkerLegRight", r"PAX\Armor\BerserkerRightLeg.nif"),
+          (0x00140C4A, 0x0003DAFD, (0x040009C7, 0x040009C8, 0x040009C9, 0x040009CA), "PAXBerserkerHelm", r"PAX\Armor\BerserkerHelmet.nif"))
 LINING_F = {"PAXBerserkerArmLeft": 0x18209D, "PAXBerserkerArmRight": 0x18209D, "PAXBerserkerLegLeft": 0x18209E, "PAXBerserkerLegRight": 0x18209E,
             "PAXBerserkerTorso": 0x1820A1, "PAXBerserkerHelm": 0x18209C}
 FURY = 0x000628CA                                        # Fury, ALCH: one goes into the torso (owner, 2026-12-27)
@@ -49,15 +49,15 @@ PLATES = {"PAXBerserkerTorso": (0x0100EA79,),                      # Sentry fron
 # vanilla T-60 Reactive Plates (owner, 2026-12-28). Before that it had Welded Rebar, our own copy of the Raider torso's mod; no piece uses the
 # copy now, but the record stays because torsos already crafted hold it. The paint is the null Material (the stock look; titanium was tried and read too close to the Sentry).
 OPTIMIZED, TITANIUM, REACTIVE = 0x1CFE4A, 0x1E2152, 0x18102E      # REACTIVE: PA_T60_Torso_Misc_Reactive
-REBAR_ID, LAMP_ID = 0x030009D1, 0x030009D3
+REBAR_ID, LAMP_ID = 0x040009D1, 0x040009D3
 # The melee kill's reward, +10% melee damage (owner, 2026-12-20: keep it rolling): a timed effect that applies a hidden perk, as the Fury chem's.
 # Vanilla FortifyMeleeDamage (0x4696E, actor value 0x2DE) at 0.10 showed nothing in the Pip-Boy (played 2026-12-23).
-HIDE_MELEE, MELEE_PERK, MELEE_EFFECT = 1.10, 0x03000A66, 0x03000A67
+HIDE_MELEE, MELEE_PERK, MELEE_EFFECT = 1.10, 0x04000A66, 0x04000A67
 FURY_EFFECT, FURY_PERK = 0x00246C03, 0x000628CB          # FortifyMeleeDamageFury and the perk it applies
 ATTACK_DAMAGE, HAS_KEYWORD = 35, 560                      # perk entry point and condition function, as in build_plugin.py
 MELEE_KEYWORDS = (0x0004A0A4, 0x0004A0A5, 0x0005240E)     # WeaponTypeMelee1H, Melee2H, Unarmed (Fury leaves fists out)
 HIDE_SECONDS = 10                      # how long it lasts. No resistance (owner, 2026-12-23)
-ROAR_EFFECT, ROAR_ENCH, HIDE = 0x030009CB, 0x030009CC, 0x030009CD       # the helmet's melee-kill yell: (papyrus/PAX/BerserkerRoar.psc) and its worn enchantment
+ROAR_EFFECT, ROAR_ENCH, HIDE = 0x040009CB, 0x040009CC, 0x040009CD       # the helmet's melee-kill yell: (papyrus/PAX/BerserkerRoar.psc) and its worn enchantment
 # our id: (vanilla mod to copy, vanilla mod whose target keywords it takes, name, description)
 CLONES = {REBAR_ID: (0x18419B, 0x70517, "Welded Rebar", "Damages melee attackers, as the Raider torso's mod does."),
           }
@@ -68,12 +68,12 @@ MISC_SOURCE = {k: v[0] for k, v in (CLONES | sentry.CLONES).items()}      # whos
 LAMP_VANILLA, LAMP_MODEL = 0x1A60CE, "Actors\\PowerArmor\\CharacterAssets\\Mods\\PA_T60_HeadLampRed.nif"
 # Our own copies of Lining F. The torso's and the left leg's are plain; they used to carry Dense and Pneumatic, and the ids stay because pieces
 # already crafted hold them. The right leg's also has the name keyword of a regular armor mod. Words: docs/berserker/text.md.
-LINING_OWN = {"PAXBerserkerTorso": 0x03000A68, "PAXBerserkerLegLeft": 0x030009D4, "PAXBerserkerLegRight": 0x030009D5}
+LINING_OWN = {"PAXBerserkerTorso": 0x04000A68, "PAXBerserkerLegLeft": 0x040009D4, "PAXBerserkerLegRight": 0x040009D5}
 NAME_KEYWORD = {"PAXBerserkerLegRight": 0x245AEB}          # the regular armor mod with Pneumatic
 METAL_LINING = {"PAXBerserkerLegRight": 0x245AE7}          # its light metal armor version, the one with a recipe
 # The right leg's stagger reduction. Vanilla's Pneumatic is a one-rank perk, so two things that give it count once. This leg applies our own copy
 # of the perk, so that it adds to the training's (owner, 2026-12-24). To prove in game.
-PNEUMATIC_PERK, PNEUMATIC_EFFECT, STAGGER_PERK, STAGGER_EFFECT, STAGGER_ENCH = 0x00245AFE, 0x00245AFF, 0x03000A69, 0x03000A6A, 0x03000A65
+PNEUMATIC_PERK, PNEUMATIC_EFFECT, STAGGER_PERK, STAGGER_EFFECT, STAGGER_ENCH = 0x00245AFE, 0x00245AFF, 0x04000A69, 0x04000A6A, 0x04000A65
 WORN = {"PAXBerserkerHelm": ROAR_ENCH, "PAXBerserkerLegRight": STAGGER_ENCH}
 
 

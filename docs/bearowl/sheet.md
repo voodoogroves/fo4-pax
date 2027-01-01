@@ -16,7 +16,7 @@
 
 **Material:** Hot Rod Shark: +1 Agility, needs all six pieces on.
 
-Why: a predator's paint (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Material_HotRod01` `0x001B39AF`. Built 2026-12-26 (`build/materials.py`, `0x03000B63`), not played.
+Why: a predator's paint (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_Material_HotRod01` `0x001B39AF`. Built 2026-12-26 (`build/materials.py`, `0x04000B63`), not played.
 
 No tether: every piece works without the Pouncer torso.
 

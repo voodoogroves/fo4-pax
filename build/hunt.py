@@ -9,7 +9,7 @@ What it does and the agreed rules: docs/collection/hunt.md. No plot and no peopl
 - The order is that of SUITS in build/tapes.py.
 - Finishing it gives a small quest's XP, the game's own amount and way, and a message (`hunt done`).
 - **All its words are in docs/tapes/text.md,** the areas' names too.
-Ids: 0x03000B7E, 0x03000C6F, 0x03000C71, 0x03000C73 to 0x03000C7C. 0x03000C70, a marker at Ticonderoga, is retired.
+Ids: 0x04000B7E, 0x04000C6F, 0x04000C71, 0x04000C73 to 0x04000C7C. 0x04000C70, a marker at Ticonderoga, is retired.
 """
 import re
 import struct
@@ -19,8 +19,8 @@ import places
 import tapes
 from build_plugin import attached_script, record, sub, text, u32
 
-QUEST, HOME_MARKER, FIRST_MARKER = 0x03000C6F, 0x03000C71, 0x03000C74         # a suit's marker is the first one's id and its number
-DONE_MESSAGE, COUNT_MESSAGE = 0x03000C73, 0x03000B7E
+QUEST, HOME_MARKER, FIRST_MARKER = 0x04000C6F, 0x04000C71, 0x04000C74         # a suit's marker is the first one's id and its number
+DONE_MESSAGE, COUNT_MESSAGE = 0x04000C73, 0x04000B7E
 SMALL_QUEST_XP = 0x000AEF8B                               # XPMiscQuestLowLvl, 200; the game's side quests give 150 to 450
 XMARKER = 0x0000003B
 LADDER = (-7285.27, -17507.6, 1108.0)                    # LADDER_AT in build/paxsplace.py

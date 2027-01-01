@@ -20,7 +20,7 @@ Updated 2026-12-29. The quest that helps people find the suits, and Pharos's tap
 - **Build from `main` or a branch that has it.** An older branch takes the room and the quest out of PAX.
 - **The script fills every alias.** Targets set in the plugin came up empty after `Restart`, and no marker showed. Not known: whether they also do without a restart.
 - `Restart` locks every suit again, so use a save that doesn't matter.
-- Far Harbor is a master of PAX (owner): our own records read `0x03000xxx` in the file.
+- Far Harbor and Automatron are masters of PAX (owner): our own records read `0x04000xxx` in the file.
 
 ## Next
 
