@@ -2,11 +2,11 @@
 
 One mod per piece, on top of the piece's own bonus. Why and how it unlocks: [`notes.md`](notes.md), "The system". Nothing here is built or tested. Started in chat, 2026-12-26; perks are the assistant's suggestions unless marked (owner), and most are still blank.
 
-**Preloads since 2026-12-31:** Sealed Suit on the helmet, Kinetic Dynamo on the torso; arms and legs come empty for the player to choose (owner) ([`notes.md`](notes.md), "The layout for PAX 2"). The rows below are the swaps.
+**Since 2027-01-01** ([`notes.md`](notes.md), "The layout for PAX 2"): Sealed Suit is preloaded on the helmet and the ram plate on the left arm (proposed). The other slots come empty; the parts for Medic Pump and Kinetic Dynamo are found with the suit (owner). AP feeds the suit's reactions, so AP mods are its main build.
 
 To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Direction" is only a guide to what a build would pick.
 
-## Helmet (own bonus: anti-missile launchers; was return fire)
+## Helmet (own bonus: marks whoever shoots you)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
 | **Sealed Suit (preload)** | Defense | Ours, not built | | Poison resistance, breathing underwater, no radiation from food and drink |
@@ -16,26 +16,27 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Tesla (owner) | Offense | As the X-02's helmet | | Makes the torso's aura stronger; does nothing without it |
 | Intimidation mod | Defense | Ours, not designed | Intimidation (owner) | Late game; Lady Killer / Black Widow leads into it |
 
-## Torso (own bonus: countermeasures)
+## Torso (own bonus: smoke and stagger burst)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
-| **Kinetic Dynamo (preload)** (owner) | Defense | Vanilla | | Hits give AP, which the launchers spend |
+| **Medic Pump** (owner) | Defense | Vanilla | | Parts found with the suit |
+| **Kinetic Dynamo** (owner) | Defense | Vanilla | | Hits give AP, which the launchers spend |
 | Motion-Assist Servos | Offense | Vanilla | | +2 Strength |
 | Tesla Coils (owner) | Offense | Vanilla | | The aura |
 | Core Assembly | Utility | Vanilla | | Faster AP |
 | Heavy jump, 2x (owner) | Utility | Ours, Pack Pouncer's way (`JumpHeightMult`, 3 there) | | On the torso like Pack Pouncer's leap (owner), so the two can never be worn together. **Played with the stat set by hand (owner, 2026-12-26): 3 sets off the power armor landing, 2 does not** |
-| Better Stimpak | Defense | Ours, not designed | Medic | Makes the countermeasures' Stimpak stronger |
 
-## Left arm (own bonus: ram plate)
+## Left arm (own bonus: launcher)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
+| **Ram plate (preload, proposed)** | Defense | Ours, built | | A blocked melee hit staggers everyone close in front |
 | Hydraulic Bracers (owner) | Offense | Vanilla | | |
 | Optimized Bracers | Offense | Vanilla | | Cheaper power attacks |
 | Tesla (owner) | Offense | Vanilla Tesla Bracers, to confirm | | Punches shock |
 | Sensor Array | Utility | Vanilla, moved | | More Perception |
 | Braced | Defense | Regular armor | | **Only if a shield is added** (owner, 2026-12-26); the ram plate is not one |
 
-## Right arm (own bonus: marks whoever shoots you; was Reactive Plates)
+## Right arm (own bonus: launcher)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
 | Hydraulic Bracers (owner) | Offense | Vanilla | | |
@@ -43,7 +44,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Tesla (owner) | Offense | As the left arm | | |
 | Ricochet mod | Defense | Ours, not designed | Ricochet | Late game |
 
-## Left leg (own bonus: Dense)
+## Left leg (own bonus: AP back faster while standing still)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
 | Explosive Vent | Offense | Vanilla | | |
@@ -73,7 +74,7 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 ## Not on this suit
 - **Jet Pack** (owner).
 - **Faster sprinting**, so no Overdrive Servos (owner): base sprint is all a suit this heavy gets.
-- **Doubles of the base kit:** Medic Pump, Emergency Protocols, Reactive Plates (the owner wants stacking kept in check; the names are the assistant's).
+- **Doubles of the base kit:** Emergency Protocols, Reactive Plates (the owner wants stacking kept in check; the names are the assistant's).
 - **The PAX suits' signature effects**, like the taunt and the frenzy pulse (proposed), or a finished Juggernaut beats each suit at its own job.
 
 ## Ideas
