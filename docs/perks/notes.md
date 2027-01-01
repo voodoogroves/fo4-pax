@@ -316,7 +316,7 @@ Sold on the master holotape's Advanced Training menu (`../lore/notes.md`); each 
 - Rad Scrubbers already exists; the draft's "Closed-Loop Rad Scrubbers" overlaps it.
 - T-60 torso mod recipes checked use perk conditions only.
 
-## Force Entry (owner likes it, 2026-12-27; replaces every Suit Lockpick design above). After 1.0, not built
+## Force Entry (owner likes it, 2026-12-27; replaces every Suit Lockpick design above). Built and played 2026-12-31
 
 One training: in power armor, bash open a lock up to your Basher rank. Locksmith stays the other way in.
 
@@ -328,8 +328,9 @@ One training: in power armor, bash open a lock up to your Basher rank. Locksmith
 | 4 | 26 | Any of them, for half the AP | 20 / 28 / 35 |
 
 - **Settled (owner):** one training, tied to Basher rank, power armor only, never adds to Locksmith.
-- **Proposed (assistant):** costs 1 Perception and needs Basher 1; always works, no dice roll; loud; the AP numbers; rank 4's half price.
+- **Agreed (owner, 2026-12-31):** two Peace Dividends, needs Basher 1, the AP numbers and rank 4's half price, and a punch. Always works, no dice roll; loud.
+- **Built** (`build/forceentry.py`, `PAX:ForceEntry`): six prompts in one perk, "Force (40 AP)" and so on. With fists or a melee weapon it plays a real attack, with a gun a gun bash, so it never fires; a put-away weapon is drawn first. Then a door-kick sound, a shake, a loud noise for anyone near, and the game's own steal alarm; the lock opens and so does the door or container. Too little AP: a message, and nothing else. Vanilla Novice locks need no perk, so they have no prompt.
+- **Played (owner, 2026-12-31):** the prompts show (several in one perk work), a Basher rank too low gets none on a harder safe, Expert and Master open, the punch, swing and gun bash look fine, the fusion core goes down with the AP, and nobody minds an unowned lock. **Not played:** an owned lock with its owner near, a real door, too little AP.
 - **No stacking:** the "Force it open" prompt shows only when the Basher rank covers the lock and the Locksmith rank does not. Vanilla Locksmith 1 and 2 switch themselves off with the same kind of condition (`HasPerk` the next rank == 0).
 - **Never** key-only, barred, chained or terminal-only locks (lock levels 251 to 255).
 - **Records:** Basher `065DF9`, `065DFA`, `065DFB`, `065DFC`; Locksmith `0523FF`, `052400`, `052401`, `1D246A`.
-- **Test first:** a prompt added by a perk on a locked door and container, with these conditions; taking AP by script, and whether that drains the core; the noise; whether forcing an owned lock counts as a crime. Needs a small script, no F4SE.
