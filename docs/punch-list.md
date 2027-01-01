@@ -25,7 +25,7 @@ One save that never wore older pieces, everything crafted new, test messages on.
 **Loose ends on suits already played**
 - [ ] **B5. Pack Pouncer:** the landing blast (fun, or better than punching?), no fall damage, settlers stay friendly, save and reload. (sheet)
 - [ ] **B6. Sapper:** the look while moving, reload on a launcher, the sight and the lamp. (sheet)
-- [ ] **B7. Cherry Bomb:** no shot with the torso off or from another drink; companion and settlers unhurt. His sheet also says "Weapon away: a drink, no shot", but since 2026-12-25 the weapon should not matter: check that it fires. (sheet)
+- [ ] **B7. Cherry Bomb:** sprinting costs clearly less AP with both arms (new 2027-01-01); no rads from a Nuka Cherry with the helmet on (new); no shot with the torso off or from another drink; companion and settlers unhurt. His sheet also says "Weapon away: a drink, no shot", but since 2026-12-25 the weapon should not matter: check that it fires. (sheet)
 - [ ] **B8. Black Goat:** madness on enemies over level 50, and after quitting and relaunching; friends stay calm. (sheet)
 - [ ] **B9. Scrappy:** one shell left gives one blast; carry weight on each leg; traffic light and toy car clear the head. (sheet)
 - [ ] **B10. Pharos:** does the anchor cut into the foot when walking; reload at 15%.

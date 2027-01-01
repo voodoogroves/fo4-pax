@@ -23,7 +23,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 1 | [Bulwark](sentry/handoff.md) | T-60 | Pieces moved round 2026-12-31, not played | Play checklist | [sheet](sentry/sheet.md) |
 | 2 | [Berserker](berserker/handoff.md) | T-60 | Built, not played; new legs 2026-12-31 | Play checklist, words | [sheet](berserker/sheet.md) |
 | 3 | [Big Brother](super/handoff.md) | T-45 | Built, not played; the disguise comes back after 60 seconds (2026-12-31) | Play checklist, words | [sheet](super/sheet.md) |
-| 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Launchers played and approved | Play checklist | [sheet](cherrybomb/sheet.md) |
+| 4 | [Cherry Bomb](cherrybomb/handoff.md) | T-51 | Launchers played and approved; new arms and helmet 2027-01-01, not played | Play checklist | [sheet](cherrybomb/sheet.md) |
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Second look built, bleed, fear and jet burst played and working | Rest of the play checklist, words | [sheet](bearowl/sheet.md) |
 | 6 | [Black Goat](whisperer/handoff.md) (was Dark Whisperer) | X-01 | Second look: new look played; the dedicated puncher is played, fun and balanced (owner) | Play checklist, words | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | Second look built, guns, reload and hip fire played | Rest of the play checklist, words | [sheet](scrappy/sheet.md) |

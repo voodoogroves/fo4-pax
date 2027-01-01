@@ -154,6 +154,8 @@ Replaces "X-02: none, strong enough already" in [`../common.md`](../common.md) f
 - Possibly a mod that **boosts Nuka-Cola's effect but removes the benefit of other food and drink**, maybe tied into Liquid Diet.
 - The radiation helmet mod: **our own new version of Rad Scrubbers under another name** (not yet named), removing the radiation from Nuka drinks.
 
+**Corrected 2027-01-01: vanilla Rad Scrubbers does cover Nuka-Cola, Cherry and Quantum** (records; not tested in game). `DamageRadiationChem` `00024056` has two conditions, and one is that the wearer lacks `PA_RadScrubbers` `000B8588`. What follows is the old, wrong reading.
+
 Base game records, read 2026-12-01 (not tested in game): Rad Scrubbers does not appear to cover Nuka-Cola. Its perk `PA_RadScrubbers` `000B8588` is checked by the water radiation effect `DamageRadiationWater` `000B8587`; Nuka-Cola, Cherry and Quantum use `DamageRadiationChem` `00024056` (magnitude 5 on plain Nuka-Cola), which does not reference the perk. So the helmet mod has its own job.
 
 Not checked: how Survival mode applies hunger and thirst, which Liquid Diet has to change.

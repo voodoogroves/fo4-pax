@@ -21,12 +21,12 @@ abilities: Drinking a Nuka Cherry primes the launchers, and the torso drinks one
 ## left arm
 name: Cherry Bomb Left Arm
 description: A T-51 left arm with a fin along the outside of the forearm.
-abilities: Kinetic Servos.
+abilities: Optimized Servos: sprinting costs less AP.
 
 ## right arm
 name: Cherry Bomb Right Arm
 description: A T-51 right arm with a fin along the outside of the forearm.
-abilities: Kinetic Servos.
+abilities: Optimized Servos: sprinting costs less AP.
 
 ## left leg
 name: Cherry Bomb Left Leg
@@ -41,4 +41,4 @@ abilities: Overdrive Servos.
 ## helmet
 name: Cherry Bomb Helmet
 description: A T-51 helmet that is a glass bowl: your head shows inside it.
-abilities: Optimized Servos.
+abilities: Rad Scrubbers: no radiation from food or drink, Nuka Cherry included.

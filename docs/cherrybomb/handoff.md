@@ -1,9 +1,10 @@
 # Cherry Bomb: handoff
 
 Phase: Prototype
-Updated: 2026-12-25. The launcher is in `main`.
+Updated: 2027-01-01. Branch `feature/balance-pass`.
 
 - **State:** the set is built, played and locked. The torso's launchers are played and approved; Kinetic Dynamo is out.
+- **New, built, not played (owner, 2027-01-01):** Optimized Servos on both arms, Rad Scrubbers on the helmet, and the torso asks Science 2. Craft new arms and a new helmet to get them.
 - **Files:** `build/cherrybomb.py`, `papyrus/PAX/CherryLauncher.psc`, `CherryFlareHit.psc`, `models/writecherrybomb.py`, `writeflare.py`, `writebowl.py`, `makecherry.py`
 - **What it should be:** [`sheet.md`](sheet.md).
 
@@ -33,11 +34,11 @@ The shot: a trail behind a runner; otherwise two shells straight up.
 
 **Where it stands (2026-12-24, end of session):** the owner loves the flares behind a runner, but **you cannot see them, even in third person**, and that takes the shine off. Still open. Also asked: a Medic Pump that drinks a Nuka Cherry instead of using a Stimpak, and whether that would set off the launchers. Very likely yes: the vanilla `PA_MedicPumpScript` waits for a hit, and under 50% health calls `EquipItem(Stimpak)`, then waits 5 seconds *(source)*. The same call with a Cherry should send the signal the launchers listen for *(inferred)*; if not, our own script can launch directly.
 
-**On hold, 2026-12-25:** an idea that the helmet takes the radiation out of Nuka Cherry. **Optimized Servos stays** (owner: very weak alone, only a small rider; the stronger Nuka-World T-51 ideas are further than they want to lean yet). Vanilla Rad Scrubbers does not seem to cover Nuka drinks (`docs/sets/notes.md`), so that would be our own mod.
+**Settled 2027-01-01: vanilla Rad Scrubbers goes on the helmet; it does cover Nuka drinks (records).** Before that, on hold, 2026-12-25: an idea that the helmet takes the radiation out of Nuka Cherry. **Optimized Servos stays** (owner: very weak alone, only a small rider; the stronger Nuka-World T-51 ideas are further than they want to lean yet). Vanilla Rad Scrubbers does not seem to cover Nuka drinks (`docs/sets/notes.md`), so that would be our own mod.
 
 **Repair cost (all suits): works** (played 2026-12-25). Every PAX piece has a copy of its vanilla piece's no-workbench recipe (`repairs()` in `build/build_plugin.py`), listed before the crafting one. The owner's rule: no less than the base piece, nowhere near the crafting cost, never the rare parts. Not reported: that crafting still lists each piece once, at full cost.
 
-**AP and the helmet: settled** (played 2026-12-25). In the full suit AP drains quickly; it only seemed free because the legs were off. Optimized Servos stays; "Liquid Diet" is an idea for later.
+**AP and the helmet: settled** (played 2026-12-25). In the full suit AP drains quickly; it only seemed free because the legs were off. Optimized Servos stayed until 2027-01-01, when it moved to the arms; "Liquid Diet" is an idea for later.
 
 ## Know first
 - **Clean save, newly crafted torso.** An old one keeps Kinetic Dynamo.

@@ -11,7 +11,7 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 | Bulwark | 39 | 41 |
 | Berserker | 39 | 39 |
 | Big Brother | 1 | 28 |
-| Cherry Bomb | 17 | 41 |
+| Cherry Bomb | 17 | 28 |
 | Pack Pouncer | 16 | 41 |
 | Black Goat | 1 | 13 |
 | Scrappy | 1 | 1 |
@@ -55,12 +55,12 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 
 | Piece | Perks | Level | Stat | Materials |
 |---|---|---|---|---|
-| Torso | Science 4, Armorer 1 | 41 | Intelligence 6, Strength 3 | 1 T-51 Chest Piece, 16 Aluminum, 4 Ceramic, 4 Circuitry, 10 Adhesive, 4 Nuclear Material, 4 Rubber, 3 Nuka-Cherry |
-| Left arm | Science 2, Armorer 1 | 17 | Intelligence 6, Strength 3 | 1 T-51 Left Arm, 10 Aluminum, 3 Circuitry, 7 Adhesive, 3 Nuclear Material, 4 Steel |
-| Right arm | Science 2, Armorer 1 | 17 | Intelligence 6, Strength 3 | 1 T-51 Right Arm, 10 Aluminum, 3 Circuitry, 7 Adhesive, 3 Nuclear Material, 4 Steel |
+| Torso | Science 2, Armorer 1 | 17 | Intelligence 6, Strength 3 | 1 T-51 Chest Piece, 16 Aluminum, 4 Ceramic, 4 Circuitry, 10 Adhesive, 4 Nuclear Material, 4 Rubber, 3 Nuka-Cherry |
+| Left arm | Science 3, Armorer 1 | 28 | Intelligence 6, Strength 3 | 1 T-51 Left Arm, 10 Aluminum, 3 Circuitry, 8 Fiberglass, 7 Adhesive, 4 Spring, 4 Steel |
+| Right arm | Science 3, Armorer 1 | 28 | Intelligence 6, Strength 3 | 1 T-51 Right Arm, 10 Aluminum, 3 Circuitry, 8 Fiberglass, 7 Adhesive, 4 Spring, 4 Steel |
 | Left leg | Science 3, Armorer 1 | 28 | Intelligence 6, Strength 3 | 1 T-51 Left Leg, 17 Aluminum, 3 Circuitry, 8 Fiberglass, 7 Adhesive, 4 Nuclear Material, 2 Screw |
 | Right leg | Science 3, Armorer 1 | 28 | Intelligence 6, Strength 3 | 1 T-51 Right Leg, 17 Aluminum, 3 Circuitry, 8 Fiberglass, 7 Adhesive, 4 Nuclear Material, 2 Screw |
-| Helmet | Science 3, Armorer 1 | 28 | Intelligence 6, Strength 3 | 1 T-51 Helm, 10 Aluminum, 3 Circuitry, 8 Fiberglass, 7 Adhesive, 3 Nuclear Material, 4 Spring |
+| Helmet | Science 2, Armorer 1 | 17 | Intelligence 6, Strength 3 | 1 T-51 Helm, 10 Aluminum, 5 Circuitry, 4 Fiber Optics, 8 Adhesive, 4 Lead, 3 Nuclear Material |
 
 ## Pack Pouncer
 
