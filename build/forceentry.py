@@ -3,7 +3,7 @@
 Six prompts beside the normal one (perk entry point Activate, as vanilla's Cannibal has), one for each kind of lock, at full price and at half with Basher 4.
 Exactly one fits at a time. A prompt shows only on a lock the Basher rank covers and the Locksmith rank does not, so it never adds to Locksmith
 (owner, 2026-12-27). A Novice lock needs no perk to pick, so it has none. Locks above 100 (barred, chained, terminal, key) never show one.
-Vanilla perks have one prompt each; that several work in one perk is not proven. It edits no vanilla record.
+Several prompts in one perk work (played 2026-12-31); vanilla has one each. It edits no vanilla record.
 """
 import re
 import struct
