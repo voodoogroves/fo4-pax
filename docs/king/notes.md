@@ -7,9 +7,37 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 ## The hook (owner)
 **Pax started the research, then stopped. TOO CRAZY. DO NOT PURSUE. And of course the player will.**
 
+## The mechanics (chat, 2027-01-01): the current direction
+**Wins over the aura, "One job a piece" and the right arm's range further down.** Nothing is built or played. The random aura on its own clock is out: the owner wants more control, so each piece has its own trigger and its own effect. Names are the game's: **Pacify** (Pax dart) stops them fighting, **Incite** (Berserk dart) makes them attack whoever is near, **Command** makes one fight for you, **Mind Cloud** makes them lose you, **Lock Joint** paralyzes, **Endangerol** takes 25% off damage resistance.
+
+| Piece | You do | Effect | Whose |
+|---|---|---|---|
+| Helmet | Kill | **Fear:** enemies near the dead run | Owner |
+| Torso | Drop to low health | **Mind Cloud:** everyone near loses you | Owner |
+| Left arm | Block | **Pacify** the attacker | Owner |
+| Right arm | Bash | **Stagger;** Lock Joint on that one enemy, about 4 s, is penciled in and may be too strong. Play decides | Owner |
+| Left leg | Nothing | **Poise:** a better chance to pacify out of combat (owner); 40% to 60% (proposed) | Owner |
+| Right leg | Stand still in a fight | **Hold Court** (name proposed): enemies close by are weakened, Endangerol | Owner's aura, effect agreed |
+
+- **Slots as on the PAX 2 suits (owner):** the effect above is locked, the regular slot is the player's. AP back while standing still, as planned for Aegis and Mercury, starts in the right leg's regular slot (proposed).
+- **How strong (owner):** taking an enemy out of the fight is about half of making one switch sides; paralyzing is strong too. So Command, Incite and Lock Joint hit one enemy and cost AP; the others may hit a group (proposed).
+- **Needs Chemist and Intimidation (owner),** unlike the other suits. The crafting screen shows two perks at most, so they replace Armorer and Science. Proposed: Chemist on the rod and its barrels, Intimidation (rank 2, where Incite starts) on the crown, mask and cloak.
+- **The rod has all the effects; Berserk and Command are the most useful,** as the suit has neither (owner). Seven barrels: Berserk, Command, Pax, Yellow Belly, Lock Joint, Mind Cloud, Endangerol. The trail below gives five, so Mind Cloud and Endangerol need a place. Command needs our own dart; Berserk's strength of 10 may be a level cap ([`lookups.md`](lookups.md), 1).
+- **AP:** a block costs none (`fActionPointsBlockBase` is 0, read). A plain bash probably costs none, not checked. Ours can (Aegis: about 15). A gun cannot block, so with the rod out the left arm does nothing.
+- **Overlap, accepted for now:** fear on a kill is also Pack Pouncer's helmet.
+- **Dropped:** everyone turning on one enemy you pick (owner). Left off the suit: Incite, because Intimidation already gives it (owner), and Command (proposed; the same perk's rank 3).
+- **Robots** are immune to most of it: a stagger instead (proposed). Robotics Expert has a frenzy of its own for robots (`002495DA`), not looked into.
+
+**From the game files, 2027-01-01 (read):** Mind Cloud `00058AF5` is three effects: calm for 1 s (`0017E8F8`, strength 999), then deaf (`0017E8FB`) and blind (`0017E8F9`), 100 each for 30 s. All skip the poison-immune. Endangerol `00058AF2`: 0.75 for 120 s. The DLCs add no new syringes.
+
+**Test first, no suit needed (replaces the five-pulse aura test):**
+1. Pacify on a block: does it hold when you or a companion hits them?
+2. Mind Cloud on a group in the middle of a fight: do they lose you?
+3. Hold Court: does it start and stop cleanly as you stand and move?
+
 ## The suit
 - **Fear, frenzy and stagger, all of it, of everything (owner).** He is a late suit, so he can be crazier (owner).
-- **An aura like Tesla coils, but it cycles through syringer effects (owner).** Replaces the three acts.
+- **[Replaced 2027-01-01 by "The mechanics" above, down to "Leaning gun"; kept for the ideas.]** **An aura like Tesla coils, but it cycles through syringer effects (owner).** Replaces the three acts.
   - **Mind control is on the list (owner).**
   - **Random; a longer time between pulses, not every second; only in combat (owner).**
   - **The aura may change color to show what is next (owner, "possibly").**
@@ -26,14 +54,14 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 
 - **Rules (proposed):** about 20 s apart; the next one is picked right after each pulse, so the color is true; never the same twice in a row; effects of about 5 s, except mind control; each pulse catches some, not all; enemies only, so settlers and companions are safe; it skips anyone you have pacified. Screen edges take the color, with a different whisper for each, because you barely see your own aura.
 - **Leaning gun (owner),** because pacify and intimidate need one: Intimidation wants a ranged weapon aimed at a human below your level *(web)*. The perk stays optional (proposed).
-- **One job a piece (proposed):** helmet runs the clock and shows the next color; torso sets off all five when you are nearly dead; left arm, the generic faster reload (owner, 2026-12-31: fine with the new syringer); right arm, command (below); legs, maddened enemies lose track of you.
+- **[Replaced 2027-01-01, see "The mechanics".]** **One job a piece (proposed):** helmet runs the clock and shows the next color; torso sets off all five when you are nearly dead; left arm, the generic faster reload (owner, 2026-12-31: fine with the new syringer); right arm, command (below); legs, maddened enemies lose track of you.
 - **The price (proposed):** thin armor, no damage bonus.
 - **Look (proposed):** a blank pale mask, a tall ragged crown, tattered yellow cloth over gray stone armor, the Sign at the chest.
 
 ### He is the Charisma suit (owner)
-- **The aura is madness, the arm is command, the rod is choice** (proposed wording). The aura stays as it is: nothing makes the madness last longer (owner).
+- **[The aura is out, 2027-01-01.]** **The aura is madness, the arm is command, the rod is choice** (proposed wording). The aura stays as it is: nothing makes the madness last longer (owner).
 - **The rod stays a syringer, not a mind control gun,** because the syringer is the inspiration (owner). It also gives his other commands (owner).
-- **Right arm (owner's idea): the pacify chance and range the Whisperer once had,** plus a boost to the level limit. Free to use: the Black Goat gave up its +10. It does nothing without the perk (Intimidation, Charisma 10; Wasteland Whisperer, 9). Numbers proposed:
+- **[Now Poise, on the left leg, 2027-01-01.]** **Right arm (owner's idea): the pacify chance and range the Whisperer once had,** plus a boost to the level limit. Free to use: the Black Goat gave up its +10. It does nothing without the perk (Intimidation, Charisma 10; Wasteland Whisperer, 9). Numbers proposed:
 
 | | Normal | King | State |
 |---|---|---|---|
@@ -87,6 +115,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 
 ## The rod: his syringer
 - **A new weapon that works like Fallout 76's: the dart type is set on the gun, so reloads are just reloads (owner).** Level limits raised (owner). Slow reload is fine (owner).
+- **All the effects, seven barrels, since 2027-01-01** (see "The mechanics").
 - In 76 the barrel sets it, and the gun fires plain syringes *(web)*. Proposed: five barrels, one for each color, found along the trail. The base game's syringer is left alone.
 - **The generic faster reload is fine for it (owner).** Built and played on Scrappy (15%) and Pharos (25%), on the harpoon gun too, so a one-shot gun should be no problem. Try it on the rod once there is one. The wikis say Quick Hands can lose its speed bonus on getting in or out of power armor until the weapon is equipped again *(web)*; ours uses the same effect, so **check Scrappy and Pharos for it.**
 
