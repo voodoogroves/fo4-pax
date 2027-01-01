@@ -1,7 +1,7 @@
 # Bulwark: handoff
 
 Phase: Prototype
-Updated: 2026-12-31. Branch `feature/second-look-moves`.
+Updated: 2026-12-31. No active branch; merged in PR #222.
 
 - **Moved round 2026-12-31 (owner), built and read back, not played:** Guardian to the left arm (Braced is gone), Medic Pump to the torso, Dense on the left leg in place of Kinetic Dynamo, Pneumatic on the right leg.
 - **Before that:** every piece was read back from the plugin. **Played and working (2026-12-24):** Guardian's heal, the taunt from the helmet, Kinetic Dynamo and Medic Pump from the legs. The left arm is now vanilla's Braced instead of our own shield perk, and reads 15 in game (0 without it). The tether is out. Models and look did not change.

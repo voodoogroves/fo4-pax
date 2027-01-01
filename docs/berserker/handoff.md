@@ -1,7 +1,7 @@
 # Berserker: handoff
 
 Phase: Prototype
-Updated: 2026-12-31. Branch `feature/second-look-moves`: Optimized Servos on both legs (owner), in place of Kinetic Dynamo and Pneumatic.
+Updated: 2026-12-31. No active branch (PR #222). Optimized Servos on both legs (owner), in place of Kinetic Dynamo and Pneumatic.
 
 - **State:** the new layout in [`sheet.md`](sheet.md) is built and read back from the plugin (2026-12-24), installed, **not played**. The tether is out. Models and look did not change.
 - **Files:** `build/berserker.py`, `models/writeberserker.py`, `papyrus/PAX/BerserkerRoar.psc`; quick build `build/berserker-quick.sh`

@@ -2,6 +2,14 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-31: second-look moves, the punch list and the release checks
+
+- **Moves (owner), built and installed, not played:** PR #222 and #227. What each piece does now is in the sheets.
+- Another session's build from `main` took the moves out of the game for an evening, because they were not merged yet. Merge before another session installs.
+- **Desk checks (PR #228):** the id check on every build, `build/needs.py`, and a full `build.sh` run that matches the installed mod.
+- `.pex` files from two compiles of the same source differ in bytes (time, path, order), so comparing them byte for byte proves nothing.
+- Scrappy's two right-hand guns are Creation Club models inside our file. The owner keeps them and requires the pack. Not found: Nexus's rule on that; check before uploading.
+
 ## 2026-12-31: the old "Next" list
 
 Moved out of `handoff.md` when the punch list took over.
