@@ -2,17 +2,17 @@
 
 One mod per piece, on top of the piece's own bonus. Why and how it unlocks: [`notes.md`](notes.md), "The system". Nothing here is built or tested. Started in chat, 2026-12-26; perks are the assistant's suggestions unless marked (owner), and most are still blank.
 
-**Since 2027-01-01** ([`notes.md`](notes.md), "The layout for PAX 2"): Sealed Suit is preloaded on the helmet. The other slots come empty; the parts for Medic Pump and Kinetic Dynamo are found with the suit (owner). AP feeds the suit's reactions, so AP mods are its main build.
+**Since 2027-01-01** ([`notes.md`](notes.md), "The layout for PAX 2"): all six regular slots come empty and take T-51 mods and ours; the parts for Medic Pump and Kinetic Dynamo are found with the suit (owner). AP feeds the suit's reactions, so AP mods are its main build.
 
 To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Direction" is only a guide to what a build would pick.
 
 ## Helmet (own bonus: marks whoever shoots you)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
-| **Sealed Suit (preload)** | Defense | Ours, not built | | Poison resistance, breathing underwater, no radiation from food and drink |
+| **Sealed Suit** | Defense | Ours, not built | | Poison resistance, breathing underwater, no radiation from food and drink |
 | Targeting HUD | Utility | Vanilla | | Living things glow |
 | Rusty Knuckles | Offense | Vanilla, moved | | Punches bleed |
-| Recon Sensors | Utility | Vanilla | | Marks what you aim at; the launchers were to fire at marks, before the anti-missile plan |
+| Recon Sensors | Utility | Vanilla | | Marks what you aim at; the launchers were to fire at marks, before the anti-missile plan. Marks before a fight; the suit's own marking answers whoever hurts you |
 | Tesla (owner) | Offense | As the X-02's helmet | | Makes the torso's aura stronger; does nothing without it |
 | Intimidation mod | Defense | Ours, not designed | Intimidation (owner) | Late game; Lady Killer / Black Widow leads into it |
 

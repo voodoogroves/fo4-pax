@@ -136,20 +136,24 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 
 | Piece | Built in | The player's slot |
 |---|---|---|
-| Helmet | **Marks whoever shoots you** (owner's idea of 2026-12-26; on the helmet: proposed) | Sealed Suit preloaded ([`../roadmap.md`](../roadmap.md)); Targeting HUD as a swap |
+| Helmet | **Marks whoever shoots you** (owner's idea of 2026-12-26; on the helmet: proposed) | Empty. Options: Recon Sensors, Sealed Suit ([`../roadmap.md`](../roadmap.md)), Targeting HUD |
 | Torso | **Smoke and stagger burst** at low health, costs AP (owner) | Empty. The parts for Medic Pump and for Kinetic Dynamo are found with the suit: more healing or more AP (owner) |
 | Left arm | **Launcher:** anti-missile, costs AP (owner) | Empty (owner). Stagger on a block is an option |
 | Right arm | **Launcher:** anti-missile, costs AP (owner) | Empty (owner). Stagger on a bash is an option |
 | Left leg | **AP comes back faster while standing still** (owner) | Empty (owner) |
 | Right leg | Stagger reduction | Empty (owner) |
 
+- **A real T-51 with Pax's system on top (owner):** the only things the player cannot choose are the material and Pax's own slots ("Built in" above). The regular mod slots all start with nothing in them and take T-51 mods and ours; the headlamp color and other options are free too.
+  - Proposed: the list allows every normal T-51 mod plus ours (Sealed Suit, stagger on a block, stagger on a bash) and names only what is left out. Open: whether Jet Pack and Overdrive Servos stay out, as in [`mods.md`](mods.md). The lining starts at F.
+  - To check: lamp colors. The lamp sits on the chest, and our red one was never seen lit.
+- **The marking answers, it does not scout (owner):** it marks whoever is hurting you. Recon Sensors mark before the fight, so the two do not repeat each other.
 - **AP is the shield's power (owner):** it limits the whole suit, so the suit wants more of it: Kinetic Dynamo on the torso, Kinetic Servos on the legs. Sprinting and power attacks eat into it.
 - **Countermeasures are taken apart (owner: one job a piece):** the Stimpak goes, as Medic Pump is the player's choice. Proposed: the half damage goes too, since the suit has Lining F and double armor health.
 - **Limiters (owner):** an effect either spends something and has a very small cooldown, or spends nothing and has a longer one, but not very long: long cooldowns break over saves. A consumable was considered (canisters, antifreeze, Stimpaks, frags); AP won.
 - **Numbers (proposed, to play):** a launcher shell 10 AP, 3 s for each arm; the burst 40 AP, under 30% health, about 5 s. Too little AP: nothing goes off. If Kinetic Dynamo lets the burst repeat without end, raise its cost first.
 - **Left leg:** Kinetic Servos the other way round. Name, one of (owner): Stand Fast, Stand and Deliver, Hold the Line. Proposed: start from Kinetic Servos' own condition and flip it. To check: whether turning in place or blocking counts as moving.
 - **Dense is gone (owner):** the Blast Drill training and a high armor value are enough; it was for the early T-45 and Raider tests. A frag at 1,580 DR costs about 32, 24 with Blast Drill, 16 with Dense *(calculated)*. Blasts hit the legs hardest, so watch those.
-- **Material (to confirm with the owner):** the Explosive Shielding paint's effect.
+- **Material:** fixed (owner); the Explosive Shielding paint's effect, as understood from the chat.
 - **Two stagger options for the arms (owner), general arm mods that other suits may use too:** left arm, a small stagger burst on a **block**; right arm, the same on a **bash**. Both cost AP (about 15, proposed). A gun cannot block, so the left is for melee and fists and the right for guns.
   - The block one is the ram plate, built and played, but free today: it needs the AP cost. The bash one can listen as Scrappy's shotguns do (`papyrus/PAX/Defend.psc`).
   - A bash burst on Aegis was turned down on 2026-12-26 as too strong and offensive; it was free then.
