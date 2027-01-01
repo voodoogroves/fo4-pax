@@ -1,7 +1,7 @@
 # Sapper: handoff
 
 Phase: Prototype
-Updated: 2027-01-01. Branch `feature/balance-pass`: **the Medic Pump on the torso, the frag on the left leg, Explosive Shielding as the material (Dense and +1 Endurance are gone), level 17 and 18; built, not played.** Craft a new torso and left leg.
+Updated: 2027-01-01. Branch `feature/balance-pass`: **the Medic Pump on the torso, the frag on the left leg, Explosive Shielding as the material (Dense and +1 Endurance are gone), level 13 to 18; built, not played.** Craft a new torso and left leg.
 
 **Rebuilt as a T-45 bomb disposal suit (owner's yes on the look and the layout, 2026-12-31).** Built; installed in MO2's PAX 2026-12-31; the torso and right arm are played and work (owner). What it does: [`sheet.md`](sheet.md). How it got there: [`../second-look.md`](../second-look.md), "Sapper".
 

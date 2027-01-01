@@ -13,18 +13,18 @@
 | Left leg | **Dead drop:** falling under 40% health, one of the wearer's own frags goes off at their feet 1.5 s later. Once each time; the health has to rise over 40% again first. No frag, nothing. Was on the torso, with the Stimpak (owner, 2027-01-01); Dense is gone | Pads on the thigh and shin |
 | Right leg | Calibrated Shocks: carry more | Pads on the thigh and shin |
 
-**Material:** Bomb Squad Finish: **Explosive Shielding on every piece** (owner, 2027-01-01; was +1 Endurance). Vanilla takes 2% off explosions a piece, 12% for six; ours takes 8%, 48% for six (proposed), because it replaces the Dense leg's 50%. `AMOUNT` in `build/materials.py`.
+**Material:** Bomb Squad Finish: **vanilla's Explosive Shielding on every piece,** 2% off explosions each, 12% for six (owner, 2027-01-01; was +1 Endurance). The Dense leg it replaces gave 50%; 8% a piece was offered and turned down.
 **Numbers:** all starting guesses. Lining C, and E on the legs, since most damage to power armor, blasts above all, lands there (owner, 2026-12-31): 820 damage and 630 energy resistance in all. Frag at 40% health. Blanket every 5 s, lasts 8 s. Sight 7000 units (about 100 m), at most 40 things lit, nearest 21 m first, looks again every 2 s.
-**The fuse is 1.5 s (proposed):** the blast hurts the wearer too, and the Stimpak needs a head start. A bare frag cost 150 of 295 health in a vault suit and about 50 in power armor (both played, with Dense's half not counted); six shielded pieces about halve it.
+**The fuse is 1.5 s (proposed):** the blast hurts the wearer too, and the Stimpak needs a head start. A bare frag cost 150 of 295 health in a vault suit and about 50 in power armor (both played, with Dense's half not counted); six shielded pieces take 12% off it.
 **Lit up:** armed mines, trap bombs, gas, oxygen and fuel tanks, cars: 99 records from the base game and Nuka-World.
-**Recipes:** the T-45 piece, its lining and the mods' vanilla recipes, cloth and leather for the pads (proposed), springs for the reload, and 3 fragmentation grenades for the left leg. **Perks (owner, 2027-01-01: high teens):** Armorer 1 and Medic 2 on the torso (level 18, not the Medic Pump's Science 4, level 41); Science 2 on the rest (17), with Armorer 2 on the right arm and legs and 1 on the left arm and helmet.
+**Recipes:** the T-45 piece, its lining and the mods' vanilla recipes, cloth and leather for the pads (proposed), springs for the reload, and 3 fragmentation grenades for the left leg. **Perks (owner, 2027-01-01):** Armorer 1 and Medic 2 on the torso (level 18, not the Medic Pump's Science 4, level 41); Gun Nut 2 and Armorer 1 on the left arm (13); Demolition Expert 2 and Armorer 2 on the right arm and left leg (13); Science 2 on the right leg and helmet (17).
 
 ## Gaps
 1. Not everything is played yet; the list below.
 
 ## Play checklist
 - [ ] New, 2027-01-01: a hit under 50% uses a Stimpak; falling under 40% drops a frag with the left leg on, once, with any torso
-- [ ] New: a frag at your feet costs clearly less with all six on than in a plain T-45
+- [ ] New: a frag at your feet costs a little less with all six on (12%)
 - [ ] The look: olive, khaki pads, nothing floating or cutting through when walking, sprinting, crouching, and when the suit stands empty
 - [ ] First person: the arms are olive
 - [x] Before the split: the torso: Stimpak, then the frag (owner, 2026-12-31)

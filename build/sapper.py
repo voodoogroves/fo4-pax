@@ -52,9 +52,10 @@ PIECES = {
     "helmet": ("PAXSapperHelmet", 0x040009EC, 0x040009ED, 0x040009EE, "SapperHelmet", None, (), SIGHT_ENCH, ())}
 
 
-# Level 17 on everything but the torso (18), so that the suit comes in the high teens (owner, 2027-01-01). Science 2; Armorer 2 where the lining or the cost asked for 3, else its 1.
-SCIENCE_2, ARMORER_1, ARMORER_2 = 0x264DA, 0x4B254, 0x4B255
-PERKS = {"left arm": (SCIENCE_2, ARMORER_1), "right arm": (SCIENCE_2, ARMORER_2), "left leg": (SCIENCE_2, ARMORER_2), "right leg": (SCIENCE_2, ARMORER_2), "helmet": (SCIENCE_2, ARMORER_1)}
+# The perks, by what each piece does (owner, 2027-01-01: Gun Nut or Demolition Expert rather than Science where it fits): level 13 on the left arm (reload), and on the right
+# arm and left leg (explosions; Demolition Expert 2 is level 10, Armorer 2 is 13); 17 on the sight and the vanilla leg mod; the torso 18.
+SCIENCE_2, GUN_NUT_2, DEMOLITION_2, ARMORER_1, ARMORER_2 = 0x264DA, 0x4A0DB, 0x4C924, 0x4B254, 0x4B255
+PERKS = {"left arm": (GUN_NUT_2, ARMORER_1), "right arm": (DEMOLITION_2, ARMORER_2), "left leg": (DEMOLITION_2, ARMORER_2), "right leg": (SCIENCE_2, ARMORER_2), "helmet": (SCIENCE_2, ARMORER_1)}
 
 
 def blanket():

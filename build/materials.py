@@ -22,9 +22,6 @@ PAINT_SLOT = 0x17DAA8                                     # ap_PowerArmor_Paint:
 SUNLIGHT, NIGHTFALL = 0x7C712, 0x04000B69                 # EnchPA_PhotovotaicCoating, and our copy that works at night
 # what a suit's copy has instead: {the vanilla number: ours}
 SWAP = {"whisperer": {SUNLIGHT: NIGHTFALL}}
-# and an actor value a suit's copy adds more of: {the value: how much a piece}. Explosive Shielding takes 1% off explosions a point, 2 a piece in vanilla;
-# Sapper's 8 make about half with all six, what his Dense leg gave before (2027-01-01)
-AMOUNT = {"sapper": {0x245AC5: 8.0}}
 HOUR = 0x38                                               # GLOB GameHour
 SUITS = {  # docs folder: how its pieces' editor ids start, our mod, the vanilla paint
     "scrappy": ("PAXScrap", None, 0x1E2154),              # Titanium Plating, as health
@@ -34,7 +31,7 @@ SUITS = {  # docs folder: how its pieces' editor ids start, our mod, the vanilla
     "whisperer": ("PAXWhisp", 0x04000B64, 0x203A16),      # Photovoltaic, made Nightfall
     "sentry": ("PAXSentry", 0x04000B65, 0x23AB90),        # Minuteman
     "berserker": ("PAXBerserker", 0x04000B66, 0x1979A8),  # Military
-    "sapper": ("PAXSapper", 0x04000B67, 0x1979A2),        # Explosive Shielding, the T-45's, stronger
+    "sapper": ("PAXSapper", 0x04000B67, 0x1979A2),        # Explosive Shielding, the T-45's
     "pharos": ("PAXPharos", 0x04000B68, 0x203A15),        # Photovoltaic
     "kaiju": ("PAXKaiju", 0x04000B6A, 0x1979A0),          # Military, the T-45's
 }
@@ -67,7 +64,7 @@ def material(folder):
     _, own, source = SUITS[folder]
     name, about = words(folder)
     data, kept = dict(vanilla("OMOD", source))["DATA"], []
-    swapped, raised = [], []
+    swapped = []
     if struct.unpack_from("<I", data, 16)[0] != PAINT_SLOT:
         raise SystemExit("FAIL: %s's paint does not go in the paint slot" % folder)
     for p in properties(data):
@@ -78,11 +75,8 @@ def material(folder):
         if p[0] in (4, 6) and now:
             p = p[:12] + struct.pack("<I", now) + p[16:]
             swapped.append(value)
-        if p[0] == 6 and value in AMOUNT.get(folder, {}):
-            p = p[:16] + struct.pack("<f", AMOUNT[folder][value]) + p[20:]
-            raised.append(value)
         kept.append(p)
-    if set(swapped) != set(SWAP.get(folder, {})) or raised != list(AMOUNT.get(folder, {})):
+    if set(swapped) != set(SWAP.get(folder, {})):
         raise SystemExit("FAIL: %s's paint does not hold what should be swapped" % folder)
     return record("OMOD", own, b"".join([text("EDID", "PAXMaterial" + folder.capitalize()), text("FULL", name), text("DESC", about),
                                          sub("DATA", data[:4] + struct.pack("<I", len(kept)) + data[8:HEAD] + b"".join(kept))]))
