@@ -12,12 +12,12 @@ Edit the words after each colon. Keep every text on one line.
 word: Sapper
 recipe: Uses up the matching T-45 piece and the padding strapped to it, plus the parts for the lining and for any mod built in.
 material name: Bomb Squad Finish
-material: Wear all six pieces for +1 Endurance.
+material: Explosions hurt less, more so with every piece.
 
 ## torso
 name: Sapper Torso
-description: Quilted padding and a blast collar. When Health is low, uses one of your Stimpaks and drops one of your frag grenades at your feet.
-abilities: Dead drop: a hit that finds you under 40% Health uses a Stimpak, and 1.5 seconds later a frag grenade goes off at your feet. Both come from what you carry. The blast hurts you too, less with the left leg on.
+description: Quilted padding and a blast collar. When a hit leaves you hurt, it uses one of your Stimpaks.
+abilities: Medic Pump: a hit under 50% Health uses a Stimpak.
 
 ## left arm
 name: Sapper Left Arm
@@ -31,8 +31,8 @@ abilities: Blast blanket: friends within about 14 meters take half damage from e
 
 ## left leg
 name: Sapper Left Leg
-description: Two quilts deep, front and side. Explosions hurt less.
-abilities: Dense: explosions hurt less.
+description: Two quilts deep, front and side. When Health is low, drops one of your frag grenades at your feet.
+abilities: Dead drop: falling under 40% Health, one of your own frag grenades goes off at your feet 1.5 seconds later. The blast hurts you too.
 
 ## right leg
 name: Sapper Right Leg

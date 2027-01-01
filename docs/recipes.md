@@ -15,7 +15,7 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 | Pack Pouncer | 16 | 28 |
 | Black Goat | 28 | 29 |
 | Scrappy | 13 | 17 |
-| Sapper | 1 | 25 |
+| Sapper | 17 | 18 |
 | Pharos | 25 | 28 |
 
 ## Bulwark
@@ -99,12 +99,12 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 
 | Piece | Perks | Level | Stat | Materials |
 |---|---|---|---|---|
-| Torso | Armorer 1, Medic 2 | 18 | Strength 3, Intelligence 2 | 1 T-45 Chest Piece, 13 Aluminum, 6 Antiseptic, 4 Circuitry, 11 Adhesive, 4 Leather, 3 Nuclear Material, 3 Fragmentation Grenade, 10 Cloth |
-| Left arm | Science 1, Armorer 1 | 1 | Intelligence 6, Strength 3 | 1 T-45 Left Arm, 8 Aluminum, 2 Circuitry, 5 Adhesive, 3 Leather, 4 Spring, 6 Cloth, 1 Nuclear Material |
-| Right arm | Science 1, Armorer 3 | 25 | Intelligence 6, Strength 3 | 1 T-45 Right Arm, 8 Aluminum, 6 Ballistic Fiber, 2 Circuitry, 3 Fiberglass, 12 Adhesive, 3 Leather, 4 Rubber, 6 Cloth, 1 Nuclear Material |
-| Left leg | Science 1, Armorer 3 | 25 | Intelligence 6, Strength 3 | 1 T-45 Left Leg, 12 Aluminum, 6 Ballistic Fiber, 3 Circuitry, 3 Fiberglass, 13 Adhesive, 3 Leather, 4 Rubber, 8 Cloth, 1 Nuclear Material |
-| Right leg | Science 2, Armorer 3 | 25 | Intelligence 6, Strength 3 | 1 T-45 Right Leg, 17 Aluminum, 3 Circuitry, 4 Fiberglass, 8 Adhesive, 3 Leather, 8 Cloth, 1 Nuclear Material |
-| Helmet | Science 1, Armorer 1 | 1 | Intelligence 6, Strength 3 | 1 T-45 Helm, 8 Aluminum, 2 Circuitry, 5 Adhesive, 1 Nuclear Material |
+| Torso | Armorer 1, Medic 2 | 18 | Strength 3, Intelligence 2 | 1 T-45 Chest Piece, 11 Aluminum, 6 Antiseptic, 4 Circuitry, 13 Adhesive, 4 Leather, 2 Nuclear Material, 10 Cloth, 4 Ceramic |
+| Left arm | Science 2, Armorer 1 | 17 | Intelligence 6, Strength 3 | 1 T-45 Left Arm, 6 Aluminum, 2 Circuitry, 7 Adhesive, 3 Leather, 4 Spring, 6 Cloth, 4 Ceramic |
+| Right arm | Science 2, Armorer 2 | 17 | Intelligence 6, Strength 3 | 1 T-45 Right Arm, 6 Aluminum, 6 Ballistic Fiber, 2 Circuitry, 3 Fiberglass, 14 Adhesive, 3 Leather, 4 Rubber, 6 Cloth, 4 Ceramic |
+| Left leg | Science 2, Armorer 2 | 17 | Intelligence 6, Strength 3 | 1 T-45 Left Leg, 10 Aluminum, 3 Circuitry, 8 Adhesive, 3 Leather, 3 Fragmentation Grenade, 8 Cloth, 4 Ceramic |
+| Right leg | Science 2, Armorer 2 | 17 | Intelligence 6, Strength 3 | 1 T-45 Right Leg, 15 Aluminum, 3 Circuitry, 4 Fiberglass, 10 Adhesive, 3 Leather, 8 Cloth, 4 Ceramic |
+| Helmet | Science 2, Armorer 1 | 17 | Intelligence 6, Strength 3 | 1 T-45 Helm, 6 Aluminum, 2 Circuitry, 7 Adhesive, 4 Ceramic |
 
 ## Pharos
 

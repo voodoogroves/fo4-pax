@@ -2,7 +2,7 @@
 
 2026-12-31. The one list of what is left before release, **besides the text pass and the pictures**. Tick things here. Where a line says "sheet", the exact steps are in that suit's `sheet.md` checklist; console setup is in [`play-session.md`](play-session.md).
 
-Already played and working is not listed: Sapper's torso and right arm, Pharos's reload, marking and material, Black Goat's first puncher layout, Scrappy's guns and arms, Pouncer's bleed, fear and jet, Cherry Bomb's launchers, the tapes, Pax's Place, and five of the nine trainings (the other four are in B4).
+Already played and working is not listed: Sapper's right arm, Pharos's reload, marking and material, Black Goat's first puncher layout, Scrappy's guns and arms, Pouncer's bleed, fear and jet, Cherry Bomb's launchers, the tapes, Pax's Place, and five of the nine trainings (the other four are in B4).
 
 ## A. Work at the desk (assistant, no game)
 
@@ -24,7 +24,7 @@ One save that never wore older pieces, everything crafted new, test messages on.
 
 **Loose ends on suits already played**
 - [ ] **B5. Pack Pouncer:** the landing blast (fun, or better than punching?), no fall damage, settlers stay friendly, save and reload. (sheet)
-- [ ] **B6. Sapper:** the look while moving, reload on a launcher, the sight and the lamp. (sheet)
+- [ ] **B6. Sapper:** the 2027-01-01 split: Stimpak from the torso at 50%, frag from the left leg at 40%, explosions hurt less with every piece; the look while moving, reload on a launcher, the sight and the lamp. (sheet)
 - [ ] **B7. Cherry Bomb:** sprinting costs clearly less AP with both arms (new 2027-01-01); no rads from a Nuka Cherry with the helmet on (new); no shot with the torso off or from another drink; companion and settlers unhurt. His sheet also says "Weapon away: a drink, no shot", but since 2026-12-25 the weapon should not matter: check that it fires. (sheet)
 - [ ] **B8. Black Goat:** the 2027-01-01 layout: bleed from the left leg, both arms hit harder, madness from the right leg, also with another torso; madness on enemies over level 50, and after quitting and relaunching; friends stay calm. (sheet)
 - [ ] **B9. Scrappy:** one shell left gives one blast; carry weight on each leg; traffic light and toy car clear the head. (sheet)

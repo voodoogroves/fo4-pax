@@ -27,7 +27,7 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 | 5 | [Pack Pouncer](bearowl/handoff.md) | X-01 | Second look built, bleed, fear and jet burst played and working | Rest of the play checklist, words | [sheet](bearowl/sheet.md) |
 | 6 | [Black Goat](whisperer/handoff.md) (was Dark Whisperer) | X-01 | Second look: new look played; the puncher is played, fun and balanced (owner); limbs and torso moved round 2027-01-01, not played | Play checklist, words | [sheet](whisperer/sheet.md) |
 | 7 | [Scrappy Raider](scrappy/handoff.md) | Raider | Second look built, guns, reload and hip fire played | Rest of the play checklist, words | [sheet](scrappy/sheet.md) |
-| 8 | [Sapper](sapper/handoff.md) | T-45 | Second look: rebuilt 2026-12-31 as a bomb disposal suit, torso and right arm played | Rest of the play checklist, words | [sheet](sapper/sheet.md) |
+| 8 | [Sapper](sapper/handoff.md) | T-45 | Second look: rebuilt 2026-12-31 as a bomb disposal suit, right arm played; Stimpak and frag split, new material 2027-01-01, not played | Rest of the play checklist, words | [sheet](sapper/sheet.md) |
 | 9 | [Pharos](pharos/handoff.md) | T-51 | Second look played and working; flash, Stimpak and friends' shelter moved round 2027-01-01, not played | Play checklist, words, `Testing` off | [sheet](pharos/sheet.md) |
 
 [Aegis](juggernaut/handoff.md) (T-51, was Juggernaut) is a prototype and not in 1.0: six pieces and three effects built, played and working ([sheet](juggernaut/sheet.md)).
