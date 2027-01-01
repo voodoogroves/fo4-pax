@@ -2,7 +2,8 @@
 
 Three prompts beside the normal one (perk entry point Activate, as vanilla's Cannibal has), one for each kind of lock; at most one fits at a time.
 One price for every lock: the Basher ranks are the cost of the harder ones (owner, 2026-12-31). A prompt shows only on a lock the Basher rank covers and the Locksmith rank does not, so it never adds to Locksmith
-(owner, 2026-12-27). A Novice lock needs no perk to pick, so it has none. Locks above 100 (barred, chained, terminal, key) never show one.
+(owner, 2026-12-27). Basher 1 opens Novice locks too, though anyone can pick those: a punch that opens a
+safe but not a Novice door looked broken (owner, 2026-12-31). Locks above 100 (barred, chained, terminal, key) never show one.
 Several prompts in one perk work (played 2026-12-31); vanilla has one each. It edits no vanilla record.
 """
 import re
@@ -18,7 +19,7 @@ EQUAL, GREATER, LESS_EQUAL = 0x00, 0x40, 0xA0
 ACTIVATE, ADD_CHOICE = 0x0E, 9
 AP = 40
 # above this level, up to this one; the Basher and the Locksmith rank
-LOCKS = ((25, 50, (0x00065DF9, "Basher01"), (0x000523FF, "Locksmith01")),
+LOCKS = ((0, 50, (0x00065DF9, "Basher01"), (0x000523FF, "Locksmith01")),
          (50, 75, (0x00065DFA, "Basher02"), (0x00052400, "Locksmith02")),
          (75, 100, (0x00065DFB, "Basher03"), (0x00052401, "Locksmith03")))
 PRICES = [AP] * len(LOCKS)                                # by prompt
