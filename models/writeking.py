@@ -4,8 +4,8 @@ iron crown (mockup_kingcrown.py) in place of the T-60's helmet. Standard library
 
   python3 -I models/writeking.py OUTDIR
 
-OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,HelmetIvory,HelmetWorn,HelmetChrome,LeftLeg,RightLeg}.nif with their materials and textures. The legs are the game's own, in gray.
-The T-60 itself is a plain gray (`gray`) until the stone is made.
+OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,HelmetIvory,HelmetWorn,HelmetChrome,LeftLeg,RightLeg,...Grave}.nif with their materials and textures. The legs are the game's own, in stone.
+Two suits to compare (`SUITS`): chapel stone with the first yellow, and, with "Grave" at the end of their names, grave stone with a cleaner yellow and the chrome face.
 Torso and arms: the vanilla blocks stay byte for byte, but for the root's child list; each cloth's points are stored near one bone and shared among the bones its
 `share` names, and bones the vanilla piece lacks are added as nodes at the root. Helmet: the vanilla shapes keep one tiny triangle each (writepal.py `emptied`), and
 everything rides HEAD. First person: the left arm has the forearm wrap, fitted to the shorter first-person plate; there is no first-person torso, as on our other suits.
@@ -16,6 +16,7 @@ import os
 import runpy
 import struct
 import sys
+import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.path.abspath(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)
@@ -31,7 +32,12 @@ BONES = place["skeleton"](PA + "skeleton.nif")
 FRAMES = {}
 TINTS = {mock["YELLOW"]: "Yellow", mock["UNDER"]: "Under", mock["BELT"]: "Belt"}
 FACES = runpy.run_path(os.path.join(HERE, "kingface.py"))
-GRAYS = {"t60body01": "GrayBody", "t60arm01": "GrayArm", "t60leg01": "GrayLeg"}
+STONE = runpy.run_path(os.path.join(HERE, "kingstone.py"))
+PARTS = {stem: piece.capitalize() for piece, (stem, _) in STONE["PIECES"].items()}
+# Two suits to compare (owner, 2027-01-01): the end of the file names -> its stone, and its yellow. The tent cloth is gray and halves every color, so the cleaner yellow
+# is past 255: brighter, and less red. (Average on the suit: mustard 113, 84, 28; clean 137, 110, 40. 322, 276, 92 was tried: a raincoat.)
+SUITS = {"": ("chapel", ""), "Grave": ("grave", "Clean")}
+CLEAN = {"Yellow": (268, 222, 88), "Under": (234, 190, 76), "Belt": (206, 162, 70)}
 CLOTHS, METALS = {}, {}                                    # material name -> what it is made from
 
 
@@ -134,34 +140,14 @@ def crown_shapes():
     return list(groups.values())
 
 
-def grayed(s):
-    """A T-60 material's name turned into our gray one's; any other string as it is."""
-    stem = s.lower().replace("/", "\\").rsplit("\\", 1)[-1].removesuffix(".bgsm")
-    return "Materials\\" + FOLDER + GRAYS[stem] + ".bgsm" if stem in GRAYS else s
-
-
-def gray():
-    """The plain gray armor, until there is stone: the T-60's diffuse is a mask colored by a palette, so its materials get a palette without color, its contrast
-    pulled in so that the rust does not show as blotches."""
-    game = os.path.expanduser("~/Games/pax-build/extracted/")
-    dds = open(game + "textures/actors/powerarmor/pa_palette_d.dds", "rb").read()
-    if struct.unpack_from("<I", dds, 128)[0] != 87:
-        raise SystemExit("FAIL: the palette is not uncompressed B8G8R8A8")
-    body = bytearray(dds[148:])
-    for i in range(0, len(body), 4):
-        b, g, r = body[i:i + 3]
-        v = 34 + .62 * (.3 * r + .59 * g + .11 * b)
-        body[i:i + 3] = bytes(round(v * k) for k in (.96, .99, 1.0))
-    with open(os.path.join(OUTDIR, "Textures", "PAX3", "King", "Gray_palette.dds"), "wb") as f:
-        f.write(dds[:148] + bytes(body))
-    for stem, name in GRAYS.items():
-        bgsm = open(game + "materials/actors/powerarmor/%s.bgsm" % stem, "rb").read()
-        old, new = (struct.pack("<I", len(s) + 1) + s.encode() + b"\0" for s in ("Actors/PowerArmor/PA_palette_d.dds", "PAX3/King/Gray_palette.dds"))
-        if bgsm.count(old) != 1:
-            raise SystemExit("FAIL: the palette is not in %s exactly once" % stem)
-        with open(os.path.join(OUTDIR, "Materials", "PAX3", "King", name + ".bgsm"), "wb") as f:
-            f.write(bgsm.replace(old, new))
-    print("gray armor: %s" % ", ".join(GRAYS.values()))
+def renamed(s, suit):
+    """A material's name turned into a suit's own: T-60 armor into its stone, our yellow into its yellow; any other string as it is."""
+    stone, yellow = SUITS[suit]
+    stem = s.replace("/", "\\").rsplit("\\", 1)[-1]
+    stem = stem[:-5] if stem.lower().endswith(".bgsm") else stem      # the game writes it in capitals at places
+    if stem.lower() in PARTS:
+        return "Materials\\" + FOLDER + "Stone" + stone.capitalize() + PARTS[stem.lower()] + ".bgsm"
+    return s.replace(stem, stem + yellow) if stem.startswith(("Cloth", "Hood")) and FOLDER in s else s
 
 
 def helmets(shapes):
@@ -171,17 +157,18 @@ def helmets(shapes):
             for look, mirrors in FACES["LOOKS"].items()]
 
 
-def write(model, out, shapes, empty=False):
+def write(model, out, shapes, suit="", empty=False):
     vanilla = place["posed"](model, BONES)
     if empty:
         base, blocks, names, _ = pal["emptied"](model, BONES)
     else:
         base = Nif(model)
         blocks, names = [bytes(block_of(base, i)) for i in range(len(base.blocks))], [b[0] for b in base.blocks]
-    game, strings, kept, added = list(blocks), [grayed(s) for s in base.strings], len(blocks), []
+    game, strings, kept, added = list(blocks), [renamed(s, suit) for s in base.strings], len(blocks), []
     flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
 
     def string(s):
+        s = renamed(s, suit)
         if s not in strings:
             strings.append(s)
         return strings.index(s)
@@ -226,6 +213,8 @@ def write(model, out, shapes, empty=False):
     if len(root) != spot + 4 + 4 * count:
         raise SystemExit("FAIL: the root node is not laid out as expected")
     blocks[0] = root[:spot] + struct.pack("<I", count + len(added)) + root[spot + 4:] + ints(*added)
+    if any("powerarmor\\t60" in s.lower().replace("/", "\\") and "helmet" not in s.lower() and "decal_blank" not in s.lower() for s in strings):
+        raise SystemExit("FAIL: a T-60 material is left in %s" % out)
     save(base, blocks, names, strings, out)
     check(out, game, len(vanilla), shapes)
 
@@ -292,6 +281,12 @@ def paint():
         put("Materials", name + ".bgsm", material(bgsm, {0: "PAX3/King/%s_d.dds" % name}, strings_of))
 
     def metal(name, look, rgb, files, size):
+        if name.endswith("Clean"):                         # the hood, moved as the robe's yellow is
+            old = next(c for c, n in TINTS.items() if n == "Yellow")
+            new = bytearray(rgb)
+            for k in range(3):
+                new[k::3] = rgb[k::3].translate(bytes(min(255, round(v * CLEAN["Yellow"][k] / old[k])) for v in range(256)))
+            rgb = bytes(new)
         bgsm = bytearray(open(files[look.lower().replace("\\", "/")], "rb").read())
         if bgsm[ww["CUTOUT"]]:
             print("   note: %s has holes in the game; ours is solid" % look)
@@ -314,15 +309,23 @@ def paint():
                 slots.update({1: bumps, 2: "PAX3/King/%s_s.dds" % paint_})
             put("Materials", paint_ + ".bgsm", material(car if shine else own, slots if shine else slots | {3: ""}, strings_of))
     scene["fetch"]("mat", sorted({"materials/%sstatic.bgsm" % t.removesuffix("_d.dds") for t, _ in CLOTHS.values()}))
+    STONE["ready"](scene, [s for s, _ in SUITS.values()])
     kids = []
-    for job, name, args in [(cloth, n, a) for n, a in CLOTHS.items()] + [(faces if n == "Face" else metal, n, a) for n, a in METALS.items()]:
+    cloths = {**CLOTHS, **{n + "Clean": (t, CLEAN[n[7:]]) for n, (t, _) in CLOTHS.items()}}
+    for n in [n for n in METALS if n.startswith("Hood")]:
+        METALS[n + "Clean"] = METALS[n]
+    stone = lambda piece: STONE["files"](scene, [s for s, _ in SUITS.values()], piece, ww["mk"], strings_of, put, "PAX3/King/")
+    for job, name, args in [(stone, p, ()) for p in STONE["PIECES"]] + [(cloth, n, a) for n, a in cloths.items()] + [(faces if n == "Face" else metal, n, a) for n, a in METALS.items()]:
         pid = os.fork()
         if not pid:
             ok = 1
             try:
                 job(name, *args)
                 ok = 0
+            except Exception:
+                traceback.print_exc()
             finally:
+                sys.stderr.flush()
                 sys.stdout.flush()
                 os._exit(ok)
         kids.append((pid, name))
@@ -338,12 +341,14 @@ def main():
     cloth = cloth_shapes(mock["tabard"]("robe"))
     pick = lambda *homes: [g for g in cloth if g["home"] in homes]
     left = pick("L_Pauldron", "LArm_ForeArm1")
-    for name, model, shapes in (("Torso", "body", pick("Chest")), ("LeftArm", "larm", left), ("RightArm", "rarm", pick("R_Pauldron")), ("LeftArm_1st", "larm_1st", first_person(left)),
-                                ("RightArm_1st", "rarm_1st", []), *helmets(crown_shapes()), ("LeftLeg", "lleg", []), ("RightLeg", "rleg", [])):
-        write(PA + "mods/pa_t60_%s.nif" % model, os.path.join(folder, name + ".nif"), shapes, model == "helmet")
+    heads = helmets(crown_shapes())
+    for suit in SUITS:
+        for name, model, shapes in (("Torso", "body", pick("Chest")), ("LeftArm", "larm", left), ("RightArm", "rarm", pick("R_Pauldron")), ("LeftArm_1st", "larm_1st", first_person(left)),
+                                    ("RightArm_1st", "rarm_1st", []), *(heads if not suit else [("Helmet",) + heads[-1][1:]]), ("LeftLeg", "lleg", []), ("RightLeg", "rleg", [])):
+            first = name.endswith("_1st")
+            write(PA + "mods/pa_t60_%s.nif" % model, os.path.join(folder, name.removesuffix("_1st") + suit + "_1st" * first + ".nif"), shapes, suit, model == "helmet")
     sys.stdout.flush()
     paint()
-    gray()
 
 
 if __name__ == "__main__":

@@ -19,6 +19,15 @@ Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 | Fabric clips into the torso in places, or has hard edges | The chest cloth lies on the plate and the handles stick out through it; its top edge is torn and sags; the left back strip starts clear of the pipe; loose sheets behind the neck are gone |
 | The back piece sticks out; it could just hang down | It falls in toward the legs below the belt (`HANG` in `models/mockup_kingcloth.py`), about 5 units closer at the hem (measured). Still on the hatch |
 
+**Two suits in stone to compare (2027-01-01), built and installed in `PAX3`, not seen in the game yet.** The owner does not mind the pale stone, and wants "a bit more yellow and less mustard" if it is the dark one:
+
+| Suit | Stone | Yellow | Crowns |
+|---|---|---|---|
+| Chapel (the old pieces, same ids) | Pale limestone | The first one | All three faces |
+| Grave (new pieces, files ending in `Grave`) | Dirty gray-green marble | Cleaner: brighter, less red (`CLEAN` in `models/writeking.py`) | Dirty chrome |
+
+The stone (`models/kingstone.py`) has cracks cut into the relief, no mirror and little shine. Slate, the third one drawn, was not built.
+
 | Read | For |
 |---|---|
 | [`notes.md`](notes.md) | The idea, the abilities, the places |
@@ -26,13 +35,13 @@ Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 | [`crown.md`](crown.md) | The hood, face and two crowns: the same |
 | [`lookups.md`](lookups.md) | What the game files say: darts, Dunwich, voice lines, Maxson's cape |
 
-**The face is still open (owner, 2027-01-01):** they like both Worn to Silver and Dirty Chrome and decide later. Ivory was not named. All three helmets stay in the `PAX3` tab until then. Paints: `models/kingface.py`.
+**The face is still open (owner, 2027-01-01):** leaning to Dirty Chrome; they also like Worn to Silver. All three helmets stay in the `PAX3` tab until then. Paints: `models/kingface.py`.
 
 ## The rough suit
-- **Torso and both arms:** the T-60 with the robe, and the wrap on the left forearm. **Helmet:** the hood, plated face and iron crown, in place of the T-60's. **Legs:** the game's own shape, in our gray.
-- Build: `build/test/king.sh` (about 30 seconds; `--build-only`, `--install-only`). Models `models/writeking.py`, from the two mockups; records `build/test/build_king.py`, ids `0x01000800` to `0x01000818`.
+- **Torso and both arms:** the T-60 with the robe, and the wrap on the left forearm. **Helmet:** the hood, plated face and iron crown, in place of the T-60's. **Legs:** the game's own shape, in stone.
+- Build: `build/test/king.sh` (about 50 seconds; `--build-only`, `--install-only`). Models `models/writeking.py`, from the two mockups; records `build/test/build_king.py`, ids `0x01000800` to `0x0100082A`.
 - 26,000 triangles of cloth (58,000 in the last pictures) and 4,800 for the head. Every point reads back within 0.02 units of the mockups.
-- The hood now has the robe's yellow. The armor is gray, not stone yet.
+- The hood now has the robe's yellow. The armor is stone.
 - **No headlamp:** the T-60's would stand on the hood.
 - First person: the left arm has the wrap, made smaller for the shorter first-person arm. No first-person torso, as on the other suits.
 - The hood and parts of the crown need Nuka-World and Automatron for their textures.
@@ -59,8 +68,7 @@ The robe's and crown's own pages list what the owner said. The assistant's picks
 
 ## Next
 1. The owner's look at round three, then fixes.
-2. The stone look for the armor: **three drawn for the owner to pick from, not built (2027-01-01).** Chapel (pale limestone), Grave (dirty gray-green marble; the assistant's pick), Slate (dark rock). `models/kingstone.py`; pictures `work/renders/king-cloth/23_stones.png`, `24_stones_close.png`. Then build it, with relief for the cracks.
-   - **The yellow looks fairly orange (owner). Do not change it until it has been seen on the stone.**
+2. The stone and the yellow: the owner picks one of the two suits above, then the other goes. Mixing is fine (either stone, either yellow).
    - The cracks are also kept as a map of their own, for the glow: a slow crawl in one color on the torso first, then changing its color in a fight.
 3. The aura test: five pulses on a timer, no suit needed ([`lookups.md`](lookups.md), 1).
 

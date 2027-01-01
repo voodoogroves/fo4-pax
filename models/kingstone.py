@@ -13,10 +13,11 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(os.path.dirname(HERE), "work", "king-stone")
+# Width and number of the cracks are the same for all, since they share the bump textures (`files`).
 # stone: the game's texture; base: its color on the suit; knobs: size of a tile, contrast, how much of its own hue, width of the cracks, how many (0 to 1), dust
-LOOKS = {"chapel": dict(stone="dlc06/interiors/vault/dlc06vaultlimestone01", base=(124, 121, 113), knobs=(46, .8, .5, .17, .46, .5)),
-         "grave": dict(stone="architecture/quarry/qrymarblerough01dirtyall", base=(82, 84, 78), knobs=(52, 1.1, .7, .18, .48, .7)),
-         "slate": dict(stone="landscape/rocks/commonwealthrockslab01", base=(52, 54, 58), knobs=(60, 1.1, .6, .19, .48, .45))}
+LOOKS = {"chapel": dict(stone="dlc06/interiors/vault/dlc06vaultlimestone01", base=(124, 121, 113), knobs=(46, .8, .5, .18, .47, .5)),
+         "grave": dict(stone="architecture/quarry/qrymarblerough01dirtyall", base=(82, 84, 78), knobs=(52, 1.1, .7, .18, .47, .7)),
+         "slate": dict(stone="landscape/rocks/commonwealthrockslab01", base=(52, 54, 58), knobs=(60, 1.1, .6, .18, .47, .45))}
 PIECES = {"body": ("t60body01", ("body",)), "arm": ("t60arm01", ("larm", "rarm")), "leg": ("t60leg01", ("lleg", "rleg"))}
 
 
@@ -46,12 +47,17 @@ def triangles(scene, piece):
     return out
 
 
-def carve(scene, look, piece, size):
-    os.makedirs(WORK + "/src", exist_ok=True)
+def tool():
+    os.makedirs(WORK, exist_ok=True)
     exe, src = WORK + "/kingstone", HERE + "/kingstone.c"
     if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src):
         subprocess.run(["cc", "-O3", "-march=native", "-fopenmp", "-w", "-o", exe + ".%d" % os.getpid(), src, "-lm"], check=True)
         os.replace(exe + ".%d" % os.getpid(), exe)
+    return exe
+
+
+def carve(scene, look, piece, size):
+    exe = tool()
     L, tris, stem = LOOKS[look], triangles(scene, piece), "actors/powerarmor/" + PIECES[piece][0]
     names = [n + e for n, e in ((stem, "_d.dds"), (stem, "_n.dds"), (L["stone"], "_d.dds"))]
     scene["fetch"]("tex", ["textures/" + n for n in names])
@@ -61,3 +67,36 @@ def carve(scene, look, piece, size):
             f.write(struct.pack("<3i9f", size, 1024, len(tris), *L["base"], *L["knobs"]) + b"".join(tris) + pixels(d, size, "gray") + pixels(n, size, "rgb24") + pixels(stone, 1024, "rgb24"))
         subprocess.run([exe, t + "/in", t + "/out"], check=True)
         return open(t + "/out", "rb").read()
+
+
+def ready(scene, looks):
+    """Everything `files` needs, unpacked and compiled once, before the pieces are made side by side."""
+    tool()
+    scene["fetch"]("tex", ["textures/actors/powerarmor/%s_%s.dds" % (stem, k) for stem, _ in PIECES.values() for k in "dns"] + ["textures/%s_d.dds" % LOOKS[n]["stone"] for n in looks])
+
+
+def header(size, kind, first):
+    """A DX10 DDS header; kind 71 is BC1, 83 BC5."""
+    return (b"DDS " + struct.pack("<7I", 124, 0xA1007, size, size, first, 0, size.bit_length()) + bytes(44) + struct.pack("<2I4s5I", 32, 4, b"DX10", 0, 0, 0, 0, 0)
+            + struct.pack("<5I", 0x401008, 0, 0, 0, 0) + struct.pack("<5I", kind, 3, 0, 1, 0))
+
+
+def files(scene, looks, piece, mk, strings_of, put, folder):
+    """One piece's textures and materials for the game: a color for each look, the T-60's bumps with our cracks cut in, its shine turned down; no palette, no mirror.
+    put(kind, name, data) writes a file; mk: makekaiju.py."""
+    game, stem, end = os.path.expanduser("~/Games/pax-build/extracted/materials/actors/powerarmor/"), PIECES[piece][0], piece.capitalize()
+    bgsm, source = open(game + stem + ".bgsm", "rb").read(), scene["fetch"].__globals__["SRC"] + "/textures/actors/powerarmor/" + stem
+    with tempfile.TemporaryDirectory() as t:
+        for n, look in enumerate(looks):
+            with open(t + "/rgba", "wb") as f:
+                f.write(carve(scene, look, piece, 2048))
+            subprocess.run([tool(), "bc1", "2048", t + "/rgba", t + "/d"], check=True)
+            name = "Stone%s%s" % (look.capitalize(), end)
+            put("Textures", name + "_d.dds", header(2048, 71, 2048 * 2048 // 2) + open(t + "/d", "rb").read())
+            put("Materials", name + ".bgsm", mk["material"](bgsm, {0: folder + name + "_d.dds", 1: folder + "Stone%s_n.dds" % end, 2: folder + "Stone%s_s.dds" % end, 3: ""}, strings_of, 0))
+            if not n:
+                with open(t + "/n", "wb") as f:
+                    f.write(pixels(source + "_n.dds", 1024, "rgb24"))
+                subprocess.run([tool(), "bc5", "1024", t + "/n", t + "/bumps", t + "/rgba", "1.6", "1"], check=True)
+                put("Textures", "Stone%s_n.dds" % end, header(1024, 83, 1024 * 1024) + open(t + "/bumps", "rb").read())
+    put("Textures", "Stone%s_s.dds" % end, mk["duller"](open(source + "_s.dds", "rb").read(), .3, .45))

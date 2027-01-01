@@ -3,9 +3,9 @@
 
   python3 -I -B build/test/build_king.py OUT.esp
 
-The pieces are copied from the vanilla T-60 (armor list A): only the name, the words and the model differ; the legs differ in color alone. The helmet has no headlamp yet: the
-T-60's would stand on the hood. The armor is a fixed gray, so T-60 paint does not show. Each costs 1 steel, in the "PAX3" tab of the chemistry station. A light plugin on Fallout4.esm alone; the hood and
-parts of the crown use textures from Nuka-World and Automatron. Ids 0x01000800 to 0x01000818. Standard library.
+The pieces are copied from the vanilla T-60 (armor list A): only the name, the words and the model differ; the legs differ in color alone. Two suits to compare: Chapel, and Grave with a cleaner yellow. The helmet has no headlamp yet: the
+T-60's would stand on the hood. The armor is a fixed stone, so T-60 paint does not show. Each costs 1 steel, in the "PAX3" tab of the chemistry station. A light plugin on Fallout4.esm alone; the hood and
+parts of the crown use textures from Nuka-World and Automatron. Ids 0x01000800 to 0x0100082A. Standard library.
 """
 import os
 import struct
@@ -17,9 +17,11 @@ from cherrybomb import includes, vanilla
 
 CATEGORY, FIRST = 0x01000800, 0x01000801                   # three ids a piece: model mod, piece, recipe
 HEADLAMP = 0x1507B4                                        # PA_T60_Helmet_Headlamp
-PIECES = [("Torso", 0x140C42, 0x055F8B, "Torso"), ("LeftArm", 0x140C3D, 0x055F91, "Left Arm"), ("RightArm", 0x140C45, 0x055F93, "Right Arm"),
-          ("HelmetIvory", 0x140C4A, 0x03DAFD, "Crown, Ivory"), ("LeftLeg", 0x140C49, 0x055F92, "Left Leg"), ("RightLeg", 0x140C3F, 0x055F94, "Right Leg"),
-          ("HelmetWorn", 0x140C4A, 0x03DAFD, "Crown, Worn to Silver"), ("HelmetChrome", 0x140C4A, 0x03DAFD, "Crown, Dirty Chrome")]      # the face in three paints, to compare; new ones go last, so no id moves
+PIECES = [("Torso", 0x140C42, 0x055F8B, "Chapel Torso"), ("LeftArm", 0x140C3D, 0x055F91, "Chapel Left Arm"), ("RightArm", 0x140C45, 0x055F93, "Chapel Right Arm"),
+          ("HelmetIvory", 0x140C4A, 0x03DAFD, "Chapel Crown, Ivory"), ("LeftLeg", 0x140C49, 0x055F92, "Chapel Left Leg"), ("RightLeg", 0x140C3F, 0x055F94, "Chapel Right Leg"),
+          ("HelmetWorn", 0x140C4A, 0x03DAFD, "Chapel Crown, Worn to Silver"), ("HelmetChrome", 0x140C4A, 0x03DAFD, "Chapel Crown, Dirty Chrome"),      # the face in three paints, to compare; new ones go last, so no id moves
+          ("TorsoGrave", 0x140C42, 0x055F8B, "Grave Torso"), ("LeftArmGrave", 0x140C3D, 0x055F91, "Grave Left Arm"), ("RightArmGrave", 0x140C45, 0x055F93, "Grave Right Arm"),
+          ("HelmetGrave", 0x140C4A, 0x03DAFD, "Grave Crown, Dirty Chrome"), ("LeftLegGrave", 0x140C49, 0x055F92, "Grave Left Leg"), ("RightLegGrave", 0x140C3F, 0x055F94, "Grave Right Leg")]
 
 
 def piece(n, part, armor, vmod, words):

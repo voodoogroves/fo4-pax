@@ -4,6 +4,8 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="${PAX_BUILD:-$HOME/Games/pax-build}"
+export TMPDIR="$REPO/work/tmp"      # the textures are too big for /tmp, which is memory on the Deck
+mkdir -p "$TMPDIR"
 if [ "${1:-}" != "--install-only" ]; then
 	NEW="$(mktemp -d)"
 	trap 'rm -rf "$NEW"' EXIT

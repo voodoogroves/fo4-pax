@@ -19,7 +19,30 @@ static float wall(const float *p, float size, int k) { int c[3]; float a[3]={0,0
 static int M; static unsigned char *stone;
 static void sample(float u, float v, float *o) { u=(u-floorf(u))*M-.5f; v=(v-floorf(v))*M-.5f; int x=floorf(u),y=floorf(v); u-=x; v-=y;
   for (int k=0;k<3;k++) { float s=0; for (int i=0;i<4;i++) s+=stone[3*(((y+(i>>1)+M)%M)*M+(x+(i&1)+M)%M)+k]*((i&1)?u:1-u)*((i>>1)?v:1-v); o[k]=s; } }
-int main(int c, char **v) { FILE *f=fopen(v[1],"rb"); if (!f) return 1; int N,nt,ok=0; float B[3],K[6]; ok+=fread(&N,4,1,f); ok+=fread(&M,4,1,f); ok+=fread(&nt,4,1,f); ok+=fread(B,4,3,f); ok+=fread(K,4,6,f);
+/* kingstone bc1 N IN OUT: rgba to BC1 with its mip levels. kingstone bc5 N IN OUT RGBA STRENGTH DOWN: the game's bumps (rgb) with our cracks (the fourth channel of a
+   texture twice the size) cut into them; DOWN: 1 if green points down the texture, -1 if up. */
+static void bc4(const unsigned char *b, unsigned char *o) { int hi=0,lo=255; for (int i=0;i<16;i++) { if (b[i]>hi) hi=b[i]; if (b[i]<lo) lo=b[i]; } o[0]=hi; o[1]=lo; unsigned long long w=0;
+  if (hi>lo) for (int i=0;i<16;i++) { int k=(int)((hi-b[i])*7.f/(hi-lo)+.5f); unsigned long long q=k==0?0:k==7?1:k+1; w|=q<<(3*i); } for (int i=0;i<6;i++) o[2+i]=w>>(8*i); }
+static void bc1(unsigned char b[16][3], unsigned char *o) { float m[3]={0,0,0},x[3]={1,1,1}; for (int i=0;i<16;i++) for (int k=0;k<3;k++) m[k]+=b[i][k]/16.f;
+  for (int r=0;r<6;r++) { float n[3]={0,0,0}; for (int i=0;i<16;i++) { float d=0; for (int k=0;k<3;k++) d+=(b[i][k]-m[k])*x[k]; for (int k=0;k<3;k++) n[k]+=d*(b[i][k]-m[k]); } float l=sqrtf(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]); if (l<1e-6f) break; for (int k=0;k<3;k++) x[k]=n[k]/l; }
+  float hi=-1e9,lo=1e9; for (int i=0;i<16;i++) { float d=0; for (int k=0;k<3;k++) d+=(b[i][k]-m[k])*x[k]; hi=fmaxf(hi,d); lo=fminf(lo,d); } float in=(hi-lo)/16; hi-=in; lo+=in;
+  int e[2]; for (int j=0;j<2;j++) { float t=j?lo:hi; int q[3]; for (int k=0;k<3;k++) { float top=k==1?63:31; q[k]=clampf((m[k]+t*x[k])*top/255+.5f,0,top); } e[j]=q[0]<<11|q[1]<<5|q[2]; }
+  if (e[0]<e[1]) { int t=e[0]; e[0]=e[1]; e[1]=t; } unsigned w=0; if (e[0]!=e[1]) { float p[4][3]; for (int j=0;j<2;j++) { p[j][0]=(e[j]>>11)*255/31.f; p[j][1]=(e[j]>>5&63)*255/63.f; p[j][2]=(e[j]&31)*255/31.f; }
+    for (int k=0;k<3;k++) { p[2][k]=(2*p[0][k]+p[1][k])/3; p[3][k]=(p[0][k]+2*p[1][k])/3; } for (int i=0;i<16;i++) { float best=1e9; int at=0; for (int j=0;j<4;j++) { float d=0; for (int k=0;k<3;k++) d+=(b[i][k]-p[j][k])*(b[i][k]-p[j][k]); if (d<best) { best=d; at=j; } } w|=(unsigned)at<<(2*i); } }
+  o[0]=e[0]; o[1]=e[0]>>8; o[2]=e[1]; o[3]=e[1]>>8; for (int i=0;i<4;i++) o[4+i]=w>>(8*i); }
+static int pack(int c, char **v) { int five=!strcmp(v[1],"bc5"),n=atoi(v[2]),ch=five?3:4; unsigned char *p=malloc(n*n*ch); FILE *f=fopen(v[3],"rb"); if (!f||fread(p,ch,n*n,f)!=n*n) return 1; fclose(f);
+  if (five) { unsigned char *q=malloc(16*n*n); f=fopen(v[5],"rb"); if (!f||fread(q,4,4*n*n,f)!=4*n*n) return 1; fclose(f); float s=atof(v[6]),down=atof(v[7]),*h=malloc(4*n*n);
+    for (int y=0;y<n;y++) for (int x=0;x<n;x++) { int a=4*(2*y*2*n+2*x)+3; h[y*n+x]=-(q[a]+q[a+4]+q[a+8*n]+q[a+8*n+4])/1020.f; }
+    for (int y=0;y<n;y++) for (int x=0;x<n;x++) { int i=y*n+x; float dx=h[y*n+(x+1<n?x+1:x)]-h[y*n+(x?x-1:x)], dy=h[(y+1<n?y+1:y)*n+x]-h[(y?y-1:y)*n+x]; if (dx==0&&dy==0) continue;
+      float a=p[3*i]/127.5f-1-s*dx,b=p[3*i+1]/127.5f-1-s*dy*down,l=sqrtf(a*a+b*b); if (l>.95f) { a*=.95f/l; b*=.95f/l; } p[3*i]=clampf((a+1)*127.5f+.5f,0,255); p[3*i+1]=clampf((b+1)*127.5f+.5f,0,255); } }
+  f=fopen(v[4],"wb"); for (;;n/=2) { int w=n<4?1:n/4,z=five?16:8; unsigned char *o=malloc(w*w*z);
+    #pragma omp parallel for
+    for (int by=0;by<w;by++) for (int bx=0;bx<w;bx++) { unsigned char b[16][3],r[2][16]; for (int i=0;i<16;i++) { int x=bx*4+i%4,y=by*4+i/4; if (x>=n) x=n-1; if (y>=n) y=n-1; for (int k=0;k<3;k++) b[i][k]=p[ch*(y*n+x)+k]; r[0][i]=b[i][0]; r[1][i]=b[i][1]; }
+      if (five) { bc4(r[0],o+16*(by*w+bx)); bc4(r[1],o+16*(by*w+bx)+8); } else bc1(b,o+8*(by*w+bx)); }
+    fwrite(o,z,w*w,f); free(o); if (n==1) break;
+    for (int y=0;y<n/2;y++) for (int x=0;x<n/2;x++) for (int k=0;k<ch;k++) { int a=ch*(2*y*n+2*x)+k; int t=p[a]+p[a+ch]+p[a+ch*n]+p[a+ch*n+ch]; p[ch*(y*(n/2)+x)+k]=(t+2)/4; } }
+  fclose(f); return 0; }
+int main(int c, char **v) { if (c>4) return pack(c,v); FILE *f=fopen(v[1],"rb"); if (!f) return 1; int N,nt,ok=0; float B[3],K[6]; ok+=fread(&N,4,1,f); ok+=fread(&M,4,1,f); ok+=fread(&nt,4,1,f); ok+=fread(B,4,3,f); ok+=fread(K,4,6,f);
   /* K: size of one stone tile, contrast, how much of the stone's own hue, width of the cracks, how many, dust */
   Tri *T=malloc(sizeof(Tri)*nt); ok+=fread(T,sizeof(Tri),nt,f); unsigned char *mask=malloc(N*N), *bump=malloc(3*N*N); stone=malloc(3*M*M);
   ok+=fread(mask,1,N*N,f); ok+=fread(bump,1,3*N*N,f); ok+=fread(stone,1,3*M*M,f); fclose(f);
