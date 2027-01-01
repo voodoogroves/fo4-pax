@@ -5,7 +5,7 @@ Each armor is a copy of the vanilla X-01 piece; its default combination swaps th
 our model path), Lining A for Lining D and the empty mod slot for the piece's own mod (`FITTED`); the mod keywords are stripped (no mod slots). Recipes (PAX tab) use up the matching X-01 piece.
 Names and descriptions come from docs/whisperer/text.md. Ids 0x04000959-0x0400098F and
 0x04000A77-0x04000A7A (the worn enchantments of the 2026-12-24 layout), 0x040009D8-0x040009DC (the madness, 2026-12-30; docs/whisperer/sheet.md)
-0x04000F08-0x04000F0B (the script effects) and 0x04000F0D-0x04000F0E (the arm mods made to fit a leg). Standard library; game-derived output: keep it out of git."""
+0x04000F09, 0x04000F0B and 0x04000F10-0x04000F13 (the script effects and worn enchantments) and 0x04000F0F (the arm mod made to fit a leg). Standard library; game-derived output: keep it out of git."""
 import struct
 from pathlib import Path
 
@@ -38,26 +38,30 @@ MOD_KEYWORDS = {f for _, f, r in esp.records(str(GAME), {"KYWD"}) if (esp.edid(r
 FEVER, SPRINGS, ANTIFREEZE, DIRTY_WATER, ADHESIVE_, ALUMINUM_ = 0x0101CD24, 0x0001FABC, 0x00060E73, 0x000366BF, 0x0001FAA5, 0x0001FA91
 # The dedicated puncher, as Cherry Bomb is the sprinter (owner, 2026-12-30): every limb is a punching mod. All vanilla mods, Rusty Knuckles
 # too (owner: stacking on four limbs is more than enough, no double bleed on the mad), each in the piece's empty mod slot. The bracers have no leg version, so the legs get copies with a leg mod's target keywords, as Cherry Bomb's CLONES.
-KNUCKLES_MOD, HYDRAULIC_MOD, OPTIMIZED_MOD, EMERGENCY_MOD = 0x1CCE17, 0x203747, 0x1CFE47, 0x1D032B      # PA_X01_Arm_Misc_Bleed, _Unarmed, _Optimized; PA_X01_Torso_Misc_Emergency
+KNUCKLES_MOD, HYDRAULIC_MOD, EMERGENCY_MOD = 0x1CCE17, 0x203747, 0x1D032B      # PA_X01_Arm_Misc_Bleed, _Unarmed; PA_X01_Torso_Misc_Emergency
 X01_LEG_MOD = 0x1D024C                                                  # PA_X01_Leg_Misc_OptimizedServos: whose target keywords the copies take
-HYDRAULIC_LEG, OPTIMIZED_LEG = 0x04000F0D, 0x04000F0E
-CLONES = {HYDRAULIC_LEG: (HYDRAULIC_MOD, "PAXWhispLegHydraulic", "Hydraulic Bracers", "Increases unarmed damage."),
-          OPTIMIZED_LEG: (OPTIMIZED_MOD, "PAXWhispLegOptimized", "Optimized Bracers", "Reduces Action Point cost for power attacks.")}
-PRICE = {0x00154AC8: EMERGENCY_MOD, 0x00154AC4: KNUCKLES_MOD, 0x00154AC3: HYDRAULIC_MOD, 0x00154AC6: HYDRAULIC_MOD, 0x00154AC7: OPTIMIZED_MOD}      # by vanilla piece: the mod whose price it asks
+# Since 2027-01-01 (owner): Hydraulic Bracers on both arms, the bleed on the left leg, madness when cornered on the right leg, which has no mod.
+# Retired then, never reuse: 0x04000F0D and 0x04000F0E, Hydraulic and Optimized Bracers made to fit a leg.
+BLEED_LEG = 0x04000F0F
+CLONES = {BLEED_LEG: (KNUCKLES_MOD, "PAXWhispLegBleed", "Rusty Knuckles", "Unarmed attacks cause bleeding.")}
+PRICE = {0x00154AC8: EMERGENCY_MOD, 0x00154AC4: HYDRAULIC_MOD, 0x00154AC3: HYDRAULIC_MOD, 0x00154AC6: KNUCKLES_MOD}      # by vanilla piece: the mod whose price it asks
+# The one perk each piece asks for (owner, 2027-01-01), so that the suit comes at level 28 and 29: Blacksmith 3 on the punching limbs, Science 3 on the rest.
+BLACKSMITH_3, SCIENCE_3 = 0x000264D8, 0x000264DB
+PERK = {0x00154AC8: SCIENCE_3, 0x00154AC5: SCIENCE_3, 0x00154AC3: BLACKSMITH_3, 0x00154AC4: BLACKSMITH_3, 0x00154AC6: BLACKSMITH_3, 0x00154AC7: SCIENCE_3}
 SHARE = {0x00154AC8: ("torso", {ADHESIVE_: 2, ALUMINUM_: 1, FEVER: 1}), 0x00154AC5: ("helmet", {ADHESIVE_: 1, SPRINGS: 1, FEVER: 2}),
          0x00154AC3: ("arm", {ADHESIVE_: 1, ALUMINUM_: 1, FEVER: 1, ANTIFREEZE: 1}), 0x00154AC4: ("arm", {ADHESIVE_: 1, ALUMINUM_: 1, FEVER: 1}),
-         0x00154AC6: ("leg", {ADHESIVE_: 1, SPRINGS: 1, FEVER: 1}), 0x00154AC7: ("leg", {ALUMINUM_: 1, FEVER: 1})}
+         0x00154AC6: ("leg", {ADHESIVE_: 1, SPRINGS: 1, FEVER: 1}), 0x00154AC7: ("leg", {ALUMINUM_: 1, FEVER: 2})}      # madness, as on the helmet: two blossoms
 LINING_OF = {"torso": 0x1834EA, "arm": 0x1834DA, "leg": 0x1834DE, "helmet": 0x1834D6}
 
 
 def recipe_parts(armor):
-    """(components, perk checks) for one piece: the X-01 piece used up, then every mod's vanilla cost and the grenade share."""
+    """(components, the perk check) for one piece: the X-01 piece used up, then every mod's vanilla cost and the grenade share."""
     kind, share = SHARE[armor]
     total, perks = mod_costs({LINING_OF[kind]} | ({PRICE[armor]} if armor in PRICE else set()))
     for item, n in share.items():
         total[item] = total.get(item, 0) + n
-    want = {0x264D9, 0x1797EA if kind != "helmet" else 0x4B255}                    # Science 1; Armorer 4 (helmet: Armorer 2, from Muffled)
-    return [(armor, 1)] + sorted(total.items()), [perks[k] for k in perks if k in want]
+    check = next(iter(perks.values()))             # any vanilla "has this perk" check, with ours in it
+    return [(armor, 1)] + sorted(total.items()), [check[:12] + struct.pack("<I", PERK[armor]) + check[16:]]
 
 
 WORDS = TEXT["general"]["word"]
@@ -67,7 +71,7 @@ DESCS = {0x00154AC8: TEXT["torso"]["description"], 0x00154AC5: TEXT["helmet"]["d
 
 
 def leg_mods():
-    """The two arm mods as leg mods: vanilla's data, a leg's target keywords."""
+    """The arm mod as a leg mod: vanilla's data, a leg's target keywords."""
     fits = dict(vanilla("OMOD", X01_LEG_MOD))["MNAM"]
     return [record("OMOD", fid, b"".join([text("EDID", edid), text("FULL", name), text("DESC", about), sub("DATA", dict(vanilla("OMOD", source))["DATA"]), sub("MNAM", fits)]))
             for fid, (source, edid, name, about) in CLONES.items()]
@@ -200,14 +204,14 @@ def aura(letter):
 
 
 SPELL_A = 0x04000977
-BREATH_EFFECT = 0x04000F08       # retired 2026-12-30: 0x04000981 (the pulse) and 0x04000983 (the +10 to pacify)
+AURA_EFFECT, BREATH_EFFECT = 0x04000F10, 0x04000F11       # retired 2027-01-01: 0x04000F08 (both in one, on the torso); 2026-12-30: 0x04000981 (the pulse) and 0x04000983 (the +10 to pacify)
 TORSO, LARM, RARM, HELMET, LLEG, RLEG = 0x0400095A, 0x0400095D, 0x04000960, 0x04000963, 0x04000966, 0x04000969
-# The mod in each piece's empty slot; the helmet keeps its empty one, its effect is in the worn enchantment
-FITTED = {TORSO: EMERGENCY_MOD, RARM: KNUCKLES_MOD, LARM: HYDRAULIC_MOD, LLEG: HYDRAULIC_LEG, RLEG: OPTIMIZED_LEG}
+# The mod in each piece's empty slot; the helmet and the right leg keep their empty one, their effect is in the worn enchantment
+FITTED = {TORSO: EMERGENCY_MOD, RARM: HYDRAULIC_MOD, LARM: HYDRAULIC_MOD, LLEG: BLEED_LEG}
 # The worn enchantment of each piece that needs one of ours. Retired with older layouts, never reuse: 0x04000982, 0x04000A78 (left arm),
 # 0x04000984, 0x04000A79 (right arm), 0x04000988, 0x04000A7A, 0x040009D9 (helmet), 0x04000989, 0x04000A77, 0x040009D8 (torso), 0x0400098A, 0x0400098B (legs), and the stealth effects
 # 0x0400098C and 0x0400098D (stealth is gone from every piece: owner, 2026-12-30). New ids, so an old piece in a save cannot run a new effect under an old number.
-WORN = {TORSO: 0x04000F0A, HELMET: 0x04000F0B}
+WORN = {TORSO: 0x04000F12, HELMET: 0x04000F0B, RLEG: 0x04000F13}      # retired 2027-01-01: 0x04000F0A (the torso's, with the madness)
 # Retired 2026-12-30: 0x04000F00 to 0x04000F07 and 0x04000F0C, our own punches (bleed, poison, a test readout). How they worked: docs/whisperer/notes.md, "Our own punch effects"
 MADNESS_EFFECT = 0x04000F09                  # retired with the fear roar, 2026-12-30: 0x04000985 (its explosion), 0x04000986 (its enchantment) and 0x04000987 (its effect)
 KILL_EXPL, SELF_EXPL, MADNESS = 0x040009DA, 0x040009DB, 0x040009DC
@@ -235,11 +239,13 @@ def script_effect(fid, edid, script, name):
 
 def layout():
     """(script effects, worn enchantments) of the six pieces. Madness from two places (owner, 2026-12-30): a kill sets it off round the one who fell (helmet),
-    and dropping under 20% health sets it off round the wearer (torso, whose script also plays the aura), beside vanilla's Emergency Protocols in its mod slot. Every limb carries a vanilla mod (FITTED)."""
+    and dropping under 20% health sets it off round the wearer (right leg; owner, 2027-01-01, the torso before). The torso's own script plays the aura, beside vanilla's Emergency Protocols in its mod slot. The other limbs carry vanilla mods (FITTED)."""
     pulse, pulse_on = script_effect(BREATH_EFFECT, "PAXWhispBreathEffect", "PAX:GoatBreath", "Black Goat's Last Breath")
+    glow, glow_on = script_effect(AURA_EFFECT, "PAXWhispAuraEffect", "PAX:GoatAura", "Black Goat's Aura")
     kill, kill_on = script_effect(MADNESS_EFFECT, "PAXWhispMadnessEffect", "PAX:GoatMadness", "Black Goat's Madness")
-    return [pulse, kill], [
-        worn(TORSO, "PAXWhispTorsoEnch", "Black Goat's Last Breath", pulse_on),
+    return [glow, pulse, kill], [
+        worn(TORSO, "PAXWhispTorsoEnch", "Black Goat's Aura", glow_on),
+        worn(RLEG, "PAXWhispLegRightEnch", "Black Goat's Last Breath", pulse_on),
         worn(HELMET, "PAXWhispHelmetEnch", "Black Goat's Madness", kill_on)]
 
 

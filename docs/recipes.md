@@ -13,7 +13,7 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 | Big Brother | 1 | 28 |
 | Cherry Bomb | 17 | 28 |
 | Pack Pouncer | 16 | 28 |
-| Black Goat | 1 | 13 |
+| Black Goat | 28 | 29 |
 | Scrappy | 1 | 1 |
 | Sapper | 1 | 25 |
 | Pharos | 25 | 41 |
@@ -77,12 +77,12 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 
 | Piece | Perks | Level | Stat | Materials |
 |---|---|---|---|---|
-| Torso | Science 1 | 1 | Intelligence 6 | 1 X-01 Torso, 21 Aluminum, 8 Ceramic, 16 Circuitry, 23 Adhesive, 18 Nuclear Material, 5 Rubber, 1 Fever Blossom, 4 Crystal, 2 Gold |
-| Left arm | Science 1 | 1 | Intelligence 6 | 1 X-01 Left Arm, 17 Aluminum, 6 Ceramic, 3 Circuitry, 16 Adhesive, 4 Oil, 4 Rubber, 3 Steel, 2 Acid, 2 Plastic, 1 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
-| Right arm | Science 1 | 1 | Intelligence 6 | 1 X-01 Right Arm, 15 Aluminum, 10 Ceramic, 3 Circuitry, 16 Adhesive, 4 Rubber, 5 Steel, 1 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
-| Left leg | Science 1 | 1 | Intelligence 6 | 1 X-01 Left Leg, 16 Aluminum, 6 Ceramic, 3 Circuitry, 16 Adhesive, 4 Oil, 4 Rubber, 1 Spring, 3 Steel, 1 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
-| Right leg | Science 1 | 1 | Intelligence 6 | 1 X-01 Right Leg, 14 Aluminum, 9 Ceramic, 3 Circuitry, 14 Adhesive, 8 Rubber, 1 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
-| Helmet | Science 1, Armorer 2 | 13 | Intelligence 6, Strength 3 | 1 X-01 Helm, 10 Aluminum, 6 Ceramic, 3 Circuitry, 12 Adhesive, 4 Rubber, 1 Spring, 2 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
+| Torso | Science 3 | 28 | Intelligence 6 | 1 X-01 Torso, 21 Aluminum, 8 Ceramic, 16 Circuitry, 23 Adhesive, 18 Nuclear Material, 5 Rubber, 1 Fever Blossom, 4 Crystal, 2 Gold |
+| Left arm | Blacksmith 3 | 29 | Strength 4 | 1 X-01 Left Arm, 17 Aluminum, 6 Ceramic, 3 Circuitry, 16 Adhesive, 4 Oil, 4 Rubber, 3 Steel, 2 Acid, 2 Plastic, 1 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
+| Right arm | Blacksmith 3 | 29 | Strength 4 | 1 X-01 Right Arm, 17 Aluminum, 6 Ceramic, 3 Circuitry, 16 Adhesive, 4 Oil, 4 Rubber, 3 Steel, 1 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
+| Left leg | Blacksmith 3 | 29 | Strength 4 | 1 X-01 Left Leg, 14 Aluminum, 10 Ceramic, 3 Circuitry, 16 Adhesive, 4 Rubber, 1 Spring, 5 Steel, 1 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
+| Right leg | Science 3 | 28 | Intelligence 6 | 1 X-01 Right Leg, 11 Aluminum, 6 Ceramic, 3 Circuitry, 11 Adhesive, 4 Rubber, 2 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
+| Helmet | Science 3 | 28 | Intelligence 6 | 1 X-01 Helm, 10 Aluminum, 6 Ceramic, 3 Circuitry, 12 Adhesive, 4 Rubber, 1 Spring, 2 Fever Blossom, 4 Crystal, 2 Gold, 4 Nuclear Material |
 
 ## Scrappy
 
