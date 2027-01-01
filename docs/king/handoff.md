@@ -17,7 +17,7 @@ Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 | The owner said | Round three |
 |---|---|
 | Fabric clips into the torso in places, or has hard edges | The chest cloth lies on the plate and the handles stick out through it; its top edge is torn and sags; the left back strip starts clear of the pipe; loose sheets behind the neck are gone |
-| The back piece sticks out; it could just hang down | It falls in toward the legs below the belt (`HANG` in `models/mockup_kingcloth.py`), 4 to 6 units closer at the hem. Still on the hatch |
+| The back piece sticks out; it could just hang down | It falls in toward the legs below the belt (`HANG` in `models/mockup_kingcloth.py`), about 5 units closer at the hem (measured). Still on the hatch |
 
 | Read | For |
 |---|---|
