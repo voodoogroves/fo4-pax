@@ -2,10 +2,10 @@
 
 Looked up on the Deck, 2026-12-31, from `Fallout4.esm`, its archives and the script sources. **Read, not played.** The design is in [`notes.md`](notes.md).
 
-## 1. The darts (the aura and the rod)
-Each dart is a potion record holding one plain magic effect, with no script. So one effect each can go in our own spell, for the aura, and in our own darts, with our own numbers.
+## 1. The darts (the suit's effects and the rod)
+Each dart is a potion record holding plain magic effects, with no script: one each, three in Mind Cloud. So they can go in our own spells, for the suit, and in our own darts, with our own numbers. What each piece does: [`notes.md`](notes.md), "The mechanics". Mind Cloud and Endangerol are there too.
 
-| Pulse | Dart | Effect | Strength, time | Never works on |
+| Effect on them | Dart | Effect | Strength, time | Never works on |
 |---|---|---|---|---|
 | Stare | Pax `00058AF7` | Calm `000644DA` | 999, 30 s | Poison-immune |
 | Fear | Yellow Belly `00058B0E` | Demoralize `000628EA` | 95, 10 s (its text says 30) | Poison-immune |
@@ -14,8 +14,8 @@ Each dart is a potion record holding one plain magic effect, with no script. So 
 
 - **Level limit, might:** for calm, fear and frenzy the strength is probably the highest level affected, as in Skyrim. Then Pax works on everyone and Berserk hardly on anyone, and raising the limit is one number. Test Berserk's 10 against 999 on the same enemy.
 - **"Poison-immune" is the perk `ImmuneToPoison` `000A2776`.** To reach more enemies, copy the effects and drop that condition.
-- **Stare and fear do not rule out the player, companions or settlers.** The pulse needs its own check for enemies only.
-- **Mind control has no dart.** It is Intimidation's command: `HoldupCommandEffect` `001C504F`, script `holdupCommandEffectScript`. It makes the target a teammate who takes orders, and undoes that when the effect ends. It holds one victim at a time, has its own chance roll, and plays a player voice line. For the pulse: our own short script doing the same without the scene.
+- **Stare and fear do not rule out the player, companions or settlers.** Ours need their own check for enemies only.
+- **Mind control has no dart.** It is Intimidation's command: `HoldupCommandEffect` `001C504F`, script `holdupCommandEffectScript`. It makes the target a teammate who takes orders, and undoes that when the effect ends. It holds one victim at a time, has its own chance roll, and plays a player voice line. For the rod's dart: our own short script doing the same without the scene.
 - Still open: whether a shot ends the stare.
 
 ## 2. How Dunwich does its visions
@@ -62,9 +62,9 @@ Script `DN033_PlayerMoveScript`; cell `DunwichBorers01` `00049B72`. **Despite it
 **Untested:** everything above, apart from the owner hearing Codsworth's four recordings. In particular:
 - whether an effect's strength is a level cap (Berserk's 10 against 999)
 - whether a shot ends the stare
-- mind control from our own script, on a timer
+- Command (mind control) from our own script, now for the rod's dart
 - power armor switching on cleanly behind the player
 - playing Hancock's or Codsworth's line from a script
 - the cape recolored, widened and tied to power armor
 
-**Next step (proposed):** an aura test with the five pulses on a timer and no suit. It answers the first three. The one test mod, `PAX2`, holds Mercury's look, so ask the owner before using it.
+**Next step:** the three tests in [`notes.md`](notes.md), "The mechanics", in the test mod `PAX3`. They replace the five-pulse aura test (2027-01-01).

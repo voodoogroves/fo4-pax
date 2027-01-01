@@ -90,7 +90,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - Proposed: a trimmed T-60 helmet. The crown is the Sign: two tall spires behind, two short ones in front, slightly wider. The mask covers the whole front, snout and lamp too: smooth, pale, dark eye holes, no mouth. Check the first-person view.
 
 ### Glow in the cracks
-- **Newer, and it wins over the lines below (owner, 2027-01-01): always gold to start,** seen in the game and "amazing". Maybe a brief flash of another color when that color is triggered. The changing aura is unsettled; mechanics get their own session. State: [`handoff.md`](handoff.md).
+- **Newer, and it wins over the lines below (owner, 2027-01-01): always gold to start,** seen in the game and "amazing". Maybe a brief flash of another color when that color is triggered. The changing aura is out ("The mechanics"), so the next-color lines below no longer apply. State: [`handoff.md`](handoff.md).
 - **Yes, if we can (owner).** Proposed: gray stone until a fight starts, then the cracks glow in the color that is coming next.
 - A glow limited to chosen parts by a glow map worked on the Assaultron suit; as cracks on power armor it is untried ([`../whisperer/notes.md`](../whisperer/notes.md), "Glowing cracks"). It does not light its surroundings.
 - **Test early: changing its color during a fight.** If that fails, the cracks keep one color, and the screen edges and whispers tell what is next.
@@ -111,7 +111,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - Every 3 to 8 minutes, out of combat, indoors or at night.
 - To test: the cost on the Deck; whether the crown's own spires throw shadows from a light inside it.
 
-**To test:** changing the aura's color cleanly (perhaps five glows, one on at a time); how the game builds the Pax, Yellow Belly, Berserk and Lock Joint darts, and their level limits; whether a shot ends the stare.
+**To test:** see "The mechanics"; also the darts' level limits ([`lookups.md`](lookups.md), 1).
 
 ## The rod: his syringer
 - **A new weapon that works like Fallout 76's: the dart type is set on the gun, so reloads are just reloads (owner).** Level limits raised (owner). Slow reload is fine (owner).
@@ -145,7 +145,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 |---|---|
 | Crown and mask | The helmet |
 | Cloak | The torso |
-| The Yellow Sign, as the cloak's clasp (the "something else") | The aura |
+| The Yellow Sign, as the cloak's clasp (the "something else") | Hold Court (proposed; it was the old aura) |
 | The rod | Stays in your hand |
 
 ### The Yellow Sign
@@ -179,7 +179,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 | Lonely Chapel | Nothing left to learn | The throne |
 
 - Pax has what they wanted at the second stop, and keeps going. By gold it is not calming anyone, it is control; that is when Pax quits.
-- By the time you wear him, you know what each color of the aura does.
+- By the time you wear him, you know what most of his effects do.
 - Pax's note with the white barrel (proposed words): "It works. Nobody hurt. I could stop here."
 
 ## Carcosa (owner's idea; the details are proposed, agreed 2026-12-31)

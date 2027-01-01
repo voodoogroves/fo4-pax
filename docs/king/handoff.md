@@ -21,7 +21,7 @@ Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 
 **Picked in the game (owner, 2027-01-01):** the pale stone, Chapel ("great"; the dark one "loses all detail in bright light and kinda fades in dark light"), the cleaner yellow, and the **Dirty Chrome** face ("the way it reacts to environmental lighting is good"). Grave and the other two faces are out of the test mod; their code stays (`LOOKS` in `models/kingstone.py`, `models/kingface.py`). The stone has cracks cut into the relief, no mirror and little shine.
 
-**Light in the cracks, seen in the game (owner, 2027-01-01): gold is "amazing - that's the one"; crawling is the lean over breathing, "but both are awesome".** So violet is out and every Gold Cracks piece now crawls upward (6 s from one stretch to the next): that round is built, not seen in the game yet. The plain stone suit stays beside it. Always on, no script. How: `lights` in `models/writeking.py`, see-through copies of the armor .12 above it, their strength run by the loop proved on Pharos and Mercury; three copies, each lit in its own stretch, brightening in turn. `BREATHES` there brings breathing back for a piece. **The cracks stay gold to start (owner, 2027-01-01).** For the mechanics session: the changing aura itself is unsettled; the owner likes breathing and crawling both (proposed: breathe when calm, crawl in a fight; needs a script, untried); maybe a brief flash of another color when that color is triggered (owner's idea).
+**Light in the cracks, seen in the game (owner, 2027-01-01): gold is "amazing - that's the one"; crawling is the lean over breathing, "but both are awesome".** So violet is out and every Gold Cracks piece now crawls upward (6 s from one stretch to the next): that round is built, not seen in the game yet. The plain stone suit stays beside it. Always on, no script. How: `lights` in `models/writeking.py`, see-through copies of the armor .12 above it, their strength run by the loop proved on Pharos and Mercury; three copies, each lit in its own stretch, brightening in turn. `BREATHES` there brings breathing back for a piece. **The cracks stay gold to start (owner, 2027-01-01).** The mechanics are in [`notes.md`](notes.md), "The mechanics": the changing aura is out, so the cracks have no next color to show. Still open: the owner likes breathing and crawling both (proposed: breathe when calm, crawl in a fight; needs a script, untried); maybe a brief flash of another color when that color is triggered (owner's idea).
 
 | Read | For |
 |---|---|
@@ -63,7 +63,7 @@ The robe's and crown's own pages list what the owner said. The assistant's picks
 1. The owner's look at round three, then fixes.
 2. The stone and the yellow: the owner picks one of the two suits above, then the other goes. Mixing is fine (either stone, either yellow).
    - The cracks are also kept as a map of their own, for the glow: a slow crawl in one color on the torso first, then changing its color in a fight.
-3. The aura test: five pulses on a timer, no suit needed ([`lookups.md`](lookups.md), 1).
+3. The mechanics tests, in `PAX3`, no suit needed: Pacify on a block, Mind Cloud on a group, Hold Court starting and stopping ([`notes.md`](notes.md), "The mechanics"). They replace the five-pulse aura test: the random aura is out (owner, 2027-01-01).
 
 ## Open for the owner
 - Is Hancock's "So long, your Majesty" the whisper from nowhere? Listen first: `work/audio/king/`.
