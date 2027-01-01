@@ -8,7 +8,7 @@ Already played and working is not listed: Sapper's torso and right arm, Pharos's
 
 - [x] **A1. Full clean build** with `build/build.sh`, run into a separate folder 2026-12-31: it finishes, and matches the installed mod. All 313 files are there; models, materials, textures and plugin are identical, and the 37 scripts do the same (the compiler stamps the time and shuffles the order). One thing not covered: some model scripts read the game's unpacked files from `~/Games/pax-build/extracted` whatever folder is being built, so this was not a test on an empty machine.
 - [x] **A2. Build check for ids** (`build/ids.py`, every plugin build runs it): stops on a duplicate id, or one outside its block. Today's plugin passes; three broken copies were caught.
-- [x] **A3. What the shipped files need** (`build/needs.py`): the base game and DLC, **except Scrappy's torso**, which uses the Creation Club Handmade Shotgun (C7).
+- [x] **A3. What the shipped files need** (`build/needs.py`): the base game, all DLC, and the Creation Club Handmade Shotgun for Scrappy's torso (C7).
 - [x] **A4. "No shells" message:** reworded (C1).
 - [x] **A5. Old docs brought up to date:** [`compatibility.md`](compatibility.md), [`roadmap.md`](roadmap.md), [`handoff.md`](handoff.md).
 
@@ -45,12 +45,12 @@ One save that never wore older pieces, everything crafted new, test messages on.
 - [ ] **C4. Review every recipe and the trainings' perks** (owner): materials, perks and the lowest level, all on one page: [`recipes.md`](recipes.md). The aim: suits spread well over the levels, tuning recipes where needed (owner, 2026-12-31).
 - [ ] **C5.** Berserker's own plates use the standard T-60 paint. Keep it, or give him a color of his own?
 - [x] **C6.** Nexus Mods first.
-- [ ] **C7. Scrappy's two right-hand shotguns** are the Creation Club Handmade Shotgun's models, inside our file. Swap them for the base game's (the left side already has a combat shotgun and a sawed-off), or keep them and require the pack? Proposed: swap.
+- [x] **C7. Scrappy's two right-hand shotguns** stay. All DLC and the Creation Club bundle (Anniversary Edition), which has the Handmade Shotgun, are requirements.
 
 ## D. Release, after A to C
 
 - [ ] **D1. Test messages off** in the six scripts that still show them: `SentryGuardian`, `SuperDisguise`, `PharosFlash`, `PharosBeacon`, `SapperDrop`, `SapperBlanket`. Then the final full build.
 - [ ] **D2. Packaging script, for Nexus:** archives, readme and zip. PAX has none; Regalia's `build/package.py` is the start.
 - [ ] **D3. Test the zip itself:** installed by itself on a clean profile with a new save, no test mods: find a tape, craft a piece, wear it, save, reload.
-- [ ] **D4. Page, requirements** (all DLC) **and what it changes in the game,** from `compatibility.md`.
+- [ ] **D4. Page, requirements** (all DLC, and the Creation Club bundle or at least the Handmade Shotgun; check Nexus's rule on Creation Club models inside a mod's own files before uploading) **and what it changes in the game,** from `compatibility.md`.
 - [ ] **D5. Tag and release record** under `docs/releases/`: build commit, file list with checksums, channel.
