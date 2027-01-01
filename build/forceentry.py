@@ -1,8 +1,9 @@
 """Force Entry: in power armor, bash a lock open, up to your Basher rank. What goes in the training's perk; imported by training.py, script PAX:ForceEntry.
 
-Six prompts beside the normal one (perk entry point Activate, as vanilla's Cannibal has), one for each kind of lock, at full price and at half with Basher 4.
-Exactly one fits at a time. A prompt shows only on a lock the Basher rank covers and the Locksmith rank does not, so it never adds to Locksmith
-(owner, 2026-12-27). A Novice lock needs no perk to pick, so it has none. Locks above 100 (barred, chained, terminal, key) never show one.
+Three prompts beside the normal one (perk entry point Activate, as vanilla's Cannibal has), one for each kind of lock; at most one fits at a time.
+One price for every lock: the Basher ranks are the cost of the harder ones (owner, 2026-12-31). A prompt shows only on a lock the Basher rank covers and the Locksmith rank does not, so it never adds to Locksmith
+(owner, 2026-12-27). Basher 1 opens Novice locks too, though anyone can pick those: a punch that opens a
+safe but not a Novice door looked broken (owner, 2026-12-31). Locks above 100 (barred, chained, terminal, key) never show one.
 Several prompts in one perk work (played 2026-12-31); vanilla has one each. It edits no vanilla record.
 """
 import re
@@ -16,12 +17,12 @@ SCRIPT = "Fragments:Perks:PAXForceEntry"
 HAS_PERK, WORN_HAS_KEYWORD, GET_LOCKED, GET_LOCK_LEVEL, POWER_ARMOR = 448, 682, 5, 65, 0x0004D8A1
 EQUAL, GREATER, LESS_EQUAL = 0x00, 0x40, 0xA0
 ACTIVATE, ADD_CHOICE = 0x0E, 9
-BASHER_4 = (0x00065DFC, "Basher04")
-# above this level, up to this one; the Basher and the Locksmith rank; AP, and AP with Basher 4
-LOCKS = ((25, 50, (0x00065DF9, "Basher01"), (0x000523FF, "Locksmith01"), 40, 20),
-         (50, 75, (0x00065DFA, "Basher02"), (0x00052400, "Locksmith02"), 55, 28),
-         (75, 100, (0x00065DFB, "Basher03"), (0x00052401, "Locksmith03"), 70, 35))
-PRICES = [ap for *_, full, half in LOCKS for ap in (full, half)]      # by prompt
+AP = 40
+# above this level, up to this one; the Basher and the Locksmith rank
+LOCKS = ((0, 50, (0x00065DF9, "Basher01"), (0x000523FF, "Locksmith01")),
+         (50, 75, (0x00065DFA, "Basher02"), (0x00052400, "Locksmith02")),
+         (75, 100, (0x00065DFB, "Basher03"), (0x00052401, "Locksmith03")))
+PRICES = [AP] * len(LOCKS)                                # by prompt
 
 
 def asked(function, form, value, op=EQUAL):
@@ -29,7 +30,7 @@ def asked(function, form, value, op=EQUAL):
 
 
 def check():
-    for form, edid in [BASHER_4] + [p for _, _, b, l, _, _ in LOCKS for p in (b, l)]:
+    for form, edid in [p for _, _, *both in LOCKS for p in both]:
         if dict(vanilla("PERK", form))["EDID"].rstrip(b"\0").decode() != edid:
             raise SystemExit("FAIL: %06X is not %s" % (form, edid))
     source = (Path(__file__).resolve().parents[1] / "papyrus/Fragments/Perks/PAXForceEntry.psc").read_text()
@@ -47,12 +48,10 @@ def script():
 
 def entries():
     check()
-    out, n = [], 0
-    for above, upto, (basher, _), (locksmith, _), full, half in LOCKS:
-        for best, ap in ((0.0, full), (1.0, half)):
-            out += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((ACTIVATE, ADD_CHOICE, 2))),
-                    sub("PRKC", b"\0"), condition(WORN_HAS_KEYWORD, POWER_ARMOR), asked(HAS_PERK, basher, 1.0), asked(HAS_PERK, BASHER_4[0], best), asked(HAS_PERK, locksmith, 0.0),
-                    sub("PRKC", b"\1"), asked(GET_LOCKED, 0, 1.0), asked(GET_LOCK_LEVEL, 0, float(above), GREATER), asked(GET_LOCK_LEVEL, 0, float(upto), LESS_EQUAL),
-                    sub("EPFT", b"\x04"), sub("EPFB", struct.pack("<H", n)), text("EPF2", "Force (%d AP)" % ap), sub("EPF3", bytes(2)), sub("PRKF", b"")]
-            n += 1
+    out = []
+    for n, (above, upto, (basher, _), (locksmith, _)) in enumerate(LOCKS):
+        out += [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((ACTIVATE, ADD_CHOICE, 2))),
+                sub("PRKC", b"\0"), condition(WORN_HAS_KEYWORD, POWER_ARMOR), asked(HAS_PERK, basher, 1.0), asked(HAS_PERK, locksmith, 0.0),
+                sub("PRKC", b"\1"), asked(GET_LOCKED, 0, 1.0), asked(GET_LOCK_LEVEL, 0, float(above), GREATER), asked(GET_LOCK_LEVEL, 0, float(upto), LESS_EQUAL),
+                sub("EPFT", b"\x04"), sub("EPFB", struct.pack("<H", n)), text("EPF2", "Force (%d AP)" % AP), sub("EPF3", bytes(2)), sub("PRKF", b"")]
     return b"".join(out)

@@ -61,4 +61,4 @@ abilities: Every crafting bench but the power armor station, the Nuka mixer and 
 ## force entry
 name: Force Entry
 description: Every lock has a weak point, and you hit like a truck. In power armor, spend Action Points to bash open locks your Basher rank can handle and your Locksmith rank can't. It's loud.
-abilities: Basher 1 opens Advanced locks (40 AP), 2 Expert (55), 3 Master (70), and 4 does any of them for half. Never key or terminal locks.
+abilities: Basher 1 opens Novice and Advanced locks, 2 Expert, 3 Master. 40 AP each. Never key or terminal locks.
