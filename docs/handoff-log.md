@@ -2,6 +2,14 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-31: three trainings in a day
+
+At Ease, Fine Manipulation and Force Entry, from test to played (PRs #223 to #225), and Looming Presence went to two dividends. What was tried on the way:
+
+- Human animations at the benches: they work, but the shoulders fly off. Power armor folders under the crafting behavior: refused. Power armor folders with their own behavior: good.
+- Remembering whether you came in in first person: dropped for always leaving in first, because of low ceilings. The first version left the player in third person, perhaps an old ability kept by the save; waiting for the player to stand and forcing it twice works.
+- Force Entry first cost 40, 55 and 70 AP, half with Basher 4, and left Novice locks out. Now a flat 40 (the ranks are already the price) and Novice is in.
+
 ## 2026-12-31: Sapper as a T-51, before he became a T-45
 
 Replaced by the bomb disposal suit ([`sapper/sheet.md`](sapper/sheet.md)). The T-51 models are still written by `models/writesapper.py` and `models/writesappersuit.py` (other suits borrow from both); its records are in git, `build/sapper.py` before this date. What his handoff and sheet said until then, whole:
