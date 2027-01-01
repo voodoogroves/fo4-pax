@@ -93,16 +93,16 @@ PA_NAMING, OWN_NAMING = 0x00188160, 0x04000863     # INNR dn_PowerArmor and our 
 INTERFACE = GAME.with_name("Fallout4 - Interface.ba2")
 
 
-def english_strings():
-    """The base game's English string table, {id: text}, read from the interface archive."""
-    with open(INTERFACE, "rb") as f:
+def english_strings(archive=INTERFACE, table="fallout4"):
+    """The base game's English string table, {id: text}, read from the interface archive; or a DLC's, from its main archive."""
+    with open(archive, "rb") as f:
         magic, _, kind, count, names_at = struct.unpack("<4sI4sIQ", f.read(24))
         if magic != b"BTDX" or kind != b"GNRL":
             raise SystemExit("FAIL: unexpected interface archive")
         entries = [struct.unpack("<I4sIIQIII", f.read(36)) for _ in range(count)]
         f.seek(names_at)
-        names = [f.read(struct.unpack("<H", f.read(2))[0]).decode("latin1").lower() for _ in range(count)]
-        entry = entries[names.index("strings\\fallout4_en.strings")]
+        names = [f.read(struct.unpack("<H", f.read(2))[0]).decode("latin1").lower().replace("/", "\\") for _ in range(count)]      # Automatron's archive has forward slashes
+        entry = entries[names.index("strings\\%s_en.strings" % table)]
         offset, packed, size = entry[4], entry[5], entry[6]
         f.seek(offset)
         data = zlib.decompress(f.read(packed)) if packed else f.read(size)

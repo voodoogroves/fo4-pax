@@ -16,7 +16,7 @@ Owner, 2026-12-24: launching the game is slow and painful, so **everything alrea
 
 ## The session
 
-**Five suits wait (2026-12-30):** Scrappy Raider, Pharos, Dark Whisperer, Pack Pouncer and Sapper may change in the [second look](second-look.md). Leave them out, also of the "All" lines below, until each one is settled. Bulwark, Berserker, Cherry Bomb, Big Brother, the tapes and the training can be checked now.
+**All nine suits can be checked (2026-12-31):** the second look is built for all of them. What is left, in order: [`punch-list.md`](punch-list.md).
 
 1. One clean save, one build with everything in it, test messages on.
 2. Unlock the suits first: `cgf "PAX:Tapes.FindAll"`. Craft all six pieces of every suit being checked in one go. That covers their recipes.
@@ -55,8 +55,8 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Bulwark | The play checklist in its [sheet](sentry/sheet.md); four pieces changed 2026-12-31, craft them anew | |
 | Berserker | The play checklist in its [sheet](berserker/sheet.md); both legs changed 2026-12-31, craft them anew | |
 | Big Brother | The play checklist in its [sheet](super/sheet.md) | |
-| Pack Pouncer | **Waits for the [second look](second-look.md)** (2026-12-30). The play checklist in its [sheet](bearowl/sheet.md); the leap and the sputter are done | |
-| Dark Whisperer | **Waits for the [second look](second-look.md)** (2026-12-30). The play checklist in its [sheet](whisperer/sheet.md); the cooldowns after a relaunch | |
+| Pack Pouncer | The play checklist in its [sheet](bearowl/sheet.md); the leap and the sputter are done | |
+| Black Goat | The play checklist in its [sheet](whisperer/sheet.md); the cooldowns after a relaunch | |
 | Cherry Bomb | The play checklist in its [sheet](cherrybomb/sheet.md) | |
-| Scrappy Raider | **Waits for the [second look](second-look.md)** (2026-12-30). The play checklist in its [sheet](scrappy/sheet.md) | |
+| Scrappy Raider | The play checklist in its [sheet](scrappy/sheet.md) | |
 | Kaiju (not in 1.0) | The play checklists in his [sheet](kaiju/sheet.md) and [abilities](kaiju/abilities.md) | |

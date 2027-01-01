@@ -6,7 +6,7 @@
 
 | Piece | The one thing it does | From |
 |---|---|---|
-| Helmet | **Mutant disguise**, only with all six pieces on: one hit on a mutant blows it; it returns after 20 quiet seconds | Our script; played in its old form |
+| Helmet | **Mutant disguise**, only with all six pieces on: one hit on a mutant blows it; it returns after 60 quiet seconds | Our script; played in its old form |
 | Torso | Motion-Assist Servos: +2 Strength | Its own slot |
 | Left arm | Braced: less melee damage while blocking | A regular-armor mod, vanilla strength; shared with Bulwark's shield arm |
 | Right arm | +1 Strength | Worn enchantment |
@@ -31,7 +31,7 @@ No tether: only the disguise needs the rest of the set.
 ## Gaps
 The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
 
-1. Settle the 20 seconds.
+1. ~~Settle the 20 seconds.~~ **60 seconds** (owner, 2026-12-31).
 2. Turn the "PAX disguise" messages off for the release build (`TestMessages` in `SuperDisguise.psc`).
 3. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 

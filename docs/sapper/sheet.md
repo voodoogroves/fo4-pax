@@ -36,7 +36,7 @@
 - [ ] The workbench offers nothing to swap, paint included
 
 ## Open
-- Should cars light up? A street has many.
+- ~~Should cars light up? A street has many.~~ **Yes, the ones that explode** (owner, 2026-12-31). That is what is built: only cars that blow up when destroyed are in the list, and a wreck that has already blown up is not lit.
 - Scorch marks on the paint were an idea; not built.
 
 Notes: [`notes.md`](notes.md). Text: [`text.md`](text.md). The T-51 suit he was before: [`../handoff-log.md`](../handoff-log.md), 2026-12-31.

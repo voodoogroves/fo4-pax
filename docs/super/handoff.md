@@ -12,7 +12,7 @@ Updated: 2026-12-24. No active branch; everything built is in `main` (PR #93).
 
 1. The sheet's play checklist, in the one check session.
 2. The words in [`text.md`](text.md): the torso, left arm and helmet descriptions are drafts for the owner.
-3. The disguise's 20 seconds, then its messages off for release.
+3. The disguise comes back after 60 seconds out of combat (owner, 2026-12-31; was 20), not played. Its messages off for release.
 
 ## Know first
 - **Take the old pieces off before loading this build, then craft new ones on a clean save.** Old pieces may keep old effects, and the count can drift.

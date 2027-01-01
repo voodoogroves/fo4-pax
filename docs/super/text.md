@@ -50,5 +50,5 @@ made from: super mutant chains
 ## helmet
 name: Big Brother Helmet
 description: A T-45 helmet under a bearskin cowl, from a super mutant's helmet and a yao guai hide. Wear all six pieces and super mutants take you for one of their own, until you hit one.
-abilities: Super mutant disguise (needs all six pieces): one hit on a mutant blows it, and it comes back after 20 quiet seconds.
+abilities: Super mutant disguise (needs all six pieces): one hit on a mutant blows it, and it comes back after a quiet minute.
 made from: a super mutant's Helmet and a Yao Guai Hide
