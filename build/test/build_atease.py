@@ -21,7 +21,7 @@ from build_plugin import MEDIC_ABILITY, english_strings, group, record, script_e
 from cherrybomb import GAME, esp, vanilla  # noqa: E402
 
 AT_EASE, FINE = 0x01000800, 0x01000801                   # our keywords
-CAMERA, CAMERA_ABILITY = 0x01000804, 0x01000805          # MGEF, SPEL; 802 and 803 were a way to remember the view you came in with
+CAMERA, CAMERA_ABILITY = 0x01000806, 0x01000807          # MGEF, SPEL; 802 to 805 were earlier rounds (a save may keep an ability as it first was)
 POWER_ARMOR_RACE, HUMAN_ENTRIES = 0x0001D31E, 0x00166729
 LOCKED = {
     AT_EASE: {"AnimFurnBedAnims", "AnimFurnFloorBedAnims", "AnimFurnChairSitAnims", "AnimFurnChairWithTable", "AnimFurnBarStool", "AnimFurnStoolWithBar", "AnimFurnCouch"},
@@ -94,7 +94,7 @@ def build():
         body += sub(tag, data)
     words = [record("KYWD", form, text("EDID", edid) + u32("CNAM", 0x00FFFFFF) + u32("TNAM", 0)) for form, edid in ((AT_EASE, "PAXTestAtEase"), (FINE, "PAXTestFineManipulation"))]
     groups = [group("KYWD", words), *camera(), group("RACE", [record("RACE", POWER_ARMOR_RACE, body)])]
-    header = record("TES4", 0, sub("HEDR", struct.pack("<fiI", 1.0, 9, 0x806)) + text("CNAM", "voodoogroves") + text("MAST", "Fallout4.esm") + sub("DATA", bytes(8)), flags=0x200)
+    header = record("TES4", 0, sub("HEDR", struct.pack("<fiI", 1.0, 9, 0x808)) + text("CNAM", "voodoogroves") + text("MAST", "Fallout4.esm") + sub("DATA", bytes(8)), flags=0x200)
     return header + b"".join(groups)
 
 

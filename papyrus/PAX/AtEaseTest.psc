@@ -6,7 +6,7 @@ Keyword Function Ours(int id) global
 EndFunction
 
 Spell Function Camera() global
-	return Game.GetFormFromFile(0x805, "PAXAtEase.esp") as Spell
+	return Game.GetFormFromFile(0x807, "PAXAtEase.esp") as Spell
 EndFunction
 
 Function Learn() global
