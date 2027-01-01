@@ -3,9 +3,9 @@
 
   python3 -I -B build/test/build_king.py OUT.esp
 
-Six pieces copied from the vanilla T-60 (armor list A): only the name, the words and the model differ; the legs differ in color alone. The helmet has no headlamp yet: the
+The pieces are copied from the vanilla T-60 (armor list A): only the name, the words and the model differ; the legs differ in color alone. The helmet has no headlamp yet: the
 T-60's would stand on the hood. The armor is a fixed gray, so T-60 paint does not show. Each costs 1 steel, in the "PAX3" tab of the chemistry station. A light plugin on Fallout4.esm alone; the hood and
-parts of the crown use textures from Nuka-World and Automatron. Ids 0x01000800 to 0x01000812. Standard library.
+parts of the crown use textures from Nuka-World and Automatron. Ids 0x01000800 to 0x01000818. Standard library.
 """
 import os
 import struct
@@ -18,7 +18,8 @@ from cherrybomb import includes, vanilla
 CATEGORY, FIRST = 0x01000800, 0x01000801                   # three ids a piece: model mod, piece, recipe
 HEADLAMP = 0x1507B4                                        # PA_T60_Helmet_Headlamp
 PIECES = [("Torso", 0x140C42, 0x055F8B, "Torso"), ("LeftArm", 0x140C3D, 0x055F91, "Left Arm"), ("RightArm", 0x140C45, 0x055F93, "Right Arm"),
-          ("Helmet", 0x140C4A, 0x03DAFD, "Crown"), ("LeftLeg", 0x140C49, 0x055F92, "Left Leg"), ("RightLeg", 0x140C3F, 0x055F94, "Right Leg")]
+          ("HelmetIvory", 0x140C4A, 0x03DAFD, "Crown, Ivory"), ("LeftLeg", 0x140C49, 0x055F92, "Left Leg"), ("RightLeg", 0x140C3F, 0x055F94, "Right Leg"),
+          ("HelmetWorn", 0x140C4A, 0x03DAFD, "Crown, Worn to Silver"), ("HelmetChrome", 0x140C4A, 0x03DAFD, "Crown, Dirty Chrome")]      # the face in three paints, to compare; new ones go last, so no id moves
 
 
 def piece(n, part, armor, vmod, words):
@@ -29,7 +30,7 @@ def piece(n, part, armor, vmod, words):
     had = includes(armor, vmod)
     if vmod not in had:
         raise SystemExit("FAIL: %s does not wear its own model mod" % part)
-    if part == "Helmet" and HEADLAMP not in had:
+    if part.startswith("Helmet") and HEADLAMP not in had:
         raise SystemExit("FAIL: the helmet has no plain lamp to leave out")
     included = [own_mod if m == vmod else m for m in had if m != HEADLAMP]
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0) + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))

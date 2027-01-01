@@ -19,9 +19,11 @@ Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 | [`crown.md`](crown.md) | The hood, face and two crowns: the same |
 | [`lookups.md`](lookups.md) | What the game files say: darts, Dunwich, voice lines, Maxson's cape |
 
+**The face, three to compare (owner asked about dirty chrome, 2027-01-01):** three helmets in the `PAX3` tab, built and installed, not seen in the game. Ivory (dirty, darker than the first white), Worn to Silver (the assistant's pick: the ivory chipped to metal along the plate edges), Dirty Chrome. The owner picks; then the other two go. Paints: `models/kingface.py`.
+
 ## The rough suit
 - **Torso and both arms:** the T-60 with the robe, and the wrap on the left forearm. **Helmet:** the hood, plated face and iron crown, in place of the T-60's. **Legs:** the game's own shape, in our gray.
-- Build: `build/test/king.sh` (about 30 seconds; `--build-only`, `--install-only`). Models `models/writeking.py`, from the two mockups; records `build/test/build_king.py`, ids `0x01000800` to `0x01000812`.
+- Build: `build/test/king.sh` (about 30 seconds; `--build-only`, `--install-only`). Models `models/writeking.py`, from the two mockups; records `build/test/build_king.py`, ids `0x01000800` to `0x01000818`.
 - 26,000 triangles of cloth (58,000 in the last pictures) and 4,800 for the head. Every point reads back within 0.02 units of the mockups.
 - The hood now has the robe's yellow. The armor is gray, not stone yet.
 - **No headlamp:** the T-60's would stand on the hood.
@@ -36,7 +38,7 @@ In third person, daylight, on a save that can be thrown away:
 4. Get out and in, watched from behind: does the whole back rise with the hatch, without stretching; is there an ugly gap in the belt at the sides; does the hand reach the wheel?
 5. Crown: doorways, and does it block the third-person camera?
 6. First person: the wrap and its loose end with a weapon up; anything floating in view?
-7. The yellow against the gray, and the pale face, in game light. The face may be too bright.
+7. The yellow against the gray, and the pale face, in game light. Which of the three faces? From far away too, and in the dark: the chrome may turn into a black hole in the hood.
 8. Frame rate on the Deck.
 
 If it crashes on loading, suspect the three bones added to the torso first (`SPINE1` and both thighs).

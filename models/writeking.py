@@ -4,7 +4,7 @@ iron crown (mockup_kingcrown.py) in place of the T-60's helmet. Standard library
 
   python3 -I models/writeking.py OUTDIR
 
-OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,Helmet,LeftLeg,RightLeg}.nif with their materials and textures. The legs are the game's own, in gray.
+OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,HelmetIvory,HelmetWorn,HelmetChrome,LeftLeg,RightLeg}.nif with their materials and textures. The legs are the game's own, in gray.
 The T-60 itself is a plain gray (`gray`) until the stone is made.
 Torso and arms: the vanilla blocks stay byte for byte, but for the root's child list; each cloth's points are stored near one bone and shared among the bones its
 `share` names, and bones the vanilla piece lacks are added as nodes at the root. Helmet: the vanilla shapes keep one tiny triangle each (writepal.py `emptied`), and
@@ -30,6 +30,7 @@ RES = 1024                                                 # the cloth's texture
 BONES = place["skeleton"](PA + "skeleton.nif")
 FRAMES = {}
 TINTS = {mock["YELLOW"]: "Yellow", mock["UNDER"]: "Under", mock["BELT"]: "Belt"}
+FACES = runpy.run_path(os.path.join(HERE, "kingface.py"))
 GRAYS = {"t60body01": "GrayBody", "t60arm01": "GrayArm", "t60leg01": "GrayLeg"}
 CLOTHS, METALS = {}, {}                                    # material name -> what it is made from
 
@@ -163,6 +164,13 @@ def gray():
     print("gray armor: %s" % ", ".join(GRAYS.values()))
 
 
+def helmets(shapes):
+    """One helmet for each paint of the face (kingface.py). The hood's own shader cannot mirror, so a face with metal takes the crown's."""
+    metal = next(g["src"] for g in shapes if g["look"] == "CrownRailroadSpike")
+    return [("Helmet" + look.removeprefix("Face"), "helmet", [dict(g, look=look, src=metal if mirrors else g["src"]) if g["look"] == "Face" else g for g in shapes])
+            for look, mirrors in FACES["LOOKS"].items()]
+
+
 def write(model, out, shapes, empty=False):
     vanilla = place["posed"](model, BONES)
     if empty:
@@ -292,9 +300,22 @@ def paint():
             bgsm[ww["TWOSIDED"]] = 1                       # the inside of the hood shows at its opening
         put("Textures", name + "_d.dds", ww["mk"]["dds"](rgb, size))
         put("Materials", name + ".bgsm", material(bytes(bgsm), {0: "PAX3/King/%s_d.dds" % name, 3: ""}, strings_of))
+
+    def faces(name, look, _, files, size):
+        own = open(files[look.lower().replace("\\", "/")], "rb").read()
+        car = open(os.path.expanduser("~/Games/pax-build/extracted/materials/vehicles/automotive/sportscar02.bgsm"), "rb").read()
+        bumps = strings_of(own)[1]
+        color = os.path.join(HERE, "../work/king-crown/src/textures", strings_of(own)[0].lower())
+        for paint_, (rgb, shine) in FACES["painted"](color).items():
+            put("Textures", paint_ + "_d.dds", ww["mk"]["dds"](rgb, FACES["N"]))
+            slots = {0: "PAX3/King/%s_d.dds" % paint_}
+            if shine:
+                put("Textures", paint_ + "_s.dds", FACES["shine_file"](shine, runpy.run_path(os.path.join(HERE, "makechrome.py"))["encode_bc4"]))
+                slots.update({1: bumps, 2: "PAX3/King/%s_s.dds" % paint_})
+            put("Materials", paint_ + ".bgsm", material(car if shine else own, slots if shine else slots | {3: ""}, strings_of))
     scene["fetch"]("mat", sorted({"materials/%sstatic.bgsm" % t.removesuffix("_d.dds") for t, _ in CLOTHS.values()}))
     kids = []
-    for job, name, args in [(cloth, n, a) for n, a in CLOTHS.items()] + [(metal, n, a) for n, a in METALS.items()]:
+    for job, name, args in [(cloth, n, a) for n, a in CLOTHS.items()] + [(faces if n == "Face" else metal, n, a) for n, a in METALS.items()]:
         pid = os.fork()
         if not pid:
             ok = 1
@@ -318,8 +339,8 @@ def main():
     pick = lambda *homes: [g for g in cloth if g["home"] in homes]
     left = pick("L_Pauldron", "LArm_ForeArm1")
     for name, model, shapes in (("Torso", "body", pick("Chest")), ("LeftArm", "larm", left), ("RightArm", "rarm", pick("R_Pauldron")), ("LeftArm_1st", "larm_1st", first_person(left)),
-                                ("RightArm_1st", "rarm_1st", []), ("Helmet", "helmet", crown_shapes()), ("LeftLeg", "lleg", []), ("RightLeg", "rleg", [])):
-        write(PA + "mods/pa_t60_%s.nif" % model, os.path.join(folder, name + ".nif"), shapes, name == "Helmet")
+                                ("RightArm_1st", "rarm_1st", []), *helmets(crown_shapes()), ("LeftLeg", "lleg", []), ("RightLeg", "rleg", [])):
+        write(PA + "mods/pa_t60_%s.nif" % model, os.path.join(folder, name + ".nif"), shapes, model == "helmet")
     sys.stdout.flush()
     paint()
     gray()
