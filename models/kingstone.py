@@ -56,7 +56,8 @@ def tool():
     return exe
 
 
-def carve(scene, look, piece, size):
+def carve(scene, look, piece, size, glow=None):
+    """The color; with `glow` (a path) also the light in the cracks as GLOW0 (whole) and GLOW1 to GLOW3 (three stretches, one after the other up the suit), half the size."""
     exe = tool()
     L, tris, stem = LOOKS[look], triangles(scene, piece), "actors/powerarmor/" + PIECES[piece][0]
     names = [n + e for n, e in ((stem, "_d.dds"), (stem, "_n.dds"), (L["stone"], "_d.dds"))]
@@ -65,7 +66,7 @@ def carve(scene, look, piece, size):
     with tempfile.TemporaryDirectory() as t:
         with open(t + "/in", "wb") as f:
             f.write(struct.pack("<3i9f", size, 1024, len(tris), *L["base"], *L["knobs"]) + b"".join(tris) + pixels(d, size, "gray") + pixels(n, size, "rgb24") + pixels(stone, 1024, "rgb24"))
-        subprocess.run([exe, t + "/in", t + "/out"], check=True)
+        subprocess.run([exe, t + "/in", t + "/out"] + ([glow] if glow else []), check=True)
         return open(t + "/out", "rb").read()
 
 
@@ -89,12 +90,15 @@ def files(scene, looks, piece, mk, strings_of, put, folder):
     with tempfile.TemporaryDirectory() as t:
         for n, look in enumerate(looks):
             with open(t + "/rgba", "wb") as f:
-                f.write(carve(scene, look, piece, 2048))
+                f.write(carve(scene, look, piece, 2048, None if n else t + "/glow"))
             subprocess.run([tool(), "bc1", "2048", t + "/rgba", t + "/d"], check=True)
             name = "Stone%s%s" % (look.capitalize(), end)
             put("Textures", name + "_d.dds", header(2048, 71, 2048 * 2048 // 2) + open(t + "/d", "rb").read())
             put("Materials", name + ".bgsm", mk["material"](bgsm, {0: folder + name + "_d.dds", 1: folder + "Stone%s_n.dds" % end, 2: folder + "Stone%s_s.dds" % end, 3: ""}, strings_of, 0))
             if not n:
+                for k in range(4):
+                    subprocess.run([tool(), "bc1", "1024", t + "/glow%d" % k, t + "/g"], check=True)
+                    put("Textures", "Glow%s%d.dds" % (end, k), header(1024, 71, 1024 * 1024 // 2) + open(t + "/g", "rb").read())
                 with open(t + "/n", "wb") as f:
                     f.write(pixels(source + "_n.dds", 1024, "rgb24"))
                 subprocess.run([tool(), "bc5", "1024", t + "/n", t + "/bumps", t + "/rgba", "1.6", "1"], check=True)

@@ -4,8 +4,8 @@ iron crown (mockup_kingcrown.py) in place of the T-60's helmet. Standard library
 
   python3 -I models/writeking.py OUTDIR
 
-OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,HelmetIvory,HelmetWorn,HelmetChrome,LeftLeg,RightLeg,...Grave}.nif with their materials and textures. The legs are the game's own, in stone.
-Two suits to compare (`SUITS`): chapel stone, and, with "Grave" at the end of their names, grave stone with the chrome face. Both in the cleaner yellow (the owner's pick).
+OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,HelmetChrome,LeftLeg,RightLeg,...Gold,...Violet}.nif with their materials and textures. The legs are the game's own, in stone.
+Gold and Violet (`GLOWS`) have light in the cracks: a see-through copy of the armor just above it (`lights`). Left arm and leg breathe; torso, right arm and right leg crawl.
 Torso and arms: the vanilla blocks stay byte for byte, but for the root's child list; each cloth's points are stored near one bone and shared among the bones its
 `share` names, and bones the vanilla piece lacks are added as nodes at the root. Helmet: the vanilla shapes keep one tiny triangle each (writepal.py `emptied`), and
 everything rides HEAD. First person: the left arm has the forearm wrap, fitted to the shorter first-person plate; there is no first-person torso, as on our other suits.
@@ -23,6 +23,7 @@ OUTDIR = os.path.abspath(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc_
 wk = runpy.run_path(os.path.join(HERE, "writekingcloth.py"))
 ww, mock, scene, place, PA = (wk[k] for k in ("ww", "mock", "scene", "place", "PA"))
 pal = ww["pal"]
+GLOW = pal["GLOW"]
 (Nif, block_of, shape_block, sphere, ints, save, NODES, NODE_HEAD, SKINNED_FLAG, ROOT_MATERIAL, VERTEX_COLOURS, unit, sub, cross, dot, cutout, strings_of) = (ww[k] for k in (
     "Nif", "block_of", "shape_block", "sphere", "ints", "save", "NODES", "NODE_HEAD", "SKINNED_FLAG", "ROOT_MATERIAL", "VERTEX_COLOURS", "unit", "sub", "cross", "dot", "cutout", "strings_of"))
 frame, into, node, weigh, material = (wk[k] for k in ("frame", "into", "node", "weigh", "material"))
@@ -34,9 +35,13 @@ TINTS = {mock["YELLOW"]: "Yellow", mock["UNDER"]: "Under", mock["BELT"]: "Belt"}
 FACES = runpy.run_path(os.path.join(HERE, "kingface.py"))
 STONE = runpy.run_path(os.path.join(HERE, "kingstone.py"))
 PARTS = {stem: piece.capitalize() for piece, (stem, _) in STONE["PIECES"].items()}
-# Two suits to compare (owner, 2027-01-01): the end of the file names -> its stone, and its yellow. The tent cloth is gray and halves every color, so the cleaner yellow
-# is past 255: brighter, and less red. (Average on the suit: mustard 113, 84, 28; clean 137, 110, 40. 322, 276, 92 was tried: a raincoat.)
-SUITS = {"": ("chapel", "Clean"), "Grave": ("grave", "Clean")}
+STEMS = {"body": "body", "larm": "arm", "rarm": "arm", "lleg": "leg", "rleg": "leg"}
+STONE_LOOK = "chapel"                                      # the owner's pick, 2027-01-01, over grave: "loses all detail in bright light and kinda fades in dark light"
+# The light in the cracks: the end of the file names -> color and strength. Added to the stone, so much more than 1 turns it white.
+GLOWS = {"Gold": ((1.0, .70, .10), 1.5), "Violet": ((.60, .16, 1.0), 1.5)}
+BREATH, CRAWL, LIFT = 5.0, 6.0, .12                        # seconds for a breath; for a stretch of light to reach the next; how far the light stands off the stone
+# The tent cloth is gray and halves every color, so our yellow is past 255 (owner's pick, 2027-01-01).
+# (Average on the suit: the first, mustard, 113, 84, 28; this 137, 110, 40. 322, 276, 92 was tried: a raincoat.)
 CLEAN = {"Yellow": (268, 222, 88), "Under": (234, 190, 76), "Belt": (206, 162, 70)}
 CLOTHS, METALS = {}, {}                                    # material name -> what it is made from
 
@@ -140,14 +145,13 @@ def crown_shapes():
     return list(groups.values())
 
 
-def renamed(s, suit):
-    """A material's name turned into a suit's own: T-60 armor into its stone, our yellow into its yellow; any other string as it is."""
-    stone, yellow = SUITS[suit]
+def renamed(s):
+    """A material's name turned into ours: T-60 armor into stone, the mockup's yellow into the cleaner one; any other string as it is."""
     stem = s.replace("/", "\\").rsplit("\\", 1)[-1]
     stem = stem[:-5] if stem.lower().endswith(".bgsm") else stem      # the game writes it in capitals at places
     if stem.lower() in PARTS:
-        return "Materials\\" + FOLDER + "Stone" + stone.capitalize() + PARTS[stem.lower()] + ".bgsm"
-    return s.replace(stem, stem + yellow) if stem.startswith(("Cloth", "Hood")) and FOLDER in s else s
+        return "Materials\\" + FOLDER + "Stone" + STONE_LOOK.capitalize() + PARTS[stem.lower()] + ".bgsm"
+    return s.replace(stem, stem + "Clean") if stem.startswith(("Cloth", "Hood")) and FOLDER in s else s
 
 
 def helmets(shapes):
@@ -157,6 +161,47 @@ def helmets(shapes):
             for look, mirrors in FACES["LOOKS"].items()]
 
 
+def lights(model, piece, suit, base, blocks, names, string, flags):
+    """Add the light to a piece; the new shapes' numbers. Each is the armor's own shape and skin, lifted a little, seen through, lit only where its texture is."""
+    at = next(i for i in range(len(base.blocks)) if base.blocks[i][0].endswith("TriShape") and "decal" not in base.av_object(i)[0].lower())
+    raw, head = blocks[at], base.av_object(at)[2] - base.blocks[at][1]
+    skin, _, _, desc, faces, count, size = struct.unpack_from("<3iQIHI", raw, head + 16)
+    body, step = bytearray(raw[:head + 46 + size]), (desc & 15) * 4
+    if desc != 0x5B00050430208 or step * count + 6 * faces != size or names[skin] != "BSSkin::Instance":
+        raise SystemExit("FAIL: %s: the armor is not laid out as expected" % model)
+    spots = [head + 46 + step * k for k in range(count)]
+    points = [struct.unpack_from("<3e", body, s) for s in spots]
+    lean = {}                                              # one direction for points that share a place, so the light does not tear at hard edges
+    for p, s in zip(points, spots):
+        lean[p] = [a + b / 127.5 - 1 for a, b in zip(lean.get(p, (0, 0, 0)), body[s + 12:s + 15])]
+    for p, s in zip(points, spots):
+        struct.pack_into("<3e", body, s, *(a + LIFT * b for a, b in zip(p, unit(lean[p]))))
+    bones, added = struct.unpack_from("<i", blocks[skin], 4)[0], []
+    color, level = GLOWS[suit]
+    breathes = model.split("_")[0] in ("larm", "lleg")
+    for k in (0,) if breathes else (1, 2, 3):
+        first, time, steps = len(blocks), BREATH if breathes else CRAWL, 24
+        swell = lambda i: (.5 + .5 * math.cos(2 * math.pi * (i / steps - (.5 if breathes else (k - 1) / 3)))) ** 2
+        keys = [(time * i / steps, level * (.25 + .75 * swell(i) if breathes else swell(i))) for i in range(steps + 1)]
+        struct.pack_into("<i", body, 0, string("PAXKing:Glow%d" % k))
+        struct.pack_into("<I", body, 12, flags)
+        struct.pack_into("<3i", body, head + 16, first + 1, first + 3, first + 4)
+        picture = ("textures\\" + FOLDER + "Glow%s%d.dds" % (piece.capitalize(), k)).encode()
+        GLOW.__globals__["GLOW"], GLOW.__globals__["GLOW_STRENGTH"] = color, level
+        shader = GLOW(string(""))
+        n = struct.unpack_from("<I", shader, 36)[0]
+        shader = shader[:8] + ints(first + 5) + shader[12:16] + struct.pack("<I", 0) + shader[20:36] + struct.pack("<I", len(picture)) + picture + shader[40 + n:]
+        for kind, block in [("BSTriShape", bytes(body)), ("BSSkin::Instance", ints(0, first + 2) + blocks[skin][8:]), ("BSSkin::BoneData", blocks[bones]), ("BSEffectShaderProperty", shader),
+                            ("NiAlphaProperty", struct.pack("<iIiHB", -1, 0, -1, 0x100D, 0x80)),      # added to what is behind it; from here on as Mercury's lights, which run by themselves
+                            ("BSEffectShaderPropertyFloatController", struct.pack("<iHffffiiI", -1, 72, 1.0, 0.0, 0.0, time, first + 3, first + 6, 0)),
+                            ("NiFloatInterpolator", struct.pack("<fi", -3.4028234663852886e+38, first + 7)),
+                            ("NiFloatData", struct.pack("<2I", len(keys), 1) + b"".join(struct.pack("<2f", *q) for q in keys))]:
+            names.append(kind)
+            blocks.append(block)
+        added.append(first)
+    return added
+
+
 def write(model, out, shapes, suit="", empty=False):
     vanilla = place["posed"](model, BONES)
     if empty:
@@ -164,11 +209,11 @@ def write(model, out, shapes, suit="", empty=False):
     else:
         base = Nif(model)
         blocks, names = [bytes(block_of(base, i)) for i in range(len(base.blocks))], [b[0] for b in base.blocks]
-    game, strings, kept, added = list(blocks), [renamed(s, suit) for s in base.strings], len(blocks), []
+    game, strings, kept, added = list(blocks), [renamed(s) for s in base.strings], len(blocks), []
     flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
 
     def string(s):
-        s = renamed(s, suit)
+        s = renamed(s)
         if s not in strings:
             strings.append(s)
         return strings.index(s)
@@ -207,6 +252,8 @@ def write(model, out, shapes, suit="", empty=False):
             blocks.append(block)
         added.append(first)
         print("   %-22s %5d points %5d triangles on %s" % (g["name"], len(verts), len(g["tris"]), ", ".join(used)))
+    lit = lights(os.path.basename(model)[7:-4], STEMS[os.path.basename(model)[7:-4].split("_")[0]], suit, base, blocks, names, string, flags) if suit else []
+    added += lit
     root = blocks[0]
     spot = NODE_HEAD + 4 * struct.unpack_from("<I", root, 4)[0]
     count = struct.unpack_from("<I", root, spot)[0]
@@ -216,16 +263,16 @@ def write(model, out, shapes, suit="", empty=False):
     if any("powerarmor\\t60" in s.lower().replace("/", "\\") and "helmet" not in s.lower() and "decal_blank" not in s.lower() for s in strings):
         raise SystemExit("FAIL: a T-60 material is left in %s" % out)
     save(base, blocks, names, strings, out)
-    check(out, game, len(vanilla), shapes)
+    check(out, game, len(vanilla), shapes, len(lit))
 
 
-def check(out, game, vanilla, shapes):
+def check(out, game, vanilla, shapes, lit):
     """Read the file back: the game's blocks as they were, every string in the table, bone lists that agree, every point where the mockup has it, whole weights."""
     nif, back = Nif(out), place["posed"](out, BONES)
     if any(bytes(block_of(nif, i)) != game[i] for i in range(1, len(game))):
         raise SystemExit("FAIL: a vanilla block changed")
     for i, (kind, at, _) in enumerate(nif.blocks):
-        for s in {"BSLightingShaderProperty": (4, ROOT_MATERIAL), "NiNode": (0,), "BSTriShape": (0,), "NiAlphaProperty": (0,)}.get(kind, ()):
+        for s in {"BSLightingShaderProperty": (4, ROOT_MATERIAL), "NiNode": (0,), "BSTriShape": (0,), "NiAlphaProperty": (0,), "BSEffectShaderProperty": (0,)}.get(kind, ()):
             if not -1 <= struct.unpack_from("<i", nif.d, at + s)[0] < len(nif.strings):
                 raise SystemExit("FAIL: block %d (%s) names a string that is not there" % (i, kind))
         if kind == "BSSkin::Instance":
@@ -233,7 +280,12 @@ def check(out, game, vanilla, shapes):
             if struct.unpack_from("<I", nif.d, nif.blocks[data][1])[0] != n:
                 raise SystemExit("FAIL: a skin's bone lists differ")
     worst = 0
-    for g, got in zip(shapes, back[vanilla:], strict=True):
+    armor = next(q for q in back if q["name"].startswith("PA_T60"))
+    for got in back[len(back) - lit:] if lit else ():
+        gap = [math.dist(a, b) for a, b in zip(armor["verts"], got["verts"], strict=True)]
+        if got["tris"] != armor["tris"] or got["weights"] != armor["weights"] or min(gap) < LIFT - .09 or max(gap) > LIFT + .09:
+            raise SystemExit("FAIL: the light does not lie on the armor: %.2f to %.2f off it" % (min(gap), max(gap)))
+    for g, got in zip(shapes, back[vanilla:len(back) - lit], strict=True):
         worst = max([worst] + [math.dist(a, b) for a, b in zip(g["verts"], got["verts"], strict=True)])
         if any(abs(sum(w for _, w in ws) - 1) > .01 for ws in got["weights"]):
             raise SystemExit("FAIL: weights do not add up to 1")
@@ -309,12 +361,12 @@ def paint():
                 slots.update({1: bumps, 2: "PAX3/King/%s_s.dds" % paint_})
             put("Materials", paint_ + ".bgsm", material(car if shine else own, slots if shine else slots | {3: ""}, strings_of))
     scene["fetch"]("mat", sorted({"materials/%sstatic.bgsm" % t.removesuffix("_d.dds") for t, _ in CLOTHS.values()}))
-    STONE["ready"](scene, [s for s, _ in SUITS.values()])
+    STONE["ready"](scene, [STONE_LOOK])
     kids = []
-    cloths = {**CLOTHS, **{n + "Clean": (t, CLEAN[n[7:]]) for n, (t, _) in CLOTHS.items()}}
+    cloths = {n + "Clean": (t, CLEAN[n[7:]]) for n, (t, _) in CLOTHS.items()}
     for n in [n for n in METALS if n.startswith("Hood")]:
-        METALS[n + "Clean"] = METALS[n]
-    stone = lambda piece: STONE["files"](scene, [s for s, _ in SUITS.values()], piece, ww["mk"], strings_of, put, "PAX3/King/")
+        METALS[n + "Clean"] = METALS.pop(n)
+    stone = lambda piece: STONE["files"](scene, [STONE_LOOK], piece, ww["mk"], strings_of, put, "PAX3/King/")
     for job, name, args in [(stone, p, ()) for p in STONE["PIECES"]] + [(cloth, n, a) for n, a in cloths.items()] + [(faces if n == "Face" else metal, n, a) for n, a in METALS.items()]:
         pid = os.fork()
         if not pid:
@@ -341,10 +393,10 @@ def main():
     cloth = cloth_shapes(mock["tabard"]("robe"))
     pick = lambda *homes: [g for g in cloth if g["home"] in homes]
     left = pick("L_Pauldron", "LArm_ForeArm1")
-    heads = helmets(crown_shapes())
-    for suit in SUITS:
+    heads = [h for h in helmets(crown_shapes()) if h[0] == "HelmetChrome"]      # the owner's pick, 2027-01-01; the other two faces stay in kingface.py
+    for suit in ("", *GLOWS):
         for name, model, shapes in (("Torso", "body", pick("Chest")), ("LeftArm", "larm", left), ("RightArm", "rarm", pick("R_Pauldron")), ("LeftArm_1st", "larm_1st", first_person(left)),
-                                    ("RightArm_1st", "rarm_1st", []), *(heads if not suit else [("Helmet",) + heads[-1][1:]]), ("LeftLeg", "lleg", []), ("RightLeg", "rleg", [])):
+                                    ("RightArm_1st", "rarm_1st", []), *(heads if not suit else []), ("LeftLeg", "lleg", []), ("RightLeg", "rleg", [])):
             first = name.endswith("_1st")
             write(PA + "mods/pa_t60_%s.nif" % model, os.path.join(folder, name.removesuffix("_1st") + suit + "_1st" * first + ".nif"), shapes, suit, model == "helmet")
     sys.stdout.flush()

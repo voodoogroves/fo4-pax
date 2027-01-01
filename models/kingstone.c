@@ -47,7 +47,7 @@ int main(int c, char **v) { if (c>4) return pack(c,v); FILE *f=fopen(v[1],"rb");
   Tri *T=malloc(sizeof(Tri)*nt); ok+=fread(T,sizeof(Tri),nt,f); unsigned char *mask=malloc(N*N), *bump=malloc(3*N*N); stone=malloc(3*M*M);
   ok+=fread(mask,1,N*N,f); ok+=fread(bump,1,3*N*N,f); ok+=fread(stone,1,3*M*M,f); fclose(f);
   double mean[3]={0,0,0}; for (int i=0;i<M*M;i++) for (int k=0;k<3;k++) mean[k]+=stone[3*i+k]; float g=0; for (int k=0;k<3;k++) { mean[k]/=(double)M*M; g+=mean[k]/3; }
-  unsigned char *out=calloc(4,N*N), *hit=calloc(1,N*N); float unit=N/1024.f;
+  unsigned char *out=calloc(4,N*N), *glow=calloc(4,N*N), *hit=calloc(1,N*N); float unit=N/1024.f;
   int *own=malloc(4*N*N); for (int i=0;i<N*N;i++) own[i]=-1;
   for (int t=0;t<nt;t++) { float (*u)[2]=T[t].uv; float s[3][2]; for (int i=0;i<3;i++) for (int k=0;k<2;k++) s[i][k]=u[i][k]*N;
     float a=(s[1][0]-s[0][0])*(s[2][1]-s[0][1])-(s[2][0]-s[0][0])*(s[1][1]-s[0][1]); if (fabsf(a)<1e-6f) continue;
@@ -73,7 +73,14 @@ int main(int c, char **v) { if (c>4) return pack(c,v); FILE *f=fopen(v[1],"rb");
     float dust=K[5]*clampf(step_(.25f,.95f,n[2])*(.4f+.6f*noise(p,5,103))+.45f*hollow,0,1), shade=tone*old*(.84f+.32f*stain)*(1-.22f*run)*(1+.26f*rub)*(1-.34f*hollow)*(1+.16f*lip);
     for (int k=0;k<3;k++) { float hue=B[k]*((1-K[2])+K[2]*o[k]/(float)mean[k]*g/((o[0]+o[1]+o[2])/3)), lum=1+((o[0]+o[1]+o[2])/3/g-1)*K[1], col=hue*clampf(lum,.35f,1.8f)*shade;
       static const float D[3]={168,163,150}; col+=(D[k]*(.55f+.45f*tone)-col)*dust*.45f; col*=1-.86f*crack; out[4*(y*N+x)+k]=clampf(col,0,255); }
-    out[4*(y*N+x)+3]=255*crack; hit[y*N+x]=1; }
-  for (int r=0;r<10;r++) { unsigned char *h=malloc(N*N); memcpy(h,hit,N*N); for (int y=0;y<N;y++) for (int x=0;x<N;x++) if (!h[y*N+x]) for (int k=0;k<4;k++) { int X=x+(k==0)-(k==1),Y=y+(k==2)-(k==3); if (X>=0&&Y>=0&&X<N&&Y<N&&h[Y*N+X]) { memcpy(out+4*(y*N+x),out+4*(Y*N+X),4); hit[y*N+x]=1; break; } } free(h); }
+    out[4*(y*N+x)+3]=255*crack;
+    /* the light: full in the crack, a soft edge on the stone beside it; then the same in three stretches that follow each other up the suit */
+    float lit=fmaxf(crack,.22f*open*(thick>.02f?powf(1-step_(thick*.5f,thick+1.5f,d1),2):0)), way=p[2]/34+1.1f*noise(p,14,110); glow[4*(y*N+x)]=255*lit;
+    for (int k=0;k<3;k++) { float s=.5f+.5f*cosf(6.2831853f*(way-k/3.f)); glow[4*(y*N+x)+1+k]=255*lit*s*s; } hit[y*N+x]=1; }
+  for (int r=0;r<10;r++) { unsigned char *h=malloc(N*N); memcpy(h,hit,N*N); for (int y=0;y<N;y++) for (int x=0;x<N;x++) if (!h[y*N+x]) for (int k=0;k<4;k++) { int X=x+(k==0)-(k==1),Y=y+(k==2)-(k==3); if (X>=0&&Y>=0&&X<N&&Y<N&&h[Y*N+X]) { memcpy(out+4*(y*N+x),out+4*(Y*N+X),4); memcpy(glow+4*(y*N+x),glow+4*(Y*N+X),4); hit[y*N+x]=1; break; } } free(h); }
   for (int i=0;i<N*N;i++) if (!hit[i]) for (int k=0;k<3;k++) out[4*i+k]=B[k];
-  f=fopen(v[2],"wb"); fwrite(out,4,N*N,f); fclose(f); return 0; }
+  f=fopen(v[2],"wb"); fwrite(out,4,N*N,f); fclose(f);
+  if (c==4) for (int k=0;k<4;k++) { char name[4096]; snprintf(name,4096,"%s%d",v[3],k); f=fopen(name,"wb"); int H=N/2; unsigned char *o=malloc(4*H*H);      /* kingstone IN OUT GLOW: four gray pictures, half the size */
+    for (int y=0;y<H;y++) for (int x=0;x<H;x++) { int a=4*(2*y*N+2*x)+k,s=(glow[a]+glow[a+4]+glow[a+4*N]+glow[a+4*N+4]+2)/4; for (int i=0;i<4;i++) o[4*(y*H+x)+i]=s; }
+    fwrite(o,4,H*H,f); fclose(f); free(o); }
+  return 0; }

@@ -19,14 +19,9 @@ Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 | Fabric clips into the torso in places, or has hard edges | The chest cloth lies on the plate and the handles stick out through it; its top edge is torn and sags; the left back strip starts clear of the pipe; loose sheets behind the neck are gone |
 | The back piece sticks out; it could just hang down | It falls in toward the legs below the belt (`HANG` in `models/mockup_kingcloth.py`), about 5 units closer at the hem (measured). Still on the hatch |
 
-**Two suits in stone to compare (2027-01-01), seen in the game.** The owner: Grave's yellow is the better one, the cracks look good, dirty chrome is "mostly awesome" for what it does with light. So Chapel now has that yellow too: installed, not seen in the game yet. Which stone is still open:
+**Picked in the game (owner, 2027-01-01):** the pale stone, Chapel ("great"; the dark one "loses all detail in bright light and kinda fades in dark light"), the cleaner yellow, and the **Dirty Chrome** face ("the way it reacts to environmental lighting is good"). Grave and the other two faces are out of the test mod; their code stays (`LOOKS` in `models/kingstone.py`, `models/kingface.py`). The stone has cracks cut into the relief, no mirror and little shine.
 
-| Suit | Stone | Yellow | Crowns |
-|---|---|---|---|
-| Chapel (the old pieces, same ids) | Pale limestone | The same as Grave (the first, mustard one is dropped) | All three faces |
-| Grave (new pieces, files ending in `Grave`) | Dirty gray-green marble | Cleaner: brighter, less red (`CLEAN` in `models/writeking.py`) | Dirty chrome |
-
-The stone (`models/kingstone.py`) has cracks cut into the relief, no mirror and little shine. Slate, the third one drawn, was not built.
+**Light in the cracks: built, not seen in the game yet.** Two more suits beside the plain one, Gold Cracks and Violet Cracks (no crowns of their own). On both, the left arm and leg breathe (5 s) and the torso, right arm and right leg crawl upward (6 s from one stretch to the next), so one frame shows both ways. Always on, no script. How: `lights` in `models/writeking.py`, a see-through copy of the armor .12 above it, its strength run by the loop proved on Pharos and Mercury. Crawling is three copies, each lit in its own stretch, brightening in turn. Untried: an overlay on a whole armor plate (flicker where it nearly touches the stone), and the look in daylight. Next: changing the color in a fight.
 
 | Read | For |
 |---|---|
@@ -35,11 +30,9 @@ The stone (`models/kingstone.py`) has cracks cut into the relief, no mirror and 
 | [`crown.md`](crown.md) | The hood, face and two crowns: the same |
 | [`lookups.md`](lookups.md) | What the game files say: darts, Dunwich, voice lines, Maxson's cape |
 
-**The face is still open (owner, 2027-01-01):** leaning to Dirty Chrome; they also like Worn to Silver. All three helmets stay in the `PAX3` tab until then. Paints: `models/kingface.py`.
-
 ## The rough suit
 - **Torso and both arms:** the T-60 with the robe, and the wrap on the left forearm. **Helmet:** the hood, plated face and iron crown, in place of the T-60's. **Legs:** the game's own shape, in stone.
-- Build: `build/test/king.sh` (about 50 seconds; `--build-only`, `--install-only`). Models `models/writeking.py`, from the two mockups; records `build/test/build_king.py`, ids `0x01000800` to `0x0100082A`.
+- Build: `build/test/king.sh` (about 50 seconds; `--build-only`, `--install-only`). Models `models/writeking.py`, from the two mockups; records `build/test/build_king.py`, ids `0x01000800` to `0x01000839`.
 - 26,000 triangles of cloth (58,000 in the last pictures) and 4,800 for the head. Every point reads back within 0.02 units of the mockups.
 - The hood now has the robe's yellow. The armor is stone.
 - **No headlamp:** the T-60's would stand on the hood.
@@ -54,7 +47,7 @@ In third person, daylight, on a save that can be thrown away:
 4. Get out and in, watched from behind: does the whole back rise with the hatch, without stretching; is there an ugly gap in the belt at the sides; does the hand reach the wheel?
 5. Crown: doorways, and does it block the third-person camera?
 6. First person: the wrap and its loose end with a weapon up; anything floating in view?
-7. The yellow against the gray, and the pale face, in game light. Which of the three faces? From far away too, and in the dark: the chrome may turn into a black hole in the hood.
+7. The yellow against the gray, and the pale face, in game light. The light in the cracks: breathing or crawling, gold or violet, in the sun and in the dark?
 8. Frame rate on the Deck.
 
 If it crashes on loading, suspect the three bones added to the torso first (`SPINE1` and both thighs).
