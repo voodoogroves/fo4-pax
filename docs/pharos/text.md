@@ -21,8 +21,8 @@ abilities: A hit under 40% health uses a Stimpak, and a flash staggers enemies w
 
 ## left arm
 name: Pharos Left Arm
-description: Gauges and a valve keep the pressure up: 25% faster reload.
-abilities: Reload 25% faster.
+description: Gauges and a valve keep the pressure up: 15% faster reload.
+abilities: Reload 15% faster.
 
 ## right arm
 name: Pharos Right Arm

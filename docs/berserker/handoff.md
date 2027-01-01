@@ -1,7 +1,7 @@
 # Berserker: handoff
 
 Phase: Prototype
-Updated: 2026-12-28. Branch `feature/berserker-reactive`: the torso's Welded Rebar is swapped for Reactive Plates.
+Updated: 2026-12-31. Branch `feature/second-look-moves`: Optimized Servos on both legs (owner), in place of Kinetic Dynamo and Pneumatic.
 
 - **State:** the new layout in [`sheet.md`](sheet.md) is built and read back from the plugin (2026-12-24), installed, **not played**. The tether is out. Models and look did not change.
 - **Files:** `build/berserker.py`, `models/writeberserker.py`, `papyrus/PAX/BerserkerRoar.psc`; quick build `build/berserker-quick.sh`
@@ -16,8 +16,8 @@ Updated: 2026-12-28. Branch `feature/berserker-reactive`: the torso's Welded Reb
 
 ## Know first
 - **Craft new pieces on a clean save.** Pieces from the old build may keep old effects: a torso crafted before 2026-12-28 still has Welded Rebar.
-- The left leg uses Bulwark's Kinetic Dynamo record (`KINETIC_LEG` in `build/sentry.py`): a change there changes both suits.
-- The left leg's recipe now asks for Science 4 (was Science 1), as vanilla does for the Dynamo. Not crafted yet.
+- Our copy of Pneumatic is still made in `build/berserker.py` (`own_pneumatic`), for the right legs of Bulwark, Aegis and Kaiju.
+- Both legs' recipes ask for Science 3 and Armorer 4, as vanilla does for the servos. Not crafted yet.
 - Backup of the plugin before this: `work/backups/PAX-before-berserker-new-layout.esp`.
-- Check the effects by their perks: `player.hasperk 00245B04` (Dense) and `player.hasperk 00245AFE` (vanilla's Pneumatic) should both read 0 now. The right leg's own perk is record `A69` in PAX.
+- Check the effects by their perks: `player.hasperk 00245B04` (Dense) and `player.hasperk 00245AFE` (vanilla's Pneumatic) should both read 0 now.
 - Test on a save that never wore an older build of the pieces: a perk from the old Dense leg stayed stuck in one save, and `removeperk` did not clear it.

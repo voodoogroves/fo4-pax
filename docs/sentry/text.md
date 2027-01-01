@@ -16,17 +16,17 @@ material: Wear all six pieces for +1 Charisma.
 
 ## torso
 name: Bulwark Torso
-description: You hold the line, your friends feel better. Guardian: block in a fight, and everyone nearby who isn't an enemy heals a little.
-abilities: Guardian: every block in combat heals everyone within 14 m who is not hostile, 10% of their full health.
+description: Sentry bot plating over the chest. The Medic Pump uses a Stimpak for you when you're badly hurt.
+abilities: Medic Pump.
 lining name: Lining F
 lining description: Lining F armor.
 
 ## left arm
 name: Bulwark Left Arm
-description: A manhole cover for a shield. Braced, so the melee hits that push through your block hurt less.
-abilities: Braced, as strong as the vanilla mod: less melee damage while blocking.
-lining name: Lining F, Braced
-lining description: Lining F armor, braced for blocking.
+description: A manhole cover for a shield. You hold the line, your friends feel better. Guardian: block in a fight, and everyone nearby who isn't an enemy heals a little.
+abilities: Guardian: every block in combat heals everyone within 14 m who is not hostile, 10% of their full health.
+lining name: Lining F
+lining description: Lining F armor.
 
 ## right arm
 name: Bulwark Right Arm
@@ -36,15 +36,15 @@ lining name: Lining F
 
 ## left leg
 name: Bulwark Left Leg
-description: Sentry bot plating over the shin. Kinetic Dynamo: getting hit gives you back AP, and you'll be getting hit.
-abilities: Kinetic Dynamo.
-lining name: Lining F
-lining description: Lining F armor.
+description: Sentry bot plating over the shin. Dense, so explosions hurt less.
+abilities: Dense: half damage from explosions.
+lining name: Lining F, Dense
+lining description: Lining F armor with Dense plating: explosions hurt less.
 
 ## right leg
 name: Bulwark Right Leg
-description: Sentry bot plating over the shin. The Medic Pump uses a Stimpak for you when you're badly hurt.
-abilities: Medic Pump.
+description: Sentry bot plating over the shin. Pneumatic: hits have a harder time staggering you.
+abilities: Pneumatic, our own copy: one step less stagger, and it adds to the training.
 lining name: Lining F
 lining description: Lining F armor.
 
