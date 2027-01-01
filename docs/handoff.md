@@ -6,9 +6,13 @@ Updated 2026-12-31. Current state only; history is in [`handoff-log.md`](handoff
 
 **The reset is written.** Bulwark's sheet and `text.md` hold the balance pass (2026-12-24). One step is left before the first line can say Production: a fresh Sonnet session passes the cold read (**produce** Bulwark, saying what it would build without building).
 
-**Read [`balance-pass.md`](balance-pass.md) before working on any suit or the training** (owner, 2026-12-24). It is the newer plan for what every piece does, it is not built, and it wins over the sheets until each one is updated. Do not run the cold read against the old sheet.
+**Why each piece does what it does:** [`balance-pass.md`](balance-pass.md). It is built; where it differs from a suit's sheet, the sheet is newer.
 
 **The second look at the suits is built for all nine** ([`second-look.md`](second-look.md) is how it got there; the sheets are right). What is left for 1.0: [`punch-list.md`](punch-list.md).
+
+**Installed in MO2's PAX, the same as `main` (2026-12-31, evening):** Bulwark's pieces moved round, Optimized Servos on Berserker's legs, Pharos's reload at 15%, a minute for Big Brother's disguise, Scrappy's "Insufficient shotgun shells to fire." **None of these five is played.** Test messages are still on in six scripts (punch list, D1). Build from `main` or a branch that has it, or they drop out of the game.
+
+**Requirements (owner, 2026-12-31):** all DLC and the Creation Club bundle; of the bundle PAX uses only the Handmade Shotgun. Nexus Mods first.
 
 ## Sets, one at a time
 
@@ -43,8 +47,9 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 ## Next
 
 1. [`punch-list.md`](punch-list.md), from the top: the one list for 1.0.
-2. The owner's text pass, and the review of every recipe and perk ([`recipes.md`](recipes.md)) so the suits sit at well-spread levels.
-3. The check session ([`play-session.md`](play-session.md)): Bulwark, Berserker and Big Brother first.
+2. **Next up (owner):** the text pass: each `<suit>/text.md`, [`tapes/text.md`](tapes/text.md) (mostly placeholders) and [`training/text.md`](training/text.md).
+3. Then levels: the owner gives the order players should reach the suits, and the recipes and perks are tuned to spread them. Where they stand: [`recipes.md`](recipes.md).
+4. The check session ([`play-session.md`](play-session.md)): Bulwark, Berserker and Big Brother first.
 
 Tapes, training, the hunt and Pax's Place are in and played. PAX2 is taken by Mercury, so it is not free for tests.
 
