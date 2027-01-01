@@ -166,13 +166,15 @@ def panel(side, cloth, hooks, long, turn, folds, suit):
 # is left away; inner: (height, how far its inner edge stays from the middle of the back), for the two back strips
 # how far each back strip's inner edge stays from the middle, by height; not the same on both sides, and only the wheel (|x| < 7.4, z 102 to 116) has to stay clear
 NEAR = ((143, 0.0), (122, -1.0), (116.5, 4.2), (108, 5.0), (101, 4.6), (97, -4.0), (60, -4.0))       # the wearer's right: close round the wheel, and across the middle below it
-WIDE = ((143, .8), (133, 1.0), (125, 6.5), (115, 7.5), (107, 4.8), (101, 4.2), (94, 1.0), (60, 1.0))      # the left: torn away higher up, and hanging wider
-ROBE = dict(under=dict(cloth=7, half=29.0, top=133.0, long=.49, turn=True, folds=1.4), front=dict(cloth=6, half=14.0, top=133.0, long=1.09, turn=False, folds=2.0),
-            backs=(dict(cloth=6, half=13.5, top=143.0, long=1.06, turn=True, folds=1.5, inner=NEAR, way=1, torn=(6.0, 3)), dict(cloth=6, half=13.5, top=143.0, long=.97, turn=False, folds=1.5, inner=WIDE, way=-1, torn=(7.5, 7))),
-            rear=dict(cloth=5, half=17.0, top=101.5, long=.60, turn=True, folds=2.0, crop=.32), belt=(103.0, 109.0, 99.0),
+WIDE = ((143, 5.5), (133, 5.5), (125, 7.0), (115, 7.5), (107, 4.8), (101, 4.2), (94, 1.0), (60, 1.0))      # the left: clear of the pipe's housing from the top on, and hanging wider
+ROBE = dict(under=dict(cloth=7, half=29.0, top=133.0, long=.49, turn=True, folds=1.4, raw=(1.5, 2.6, 4, 0)), front=dict(cloth=6, half=14.0, top=133.0, long=1.09, turn=False, folds=2.0, raw=(1.0, 3.2, 11, 3.0)),
+            backs=(dict(cloth=6, half=13.5, top=143.0, long=1.06, turn=True, folds=1.5, inner=NEAR, way=1, torn=(6.0, 3), raw=(9.5, 0, 0, 0)), dict(cloth=6, half=13.5, top=143.0, long=.97, turn=False, folds=1.5, inner=WIDE, way=-1, torn=(7.5, 7), raw=(9.5, 0, 0, 0))),
+            rear=dict(cloth=5, half=17.0, top=101.5, long=.60, turn=True, folds=1.2, crop=.32), belt=(103.0, 109.0, 99.0),
             right=dict(cloth=5, half=36.0, top=135.0, long=.62, turn=False, folds=1.8, crop=.52, off=.7), left=dict(cloth=6, half=35.0, top=135.0, long=.40, turn=True, folds=1.8, crop=.5, off=.7),
   # a darker rag under each of them, at the back, toward the body: it fills the gap under the upper plate (start: the direction of its middle)
   right_tuck=dict(start=58, cloth=6, half=17.0, top=133.0, long=.62, turn=False, folds=1.0, crop=.45), left_tuck=dict(start=62, cloth=5, half=22.0, top=133.0, long=.66, turn=True, folds=1.0, crop=.45))
+# raw: (how far down it is cut off, how deep the tears go, a number for them, how far its middle sags): a torn top edge, lying on the plate, instead of a straight one folded in; the back's is hidden under the hatch plate
+HANG = .2                                                 # how far the back falls in toward the legs per unit below the belt (the front: FALL)
 BELT, UNDER = (170, 122, 52), (196, 144, 54)
 # the left forearm. strips: height of the middle at its two ends (0 the wrist joint), the direction it starts in, turns, width, how far off the arm, a number for its tears, color
 FORE = dict(strips=((18.0, 2.5, 20, 4.2, 5.4, .3, 2, YELLOW), (4.5, 15.0, 75, 1.4, 3.8, 1.0, 9, UNDER)), end=dict(start=-38, cloth=6, half=3.4, top=3.5, long=1.6, turn=False, folds=.6, crop=.6, off=1.0))
@@ -252,10 +254,15 @@ class Wrap:
                     if up >= 0:
                         rows[z][a] = max(min(body[z][a], rows[z][a]) if up > 2 else 0, cinch[a] + (rows[z][a] - cinch[a]) * smooth(up / 11))
                     else:
-                        run[a] = max(run[a] - FALL, body[z][a] if up < -1.5 else 0, cinch[a] + min(1.6, -up * .22))
+                        rear = smooth(-1.6 * ring(a)[1])      # 1 at the back, 0 at the sides and in front
+                        run[a] = max(run[a] - FALL - (HANG - FALL) * rear, body[z][a] if up < -1.5 else 0, cinch[a] + min(1.6, -up * .22) * (1 - rear) - 20 * rear)
                         rows[z][a] = run[a]
         for _ in range(3):
             rows = {z: [(2 * r[a] + r[a - 1] + r[(a + 1) % TURN] + rows.get(z + 1, r)[a] + rows.get(z - 1, r)[a]) / 6 for a in range(TURN)] for z, r in rows.items()}
+        for z, row in rows.items():                        # the smoothing must not let the armor through, least of all at its upper rim
+            for a in range(TURN):
+                if not belt or abs(z - self.belt[a]) > 2:
+                    row[a] = max(row[a], body[z][a])
         self.rows, self.cinch = {z: [max(5.0, q) for q in r] for z, r in rows.items()}, cinch      # never nothing: a walk along it must get somewhere
         self.length = {z: sum(math.dist(self.flat(z, a), self.flat(z, a + 1)) for a in range(TURN)) for z in rows}
 
@@ -327,7 +334,7 @@ def tear(part, keep):
     return dict(part, verts=[V[i] for i in used], uv=[UV[i] for i in used], tris=[tuple(at[i] for i in t) for t in T])
 
 
-def wrapped(wrap, name, start, cloth, half, top, long, turn, folds, col=YELLOW, lip=LIP, fold_at=.62, off=0.0, crop=0.0, inner=None, way=1, torn=None):
+def wrapped(wrap, name, start, cloth, half, top, long, turn, folds, col=YELLOW, lip=LIP, fold_at=.62, off=0.0, crop=0.0, inner=None, way=1, torn=None, raw=None):
     """A tent cloth laid round a Wrap. start: the direction of its middle."""
     part = next(p for p in scene["load"](TENT % cloth) if p["tris"])
     V = part["verts"]
@@ -342,6 +349,10 @@ def wrapped(wrap, name, start, cloth, half, top, long, turn, folds, col=YELLOW, 
         part = dict(part, verts=[(part["verts"][i][0], 0.0, max(0.0, part["verts"][i][2] - cut)) for i in used], uv=[part["uv"][i] for i in used], tris=[tuple(at[i] for i in t) for t in keep])
     if torn:                                               # its inner edge eaten away
         part = tear(finer(part, lambda m: 1.2 if half + way * m[0] < 9 else STEP), lambda v: half + way * v[0] - .05 - notch(v[2], *torn))
+
+    if raw:
+        lip = 0
+        part = tear(finer(part, lambda m: 1.2 if m[2] < raw[0] + raw[1] + raw[3] + 1 else STEP), lambda v: v[2] - raw[0] - .01 - notch(v[0] + 60, *raw[1:3]) - raw[3] * max(0.0, 1 - (v[0] / half) ** 2))
 
     def across(z, x):
         """How far from the middle a cloth point lies at a height."""
@@ -386,9 +397,6 @@ def wrapped(wrap, name, start, cloth, half, top, long, turn, folds, col=YELLOW, 
         if wrap.belt:                                      # small gathers just above and below the belt
             wave += .5 * max(0.0, 1 - abs(z - wrap.belt[round(a) % TURN]) / 9) * (1 + math.sin(x * 2.3)) / 2
         lift = off * min(1.0, .35 + max(0.0, (124 - z) / 12))    # the upper layer lies close on the chest
-        x3, y3, _ = wrap.at(z, a)
-        if name == "front" and y3 > 14 and z > 120:         # pressed in under the two chest handles, which stick out through it
-            lift -= 1.0 * max(0.0, 1 - abs(abs(x3) - 9.8) / 3.2) * min(1.0, (z - 120) / 3)
         verts.append(wrap.at(z, a, lift + wave - 1.1 * over))
     return dict(part, verts=verts, name=name, col=col)
 
@@ -511,13 +519,14 @@ def robe(whole):
             elif hi[1] < -19 and max(-lo[0], hi[0]) < 7.6 and lo[2] > 100:
                 continue                                   # the wheel and the pipe over it, which show between the back strips
             else:
-                keep = [t for t in g if not limb(s, t)]
+                keep = [t for t in g if not limb(s, t)]      # "Arm" also leaves out all on Tank_Armor, the hatch: the back comes from under its plate
                 if keep:
                     core.append(dict(s, tris=keep))
     body = Wrap(core, (0.0, -6.0), 145, 34, ROBE["belt"])
     under = wrapped(body, "front", 0, col=UNDER, **ROBE["under"])
     backs = [wrapped(body, "back", TURN // 2, **b) for b in ROBE["backs"]]      # split round the wheel, so the hand can reach it
     rear = wrapped(body, "back", TURN // 2, col=UNDER, lip=0, **ROBE["rear"])      # over the backside, from under the belt, under the strips
+    backs = [tear(b, lambda v: 134.0 - v[2]) for b in backs]      # above that they would stand out behind the neck, inside the hatch plate
     for b in backs:
         b["verts"] = [(v[0], v[1] - .9 * max(0.0, min(1.0, (102 - v[2]) / 6)), v[2]) if v[1] < -12 else v for v in b["verts"]]
     front = wrapped(body, "front", 0, off=.9, **ROBE["front"])      # the long, moth-eaten strip, over the wide cloth that goes round the sides

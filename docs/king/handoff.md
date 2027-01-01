@@ -12,6 +12,13 @@ Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 | The yellow is hard to see on the default paint; at least a gray until there is stone | The whole T-60 is a plain gray, legs too (`gray` in `models/writeking.py`: the game's palette without its color). Fixed: T-60 paint does not show |
 | The lower back piece is tied to the top and does not rise when the back moves | The whole back, the belt's rear half too, rides the hatch. In our crouch picture it flares a little, like a coat tail |
 
+**Round three (owner's second look, 2027-01-01), built and installed in `PAX3`, not seen in the game yet:**
+
+| The owner said | Round three |
+|---|---|
+| Fabric clips into the torso in places, or has hard edges | The chest cloth lies on the plate and the handles stick out through it; its top edge is torn and sags; the left back strip starts clear of the pipe; loose sheets behind the neck are gone |
+| The back piece sticks out; it could just hang down | It falls in toward the legs below the belt (`HANG` in `models/mockup_kingcloth.py`), 4 to 6 units closer at the hem. Still on the hatch |
+
 | Read | For |
 |---|---|
 | [`notes.md`](notes.md) | The idea, the abilities, the places |
@@ -19,7 +26,7 @@ Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 | [`crown.md`](crown.md) | The hood, face and two crowns: the same |
 | [`lookups.md`](lookups.md) | What the game files say: darts, Dunwich, voice lines, Maxson's cape |
 
-**The face, three to compare (owner asked about dirty chrome, 2027-01-01):** three helmets in the `PAX3` tab, built and installed, not seen in the game. Ivory (dirty, darker than the first white), Worn to Silver (the assistant's pick: the ivory chipped to metal along the plate edges), Dirty Chrome. The owner picks; then the other two go. Paints: `models/kingface.py`.
+**The face is still open (owner, 2027-01-01):** they like both Worn to Silver and Dirty Chrome and decide later. Ivory was not named. All three helmets stay in the `PAX3` tab until then. Paints: `models/kingface.py`.
 
 ## The rough suit
 - **Torso and both arms:** the T-60 with the robe, and the wrap on the left forearm. **Helmet:** the hood, plated face and iron crown, in place of the T-60's. **Legs:** the game's own shape, in our gray.
@@ -51,7 +58,7 @@ The robe's and crown's own pages list what the owner said. The assistant's picks
 - King tests go in `PAX3`; `PAX2` keeps Mercury's look.
 
 ## Next
-1. The owner's look at round two, then fixes.
+1. The owner's look at round three, then fixes.
 2. The stone look for the armor.
 3. The aura test: five pulses on a timer, no suit needed ([`lookups.md`](lookups.md), 1).
 
