@@ -1,28 +1,29 @@
-"""The advanced training and the tape that sells it: six perks that work only in power armor, a page for each, and the first plain master tape.
+"""The advanced training and the tape that sells it: eight perks that work only in power armor, a page for each, and the first plain master tape.
 
 Imported by build_plugin.build(). Words: docs/training/text.md. Design: docs/lore/notes.md ("Master holotape and training menu") and docs/balance-pass.md.
-No script runs while you play: every effect is a perk entry or an ability with the condition "wears ArmorTypePower", which is true in a bare frame too
+No script runs while you play, but for At Ease and Fine Manipulation (build/furniture.py): every other effect is a perk entry or an ability with the condition "wears ArmorTypePower", which is true in a bare frame too
 (played 2026-12-27). A page shows only one text, the first that fits, so each state has a full text of its own. Confirm runs PAX:Training.Learn through
 the terminal's fragment script; check() stops the build if the numbers there are not the ones here.
 Price (owner, 2026-12-28): one Peace Dividend each, but two for Looming Presence, because it grows (2026-12-31): PRICE. A dividend is bought with a point of any SPECIAL stat from 2 to 10 and refunded as a perk point; the count is
 our own global, because no script can read the game's unspent perk points (docs/perks/points.md).
-Ids: 0x03000C00 to 0x03000C0F, 0x03000C3F to 0x03000C41 and 0x03000C60 to 0x03000C6C (dividends); never reused. Retired: 0x03000C02, 0x03000C05 and 0x03000C06, Guard Stance (played, then replaced by Blast Drill,
+Ids: 0x04000C00 to 0x04000C0F, 0x04000C3F to 0x04000C41 and 0x04000C60 to 0x04000C6C (dividends), 0x04000C7E to 0x04000C87 (At Ease and Fine Manipulation, with furniture.py); never reused. Retired: 0x04000C02, 0x04000C05 and 0x04000C06, Guard Stance (played, then replaced by Blast Drill,
 owner, 2026-12-27: the shields keep Braced and a suit should not repeat a training). No helmet is needed to train (owner, 2026-12-27).
 """
 import re
 import struct
 from pathlib import Path
 
+import furniture
 import perkchart
 import settext
 from build_plugin import UNARMED, condition, record, sub, text, u32
 from cherrybomb import vanilla
 
-PAGES = (0x03000C08, 0x03000C09, 0x03000C0A, 0x03000C0B, 0x03000C0C, 0x03000C41)       # by place in ROWS
-TRAINING_MENU, MENU, TAPE = 0x03000C0D, 0x03000C0E, 0x03000C0F
+PAGES = (0x04000C08, 0x04000C09, 0x04000C0A, 0x04000C0B, 0x04000C0C, 0x04000C41, 0x04000C80, 0x04000C81)       # by place in ROWS
+TRAINING_MENU, MENU, TAPE = 0x04000C0D, 0x04000C0E, 0x04000C0F
 FRAGMENT_SCRIPT, DIVIDEND_SCRIPT = "Fragments:Terminals:PAXTraining", "Fragments:Terminals:PAXDividends"
-DIVIDENDS, DIVIDEND_PAGE, INVEST_PAGE, REFUND_PAGE = 0x03000C60, 0x03000C61, 0x03000C62, 0x03000C63      # the count (GLOB), then its three pages
-CHART_LISTS, FIRST_HELD_PAGE = (0x03000C64, 0x03000C65), 0x03000C66      # the perk chart for the script, men's and women's; "held by a perk", one page for each stat
+DIVIDENDS, DIVIDEND_PAGE, INVEST_PAGE, REFUND_PAGE = 0x04000C60, 0x04000C61, 0x04000C62, 0x04000C63      # the count (GLOB), then its three pages
+CHART_LISTS, FIRST_HELD_PAGE = (0x04000C64, 0x04000C65), 0x04000C66      # the perk chart for the script, men's and women's; "held by a perk", one page for each stat
 SOURCES = Path(__file__).resolve().parents[1] / "papyrus"
 COMMON_HOLOTAPE = 0x0020B00E                             # a vanilla terminal holotape, copied for its look
 HAS_PERK, GET_BASE_VALUE, WORN_HAS_KEYWORD, GET_IS_ID, SPELL_HAS_KEYWORD = 448, 277, 682, 72, 693
@@ -34,12 +35,14 @@ LOWEST, HIGHEST = 1.0, 10.0                              # a stat can be investe
 
 # key in text.md: (our perk, the perk it needs, that perk's name). What each costs: PRICE.
 ROWS = {
-    "stability compensators": (0x03000C00, 0x0004C92D, "AdamantiumSkeleton01", "Adamantium Skeleton 1"),
-    "crushing blows": (0x03000C01, 0x00065DF9, "Basher01", "Basher 1"),
-    "blast drill": (0x03000C3F, 0x0004C923, "DemolitionExpert01", "Demolition Expert 1"),
-    "servo control": (0x03000C03, 0x0004C92A, "Sniper01", "Sniper 1"),
-    "fire suppression": (0x03000C04, 0x000CA99D, "Refractor01", "Refractor 1"),
-    "looming presence": (0x03000C40, 0x0004A0D6, "HeavyGunner01", "Heavy Gunner 1"),
+    "stability compensators": (0x04000C00, 0x0004C92D, "AdamantiumSkeleton01", "Adamantium Skeleton 1"),
+    "crushing blows": (0x04000C01, 0x00065DF9, "Basher01", "Basher 1"),
+    "blast drill": (0x04000C3F, 0x0004C923, "DemolitionExpert01", "Demolition Expert 1"),
+    "servo control": (0x04000C03, 0x0004C92A, "Sniper01", "Sniper 1"),
+    "fire suppression": (0x04000C04, 0x000CA99D, "Refractor01", "Refractor 1"),
+    "looming presence": (0x04000C40, 0x0004A0D6, "HeavyGunner01", "Heavy Gunner 1"),
+    "at ease": (0x04000C7E, 0x0004B24E, "StrongBack01", "Strong Back 1"),
+    "fine manipulation": (0x04000C7F, 0x0004B254, "Armorer01", "Armorer 1"),
 }
 PRICE = {key: 2 if key == "looming presence" else 1 for key in ROWS}      # Peace Dividends; the same numbers are in PAXTraining.psc, and check() compares them
 IGNORED_ARMOR, BLAST, STEADIER = 0.10, 0.75, 0.04       # Crushing Blows, Blast Drill (what is left of the damage), Servo Control
@@ -148,6 +151,8 @@ def effects():
         "servo control": entry(SCOPE, MULTIPLY, 1, 1 + STEADIER),
         "fire suppression": entry(SPELL_MAGNITUDE, SET, 2, 0.0, [either(SPELL_HAS_KEYWORD, FIRE_TYPE)] + [either(GET_IS_ID, f) for f in FIRES]),
         "looming presence": looming(),
+        "at ease": furniture.perk_entry(0),
+        "fine manipulation": furniture.perk_entry(1),
     }
 
 
@@ -263,4 +268,4 @@ def groups():
     own = {"EDID": b"PAXMasterTape\0", "FULL": tape.encode() + b"\0"}
     note = record("NOTE", TAPE, b"".join([sub(t, own.get(t, d)) for t, d in vanilla("NOTE", COMMON_HOLOTAPE) if t not in ("VMAD", "SNAM")] + [u32("SNAM", MENU)]))
     return [("PERK", perks), ("TERM", [page(n, key) for n, key in enumerate(ROWS)] + dividend_pages(chart) + [training, menu]), ("NOTE", [note]), ("FLST", chart_lists(chart)),
-            ("GLOB", [tapes.flag_record(DIVIDENDS, "PAXPeaceDividends")])]
+            ("GLOB", [tapes.flag_record(DIVIDENDS, "PAXPeaceDividends")]), *furniture.groups()]

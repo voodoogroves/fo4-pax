@@ -18,7 +18,7 @@
 
 **Material:** Photovoltaic: AP comes back faster in sunlight, outdoors, 6:00 to 18:00, on each piece.
 
-Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_APSunRegen` `0x00203A15`. Built 2026-12-26 (`build/materials.py`, `0x03000B68`), played and working 2026-12-30.
+Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_APSunRegen` `0x00203A15`. Built 2026-12-26 (`build/materials.py`, `0x04000B68`), played and working 2026-12-30.
 
 
 ## Details

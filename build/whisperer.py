@@ -3,9 +3,9 @@
 
 Each armor is a copy of the vanilla X-01 piece; its default combination swaps the vanilla model mod for our own mod (vanilla OMOD data,
 our model path), Lining A for Lining D and the empty mod slot for the piece's own mod (`FITTED`); the mod keywords are stripped (no mod slots). Recipes (PAX tab) use up the matching X-01 piece.
-Names and descriptions come from docs/whisperer/text.md. Ids 0x03000959-0x0300098F and
-0x03000A77-0x03000A7A (the worn enchantments of the 2026-12-24 layout), 0x030009D8-0x030009DC (the madness, 2026-12-30; docs/whisperer/sheet.md)
-0x03000F08-0x03000F0B (the script effects) and 0x03000F0D-0x03000F0E (the arm mods made to fit a leg). Standard library; game-derived output: keep it out of git."""
+Names and descriptions come from docs/whisperer/text.md. Ids 0x04000959-0x0400098F and
+0x04000A77-0x04000A7A (the worn enchantments of the 2026-12-24 layout), 0x040009D8-0x040009DC (the madness, 2026-12-30; docs/whisperer/sheet.md)
+0x04000F08-0x04000F0B (the script effects) and 0x04000F0D-0x04000F0E (the arm mods made to fit a leg). Standard library; game-derived output: keep it out of git."""
 import struct
 from pathlib import Path
 
@@ -16,12 +16,12 @@ from cherrybomb import MISC_NULL, includes, mod_costs, vanilla
 
 # (vanilla armor, its model mod, own mod id, own armor id, own recipe id, edid, name, model)
 TEXT = settext.read_text("whisperer")
-PIECES = ((0x00154AC8, 0x001681E9, 0x03000959, 0x0300095A, 0x0300095B, "PAXWhispTorso", TEXT["torso"]["name"], r"PAX\Whisperer\Torso.nif"),
-          (0x00154AC3, 0x001681EB, 0x0300095C, 0x0300095D, 0x0300095E, "PAXWhispLArm", TEXT["left arm"]["name"], r"PAX\Whisperer\LeftArm.nif"),
-          (0x00154AC4, 0x001681ED, 0x0300095F, 0x03000960, 0x03000961, "PAXWhispRArm", TEXT["right arm"]["name"], r"PAX\Whisperer\RightArm.nif"),
-          (0x00154AC5, 0x001681EA, 0x03000962, 0x03000963, 0x03000964, "PAXWhispHelmet", TEXT["helmet"]["name"], r"PAX\Whisperer\Helmet.nif"),
-          (0x00154AC6, 0x001681EC, 0x03000965, 0x03000966, 0x03000967, "PAXWhispLLeg", TEXT["left leg"]["name"], r"PAX\Whisperer\LeftLeg.nif"),
-          (0x00154AC7, 0x001681EE, 0x03000968, 0x03000969, 0x0300096A, "PAXWhispRLeg", TEXT["right leg"]["name"], r"PAX\Whisperer\RightLeg.nif"))
+PIECES = ((0x00154AC8, 0x001681E9, 0x04000959, 0x0400095A, 0x0400095B, "PAXWhispTorso", TEXT["torso"]["name"], r"PAX\Whisperer\Torso.nif"),
+          (0x00154AC3, 0x001681EB, 0x0400095C, 0x0400095D, 0x0400095E, "PAXWhispLArm", TEXT["left arm"]["name"], r"PAX\Whisperer\LeftArm.nif"),
+          (0x00154AC4, 0x001681ED, 0x0400095F, 0x04000960, 0x04000961, "PAXWhispRArm", TEXT["right arm"]["name"], r"PAX\Whisperer\RightArm.nif"),
+          (0x00154AC5, 0x001681EA, 0x04000962, 0x04000963, 0x04000964, "PAXWhispHelmet", TEXT["helmet"]["name"], r"PAX\Whisperer\Helmet.nif"),
+          (0x00154AC6, 0x001681EC, 0x04000965, 0x04000966, 0x04000967, "PAXWhispLLeg", TEXT["left leg"]["name"], r"PAX\Whisperer\LeftLeg.nif"),
+          (0x00154AC7, 0x001681EE, 0x04000968, 0x04000969, 0x0400096A, "PAXWhispRLeg", TEXT["right leg"]["name"], r"PAX\Whisperer\RightLeg.nif"))
 
 
 # The lock (as Pack Pouncer, build/bearowl.py): Lining D in place of Lining A (owner, 2026-12-30: he stays in the fight; C before), and every "ma_" keyword but X-01 and Material
@@ -40,7 +40,7 @@ FEVER, SPRINGS, ANTIFREEZE, DIRTY_WATER, ADHESIVE_, ALUMINUM_ = 0x0101CD24, 0x00
 # too (owner: stacking on four limbs is more than enough, no double bleed on the mad), each in the piece's empty mod slot. The bracers have no leg version, so the legs get copies with a leg mod's target keywords, as Cherry Bomb's CLONES.
 KNUCKLES_MOD, HYDRAULIC_MOD, OPTIMIZED_MOD, EMERGENCY_MOD = 0x1CCE17, 0x203747, 0x1CFE47, 0x1D032B      # PA_X01_Arm_Misc_Bleed, _Unarmed, _Optimized; PA_X01_Torso_Misc_Emergency
 X01_LEG_MOD = 0x1D024C                                                  # PA_X01_Leg_Misc_OptimizedServos: whose target keywords the copies take
-HYDRAULIC_LEG, OPTIMIZED_LEG = 0x03000F0D, 0x03000F0E
+HYDRAULIC_LEG, OPTIMIZED_LEG = 0x04000F0D, 0x04000F0E
 CLONES = {HYDRAULIC_LEG: (HYDRAULIC_MOD, "PAXWhispLegHydraulic", "Hydraulic Bracers", "Increases unarmed damage."),
           OPTIMIZED_LEG: (OPTIMIZED_MOD, "PAXWhispLegOptimized", "Optimized Bracers", "Reduces Action Point cost for power attacks.")}
 PRICE = {0x00154AC8: EMERGENCY_MOD, 0x00154AC4: KNUCKLES_MOD, 0x00154AC3: HYDRAULIC_MOD, 0x00154AC6: HYDRAULIC_MOD, 0x00154AC7: OPTIMIZED_MOD}      # by vanilla piece: the mod whose price it asks
@@ -61,7 +61,7 @@ def recipe_parts(armor):
 
 
 WORDS = TEXT["general"]["word"]
-NAMING = 0x0300098F                      # the naming rules: "X-01" and Lining D's "X-01 Mk. IV" both read as the set's name
+NAMING = 0x0400098F                      # the naming rules: "X-01" and Lining D's "X-01 Mk. IV" both read as the set's name
 DESCS = {0x00154AC8: TEXT["torso"]["description"], 0x00154AC5: TEXT["helmet"]["description"], 0x00154AC3: TEXT["left arm"]["description"],
          0x00154AC4: TEXT["right arm"]["description"], 0x00154AC6: TEXT["left leg"]["description"], 0x00154AC7: TEXT["right leg"]["description"]}
 
@@ -119,11 +119,11 @@ def piece(armor, vmod, own_mod, own, recipe, edid, name, model):
 
 
 NEAR_BLACK = (10, 10, 12)
-AURAS = {"A": 0x0300096B, "B": 0x0300096E, "C": 0x03000971, "D": 0x03000974, "F": 0x03000978, "G": 0x0300097B, "H": 0x0300097E}      # first id of each (shader, effect, enchantment)
+AURAS = {"A": 0x0400096B, "B": 0x0400096E, "C": 0x04000971, "D": 0x04000974, "F": 0x04000978, "G": 0x0400097B, "H": 0x0400097E}      # first id of each (shader, effect, enchantment)
 LIVE = ("G", "H")      # G: the vanilla radiation shader in purple, motes and cloud (the one the torso's script plays); H: motes only. The smoke, fire and ability tests are kept below, unused
 
 
-DEATH_SHADER = 0x0300098E
+DEATH_SHADER = 0x0400098E
 
 
 def death_shader():
@@ -199,18 +199,18 @@ def aura(letter):
     return (record("EFSH", first, b"".join(efsh)) if efsh else b""), record("MGEF", first + 1, b"".join(mgef)), record("ENCH", first + 2, ench)
 
 
-SPELL_A = 0x03000977
-BREATH_EFFECT = 0x03000F08       # retired 2026-12-30: 0x03000981 (the pulse) and 0x03000983 (the +10 to pacify)
-TORSO, LARM, RARM, HELMET, LLEG, RLEG = 0x0300095A, 0x0300095D, 0x03000960, 0x03000963, 0x03000966, 0x03000969
+SPELL_A = 0x04000977
+BREATH_EFFECT = 0x04000F08       # retired 2026-12-30: 0x04000981 (the pulse) and 0x04000983 (the +10 to pacify)
+TORSO, LARM, RARM, HELMET, LLEG, RLEG = 0x0400095A, 0x0400095D, 0x04000960, 0x04000963, 0x04000966, 0x04000969
 # The mod in each piece's empty slot; the helmet keeps its empty one, its effect is in the worn enchantment
 FITTED = {TORSO: EMERGENCY_MOD, RARM: KNUCKLES_MOD, LARM: HYDRAULIC_MOD, LLEG: HYDRAULIC_LEG, RLEG: OPTIMIZED_LEG}
-# The worn enchantment of each piece that needs one of ours. Retired with older layouts, never reuse: 0x03000982, 0x03000A78 (left arm),
-# 0x03000984, 0x03000A79 (right arm), 0x03000988, 0x03000A7A, 0x030009D9 (helmet), 0x03000989, 0x03000A77, 0x030009D8 (torso), 0x0300098A, 0x0300098B (legs), and the stealth effects
-# 0x0300098C and 0x0300098D (stealth is gone from every piece: owner, 2026-12-30). New ids, so an old piece in a save cannot run a new effect under an old number.
-WORN = {TORSO: 0x03000F0A, HELMET: 0x03000F0B}
-# Retired 2026-12-30: 0x03000F00 to 0x03000F07 and 0x03000F0C, our own punches (bleed, poison, a test readout). How they worked: docs/whisperer/notes.md, "Our own punch effects"
-MADNESS_EFFECT = 0x03000F09                  # retired with the fear roar, 2026-12-30: 0x03000985 (its explosion), 0x03000986 (its enchantment) and 0x03000987 (its effect)
-KILL_EXPL, SELF_EXPL, MADNESS = 0x030009DA, 0x030009DB, 0x030009DC
+# The worn enchantment of each piece that needs one of ours. Retired with older layouts, never reuse: 0x04000982, 0x04000A78 (left arm),
+# 0x04000984, 0x04000A79 (right arm), 0x04000988, 0x04000A7A, 0x040009D9 (helmet), 0x04000989, 0x04000A77, 0x040009D8 (torso), 0x0400098A, 0x0400098B (legs), and the stealth effects
+# 0x0400098C and 0x0400098D (stealth is gone from every piece: owner, 2026-12-30). New ids, so an old piece in a save cannot run a new effect under an old number.
+WORN = {TORSO: 0x04000F0A, HELMET: 0x04000F0B}
+# Retired 2026-12-30: 0x04000F00 to 0x04000F07 and 0x04000F0C, our own punches (bleed, poison, a test readout). How they worked: docs/whisperer/notes.md, "Our own punch effects"
+MADNESS_EFFECT = 0x04000F09                  # retired with the fear roar, 2026-12-30: 0x04000985 (its explosion), 0x04000986 (its enchantment) and 0x04000987 (its effect)
+KILL_EXPL, SELF_EXPL, MADNESS = 0x040009DA, 0x040009DB, 0x040009DC
 MAD_RADIUS = 300.0      # game units, about 4 m: "a small area" (owner, 2026-12-30). The vanilla frenzy grenades' is 200
 MAD_LEVEL, MAD_SECONDS = 999.0, 30      # Frenzy's magnitude is the highest level it works on: the grenades' 50 is a cap, the Enraging legendary's 999 is none
 YAO_EXPL, FRENZY_EXPL, FRENZY_ENCH, FRENZY_EFFECT = 0x001073CC, 0x00216214, 0x000E98E1, 0x000E98E2      # the effect skips you, companions, children, robots, synths and turrets

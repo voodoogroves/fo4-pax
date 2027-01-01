@@ -24,7 +24,7 @@ Why: there are fewer paint effects than suits, and Pack Pouncer and Cherry Bomb 
 - **Welded Rebar stays beside the aura (owner):** it sends back only 10% of melee damage. Reactive Plates send back 50%, so they stay off the torso's list.
 
 ## Built 2026-12-27, not played
-- Moved into `PAX.esp`: `build/kaiju.py`, ids `0x03000B80` to `0x03000BFF`, the real recipes, the material. Test messages off.
+- Moved into `PAX.esp`: `build/kaiju.py`, ids `0x04000B80` to `0x04000BFF`, the real recipes, the material. Test messages off.
 - Slots locked, paint too, as on every suit ([`../production-spec.md`](../production-spec.md)).
 - Painted textures compressed: 38 MB down to 5 MB. The colors differ by about 3 in 255 *(measured)*.
 - His parts need Automatron and Far Harbor. The production spec allows all DLC.

@@ -89,6 +89,8 @@ Every suit's section has moved to its sheet.
 | Servo Control | Stabilized | 4% steadier scope | Sniper 1 |
 | Fire Suppression | Asbestos Lined, in spirit | Less or no burning | Refractor 1 |
 | Looming Presence | Lady Killer's persuasion, at half | Persuasion chance +5, then +10 and +15 with Heavy Gunner 2 and 3 | Heavy Gunner 1 |
+| At Ease (2026-12-31) | None | Sleep in beds in the suit | Strong Back 1 |
+| Fine Manipulation (2026-12-31) | None | Use crafting benches in the suit | Armorer 1 |
 
 **Built and partly played 2026-12-27** (`build/training.py`): the tape taught the first five, and Fire Suppression "seems to work" (owner). Stagger, armor and scope are not checked. **Blast Drill replaced Guard Stance the same day** (owner: the shields keep Braced) and is not played. Its requirement is proposed. Fire Suppression stops burning and fire on the ground; a flamer's direct hit still hurts, and the scripted rocket exhausts still kill. Fire that only Far Harbor or Automatron adds is covered only where it uses the game's fire keyword.
 

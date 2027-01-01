@@ -5,7 +5,7 @@
 - Nothing vanilla outdoors is changed: our references go into copies of the Commonwealth's persistent cell and two street cells, which `places.groups` makes.
 - The room is 2.5 by 1.5 vanilla tiles, built by office(). Its navmesh is ours too. Its cell record, its navmesh's line in the game's list and its background light
   start from vanilla ones (RelayTowerInt06, FraternalPost11501).
-- **Ids: 0x03000D00 to 0x03000DFF for everything but the room's things, which take 0x03000E00 on, in the order of office(). Never reused:** a save keeps what a number
+- **Ids: 0x04000D00 to 0x04000DFF for everything but the room's things, which take 0x04000E00 on, in the order of office(). Never reused:** a save keeps what a number
   was, and a wall came back as the window that had its number before (played). So add to office() at its end only; what is taken out must leave its number unused.
 - The cleaner textures: build/paxsplace-clean.sh. In the console: coc PAXPlace. Until 2026-12-29 this was the test plugin PAX2, whose ids read 010008xx.
 """
@@ -21,9 +21,9 @@ LIT_LIKE = 0x0003A16D                                    # FraternalPost11501: i
 LADDER, LADDER_STATIC, TRAPDOOR = 0x0001D2F9, 0x00076486, 0x00018FA9
 PERSISTENT = places.PERSISTENT
 
-OUR_LADDER, OUR_HATCH = 0x03000D00, 0x03000D01           # base records
-CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x03000D10, 0x03000D11, 0x03000D12, 0x03000D13, 0x03000D14, 0x03000D15
-FIRST_REF = 0x03000E00                                   # the room's things, in the order of office()
+OUR_LADDER, OUR_HATCH = 0x04000D00, 0x04000D01           # base records
+CELL, NAVM, LADDER_REF, TRAPDOOR_REF, UPPER_REF, CEILING_REF = 0x04000D10, 0x04000D11, 0x04000D12, 0x04000D13, 0x04000D14, 0x04000D15
+FIRST_REF = 0x04000E00                                   # the room's things, in the order of office()
 
 # The garage, in its own directions: right and ahead when facing its back wall (165 degrees), from the owner's spot. Measured on the vanilla models.
 SPOT, FACING = (-7581.75, -17042.55), math.radians(165)
@@ -54,7 +54,7 @@ STREET_CELL, SIGN_CELL = 0x0000E4A8, 0x0000E487          # Fens Bank's and its n
 SIGN, SIGN_TURN = (-8588.042, -16319.985), 3.19          # vanilla sign 00113F0A
 CATWALK, BRACKET, WIDE_FLIGHT, SHORT_FLIGHT = 0x0005F423, 0x0005F866, 0x0005F429, 0x0005F869
 RAIL, HALF_RAIL, STAIR_RAIL = 0x0005F3B2, 0x0005F3F9, 0x0005F42A
-CATWALK_REFS = 0x03000D30
+CATWALK_REFS = 0x04000D30
 
 
 def catwalk():
@@ -71,7 +71,7 @@ def catwalk():
 # the next roof, where the planters and the barrel stand.
 ROOF_SPOT, ROOF_VIEW, ROOF = (-7814.96, -17483.81), math.radians(263.9), 1621.0
 BLUE_DOOR = 0x00018C8B                                   # opens a crack, with black behind it; the plain one (00018C93) swings wide open on nothing (played)
-ROOM_DOOR_REF, OUTSIDE_DOOR_REF, ROOF_REFS = 0x03000D18, 0x03000D17, 0x03000DE0
+ROOM_DOOR_REF, OUTSIDE_DOOR_REF, ROOF_REFS = 0x04000D18, 0x04000D17, 0x04000DE0
 COUCH, BARREL, DOORWAY_OUT = 0x00074BB1, 0x000211F4, 0x00022B1D
 TRAY, TRAY_TABLES = 0x000EF2F7, (0x000EF2EE, 0x00058A01)          # as in Graygarden (owner): a tray planter on its table
 
@@ -155,10 +155,10 @@ WELCOME_MAT, OVAL_RUG = 0x000CD2A9, 0x00027EB6                  # both worn or p
 FILE_BOX, BIG_FILE_BOX, OLD_FILE_BOX, WOOD_BOX, AMMO_BOX = 0x000FD395, 0x000FD396, 0x0003A9ED, 0x00139F9C, 0x0022BC82         # cardboard, wood, metal
 WOOD_CRATE, BEER_CRATE, BREAD_BOX = 0x000211F6, 0x001AE1F4, 0x0002018D
 # The game's items as scenery of ours: nothing to pick up. A number never changes its thing: add at the end.
-SCENERY = {name: 0x03000D40 + i for i, name in enumerate((
+SCENERY = {name: 0x04000D40 + i for i, name in enumerate((
     "Protectron", "Handy", "Sentry", "Eyebot", "Rocket", "Car", "Wrench", "Wrench3", "Screwdriver", "Hammer", "Blowtorch", "OilCan", "Circuit", "Clipboard",
     "T45Helmet", "T51Helmet", "T60Helmet", "Schematic", "Display"))}
-SCENERY.update({name: 0x03000D80 + i for i, name in enumerate((           # a second run of numbers: STORAGE sits after the first
+SCENERY.update({name: 0x04000D80 + i for i, name in enumerate((           # a second run of numbers: STORAGE sits after the first
     "Paint", "PaintYellow", "Battery", "AntiFreeze", "Coolant", "Turpentine", "Abraxo", "Parts1", "Parts2", "Sensor", "DuctTape", "CoffeeTin", "Beans", "Cram",
     "Cup", "SugarBombs", "Blamco", "Crisps", "Plate", "Bowl", "Examiner", "Cauterizer", "SynthChip", "Spanner", "Thistle", "FeverBlossom1", "FeverBlossom2"))})
 ITEMS = {"Paint": 0x00059B3B, "PaintYellow": 0x0001D95B, "Battery": 0x001AAD69, "AntiFreeze": 0x00060E73, "Coolant": 0x000C437F, "Turpentine": 0x00059B1E,
@@ -191,8 +191,8 @@ def light(own, what, at, reach, fade, day=False):
 
 
 # What somebody has been wiping down (owner: old, with wear and tear, but cleaner): models/makeclean.py's materials instead of the game's, on these references only.
-CLEAN = 0x03000D65
-TRAINING_AT_HOME = 0x03000C72                            # the training tape in the room, from the tapes' block of ids
+CLEAN = 0x04000D65
+TRAINING_AT_HOME = 0x04000C72                            # the training tape in the room, from the tapes' block of ids
 CLEANED = (("setdressing\\garage\\garagecabinet01", "GarageCabinet"), ("setdressing\\workstations\\workstationcookinga01", "Stove"),
            ("setdressing\\workstations\\workstationcookingb01", "StoveTop"), ("setdressing\\workstations\\workstationchemistrya01", "ChemistryBench"),
            ("setdressing\\workstations\\workstationchemistrya02", "ChemistrySet"), ("dlc05\\setdressing\\padisplay\\dlc05_padisplay01", "Display"),
@@ -205,9 +205,9 @@ def swap():
 
 
 # Storage: our own empty copies, because the game's restock, which can wipe what the player put in. (base, reference, copied from, name, where, turn, size).
-STORAGE = [(0x03000D60, 0x03000D70, 0x00049DA0, "Storage Cabinet", (273, 2.5, 0), 90, 0.9),         # at the end of the chemistry station; a tenth smaller, to keep the way to the trapdoor
-           (0x03000D61, 0x03000D71, 0x00049D9C, "Wall Cabinet", (-60, NORTH, 152), 0, None),        # over the round table
-           (0x03000D62, 0x03000D72, 0x00175500, "Footlocker", (-252, 9, 0), 180, None)]              # at the foot of the bed
+STORAGE = [(0x04000D60, 0x04000D70, 0x00049DA0, "Storage Cabinet", (273, 2.5, 0), 90, 0.9),         # at the end of the chemistry station; a tenth smaller, to keep the way to the trapdoor
+           (0x04000D61, 0x04000D71, 0x00049D9C, "Wall Cabinet", (-60, NORTH, 152), 0, None),        # over the round table
+           (0x04000D62, 0x04000D72, 0x00175500, "Footlocker", (-252, 9, 0), 180, None)]              # at the foot of the bed
 
 
 def containers():

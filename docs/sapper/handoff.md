@@ -22,4 +22,4 @@ Play the checklist in the [sheet](sheet.md).
 - Should cars light up? A street has many.
 - The words in [`text.md`](text.md) are a first draft.
 
-New ids: next free in Sapper's block is `0x03000A06`.
+New ids: next free in Sapper's block is `0x04000A06`.

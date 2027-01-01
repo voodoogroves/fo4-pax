@@ -16,7 +16,7 @@
 
 **Material:** Minuteman: +1 Charisma, needs all six pieces on.
 
-Why: it protects the people. A small bonus on purpose: this is the toughest suit (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Minuteman` `0x0023AB90`. Built 2026-12-26 (`build/materials.py`, `0x03000B65`), not played.
+Why: it protects the people. A small bonus on purpose: this is the toughest suit (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Minuteman` `0x0023AB90`. Built 2026-12-26 (`build/materials.py`, `0x04000B65`), not played.
 
 No tether: every piece works without the Bulwark torso.
 

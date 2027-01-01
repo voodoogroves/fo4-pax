@@ -34,7 +34,7 @@ Names other than the first two, and all requirements and points, are proposed. T
 
 **Making it a training (untested, both depend on it):** those mods are always on. Subgraph entries can ask for a keyword on the actor (`SAKD`), so our copies would ask for one that learning the training gives you. That should also keep settlers in power armor away from beds and benches.
 
-**It edits the power armor race,** which `attachments/notes.md` says PAX should not do: only one mod's edit wins. Proposed: a small optional plugin of its own, so PAX stays clean.
+**It edits the power armor race,** where only one mod's edit wins. It is in PAX itself and not a plugin beside it (owner, 2026-12-31).
 
 ## Keyed Ignition and Core Return
 
@@ -60,6 +60,8 @@ Names other than the first two, and all requirements and points, are proposed. T
 
 - **Prior art needs F4SE:** Power Armor Recall System (Nexus 108813) lists it as a requirement. It takes 3 to 25% of the parked suit's core, more from farther away, with a 3 minute cooldown. So ours would have to find its own way, or be dropped.
 - **To find:** remembering the last frame, moving it with its pieces and core intact from a place that is not loaded, and draining part of a core (Kaiju's notes ask that too).
+
+**Built into PAX 2026-12-31, not played there yet:** At Ease and Fine Manipulation (`build/furniture.py`), with the Nuka mixer and the robot workbench (owner). The test plugin they came from is gone from the repo (branch `feature/training-prices` has it).
 
 ## The first test: played 2026-12-31, it works
 

@@ -62,7 +62,7 @@ Function Give() global
 	Game.GetPlayer().AddItem(Ours(0xC0F))
 EndFunction
 
-; Console, for testing: the six vanilla perks the trainings need.
+; Console, for testing: the eight vanilla perks the trainings need.
 Function GiveNeeds() global
 	Need(0x4C92D)
 	Need(0x65DF9)
@@ -70,6 +70,8 @@ Function GiveNeeds() global
 	Need(0x4C92A)
 	Need(0xCA99D)
 	Need(0x4A0D6)
+	Need(0x4B24E)
+	Need(0x4B254)
 EndFunction
 
 Function Need(int perkId) global
@@ -80,7 +82,7 @@ Function Need(int perkId) global
 	endif
 EndFunction
 
-; Console, for testing: take all six back, for their full price (build/training.py, PRICE).
+; Console, for testing: take all eight back, for their full price (build/training.py, PRICE).
 Function Reset() global
 	Forget(0xC00, 1)
 	Forget(0xC01, 1)
@@ -88,6 +90,8 @@ Function Reset() global
 	Forget(0xC03, 1)
 	Forget(0xC04, 1)
 	Forget(0xC40, 2)
+	Forget(0xC7E, 1)
+	Forget(0xC7F, 1)
 	Status()
 EndFunction
 
@@ -103,5 +107,5 @@ EndFunction
 ; Console: what is learned.
 Function Status() global
 	Actor player = Game.GetPlayer()
-	Debug.MessageBox("Dividends " + Dividends().GetValueInt() + ". Stability " + player.HasPerk(Ours(0xC00) as Perk) + ", Crushing " + player.HasPerk(Ours(0xC01) as Perk) + ", Blast " + player.HasPerk(Ours(0xC3F) as Perk) + ", Servo " + player.HasPerk(Ours(0xC03) as Perk) + ", Fire " + player.HasPerk(Ours(0xC04) as Perk) + ", Looming " + player.HasPerk(Ours(0xC40) as Perk) + ". In power armor " + player.IsInPowerArmor())
+	Debug.MessageBox("Dividends " + Dividends().GetValueInt() + ". Stability " + player.HasPerk(Ours(0xC00) as Perk) + ", Crushing " + player.HasPerk(Ours(0xC01) as Perk) + ", Blast " + player.HasPerk(Ours(0xC3F) as Perk) + ", Servo " + player.HasPerk(Ours(0xC03) as Perk) + ", Fire " + player.HasPerk(Ours(0xC04) as Perk) + ", Looming " + player.HasPerk(Ours(0xC40) as Perk) + ", At Ease " + player.HasPerk(Ours(0xC7E) as Perk) + ", Fine " + player.HasPerk(Ours(0xC7F) as Perk) + ". In power armor " + player.IsInPowerArmor())
 EndFunction

@@ -16,7 +16,7 @@
 
 **Material:** Military: +1 Strength, needs all six pieces on.
 
-Why: war paint, and it hits harder (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T60_Material_Military` `0x001979A8`. Built 2026-12-26 (`build/materials.py`, `0x03000B66`), not played.
+Why: war paint, and it hits harder (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T60_Material_Military` `0x001979A8`. Built 2026-12-26 (`build/materials.py`, `0x04000B66`), not played.
 
 No tether: every piece works without the Berserker torso. The helmet also has its red headlamp.
 

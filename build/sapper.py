@@ -10,9 +10,9 @@ which materials.py swaps for his own.
   - left leg: Dense, in our copy of its Lining E; right leg: the T-45's own Calibrated Shocks;
   - all six on: +1 Endurance (`endurance`, the game's Strength paint turned to the Endurance values vanilla has and never uses).
 Recipes: the T-45 piece, the vanilla recipes of its lining and mods, and what it wears.
-Ids: 0x03000955 to 0x03000958 (the torso's, and the naming rules for all six), then Sapper's block, 0x030009E0 to 0x03000A1F; never reused.
-Retired: 0x030009F0 (Kinetic Dynamo), 0x030009F1 to F5 (Handy, the T-51 suit's tool damage, until 2026-12-31), 0x030009F9 (the sight's test looks), 0x030009FA (Optimized
-Servos), 0x030009FE and FF (a test, in git at 00e2b91).
+Ids: 0x04000955 to 0x04000958 (the torso's, and the naming rules for all six), then Sapper's block, 0x040009E0 to 0x04000A1F; never reused.
+Retired: 0x040009F0 (Kinetic Dynamo), 0x040009F1 to F5 (Handy, the T-51 suit's tool damage, until 2026-12-31), 0x040009F9 (the sight's test looks), 0x040009FA (Optimized
+Servos), 0x040009FE and FF (a test, in git at 00e2b91).
 """
 import struct
 
@@ -25,12 +25,12 @@ from juggernaut import DENSE_COST
 from supert45 import LINING_A, LINING_C, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES as T45
 
 TEXT = settext.read_text("sapper")
-NAMING, DENSE_LINING = 0x03000958, 0x030009EF
+NAMING, DENSE_LINING = 0x04000958, 0x040009EF
 LINING = {**LINING_C, "left leg": 0x182D19, "right leg": 0x182D19}      # Lining E on the legs: blasts mostly hit those (owner, 2026-12-31)
-SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x030009F6, 0x030009F7, 0x030009F8
-BLANKET_PERK, BLANKET_EFFECT, BLANKET_SPELL = 0x030009FB, 0x030009FC, 0x030009FD      # the script asks for the spell by number
-DROP_EFFECT, DROP_ENCH, COVER_EFFECT, COVER_ENCH = 0x03000A00, 0x03000A01, 0x03000A02, 0x03000A03
-RELOAD_ENCH, ENDURANCE = 0x03000A04, 0x03000A05
+SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x040009F6, 0x040009F7, 0x040009F8
+BLANKET_PERK, BLANKET_EFFECT, BLANKET_SPELL = 0x040009FB, 0x040009FC, 0x040009FD      # the script asks for the spell by number
+DROP_EFFECT, DROP_ENCH, COVER_EFFECT, COVER_ENCH = 0x04000A00, 0x04000A01, 0x04000A02, 0x04000A03
+RELOAD_ENCH, ENDURANCE = 0x04000A04, 0x04000A05
 RELOAD = 0.15                                              # as Scrappy's; proposed
 SHOCKS, MEDIC_PUMP, DENSE = 0x1D0270, 0x1D0329, 0x245B14    # the T-45's Calibrated Shocks and Medic Pump (only for the torso's price); Dense
 # the blanket: Dense's perk; its effect; an effect cast on a friend, and a plain spell (build/pharos.py)
@@ -46,12 +46,12 @@ CLOTH, LEATHER, SPRINGS = 0x1223C7, 0x1FAAE, 0x1FABC      # components: the padd
 
 # section of text.md: editor id, our model mod, the piece, its recipe, model, Misc mod, whose recipes the mods cost, worn enchantment, extra parts
 PIECES = {
-    "torso": ("PAXSapperTorso", 0x03000955, 0x03000956, 0x03000957, "SapperTorso", None, (MEDIC_PUMP,), DROP_ENCH, ((FRAG_GRENADE, 3), (CLOTH, 10), (LEATHER, 4))),
-    "left arm": ("PAXSapperArmLeft", 0x030009E0, 0x030009E1, 0x030009E2, "SapperLeftArm", None, (), RELOAD_ENCH, ((CLOTH, 6), (LEATHER, 3), (SPRINGS, 4))),
-    "right arm": ("PAXSapperArmRight", 0x030009E3, 0x030009E4, 0x030009E5, "SapperRightArm", None, (DENSE_COST,), COVER_ENCH, ((CLOTH, 6), (LEATHER, 3))),
-    "left leg": ("PAXSapperLegLeft", 0x030009E6, 0x030009E7, 0x030009E8, "SapperLeftLeg", None, (DENSE_COST,), None, ((CLOTH, 8), (LEATHER, 3))),
-    "right leg": ("PAXSapperLegRight", 0x030009E9, 0x030009EA, 0x030009EB, "SapperRightLeg", SHOCKS, (SHOCKS,), None, ((CLOTH, 8), (LEATHER, 3))),
-    "helmet": ("PAXSapperHelmet", 0x030009EC, 0x030009ED, 0x030009EE, "SapperHelmet", None, (), SIGHT_ENCH, ())}
+    "torso": ("PAXSapperTorso", 0x04000955, 0x04000956, 0x04000957, "SapperTorso", None, (MEDIC_PUMP,), DROP_ENCH, ((FRAG_GRENADE, 3), (CLOTH, 10), (LEATHER, 4))),
+    "left arm": ("PAXSapperArmLeft", 0x040009E0, 0x040009E1, 0x040009E2, "SapperLeftArm", None, (), RELOAD_ENCH, ((CLOTH, 6), (LEATHER, 3), (SPRINGS, 4))),
+    "right arm": ("PAXSapperArmRight", 0x040009E3, 0x040009E4, 0x040009E5, "SapperRightArm", None, (DENSE_COST,), COVER_ENCH, ((CLOTH, 6), (LEATHER, 3))),
+    "left leg": ("PAXSapperLegLeft", 0x040009E6, 0x040009E7, 0x040009E8, "SapperLeftLeg", None, (DENSE_COST,), None, ((CLOTH, 8), (LEATHER, 3))),
+    "right leg": ("PAXSapperLegRight", 0x040009E9, 0x040009EA, 0x040009EB, "SapperRightLeg", SHOCKS, (SHOCKS,), None, ((CLOTH, 8), (LEATHER, 3))),
+    "helmet": ("PAXSapperHelmet", 0x040009EC, 0x040009ED, 0x040009EE, "SapperHelmet", None, (), SIGHT_ENCH, ())}
 
 
 def dense_lining():

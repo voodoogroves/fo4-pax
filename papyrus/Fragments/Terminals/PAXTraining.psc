@@ -48,3 +48,19 @@ PAX:Training.Learn(0xC40, 2)
 ;END CODE
 EndFunction
 ;END FRAGMENT
+
+;BEGIN FRAGMENT Fragment_Terminal_07
+Function Fragment_Terminal_07(ObjectReference akTerminalRef)
+;BEGIN CODE
+PAX:Training.Learn(0xC7E, 1)
+;END CODE
+EndFunction
+;END FRAGMENT
+
+;BEGIN FRAGMENT Fragment_Terminal_08
+Function Fragment_Terminal_08(ObjectReference akTerminalRef)
+;BEGIN CODE
+PAX:Training.Learn(0xC7F, 1)
+;END CODE
+EndFunction
+;END FRAGMENT

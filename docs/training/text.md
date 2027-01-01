@@ -47,3 +47,13 @@ abilities: No damage from burning or from fire on the ground. A flamer's direct 
 name: Looming Presence
 description: Seven feet of steel gets people listening. In power armor, you persuade people more often, and more still with Heavy Gunner 2 and 3.
 abilities: Persuasion chance +5, then +10 and +15 with Heavy Gunner 2 and 3. Half of Lady Killer, but on everyone. Off where Lady Killer or Black Widow already works.
+
+## at ease
+name: At Ease
+description: The best bed is the one you don't have to undress for. In power armor, you can sleep in beds and sleeping bags.
+abilities: Sleep in any bed in the suit, with the usual rest bonus. You wake up in first person. Chairs still say no.
+
+## fine manipulation
+name: Fine Manipulation
+description: Big hands, light touch. In power armor, you can use crafting benches. Craft stays grayed out, but it works.
+abilities: Every crafting bench but the power armor station, the Nuka mixer and the robot workbench too. You step out in first person.
