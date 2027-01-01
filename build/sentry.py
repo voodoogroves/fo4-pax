@@ -4,8 +4,7 @@ locked mods and recipes. Standard library. What each piece does: docs/sentry/she
 
 Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.py: PAX\\Armor\\Sentry*.nif), the matching name
 ("T-60" reads "Bulwark") and a default combination of vanilla mods, locked the Cherry Bomb way (build/cherrybomb.py `piece`):
-  - the Misc slot holds a power armor mod where the piece has one (torso the T-60's own Medic Pump; right arm Optimized Bracers; left leg Kinetic Dynamo,
-    our copy of the T-60 torso mod made to fit a leg, `CLONES`), else the null one (`SLOT`);
+  - the Misc slot holds a power armor mod where the piece has one (torso the T-60's own Medic Pump; right arm Optimized Bracers), else the null one (`SLOT`);
   - our own effects sit on the worn enchantment (`WORN`): helmet block taunt, left arm Guardian, right leg the stagger reduction build/berserker.py makes;
   - Lining F replaces the lining (`LINING_F`, our copies in `LINING_OWN`; the left leg's also carries vanilla's Dense, `with_dense`); the material is
     the plain null one;
@@ -14,7 +13,7 @@ Nothing is tethered to the torso (dropped by the owner, 2026-12-24).
 Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, and `EXTRAS`.
 Ids `0x03000990` to `0x030009B2` and `0x03000A6B` to `0x03000A71`, never reused. Retired: `0x030009B1` (the resistance spell), `0x03000A60` to
 `0x03000A62` (the tether's marker keyword and two enchantments), `0x03000A6D` to `0x03000A6F` (the shield's perk, effect and enchantment).
-`0x03000A6C`, the Medic Pump on a leg, is on no new piece since 2026-12-31 but stays in the plugin: right legs already crafted hold it.
+`0x03000A6B` and `0x03000A6C`, Kinetic Dynamo and Medic Pump on a leg (`CLONES`), are on no new piece since 2026-12-31 but stay in the plugin: legs already crafted hold them.
 """
 import struct
 from pathlib import Path
@@ -65,7 +64,7 @@ HEADLAMP_VANILLA = 0x19B652                                       # PA_T60_Helme
 HEADLAMP = 0x030009B2        # our copy of that mod with the T-60 bright lamp's own model (vanilla points the T-60 mod at the T-45 lamp, which lit 90 degrees off in third person)
 HEADLAMP_MODEL = "Actors\\PowerArmor\\CharacterAssets\\Mods\\PA_T60_HeadLampBright.nif"
 MISC_NULL = 0x77D3A                                       # PA_Misc_Null
-# The T-60 torso's mods on a leg: our id: (vanilla mod to copy, vanilla mod whose target keywords it takes, editor id). Cherry Bomb's pattern.
+# The T-60 torso's mods on a leg, kept only for legs already crafted: our id: (vanilla mod to copy, vanilla mod whose target keywords it takes, editor id). Cherry Bomb's pattern.
 KINETIC_LEG, MEDIC_LEG = 0x03000A6B, 0x03000A6C
 CLONES = {KINETIC_LEG: (0x70517, 0x1D026F, "PAXSentryLegKinetic"),       # PA_T60_Torso_Misc_Kinetic, PA_T60_Leg_Misc_Carry
           MEDIC_LEG: (0x18103F, 0x1D026F, "PAXSentryLegMedicPump")}      # PA_T60_Torso_Misc_MedicPump
@@ -73,7 +72,7 @@ CLONE_WORDS = {KINETIC_LEG: {"FULL": "Kinetic Dynamo", "DESC": "Taking damage re
                MEDIC_LEG: {"FULL": "Medic Pump", "DESC": "Detects hits during combat and automatically uses a Stimpak when Health is low."}}
 MEDIC_TORSO = 0x18103F                                    # PA_T60_Torso_Misc_MedicPump
 SLOT = {"PAXSentryTorso": MEDIC_TORSO, "PAXSentryArmLeft": MISC_NULL, "PAXSentryHelm": MISC_NULL,
-        "PAXSentryLegLeft": KINETIC_LEG, "PAXSentryLegRight": MISC_NULL,
+        "PAXSentryLegLeft": MISC_NULL, "PAXSentryLegRight": MISC_NULL,
         "PAXSentryArmRight": 0x1CFE4A}                    # PA_T60_Arm_Misc_Optimized: Optimized Bracers (cheaper power attacks)
 # Recipe (owner, 2026-12-19 and 2026-12-24): the T-60 piece, the vanilla recipes of its Misc mod, Lining F and (legs, `PRICED`) Dense or Pneumatic, extra steel on the shield arm, and one
 # Blood Pack on the helmet for the taunt.
@@ -189,9 +188,6 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
             else text("DESC", words["lining description"]) if t == "DESC"
             else sub("DATA", with_dense(d)) if t == "DATA" and edid == "PAXSentryLegLeft" else sub(t, d) for t, d in vanilla("OMOD", LINING_F[edid]))))
     misc = SLOT[edid]
-    cost = misc
-    if misc in CLONES:
-        cost = CLONES[misc][0]                            # the recipe asks what the vanilla torso mod costs
     included = [OMOD_ID, lining, misc, MATERIAL_NULL] + ([HEADLAMP] if edid == "PAXSentryHelm" else [])   # the lamp is its own mod: without it the light works and nothing shows
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
                    + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
@@ -219,7 +215,7 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
     if edid in WORN:
         body.append(u32("EITM", WORN[edid]))
     armo = record("ARMO", ARMO_ID, b"".join(body))
-    total, perks = mod_costs({cost, LINING_F[edid]} | ({PRICED[edid]} if edid in PRICED else set()))
+    total, perks = mod_costs({misc, LINING_F[edid]} | ({PRICED[edid]} if edid in PRICED else set()))
     for item, n in EXTRAS.get(edid, ()):
         total[item] = total.get(item, 0) + n
     parts = [(vanilla_piece, 1)] + sorted(total.items())

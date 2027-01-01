@@ -57,7 +57,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 
 | Suit | Helmet | Torso | Left arm | Right arm | Left leg | Right leg |
 |---|---|---|---|---|---|---|
-| **Bulwark** (moved 2026-12-31, owner) | Block taunt | Medic Pump | Guardian: a block in combat heals allies nearby a little | Optimized Bracers | Kinetic Dynamo, Dense | Stacking stagger reduction |
+| **Bulwark** (moved 2026-12-31, owner) | Block taunt | Medic Pump | Guardian: a block in combat heals allies nearby a little | Optimized Bracers | Dense | Stacking stagger reduction |
 | **Berserker** | War cry, +10% melee damage for 10 s | Reactive Plates (was Welded Rebar until 2026-12-28, owner) | Optimized Bracers | Optimized Bracers | Optimized Servos (owner, 2026-12-31) | Optimized Servos |
 | **Big Brother** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Braced | +1 Strength | +1 Strength | +1 Strength |
 | **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |

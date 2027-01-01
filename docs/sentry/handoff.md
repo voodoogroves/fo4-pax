@@ -3,7 +3,7 @@
 Phase: Prototype
 Updated: 2026-12-31. Branch `feature/second-look-moves`.
 
-- **Moved round 2026-12-31 (owner), built and read back, not played:** Guardian to the left arm (Braced is gone), Medic Pump to the torso, Dense on the left leg beside Kinetic Dynamo, Pneumatic on the right leg. Open: does Kinetic Dynamo stay with Dense?
+- **Moved round 2026-12-31 (owner), built and read back, not played:** Guardian to the left arm (Braced is gone), Medic Pump to the torso, Dense on the left leg in place of Kinetic Dynamo, Pneumatic on the right leg.
 - **Before that:** every piece was read back from the plugin. **Played and working (2026-12-24):** Guardian's heal, the taunt from the helmet, Kinetic Dynamo and Medic Pump from the legs. The left arm is now vanilla's Braced instead of our own shield perk, and reads 15 in game (0 without it). The tether is out. Models and look did not change.
 - **Files:** `build/sentry.py`, `models/writesentry.py`, `papyrus/PAX/SentryTaunt.psc` (helmet), `papyrus/PAX/SentryGuardian.psc` (left arm); quick build `build/sentry-quick.sh`
 - **Words and abilities:** [`text.md`](text.md), the owner edits it; `build/text-quick.sh` puts the words in the game. Compare its `abilities` lines with the sheet at the start of a session; where they differ, the owner changed something.

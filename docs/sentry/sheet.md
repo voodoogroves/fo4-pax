@@ -9,7 +9,7 @@
 | Torso | Medic Pump | The T-60 torso's own vanilla mod; was on the right leg |
 | Left arm | **Guardian:** every block in combat heals everyone nearby who is not hostile, 10% of their full health | Our script; was on the torso. Braced is gone |
 | Right arm | Optimized Bracers | Its own slot; no change |
-| Left leg | Kinetic Dynamo and Dense (half damage from explosions) | A torso mod, moved; Dense is in the lining, as on Sapper's left leg |
+| Left leg | Dense: half damage from explosions | In the lining, as on Sapper's left leg. Kinetic Dynamo is gone (owner, 2026-12-31) |
 | Right leg | Pneumatic: one step less stagger, and it adds to the training | Our own copy, the same record as Aegis's right leg |
 
 **Numbers:** Lining F, health +50%. The defense is the armor itself; the taunt gives no resistance.
@@ -27,7 +27,7 @@ Starting guesses. **(owner)** was said by the owner; **(proposed)** has not been
 - **Guardian heals** companions, settlers, faction members and bystanders (owner). It does not heal the wearer; Medic Pump does that (proposed).
 - **Guardian goes off** on every block, only while you are in combat, and heals 10% of each person's full health (owner, 2026-12-24; raised from 5% after the first test). No cooldown: blocking is slow enough by itself. It uses the block detection the taunt already has. This replaces "when you are hit" in the first plan.
 - **Guardian's reach** is 14 m, like the taunt (proposed).
-- **Guardian is on the shield arm since 2026-12-31 (owner),** so another suit's torso can be worn with it. Whether Kinetic Dynamo stays beside Dense is the assistant's reading of "add dense to left leg".
+- **Guardian is on the shield arm since 2026-12-31 (owner),** so another suit's torso can be worn with it.
 - **Before that, the shield arm was Braced, at vanilla strength** (owner, 2026-12-24). It replaces our own 15% cut, which showed no benefit in the tests ([`notes.md`](notes.md), "Shield tests"). It helps with melee hits that push through a block; a clean block already makes the attacker recoil and costs nothing. It is not for bullets.
 
 ## Gaps
@@ -52,7 +52,6 @@ Test numbers are from [`../balance-pass.md`](../balance-pass.md), "To test befor
 - [ ] Guardian heals a companion and a settler, does not heal enemies, and does not turn anyone hostile
 - [ ] Guardian does nothing out of combat
 - [ ] Guardian and the taunt both go off on the same block, and 10% a block feels right
-- [x] Kinetic Dynamo gives AP when you are hit (2026-12-24)
 - [ ] The helmet cap's rust-orange slivers are gone
 - [ ] The material works: +1 Charisma, needs all six pieces on
 - [ ] "Done means" list in the production spec

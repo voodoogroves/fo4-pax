@@ -36,8 +36,8 @@ lining name: Lining F
 
 ## left leg
 name: Bulwark Left Leg
-description: Sentry bot plating over the shin. Kinetic Dynamo: getting hit gives you back AP, and you'll be getting hit. Dense, so explosions hurt less.
-abilities: Kinetic Dynamo. Dense: half damage from explosions.
+description: Sentry bot plating over the shin. Dense, so explosions hurt less.
+abilities: Dense: half damage from explosions.
 lining name: Lining F, Dense
 lining description: Lining F armor with Dense plating: explosions hurt less.
 
