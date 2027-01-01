@@ -3,7 +3,7 @@
 
   python3 -I -B build/test/build_king.py OUT.esp
 
-The pieces are copied from the vanilla T-60 (armor list A): only the name, the words and the model differ; the legs differ in color alone. Two suits to compare: Chapel, and Grave with a cleaner yellow. The helmet has no headlamp yet: the
+The pieces are copied from the vanilla T-60 (armor list A): only the name, the words and the model differ; the legs differ in color alone. Two suits to compare: Chapel and Grave, in two stones. The helmet has no headlamp yet: the
 T-60's would stand on the hood. The armor is a fixed stone, so T-60 paint does not show. Each costs 1 steel, in the "PAX3" tab of the chemistry station. A light plugin on Fallout4.esm alone; the hood and
 parts of the crown use textures from Nuka-World and Automatron. Ids 0x01000800 to 0x0100082A. Standard library.
 """

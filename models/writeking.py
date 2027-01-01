@@ -5,7 +5,7 @@ iron crown (mockup_kingcrown.py) in place of the T-60's helmet. Standard library
   python3 -I models/writeking.py OUTDIR
 
 OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,HelmetIvory,HelmetWorn,HelmetChrome,LeftLeg,RightLeg,...Grave}.nif with their materials and textures. The legs are the game's own, in stone.
-Two suits to compare (`SUITS`): chapel stone with the first yellow, and, with "Grave" at the end of their names, grave stone with a cleaner yellow and the chrome face.
+Two suits to compare (`SUITS`): chapel stone, and, with "Grave" at the end of their names, grave stone with the chrome face. Both in the cleaner yellow (the owner's pick).
 Torso and arms: the vanilla blocks stay byte for byte, but for the root's child list; each cloth's points are stored near one bone and shared among the bones its
 `share` names, and bones the vanilla piece lacks are added as nodes at the root. Helmet: the vanilla shapes keep one tiny triangle each (writepal.py `emptied`), and
 everything rides HEAD. First person: the left arm has the forearm wrap, fitted to the shorter first-person plate; there is no first-person torso, as on our other suits.
@@ -36,7 +36,7 @@ STONE = runpy.run_path(os.path.join(HERE, "kingstone.py"))
 PARTS = {stem: piece.capitalize() for piece, (stem, _) in STONE["PIECES"].items()}
 # Two suits to compare (owner, 2027-01-01): the end of the file names -> its stone, and its yellow. The tent cloth is gray and halves every color, so the cleaner yellow
 # is past 255: brighter, and less red. (Average on the suit: mustard 113, 84, 28; clean 137, 110, 40. 322, 276, 92 was tried: a raincoat.)
-SUITS = {"": ("chapel", ""), "Grave": ("grave", "Clean")}
+SUITS = {"": ("chapel", "Clean"), "Grave": ("grave", "Clean")}
 CLEAN = {"Yellow": (268, 222, 88), "Under": (234, 190, 76), "Belt": (206, 162, 70)}
 CLOTHS, METALS = {}, {}                                    # material name -> what it is made from
 

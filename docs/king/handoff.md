@@ -19,11 +19,11 @@ Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 | Fabric clips into the torso in places, or has hard edges | The chest cloth lies on the plate and the handles stick out through it; its top edge is torn and sags; the left back strip starts clear of the pipe; loose sheets behind the neck are gone |
 | The back piece sticks out; it could just hang down | It falls in toward the legs below the belt (`HANG` in `models/mockup_kingcloth.py`), about 5 units closer at the hem (measured). Still on the hatch |
 
-**Two suits in stone to compare (2027-01-01), built and installed in `PAX3`, not seen in the game yet.** The owner does not mind the pale stone, and wants "a bit more yellow and less mustard" if it is the dark one:
+**Two suits in stone to compare (2027-01-01), seen in the game.** The owner: Grave's yellow is the better one, the cracks look good, dirty chrome is "mostly awesome" for what it does with light. So Chapel now has that yellow too: installed, not seen in the game yet. Which stone is still open:
 
 | Suit | Stone | Yellow | Crowns |
 |---|---|---|---|
-| Chapel (the old pieces, same ids) | Pale limestone | The first one | All three faces |
+| Chapel (the old pieces, same ids) | Pale limestone | The same as Grave (the first, mustard one is dropped) | All three faces |
 | Grave (new pieces, files ending in `Grave`) | Dirty gray-green marble | Cleaner: brighter, less red (`CLEAN` in `models/writeking.py`) | Dirty chrome |
 
 The stone (`models/kingstone.py`) has cracks cut into the relief, no mirror and little shine. Slate, the third one drawn, was not built.
