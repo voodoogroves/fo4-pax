@@ -62,6 +62,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - Proposed: a trimmed T-60 helmet. The crown is the Sign: two tall spires behind, two short ones in front, slightly wider. The mask covers the whole front, snout and lamp too: smooth, pale, dark eye holes, no mouth. Check the first-person view.
 
 ### Glow in the cracks
+- **Newer, and it wins over the lines below (owner, 2027-01-01): always gold to start,** seen in the game and "amazing". Maybe a brief flash of another color when that color is triggered. The changing aura is unsettled; mechanics get their own session. State: [`handoff.md`](handoff.md).
 - **Yes, if we can (owner).** Proposed: gray stone until a fight starts, then the cracks glow in the color that is coming next.
 - A glow limited to chosen parts by a glow map worked on the Assaultron suit; as cracks on power armor it is untried ([`../whisperer/notes.md`](../whisperer/notes.md), "Glowing cracks"). It does not light its surroundings.
 - **Test early: changing its color during a fight.** If that fails, the cracks keep one color, and the screen edges and whispers tell what is next.
