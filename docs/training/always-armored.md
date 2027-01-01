@@ -61,7 +61,7 @@ Names other than the first two, and all requirements and points, are proposed. T
 - **Prior art needs F4SE:** Power Armor Recall System (Nexus 108813) lists it as a requirement. It takes 3 to 25% of the parked suit's core, more from farther away, with a 3 minute cooldown. So ours would have to find its own way, or be dropped.
 - **To find:** remembering the last frame, moving it with its pieces and core intact from a place that is not loaded, and draining part of a core (Kaiju's notes ask that too).
 
-**Built into PAX and played, 2026-12-31 (owner): bought with Peace Dividends, and then stations and beds work in the suit.** Not reported: the robot workbench, the Nuka mixer, and first person on the way out in this build. At Ease and Fine Manipulation (`build/furniture.py`), with the Nuka mixer and the robot workbench (owner). The test plugin they came from is gone from the repo (its history has it).
+**Built into PAX and played, 2026-12-31 (owner): bought with Peace Dividends, and then stations and beds work in the suit.** The robot workbench works and lets you out, same day. Not reported: the Nuka mixer, and first person on the way out in this build. At Ease and Fine Manipulation (`build/furniture.py`), with the Nuka mixer and the robot workbench (owner). The test plugin they came from is gone from the repo (its history has it).
 
 ## The first test: played 2026-12-31, it works
 
