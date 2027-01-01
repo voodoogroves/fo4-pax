@@ -144,7 +144,8 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 | Right leg | Stagger reduction | Empty (owner) |
 
 - **A real T-51 with Pax's system on top (owner):** the only things the player cannot choose are the material and Pax's own slots ("Built in" above). The regular mod slots all start with nothing in them and take T-51 mods and ours; the headlamp color and other options are free too.
-  - Proposed: the list allows every normal T-51 mod plus ours (Sealed Suit, stagger on a block, stagger on a bash) and names only what is left out. Open: whether Jet Pack and Overdrive Servos stay out, as in [`mods.md`](mods.md). The lining starts at F.
+  - **Every normal T-51 mod is allowed, Jet Pack and Overdrive Servos included (owner):** a Jet Pack instead of Kinetic Dynamo or Medic Pump is a foolish choice here, but the player's. Plus ours: Sealed Suit, stagger on a block, stagger on a bash. The lining starts at F (proposed).
+  - To check: a Jet Pack's model against the back launchers, drums and fusion cores.
   - To check: lamp colors. The lamp sits on the chest, and our red one was never seen lit.
 - **The marking answers, it does not scout (owner):** it marks whoever is hurting you. Recon Sensors mark before the fight, so the two do not repeat each other.
 - **AP is the shield's power (owner):** it limits the whole suit, so the suit wants more of it: Kinetic Dynamo on the torso, Kinetic Servos on the legs. Sprinting and power attacks eat into it.

@@ -35,6 +35,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 - **What moved (owner):** Recall from the right leg and the long reach from the left leg. Stealth went from built in to preloaded. Why ours: the game's own mod drains 1 AP a second and cloaks only while you stand still, and most people mod it into this kind of cloak anyway.
 - **The night arm is gone (owner):** a preload fills the second slot and one regen is enough. With no night half there is no reason for our own version that works indoors.
 - **Legs (owner):** quicksilver, but not Cherry Bomb, who is flat-out fast on two Overdrives. A leg's choices are Optimized and Overdrive only, one of each to start, and players may swap them. One of each gives about 15% more sprint speed at the normal cost *(web, one player's test)*. It keeps the stealthy observer.
+- **Only the built-in column is locked (owner, 2027-01-01):** the preloads are suggestions. The torso takes our stealth, the game's own Stealth Boy mod, a Jet Pack or anything else an X-01 torso takes; the legs are no longer limited to Optimized and Overdrive.
 - **Watch the cloak:** two Kinetic Servos may give AP back about as fast as the cloak takes it (2 while moving), and a free cloak was too strong. If so, raise the drain, which is our own number, not the legs. Core Assembly shares the torso slot, so it can never be worn with the cloak.
 - **To check:** a second mod on a piece whose built-in is a moved vanilla mod (two servos on one leg); whether the long reach works from an arm as it did from the leg.
 
