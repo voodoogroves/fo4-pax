@@ -2,51 +2,56 @@
 
 One mod per piece, on top of the piece's own bonus. Why and how it unlocks: [`notes.md`](notes.md), "The system". Nothing here is built or tested. Started in chat, 2026-12-26; perks are the assistant's suggestions unless marked (owner), and most are still blank.
 
+**Since 2027-01-01** ([`notes.md`](notes.md), "The layout for PAX 2"): all six regular slots come empty and take T-51 mods and ours; the parts for Medic Pump and Kinetic Dynamo are found with the suit (owner). AP feeds the suit's reactions, so AP mods are its main build.
+
 To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Direction" is only a guide to what a build would pick.
 
-## Helmet (own bonus: return fire)
+## Helmet (own bonus: marks whoever shoots you)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
+| **Sealed Suit** | Defense | Ours, not built | | Poison resistance, breathing underwater, no radiation from food and drink |
+| Targeting HUD | Utility | Vanilla | | Living things glow |
 | Rusty Knuckles | Offense | Vanilla, moved | | Punches bleed |
-| Recon Sensors | Utility | Vanilla | | Marks what you aim at; the launchers fire at marks (planned, [`notes.md`](notes.md), "The system") |
-| Recon Sensors, reactive (owner; name open) | Defense | Ours, not built | | Marks whoever hits you with a ranged attack |
+| Recon Sensors | Utility | Vanilla | | Marks what you aim at; the launchers were to fire at marks, before the anti-missile plan. Marks before a fight; the suit's own marking answers whoever hurts you |
 | Tesla (owner) | Offense | As the X-02's helmet | | Makes the torso's aura stronger; does nothing without it |
 | Intimidation mod | Defense | Ours, not designed | Intimidation (owner) | Late game; Lady Killer / Black Widow leads into it |
 
-## Torso (own bonus: countermeasures)
+## Torso (own bonus: smoke and stagger burst)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
+| **Medic Pump** (owner) | Defense | Vanilla | | Parts found with the suit |
+| **Kinetic Dynamo** (owner) | Defense | Vanilla | | Hits give AP, which the launchers spend |
 | Motion-Assist Servos | Offense | Vanilla | | +2 Strength |
 | Tesla Coils (owner) | Offense | Vanilla | | The aura |
 | Core Assembly | Utility | Vanilla | | Faster AP |
 | Heavy jump, 2x (owner) | Utility | Ours, Pack Pouncer's way (`JumpHeightMult`, 3 there) | | On the torso like Pack Pouncer's leap (owner), so the two can never be worn together. **Played with the stat set by hand (owner, 2026-12-26): 3 sets off the power armor landing, 2 does not** |
-| Better Stimpak | Defense | Ours, not designed | Medic | Makes the countermeasures' Stimpak stronger |
 
-## Left arm (own bonus: ram plate)
+## Left arm (own bonus: launcher)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
+| **Stagger on a block** (owner) | Defense | Ours: the ram plate, built; the AP cost is not | | A blocked melee hit staggers everyone close in front. Costs AP |
 | Hydraulic Bracers (owner) | Offense | Vanilla | | |
 | Optimized Bracers | Offense | Vanilla | | Cheaper power attacks |
 | Tesla (owner) | Offense | Vanilla Tesla Bracers, to confirm | | Punches shock |
 | Sensor Array | Utility | Vanilla, moved | | More Perception |
 | Braced | Defense | Regular armor | | **Only if a shield is added** (owner, 2026-12-26); the ram plate is not one |
 
-## Right arm (own bonus: Reactive Plates)
+## Right arm (own bonus: launcher)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
+| **Stagger on a bash** (owner) | Defense | Ours, not built | | The same burst on a gun bash, the Shredder minigun included. Costs AP |
 | Hydraulic Bracers (owner) | Offense | Vanilla | | |
 | Optimized Bracers (owner) | Offense | Vanilla | | |
 | Tesla (owner) | Offense | As the left arm | | |
 | Ricochet mod | Defense | Ours, not designed | Ricochet | Late game |
 
-## Left leg (own bonus: Dense)
+## Left leg (own bonus: AP back faster while standing still)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
 | Explosive Vent | Offense | Vanilla | | |
 | Tesla (owner) | Offense | As the X-02's legs | | Yes on legs and helmet, like the X-02 (owner, 2026-12-26). Makes the torso's aura stronger; does nothing without it |
 | Calibrated Shocks | Utility | Vanilla | | Carry more |
 | Kinetic Servos (owner) | Utility | Vanilla | | AP comes back faster while moving |
-| Kinetic Dynamo | Defense | Vanilla, moved | | Hits give AP |
 
 ## Right leg (own bonus: stagger reduction)
 | Mod | Direction | From | Perk to ask for | Notes |
@@ -61,17 +66,14 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 
 | Stack | Pieces | Worry | First answer (proposed) |
 |---|---|---|---|
-| AP: Core Assembly, Kinetic Servos twice, Kinetic Dynamo | Torso, legs | Endless power attacks with Optimized Bracers | Both legs are spent on it, since Dynamo and Servos share the left leg. Play it before changing anything |
+| AP: Core Assembly or Kinetic Dynamo, and Kinetic Servos twice | Torso, legs | Endless power attacks with Optimized Bracers, and launchers that never run dry | Dynamo and Core Assembly share the torso, so never both; the launchers' AP cost is the first thing to raise. Play it before changing anything |
 | Tesla on every piece | All six | A strong aura | One aura that the other pieces boost, the X-02's way; it uses up every mod |
 | Two Explosive Vents and the 2x jump | Torso, legs | None: a jump at 2 does not set off the landing (owner, played 2026-12-26), so the vents still need a real drop | Keep both vents; keep the jump at 2, below 3 |
 | Damage cuts: Braced, countermeasures (25%), Dense, the Blast Drill training | Left arm, torso, left leg | Hard to kill already without mods | No more plain damage cuts on this list |
 | Two Hydraulic Bracers and Motion-Assist | Arms, torso | None: a vanilla suit can do it (owner) | Fine |
 
-## Not on this suit
-- **Jet Pack** (owner).
-- **Faster sprinting**, so no Overdrive Servos (owner): base sprint is all a suit this heavy gets.
-- **Doubles of the base kit:** Medic Pump, Emergency Protocols, Reactive Plates (the owner wants stacking kept in check; the names are the assistant's).
-- **The PAX suits' signature effects**, like the taunt and the frenzy pulse (proposed), or a finished Juggernaut beats each suit at its own job.
+## Nothing is left out any more (owner, 2027-01-01)
+Every normal T-51 mod is allowed, so this page is what we suggest and add, not a limit. That ends the old list of what was not on this suit: Jet Pack, Overdrive Servos, doubles of the base kit. **Still true (proposed):** other PAX suits' signature effects, like the taunt and the frenzy pulse, are not mods and are not offered here.
 
 ## Ideas
 - **Tesla as its own build** (proposed): follow the X-02. One aura, on the torso, and the other pieces make it stronger, so it is never the same aura twice. No PAX suit uses Tesla. Where the game's own Tesla suits put it (from wikis, not read in the game files):

@@ -1,99 +1,123 @@
 #!/usr/bin/env python3
-"""The Sapper T-51 set's records, for build_plugin.py: six craftable pieces, their locked mods and recipes (docs/sapper/sheet.md). Standard library.
+"""The Sapper T-45 set's records, for build_plugin.py: six craftable pieces, their locked mods and recipes (docs/sapper/sheet.md). Standard library.
 
-Each piece is a copy of a vanilla T-51 piece with our model (models/writesappersuit.py: PAX\\Armor\\Sapper*.nif), the matching name ("T-51" reads the word in
-docs/sapper/text.md) and one default combination of mods, locked the usual way (build/juggernaut.py): Lining C, one Misc mod or none, the null material, and
-nothing to swap at the workbench but paint, which cannot change the look (the model names the Railroad paint itself).
-  - torso: Handy, one hidden perk (`handy`): more damage with the tools in `TOOLS`. Its script
-    (papyrus/PAX/SapperHandy.psc) only adds the Creation Club grenade pack's tools to `MORE_TOOLS` when that pack is there, so the pack is not required;
+Each piece is a copy of a vanilla T-45 piece with our model (models/writesapper45.py: PAX\\Armor\\Sapper*.nif), the matching name ("T-45" reads the word in
+docs/sapper/text.md) and one default combination of mods, locked the usual way (build/kaiju.py): Lining C, E on the legs, one Misc mod or none, and the null material,
+which materials.py swaps for his own.
+  - torso: at low health a Stimpak, and a frag at the wearer's feet (papyrus/PAX/SapperDrop.psc);
   - helmet: the hazard sight (papyrus/PAX/SapperSight.psc), which lights up everything in the list `hazards` makes;
-  - left arm: Dense, in our copy of its Lining C; right arm: the vanilla T-51 Optimized Bracers;
-  - left leg: the vanilla T-51 Calibrated Shocks; right leg: the stagger reduction build/berserker.py makes.
-Recipes: the T-51 piece, the vanilla recipes of its lining and mods, and the tools it wears.
-Ids: 0x03000955 to 0x03000958 (the torso's, and the naming rules for all six), then Sapper's block, 0x030009E0 to 0x03000A1F; never reused.
-0x030009F9 (which of the sight's three test looks), 0x030009F0 (the left leg's Kinetic Dynamo until 2026-12-26) and 0x030009FA (Optimized Servos for an arm, a few minutes that day) are retired.
+  - left arm: faster reload, Scrappy's effect; right arm: friends nearby take half damage from explosions (papyrus/PAX/SapperBlanket.psc casts `blanket`);
+  - left leg: Dense, in our copy of its Lining E; right leg: the T-45's own Calibrated Shocks;
+  - all six on: +1 Endurance (`endurance`, the game's Strength paint turned to the Endurance values vanilla has and never uses).
+Recipes: the T-45 piece, the vanilla recipes of its lining and mods, and what it wears.
+Ids: 0x04000955 to 0x04000958 (the torso's, and the naming rules for all six), then Sapper's block, 0x040009E0 to 0x04000A1F; never reused.
+Retired: 0x040009F0 (Kinetic Dynamo), 0x040009F1 to F5 (Handy, the T-51 suit's tool damage, until 2026-12-31), 0x040009F9 (the sight's test looks), 0x040009FA (Optimized
+Servos), 0x040009FE and FF (a test, in git at 00e2b91).
 """
 import struct
 
-import berserker
-import cherrybomb
 import esp
 import sentry
 import settext
-from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, naming, record, script_effect, sub, text, u32
-from cherrybomb import mod_costs, vanilla
+from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, RELOAD_EFFECT, naming, record, sub, text, u32
+from cherrybomb import includes, mod_costs, vanilla
+from juggernaut import DENSE_COST
+from supert45 import LINING_A, LINING_C, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES as T45
 
 TEXT = settext.read_text("sapper")
-NAMING, DENSE_LINING = 0x03000958, 0x030009EF
-HANDY_PERK, HANDY_EFFECT, HANDY_SCRIPT, HANDY_ENCH, MORE_TOOLS = 0x030009F1, 0x030009F2, 0x030009F3, 0x030009F4, 0x030009F5
-SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x030009F6, 0x030009F7, 0x030009F8
-LINING_ARM, LINING_LEG, LINING_TORSO, LINING_HELMET = 0x179D3B, 0x179D3E, 0x179D35, 0x179D38      # Lining C
-KINETIC, BRACERS, SHOCKS = 0x1D0331, 0x17A5A6, 0x17A5B2     # T-51 mods: Kinetic Dynamo (only for the torso's price), Optimized Bracers, Calibrated Shocks
-DENSE, DENSE_COST, STAGGER_COST = 0x245B14, 0x245B10, 0x245AE7      # as in build/juggernaut.py
-# Handy. The number is a starting point (docs/sapper/notes.md).
-TOOL_DAMAGE = 1.25
-ATTACK_DAMAGE = 35                                         # perk entry point
-GET_IS_ID, IS_IN_LIST = 72, 372                            # condition functions. Nuka-World's Scav magazine perk names its weapons with the first; the second works too (played 2026-12-26)
-TOOLS = {0x0D83BF: "PipeWrench", 0x185D25: "TireIron", 0x0FC9C3: "LeadPipe", 0x0E7AB9: "Sledgehammer", 0x144A6C: "AnchorHammer", 0x0FE268: "RailwayRifle",
-         0x01046A29: "DLC04_Sledgehammer_Pack"}               # the Pack's, a record of its own in Nuka-World, our second master
+NAMING, DENSE_LINING = 0x04000958, 0x040009EF
+LINING = {**LINING_C, "left leg": 0x182D19, "right leg": 0x182D19}      # Lining E on the legs: blasts mostly hit those (owner, 2026-12-31)
+SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x040009F6, 0x040009F7, 0x040009F8
+BLANKET_PERK, BLANKET_EFFECT, BLANKET_SPELL = 0x040009FB, 0x040009FC, 0x040009FD      # the script asks for the spell by number
+DROP_EFFECT, DROP_ENCH, COVER_EFFECT, COVER_ENCH = 0x04000A00, 0x04000A01, 0x04000A02, 0x04000A03
+RELOAD_ENCH, ENDURANCE = 0x04000A04, 0x04000A05
+RELOAD = 0.15                                              # as Scrappy's; proposed
+SHOCKS, MEDIC_PUMP, DENSE = 0x1D0270, 0x1D0329, 0x245B14    # the T-45's Calibrated Shocks and Medic Pump (only for the torso's price); Dense
+# the blanket: Dense's perk; its effect; an effect cast on a friend, and a plain spell (build/pharos.py)
+DENSE_PERK, DENSE_EFFECT, FRIEND_EFFECT, PLAIN_SPELL, BLANKET_SECONDS = 0x245B04, 0x245B01, 0x36940, 0x1FE6AE, 8
+STRENGTH_ENCH, STRENGTH_EFFECT, STRENGTH_COUNT = 0x238383, 0x4D885, 0x23C9E2      # the Military paint's +1 Strength and the hidden value that counts its pieces
+ENDURANCE_EFFECT, ENDURANCE_COUNT = 0x169559, 0x23C9E5
 # The sight: vanilla's own list of armed mines, trap bombs and a gas tank, for hacked turrets; and everything breakable that goes off with one of these
 VANILLA_HAZARDS = 0x18BC50                                 # terminalHackerTurretExplosives
 BLASTS = {"ExplosionTrapGas", "ExplosionGasCanister", "OxygenTankExplosion", "VaultOxygenTankExplosion", "BarrelTankExplosion", "BarrelTankExplosion02",
           "BarrelTankExplosion02Vert", "CarExplosion"}
-HAMMER, SCREWDRIVER, WRENCH_1, WRENCH_2 = 0x4D1F3, 0x4D1F4, 0x4D1F5, 0x4D1F6
-FRAG_GRENADE = 0x0EEBED                                  # three for the torso (owner, 2026-12-27); the tools below are paid in materials
-TONGS, EXTINGUISHER = 0x1A0B15, 0x1F8F9                     # the tongs are its wire cutters
-EXTRAS = {"torso": ((cherrybomb.CONNECTING_ROD, 3), (EXTINGUISHER, 2), (FRAG_GRENADE, 3)), "left arm": ((SCREWDRIVER, 1), (TONGS, 1)), "right arm": ((WRENCH_2, 1),),
-          "left leg": ((HAMMER, 1),), "right leg": ((WRENCH_1, 1),), "helmet": ()}
+FRAG_GRENADE = 0x0EEBED                                    # three for the torso (owner, 2026-12-27)
+CLOTH, LEATHER, SPRINGS = 0x1223C7, 0x1FAAE, 0x1FABC      # components: the padding, its straps, the reload (proposed)
 
-# section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, its vanilla Lining C, the lining it wears, Misc mod, whose recipes the mods cost, worn enchantment
-PIECES = (("torso", "PAXSapperTorso", 0x140C51, 0x1739BC, 0x03000955, 0x03000956, 0x03000957, "SapperTorso", LINING_TORSO, None, None, (KINETIC,), HANDY_ENCH),
-          ("left arm", "PAXSapperArmLeft", 0x140C4C, 0x1739BE, 0x030009E0, 0x030009E1, 0x030009E2, "SapperLeftArm", LINING_ARM, DENSE_LINING, None, (DENSE_COST,), None),
-          ("right arm", "PAXSapperArmRight", 0x140C4D, 0x1739C0, 0x030009E3, 0x030009E4, 0x030009E5, "SapperRightArm", LINING_ARM, None, BRACERS, (BRACERS,), None),
-          ("left leg", "PAXSapperLegLeft", 0x140C4F, 0x1739BF, 0x030009E6, 0x030009E7, 0x030009E8, "SapperLeftLeg", LINING_LEG, None, SHOCKS, (SHOCKS,), None),
-          ("right leg", "PAXSapperLegRight", 0x140C50, 0x1739C1, 0x030009E9, 0x030009EA, 0x030009EB, "SapperRightLeg", LINING_LEG, None, None, (STAGGER_COST,), berserker.STAGGER_ENCH),
-          ("helmet", "PAXSapperHelmet", 0x140C4E, 0x1739BD, 0x030009EC, 0x030009ED, 0x030009EE, "SapperHelmet", LINING_HELMET, None, None, (), SIGHT_ENCH))
-LAMP_MOD = 0x16B6E6                                        # the game's own T-51 headlamp, as on Cherry Bomb
+# section of text.md: editor id, our model mod, the piece, its recipe, model, Misc mod, whose recipes the mods cost, worn enchantment, extra parts
+PIECES = {
+    "torso": ("PAXSapperTorso", 0x04000955, 0x04000956, 0x04000957, "SapperTorso", None, (MEDIC_PUMP,), DROP_ENCH, ((FRAG_GRENADE, 3), (CLOTH, 10), (LEATHER, 4))),
+    "left arm": ("PAXSapperArmLeft", 0x040009E0, 0x040009E1, 0x040009E2, "SapperLeftArm", None, (), RELOAD_ENCH, ((CLOTH, 6), (LEATHER, 3), (SPRINGS, 4))),
+    "right arm": ("PAXSapperArmRight", 0x040009E3, 0x040009E4, 0x040009E5, "SapperRightArm", None, (DENSE_COST,), COVER_ENCH, ((CLOTH, 6), (LEATHER, 3))),
+    "left leg": ("PAXSapperLegLeft", 0x040009E6, 0x040009E7, 0x040009E8, "SapperLeftLeg", None, (DENSE_COST,), None, ((CLOTH, 8), (LEATHER, 3))),
+    "right leg": ("PAXSapperLegRight", 0x040009E9, 0x040009EA, 0x040009EB, "SapperRightLeg", SHOCKS, (SHOCKS,), None, ((CLOTH, 8), (LEATHER, 3))),
+    "helmet": ("PAXSapperHelmet", 0x040009EC, 0x040009ED, 0x040009EE, "SapperHelmet", None, (), SIGHT_ENCH, ())}
 
 
 def dense_lining():
-    """Lining C for an arm with Dense's two effect entries added at the end (as juggernaut.dense_lining)."""
+    """Lining E for the leg with Dense's two effect entries added at the end (as juggernaut.dense_lining)."""
     borrowed = dict(vanilla("OMOD", DENSE))["DATA"][-48:]
     if [struct.unpack_from("<I", borrowed, at)[0] for at in (12, 36)] != [0x245B03, 0x245B02]:
         raise SystemExit("FAIL: the vanilla Dense mod is not as expected")
-    data = bytearray(dict(vanilla("OMOD", LINING_ARM))["DATA"] + borrowed)
+    data = bytearray(dict(vanilla("OMOD", LINING["left leg"]))["DATA"] + borrowed)
     struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + 2)
-    words = {"EDID": b"PAXSapperLiningDense\0", "FULL": b"Lining C, Dense\0", "DESC": b"Lining C armor with Dense plating: explosions hurt less.\0", "DATA": bytes(data)}
-    return record("OMOD", DENSE_LINING, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", LINING_ARM)))
+    words = {"EDID": b"PAXSapperLiningDense\0", "FULL": b"Lining E, Dense\0", "DESC": b"Lining E armor with Dense plating: explosions hurt less.\0", "DATA": bytes(data)}
+    return record("OMOD", DENSE_LINING, b"".join(sub(t, words.get(t, d)) for t, d in vanilla("OMOD", LINING["left leg"])))
+
+
+def blanket():
+    """What the right arm's script casts on friends: a copy of Dense's perk (half damage from explosions), the effect that gives it, and a spell of 8 seconds.
+    Played on a settler 2026-12-31: 141 damage without it, 66 with it."""
+    fields = vanilla("PERK", DENSE_PERK)
+    if [d for t, d in fields if t in ("DATA", "EPFD")][1:] != [bytes((124, 3, 1)), struct.pack("<f", 0.5)]:
+        raise SystemExit("FAIL: Dense's perk is not as expected")
+    words = {"EDID": b"PAXSapperBlanketPerk\0", "FULL": b"Blast Blanket\0", "DESC": b"Explosions hurt less.\0"}
+    perk = record("PERK", BLANKET_PERK, b"".join(sub(t, words.get(t, d)) for t, d in fields))
+    data, friend = bytearray(dict(vanilla("MGEF", DENSE_EFFECT))["DATA"]), dict(vanilla("MGEF", FRIEND_EFFECT))["DATA"]
+    if struct.unpack_from("<I", data, 136)[0] != DENSE_PERK or struct.unpack_from("<I", data, 80)[0] != 0 or struct.unpack_from("<I", friend, 80)[0] != 1:
+        raise SystemExit("FAIL: Dense's effect is not as expected")
+    data[:4], data[80:84] = friend[:4], friend[80:84]           # cast for a time, not worn
+    struct.pack_into("<I", data, 136, BLANKET_PERK)
+    effect = record("MGEF", BLANKET_EFFECT, b"".join([
+        text("EDID", "PAXSapperBlanketEffect"), text("FULL", "Blast Blanket"), sub("DATA", bytes(data)), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    spell = record("SPEL", BLANKET_SPELL, b"".join([
+        text("EDID", "PAXSapperBlanket"), sub("OBND", bytes(12)), text("FULL", "Blast Blanket"), sub("SPIT", dict(vanilla("SPEL", PLAIN_SPELL))["SPIT"]),
+        u32("EFID", BLANKET_EFFECT), sub("EFIT", struct.pack("<fII", 1.0, 0, BLANKET_SECONDS))]))
+    return [("PERK", [perk]), ("MGEF", [effect]), ("SPEL", [spell])]
+
+
+def worn():
+    """The scripts of the torso and the right arm, and the left arm's reload (Scrappy's effect at our size), each on its piece's worn enchantment."""
+    drop, dropped = sentry.scripted(DROP_EFFECT, DROP_ENCH, "PAXSapperDrop", "PAX:SapperDrop", "Dead Drop")
+    cover, covered = sentry.scripted(COVER_EFFECT, COVER_ENCH, "PAXSapperCover", "PAX:SapperBlanket", "Blast Blanket")
+    reload = record("ENCH", RELOAD_ENCH, b"".join([
+        text("EDID", "PAXSapperReloadEnch"), sub("OBND", bytes(12)), text("FULL", "Quick Hands"), sub("ENIT", dict(vanilla("ENCH", sentry.WORN_ENIT))["ENIT"]),
+        u32("EFID", RELOAD_EFFECT), sub("EFIT", struct.pack("<fII", RELOAD, 0, 0))]))
+    return [("MGEF", [drop, cover]), ("ENCH", [dropped, covered, reload])]
+
+
+def endurance():
+    """The Military paint's enchantment with Endurance for Strength, both in what it raises and in what it counts. materials.py puts it in his material."""
+    out, seen = [], []
+    for tag, data in vanilla("ENCH", STRENGTH_ENCH):
+        if tag == "EDID":
+            data = b"PAXSapperEnduranceEnch\0"
+        elif tag == "FULL":                                # the master's texts are string table numbers
+            data = b"Endurance\0"
+        elif tag == "EFID" and data == struct.pack("<I", STRENGTH_EFFECT):
+            data = struct.pack("<I", ENDURANCE_EFFECT)
+            seen.append(tag)
+        elif tag == "CTDA" and struct.unpack_from("<I", data, 12)[0] == STRENGTH_COUNT:
+            data = data[:12] + struct.pack("<I", ENDURANCE_COUNT) + data[16:]
+            seen.append(tag)
+        out.append(sub(tag, data))
+    if seen != ["EFID", "CTDA"]:
+        raise SystemExit("FAIL: the Strength paint's enchantment is not as expected")
+    return record("ENCH", ENDURANCE, b"".join(out))
 
 
 def form_list(form, edid, forms):
     return record("FLST", form, b"".join([text("EDID", edid)] + [u32("LNAM", f) for f in forms]))
-
-
-def handy():
-    """The torso's perk, the effect that applies it, the script effect, and the worn enchantment that holds both; the list the script adds to."""
-    names = {i: dict(f).get("EDID", b"").rstrip(b"\0").decode() for path in (GAME, GAME.parent / "DLCNukaWorld.esm")
-             for _, i, f in esp.records(str(path), {"WEAP"}) if i in TOOLS}
-    if names != TOOLS:
-        raise SystemExit("FAIL: the tools are not the weapons expected: %s" % names)
-    check = lambda function, form: struct.pack("<B3xfH2xIIIIi", 1, 1.0, function, form, 0, 0, 0, -1)      # 1: OR with the next
-    entry = lambda point, tabs, number, conditions, value: b"".join(
-        [sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((point, 3, tabs)))] + ([sub("PRKC", b"\x01")] + [sub("CTDA", c) for c in conditions] if conditions else [])
-        + [sub("EPFT", b"\x01"), sub("EPFB", struct.pack("<H", number)), sub("EPFD", struct.pack("<f", value)), sub("PRKF", b"")])
-    perk = record("PERK", HANDY_PERK, b"".join([
-        text("EDID", "PAXSapperHandyPerk"), text("FULL", "Handy"), text("DESC", "Tools hit harder."), sub("DATA", bytes((0, 0, 1, 0, 1))),
-        entry(ATTACK_DAMAGE, 3, 0, [check(GET_IS_ID, w) for w in TOOLS] + [check(IS_IN_LIST, MORE_TOOLS)], TOOL_DAMAGE)]))
-    data, old = dict(vanilla("MGEF", berserker.PNEUMATIC_EFFECT))["DATA"], struct.pack("<I", berserker.PNEUMATIC_PERK)
-    if data.count(old) != 1:
-        raise SystemExit("FAIL: the Pneumatic effect is not as expected")
-    effect = record("MGEF", HANDY_EFFECT, b"".join([
-        text("EDID", "PAXSapperHandyEffect"), text("FULL", "Handy"), sub("DATA", data.replace(old, struct.pack("<I", HANDY_PERK))), sub("SNDD", b""), sub("DNAM", bytes(4))]))
-    worn = record("ENCH", HANDY_ENCH, b"".join([
-        text("EDID", "PAXSapperHandyEnch"), sub("OBND", bytes(12)), text("FULL", "Handy"), sub("ENIT", dict(vanilla("ENCH", sentry.WORN_ENIT))["ENIT"]),
-        u32("EFID", HANDY_EFFECT), sub("EFIT", struct.pack("<fII", 1.0, 0, 0)), u32("EFID", HANDY_SCRIPT), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
-    return [("PERK", [perk]), ("MGEF", [effect, script_effect(HANDY_SCRIPT, "PAXSapperHandyScript", "PAX:SapperHandy", "Handy")]), ("ENCH", [worn]),
-            ("FLST", [form_list(MORE_TOOLS, "PAXSapperMoreTools", ())])]
 
 
 def hazards():
@@ -119,42 +143,46 @@ def sight():
     return [("MGEF", [effect]), ("ENCH", [worn]), ("FLST", [form_list(HAZARDS, "PAXSapperHazards", hazards())])]
 
 
-def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, lining, worn_lining, misc, priced, worn):
-    """One piece: its model mod, the armor and its recipe (as juggernaut.piece)."""
+def piece(vanilla_piece, vanilla_model, part):
+    """One piece: its model mod, the armor and its recipe (as kaiju.piece)."""
+    edid, own_mod, armor, recipe, model, misc, priced, worn_ench, extras = PIECES[part]
     words = TEXT[part]
-    mod = record("OMOD", model_mod, b"".join([text("EDID", edid + "Model"), text("FULL", words["name"]), text("DESC", ""),
-                                              text("MODL", "PAX\\Armor\\%s.nif" % model), sub("DATA", dict(vanilla("OMOD", vanilla_model))["DATA"])]))
-    included = [model_mod, worn_lining or lining, misc or sentry.MISC_NULL, sentry.MATERIAL_NULL] + ([LAMP_MOD] if part == "helmet" else [])
-    combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
-                   + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in included))
+    mod = record("OMOD", own_mod, b"".join([text("EDID", edid + "Model"), text("FULL", words["name"]), text("DESC", ""),
+                                            text("MODL", "PAX\\Armor\\%s.nif" % model), sub("DATA", dict(vanilla("OMOD", vanilla_model))["DATA"])]))
+    mods = [own_mod if m == vanilla_model else m for m in includes(vanilla_piece, vanilla_model) if m in OMODS]
+    if mods.count(own_mod) != 1 or len(LINING_A.intersection(mods)) != 1 or mods.count(MISC_NULL) != 1:
+        raise SystemExit("FAIL: %s: no model, lining or empty Misc slot to swap" % edid)
+    lining = DENSE_LINING if part == "left leg" else LINING[part]
+    mods = [lining if m in LINING_A else misc or m if m == MISC_NULL else m for m in mods]
+    combination = struct.pack("<II", len(mods), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0) + b"".join(struct.pack("<IBBB", m, 0, 0, 1) for m in mods)
     body, named = [], False
-    for tag, data in vanilla("ARMO", source):
+    for tag, data in vanilla("ARMO", vanilla_piece):
         if tag == "EITM":
             raise SystemExit("FAIL: the vanilla piece for %s already wears an enchantment" % edid)
         if tag == "FULL" and not named:                    # later ones name the lining choices
             named = True
             body.append(text("FULL", words["name"]))
+            if worn_ench:
+                body.append(u32("EITM", worn_ench))
         elif tag in ("EDID", "DESC"):
             body.append(text(tag, edid if tag == "EDID" else words["description"]))
         elif tag == "OBTE":
             body += [u32("OBTE", 1), sub("OBTS", combination)]
         elif tag == "INRD":
             body.append(u32("INRD", NAMING))
-        elif tag == "KWDA":                                # no mod-association keywords but T-51 and Material: nothing to swap but paint (which materials.py then takes away)
-            keys = [k for k in struct.unpack("<%dI" % (len(data) // 4), data) if k not in cherrybomb.MOD_KEYWORDS]
+        elif tag == "KWDA":                                # no mod-association keywords but T-45 and Material, which materials.py then takes away
+            keys = [k for k, in struct.iter_unpack("<I", data) if k not in MOD_KEYWORDS]
             body += [u32("KSIZ", len(keys)), sub(tag, struct.pack("<%dI" % len(keys), *keys))]
         elif tag not in ("OBTS", "OBTF", "FULL", "KSIZ"):
             body.append(sub(tag, data))
-    if worn:
-        body.append(u32("EITM", worn))
-    total, perks = mod_costs({lining, *priced})
-    for item, n in EXTRAS[part]:
+    total, perks = mod_costs({LINING[part], *priced})
+    for item, n in extras:
         total[item] = total.get(item, 0) + n
     checks = sentry.perk_checks(perks, edid)
     if len(checks) > 2:
         raise SystemExit("FAIL: %s asks for %d perks, the station lists two" % (edid, len(checks)))
     cobj = record("COBJ", recipe, b"".join([
-        text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in [(source, 1)] + sorted(total.items()))),
+        text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in [(vanilla_piece, 1)] + sorted(total.items()))),
         text("DESC", TEXT["general"]["recipe"]), u32("CNAM", armor), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
         + [sub("CTDA", d) for d in checks]))
     return mod, record("ARMO", armor, b"".join(body)), cobj
@@ -162,7 +190,8 @@ def piece(part, edid, source, vanilla_model, model_mod, armor, recipe, model, li
 
 def groups():
     """The set's records as (tag, [records]) groups, for build_plugin.build() to merge into its own."""
-    made = [piece(*p) for p in PIECES]
+    made = [piece(p[1], p[2], p[6]) for p in T45]
     word = TEXT["general"]["word"]
-    return handy() + sight() + [("OMOD", [m[0] for m in made] + [dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-                                ("INNR", [naming(NAMING, "PAXSapperTorsoNaming", {"T-51": word, "T-51c": word}, mod_words=False)])]      # Lining C reads "T-51c"
+    return worn() + sight() + blanket() + [
+        ("OMOD", [m[0] for m in made] + [dense_lining()]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]), ("ENCH", [endurance()]),
+        ("INNR", [naming(NAMING, "PAXSapperTorsoNaming", {"T-45": word, "T-45c": word, "T-45e": word}, mod_words=False)])]      # Lining C reads "T-45c", E "T-45e"

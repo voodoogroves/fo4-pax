@@ -30,7 +30,7 @@ Owner, 2026-12-30. The test: what happens if we ignore it?
 | Black Goat (was Dark Whisperer) | X-01 | `whisperer` | `PAXWhisp*` |
 | Bulwark | T-60 | `sentry` | `PAXSentry*` |
 | Berserker | T-60 | `berserker` | `PAXBerserker*` |
-| Sapper | T-51 | `sapper` | `PAXSapper*` |
+| Sapper | T-45 | `sapper` | `PAXSapper*` |
 | Pharos | T-51 | `pharos` | `PAXPharos*` |
 
 Folders and ids keep their old names on purpose. Several sets may share a frame.
@@ -100,10 +100,8 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 ## Build checks
 
-Neither exists yet:
-
-- Fail on a duplicate id, or an id outside its set's block (a rule).
-- List, without failing, a special effect on a limb or a moved mod off its home slot (guidelines).
+- Fail on a duplicate id, or an id outside its set's block (a rule). **Built 2026-12-31** (`build/ids.py`), and seen to fail on all three kinds.
+- Not built: list, without failing, a special effect on a limb or a moved mod off its home slot (guidelines).
 
 ## Models
 

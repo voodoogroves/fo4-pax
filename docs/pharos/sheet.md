@@ -8,17 +8,17 @@
 |---|---|---|
 | Helmet | **Beacon:** friendly people nearby get more damage and energy resistance | Ours |
 | Torso | **Flash:** a hit that leaves you under 40% health uses a Stimpak, and the lamp flashes and staggers enemies within 5 m | Ours, in place of the Medic Pump |
-| Left arm | Reload 25% faster | Scrappy's effect, larger |
+| Left arm | Reload 15% faster | Scrappy's effect, the same on all three suits that have it (owner, 2026-12-31; was 25%) |
 | Right arm | Recon Sensors: sighted aiming marks enemies with a compass pip | Moved from the helmet |
 | Legs | Calibrated Shocks: carry more | Its own slot; no change |
 
 **The flash (owner, 2026-12-30):** hit threshold, use a Stimpak, defensive response. Stimpaks are the limiter: none left, no flash; no cooldown of our own (a preference, not a rule). It is triggered as the Medic Pump is, at a different point, and like it waits 5 seconds after a Stimpak before it looks again. Aegis may take the same model later.
 
-**Numbers:** Lining E, a tier under Bulwark's F: it isn't a paper lighthouse. Beacon +50 / +50 within 14 m. Starting guesses (proposed): 40% health, reload 25% (Scrappy 15%, Quick Hands 35%).
+**Numbers:** Lining E, a tier under Bulwark's F: it isn't a paper lighthouse. Beacon +50 / +50 within 14 m. Starting guesses (proposed): 40% health, reload 15% (as Scrappy and Sapper; Quick Hands 35%).
 
 **Material:** Photovoltaic: AP comes back faster in sunlight, outdoors, 6:00 to 18:00, on each piece.
 
-Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_APSunRegen` `0x00203A15`. Built 2026-12-26 (`build/materials.py`, `0x03000B68`), played and working 2026-12-30.
+Why: the lighthouse runs on light (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T51_Material_APSunRegen` `0x00203A15`. Built 2026-12-26 (`build/materials.py`, `0x04000B68`), played and working 2026-12-30.
 
 
 ## Details

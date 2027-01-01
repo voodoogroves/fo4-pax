@@ -9,10 +9,10 @@ The helmet's beacon: every few seconds PharosBeacon.psc gives everyone near who 
 The beacon's light: our own light, light node (ADDN) and lamp model, as each vanilla lamp color has its own, so no vanilla record changes. The lamp hangs on the
 helmet (a light node only works in a headlamp model) and shines from the lantern, whose pole is part of the torso (models/writepharos.py), beside the left canister.
 Recon Sensors: vanilla only asks whether the player has the effect (AliasTargetingScopeScript), so the right arm wears the vanilla enchantment as it is.
-The left arm reloads faster: Scrappy's reload effect (gun_arms in build_plugin.py), larger. Both legs hold the vanilla Calibrated Shocks.
+The left arm reloads faster: Scrappy's reload effect (gun_arms in build_plugin.py), the same size. Both legs hold the vanilla Calibrated Shocks.
 The flash's model is ours too: models/writeflash.py, the pulse grenade's without the electricity.
-Ids: Pharos's block, 0x03000A20 to 0x03000A5F; never reused. Retired: 0x03000A2E, 0x03000A37 and 0x03000A38 (the torso test's second length);
-0x03000A22, 0x03000A23, 0x03000A25 and 0x03000A26 (the flashbangs), 0x03000A44 (the right arm's Sensor Array).
+Ids: Pharos's block, 0x04000A20 to 0x04000A5F; never reused. Retired: 0x04000A2E, 0x04000A37 and 0x04000A38 (the torso test's second length);
+0x04000A22, 0x04000A23, 0x04000A25 and 0x04000A26 (the flashbangs), 0x04000A44 (the right arm's Sensor Array).
 """
 import struct
 
@@ -24,12 +24,12 @@ from cherrybomb import mod_costs, vanilla
 
 TEXT = settext.read_text("pharos")
 
-FLASH_EFFECT, FLASH_ENCH, FLASH_BLAST, STAGGER = 0x03000A20, 0x03000A21, 0x03000A24, 0x03000A27
-FLASH_LIGHT, FLASH_SCREEN = 0x03000A28, 0x03000A29
-BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x03000A2A, 0x03000A2B, 0x03000A2C, 0x03000A2D
-NAMING, RELOAD_ENCH = 0x03000A34, 0x03000A49                # one set of naming rules for all six; the left arm's worn enchantment
-BEACON_EFFECT, BEACON_ENCH, BEACON_SPELL = 0x03000A45, 0x03000A46, 0x03000A47
-HELMET_ADDON, VANILLA_ADDON = 0x03000A48, 0x140C48
+FLASH_EFFECT, FLASH_ENCH, FLASH_BLAST, STAGGER = 0x04000A20, 0x04000A21, 0x04000A24, 0x04000A27
+FLASH_LIGHT, FLASH_SCREEN = 0x04000A28, 0x04000A29
+BEACON_LIGHT, BEACON_NODE, LAMP_MOD, TORSO_MOD = 0x04000A2A, 0x04000A2B, 0x04000A2C, 0x04000A2D
+NAMING, RELOAD_ENCH = 0x04000A34, 0x04000A49                # one set of naming rules for all six; the left arm's worn enchantment
+BEACON_EFFECT, BEACON_ENCH, BEACON_SPELL = 0x04000A45, 0x04000A46, 0x04000A47
+HELMET_ADDON, VANILLA_ADDON = 0x04000A48, 0x140C48
 # The helmet leaves the whole head free, hair too, as Cherry Bomb's bowl does: the grille shows it. With the T-51's slots there was no head in it, and with
 # only the hair hidden the wearer was bald (owner, both 2026-12-25).
 HELMET_SLOTS = cherrybomb.HELMET_SLOTS
@@ -38,18 +38,18 @@ HEADLAMP_LIGHT, HEADLAMP_NODE, T51_LAMP, T51_TORSO = 0x13A141, 0x176D86, 0x16B6E
 FLICKER = (0.333, 0.25, 0.5)                               # the light's: speed, strength, wobble. The game's candles use 0.333, 0.45, 0.5; ours reaches seven times as far
 BEACON_RADIUS, AMBER = 1800, (255, 190, 100)               # as the wide lamp test, played 2026-12-23
 RECON_ENCH = 0x185922                                      # EnchReconScopeEquipped
-RELOAD = 0.25                                              # added to the reload speed (proposed): Scrappy's arm gives 0.15, the Quick Hands perk 0.35; his gun fires one harpoon at a time
+RELOAD = 0.15                                              # added to the reload speed: the same as Scrappy's and Sapper's (owner, 2026-12-31; was 0.25); the Quick Hands perk gives 0.35
 RECON, SHOCKS, MEDIC = 0x183586, 0x17A5B2, 0x1D0328      # the T-51's own mods: what the recipes ask for, and the legs' mod
 BEACON_RESIST, BEACON_SECONDS = 50.0, 8                    # damage and energy each (proposed); lasts a little longer than the script's 5 seconds between rounds
 RESIST_DAMAGE, RESIST_ENERGY, PLAIN_SPELL = 0x36940, 0x22699F, 0x1FE6AE      # FortifyDamageResist, FortifyResistEnergyFood; the spell whose settings Berserker's cry copies too
 
 # section of text.md, editor id, vanilla piece, its model mod, ours, piece, recipe, model, Lining E (+80 damage, +80 energy), Misc mod, whose recipe the mod costs, worn enchantment
-PIECES = (("torso", "PAXPharosTorso", 0x140C51, T51_TORSO, TORSO_MOD, 0x03000A30, 0x03000A31, "PharosTorso", 0x179D37, None, MEDIC, FLASH_ENCH),
-          ("left arm", "PAXPharosArmLeft", 0x140C4C, 0x1739BE, 0x03000A3F, 0x03000A32, 0x03000A33, "PharosLeftArm", 0x179D3D, None, None, RELOAD_ENCH),
-          ("right arm", "PAXPharosArmRight", 0x140C4D, 0x1739C0, 0x03000A40, 0x03000A39, 0x03000A3A, "PharosRightArm", 0x179D3D, None, RECON, RECON_ENCH),
-          ("left leg", "PAXPharosLegLeft", 0x140C4F, 0x1739BF, 0x03000A41, 0x03000A3B, 0x03000A3C, "PharosLeftLeg", 0x179D40, SHOCKS, SHOCKS, None),
-          ("right leg", "PAXPharosLegRight", 0x140C50, 0x1739C1, 0x03000A42, 0x03000A3D, 0x03000A3E, "PharosRightLeg", 0x179D40, SHOCKS, SHOCKS, None),
-          ("helmet", "PAXPharosHelmet", 0x140C4E, 0x1739BD, 0x03000A43, 0x03000A35, 0x03000A36, "PharosHelmet", 0x179D3A, None, None, BEACON_ENCH))
+PIECES = (("torso", "PAXPharosTorso", 0x140C51, T51_TORSO, TORSO_MOD, 0x04000A30, 0x04000A31, "PharosTorso", 0x179D37, None, MEDIC, FLASH_ENCH),
+          ("left arm", "PAXPharosArmLeft", 0x140C4C, 0x1739BE, 0x04000A3F, 0x04000A32, 0x04000A33, "PharosLeftArm", 0x179D3D, None, None, RELOAD_ENCH),
+          ("right arm", "PAXPharosArmRight", 0x140C4D, 0x1739C0, 0x04000A40, 0x04000A39, 0x04000A3A, "PharosRightArm", 0x179D3D, None, RECON, RECON_ENCH),
+          ("left leg", "PAXPharosLegLeft", 0x140C4F, 0x1739BF, 0x04000A41, 0x04000A3B, 0x04000A3C, "PharosLeftLeg", 0x179D40, SHOCKS, SHOCKS, None),
+          ("right leg", "PAXPharosLegRight", 0x140C50, 0x1739C1, 0x04000A42, 0x04000A3D, 0x04000A3E, "PharosRightLeg", 0x179D40, SHOCKS, SHOCKS, None),
+          ("helmet", "PAXPharosHelmet", 0x140C4E, 0x1739BD, 0x04000A43, 0x04000A35, 0x04000A36, "PharosHelmet", 0x179D3A, None, None, BEACON_ENCH))
 CONDENSED_FOG = 0x0203A2D1                                   # Far Harbor's, our third master (0103A2D1 in its own file): a token on the helmet, whose beacon is the Fog Condenser (owner, 2026-12-29)
 LANTERN, LIGHT_BULB, CAMERA, MAGNIFIER = 0x96A21, 0x5A0D3, 0x59A83, 0x11DA13
 COPPER, LEAD, SPRINGS = 0x1fa9c, 0x1faad, 0x1fabc                             # components
@@ -233,7 +233,7 @@ def flash():
 
 
 def reload_arm():
-    """The left arm's worn enchantment: Scrappy's reload effect at our size."""
+    """The left arm's worn enchantment: Scrappy's reload effect."""
     return record("ENCH", RELOAD_ENCH, b"".join([
         text("EDID", "PAXPharosReloadEnch"), sub("OBND", bytes(12)), text("FULL", "Pharos Valve"), sub("ENIT", dict(vanilla("ENCH", cherrybomb.WORN_ENIT))["ENIT"]),
         u32("EFID", RELOAD_EFFECT), sub("EFIT", struct.pack("<fII", RELOAD, 0, 0))]))

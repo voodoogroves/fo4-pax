@@ -14,6 +14,8 @@
 
 ## The suit: two slots a piece (owner)
 
+**Newer: [`sheet.md`](sheet.md), "The next layout" (owner, 2027-01-01).** The guns go to the arms, the punches mark and no longer poison, and the spines make attackers from behind bleed. The table here is what was built.
+
 | Piece | Slot 1: his own | Slot 2: the mod |
 |---|---|---|
 | Helmet | Shoulder guns (owner) | Targeting HUD: living things glow (owner) |
@@ -21,7 +23,7 @@
 | Left arm | Armor penetration, and marks who you hit (owner; which arm is proposed) | Hydraulic Bracers (owner) |
 | Right arm | Poison (owner; which arm is proposed) | Hydraulic Bracers (owner) |
 | Left leg | Dense (owner; which leg follows Aegis) | Explosive Vent (owner) |
-| Right leg | Stagger reduction (owner; which leg follows Aegis) | Medic Pump (owner) |
+| Right leg | Stagger reduction (owner; which leg follows Aegis) | Calibrated Shocks (owner, 2026-12-31; was Medic Pump) |
 
 - **Already built once:** Scrappy's old bladed and brick arms had poison (3 for 10 s) and armor penetration (10%) on punches, and both worked in play. They count on every unarmed attack, not per hand. See [`../attachments/notes.md`](../attachments/notes.md).
 - **Changed late on 2026-12-26 (owner):** the aura took a torso slot, so Medic Pump moved to the right leg, its home slot in [`../balance-pass.md`](../balance-pass.md); it works from there on Bulwark (played 2026-12-24). Explosive Vent moved to the left leg, and Kinetic Dynamo is out.
@@ -83,8 +85,8 @@ All in `build/kaiju.py`; only the guns need a script of ours. Lining F on every 
 - **How:** the old poison arm's perk put a spell on whoever was punched. The same, with a script that adds them to `ReconTargets`. Aegis needs the same test: [`../juggernaut/notes.md`](../juggernaut/notes.md), "Marking and shooting".
 
 ## The fight
-- **Breaking a piece stops its effects (owner).** Helmet: the guns. Torso: the aura and the rebar. Right leg: the healing. Right arm: the poison punch.
-- **Ten Stimpaks (owner)** for the Medic Pump. You loot what he did not use.
+- **Breaking a piece stops its effects (owner).** Helmet: the guns. Torso: the aura and the rebar. Right leg: the stagger reduction (the healing, until 2026-12-31). Right arm: the poison punch.
+- **Ten Stimpaks (owner).** You loot what he did not use. **He uses them himself since 2026-12-31 (owner), no Medic Pump:** so breaking the right leg no longer stops his healing. To test: whether the game has an enemy use that many, and how often.
 - He has to fight bare-handed, or the arms do nothing.
 - Getting close hurts: the aura and the rebar both punish melee.
 - **Robots are his weak spot (proposed):** they should be immune to poison (check), and his highlight shows only living things.

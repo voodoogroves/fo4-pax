@@ -6,7 +6,7 @@ the tape. The flag shows the suit's section and its recipes: `gate` puts it on e
 (PAX:Tapes.Unlock), so a set unlocked that way counts as found: the simpler of the two (owner: either is fine).
 Words: docs/tapes/text.md. Plan: docs/collection/tape-plan.md. The master tape's own record and the training are in training.py.
 A tenth tape opens Advanced Training the same way, with its own flag and its own Spoilers page.
-Ids: 0x03000C10 to 0x03000C3E and 0x03000C42 to 0x03000C50, never reused. Retired: 0x03000C10 to 0x03000C18, the tapes as real holotapes, and 0x03000C4C and 0x03000C4D,
+Ids: 0x04000C10 to 0x04000C3E and 0x04000C42 to 0x04000C50, never reused. Retired: 0x04000C10 to 0x04000C18, the tapes as real holotapes, and 0x04000C4C and 0x04000C4D,
 the training helmet, which did this for a day (owner, 2026-12-27: on the ground it is only a plain T-45 helmet, so a tape is simpler). **Never change the order of SUITS:** the ids and the scripts count by it.
 """
 import re
@@ -20,16 +20,16 @@ from training import SOURCES, fragment, terminal
 SUITS = (("bulwark", "PAXSentry"), ("berserker", "PAXBerserker"), ("big brother", "PAXSuper"), ("cherry bomb", "PAXCherryBomb"), ("pack pouncer", "PAXBearOwl"),
          ("black goat", "PAXWhisp"), ("scrappy raider", "PAXScrap"), ("sapper", "PAXSapper"), ("pharos", "PAXPharos"))      # section in text.md, how its pieces' editor ids start
 FIRST_TAPE, FIRST_FLAG, FIRST_SECTION, INTRO, SPOILERS, FIRST_SPOILER, FIRST_SPOT = (
-    0x03000C42, 0x03000C19, 0x03000C22, 0x03000C2B, 0x03000C2C, 0x03000C2D, 0x03000C36)
-TRAINING_FLAG, TRAINING_SPOILER, TRAINING_SPOT, TRAINING_TAPE, TRAINING = 0x03000C4B, 0x03000C4E, 0x03000C4F, 0x03000C50, "advanced training"
+    0x04000C42, 0x04000C19, 0x04000C22, 0x04000C2B, 0x04000C2C, 0x04000C2D, 0x04000C36)
+TRAINING_FLAG, TRAINING_SPOILER, TRAINING_SPOT, TRAINING_TAPE, TRAINING = 0x04000C4B, 0x04000C4E, 0x04000C4F, 0x04000C50, "advanced training"
 LOOKS_LIKE = 0x000D3CB9                                  # RR201TomsHolotape: a vanilla plain item with a holotape's model
 MODEL = "PAX\\Tapes\\Tape.nif"
 GET_GLOBAL_VALUE, RETURN = 74, ("Return", 5, 10, 0, [])
-SUITS_MENU, FIRST_MISSING = 0x03000C7D, 0x03000B6B        # the folder with a section for each suit found, and a page for each still missing, to 0x03000B73
+SUITS_MENU, FIRST_MISSING = 0x04000C7D, 0x04000B6B        # the folder with a section for each suit found, and a page for each still missing, to 0x04000B73
 NOT_SOLD = ("PAXJuggernaut", "PAXKaiju")                 # no tape: hidden from players by PAXShowSingleSets
 SCRIPT = "Fragments:Terminals:PAXTapes"
 WORDS = settext.read_text("tapes", (*(key for key, _ in SUITS), TRAINING))
-FIRST_UNLOCKED, TRAINING_UNLOCKED = 0x03000B74, 0x03000B7D          # the corner messages, one for each suit
+FIRST_UNLOCKED, TRAINING_UNLOCKED = 0x04000B74, 0x04000B7D          # the corner messages, one for each suit
 
 
 def say(key, **fills):

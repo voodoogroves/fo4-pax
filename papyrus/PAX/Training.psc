@@ -10,15 +10,15 @@ GlobalVariable Function Dividends() global
 	return Ours(0xC60) as GlobalVariable
 EndFunction
 
-; Confirm: one dividend for the perk. The page already hides Confirm when this would fail. Paid first, so a second press finds nothing to spend.
-Function Learn(int perkId) global
+; Confirm: the price in dividends for the perk. The page already hides Confirm when this would fail. Paid first, so a second press finds nothing to spend.
+Function Learn(int perkId, int price) global
 	Actor player = Game.GetPlayer()
 	Perk training = Ours(perkId) as Perk
 	GlobalVariable held = Dividends()
-	if !training || player.HasPerk(training) || held.GetValue() < 1.0
+	if !training || player.HasPerk(training) || held.GetValue() < price
 		return
 	endif
-	held.SetValue(held.GetValue() - 1.0)
+	held.SetValue(held.GetValue() - price)
 	player.AddPerk(training)
 EndFunction
 
@@ -62,7 +62,7 @@ Function Give() global
 	Game.GetPlayer().AddItem(Ours(0xC0F))
 EndFunction
 
-; Console, for testing: the six vanilla perks the trainings need.
+; Console, for testing: the eight vanilla perks the trainings need.
 Function GiveNeeds() global
 	Need(0x4C92D)
 	Need(0x65DF9)
@@ -70,6 +70,8 @@ Function GiveNeeds() global
 	Need(0x4C92A)
 	Need(0xCA99D)
 	Need(0x4A0D6)
+	Need(0x4B24E)
+	Need(0x4B254)
 EndFunction
 
 Function Need(int perkId) global
@@ -80,28 +82,31 @@ Function Need(int perkId) global
 	endif
 EndFunction
 
-; Console, for testing: take all six back, a dividend for each.
+; Console, for testing: take all nine back, for their full price (build/training.py, PRICE).
 Function Reset() global
-	Forget(0xC00)
-	Forget(0xC01)
-	Forget(0xC3F)
-	Forget(0xC03)
-	Forget(0xC04)
-	Forget(0xC40)
+	Forget(0xC00, 1)
+	Forget(0xC01, 1)
+	Forget(0xC3F, 1)
+	Forget(0xC03, 1)
+	Forget(0xC04, 1)
+	Forget(0xC40, 2)
+	Forget(0xC7E, 1)
+	Forget(0xC7F, 1)
+	Forget(0xC88, 2)
 	Status()
 EndFunction
 
-Function Forget(int perkId) global
+Function Forget(int perkId, int price) global
 	Actor player = Game.GetPlayer()
 	Perk training = Ours(perkId) as Perk
 	if player.HasPerk(training)
 		player.RemovePerk(training)
-		Dividends().SetValue(Dividends().GetValue() + 1.0)
+		Dividends().SetValue(Dividends().GetValue() + price)
 	endif
 EndFunction
 
 ; Console: what is learned.
 Function Status() global
 	Actor player = Game.GetPlayer()
-	Debug.MessageBox("Dividends " + Dividends().GetValueInt() + ". Stability " + player.HasPerk(Ours(0xC00) as Perk) + ", Crushing " + player.HasPerk(Ours(0xC01) as Perk) + ", Blast " + player.HasPerk(Ours(0xC3F) as Perk) + ", Servo " + player.HasPerk(Ours(0xC03) as Perk) + ", Fire " + player.HasPerk(Ours(0xC04) as Perk) + ", Looming " + player.HasPerk(Ours(0xC40) as Perk) + ". In power armor " + player.IsInPowerArmor())
+	Debug.MessageBox("Dividends " + Dividends().GetValueInt() + ". Stability " + player.HasPerk(Ours(0xC00) as Perk) + ", Crushing " + player.HasPerk(Ours(0xC01) as Perk) + ", Blast " + player.HasPerk(Ours(0xC3F) as Perk) + ", Servo " + player.HasPerk(Ours(0xC03) as Perk) + ", Fire " + player.HasPerk(Ours(0xC04) as Perk) + ", Looming " + player.HasPerk(Ours(0xC40) as Perk) + ", At Ease " + player.HasPerk(Ours(0xC7E) as Perk) + ", Fine " + player.HasPerk(Ours(0xC7F) as Perk) + ", Force " + player.HasPerk(Ours(0xC88) as Perk) + ". In power armor " + player.IsInPowerArmor())
 EndFunction

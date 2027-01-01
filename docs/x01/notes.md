@@ -19,21 +19,47 @@ Until 2026-12-29 this was the energy suit with shoulder lasers. That idea is now
 - Whether Pax knew, stole or worked it out is never said ([`../lore/notes.md`](../lore/notes.md)).
 
 ## Abilities (chat, 2026-12-29)
-Simplified by the owner. **Special or unusual (owner):** an ordinary effect moved to another piece is unusual, not special, and other suits do that too. Here BioCommMesh and the AP regen are the unusual ones. The legs hold two real specials; the owner likes the two movement effects there. It is mainly about stealth, not the jet pack (owner, leaning).
+Simplified by the owner. **Special or unusual (owner):** an ordinary effect moved to another piece is unusual, not special, and other suits do that too. Here BioCommMesh and the AP regen are the unusual ones. (Until 2026-12-31 the legs held two real specials.) It is mainly about stealth, not the jet pack (owner, leaning).
 
-| Piece | Built in | Whose |
+**The layout since 2027-01-01 (phone chat, second pass; owner, or offered by the assistant and agreed). Not built; the test build in `PAX2` has an older one.** Watch, strike, slip away, settle, and again.
+
+| Piece | Locked | Regular slot, a suggestion |
 |---|---|---|
-| Chest | **Courser stealth:** works like the Chinese stealth suit, crouch to cloak | Owner |
-| Head | **BioCommMesh:** chems last 50% longer. The Sealed Suit mod ([`../roadmap.md`](../roadmap.md)) is the suggested choice for its ordinary mod slot | Owner |
-| Arms | **Faster AP regen, one arm by day and one by night,** our own pair, so it is always there but never doubled. Which arm is which: open | Owner |
-| Left leg | **Long Blitz:** more melee range in VATS, stacks with the Blitz perk | Owner; which leg is proposed |
-| Right leg | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per long cooldown | Owner; which leg is proposed |
+| Helmet | **Life signs:** the living glow red, robots and synths blue (owner) | Recon Sensors |
+| Torso | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per in-game day | The game's own Stealth Boy mod (owner) |
+| Left arm | **Ghost:** strike from hiding and you stay cloaked through the leap; kill, and you stay cloaked about 3 s more, moving or not (agreed) | Optimized Bracers |
+| Right arm | **Long reach** (was Long Blitz): more melee range in VATS, with or without the Blitz perk, and stacks with it | Optimized Bracers |
+| Both legs | **AP comes back while standing still** (owner), as on Aegis's left leg | Overdrive Servos on one, Optimized on the other |
 
-- **Courser stealth (proposed):** no AP drain. The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. No Stealth Boy in the chest's mod slot. The name is another quiet hint at Pax: coursers cloak and teleport.
-- **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. Proposed: about 5x, only while not in combat (owner's idea), distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
+- **Only the locked column is fixed (owner):** a regular slot takes anything an X-01 piece normally takes, a Jet Pack included, plus ours: our own stealth, Sealed Suit, BioCommMesh. Recon Sensors are a helmet mod in the game, so they left the right arm.
+- **Hide for as long as you like, in one place (owner):** the stock Stealth Boy drains 1 AP a second and cloaks only while crouched and still *(read)*; the legs pay for it. It fits the story, a suit made to sit unseen in someone's home for days.
+- **Our own stealth stays as a swap, the one for moving.** AP a second (owner, 2027-01-01, to play; each leg gives 1, only while still):
+
+| Cloak | Still | Moving |
+|---|---|---|
+| Stock Stealth Boy | costs 1, two legs give 2: you gain 1 | the cloak drops |
+| Our stealth | costs 2, two legs give 2: even | costs 4 or 5, the legs give nothing. Start at 4 (proposed): about 22 to 40 s on 90 to 160 AP *(calculated)* |
+
+  One leg alone covers the stock cloak; ours needs both. This replaces ours as built and played: nothing while still, 2 while moving.
+- **The legs need our own effect that adds AP directly (owner, 2027-01-01):** ordinary recovery does not run while AP is being spent, so a faster rate would do nothing under the cloak. Kinetic Servos show it: they work while walking, not while sprinting. To check in play: the numbers, and that adding AP works under the drain.
+- **Life signs:**
+  - Step 1, no script: two copies of the Targeting HUD's cloak effect (`EnchPA_TargetingHUD` `00084286`, [`../pal/notes.md`](../pal/notes.md)) with a condition each, one red, one blue. The stock one makes no difference: Codsworth glowed red.
+  - Step 2: synth settlers, by the game's own check, `WorkshopNPCScript.IsSynth` *(web)*.
+  - **Named characters who are secretly synths: not until the owner hears back from SKK,** whose Synth Vision (Nexus 81440) uses a list made by hand. Its page forbids reusing its files without permission: nothing is taken from it.
+  - To check: what shows with a Targeting HUD in the regular slot as well.
+- **Ghost:** works only from hiding, and only a kill gives the extra seconds: that is its limit, so no AP cost. Harder to spot, not a promise: the noise of the hit may still bring someone ("Perfection isn't a game system", owner).
+  - To check: does the leap drop the stock cloak? One guide says the game treats Blitz as a teleport, not as movement *(web)*. And how to tell a kill from hiding without the script extender.
+- **Gone (owner):** BioCommMesh as the helmet's own, since it becomes an ordinary helmet mod for everyone; Photovoltaic on the left arm; Kinetic Servos built into the legs, which are a regular leg mod again.
+
+The bullets below are older than this table where they differ.
+
+- **Courser stealth (owner, 2026-12-31):** the cloak we made for the Assaultron frame (`stealth_ench()` in `fo4-assault-frame/build/buildplugin.py`), based on the Chinese Stealth Suit: no drain while still, AP and fusion core drain while moving. Both effects are vanilla's, no script. The game drains the core for AP spent (`fPowerArmorPowerDrainPerActionPoint`, 0.05); it counts this drain too (played, owner, 2026-12-31). The game's power armor Stealth Boy already cloaks while crouched, and players report it drains AP *(web)*. Since 2027-01-01 it is a swap; the stock Stealth Boy is the suggestion. The name is another quiet hint at Pax: coursers cloak and teleport.
+- **Long Blitz:** perk entry point 151, `Mod VATS Blitz Max Distance` (read in xEdit's definitions, not tried), so no script. Vanilla Blitz is 2x and 3x the normal range *(web)*. 5x was played and is too far without Blitz; the owner wants a moderate increase, so 2x is in test (2026-12-29). **Only while not in combat, as long as the opening is very strong; if play shows it is not, drop the limit (owner, 2026-12-29).** On paper it is: the chest cloaks you on the way in, Ninja 3 adds 7 to the melee sneak attack multiplier, and Blitz 2 has a 3x damage entry (`Ninja03` `000E3705`, `Blitz02`, *read*; how they combine is not tested). Proposed: distance only and never damage, and a real AP cost, because a cloaked sneak attack from across a room could kill almost anything. VATS needs a target, so it cannot jump to an empty spot.
 - **Recall:** the point expires and is set with an aid item that looks like a grenade (owner), which marks where you stand and can go on a favorites key. Proposed: it lasts one in-game day; fires at low health, so one huge hit can still kill you first; leaves a Tesla burst where you vanished (owner's idea, from an earlier version). **The beacon is Pax's own grenade, never used up, and it also summons Mercury; there is only one Mercury (owner, 2026-12-29):** [`../collection/war-and-peace.md`](../collection/war-and-peace.md), "Pax's recall grenade". It works anywhere because the Institute teleports (owner).
-- **Day and night arms (owner):** two effects of our own, split by the clock only. One works 6:00 to 18:00, the other 18:00 to 6:00, indoors and out. Start from Photovoltaic and Nightfall (`build/materials.py`) and leave out their outdoors condition; those two stay as they are on Pharos and Dark Whisperer.
-- **Balance (owner):** the pairs on the limbs never work at the same moment. One arm by day, one by night; one leg takes you in, the other takes you out. That is the price of the unusual effects. Proposed: since only one arm works at a time, it may need to be stronger than one piece's worth is on Pharos; judge it in play.
+- **[Dropped 2026-12-31] Day and night arms (owner):** two effects of our own, split by the clock only. One works 6:00 to 18:00, the other 18:00 to 6:00, indoors and out. Start from Photovoltaic and Nightfall (`build/materials.py`) and leave out their outdoors condition; those two stay as they are on Pharos and Dark Whisperer.
+- **Two things on each piece (owner, 2026-12-31):** Mercury, Kaiju and Aegis are end-game suits. Both are in the table above.
+- **[Gone with the 2026-12-31 layout] Balance (owner):** the pairs on the limbs never work at the same moment. One arm by day, one by night; one leg takes you in, the other takes you out. That is the price of the unusual effects. Proposed: since only one arm works at a time, it may need to be stronger than one piece's worth is on Pharos; judge it in play.
+- **Settled (owner, 2026-12-29):** overclock has no cost; BioCommMesh is shared with Scrappy's helmet. The beacon's cost (a pulse grenade plus circuitry) fell away the same evening: it is Pax's own grenade, above.
 - **Dropped:** shoulder guns; snapping back to where you stood seconds ago; cheaper jet pack.
 - **Accent colors (owner, 2026-12-29), matching the logo:** head green, chest blue, arms red, legs green. Where they go: "Looks" below.
 
@@ -42,7 +68,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 2. Move the player in power armor, near and across a loading screen, also in the middle of a fight: no stuck falling pose, suit intact, companions?
 3. Is "not in combat" checked early enough for Long Blitz?
 4. Recall out of places a quest means to keep you in.
-5. What the vanilla Stealth Boy mod really costs (record).
+5. What the vanilla Stealth Boy mod really costs: **1 AP a second, and it cloaks only while you crouch and stand still** (read from `SpellPA_Stealth` `000976E5`, 2026-12-29). Ours is the Chinese suit's instead, which also cloaks and drains while moving. The Blitz perks (`001D2451`, `001D2452`) have no condition about power armor *(read)*.
 
 ## The logo
 - **Idea (owner):** color the figure's limbs apart, dark (green or blue) on head, body and one pair of legs, yellow and red on the arms and the other legs, matching the colors on the suit. It needs new breaks between body and straight legs, and maybe for parity between body and raised arms; the game's mark has both joined (checked on `x1bodyinst_d.dds`).
@@ -58,7 +84,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 ## Looks (owner, 2026-12-29, ideas)
 - **Style rules:**
-  - Plating is always white.
+  - Armor plates are white; the layer under them is chrome (owner, 2026-12-31, played; `LOOKS` in `models/mercuryplates.py`). Replaces "plating is always white".
   - Metal is always chrome, internal metal and highlights included. (Replaces the proposal of chrome only where it moves or vents.)
   - Hoses and rubber are dark gray, as the owner thinks the default helmet has them (to check).
   - **The color accents are the orange sections the applicators and sensors already have** (as the owner remembers; to check), recolored to the piece: red on the arms' applicators, or left as their orange-red; green on the thighs' sensors. Matching the logo's Vitruvian peace symbol.
@@ -186,7 +212,4 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 
 ## Open
 - What carries the blue on the chest? The Stealth Boy's white box could (proposed). (The head's green is the eye light.)
-- What the beacon costs to make, and how long the cooldown is.
-- BioCommMesh is on Scrappy's helmet too: fine to share?
-- Whether overclock has a cost (owner: undecided).
 - Whether each piece still gets an extra slot, as on Aegis. Said before the change of direction.

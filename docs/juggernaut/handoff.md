@@ -1,7 +1,7 @@
 # Aegis (was Juggernaut): handoff
 
 Phase: Prototype
-Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; PR #113 (ram plate, calves) merged 2026-12-26; PR #114 (countermeasures) merged the same day; PR #116 (return fire, stronger countermeasures) merged the same day. All three special effects are done.
+Updated: 2026-12-31 (plan only, from a phone chat). Last build 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint) merged 2026-12-26; PR #113 (ram plate, calves) merged 2026-12-26; PR #114 (countermeasures) merged the same day; PR #116 (return fire, stronger countermeasures) merged the same day. All three special effects are done.
 
 - **First real build, played 2026-12-25:** "imposing and awesome" (owner). Right arm great, left arm not so much; the legs too big and clipping when running; the helmet lamp buried.
 - **Round 1 (played):** still no light, a big gap behind the calves, their inner handles touching, the shoulder racks clipping the neck.
@@ -22,11 +22,13 @@ Updated: 2026-12-26. Worktree: `work/wt-juggernaut`, PR #112 (look, lamp, paint)
 3. The gold trim looks good in game (owner, 2026-12-26). Paint: `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 4. **Newest plan (owner, 2026-12-28), after 1.0, not built:** Aegis is converted from a T-51 with Pax's notes, helmet and torso already done when found: [`notes.md`](notes.md), "Aegis as a conversion".
 5. **Design in progress, no build until the owner says so:** the seven-point unlock system ([`notes.md`](notes.md), "The system") and the mod list the owner edits ([`mods.md`](mods.md)).
-6. **Revisit the right arm (owner, 2026-12-28):** may change from Reactive Plates to Welded Rebar, now that Berserker's torso has Reactive Plates. Not decided, nothing changed: [`notes.md`](notes.md), "Reactive Plates".
+6. **The new layout (owner, second pass 2027-01-01), not built:** one job a piece, every reaction on AP, a launcher on each arm, Dense and Reactive Plates gone: [`notes.md`](notes.md), "The layout for PAX 2".
+
+7. **New plan for the launchers (owner), on the arms since 2027-01-01, not built:** the shoulder launchers shoot down grenades and missiles. Return fire's script and records are kept for another use. Test that a script can find an enemy's missile in flight before building anything: [`notes.md`](notes.md), "Anti-missile launchers".
 
 **Test commands given to the owner:** melee raider `player.placeatme 19562 1`, grenades `player.additem eebed 10`, melee super mutant `player.placeatme edcd6 1`; compare with the leg on and off; pieces may need crafting again.
 
 ## Know before touching the model
 - `models/writejuggernaut.py` runs the mockup (`models/juggernaut_scratch/full.py`) and builds whatever it placed: change a knob in `C9` and the real suit follows. `home()` says which bone each part rides on.
-- **The lamp:** `LAMP` in `writejuggernaut.py` says where; the lamp mod is the game's own (`LAMP_MOD` in `build/juggernaut.py`). Its light casts no shadows, so the cowl cannot block it (read from the game file). Ids `0x03000B15` to `0x03000B17` are retired.
+- **The lamp:** `LAMP` in `writejuggernaut.py` says where; the lamp mod is the game's own (`LAMP_MOD` in `build/juggernaut.py`). Its light casts no shadows, so the cowl cannot block it (read from the game file). Ids `0x04000B15` to `0x04000B17` are retired.
 - New ids come from Juggernaut's block in `build/MAP.md`.

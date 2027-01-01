@@ -16,7 +16,7 @@ Owner, 2026-12-24: launching the game is slow and painful, so **everything alrea
 
 ## The session
 
-**Five suits wait (2026-12-30):** Scrappy Raider, Pharos, Dark Whisperer, Pack Pouncer and Sapper may change in the [second look](second-look.md). Leave them out, also of the "All" lines below, until each one is settled. Bulwark, Berserker, Cherry Bomb, Big Brother, the tapes and the training can be checked now.
+**All nine suits can be checked (2026-12-31):** the second look is built for all of them. What is left, in order: [`punch-list.md`](punch-list.md).
 
 1. One clean save, one build with everything in it, test messages on.
 2. Unlock the suits first: `cgf "PAX:Tapes.FindAll"`. Craft all six pieces of every suit being checked in one go. That covers their recipes.
@@ -43,17 +43,20 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Recipes | The new ingredients show at the chemistry station: 3 Nuka-Cherry on Cherry Bomb's torso, Fury on Berserker's, 3 frag grenades on Sapper's. No teddy bear, pot or hubcap recipes on the PAX tab | |
 | Training | Setup: `cgf "PAX:Tapes.DropTraining"` and take it (it gives PAX Field Notes and opens the training), then `cgf "PAX:Training.GiveNeeds"` for the six perks. Out of power armor. **Peace Dividends:** Invest takes one from the stat you pick and the count goes up; a stat that is exactly what one of your perks needs shows "is holding up a perk" and its page names it; Refund takes one dividend and gives one perk point; the count stays after a save and load. Each page: Confirm takes one dividend, the perk shows in the Pip-Boy; with none it says so; without the needed perk, no Confirm and the page says why | Peace Dividends played and working (owner, 2026-12-28): invest, blocked in power armor, blocked on a point that holds up a perk, off the list at 1, refund, buying once, no Confirm without the needed perk, count and training kept after save and load. Not reported: whether the "holding up a perk" page names the right perk. All five learned at the old price, 2026-12-27. Not reported: the wording of the pages |
 | Training | Blast Drill (replaced Guard Stance): learn it, then the same grenade at your feet costs about a quarter less health in power armor than before. With Sapper's Dense arm, less again | |
+| Training | At Ease and Fine Manipulation, now in PAX (untick PAX Training Test): refused before learning, work after; out in first person; the armor bench (now welding), Nuka mixer and robot workbench; a settler in power armor still cannot | Bought, and stations and beds work, 2026-12-31 (owner). The robot workbench works and lets you out, same day. Not reported: the Nuka mixer, first person on the way out in this build, settlers |
+| Training | Force Entry: `cgf "PAX:ForceEntry.Safe" 50` makes a locked safe (75 Expert, 100 Master). In power armor the prompt shows only with the Basher rank and without the Locksmith rank; the punch with fists, a melee weapon and a gun (never a shot); AP goes down, and does the core; too little AP says so; the safe opens; a door too. In someone's home: do they hear it, and is it a crime? An unowned lock must not be one | Works on safes up to Master, all three moves, the core goes down, nobody minds an unowned lock, 2026-12-31 (owner). Too little AP says so. Owned doors and Novice locks work; Myrna turned hostile over hers. Done |
+| Training | Looming Presence costs two dividends: with one, no Confirm and the page says you have only 1; with two, Confirm takes both | |
 | Training | Looming Presence: the page and perk are there. Save before a speech check and try it about ten times in power armor, before and after learning: it should work more often after. Clearest with Heavy Gunner 3 (+15). **First with the +100 test** (`build/test/looming.sh`, MO2 mod "PAX Training Test" above PAX): hard checks should always work in the suit. Vault 81's door ("Help a Vault dweller?") is one hard check with none before it, but you talk to an intercom, not a person: it had no effect there on 2026-12-27, before the fix that also covers those. Judge by a person first: Abbot in Diamond City (Painting the Town) goes easy, medium, hard | **Works on a person, 2026-12-27:** the +100 test, Charisma 1, in power armor: Abbot said yes to easy, medium and hard, three times over. Not reported: Abbot on foot. **Works on Vault 81's intercom with the fix**, twice out of two, same day |
 | Training | Fire Suppression: standing in fire and burning after a molotov do no damage in power armor, and do on foot. Do the flames still show? | "Seems to work" (owner, 2026-12-27). Not reported: whether flames still show |
 | Training | Stability Compensators: fewer or smaller staggers from a live enemy. Crushing Blows (10%) and Servo Control (4%) are too small to judge by eye: only check that nothing breaks | |
 | Aegis, Kaiju | Not on the PAX tab in a normal game; there after `set PAXShowSingleSets to 1` | |
 | All | Effects work without the set's torso (except Big Brother's disguise) | |
 | All nine | The material's effect (each [sheet](suits.md)'s Material line), and no paint offered at the workbench | |
-| Bulwark | The play checklist in its [sheet](sentry/sheet.md) | |
-| Berserker | The play checklist in its [sheet](berserker/sheet.md) | |
+| Bulwark | The play checklist in its [sheet](sentry/sheet.md); four pieces changed 2026-12-31, craft them anew | |
+| Berserker | The play checklist in its [sheet](berserker/sheet.md); both legs changed 2026-12-31, craft them anew | |
 | Big Brother | The play checklist in its [sheet](super/sheet.md) | |
-| Pack Pouncer | **Waits for the [second look](second-look.md)** (2026-12-30). The play checklist in its [sheet](bearowl/sheet.md); the leap and the sputter are done | |
-| Dark Whisperer | **Waits for the [second look](second-look.md)** (2026-12-30). The play checklist in its [sheet](whisperer/sheet.md); the cooldowns after a relaunch | |
+| Pack Pouncer | The play checklist in its [sheet](bearowl/sheet.md); the leap and the sputter are done | |
+| Black Goat | The play checklist in its [sheet](whisperer/sheet.md); the cooldowns after a relaunch | |
 | Cherry Bomb | The play checklist in its [sheet](cherrybomb/sheet.md) | |
-| Scrappy Raider | **Waits for the [second look](second-look.md)** (2026-12-30). The play checklist in its [sheet](scrappy/sheet.md) | |
+| Scrappy Raider | The play checklist in its [sheet](scrappy/sheet.md) | |
 | Kaiju (not in 1.0) | The play checklists in his [sheet](kaiju/sheet.md) and [abilities](kaiju/abilities.md) | |

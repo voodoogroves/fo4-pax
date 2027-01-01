@@ -3,7 +3,7 @@
 Edit the words after each colon. Keep every text on one line.
 
 - `word` is the tape's name in your inventory. `name` is the training's name on the tape and in the Pip-Boy. `description` shows in both places.
-- The build adds the cost and the perk it needs after the description on the tape ("Costs 1 Peace Dividend. Needs Adamantium Skeleton 1."), so leave them out here.
+- The build adds the cost and the perk it needs after the description on the tape (for example "Costs 1 Peace Dividend. Needs Adamantium Skeleton 1."), so leave them out here.
 - `abilities` is the plan in plain words. It does not show in the game.
 - `peace dividends` is the shop: `description` is the explainer, `invest` and `refund` are its two pages. The build adds "You have 2 Peace Dividends." after each.
 - To see a change: close the game, then run `build/text-quick.sh`.
@@ -47,3 +47,18 @@ abilities: No damage from burning or from fire on the ground. A flamer's direct 
 name: Looming Presence
 description: Seven feet of steel gets people listening. In power armor, you persuade people more often, and more still with Heavy Gunner 2 and 3.
 abilities: Persuasion chance +5, then +10 and +15 with Heavy Gunner 2 and 3. Half of Lady Killer, but on everyone. Off where Lady Killer or Black Widow already works.
+
+## at ease
+name: At Ease
+description: The best bed is the one you don't have to undress for. In power armor, you can sleep in beds and sleeping bags.
+abilities: Sleep in any bed in the suit, with the usual rest bonus. You wake up in first person. Chairs still say no.
+
+## fine manipulation
+name: Fine Manipulation
+description: Big hands, light touch. In power armor, you can use crafting benches. Craft stays grayed out, but it works.
+abilities: Every crafting bench but the power armor station, the Nuka mixer and the robot workbench too. You step out in first person.
+
+## force entry
+name: Force Entry
+description: Every lock has a weak point, and you hit like a truck. In power armor, spend Action Points to bash open locks your Basher rank can handle and your Locksmith rank can't. It's loud.
+abilities: Basher 1 opens Novice and Advanced locks, 2 Expert, 3 Master. 40 AP each. Never key or terminal locks.

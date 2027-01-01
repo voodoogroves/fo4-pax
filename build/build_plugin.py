@@ -4,7 +4,7 @@ Pack Pouncer (build/bearowl.py). Standard library.
 
   python3 -I build/build_plugin.py OUT.esp
 
-A light plugin with three masters, Fallout4.esm, DLCNukaWorld.esm and DLCCoast.esm (so its own ids read 03xxxxxx, Nuka-World's 01xxxxxx and Far Harbor's 02xxxxxx; until 2026-12-29
+A light plugin with four masters, Fallout4.esm, DLCNukaWorld.esm, DLCCoast.esm and, since 2026-12-31, DLCRobot.esm (so its own ids read 04xxxxxx, Nuka-World's 01xxxxxx, Far Harbor's 02xxxxxx and Automatron's 03xxxxxx; until 2026-12-29
 there were two and its own read 02xxxxxx, as older notes and logs still say). It copies the vanilla records it changes from
 the game at build time, so the output is game-derived: keep it out of git.
 
@@ -29,7 +29,7 @@ GAME = Path.home() / ".local/share/Steam/steamapps/common/Fallout 4/Data/Fallout
 FORM_VERSION = 131
 GAUNTLET, STEEL = 0x00248FD3, 0x0001FABD            # SupermutantArmor0_Arms_Playable, c_Steel
 CHEMLAB, RECIPE_UTILITY = 0x00102158, 0x0006980C    # workbench keyword, and the vanilla Utility tab (the test plugins use it)
-PAX_CATEGORY = 0x030008EF                           # our recipe category keyword: the "PAX" tab (never reuse the ID)
+PAX_CATEGORY = 0x040008EF                           # our recipe category keyword: the "PAX" tab (never reuse the ID)
 ENERGY = 0x00060A81                                 # damage type
 
 
@@ -67,7 +67,7 @@ def condition(function, parameter):
 
 # Aegis and Kaiju are found, one of each, never crafted (owner, 2026-12-27). Their recipes stay for testing, hidden while this global is 0, which is how
 # it ships. To see them: "set PAXShowSingleSets to 1" in the console. A recipe hidden by a global was proven in the discovery test.
-SINGLE_SETS, GET_GLOBAL_VALUE = 0x030009D6, 74
+SINGLE_SETS, GET_GLOBAL_VALUE = 0x040009D6, 74
 
 
 def single_sets_global():
@@ -86,23 +86,23 @@ LEG_STEEL = 3                                       # test amount, beside the we
 TEDDY_BEAR = 0x00059B14                             # MISC TeddyBear, the junk this leg wears
 # Our model: build it with scripts/nif/writeleg.py and put it at this path under Meshes in the mod.
 SPIKE_LEG_MODEL = r"PAX\Armor\ScrappyLeftLeg.nif"
-OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE = 0x03000860, 0x03000861, 0x03000862
+OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE = 0x04000860, 0x04000861, 0x04000862
 LEG_HEALTH, LEG_ARMOR, LEG_ENERGY = 200, 50, 25    # as crafted, before the lining
 LEG_NAME = "Scrappy Raider Left Leg"
-PA_NAMING, OWN_NAMING = 0x00188160, 0x03000863     # INNR dn_PowerArmor and our copy of it
+PA_NAMING, OWN_NAMING = 0x00188160, 0x04000863     # INNR dn_PowerArmor and our copy of it
 INTERFACE = GAME.with_name("Fallout4 - Interface.ba2")
 
 
-def english_strings():
-    """The base game's English string table, {id: text}, read from the interface archive."""
-    with open(INTERFACE, "rb") as f:
+def english_strings(archive=INTERFACE, table="fallout4"):
+    """The base game's English string table, {id: text}, read from the interface archive; or a DLC's, from its main archive."""
+    with open(archive, "rb") as f:
         magic, _, kind, count, names_at = struct.unpack("<4sI4sIQ", f.read(24))
         if magic != b"BTDX" or kind != b"GNRL":
             raise SystemExit("FAIL: unexpected interface archive")
         entries = [struct.unpack("<I4sIIQIII", f.read(36)) for _ in range(count)]
         f.seek(names_at)
-        names = [f.read(struct.unpack("<H", f.read(2))[0]).decode("latin1").lower() for _ in range(count)]
-        entry = entries[names.index("strings\\fallout4_en.strings")]
+        names = [f.read(struct.unpack("<H", f.read(2))[0]).decode("latin1").lower().replace("/", "\\") for _ in range(count)]      # Automatron's archive has forward slashes
+        entry = entries[names.index("strings\\%s_en.strings" % table)]
         offset, packed, size = entry[4], entry[5], entry[6]
         f.seek(offset)
         data = zlib.decompress(f.read(packed)) if packed else f.read(size)
@@ -169,12 +169,12 @@ ARM = (LEG_HEALTH, LEG_ARMOR, LEG_ENERGY, 0x0018418A, "co_PA_Raider_Arm_Lining_B
 # 250 / 120 / 50.
 HELM = (200, 100, 50, 0x00184189, "co_PA_Raider_Helmet_Lining_B", 6)
 HEADLAMP = 0x001CFE4B                       # OMOD PA_Raider_Helmet_Headlamp, in the vanilla helmet
-BLADED_NAMING = 0x0300086D                  # its names read "Scrappy Raider Bladed"
+BLADED_NAMING = 0x0400086D                  # its names read "Scrappy Raider Bladed"
 SHOTGUN_SHELL = 0x0001F673                  # AMMO, the belts on the left arm
 ALARM_CLOCK, BASEBALL_GLOVE = 0x00059B27, 0x00059A77   # MISC, worn behind the bladed arm's shoulder
 DOG_BOWL = 0x00059A7E                       # MISC, behind the brick arm's shoulder, with a lunchbox (which breaks down into nothing: 2 steel)
 DOUBLE_BARREL = 0x00092217                  # WEAP DoubleBarrelShotgun, for the torso's guns
-BRICK_NAMING = 0x03000893
+BRICK_NAMING = 0x04000893
 # The locked mods (the Cherry Bomb and Pack Pouncer way, owner 2026-12-14): the real vanilla Raider Misc mod stands in the
 # Misc slot where there is one (it replaces the null placeholder LEG_PAINT), a mod that cannot sit in a slot rides on one
 # worn enchantment (BUNDLE, built in build()), and every ma_ keyword but the suit's is stripped, so the workbench offers
@@ -184,16 +184,16 @@ SHOCKS = 0x001D0272                                 # Calibrated Shocks, the van
 BIOCOMM = 0x001957FB                                # BioCommMesh, ordinary raider armor's torso mod: chems last 50% longer
 SLOT = {"Scrappy Raider Left Leg": SHOCKS, "Scrappy Raider Right Leg": SHOCKS}
 # The helmet: BioCommMesh, which power armor cannot get (owner, 2026-12-27; it was Rusty Knuckles, the bleed, which Pack Pouncer has).
-# The torso is its two shotguns and nothing else (owner, 2026-12-30); 0x03000A7E, Optimized Bracers' effect, is retired.
+# The torso is its two shotguns and nothing else (owner, 2026-12-30); 0x04000A7E, Optimized Bracers' effect, is retired.
 HIDDEN = {"Scrappy Raider Helmet": (BIOCOMM,), "Scrappy Raider Torso": ()}
-BUNDLE = {"Scrappy Raider Helmet": 0x03000A7B, "Scrappy Raider Torso": 0x03000A7F, "Scrappy Raider Brick Left Arm": 0x03000A91, "Scrappy Raider Bladed Right Arm": 0x03000A93}
-BUNDLE_EFFECT = {"Scrappy Raider Helmet": 0x030009D7}   # the effect that sets the mod's actor value
+BUNDLE = {"Scrappy Raider Helmet": 0x04000A7B, "Scrappy Raider Torso": 0x04000A7F, "Scrappy Raider Brick Left Arm": 0x04000A91, "Scrappy Raider Bladed Right Arm": 0x04000A93}
+BUNDLE_EFFECT = {"Scrappy Raider Helmet": 0x040009D7}   # the effect that sets the mod's actor value
 # The gun arms (owner, 2026-12-30). Left: reload speed, the way Quick Hands gives it. Right: hip-fire spread, the way Steady Aim does, shotguns included.
-RELOAD_EFFECT, HIP_EFFECT, HIP_PERK = 0x03000A92, 0x03000A94, 0x03000A95
+RELOAD_EFFECT, HIP_EFFECT, HIP_PERK = 0x04000A92, 0x04000A94, 0x04000A95
 RELOAD, HIP_SPREAD = 0.15, 0.85                     # added to the reload speed; what the spread is multiplied by
 QUICK_HANDS_EFFECT, CONE_OF_FIRE, IN_IRON_SIGHTS = 0x00127560, 134, 773      # AbFortifyReloadSpeedMult; perk entry point; condition function
-# Retired with the old layout, never reuse: 0x03000951 to 0x03000954 (the bladed arm's and the helmet's bundles), 0x03000894 to 0x03000896 (the brick arm's armor ignore),
-# 0x030008C1 (the torso's enchantment with the guns alone), 0x03000A7C (a left leg bundle, installed for an hour) and 0x03000A7D (the helmet's bleed).
+# Retired with the old layout, never reuse: 0x04000951 to 0x04000954 (the bladed arm's and the helmet's bundles), 0x04000894 to 0x04000896 (the brick arm's armor ignore),
+# 0x040008C1 (the torso's enchantment with the guns alone), 0x04000A7C (a left leg bundle, installed for an hour) and 0x04000A7D (the helmet's bleed).
 SCRAPPY = settext.read_text("scrappy")               # names and descriptions: docs/scrappy/text.md
 NAME_SWAPS, BLADED_SWAPS, BRICK_SWAPS = ({"Raider Power": w, "Raider Power II": w} for w in
                                          (SCRAPPY["general"][k] for k in ("word", "word bladed", "word brick")))
@@ -204,22 +204,22 @@ LEGS = [  # records (model mod, piece, recipe), vanilla piece and its mod, our m
     ((OWN_LEG_MOD, OWN_LEG, OWN_LEG_RECIPE), RAIDER_LEFT_LEG, RAIDER_LEG_MOD, SPIKE_LEG_MODEL,
      ("PAXScrapLegModel", "PAXScrapLegLeft", "PAXScrapLegRecipe"), LEG_NAME,
      ((TEDDY_BEAR, 1),), LIMB),
-    ((0x03000864, 0x03000865, 0x03000866), 0x00140C56, 0x00137B80, RIGHT_LEG_MODEL,
+    ((0x04000864, 0x04000865, 0x04000866), 0x00140C56, 0x00137B80, RIGHT_LEG_MODEL,
      ("PAXScrapLegModelRight", "PAXScrapLegRight", "PAXScrapLegRecipeRight"),
      "Scrappy Raider Right Leg", ((COOKING_POT, 1), (HUBCAP, 1)), LIMB),
     # The torso wears a road sign and a lawn flamingo, which are no inventory items: metal for the
     # sign and plastic for the bird. One shotgun stands for the guns built into it.
-    ((0x03000867, 0x03000868, 0x03000869), 0x00140C57, 0x00137B7C, r"PAX\Armor\ScrappyTorso.nif",
+    ((0x04000867, 0x04000868, 0x04000869), 0x00140C57, 0x00137B7C, r"PAX\Armor\ScrappyTorso.nif",
      ("PAXScrapTorsoModel", "PAXScrapTorso", "PAXScrapTorsoRecipe"),
      "Scrappy Raider Torso", ((PLASTIC, 6), (DOUBLE_BARREL, 1), (STEEL, 4)), TORSO),
-    ((0x0300086A, 0x0300086B, 0x0300086C), 0x00140C53, 0x00137B7F, r"PAX\Armor\ScrappyBladedArm.nif",
+    ((0x0400086A, 0x0400086B, 0x0400086C), 0x00140C53, 0x00137B7F, r"PAX\Armor\ScrappyBladedArm.nif",
      ("PAXScrapBladedModel", "PAXScrapBladedArm", "PAXScrapBladedRecipe"),
      "Scrappy Raider Bladed Right Arm", ((STEEL, 6), (ALARM_CLOCK, 1), (BASEBALL_GLOVE, 1)), ARM),
-    ((0x03000890, 0x03000891, 0x03000892), 0x00140C52, 0x00137B7D, r"PAX\Armor\ScrappyBrickArm.nif",
+    ((0x04000890, 0x04000891, 0x04000892), 0x00140C52, 0x00137B7D, r"PAX\Armor\ScrappyBrickArm.nif",
      ("PAXScrapBrickModel", "PAXScrapBrickArm", "PAXScrapBrickRecipe"),
      "Scrappy Raider Brick Left Arm", ((SHOTGUN_SHELL, 18), (DOG_BOWL, 1), (STEEL, 2)), ARM),
     # The helmet wears a road sign, no inventory item: the extra steel in HELM pays for it.
-    ((0x030008A0, 0x030008A1, 0x030008A2), 0x00140C54, 0x00137B7B, r"PAX\Armor\ScrappyHelmet.nif",
+    ((0x040008A0, 0x040008A1, 0x040008A2), 0x00140C54, 0x00137B7B, r"PAX\Armor\ScrappyHelmet.nif",
      ("PAXScrapHelmetModel", "PAXScrapHelmet", "PAXScrapHelmetRecipe"),
      "Scrappy Raider Helmet", (), HELM, (HEADLAMP,)),
 ]
@@ -293,7 +293,7 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
         u32("BNAM", CHEMLAB), u32("FNAM", category), u32("INTV", 1)]))
     return omod, armo, recipe
 # A special ingredient is something you would go out and get on purpose (owner, 2026-12-27). Any other junk a piece wears is paid for in what it breaks
-# down into, so no junk needs a recipe of its own. Scrappy's three (0x03000870 to 0x03000872) are gone; those ids are retired.
+# down into, so no junk needs a recipe of its own. Scrappy's three (0x04000870 to 0x04000872) are gone; those ids are retired.
 WORTH_FINDING = {TEDDY_BEAR, 0x0022B62A}                 # the teddy bear, Scrappy's one joke, and Big Brother's Yao Guai hide
 
 
@@ -319,7 +319,7 @@ def plain_materials(recipes):
 
 
 # The torso's blast: our own copy of the double barrel, one weak pellet a shot.
-VOLLEY_GUN, VOLLEY_AIM = 0x030008B2, 0x030008B1    # 8B0 was a short-lived sound record
+VOLLEY_GUN, VOLLEY_AIM = 0x040008B2, 0x040008B1    # 8B0 was a short-lived sound record
 DOUBLE_BARREL_AIM = 0x0001F63E              # AMDL DoubleBarrelShotgun_AM, cone 12 degrees
 DAMAGE_AT, VANILLA_DAMAGE, VOLLEY_DAMAGE = 67, 45, 5       # offset of the damage in a weapon's DNAM
 # A script's shot does not spread, so the script fires one pellet from each of several points.
@@ -368,7 +368,7 @@ def volley_gun():
     return record("AMDL", VOLLEY_AIM, b"".join(aim)), record("WEAP", VOLLEY_GUN, b"".join(body))
 # The torso guns as a worn effect: a constant enchantment on the Scrappy torso whose magic effect
 # runs our script (fo4-pax PAX:TorsoVolley), the way the Medic Pump torso mod runs its own.
-OWN_VOLLEY_EFFECT = 0x030008C0
+OWN_VOLLEY_EFFECT = 0x040008C0
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716   # PA_MedicPumpEffect, EnchPA_MedicPump
 VOLLEY_SCRIPT = "PAX:TorsoVolley"
 
@@ -440,8 +440,8 @@ def script_effect(effect_id, edid, script, name):
 
 # Repairs (owner, 2026-12-25: crafting may ask for rare parts, repairs may not). The game takes a repair's cost from a recipe that makes the piece; vanilla
 # pieces have one with no workbench and little but steel. Each of ours gets a copy of its base piece's. The id is the place in this list: only ever add
-# at the end. Reserved: 0x03000AC0 to 0x03000AFF.
-FIRST_REPAIR = 0x03000AC0
+# at the end. Reserved: 0x04000AC0 to 0x04000AFF.
+FIRST_REPAIR = 0x04000AC0
 REPAIRED = (
     "PAXScrapLegLeft", "PAXScrapLegRight", "PAXScrapTorso", "PAXScrapBladedArm", "PAXScrapBrickArm", "PAXScrapHelmet", "PAXSuperArmLeft",
     "PAXSuperArmRight", "PAXSuperLegLeft", "PAXSuperLegRight", "PAXSuperTorso", "PAXSuperHelmet", "PAXCherryBombTorso", "PAXCherryBombArmLeft",
@@ -454,7 +454,7 @@ REPAIRED = (
     "PAXJuggernautHelmet", "PAXSapperArmLeft", "PAXSapperArmRight", "PAXSapperLegLeft", "PAXSapperLegRight", "PAXSapperHelmet",
 )
 REPAIR_IDS = {name: FIRST_REPAIR + n for n, name in enumerate(REPAIRED)}
-REPAIR_IDS.update({"PAXKaiju" + part: 0x03000BC0 + n for n, part in enumerate(("Torso", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Helmet"))})      # the last four ids above are too few: his own block
+REPAIR_IDS.update({"PAXKaiju" + part: 0x04000BC0 + n for n, part in enumerate(("Torso", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Helmet"))})      # the last four ids above are too few: his own block
 
 
 def fields_of(rec):
@@ -535,15 +535,19 @@ def build(extra=()):
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x990)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8)),
         text("MAST", "DLCNukaWorld.esm"), sub("DATA", bytes(8)),
-        text("MAST", "DLCCoast.esm"), sub("DATA", bytes(8))]), flags=0x200)
+        text("MAST", "DLCCoast.esm"), sub("DATA", bytes(8)),
+        text("MAST", "DLCRobot.esm"), sub("DATA", bytes(8))]), flags=0x200)
     return header + b"".join(group(tag, records) for tag, records in groups) + room + placed
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
+    import ids
+    made = build()
+    ids.check(made)                                     # a repeated id, or one outside its set's block, stops here and writes nothing
     with open(sys.argv[1], "xb") as f:
-        f.write(build())
+        f.write(made)
     import suits
     suits.write()                                       # docs/suits.md, every suit side by side
     print(sys.argv[1])

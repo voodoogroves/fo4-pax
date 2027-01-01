@@ -14,8 +14,8 @@ From a chat on the phone, 2026-12-28. **The trainings' part is built (2026-12-28
 
 | Buy | Points | |
 |---|---|---|
-| Each training: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, Looming Presence | 1 each | owner, built |
-| Suit Lockpick (after 1.0) | 2 | owner, "maybe" |
+| Each training: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, At Ease, Fine Manipulation | 1 each | owner, built |
+| Looming Presence and Force Entry, because they grow with a perk | 2 each | owner, 2026-12-31, built |
 | Aegis: pilot it as is | 2 | owner |
 | Aegis: change its T-51 mods | 1 | owner |
 | Aegis: each advanced weapon system (laser, ion gun) | 1 each | owner; the list is proposed |
@@ -24,7 +24,7 @@ From a chat on the phone, 2026-12-28. **The trainings' part is built (2026-12-28
 | Kaiju: each advanced weapon system (40mm grenades, single shot) | 1 each | owner; the list is proposed |
 
 - The weapon each suit comes with is free: suppression on Aegis, auto pipes on Kaiju (proposed).
-- Totals: Aegis 5, Kaiju 5, the six trainings 6: 16 for everything but Suit Lockpick. This replaces Aegis's seven points, one of each SPECIAL.
+- Totals: Aegis 5, Kaiju 5, the nine trainings 11: 21 for everything. This replaces Aegis's seven points, one of each SPECIAL.
 
 ## Proposed rules
 - A buy is permanent and covers the whole suit, not one crafted piece.

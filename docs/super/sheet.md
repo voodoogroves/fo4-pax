@@ -6,7 +6,7 @@
 
 | Piece | The one thing it does | From |
 |---|---|---|
-| Helmet | **Mutant disguise**, only with all six pieces on: one hit on a mutant blows it; it returns after 20 quiet seconds | Our script; played in its old form |
+| Helmet | **Mutant disguise**, only with all six pieces on: one hit on a mutant blows it; it returns after 60 quiet seconds | Our script; played in its old form |
 | Torso | Motion-Assist Servos: +2 Strength | Its own slot |
 | Left arm | Braced: less melee damage while blocking | A regular-armor mod, vanilla strength; shared with Bulwark's shield arm |
 | Right arm | +1 Strength | Worn enchantment |
@@ -17,7 +17,7 @@
 
 **Material:** Lead Plating: +100 radiation resistance a piece, 600 for the set.
 
-Why: super mutants do not care about radiation (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Rad` `0x002057D9`. Built 2026-12-26 (`build/materials.py`, `0x03000B61`), not played.
+Why: super mutants do not care about radiation (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Rad` `0x002057D9`. Built 2026-12-26 (`build/materials.py`, `0x04000B61`), not played.
 
 No tether: only the disguise needs the rest of the set.
 
@@ -31,7 +31,7 @@ No tether: only the disguise needs the rest of the set.
 ## Gaps
 The layout is **built 2026-12-24 and read back from the plugin.** What is left is proof in game.
 
-1. Settle the 20 seconds.
+1. ~~Settle the 20 seconds.~~ **60 seconds** (owner, 2026-12-31).
 2. Turn the "PAX disguise" messages off for the release build (`TestMessages` in `SuperDisguise.psc`).
 3. ~~The material: build it, and close the paint slot.~~ **Built 2026-12-26** and read back from the plugin.
 
