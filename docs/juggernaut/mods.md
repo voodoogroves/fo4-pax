@@ -2,7 +2,7 @@
 
 One mod per piece, on top of the piece's own bonus. Why and how it unlocks: [`notes.md`](notes.md), "The system". Nothing here is built or tested. Started in chat, 2026-12-26; perks are the assistant's suggestions unless marked (owner), and most are still blank.
 
-**Since 2027-01-01** ([`notes.md`](notes.md), "The layout for PAX 2"): Sealed Suit is preloaded on the helmet and the ram plate on the left arm (proposed). The other slots come empty; the parts for Medic Pump and Kinetic Dynamo are found with the suit (owner). AP feeds the suit's reactions, so AP mods are its main build.
+**Since 2027-01-01** ([`notes.md`](notes.md), "The layout for PAX 2"): Sealed Suit is preloaded on the helmet. The other slots come empty; the parts for Medic Pump and Kinetic Dynamo are found with the suit (owner). AP feeds the suit's reactions, so AP mods are its main build.
 
 To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Direction" is only a guide to what a build would pick.
 
@@ -29,7 +29,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 ## Left arm (own bonus: launcher)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
-| **Ram plate (preload, proposed)** | Defense | Ours, built | | A blocked melee hit staggers everyone close in front |
+| **Stagger on a block** (owner) | Defense | Ours: the ram plate, built; the AP cost is not | | A blocked melee hit staggers everyone close in front. Costs AP |
 | Hydraulic Bracers (owner) | Offense | Vanilla | | |
 | Optimized Bracers | Offense | Vanilla | | Cheaper power attacks |
 | Tesla (owner) | Offense | Vanilla Tesla Bracers, to confirm | | Punches shock |
@@ -39,6 +39,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 ## Right arm (own bonus: launcher)
 | Mod | Direction | From | Perk to ask for | Notes |
 |---|---|---|---|---|
+| **Stagger on a bash** (owner) | Defense | Ours, not built | | The same burst on a gun bash, the Shredder minigun included. Costs AP |
 | Hydraulic Bracers (owner) | Offense | Vanilla | | |
 | Optimized Bracers (owner) | Offense | Vanilla | | |
 | Tesla (owner) | Offense | As the left arm | | |

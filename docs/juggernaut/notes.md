@@ -138,8 +138,8 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 |---|---|---|
 | Helmet | **Marks whoever shoots you** (owner's idea of 2026-12-26; on the helmet: proposed) | Sealed Suit preloaded ([`../roadmap.md`](../roadmap.md)); Targeting HUD as a swap |
 | Torso | **Smoke and stagger burst** at low health, costs AP (owner) | Empty. The parts for Medic Pump and for Kinetic Dynamo are found with the suit: more healing or more AP (owner) |
-| Left arm | **Launcher:** anti-missile, costs AP (owner) | Ram plate preloaded (proposed) |
-| Right arm | **Launcher:** anti-missile, costs AP (owner) | Empty (owner) |
+| Left arm | **Launcher:** anti-missile, costs AP (owner) | Empty (owner). Stagger on a block is an option |
+| Right arm | **Launcher:** anti-missile, costs AP (owner) | Empty (owner). Stagger on a bash is an option |
 | Left leg | **AP comes back faster while standing still** (owner) | Empty (owner) |
 | Right leg | Stagger reduction | Empty (owner) |
 
@@ -150,6 +150,10 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 - **Left leg:** Kinetic Servos the other way round. Name, one of (owner): Stand Fast, Stand and Deliver, Hold the Line. Proposed: start from Kinetic Servos' own condition and flip it. To check: whether turning in place or blocking counts as moving.
 - **Dense is gone (owner):** the Blast Drill training and a high armor value are enough; it was for the early T-45 and Raider tests. A frag at 1,580 DR costs about 32, 24 with Blast Drill, 16 with Dense *(calculated)*. Blasts hit the legs hardest, so watch those.
 - **Material (to confirm with the owner):** the Explosive Shielding paint's effect.
+- **Two stagger options for the arms (owner), general arm mods that other suits may use too:** left arm, a small stagger burst on a **block**; right arm, the same on a **bash**. Both cost AP (about 15, proposed). A gun cannot block, so the left is for melee and fists and the right for guns.
+  - The block one is the ram plate, built and played, but free today: it needs the AP cost. The bash one can listen as Scrappy's shotguns do (`papyrus/PAX/Defend.psc`).
+  - A bash burst on Aegis was turned down on 2026-12-26 as too strong and offensive; it was free then.
+  - **The Shredder minigun is not left out (owner):** if its spinning bashes drain the AP fast, "that's fantastic": you stop because you run out. To check: whether its spin sets the burst off at all.
 - **Empty slots (owner):** the suit does not need them for its core job. It also fits the story: Aegis is found with only the helmet and torso converted, so converting each arm switches on a launcher.
 - **The arms' look stays (owner):** both forearms with the three tank pods, which "looked good". Braced still waits for a real shield.
 - **Reactive Plates are out (owner):** half the damage back is far too strong for a limb.
