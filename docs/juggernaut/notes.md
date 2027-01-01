@@ -130,27 +130,54 @@ Design only: none of it is built. **(owner)** the owner said it; **(proposed)** 
 - The five PAX trainings also cost SPECIAL, two of them Agility.
 - A perk for each mod.
 
-## The layout for PAX 2 (chat, 2026-12-31)
+## The layout for PAX 2 (chat, 2026-12-31; second pass 2027-01-01)
 
-**Not built; newer than "Abilities: the layout" below.** Two things on each piece: one built in, one preloaded that the player can swap from the list in [`mods.md`](mods.md).
+**Not built; newer than "Abilities: the layout" below.** Each piece does one job, and every reaction runs on AP. **The unique thing goes in the suit's own slot, the generic one in the player's (owner).**
 
-| Piece | Built in | Preload |
+| Piece | Built in | The player's slot |
 |---|---|---|
-| Helmet | **Anti-missile launchers** (owner), next section. Was return fire | Sealed Suit ([`../roadmap.md`](../roadmap.md)); Targeting HUD as a swap (owner agreed) |
-| Torso | Countermeasures, no change | Kinetic Dynamo, its usual slot (owner). Core Assembly as a swap, so never both (proposed) |
-| Left arm | Ram plate, no change | Empty, the player chooses (owner) |
-| Right arm | **Marks whoever shoots you** (owner's idea of 2026-12-26, agreed here). Was Reactive Plates | Empty (owner) |
-| Left leg | Dense, no change | Empty (owner) |
-| Right leg | Stagger reduction, no change | Empty (owner) |
+| Helmet | **Marks whoever shoots you** (owner's idea of 2026-12-26; on the helmet: proposed) | Empty. Options: Recon Sensors, Sealed Suit ([`../roadmap.md`](../roadmap.md)), Targeting HUD |
+| Torso | **Smoke and stagger burst** at low health, costs AP (owner) | Empty. The parts for Medic Pump and for Kinetic Dynamo are found with the suit: more healing or more AP (owner) |
+| Left arm | **Launcher:** anti-missile, costs AP (owner) | Empty (owner). Stagger on a block is an option |
+| Right arm | **Launcher:** anti-missile, costs AP (owner) | Empty (owner). Stagger on a bash is an option |
+| Left leg | **AP comes back faster while standing still** (owner) | Empty (owner) |
+| Right leg | Stagger reduction | Empty (owner) |
 
-- **Arms and legs come empty (owner):** the suit does not need them for its core job, so we do not pre-seed the player's options. It also fits the story: Aegis is found with only the helmet and torso converted.
-- **The arms' look stays (owner):** both forearms with the three tank pods, which "looked good". They no longer stand for Reactive Plates. Braced still waits for a real shield.
-- **Reactive Plates are out (owner):** half the damage back is far too strong for a limb. The self-heal in the countermeasures is fine for a defensive suit.
-- **Kinetic Dynamo feeds the launchers:** getting hit gives the AP that shoots missiles down.
+- **A real T-51 with Pax's system on top (owner):** the only things the player cannot choose are the material and Pax's own slots ("Built in" above). The regular mod slots all start with nothing in them and take T-51 mods and ours; the headlamp color and other options are free too.
+  - **Every normal T-51 mod is allowed, Jet Pack and Overdrive Servos included (owner):** a Jet Pack instead of Kinetic Dynamo or Medic Pump is a foolish choice here, but the player's. Plus ours: Sealed Suit, stagger on a block, stagger on a bash. The lining starts at F (proposed).
+  - To check: a Jet Pack's model against the back launchers, drums and fusion cores.
+  - To check: lamp colors. The lamp sits on the chest, and our red one was never seen lit.
+- **The marking answers, it does not scout (owner):** it marks whoever is hurting you. Recon Sensors mark before the fight, so the two do not repeat each other.
+- **AP is the shield's power (owner):** it limits the whole suit, so the suit wants more of it: Kinetic Dynamo on the torso, Kinetic Servos on the legs. Sprinting and power attacks eat into it.
+- **Countermeasures are taken apart (owner: one job a piece):** the Stimpak goes, as Medic Pump is the player's choice. Proposed: the half damage goes too, since the suit has Lining F and double armor health.
+- **Limiters (owner):** an effect either spends something and has a very small cooldown, or spends nothing and has a longer one, but not very long: long cooldowns break over saves. A consumable was considered (canisters, antifreeze, Stimpaks, frags); AP won.
+- **Numbers (proposed, to play):** a launcher shell 10 AP, 3 s for each arm; the burst 40 AP, under 30% health, about 5 s. Too little AP: nothing goes off. If Kinetic Dynamo lets the burst repeat without end, raise its cost first.
+- **Left leg:** Kinetic Servos the other way round. Name, one of (owner): Stand Fast, Stand and Deliver, Hold the Line. Proposed: start from Kinetic Servos' own condition and flip it. **A rate can work here,** unlike on Mercury's legs: Aegis spends AP in single shots, not as a steady drain, so ordinary recovery runs in between. If it adds AP directly instead, it needs more than Mercury's 1 a second a leg, which is one 10 AP shell in 10 s. To check: whether turning in place or blocking counts as moving.
+- **Dense is gone (owner):** the Blast Drill training and a high armor value are enough; it was for the early T-45 and Raider tests. A frag at 1,580 DR costs about 32, 24 with Blast Drill, 16 with Dense *(calculated)*. Blasts hit the legs hardest, so watch those.
+- **Material:** fixed (owner); the Explosive Shielding paint's effect, as understood from the chat.
+- **Two stagger options for the arms (owner), general arm mods that other suits may use too:** left arm, a small stagger burst on a **block**; right arm, the same on a **bash**. Both cost AP (about 15, proposed). A gun cannot block, so the left is for melee and fists and the right for guns.
+  - The block one is the ram plate, built and played, but free today: it needs the AP cost. The bash one can listen as Scrappy's shotguns do (`papyrus/PAX/Defend.psc`).
+  - A bash burst on Aegis was turned down on 2026-12-26 as too strong and offensive; it was free then.
+  - **The Shredder minigun is not left out (owner):** if its spinning bashes drain the AP fast, "that's fantastic": you stop because you run out. To check: whether its spin sets the burst off at all.
+- **Empty slots (owner):** the suit does not need them for its core job. It also fits the story: Aegis is found with only the helmet and torso converted, so converting each arm switches on a launcher.
+- **The arms' look stays (owner):** both forearms with the three tank pods, which "looked good". Braced still waits for a real shield.
+- **Reactive Plates are out (owner):** half the damage back is far too strong for a limb.
 - **No blast blanket (owner):** auras like that stay with Sapper and Pharos.
 - **Marking (proposed way):** return fire's listening half (`OnHit`, from a distance, hostile) and the mark Kaiju's punch puts on (`ReconScopeEffect`), both played apart. To check: the mark given by a script to someone far away, and that it clears when they die.
 
-## Anti-missile launchers (chat, 2026-12-31): the plan for the helmet
+## Anti-missile launchers (chat, 2026-12-31; on the arms since 2027-01-01)
+
+**Newest (owner, 2027-01-01): one launcher on each arm, two independent systems.** Each sees a threat, fires **one shell** and waits a few seconds (3, proposed). Neither knows of the other. This replaces the three-shell burst from one shoulder, the turns and the helmet in the table below; trigger, real blast and AP stand.
+
+| Chance per shell | One arm | Both arms |
+|---|---|---|
+| 40% | 40% | 64% |
+| 50% (proposed start) | 50% | 75% |
+
+- **The model already fits:** the racks are part of the arm pieces, on the pauldrons (`home()` in `models/writejuggernaut.py`). Making them a helmet part (2026-12-28) was never built and is no longer needed.
+- Proposed: each shot leaves from the next of the arm's three tubes.
+- **The cooldown against the fuse:** a frag has about 2.5 s, so at 3 s an arm gets one try at it, at 2 s maybe two.
+- Both arms usually go for the first missile, so a barrage still gets through.
 
 **Not built.** Replaces return fire on the helmet once it works. **(owner)** the owner said it; **(proposed)** the assistant suggested it and the owner has not agreed or objected.
 

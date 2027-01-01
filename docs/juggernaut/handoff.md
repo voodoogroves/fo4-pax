@@ -22,9 +22,9 @@ Updated: 2026-12-31 (plan only, from a phone chat). Last build 2026-12-26. Workt
 3. The gold trim looks good in game (owner, 2026-12-26). Paint: `models/makejuggernaut.py`; the colors are in `models/juggernaut_scratch/colors.py`, "ivory".
 4. **Newest plan (owner, 2026-12-28), after 1.0, not built:** Aegis is converted from a T-51 with Pax's notes, helmet and torso already done when found: [`notes.md`](notes.md), "Aegis as a conversion".
 5. **Design in progress, no build until the owner says so:** the seven-point unlock system ([`notes.md`](notes.md), "The system") and the mod list the owner edits ([`mods.md`](mods.md)).
-6. **The new layout, two things a piece (owner, 2026-12-31), not built:** the right arm marks whoever shoots you instead of Reactive Plates, the helmet and torso have a preload, and the arms and legs an empty slot: [`notes.md`](notes.md), "The layout for PAX 2".
+6. **The new layout (owner, second pass 2027-01-01), not built:** one job a piece, every reaction on AP, a launcher on each arm, Dense and Reactive Plates gone: [`notes.md`](notes.md), "The layout for PAX 2".
 
-7. **New plan for the helmet (owner, 2026-12-31), not built:** the shoulder launchers shoot down grenades and missiles. Return fire's script and records are kept for another use. Test that a script can find an enemy's missile in flight before building anything: [`notes.md`](notes.md), "Anti-missile launchers".
+7. **New plan for the launchers (owner), on the arms since 2027-01-01, not built:** the shoulder launchers shoot down grenades and missiles. Return fire's script and records are kept for another use. Test that a script can find an enemy's missile in flight before building anything: [`notes.md`](notes.md), "Anti-missile launchers".
 
 **Test commands given to the owner:** melee raider `player.placeatme 19562 1`, grenades `player.additem eebed 10`, melee super mutant `player.placeatme edcd6 1`; compare with the leg on and off; pieces may need crafting again.
 

@@ -12,7 +12,12 @@ Updated: 2026-12-31. Everything decided and every look round: [`notes.md`](notes
 **Chrome body, white armor plates; helmet unchanged.** Chrome: shoulder skirts, upper arms, back, hips and hip plates, the riveted thigh panel, knee discs, the lower back of the calves, heels. Chrome on the raised plates instead was played beside it and not chosen. Any plate can change sides: `LOOKS` in `models/mercuryplates.py`, which also draws the suit.
 
 ## Next: the mechanics, after the color (owner)
-**Every piece gets two things,** as Mercury, Kaiju and Aegis are end-game suits (owner, 2026-12-31). **The second ones are settled (2026-12-31), and several first ones moved:** the table in [`notes.md`](notes.md), "Abilities". Next build: that table. The test build described below has the old places.
+**Every piece gets two things,** as Mercury, Kaiju and Aegis are end-game suits (owner, 2026-12-31). **All of them are settled (second pass, 2027-01-01):** the table in [`notes.md`](notes.md), "Abilities". Next build: that table. The test build described below has the old places.
+**Test these first (2027-01-01), before building the rest:**
+   - The stock Stealth Boy mod with our own effect that adds 1 AP a second for each leg while standing still: does one leg hold the AP level, and do two raise it? (Ordinary recovery does not run while AP is spent: owner.)
+   - Does a VATS leap drop the stock cloak?
+   - Red and blue glow from two copies of the Targeting HUD's effect.
+
 1. Read "Abilities" in [`notes.md`](notes.md): the table, and what is the owner's and what is only proposed.
 2. **Try the risky ones first:** a test build is in `PAX2` since 2026-12-29, **partly played**. Craft new pieces, as old ones have no effects.
    - **Chest:** the Chinese Stealth Suit's cloak, as in the Assaultron frame's Infiltration Systems (owner): 50 while sneaking with AP left, and it drains 2 AP only while moving. The first build's free cloak was too strong (owner, 2026-12-31). **Played, works (owner, 2026-12-31):** it drains AP and the fusion core, and stops when AP runs out. **Left leg:** melee in VATS reaches twice as far, only out of combat. It does not need Blitz (owner) and multiplies with it: 4 times at rank 1, 6 at rank 2. No script in either.
