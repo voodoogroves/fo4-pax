@@ -100,10 +100,8 @@ Folders and ids keep their old names on purpose. Several sets may share a frame.
 
 ## Build checks
 
-Neither exists yet:
-
-- Fail on a duplicate id, or an id outside its set's block (a rule).
-- List, without failing, a special effect on a limb or a moved mod off its home slot (guidelines).
+- Fail on a duplicate id, or an id outside its set's block (a rule). **Built 2026-12-31** (`build/ids.py`), and seen to fail on all three kinds.
+- Not built: list, without failing, a special effect on a limb or a moved mod off its home slot (guidelines).
 
 ## Models
 

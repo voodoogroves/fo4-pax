@@ -44,6 +44,7 @@ Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into th
 
 `build/furniture.py` lets power armor use beds and benches (the race override behind two trainings). `build/forceentry.py` is Force Entry's prompts on locks. `build/training.py` makes the advanced training (nine perks, a tape page each) and the first plain master tape; words in `docs/training/text.md`. Quick build, with the tapes: `build/training-quick.sh`.
 
+`build/ids.py` is the id check every plugin build runs: no repeated id, none outside its set's block (add new blocks there too). `build/needs.py` lists what the finished mod needs from the game, each DLC or anywhere else; run it before a release.
 `build/perkchart.py` holds the vanilla perk chart, checked against the game, so investing a SPECIAL point never strands a perk; used by `training.py`.
 `build/hunt.py` makes the scavenger hunt's quest, its marker at the ladder and one at each tape, taken from `places.py`; its script is `papyrus/PAX/Hunt.psc`.
 `build/tapes.py` makes the nine suit tapes, their sections and Spoilers, and hides every suit's recipes until its tape is found (`gate`); words in `docs/tapes/text.md`. A new suit needs a line in its `SUITS`, at the end.

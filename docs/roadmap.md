@@ -11,17 +11,17 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 | Set | Built? | In 1.0 |
 |---|---|---|
 | Scrappy Raider, Big Brother, Cherry Bomb, Pack Pouncer, Black Goat (was Dark Whisperer), Bulwark, Berserker | Yes | Yes |
-| Sapper | Six pieces built, not played | Yes |
-| Pharos | Beacon test only | Yes |
+| Sapper | Yes, rebuilt as a T-45 | Yes |
+| Pharos | Yes | Yes |
 | Nuka-World sentry | Paused | No |
 
 **Also in 1.0:**
 
 | Item | State | Notes |
 |---|---|---|
-| Finding a tape unlocks recipes | Proven in a test mod | [`lore/notes.md`](lore/notes.md) |
+| Finding a tape unlocks recipes | In PAX, played | [`lore/notes.md`](lore/notes.md) |
 | One tape per set | Built 2026-12-27 with placeholder text (`build/tapes.py`), played; all ten are placed and every spot checked | [`collection/tape-plan.md`](collection/tape-plan.md) |
-| Master holotape and training menu | Test tape played and working (owner, 2026-12-27). A first plain tape with only the training is in PAX and works; got by console | [`lore/notes.md`](lore/notes.md) |
+| Master holotape and training menu | In PAX and played: trainings, the suits found and where the rest are. Words are placeholders | [`lore/notes.md`](lore/notes.md) |
 | Training, one rank each: Stability Compensators, Crushing Blows, Blast Drill, Servo Control, Fire Suppression, Looming Presence, At Ease, Fine Manipulation, Force Entry. **These nine are the release list (owner, 2026-12-31)** | Built (`build/training.py`). Played: Fire Suppression, Looming Presence, At Ease, Fine Manipulation, Force Entry. Not checked: Blast Drill, Stability Compensators, Crushing Blows, Servo Control; words in [`training/text.md`](training/text.md) | [`balance-pass.md`](balance-pass.md) |
 | Training tape | In PAX since 2026-12-27 (`build/tapes.py`): taking it opens Advanced Training. On the work table at Pax's Place, played (2026-12-29). The training helmet is out of 1.0 (owner); its model stays in the test mod | [`lore/notes.md`](lore/notes.md) |
 | The scavenger hunt, a small quest | In PAX, played start to finish (owner, 2026-12-29); words are placeholders | [`collection/hunt.md`](collection/hunt.md) |
@@ -29,9 +29,9 @@ All DLC required. Builds before it (0.x) are internal. Nine sets ship (owner, 20
 
 **Order:** one set at a time, Bulwark first (it tries out the new layout), then the other built sets, Sapper, Pharos, tapes, training, the hunt with Pax's Place, release.
 
-**Open for the owner:** the exact spots for some tapes ([`collection/tape-plan.md`](collection/tape-plan.md), "Where they are").
+**What is left:** [`punch-list.md`](punch-list.md). Nexus Mods first (owner, 2026-12-31).
 
-**Recipe ingredients (owner, 2026-12-27):** a special ingredient is something you would go out and get on purpose; other junk is paid in materials (table in [`balance-pass.md`](balance-pass.md)). No junk recipes, Scrappy's three are gone. **To do:** the base game has only two of each super mutant piece lying around, so the four that are not already at Weston lie beside the Big Brother tape there (built 2026-12-27, not played).
+**Recipe ingredients (owner, 2026-12-27):** a special ingredient is something you would go out and get on purpose; other junk is paid in materials (table in [`balance-pass.md`](balance-pass.md)). No junk recipes, Scrappy's three are gone. **To do:** the base game has only two of each super mutant piece lying around, so the four that are not already at Weston lie beside the Big Brother tape there (built 2026-12-27, played).
 
 ## After 1.0
 

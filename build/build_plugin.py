@@ -543,8 +543,11 @@ def build(extra=()):
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
+    import ids
+    made = build()
+    ids.check(made)                                     # a repeated id, or one outside its set's block, stops here and writes nothing
     with open(sys.argv[1], "xb") as f:
-        f.write(build())
+        f.write(made)
     import suits
     suits.write()                                       # docs/suits.md, every suit side by side
     print(sys.argv[1])
