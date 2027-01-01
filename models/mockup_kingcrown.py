@@ -23,7 +23,7 @@ BRUSH = T["paint"]([SRC, os.path.expanduser("~/Games/pax-build/extracted")])
 for reader in (Nif, place["Nif"]):
     T["coat"](reader, BRUSH)
 kind, out = sys.argv[1:3]
-o = dict(size=560, alone=0, suit=0, tall=178, short=165, flare=2.4, rx=0, ry=0, egg=-1, hoop=150.6, band=1.55, studs=7, skewer=1.2, sroll=0, sflip=0, froll=0, blade=1.3, broll=40, drop=9, bars=0, fbars=-1, antler=.85, aroll=0, twigs=1.0, mask=1, thick=1.0, mixed=1, head=4, hs=1.3, bust=0, lift=5.5, lift2=4, veil=0, cs=0, eyes=0, near=5.6, reach=10, root=3.5, dry=0)      # dry=1: no picture, for the model writer
+o = dict(size=560, alone=0, suit=0, tall=178, short=165, flare=2.4, rx=0, ry=0, egg=-1, hoop=150.6, band=1.55, studs=7, skewer=1.2, sroll=0, sflip=0, froll=0, blade=1.3, broll=40, drop=9, bars=0, fbars=-1, antler=.85, aroll=0, twigs=1.0, mask=1, thick=1.0, mixed=1, head=4, hs=1.3, bust=0, lift=5.5, lift2=4, veil=0, cs=0, eyes=0, near=5.6, reach=10, root=3.5, fit=.75, dry=0)      # dry=1: no picture, for the model writer
 o.update({k: float(v) for k, v in (a.split("=") for a in sys.argv[3:])})
 for k_, fit_, old_ in (("rx", 10.5, 11.2), ("ry", 12.5, 12.9), ("egg", .15, 0)):        # the hoop: fitted to the hood (head=4), rounder on the others
     if o[k_] <= (0 if k_ != "egg" else -1):
@@ -470,6 +470,23 @@ if not o["alone"]:
         kit.append((DARK, ({"verts": vs, "name": "inside"}, ts)))
         vs, ts = eyes()
         kit.append((DARK, ({"verts": vs, "name": "eyes"}, ts)))
+
+# ---- fit: hood, face and crown together, down from a hood that goes round the T-60's helmet to one in its place (owner, 2027-01-01, after seeing it in the game).
+# About a point just under the chin, so the face stays on the collar and the top of the hood comes to the height of the T-60's own. The hood's tail keeps
+# its width where it goes into the chest, or the opening round the neck would show.
+NECK = (0.0, -1.0, 126.6)
+
+
+def fitted(v, k, tail):
+    t = max(0.0, min(1.0, (130.0 - v[2]) / 10.0)) if tail else 0.0
+    wide = k + (1 - k) * t * t * (3 - 2 * t)
+    return NECK[0] + (v[0] - NECK[0]) * wide, NECK[1] + (v[1] - NECK[1]) * wide, NECK[2] + (v[2] - NECK[2]) * k
+
+
+if head == 4 and kind != "bone" and o["fit"] != 1:
+    for i, (n, (q, t)) in enumerate(kit):
+        if i < CROWN or q.get("how") in ("cloth", "rim", "enamel", "iron", "brass"):
+            kit[i] = (n, (dict(q, verts=[fitted(v, o["fit"], q.get("how") in ("cloth", "rim")) for v in q["verts"]]), t))
 
 V, up = T["render"].__globals__["VIEWS"], (0, 0, 1)
 V[:] = [("front", (0, -1, 0), up), ("front right", (-1, -1.3, -.12), up), ("from below", (.45, -1, .45), up),

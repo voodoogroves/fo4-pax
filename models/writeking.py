@@ -4,7 +4,8 @@ iron crown (mockup_kingcrown.py) in place of the T-60's helmet. Standard library
 
   python3 -I models/writeking.py OUTDIR
 
-OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,Helmet}.nif with their materials and textures. The legs are the game's own.
+OUTDIR gets Meshes/PAX3/King/{Torso,LeftArm,LeftArm_1st,RightArm,RightArm_1st,Helmet,LeftLeg,RightLeg}.nif with their materials and textures. The legs are the game's own, in gray.
+The T-60 itself is a plain gray (`gray`) until the stone is made.
 Torso and arms: the vanilla blocks stay byte for byte, but for the root's child list; each cloth's points are stored near one bone and shared among the bones its
 `share` names, and bones the vanilla piece lacks are added as nodes at the root. Helmet: the vanilla shapes keep one tiny triangle each (writepal.py `emptied`), and
 everything rides HEAD. First person: the left arm has the forearm wrap, fitted to the shorter first-person plate; there is no first-person torso, as on our other suits.
@@ -29,6 +30,7 @@ RES = 1024                                                 # the cloth's texture
 BONES = place["skeleton"](PA + "skeleton.nif")
 FRAMES = {}
 TINTS = {mock["YELLOW"]: "Yellow", mock["UNDER"]: "Under", mock["BELT"]: "Belt"}
+GRAYS = {"t60body01": "GrayBody", "t60arm01": "GrayArm", "t60leg01": "GrayLeg"}
 CLOTHS, METALS = {}, {}                                    # material name -> what it is made from
 
 
@@ -131,6 +133,36 @@ def crown_shapes():
     return list(groups.values())
 
 
+def grayed(s):
+    """A T-60 material's name turned into our gray one's; any other string as it is."""
+    stem = s.lower().replace("/", "\\").rsplit("\\", 1)[-1].removesuffix(".bgsm")
+    return "Materials\\" + FOLDER + GRAYS[stem] + ".bgsm" if stem in GRAYS else s
+
+
+def gray():
+    """The plain gray armor, until there is stone: the T-60's diffuse is a mask colored by a palette, so its materials get a palette without color, its contrast
+    pulled in so that the rust does not show as blotches."""
+    game = os.path.expanduser("~/Games/pax-build/extracted/")
+    dds = open(game + "textures/actors/powerarmor/pa_palette_d.dds", "rb").read()
+    if struct.unpack_from("<I", dds, 128)[0] != 87:
+        raise SystemExit("FAIL: the palette is not uncompressed B8G8R8A8")
+    body = bytearray(dds[148:])
+    for i in range(0, len(body), 4):
+        b, g, r = body[i:i + 3]
+        v = 34 + .62 * (.3 * r + .59 * g + .11 * b)
+        body[i:i + 3] = bytes(round(v * k) for k in (.96, .99, 1.0))
+    with open(os.path.join(OUTDIR, "Textures", "PAX3", "King", "Gray_palette.dds"), "wb") as f:
+        f.write(dds[:148] + bytes(body))
+    for stem, name in GRAYS.items():
+        bgsm = open(game + "materials/actors/powerarmor/%s.bgsm" % stem, "rb").read()
+        old, new = (struct.pack("<I", len(s) + 1) + s.encode() + b"\0" for s in ("Actors/PowerArmor/PA_palette_d.dds", "PAX3/King/Gray_palette.dds"))
+        if bgsm.count(old) != 1:
+            raise SystemExit("FAIL: the palette is not in %s exactly once" % stem)
+        with open(os.path.join(OUTDIR, "Materials", "PAX3", "King", name + ".bgsm"), "wb") as f:
+            f.write(bgsm.replace(old, new))
+    print("gray armor: %s" % ", ".join(GRAYS.values()))
+
+
 def write(model, out, shapes, empty=False):
     vanilla = place["posed"](model, BONES)
     if empty:
@@ -138,7 +170,7 @@ def write(model, out, shapes, empty=False):
     else:
         base = Nif(model)
         blocks, names = [bytes(block_of(base, i)) for i in range(len(base.blocks))], [b[0] for b in base.blocks]
-    game, strings, kept, added = list(blocks), list(base.strings), len(blocks), []
+    game, strings, kept, added = list(blocks), [grayed(s) for s in base.strings], len(blocks), []
     flags = struct.unpack_from("<I", blocks[next(i for i, n in enumerate(names) if n.endswith("TriShape"))], 12)[0]
 
     def string(s):
@@ -286,10 +318,11 @@ def main():
     pick = lambda *homes: [g for g in cloth if g["home"] in homes]
     left = pick("L_Pauldron", "LArm_ForeArm1")
     for name, model, shapes in (("Torso", "body", pick("Chest")), ("LeftArm", "larm", left), ("RightArm", "rarm", pick("R_Pauldron")), ("LeftArm_1st", "larm_1st", first_person(left)),
-                                ("RightArm_1st", "rarm_1st", []), ("Helmet", "helmet", crown_shapes())):
+                                ("RightArm_1st", "rarm_1st", []), ("Helmet", "helmet", crown_shapes()), ("LeftLeg", "lleg", []), ("RightLeg", "rleg", [])):
         write(PA + "mods/pa_t60_%s.nif" % model, os.path.join(folder, name + ".nif"), shapes, name == "Helmet")
     sys.stdout.flush()
     paint()
+    gray()
 
 
 if __name__ == "__main__":

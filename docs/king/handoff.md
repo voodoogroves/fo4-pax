@@ -2,9 +2,15 @@ Phase: Prototype
 
 # The King in Yellow: handoff
 
-Updated 2026-12-31. PAX episode 3 (owner). Branch `feature/king-suit`, worktree `work/wt-king-cloth`. One session works on the King now; the crown and lookup sessions are wrapped up and merged (PRs #213 to #216).
+Updated 2027-01-01. PAX episode 3 (owner). Branch `feature/king-suit`, worktree `work/wt-king-cloth`. One session works on the King now; the crown and lookup sessions are wrapped up and merged (PRs #213 to #216).
 
-**Where it stands:** a first rough suit is built and installed in the MO2 mod `PAX3` (tick it there). **Nobody has seen it in the game.** Looks only: no abilities, no words.
+**Where it stands:** the owner saw the first rough suit in the game on 2027-01-01: it loads, nothing is missing. Three things came back, and **round two is built and installed in `PAX3`, not seen in the game yet.** Looks only: no abilities, no words.
+
+| The owner said | Round two |
+|---|---|
+| The head is comically big; hood and crown down to 75 | Hood, face and crown at 75% (`fit=.75` in `models/mockup_kingcrown.py`), the top at the T-60 helmet's own height |
+| The yellow is hard to see on the default paint; at least a gray until there is stone | The whole T-60 is a plain gray, legs too (`gray` in `models/writeking.py`: the game's palette without its color). Fixed: T-60 paint does not show |
+| The lower back piece is tied to the top and does not rise when the back moves | The whole back, the belt's rear half too, rides the hatch. In our crouch picture it flares a little, like a coat tail |
 
 | Read | For |
 |---|---|
@@ -14,10 +20,10 @@ Updated 2026-12-31. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 | [`lookups.md`](lookups.md) | What the game files say: darts, Dunwich, voice lines, Maxson's cape |
 
 ## The rough suit
-- **Torso and both arms:** the T-60 with the robe, and the wrap on the left forearm. **Helmet:** the hood, plated face and iron crown, in place of the T-60's. **Legs:** the game's own.
+- **Torso and both arms:** the T-60 with the robe, and the wrap on the left forearm. **Helmet:** the hood, plated face and iron crown, in place of the T-60's. **Legs:** the game's own shape, in our gray.
 - Build: `build/test/king.sh` (about 30 seconds; `--build-only`, `--install-only`). Models `models/writeking.py`, from the two mockups; records `build/test/build_king.py`, ids `0x01000800` to `0x01000812`.
 - 26,000 triangles of cloth (58,000 in the last pictures) and 4,800 for the head. Every point reads back within 0.02 units of the mockups.
-- The hood now has the robe's yellow. The armor is plain T-60, not stone yet; T-60 paint can be put on at a power armor station.
+- The hood now has the robe's yellow. The armor is gray, not stone yet.
 - **No headlamp:** the T-60's would stand on the hood.
 - First person: the left arm has the wrap, made smaller for the shorter first-person arm. No first-person torso, as on the other suits.
 - The hood and parts of the crown need Nuka-World and Automatron for their textures.
@@ -25,12 +31,12 @@ Updated 2026-12-31. PAX episode 3 (owner). Branch `feature/king-suit`, worktree 
 ## To look at in the game
 In third person, daylight, on a save that can be thrown away:
 1. Does it load, and is any part missing, purple or black?
-2. **Neck:** turn the head and look up and down. Does the hood cut into the collar? Does it meet the robe?
+2. **Neck (new size):** is the head right now? Turn it and look up and down. Does the hood cut into the collar? Does it meet the robe?
 3. Walk, sprint, crouch, jump: do the legs come through the front? Does it bunch up at the belt in a crouch (it does in the pictures)?
-4. Get out and in, watched from behind: does the back stretch as the hatch opens, does the hand reach the wheel?
+4. Get out and in, watched from behind: does the whole back rise with the hatch, without stretching; is there an ugly gap in the belt at the sides; does the hand reach the wheel?
 5. Crown: doorways, and does it block the third-person camera?
 6. First person: the wrap and its loose end with a weapon up; anything floating in view?
-7. The yellow and the pale face in game light. The face may be too bright.
+7. The yellow against the gray, and the pale face, in game light. The face may be too bright.
 8. Frame rate on the Deck.
 
 If it crashes on loading, suspect the three bones added to the torso first (`SPINE1` and both thighs).
@@ -43,7 +49,7 @@ The robe's and crown's own pages list what the owner said. The assistant's picks
 - King tests go in `PAX3`; `PAX2` keeps Mercury's look.
 
 ## Next
-1. The owner's look in the game, then fixes.
+1. The owner's look at round two, then fixes.
 2. The stone look for the armor.
 3. The aura test: five pulses on a timer, no suit needed ([`lookups.md`](lookups.md), 1).
 

@@ -14,6 +14,7 @@ Sketch, 2026-12-31. **Mockup pictures only: no game model, no record, nothing pl
 
 - `DLC04_Armor_Disciples_Heavy_Helmet`, `xx026BBD` in Nuka-World; model `dlc04/armor/disciples/dlc04_armor_disciples_heavy01_helmet_m.nif` in `DLCNukaWorld - Main.ba2`, one shape, 924 triangles. *(read)*
 - It comes apart at the texture seams: the hood, the rim inside it, and the face (two islands, 112 triangles). So each can take its own color. *(read)*
+- **Since 2027-01-01 hood, face and crown are then brought down to 75%** (owner, in the game: "comically big"): in the helmet's place, not round it. About (0, -1, 126.6), so the face stays on the collar and the hood's top is at Z 155, the crown's tips at 176. The tail keeps its width inside the chest. `fit=` in the script; the sizes below are from before it.
 - **Scale 1.7, at (0, -2, 137.5)** in skeleton space. At that size the hood goes round the whole T-60 helmet except its snout, where the plated face goes instead (measured at 137.5 less 2.5; it was then raised to show the chin over the collar). So the T-60 helmet is left out, not kept inside.
 - The hood's tail goes down inside the chest; the pictures cut it off below Z 118.
 - **The hoop is an egg-shaped oval, narrower in front, fitted to the hood** (the owner saw it was too round): 25.6 wide and 30.5 deep to the middle of the band, where the cloth is 23.6 by 28.5. The hood itself is a little lopsided, so the gap is not quite even.

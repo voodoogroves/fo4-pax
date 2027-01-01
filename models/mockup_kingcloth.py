@@ -542,13 +542,13 @@ def tabard(look, around=None):
 
 
 LOW = ["legs"]                                            # what the front below the belt follows: "legs" (the thighs, as a coat's skirt) or "spine"
-BACK = ["spine"]                                          # or "hatch": the whole back panel on the hatch
+BACK = ["hatch"]                                          # the whole back rises with the hatch (owner, 2027-01-01); or "spine": below the belt it hangs from the spine
 
 
 def share(name, v):
     """Which bones carry a cloth point, and how much. Never the pelvis, whose sway moved the Whisperer's vines. The front hangs from the chest and passes to the
     spine below the belt. The back hangs from the hatch, which is what its handles are on (it opens when you get in), and passes to the spine below the belt;
-    BACK "hatch" keeps all of it on the hatch: nothing stretches when that opens, but in a crouch the panel stands out like a board."""
+    BACK "hatch", the one built, keeps all of it on the hatch: nothing stretches when that opens, but in a crouch the panel stands out more."""
     step = lambda a, b: (lambda t: t * t * (3 - 2 * t))(max(0.0, min(1.0, (a - v[2]) / (a - b))))
     if name in ("left", "right"):                          # the stoles ride the shoulder plates they come from
         return [("LR"[name == "right"] + "_Pauldron", 1.0)]
@@ -570,6 +570,7 @@ def share(name, v):
 POSES = {"stand": ({}, 0), "stride": ({"RLeg_Thigh": -32, "RLeg_Calf": 22, "LLeg_Thigh": 26, "LLeg_Calf": 24, "Chest": 5}, 3),
          "crouch": ({"RLeg_Thigh": -68, "RLeg_Calf": 95, "LLeg_Thigh": -52, "LLeg_Calf": 95, "SPINE1": 10, "SPINE2": 10, "Chest": 12}, 26),
          "aim": ({"LArm_UpperArm": -25, "LArm_ForeArm1": -60, "RArm_UpperArm": -25, "RArm_ForeArm1": -60}, 0),      # both arms brought up, as with a weapon
+         "open": ({"Tank_Armor": 55}, 0),                     # the hatch up, about as when getting in
          "bend": ({"SPINE1": 10, "SPINE2": 10, "Chest": 12}, 0)}
 
 
@@ -630,7 +631,7 @@ def main():
     ap.add_argument("--look", default="robe", choices=["robe"] + list(LOOKS))
     ap.add_argument("--name")
     ap.add_argument("--pose", default="stand", choices=POSES)
-    ap.add_argument("--back", default="spine", choices=("spine", "hatch"), help="what the lower back panel is tied to")
+    ap.add_argument("--back", default="hatch", choices=("spine", "hatch"), help="what the lower back panel is tied to")
     ap.add_argument("--low", default="legs", choices=("legs", "spine"), help="what the front below the belt follows")
     ap.add_argument("--bare", action="store_true", help="the torso alone: no helmet, arms or legs")
     ap.add_argument("--size", default="560,820")

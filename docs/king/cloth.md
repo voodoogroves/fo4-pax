@@ -61,9 +61,9 @@ The tabard's ties. The robe's differ where its section says so: the front below 
 | Front, down to the belt | `Chest` | |
 | Front, below | `SPINE2`, then `SPINE1` | They hang from the body's middle (`COM`), not the pelvis, so hip sway does not reach them (*read*) |
 | Back, down to the belt | `Tank_Armor` | The T-60's back plate and handles are on it, and it opens when you get in. A Whisperer piece on the chest hung in mid air there (played) |
-| Back, below | `SPINE1` | Hangs in a crouch (*render*). It may stretch while the hatch is open |
+| Back, below | `Tank_Armor` too, since 2027-01-01 | It was `SPINE1`, and stayed down while the top rose with the hatch (owner, in the game). Flares a little in a crouch (*render*) |
 
-- A second model keeps the whole back on the hatch (`--back hatch`): no stretching, but it stands out like a board in a crouch (*render*).
+- The older, longer tabard back stood out like a board in a crouch on the hatch (*render*); the robe's is short enough not to. `--back spine` is the old way.
 - The T-60 torso lacks both spine bones, so the writer adds them. An added bone worked before, on an arm (`fo4-nif-models`).
 
 ## Learned from Strength in Steel (T-60 Overhaul, 1.7.1)

@@ -3,8 +3,8 @@
 
   python3 -I -B build/test/build_king.py OUT.esp
 
-Six pieces copied from the vanilla T-60 (armor list A): only the name, the words and the model differ; the legs keep the game's model. The helmet has no headlamp yet: the
-T-60's would stand on the hood. They can wear T-60 paint. Each costs 1 steel, in the "PAX3" tab of the chemistry station. A light plugin on Fallout4.esm alone; the hood and
+Six pieces copied from the vanilla T-60 (armor list A): only the name, the words and the model differ; the legs differ in color alone. The helmet has no headlamp yet: the
+T-60's would stand on the hood. The armor is a fixed gray, so T-60 paint does not show. Each costs 1 steel, in the "PAX3" tab of the chemistry station. A light plugin on Fallout4.esm alone; the hood and
 parts of the crown use textures from Nuka-World and Automatron. Ids 0x01000800 to 0x01000812. Standard library.
 """
 import os
@@ -24,7 +24,7 @@ PIECES = [("Torso", 0x140C42, 0x055F8B, "Torso"), ("LeftArm", 0x140C3D, 0x055F91
 def piece(n, part, armor, vmod, words):
     own_mod, own, recipe = (FIRST + 3 * n + k for k in range(3))
     name, fields = "King in Yellow " + words, dict(vanilla("OMOD", vmod))
-    model = sub("MODL", fields["MODL"]) if part.endswith("Leg") else text("MODL", "PAX3\\King\\%s.nif" % part)
+    model = text("MODL", "PAX3\\King\\%s.nif" % part)
     omod = record("OMOD", own_mod, b"".join([text("EDID", "PAX3King%sModel" % part), text("FULL", name), text("DESC", ""), model, sub("DATA", fields["DATA"])]))
     had = includes(armor, vmod)
     if vmod not in had:
