@@ -5,7 +5,7 @@ Each piece is a copy of a vanilla T-45 piece with our model (models/writekaiju.p
 What each does and why: docs/kaiju/abilities.md. The left arm marks with the game's own recon effect; the helmet's shoulder guns fire at whoever is marked
 (papyrus/PAX/KaijuGuns.psc, which asks PAX.esp for `GUN` by number). The right leg wears Berserker's stagger reduction, as Aegis does: a right leg too, so never worn twice.
 The trapper and robot parts need Far Harbor and Automatron for their textures.
-Ids: Kaiju's block, 0x03000B80 to 0x03000BFF (0x03000BC0 to 0x03000BC5 are his repair recipes, in build_plugin.py); never reused.
+Ids: Kaiju's block, 0x04000B80 to 0x04000BFF (0x04000BC0 to 0x04000BC5 are his repair recipes, in build_plugin.py); never reused.
 """
 import struct
 
@@ -18,16 +18,16 @@ from juggernaut import DENSE_COST, STAGGER_COST
 from supert45 import LINING_A, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES as T45
 
 TEXT = settext.read_text("kaiju")                          # docs/kaiju/text.md, the owner's words
-NAMING, FIRST = 0x03000B80, 0x03000B81                    # six pieces, three ids each: model mod, piece, recipe
+NAMING, FIRST = 0x04000B80, 0x04000B81                    # six pieces, three ids each: model mod, piece, recipe
 STEEL = sentry.STEEL
 POISONED = 0x0006F123                                      # PoisonDamageFXS, what the game shows on anyone poisoned
-HAZE, HAZE_WORN = 0x03000B93, 0x03000B94
+HAZE, HAZE_WORN = 0x04000B93, 0x04000B94
 MODELS = {"left arm": "LeftArm", "right arm": "RightArm", "left leg": "LeftLeg", "right leg": "RightLeg", "torso": "Torso", "helmet": "Helmet"}
 EDIDS = {"left arm": "PAXKaijuArmLeft", "right arm": "PAXKaijuArmRight", "left leg": "PAXKaijuLegLeft", "right leg": "PAXKaijuLegRight", "torso": "PAXKaijuTorso",
          "helmet": "PAXKaijuHelmet"}
 
 LINING_F = {"torso": 0x182D22, "left arm": 0x182D1E, "right arm": 0x182D1E, "left leg": 0x182D1F, "right leg": 0x182D1F, "helmet": 0x182D1D}
-DENSE, DENSE_LINING, REBAR, MEDIC = 0x245B14, 0x03000B95, 0x03000B96, 0x03000B97
+DENSE, DENSE_LINING, REBAR, MEDIC = 0x245B14, 0x04000B95, 0x04000B96, 0x04000B97
 HYDRAULIC, VENT, TARGETING_HUD = 0x182D79, 0x1D026C, 0x1CFEA7                  # the T-45's own mods
 MISC = {"torso": REBAR, "left arm": HYDRAULIC, "right arm": HYDRAULIC, "left leg": VENT, "right leg": MEDIC, "helmet": TARGETING_HUD}
 # our id: (vanilla mod to copy, vanilla T-45 mod whose target keywords it takes, name, description)
@@ -37,16 +37,16 @@ PRICED = {"torso": (0x18419B,), "left arm": (HYDRAULIC,), "right arm": (HYDRAULI
           "helmet": (TARGETING_HUD,)}                      # whose vanilla recipes the mods cost
 # The aura is the Tesla Coils' chain with poison for energy: enchantment 249D6B, cloak effect 249D6C, spell 249D6A, damage effect BA45E.
 # Its size (10) and its conditions (hostile, in combat) are vanilla's.
-AURA_CLOAK, AURA_SPELL, AURA_HIT, AURA_DAMAGE = 0x03000B98, 0x03000B99, 0x03000B9A, 5.0
+AURA_CLOAK, AURA_SPELL, AURA_HIT, AURA_DAMAGE = 0x04000B98, 0x04000B99, 0x04000B9A, 5.0
 ENERGY_TYPE, POISON_TYPE = 0x60A81, 0x60A84
 SHOCK_LOOK = 0x2494E4                                      # what the coils show on whoever they hit
-VENOM_SPELL, VENOM_PERK, VENOM_EFFECT, VENOM_WORN = 0x03000B9B, 0x03000B9C, 0x03000B9D, 0x03000B9E
-MARK_SPELL, MARK_PERK, MARK_EFFECT, MARK_WORN, MARK_HIT = 0x03000B9F, 0x03000BA0, 0x03000BA1, 0x03000BA2, 0x03000BA3
+VENOM_SPELL, VENOM_PERK, VENOM_EFFECT, VENOM_WORN = 0x04000B9B, 0x04000B9C, 0x04000B9D, 0x04000B9E
+MARK_SPELL, MARK_PERK, MARK_EFFECT, MARK_WORN, MARK_HIT = 0x04000B9F, 0x04000BA0, 0x04000BA1, 0x04000BA2, 0x04000BA3
 POISON, BLEED = 0x856FA, 0x2387E2                          # the effects of the poison legendary and the bleeding weapon mods
 VENOM = ((POISON, 10.0, 5), (BLEED, 3.0, 5))               # a second, seconds. 10 and 3: owner, 2026-12-27; how long is proposed
 IGNORED_ARMOR = 0.90                                       # what is left of the target's armor
 RECON = 0xA07F5                                            # ReconScopeEffect: puts the target in ReconTargets for its script's 4000 s
-GUNS_EFFECT, GUNS_WORN, GUN = 0x03000BA4, 0x03000BA5, 0x03000BA6      # the script asks for GUN by number
+GUNS_EFFECT, GUNS_WORN, GUN = 0x04000BA4, 0x04000BA5, 0x04000BA6      # the script asks for GUN by number
 TURRET_GUN, GUN_DAMAGE = 0xBB6C0, 10                       # TurretTripodMachineGunMkI: 10 a shot, as a pipe gun's 13 with the rapid automatic receiver (-25%)
 KNUCKLES, PNEUMATIC, ADD_PERK = 0x14615A, 0x245AFE, 0x245AFF
 WORN = {"torso": HAZE_WORN, "left arm": MARK_WORN, "right arm": VENOM_WORN, "right leg": berserker.STAGGER_ENCH, "helmet": GUNS_WORN}

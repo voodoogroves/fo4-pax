@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build PAX.esp with the bash test in it: the whole normal plugin plus one hidden ability (0x030009DF) whose effect (0x030009DE) runs PAX:BashTest.
+"""Build PAX.esp with the bash test in it: the whole normal plugin plus one hidden ability (0x040009DF) whose effect (0x040009DE) runs PAX:BashTest.
 In PAX itself, so there is no second test mod to tick. Standard library. Game-derived output: keep it out of git.
 
   python3 -I build/test/build_bash.py OUT.esp
@@ -13,7 +13,7 @@ import build_plugin  # noqa: E402
 import esp  # noqa: E402
 from build_plugin import GAME, MEDIC_ABILITY, record, script_effect, sub, text, u32  # noqa: E402
 
-EFFECT, SPELL = 0x030009DE, 0x030009DF
+EFFECT, SPELL = 0x040009DE, 0x040009DF
 
 
 def ability():

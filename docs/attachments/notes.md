@@ -79,7 +79,7 @@ Later sections replace earlier ones where they say so. Shared goal and rules: [`
 
 ## Fist weapons in power armor (read from "WaFists DLC", Nexus 25358, 2026-11-26)
 - Its fist weapons are new `WEAP` records whose `DNAM` animation type is 1 (one-handed sword) instead of 0 (hand to hand). The Deathclaw Gauntlet copy differs from vanilla in only that byte; unarmed keywords are kept. *(inferred: this is what lets the suit equip them; untested by us)*
-- It also overrides `PowerArmorRace` with no change we found beyond attack order and literal strings, and ships facial bone files; both look like editor leftovers. PAX should not override the race.
+- It also overrides `PowerArmorRace` with no change we found beyond attack order and literal strings, and ships facial bone files; both look like editor leftovers. PAX should not override the race. (Replaced 2026-12-31 by the owner: it does, for At Ease and Fine Manipulation; `build/furniture.py`.)
 - Needs Far Harbor.
 
 ## Claw gauntlets (owner, 2026-11-26)

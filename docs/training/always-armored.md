@@ -1,12 +1,15 @@
 # Always armored: convenience training options
 
-From a chat on the phone, 2026-12-28. **Options, not decisions: nothing is built or tested, and the owner has not picked when.** **(owner)** the owner's idea; **(proposed)** the assistant's.
+From a chat on the phone, 2026-12-28. **Options, not decisions: only a test of the first two is built, nothing is played, and the owner has not picked when.** **(owner)** the owner's idea; **(proposed)** the assistant's.
+
+**First (owner, 2026-12-31): three separate trainings, for beds, chairs and crafting.** Beds (At Ease) work. Crafting (Fine Manipulation) works, its animations are being picked; the power armor station is left out. Chairs wait for a sitting animation; that training has no name yet.
 
 **The idea (owner):** trainings that save hassle instead of multiplying damage. They let you stay in the suit, and stop you losing it.
 
 | Training | What it does | Needs | Points | From |
 |---|---|---|---|---|
-| **At Ease** | Sleep in beds without leaving your power armor, with the same benefit | Strong Back 1 | 1 | owner; chairs, to wait, proposed |
+| **At Ease** | Sleep in beds without leaving your power armor, with the same benefit | Strong Back 1 | 1 | owner |
+| **Chairs** (no name yet) | Sit in chairs, on couches and benches in power armor | open | 1, proposed | owner; waits for an animation |
 | **Fine Manipulation** | Use crafting benches in power armor | Armorer 1 | 1 | owner |
 | **Keyed Ignition** | When you step out, nobody else can take the suit, even with a core in it | open | 1 | proposed |
 | **Core Return** | The fusion core goes back to your inventory when you step out | open | 1 | proposed; mostly the same job as Keyed Ignition |
@@ -31,7 +34,7 @@ Names other than the first two, and all requirements and points, are proposed. T
 
 **Making it a training (untested, both depend on it):** those mods are always on. Subgraph entries can ask for a keyword on the actor (`SAKD`), so our copies would ask for one that learning the training gives you. That should also keep settlers in power armor away from beds and benches.
 
-**It edits the power armor race,** which `attachments/notes.md` says PAX should not do: only one mod's edit wins. Proposed: a small optional plugin of its own, so PAX stays clean.
+**It edits the power armor race,** where only one mod's edit wins. It is in PAX itself and not a plugin beside it (owner, 2026-12-31).
 
 ## Keyed Ignition and Core Return
 
@@ -57,6 +60,21 @@ Names other than the first two, and all requirements and points, are proposed. T
 
 - **Prior art needs F4SE:** Power Armor Recall System (Nexus 108813) lists it as a requirement. It takes 3 to 25% of the parked suit's core, more from farther away, with a 3 minute cooldown. So ours would have to find its own way, or be dropped.
 - **To find:** remembering the last frame, moving it with its pieces and core intact from a place that is not loaded, and draining part of a core (Kaiju's notes ask that too).
+
+**Built into PAX and played, 2026-12-31 (owner): bought with Peace Dividends, and then stations and beds work in the suit.** The robot workbench works and lets you out, same day. Not reported: the Nuka mixer, and first person on the way out in this build. At Ease and Fine Manipulation (`build/furniture.py`), with the Nuka mixer and the robot workbench (owner). The test plugin they came from is gone from the repo (its history has it).
+
+## The first test: played 2026-12-31, it works
+
+`build/test/atease.sh` makes `PAXAtEase.esp` in the MO2 mod "PAX Training Test": the human entries copied to the power armor race, third person only. Beds, chairs, stools and couches ask for one keyword, crafting benches for another; `cgf "PAX:AtEaseTest.Learn"` gives both, `Forget` takes them back. In the first two rounds floor beds (sleeping bag, mattress) asked for nothing, as the control; now they are locked too.
+
+**Played (owner, 2026-12-31):** a floor mattress, a bunk bed, the first workshop bed and a sleeping bag all work, and so do chairs, benches to sit on, couches and crafting. Sitting and crafting look wrong: the shoulders fly away. **The lock works both ways, on a new save:** bed, bunk bed, couch, bench and chair refuse after `Forget` and work after `Learn`.
+
+- **Crafting, second round (played): refused,** chemistry and armor. The human entry with only its folder changed to a power armor one does not work. Probably (not proven) because the game has a prebuilt index (`AnimTextData`) only for the behavior and folder pairs it uses itself.
+- **Crafting, third round (partly played):** the weapons bench works; its Craft prompt stays grey all the same (owner's screenshot). a power armor folder with the behavior the game pairs it with. Weapons hammering, chemistry the wall terminal, ground pot welding, spit (the tall A-frame) a wrench, stove and wood fire the suit repair (the owner swapped the spit and the stove: the turning fits the spit). The armor bench has the human entry again, as the control. To see: does the crafting menu open without the crafting behavior? The list is `BENCHES` in `build/test/build_atease.py`.
+- **The camera (first version played: still left in third person; second one built, not played):** a bench leaves you in third person, which goes wrong under low ceilings and in rooms (the weapon bench in Sanctuary's carport). So a script always puts you in first person when you are out (owner, 2026-12-31). No F4SE.
+- **The grey prompt (owner, 2026-12-31):** only on crafting benches, where Craft is shaded as it is in combat but works, and Transfer is normal. Beds and chairs show their normal prompt, and a message stops you when it is not allowed. Whether a plugin can change the shading is not known.
+- **The animations look good enough, all of them, and sleep gives the rest bonus** (owner, 2026-12-31).
+- **Chairs:** the base game's animation archive has no sitting clip for power armor, so they need a clip of our own. Played again 2026-12-31: on chairs, couches and benches to sit on, arm pieces fly off and circle you. Beds are fine.
 
 ## Test first
 
