@@ -32,9 +32,16 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 | Both legs | **AP comes back while standing still** (owner), as on Aegis's left leg | Overdrive Servos on one, Optimized on the other |
 
 - **Only the locked column is fixed (owner):** a regular slot takes anything an X-01 piece normally takes, a Jet Pack included, plus ours: our own stealth, Sealed Suit, BioCommMesh. Recon Sensors are a helmet mod in the game, so they left the right arm.
-- **Hide for as long as you like, in one place (owner):** the stock Stealth Boy drains 1 AP a second and cloaks only while crouched and still *(read)*; the legs pay for it. Proposed: half an AP a second a leg, so one leg makes the cloak last twice as long and two cancel the drain. It fits the story, a suit made to sit unseen in someone's home for days.
-- **Our own stealth stays as a swap:** it also cloaks while moving and drains 2 AP then. The owner is ambivalent about moving while cloaked.
-- **The legs need our own effect that adds AP directly (owner, 2027-01-01):** ordinary recovery does not run while AP is being spent, so a faster rate would do nothing under the cloak. Kinetic Servos show it: they work while walking, not while sprinting. Two legs at 0.5 a second then pause the stock cloak's 1 a second. To check in play: the numbers, and that adding AP works under the drain.
+- **Hide for as long as you like, in one place (owner):** the stock Stealth Boy drains 1 AP a second and cloaks only while crouched and still *(read)*; the legs pay for it. It fits the story, a suit made to sit unseen in someone's home for days.
+- **Our own stealth stays as a swap, the one for moving.** AP a second (owner, 2027-01-01, to play; each leg gives 1, only while still):
+
+| Cloak | Still | Moving |
+|---|---|---|
+| Stock Stealth Boy | costs 1, two legs give 2: you gain 1 | the cloak drops |
+| Our stealth | costs 2, two legs give 2: even | costs 4 or 5, the legs give nothing. Start at 4 (proposed): about 22 to 40 s on 90 to 160 AP *(calculated)* |
+
+  One leg alone covers the stock cloak; ours needs both. This replaces ours as built and played: nothing while still, 2 while moving.
+- **The legs need our own effect that adds AP directly (owner, 2027-01-01):** ordinary recovery does not run while AP is being spent, so a faster rate would do nothing under the cloak. Kinetic Servos show it: they work while walking, not while sprinting. To check in play: the numbers, and that adding AP works under the drain.
 - **Life signs:**
   - Step 1, no script: two copies of the Targeting HUD's cloak effect (`EnchPA_TargetingHUD` `00084286`, [`../pal/notes.md`](../pal/notes.md)) with a condition each, one red, one blue. The stock one makes no difference: Codsworth glowed red.
   - Step 2: synth settlers, by the game's own check, `WorkshopNPCScript.IsSynth` *(web)*.

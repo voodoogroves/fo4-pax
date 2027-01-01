@@ -14,7 +14,7 @@ Updated: 2026-12-31. Everything decided and every look round: [`notes.md`](notes
 ## Next: the mechanics, after the color (owner)
 **Every piece gets two things,** as Mercury, Kaiju and Aegis are end-game suits (owner, 2026-12-31). **All of them are settled (second pass, 2027-01-01):** the table in [`notes.md`](notes.md), "Abilities". Next build: that table. The test build described below has the old places.
 **Test these first (2027-01-01), before building the rest:**
-   - The stock Stealth Boy mod with our own effect that adds 1 AP a second while standing still: does the AP hold level? (Ordinary recovery does not run while AP is spent: owner.)
+   - The stock Stealth Boy mod with our own effect that adds 1 AP a second for each leg while standing still: does one leg hold the AP level, and do two raise it? (Ordinary recovery does not run while AP is spent: owner.)
    - Does a VATS leap drop the stock cloak?
    - Red and blue glow from two copies of the Targeting HUD's effect.
 
