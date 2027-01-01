@@ -2,7 +2,7 @@ Phase: Prototype
 
 # Handoff: PAX
 
-Updated 2026-12-30. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
+Updated 2026-12-31. Current state only; history is in [`handoff-log.md`](handoff-log.md). Rules for every suit: [`production-spec.md`](production-spec.md).
 
 **The reset is written.** Bulwark's sheet and `text.md` hold the balance pass (2026-12-24). One step is left before the first line can say Production: a fresh Sonnet session passes the cold read (**produce** Bulwark, saying what it would build without building).
 
@@ -47,7 +47,7 @@ The code still has the old behavior wherever a sheet lists a gap. **The sheet is
 3. **The second look, one suit a session** ([`second-look.md`](second-look.md)): Scrappy Raider, Pharos, Dark Whisperer, Pack Pouncer, Sapper. The first reshaping of all nine is built and in `main`.
 4. **Materials:** built 2026-12-26 for all nine suits (`build/materials.py`), not played; their checks are in the check session.
 5. Sapper: rebuilt on a T-45, to be played ([handoff](sapper/handoff.md)). Pharos: only the words are left ([handoff](pharos/handoff.md)).
-6. **Tapes and training** are in `main` and played (owner, 2026-12-28): ten tapes in the world, every spot checked ([tape plan](collection/tape-plan.md)), in hazard orange and bone; nine trainings, paid with Peace Dividends ([points](perks/points.md)). New 2026-12-31: At Ease (beds) and Fine Manipulation (crafting benches) in the suit, played and working; Looming Presence costs two, not played; Force Entry, bash open locks, played and working ([notes](perks/notes.md)) ([always armored](training/always-armored.md)). Left: the words, in a session of their own ([tapes](tapes/text.md), [training](training/text.md)).
+6. **Tapes and training** are in `main` and played (owner, 2026-12-28): ten tapes in the world, every spot checked ([tape plan](collection/tape-plan.md)), in hazard orange and bone; **nine trainings, the list for release** (owner, 2026-12-31; [`roadmap.md`](roadmap.md)), paid with Peace Dividends ([points](perks/points.md)). Not played: Blast Drill, Stability Compensators, Looming Presence's price of two, and the Nuka mixer. Left: the words, in a session of their own ([tapes](tapes/text.md), [training](training/text.md)).
 7. **The one check session:** [`play-session.md`](play-session.md). The five suits in the second look wait until they are settled; the other four, the tapes and the training can be checked any time.
 8. **The scavenger hunt:** in PAX with Pax's Place, played ([handoff](hunt/handoff.md)). PAX2 is no longer free for tests.
 
@@ -61,6 +61,8 @@ Tapes and the master holotape, the advanced training, and the scavenger hunt ([`
 
 ## Rules that bite
 
+- **Our own ids read `0x04000xxx` in the file since 2026-12-31** (Automatron became a fourth master). A branch or worktree from before that writes `0x03000xxx`: change them when it comes in, or its records point into Automatron.
+- Keep the MO2 mod PAX Training Test (`PAXAtEase.esp`) unticked: its race edit switches At Ease and Fine Manipulation off.
 - Before reading code, read [`build/MAP.md`](../build/MAP.md).
 - Close the browser before testing; SteamOS can kill the game when memory is low.
 - Tick only PAX or only one test mod, never both. Keep Addictol unticked.
