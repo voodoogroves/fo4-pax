@@ -59,7 +59,9 @@ The robe's and crown's own pages list what the owner said. The assistant's picks
 
 ## Next
 1. The owner's look at round three, then fixes.
-2. The stone look for the armor.
+2. The stone look for the armor: **three drawn for the owner to pick from, not built (2027-01-01).** Chapel (pale limestone), Grave (dirty gray-green marble; the assistant's pick), Slate (dark rock). `models/kingstone.py`; pictures `work/renders/king-cloth/23_stones.png`, `24_stones_close.png`. Then build it, with relief for the cracks.
+   - **The yellow looks fairly orange (owner). Do not change it until it has been seen on the stone.**
+   - The cracks are also kept as a map of their own, for the glow: a slow crawl in one color on the torso first, then changing its color in a fight.
 3. The aura test: five pulses on a timer, no suit needed ([`lookups.md`](lookups.md), 1).
 
 ## Open for the owner
