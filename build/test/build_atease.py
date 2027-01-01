@@ -8,7 +8,7 @@ entries (HumanRaceSubGraphData) into PowerArmorRace, each asking for a keyword o
 Sitting uses the human animations, which tear the shoulders off the suit (played 2026-12-31); the game has no sitting one for power armor.
 The benches use the game's own power armor animations instead (BENCHES), a different one each to compare, with the behavior the game pairs them with: the crafting
 behavior on those folders was refused (played 2026-12-31), probably because the game has a prebuilt index (AnimTextData) only for pairs it uses itself.
-The armor bench keeps the human entry, which is known to work, as the control. Learn also gives an ability that puts you back in first person after using furniture, if you were in it before (PAX:AtEaseEye and PAX:AtEaseCamera).
+The armor bench keeps the human entry, which is known to work, as the control. Learn also gives an ability that always puts you in first person after using furniture (PAX:AtEaseCamera).
 Needs only Fallout4.esm. It edits the power armor race: only one mod's edit
 of that counts, so never a part of PAX.esp. Design: docs/training/always-armored.md. Game-derived output: keep it out of git.
 """
@@ -21,8 +21,7 @@ from build_plugin import MEDIC_ABILITY, english_strings, group, record, script_e
 from cherrybomb import GAME, esp, vanilla  # noqa: E402
 
 AT_EASE, FINE = 0x01000800, 0x01000801                   # our keywords
-EYE_TIME, EYE, CAMERA, CAMERA_ABILITY = 0x01000802, 0x01000803, 0x01000804, 0x01000805      # GLOB, two MGEF, SPEL
-IS_PC_1ST_PERSON = 391                                   # condition function; vanilla's teleport spells use it on an effect too
+CAMERA, CAMERA_ABILITY = 0x01000804, 0x01000805          # MGEF, SPEL; 802 and 803 were a way to remember the view you came in with
 POWER_ARMOR_RACE, HUMAN_ENTRIES = 0x0001D31E, 0x00166729
 LOCKED = {
     AT_EASE: {"AnimFurnBedAnims", "AnimFurnFloorBedAnims", "AnimFurnChairSitAnims", "AnimFurnChairWithTable", "AnimFurnBarStool", "AnimFurnStoolWithBar", "AnimFurnCouch"},
@@ -75,13 +74,11 @@ def added():
 
 
 def camera():
-    """Back to first person: a global, an effect that is on only in first person, one that listens for sitting and getting up, and the ability with both."""
-    nothing = sub("EFIT", struct.pack("<fII", 0.0, 0, 0))
+    """To first person: an effect whose script listens for getting up, and the ability that carries it."""
     spell = b"".join([
         text("EDID", "PAXTestCamera"), sub("OBND", bytes(12)), text("FULL", "At Ease camera (test)"), text("DESC", ""), sub("SPIT", dict(vanilla("SPEL", MEDIC_ABILITY))["SPIT"]),
-        u32("EFID", EYE), nothing, sub("CTDA", struct.pack("<B3xfH2xIIIIi", 0, 1.0, IS_PC_1ST_PERSON, 0, 0, 0, 0, -1)), u32("EFID", CAMERA), nothing])
-    return [group("GLOB", [record("GLOB", EYE_TIME, text("EDID", "PAXTestEye") + sub("FNAM", b"f") + sub("FLTV", struct.pack("<f", 0.0)))]),
-            group("MGEF", [script_effect(EYE, "PAXTestEyeEffect", "PAX:AtEaseEye", "First person (test)"), script_effect(CAMERA, "PAXTestCameraEffect", "PAX:AtEaseCamera", "Camera (test)")]),
+        u32("EFID", CAMERA), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))])
+    return [group("MGEF", [script_effect(CAMERA, "PAXTestCameraEffect", "PAX:AtEaseCamera", "Camera (test)")]),
             group("SPEL", [record("SPEL", CAMERA_ABILITY, spell)])]
 
 
@@ -97,7 +94,7 @@ def build():
         body += sub(tag, data)
     words = [record("KYWD", form, text("EDID", edid) + u32("CNAM", 0x00FFFFFF) + u32("TNAM", 0)) for form, edid in ((AT_EASE, "PAXTestAtEase"), (FINE, "PAXTestFineManipulation"))]
     groups = [group("KYWD", words), *camera(), group("RACE", [record("RACE", POWER_ARMOR_RACE, body)])]
-    header = record("TES4", 0, sub("HEDR", struct.pack("<fiI", 1.0, 12, 0x806)) + text("CNAM", "voodoogroves") + text("MAST", "Fallout4.esm") + sub("DATA", bytes(8)), flags=0x200)
+    header = record("TES4", 0, sub("HEDR", struct.pack("<fiI", 1.0, 9, 0x806)) + text("CNAM", "voodoogroves") + text("MAST", "Fallout4.esm") + sub("DATA", bytes(8)), flags=0x200)
     return header + b"".join(groups)
 
 

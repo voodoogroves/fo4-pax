@@ -8,9 +8,12 @@ DEST="${MO2:-$HOME/Games/mo2-lint/mo2-fallout4-steam}/mods/PAX Training Test"
 NEW="$(mktemp -d)"
 trap 'rm -rf "$NEW"' EXIT
 python3 -I "$REPO/build/test/build_atease.py" "$NEW/PAXAtEase.esp"
-"$REPO/build/compile.sh" PAX:AtEaseTest PAX:AtEaseEye PAX:AtEaseCamera
+PEX="${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX"
+STALE=()
+for s in AtEaseTest AtEaseCamera; do [ "$PEX/$s.pex" -nt "$REPO/papyrus/PAX/$s.psc" ] || STALE+=("PAX:$s"); done      # compile only what changed
+[ ${#STALE[@]} -eq 0 ] || "$REPO/build/compile.sh" "${STALE[@]}"
 mkdir -p "$NEW/Scripts/PAX"
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{AtEaseTest,AtEaseEye,AtEaseCamera}.pex "$NEW/Scripts/PAX/"
+cp "$PEX/"{AtEaseTest,AtEaseCamera}.pex "$NEW/Scripts/PAX/"
 HOST=()
 [ -f /.flatpak-info ] && HOST=(flatpak-spawn --host)
 if "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /dev/null; then
@@ -24,6 +27,7 @@ if [ -n "$(find "$DEST" -mindepth 1 -maxdepth 1 ! -name meta.ini ! -name PAXAtEa
 	find "$DEST" -mindepth 1 -maxdepth 1 ! -name meta.ini -exec mv -t "$OLD" {} +
 	echo "moved the old test to $OLD"
 fi
+rm -f "$DEST/Scripts/PAX/AtEaseEye.pex"                   # ours, from an earlier round
 cp -r "$NEW/." "$DEST/"
 diff -r -x meta.ini "$NEW" "$DEST"
 echo "installed $DEST"
