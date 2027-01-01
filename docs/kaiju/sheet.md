@@ -27,6 +27,7 @@ Why: there are fewer paint effects than suits, and Pack Pouncer and Cherry Bomb 
 - **Dense is gone (owner),** as on Aegis.
 - **Regular slots take Raider mods (owner), whatever a Raider suit can take.** From the game files ([`../perks/notes.md`](../perks/notes.md)): no Stealth Boy, Jet Pack, Tesla Bracers, VATS Matrix Overlay or Recon Sensors. The same mod may sit on both arms or both legs.
 - **Reactive Plates are allowed (owner):** he starts with Welded Rebar, and whoever finds out it can be swapped gets the benefit. Watch it beside the aura: it sends back 50%, the rebar 10%.
+- **No locked effect repeats a Raider mod (owner).** To test: Tesla Coils beside the poison aura, as the aura is a copy of their records: do both run?
 - **To do:** he is built on a T-45, so his slots have to offer the Raider set instead of the T-45's.
 - **To test on the boss himself:** the aura, the guns, the spines and the rebar; so far only the player has worn them.
 
