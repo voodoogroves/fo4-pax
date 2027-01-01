@@ -38,7 +38,7 @@ Then `build/install-mo2.sh` (game closed) copies `~/Games/pax-build/PAX` into th
 
 `build/esp.py` reads records from the game's plugins (the same reader as Rhodes `scripts/esp/esp.py`).
 
-`build/settext.py` reads every set's words from `docs/<folder>/text.md` and checks them. `build/suits.py` writes `docs/suits.md`, every suit side by side, from the text files and sheets; every plugin build runs it. `build/text-quick.sh` rebuilds the plugin only, for a change of words, and installs it.
+`build/settext.py` reads every set's words from `docs/<folder>/text.md` and checks them. `build/suits.py` writes `docs/suits.md`, every suit side by side, from the text files and sheets; every plugin build runs it. `build/text-quick.sh` rebuilds the plugin only, for a change of words, and installs it. `build/recipes.py` writes `docs/recipes.md`, every recipe with its perks and levels, read back from the built plugin; run it after changing a recipe.
 `build/places.py` puts tapes and items in the world (a table of cells, items and positions), and makes the copies of the cells for whatever else we place.
 `build/paxsplace.py` makes Pax's Place: the room, its navmesh, the ladder, the roof and its door, the stair over the sign. `build/paxsplace-clean.sh` (run by `build.sh`; `models/makeclean.py`) makes its cleaner textures.
 

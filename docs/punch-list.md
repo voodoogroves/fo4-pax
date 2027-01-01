@@ -9,7 +9,7 @@ Already played and working is not listed: Sapper's torso and right arm, Pharos's
 - [ ] **A1. Full clean build** with `build/build.sh`, into a separate folder, and compare it with the installed mod. No whole run is on record since Scrappy's build changed (2026-12-30). If it fails or differs, the release cannot be rebuilt.
 - [ ] **A2. Build check for ids:** stop on a duplicate id, or one outside its block. Asked for in [`production-spec.md`](production-spec.md), never written.
 - [ ] **A3. What the shipped files need:** check that every texture and material our models name is in the base game, the DLC or our own files. Open question: the handmade shotgun (Creation Club).
-- [ ] **A4. "No shells" message:** Scrappy's torso says "PAX torso guns: no shells" on every block without shells, and no switch turns it off. Reword or remove (C1).
+- [x] **A4. "No shells" message:** reworded (C1).
 - [ ] **A5. Bring the old docs up to date:** [`compatibility.md`](compatibility.md) (its counts are from 2026-12-20, and it says Automatron is not a master in one place and that it is in another), [`roadmap.md`](roadmap.md), [`handoff.md`](handoff.md).
 
 ## B. Play (owner)
@@ -37,19 +37,19 @@ One save that never wore older pieces, everything crafted new, test messages on.
 - [ ] **B12.** Start to finish without the console: taking the training tape points to the closest suit, each find moves the marker on, the Nuka-World and Far Harbor ones come last, and it survives a save and reload partway.
 - [ ] **B13.** PAX added to a save already far along: the hunt waits for a first find, then starts.
 
-## C. Small calls (owner)
+## C. Small calls (owner, answered 2026-12-31)
 
-- [ ] **C1.** Scrappy with no shells: a short message (new words), or nothing?
-- [ ] **C2.** Big Brother's disguise: is 20 seconds right? Decide while playing B3.
-- [ ] **C3.** Sapper's sight: should cars light up? A street has many.
-- [ ] **C4.** Scrappy's recipes: which perks, if any?
-- [ ] **C5.** Berserker: is the plain T-60 paint the final look?
-- [ ] **C6.** Where does 1.0 go first? It decides the packaging (D2).
+- [x] **C1.** Scrappy with no shells says "Insufficient shotgun shells to fire." Built and installed, not played.
+- [x] **C2.** Big Brother's disguise comes back after 60 seconds out of combat (was 20). Built and installed, not played; check it with B3.
+- [x] **C3.** Sapper's sight lights the cars that explode. That is how it is built: only cars that blow up are in its list, and wrecks are not lit.
+- [ ] **C4. Review every recipe and the trainings' perks** (owner): materials, perks and the lowest level, all on one page: [`recipes.md`](recipes.md).
+- [ ] **C5.** Berserker's own plates use the standard T-60 paint. Keep it, or give him a color of his own?
+- [x] **C6.** Nexus Mods first.
 
 ## D. Release, after A to C
 
 - [ ] **D1. Test messages off** in the six scripts that still show them: `SentryGuardian`, `SuperDisguise`, `PharosFlash`, `PharosBeacon`, `SapperDrop`, `SapperBlanket`. Then the final full build.
-- [ ] **D2. Packaging script:** archives, readme and zip. PAX has none; Regalia's `build/package.py` is the start.
+- [ ] **D2. Packaging script, for Nexus:** archives, readme and zip. PAX has none; Regalia's `build/package.py` is the start.
 - [ ] **D3. Test the zip itself:** installed by itself on a clean profile with a new save, no test mods: find a tape, craft a piece, wear it, save, reload.
 - [ ] **D4. Page, requirements** (all DLC) **and what it changes in the game,** from `compatibility.md`.
 - [ ] **D5. Tag and release record** under `docs/releases/`: build commit, file list with checksums, channel.

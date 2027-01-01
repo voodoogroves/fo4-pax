@@ -4,7 +4,7 @@ faction when out of combat. The first hit that they or a companion land on a sup
 hound ends it, until they have been out of combat for a while.}
 
 ; Settings (script constants).
-int Property Quiet = 20 AutoReadOnly           ; seconds out of combat before cover returns (test value)
+int Property Quiet = 60 AutoReadOnly           ; seconds out of combat before cover returns (owner, 2026-12-31; was 20)
 float Property Reach = 6000.0 AutoReadOnly     ; how far to watch for mutants, in game units
 int Property LookTimer = 1 AutoReadOnly
 bool Property TestMessages = true AutoReadOnly ; the "PAX disguise" messages; false for the release build

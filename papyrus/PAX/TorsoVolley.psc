@@ -67,7 +67,7 @@ EndEvent
 Function Defended()
 	firing = wearer.GetItemCount(shell)        ; counted once: the first gun's shell may leave after the second gun fires
 	If firing < 1
-		Debug.Notification("PAX torso guns: no shells")
+		Debug.Notification("Insufficient shotgun shells to fire.")
 		Return
 	EndIf
 	nextGun = 1

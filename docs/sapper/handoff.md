@@ -19,7 +19,7 @@ Updated: 2026-12-31. Branch `feature/sapper-second-look`, worktree `work/wt-sapp
 Play the checklist in the [sheet](sheet.md).
 
 ## Open for the owner
-- Should cars light up? A street has many.
+- ~~Should cars light up?~~ Yes, the ones that explode, as built (owner, 2026-12-31).
 - The words in [`text.md`](text.md) are a first draft.
 
 New ids: next free in Sapper's block is `0x04000A06`.
