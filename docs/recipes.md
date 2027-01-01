@@ -14,7 +14,7 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 | Cherry Bomb | 17 | 28 |
 | Pack Pouncer | 16 | 28 |
 | Black Goat | 28 | 29 |
-| Scrappy | 1 | 1 |
+| Scrappy | 13 | 17 |
 | Sapper | 1 | 25 |
 | Pharos | 25 | 28 |
 
@@ -88,12 +88,12 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 
 | Piece | Perks | Level | Stat | Materials |
 |---|---|---|---|---|
-| Torso | none | 1 | - | 9 Aluminum, 12 Steel, 6 Plastic, 1 Double-Barrel Shotgun, 1 Raider Power Chest Piece, 2 Adhesive |
-| Left arm | none | 1 | - | 6 Aluminum, 5 Steel, 18 Shotgun Shell, 2 Plastic, 1 Raider Power Left Arm, 2 Adhesive |
-| Right arm | none | 1 | - | 8 Aluminum, 9 Steel, 1 Glass, 1 Spring, 1 Nuclear Material, 3 Leather, 1 Raider Power Right Arm, 2 Adhesive |
-| Left leg | none | 1 | - | 11 Aluminum, 3 Steel, 1 Teddy Bear, 1 Raider Power Left Leg, 4 Adhesive, 3 Fiberglass |
-| Right leg | none | 1 | - | 13 Aluminum, 5 Steel, 1 Copper, 2 Screw, 1 Raider Power Right Leg, 4 Adhesive, 3 Fiberglass |
-| Helmet | none | 1 | - | 18 Aluminum, 6 Steel, 1 Raider Power Helm, 6 Cloth, 8 Circuitry, 10 Adhesive |
+| Torso | Gun Nut 2, Armorer 1 | 13 | Intelligence 3, Strength 3 | 9 Aluminum, 12 Steel, 6 Plastic, 1 Double-Barrel Shotgun, 1 Raider Power Chest Piece, 2 Adhesive |
+| Left arm | Gun Nut 2, Armorer 1 | 13 | Intelligence 3, Strength 3 | 6 Aluminum, 5 Steel, 18 Shotgun Shell, 2 Plastic, 1 Raider Power Left Arm, 2 Adhesive |
+| Right arm | Gun Nut 2, Armorer 1 | 13 | Intelligence 3, Strength 3 | 8 Aluminum, 9 Steel, 1 Glass, 1 Spring, 1 Nuclear Material, 3 Leather, 1 Raider Power Right Arm, 2 Adhesive |
+| Left leg | Armorer 2 | 13 | Strength 3 | 11 Aluminum, 3 Steel, 1 Teddy Bear, 1 Raider Power Left Leg, 4 Adhesive, 3 Fiberglass |
+| Right leg | Armorer 2 | 13 | Strength 3 | 13 Aluminum, 5 Steel, 1 Copper, 2 Screw, 1 Raider Power Right Leg, 4 Adhesive, 3 Fiberglass |
+| Helmet | Science 2 | 17 | Intelligence 6 | 18 Aluminum, 6 Steel, 1 Raider Power Helm, 6 Cloth, 8 Circuitry, 10 Adhesive |
 
 ## Sapper
 
