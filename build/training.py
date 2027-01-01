@@ -1,25 +1,26 @@
-"""The advanced training and the tape that sells it: eight perks that work only in power armor, a page for each, and the first plain master tape.
+"""The advanced training and the tape that sells it: nine perks that work only in power armor, a page for each, and the first plain master tape.
 
 Imported by build_plugin.build(). Words: docs/training/text.md. Design: docs/lore/notes.md ("Master holotape and training menu") and docs/balance-pass.md.
-No script runs while you play, but for At Ease and Fine Manipulation (build/furniture.py): every other effect is a perk entry or an ability with the condition "wears ArmorTypePower", which is true in a bare frame too
+No script runs while you play, but for At Ease and Fine Manipulation (build/furniture.py) and Force Entry (build/forceentry.py): every other effect is a perk entry or an ability with the condition "wears ArmorTypePower", which is true in a bare frame too
 (played 2026-12-27). A page shows only one text, the first that fits, so each state has a full text of its own. Confirm runs PAX:Training.Learn through
 the terminal's fragment script; check() stops the build if the numbers there are not the ones here.
-Price (owner, 2026-12-28): one Peace Dividend each, but two for Looming Presence, because it grows (2026-12-31): PRICE. A dividend is bought with a point of any SPECIAL stat from 2 to 10 and refunded as a perk point; the count is
+Price (owner, 2026-12-28): one Peace Dividend each, but two for Looming Presence and Force Entry, because they grow (2026-12-31): PRICE. A dividend is bought with a point of any SPECIAL stat from 2 to 10 and refunded as a perk point; the count is
 our own global, because no script can read the game's unspent perk points (docs/perks/points.md).
-Ids: 0x04000C00 to 0x04000C0F, 0x04000C3F to 0x04000C41 and 0x04000C60 to 0x04000C6C (dividends), 0x04000C7E to 0x04000C87 (At Ease and Fine Manipulation, with furniture.py); never reused. Retired: 0x04000C02, 0x04000C05 and 0x04000C06, Guard Stance (played, then replaced by Blast Drill,
+Ids: 0x04000C00 to 0x04000C0F, 0x04000C3F to 0x04000C41 and 0x04000C60 to 0x04000C6C (dividends), 0x04000C7E to 0x04000C87 (At Ease and Fine Manipulation, with furniture.py), 0x04000C88 and 0x04000C89 (Force Entry); never reused. Retired: 0x04000C02, 0x04000C05 and 0x04000C06, Guard Stance (played, then replaced by Blast Drill,
 owner, 2026-12-27: the shields keep Braced and a suit should not repeat a training). No helmet is needed to train (owner, 2026-12-27).
 """
 import re
 import struct
 from pathlib import Path
 
+import forceentry
 import furniture
 import perkchart
 import settext
 from build_plugin import UNARMED, condition, record, sub, text, u32
 from cherrybomb import vanilla
 
-PAGES = (0x04000C08, 0x04000C09, 0x04000C0A, 0x04000C0B, 0x04000C0C, 0x04000C41, 0x04000C80, 0x04000C81)       # by place in ROWS
+PAGES = (0x04000C08, 0x04000C09, 0x04000C0A, 0x04000C0B, 0x04000C0C, 0x04000C41, 0x04000C80, 0x04000C81, 0x04000C89)       # by place in ROWS
 TRAINING_MENU, MENU, TAPE = 0x04000C0D, 0x04000C0E, 0x04000C0F
 FRAGMENT_SCRIPT, DIVIDEND_SCRIPT = "Fragments:Terminals:PAXTraining", "Fragments:Terminals:PAXDividends"
 DIVIDENDS, DIVIDEND_PAGE, INVEST_PAGE, REFUND_PAGE = 0x04000C60, 0x04000C61, 0x04000C62, 0x04000C63      # the count (GLOB), then its three pages
@@ -43,8 +44,9 @@ ROWS = {
     "looming presence": (0x04000C40, 0x0004A0D6, "HeavyGunner01", "Heavy Gunner 1"),
     "at ease": (0x04000C7E, 0x0004B24E, "StrongBack01", "Strong Back 1"),
     "fine manipulation": (0x04000C7F, 0x0004B254, "Armorer01", "Armorer 1"),
+    "force entry": (0x04000C88, 0x00065DF9, "Basher01", "Basher 1"),
 }
-PRICE = {key: 2 if key == "looming presence" else 1 for key in ROWS}      # Peace Dividends; the same numbers are in PAXTraining.psc, and check() compares them
+PRICE = {key: 2 if key in ("looming presence", "force entry") else 1 for key in ROWS}      # Peace Dividends; the same numbers are in PAXTraining.psc, and check() compares them
 IGNORED_ARMOR, BLAST, STEADIER = 0.10, 0.75, 0.04       # Crushing Blows, Blast Drill (what is left of the damage), Servo Control
 STAGGER, TARGET_ARMOR, SCOPE, SPELL_MAGNITUDE, EXPLOSION, PERSUASION = 0x21, 0x25, 0x66, 0x29, 0x7C, 0x5F      # perk entry points
 SET, ADD, MULTIPLY = 1, 2, 3                             # what an entry does with its number
@@ -153,6 +155,7 @@ def effects():
         "looming presence": looming(),
         "at ease": furniture.perk_entry(0),
         "fine manipulation": furniture.perk_entry(1),
+        "force entry": forceentry.entries(),
     }
 
 
@@ -259,7 +262,7 @@ def groups():
     chart = perkchart.forms()
     does, tape = effects(), WORDS["general"]["word"]
     perks = [record("PERK", ROWS[key][0], b"".join([
-        text("EDID", "PAXTraining" + key.title().replace(" ", "")), text("FULL", WORDS[key]["name"]), text("DESC", WORDS[key]["description"]),
+        text("EDID", "PAXTraining" + key.title().replace(" ", "")), forceentry.script() if key == "force entry" else b"", text("FULL", WORDS[key]["name"]), text("DESC", WORDS[key]["description"]),
         sub("DATA", bytes((0, 0, 1, 0, 0))), does[key]])) for key in ROWS]
     training = terminal(TRAINING_MENU, "PAXTrainingMenu", "Advanced Training", "Advanced Training", 
         with_count("Each one costs Peace Dividends; its page says how many. They work in any power armor, even a bare frame."),

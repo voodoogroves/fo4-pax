@@ -82,7 +82,7 @@ Function Need(int perkId) global
 	endif
 EndFunction
 
-; Console, for testing: take all eight back, for their full price (build/training.py, PRICE).
+; Console, for testing: take all nine back, for their full price (build/training.py, PRICE).
 Function Reset() global
 	Forget(0xC00, 1)
 	Forget(0xC01, 1)
@@ -92,6 +92,7 @@ Function Reset() global
 	Forget(0xC40, 2)
 	Forget(0xC7E, 1)
 	Forget(0xC7F, 1)
+	Forget(0xC88, 2)
 	Status()
 EndFunction
 
@@ -107,5 +108,5 @@ EndFunction
 ; Console: what is learned.
 Function Status() global
 	Actor player = Game.GetPlayer()
-	Debug.MessageBox("Dividends " + Dividends().GetValueInt() + ". Stability " + player.HasPerk(Ours(0xC00) as Perk) + ", Crushing " + player.HasPerk(Ours(0xC01) as Perk) + ", Blast " + player.HasPerk(Ours(0xC3F) as Perk) + ", Servo " + player.HasPerk(Ours(0xC03) as Perk) + ", Fire " + player.HasPerk(Ours(0xC04) as Perk) + ", Looming " + player.HasPerk(Ours(0xC40) as Perk) + ", At Ease " + player.HasPerk(Ours(0xC7E) as Perk) + ", Fine " + player.HasPerk(Ours(0xC7F) as Perk) + ". In power armor " + player.IsInPowerArmor())
+	Debug.MessageBox("Dividends " + Dividends().GetValueInt() + ". Stability " + player.HasPerk(Ours(0xC00) as Perk) + ", Crushing " + player.HasPerk(Ours(0xC01) as Perk) + ", Blast " + player.HasPerk(Ours(0xC3F) as Perk) + ", Servo " + player.HasPerk(Ours(0xC03) as Perk) + ", Fire " + player.HasPerk(Ours(0xC04) as Perk) + ", Looming " + player.HasPerk(Ours(0xC40) as Perk) + ", At Ease " + player.HasPerk(Ours(0xC7E) as Perk) + ", Fine " + player.HasPerk(Ours(0xC7F) as Perk) + ", Force " + player.HasPerk(Ours(0xC88) as Perk) + ". In power armor " + player.IsInPowerArmor())
 EndFunction

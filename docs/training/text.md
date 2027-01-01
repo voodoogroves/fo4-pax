@@ -57,3 +57,8 @@ abilities: Sleep in any bed in the suit, with the usual rest bonus. You wake up 
 name: Fine Manipulation
 description: Big hands, light touch. In power armor, you can use crafting benches. Craft stays grayed out, but it works.
 abilities: Every crafting bench but the power armor station, the Nuka mixer and the robot workbench too. You step out in first person.
+
+## force entry
+name: Force Entry
+description: Every lock has a weak point, and you hit like a truck. In power armor, spend Action Points to bash open locks your Basher rank can handle and your Locksmith rank can't. It's loud.
+abilities: Basher 1 opens Advanced locks (40 AP), 2 Expert (55), 3 Master (70), and 4 does any of them for half. Never key or terminal locks.
