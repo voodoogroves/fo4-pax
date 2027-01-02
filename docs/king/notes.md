@@ -87,7 +87,9 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 ### He does not mix (owner's idea, 2027-01-02: "I'd maybe love")
 
 Mixing his pieces with others would probably be fine, but he could refuse: a "will not work mixed", and the suit **dumps you out**.
-- Proposed: a script on his pieces looks when you get in; with a stranger's piece on the frame, one short message and you are put out again.
+- Proposed: a script on his pieces looks when you get in; with a stranger's piece on the frame, you hear the line and are put out again.
+- **Better than a message (owner): a voice line from Nate or Nora,** "that won't work" or similar. Proposed: the one you do not play as, as below under "He follows you", so the suit seems to answer in your lost spouse's voice; the plain choice is the player's own voice.
+- To find: a recorded line that fits, in both voices. Playing a base game line from a script is still an open question for this whole suit. If it fails: a short text message.
 - To check: whether `SwitchToPowerArmor(None)` puts the player out cleanly, in a fight and in tight places. Bare spots on the frame: refuse those too, or not?
 
 ### Helmet
