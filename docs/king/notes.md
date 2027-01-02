@@ -239,8 +239,8 @@ Nothing is modeled or tested. Looks and grip only; what it does is above.
 - Seven darts, six pieces, each used once. Each dart does by hand what the suit later does by itself.
 - Crown and muzzle come from the same strange metal at Dunwich (proposed).
 - Command stays at Nahant, because it is what makes Pax quit.
-- **Berserk is last and Endangerol first (owner, 2027-01-01).** His reasons: two things cause berserk, HalluciGen and Fever Blossom; the chapel is near Nuka-World, where you can farm the blossoms; and the darts would likely be 1/1, read as one ingredient for one dart.
-  - Proposed: either one makes the dart, HalluciGen gas or a Fever Blossom. To check: that the gas is an item you can carry, and how one dart can take either (two recipes, most likely).
+- **Berserk is last and Endangerol first (owner, 2027-01-01).** His reasons: two things cause berserk, HalluciGen and Fever Blossom; the chapel is near Nuka-World, where you can farm the blossoms; and the darts are 1 for 1: one ingredient, one dart.
+  - **One Fever Blossom makes one Berserk dart (owner). Not HalluciGen's gas: it does not respawn.** The blossom is from Nuka-World, so the dart needs that DLC. To check: that the blossoms grow back.
   - Proposed story: HalluciGen's reports show the frenzy as the failure. At the chapel, the last recipe is that same failure, made on purpose. Pax never got that far; the recipe is Castaigne's.
   - Endangerol is Pax's first try, and wrong: it makes people easier to hurt. Pax (proposed words): "Opposite of the point. Start over."
 
