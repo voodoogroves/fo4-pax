@@ -73,8 +73,8 @@ The owner's main rule for this list (2026-12-26): curate it, and look for stacks
 | Damage cuts: Braced, countermeasures (25%), Dense, the Blast Drill training | Left arm, torso, left leg | Hard to kill already without mods | No more plain damage cuts on this list |
 | Two Hydraulic Bracers and Motion-Assist | Arms, torso | None: a vanilla suit can do it (owner) | Fine |
 
-## Nothing is left out any more (owner, 2027-01-01)
-Every normal T-51 mod is allowed, so this page is what we suggest and add, not a limit. That ends the old list of what was not on this suit: Jet Pack, Overdrive Servos, doubles of the base kit. **Still true (proposed):** other PAX suits' signature effects, like the taunt and the frenzy pulse, are not mods and are not offered here.
+## Only the Jet Pack is left out (owner, 2027-01-01)
+Every normal T-51 mod is allowed except the Jet Pack, which waits until we have designed how one looks on this suit ([`../decisions.md`](../decisions.md), 2027-01-01). A jump assist with no jet is the likely stand-in. Otherwise this page is what we suggest and add, not a limit. That ends the old list of what was not on this suit: Overdrive Servos, doubles of the base kit. **Still true (proposed):** other PAX suits' signature effects, like the taunt and the frenzy pulse, are not mods and are not offered here.
 
 ## Ideas
 - **Tesla as its own build** (proposed): follow the X-02. One aura, on the torso, and the other pieces make it stronger, so it is never the same aura twice. No PAX suit uses Tesla. Where the game's own Tesla suits put it (from wikis, not read in the game files):
