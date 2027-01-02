@@ -24,6 +24,7 @@ To edit: add, move or strike a row. Aim for up to about 5 per piece (owner). "Di
 | Motion-Assist Servos | Offense | Vanilla | | +2 Strength |
 | Tesla Coils (owner) | Offense | Vanilla | | The aura |
 | Core Assembly | Utility | Vanilla | | Faster AP |
+| **Incinerator** (owner, 2027-01-01) | Offense | Ours, not designed | | Fire from the back launchers. A possibility: see "Ideas" |
 | Heavy jump, 2x (owner) | Utility | Ours, Pack Pouncer's way (`JumpHeightMult`, 3 there) | | On the torso like Pack Pouncer's leap (owner), so the two can never be worn together. **Played with the stat set by hand (owner, 2026-12-26): 3 sets off the power armor landing, 2 does not** |
 
 ## Left arm (own bonus: launcher)
@@ -81,7 +82,10 @@ Every normal T-51 mod is allowed, so this page is what we suggest and add, not a
   - **Tesla T-60 (Automatron): torso and both arms only.** 5% more energy weapon damage a piece.
   - On the Juggernaut it takes the piece's one mod, so a full set costs every other choice. With no torso coils, a Tesla leg or helmet would do nothing.
 - **Fire or electric** (owner, 2026-12-26): the same aura build could come in fire as well as Tesla. Proposed: the torso's mod picks the element and the other pieces boost whichever it is, so the list needs no second set of rows and nobody runs both auras. Not designed. To check: fire on settlers, and whether the wearer's own fire can hurt them.
-- **An incinerator** (owner, 2027-01-01): a possibility, maybe one of the suit's few offensive abilities. Moved here from Zaku's gun list. Proposed: a choice for a player's slot, never built in, so Aegis stays a defensive suit unless the player wants otherwise; short range, to keep enemies off; AP as its cost, like the rest of the suit. Not designed: which piece, what sets it off, how it looks. To check: fire on settlers and on the wearer, as for the fire aura above.
+- **An incinerator** (owner, 2027-01-01): a possibility, maybe one of the suit's few offensive abilities. Moved here from Zaku's gun list.
+  - **It fires from the launchers already on the back, as an option for the torso's regular slot (owner).** So no new parts, and it takes the place of Medic Pump or Kinetic Dynamo: fire instead of healing or more AP.
+  - Proposed: lobbed, as the smoke canisters were (third version of the return fire, played: "arc looks good"), with fire where it lands; AP as its cost, like the rest of the suit; short range, to keep enemies off.
+  - Open: what sets it off, and how it shares the back with the torso's own smoke burst. To check: fire on settlers and on the wearer, as for the fire aura above.
 - **Stranger in power armor** (owner): once this is unlocked, the Mysterious Stranger turns up in a suit. As the reward for all seven points, or as a late mod. Would be our own stranger, since PAX overrides no vanilla record. Untested.
 - **Builds it should allow:** punching, power attacks (owner), Tesla, jump and landing blasts, pure wall.
 - **Guns on the helmet, much later** (owner, 2026-12-26): a raider boss's tape and a SPECIAL point let the helmet take a laser or the Ion Gun, firing only at marked targets. A future idea; nothing here changes for it: [`../kaiju/notes.md`](../kaiju/notes.md).
