@@ -11,6 +11,10 @@ Updated: 2027-01-01. Not in 1.0. Aegis's offensive partner, on the T-51: one big
 
 The game's own tank has no name to borrow: its record is `Tank01`, and wikis call it the main battle tank *(web)*. Files and folders stay `zaku` until a name is picked.
 
+## Newest (owner, 2027-01-02): part of a modular T-51 family
+
+Its pieces should mix with Aegis's, Cherry Bomb's, Pharos's and stock T-51 pieces. **The gun moves to the wearer's left and the helmet stays stock, lamp included;** its front may have to rise to clear Aegis's shoulder launchers. Plan and order of work: [`../t51-parts.md`](../t51-parts.md). The sketch below is from before that.
+
 ## The look (owner)
 
 - **Gun:** a missile launcher on the right, sitting low between the helmet and the shoulder pad, in a main ring with a slim triangular brace to a smaller second ring. No iron sights.
@@ -63,6 +67,6 @@ Model units, standing pose, X to the wearer's right, Y forward, Z up. From mocku
 ## Next
 
 1. **Settle what is left** ([`abilities.md`](abilities.md), "To settle"), then write `sheet.md`. This needs only the docs, so it works from any machine.
-2. On the Deck: a looks-only test of the torso and the shield in game, to answer 1 and 2 above.
+2. On the Deck: the clipping study and the gun on the left ([`../t51-parts.md`](../t51-parts.md)), then a looks-only test of the torso and the shield in game, to answer 1 and 2 above.
 
 Mockup scripts and pictures are on the owner's Deck only, git-ignored: `work/zaku/mockup_zaku18.py` (this design), `work/zaku/hold_shoulder/` (the shoulder mount), `work/renders/zaku/zaku_concept.png`.

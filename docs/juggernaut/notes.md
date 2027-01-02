@@ -289,6 +289,10 @@ Uneven arms, so each shows what it does: a broad ram plate on the left, bolt-on 
 - Check: hand and elbow clearance; the belly already cuts the arms at rest; whether the ram plate blocks the first-person view.
 - Fallback: cuffs on both arms, blast shield on the left only.
 
+## The cowl goes with the helmet (owner, 2027-01-02; not built)
+
+Part of the cowl should belong to the helmet piece, as Cherry Bomb's dome does, so a stock T-51 helmet takes it away. Aegis's pieces should also fit our other T-51 suits. Plan: [`../t51-parts.md`](../t51-parts.md).
+
 ## To solve
 
 - **Legs:** the shells are very wide and nearly meet. Expect clipping when walking or sprinting; test in game before polishing.
