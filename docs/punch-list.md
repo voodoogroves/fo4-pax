@@ -17,7 +17,7 @@ Already played and working is not listed: Sapper's right arm, Pharos's reload, m
 One save that never wore older pieces, everything crafted new, test messages on. Most important first.
 
 **Changed or never played**
-- [ ] **B1. Bulwark,** after the 2026-12-31 moves and the 2027-01-01 left leg: Guardian from the left arm, also with another suit's torso; Medic Pump from the torso; AP back while standing still from the left leg; harder to stagger with the right leg. Guardian heals a companion and a settler, not enemies, and nothing happens out of combat. (sheet)
+- [ ] **B1. Bulwark,** after the 2026-12-31 moves and the 2027-01-01 left leg: Guardian from the left arm, also with another suit's torso; Medic Pump from the torso; AP back while standing still from the left leg; explosions hurt a little less with every piece; harder to stagger with the right leg. Guardian heals a companion and a settler, not enemies, and nothing happens out of combat. (sheet)
 - [ ] **B2. Berserker:** a melee kill gives AP back (left leg); attackers get hurt by the right leg alone; war cry with another torso on; Reactive Plates hurt a melee attacker. His whole layout is unplayed. (sheet)
 - [ ] **B3. Big Brother:** the disguise starts with all six on in any order, stops when one comes off, drops after a hit, and survives a save and reload. His whole layout is unplayed, and the helmet's script is new. (sheet)
 - [ ] **B4. Trainings:** Blast Drill and Stability Compensators do something; Crushing Blows and Servo Control break nothing; Looming Presence takes two dividends; the Nuka mixer works with Fine Manipulation.

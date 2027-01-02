@@ -16,9 +16,9 @@
 
 **Recipes (owner, 2027-01-01):** Armorer 4 (Lining F's own, level 39) on every piece, with Medic 3 on the torso, Medic 2 on the left arm, Blacksmith 3 on the right arm, and Toughness 3 on the legs and helmet. Every piece is level 39. Before, Science and Intimidation asked for Intelligence 6 and Charisma 10. The left leg costs Kinetic Servos' parts in place of Dense's (proposed).
 
-**Material:** Minuteman: +1 Charisma, needs all six pieces on.
+**Material:** Blast Plating Finish: vanilla's Explosive Shielding on every piece, 2% off explosions each, 12% for six (owner, 2027-01-01; was Minuteman, +1 Charisma).
 
-Why: it protects the people. A small bonus on purpose: this is the toughest suit (owner, 2026-12-26). Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T45_Material_Minuteman` `0x0023AB90`. Built 2026-12-26 (`build/materials.py`, `0x04000B65`), not played.
+Why: Dense is gone, and it is the same material Sapper has. Effect only, our own copy without the look; the paint slot is closed. Source: `PA_T60_Material_Explosives` `0x001979AA` (`build/materials.py`, `0x04000B65`). Not played.
 
 No tether: every piece works without the Bulwark torso.
 
@@ -56,7 +56,7 @@ Test numbers are from [`../balance-pass.md`](../balance-pass.md), "To test befor
 - [ ] Guardian does nothing out of combat
 - [ ] Guardian and the taunt both go off on the same block, and 10% a block feels right
 - [ ] The helmet cap's rust-orange slivers are gone
-- [ ] The material works: +1 Charisma, needs all six pieces on
+- [ ] The material works: explosions hurt a little less with all six on, and Charisma does not go up
 - [ ] "Done means" list in the production spec
 
 ## Open

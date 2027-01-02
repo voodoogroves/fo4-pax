@@ -29,7 +29,7 @@ SUITS = {  # docs folder: how its pieces' editor ids start, our mod, the vanilla
     "cherrybomb": ("PAXCherryBomb", 0x04000B62, 0x1B39B1),      # Hot Rod Flames
     "bearowl": ("PAXBearOwl", 0x04000B63, 0x1B39AF),      # Hot Rod Shark
     "whisperer": ("PAXWhisp", 0x04000B64, 0x203A16),      # Photovoltaic, made Nightfall
-    "sentry": ("PAXSentry", 0x04000B65, 0x23AB90),        # Minuteman
+    "sentry": ("PAXSentry", 0x04000B65, 0x1979AA),        # Explosive Shielding, the T-60's
     "berserker": ("PAXBerserker", 0x04000B66, 0x1979A8),  # Military
     "sapper": ("PAXSapper", 0x04000B67, 0x1979A2),        # Explosive Shielding, the T-45's
     "pharos": ("PAXPharos", 0x04000B68, 0x203A15),        # Photovoltaic

@@ -3,7 +3,7 @@
 Phase: Prototype
 Updated: 2027-01-01. Branch `feature/balance-pass`, PR #233.
 
-- **Left leg and perks, 2027-01-01 (owner), built, installed and read back, not played:** Potential Energy (1 AP a second while standing still; `potential` in `build/sentry.py`, `0x04000AA1` and `0x04000AA2`) in place of Dense, and a perk for what each piece is about beside Armorer 4, all level 39 (`PERK`).
+- **Left leg and perks, 2027-01-01 (owner), built, installed and read back, not played:** Potential Energy (1 AP a second while standing still; `potential` in `build/sentry.py`, `0x04000AA1` and `0x04000AA2`) in place of Dense, and a perk for what each piece is about beside Armorer 4, all level 39 (`PERK`). The material is Explosive Shielding, 2% a piece, instead of Minuteman.
 - **Moved round 2026-12-31 (owner), built and read back, not played:** Guardian to the left arm (Braced is gone), Medic Pump to the torso, Pneumatic on the right leg.
 - **Before that:** every piece was read back from the plugin. **Played and working (2026-12-24):** Guardian's heal, the taunt from the helmet, Kinetic Dynamo and Medic Pump from the legs. The left arm is now vanilla's Braced instead of our own shield perk, and reads 15 in game (0 without it). The tether is out. Models and look did not change.
 - **Files:** `build/sentry.py`, `models/writesentry.py`, `papyrus/PAX/SentryTaunt.psc` (helmet), `papyrus/PAX/SentryGuardian.psc` (left arm); quick build `build/sentry-quick.sh`
