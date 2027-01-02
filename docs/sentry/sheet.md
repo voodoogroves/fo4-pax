@@ -1,7 +1,7 @@
 # Bulwark: build sheet
 
 **Job:** stand in front. Block, and everyone turns on you while your friends heal.
-**Frame:** T-60. **State:** pieces moved round 2026-12-31 (owner), built, that part not played; locked. **Look:** sentry bot armor, hazard orange plates, a manhole cover for a shield. Fixed.
+**Frame:** T-60. **State:** pieces moved round 2026-12-31, left leg and perks changed 2027-01-01 (owner); built, none of that played; locked. **Look:** sentry bot armor, hazard orange plates, a manhole cover for a shield. Fixed.
 
 | Piece | The one thing it does | From |
 |---|---|---|
@@ -9,10 +9,12 @@
 | Torso | Medic Pump | The T-60 torso's own vanilla mod; was on the right leg |
 | Left arm | **Guardian:** every block in combat heals everyone nearby who is not hostile, 10% of their full health | Our script; was on the torso. Braced is gone |
 | Right arm | Optimized Bracers | Its own slot; no change |
-| Left leg | Dense: half damage from explosions | In the lining, as on Sapper's left leg. Kinetic Dynamo is gone (owner, 2026-12-31) |
+| Left leg | **Potential Energy:** 1 AP a second while standing still | Our own effect, no script; planned for Aegis's left leg and both of Mercury's too. Dense is gone (owner, 2027-01-01) |
 | Right leg | Pneumatic: one step less stagger, and it adds to the training | Our own copy, the same record as Aegis's right leg |
 
 **Numbers:** Lining F, health +50%. The defense is the armor itself; the taunt gives no resistance.
+
+**Recipes (owner, 2027-01-01):** Armorer 4 (Lining F's own, level 39) on every piece, with Medic 3 on the torso, Medic 2 on the left arm, Blacksmith 3 on the right arm, and Toughness 3 on the legs and helmet. Every piece is level 39. Before, Science and Intimidation asked for Intelligence 6 and Charisma 10. The left leg costs Kinetic Servos' parts in place of Dense's (proposed).
 
 **Material:** Minuteman: +1 Charisma, needs all six pieces on.
 
@@ -24,6 +26,7 @@ No tether: every piece works without the Bulwark torso.
 
 Starting guesses. **(owner)** was said by the owner; **(proposed)** has not been confirmed.
 
+- **Potential Energy** fits him because the taunt brings them to you, and the AP pays for the right arm's power attacks. 1 AP a second is a first number, Mercury's (proposed). It adds AP directly, on top of ordinary recovery.
 - **Guardian heals** companions, settlers, faction members and bystanders (owner). It does not heal the wearer; Medic Pump does that (proposed).
 - **Guardian goes off** on every block, only while you are in combat, and heals 10% of each person's full health (owner, 2026-12-24; raised from 5% after the first test). No cooldown: blocking is slow enough by itself. It uses the block detection the taunt already has. This replaces "when you are hit" in the first plan.
 - **Guardian's reach** is 14 m, like the taunt (proposed).
@@ -47,7 +50,7 @@ Test numbers are from [`../balance-pass.md`](../balance-pass.md), "To test befor
 - [ ] Damage resistance does not change on a block (the old buff was taken out 2026-12-23, never confirmed in play)
 - [ ] Moved 2026-12-31, craft all but the helmet and right arm anew: Guardian works from the left arm, with another torso on too
 - [ ] Medic Pump works from the torso
-- [ ] Dense: an explosion hurts about half as much with the left leg on; `player.hasperk 00245B04` reads 1
+- [ ] Potential Energy (craft the left leg anew): AP fills faster standing still than without the leg, and not while walking. Does turning in place, blocking or swinging count as moving? Is 1 AP a second enough to notice?
 - [ ] The right leg makes you harder to stagger
 - [ ] Guardian heals a companion and a settler, does not heal enemies, and does not turn anyone hostile
 - [ ] Guardian does nothing out of combat

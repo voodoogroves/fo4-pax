@@ -8,7 +8,7 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 
 | Suit | First piece at level | Whole suit at level |
 |---|---|---|
-| Bulwark | 39 | 41 |
+| Bulwark | 39 | 39 |
 | Berserker | 39 | 39 |
 | Big Brother | 1 | 28 |
 | Cherry Bomb | 17 | 28 |
@@ -22,12 +22,12 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 
 | Piece | Perks | Level | Stat | Materials |
 |---|---|---|---|---|
-| Torso | Science 4, Armorer 4 | 41 | Intelligence 6, Strength 3 | 1 T-60 Chest Piece, 17 Aluminum, 9 Antiseptic, 10 Ceramic, 10 Circuitry, 16 Adhesive, 6 Nuclear Material, 5 Rubber |
-| Left arm | Armorer 4 | 39 | Strength 3 | 1 T-60 Left Arm, 10 Aluminum, 8 Ceramic, 5 Circuitry, 7 Adhesive, 4 Rubber, 10 Steel |
-| Right arm | Blacksmith 1, Armorer 4 | 39 | Strength 4, Strength 3 | 1 T-60 Right Arm, 14 Aluminum, 11 Ceramic, 5 Circuitry, 10 Adhesive, 7 Rubber |
-| Left leg | Science 1, Armorer 4 | 39 | Intelligence 6, Strength 3 | 1 T-60 Left Leg, 10 Aluminum, 6 Ballistic Fiber, 8 Ceramic, 5 Circuitry, 3 Fiberglass, 14 Adhesive, 8 Rubber |
-| Right leg | Science 1, Armorer 4 | 39 | Intelligence 6, Strength 3 | 1 T-60 Right Leg, 15 Aluminum, 7 Ballistic Fiber, 8 Ceramic, 5 Circuitry, 15 Adhesive, 10 Lead, 4 Rubber |
-| Helmet | Armorer 4, Intimidation 1 | 39 | Strength 3, Charisma 10 | 1 T-60 Helm, 10 Aluminum, 8 Ceramic, 5 Circuitry, 7 Adhesive, 4 Rubber, 1 Blood Pack |
+| Torso | Medic 3, Armorer 4 | 39 | Intelligence 2, Strength 3 | 1 T-60 Chest Piece, 17 Aluminum, 9 Antiseptic, 10 Ceramic, 10 Circuitry, 16 Adhesive, 6 Nuclear Material, 5 Rubber |
+| Left arm | Medic 2, Armorer 4 | 39 | Intelligence 2, Strength 3 | 1 T-60 Left Arm, 10 Aluminum, 8 Ceramic, 5 Circuitry, 7 Adhesive, 4 Rubber, 10 Steel |
+| Right arm | Blacksmith 3, Armorer 4 | 39 | Strength 4, Strength 3 | 1 T-60 Right Arm, 14 Aluminum, 11 Ceramic, 5 Circuitry, 10 Adhesive, 7 Rubber |
+| Left leg | Toughness 3, Armorer 4 | 39 | Endurance 1, Strength 3 | 1 T-60 Left Leg, 15 Aluminum, 8 Ceramic, 5 Circuitry, 12 Adhesive, 4 Nuclear Material, 4 Rubber |
+| Right leg | Toughness 3, Armorer 4 | 39 | Endurance 1, Strength 3 | 1 T-60 Right Leg, 15 Aluminum, 7 Ballistic Fiber, 8 Ceramic, 5 Circuitry, 15 Adhesive, 10 Lead, 4 Rubber |
+| Helmet | Toughness 3, Armorer 4 | 39 | Endurance 1, Strength 3 | 1 T-60 Helm, 10 Aluminum, 8 Ceramic, 5 Circuitry, 7 Adhesive, 4 Rubber, 1 Blood Pack |
 
 ## Berserker
 

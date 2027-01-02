@@ -36,10 +36,10 @@ lining name: Lining F
 
 ## left leg
 name: Bulwark Left Leg
-description: Sentry bot plating over the shin. Dense, so explosions hurt less.
-abilities: Dense: half damage from explosions.
-lining name: Lining F, Dense
-lining description: Lining F armor with Dense plating: explosions hurt less.
+description: Sentry bot plating over the shin. Potential Energy: stand your ground, and your Action Points come back faster.
+abilities: Potential Energy: 1 AP a second while standing still.
+lining name: Lining F
+lining description: Lining F armor.
 
 ## right leg
 name: Bulwark Right Leg

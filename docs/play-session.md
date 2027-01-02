@@ -52,7 +52,7 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | Aegis, Kaiju | Not on the PAX tab in a normal game; there after `set PAXShowSingleSets to 1` | |
 | All | Effects work without the set's torso (except Big Brother's disguise) | |
 | All nine | The material's effect (each [sheet](suits.md)'s Material line), and no paint offered at the workbench | |
-| Bulwark | The play checklist in its [sheet](sentry/sheet.md); four pieces changed 2026-12-31, craft them anew | |
+| Bulwark | The play checklist in its [sheet](sentry/sheet.md); four pieces changed 2026-12-31 and the left leg again 2027-01-01, craft them anew | |
 | Berserker | The play checklist in its [sheet](berserker/sheet.md); both legs changed 2027-01-01, craft them anew | |
 | Big Brother | The play checklist in its [sheet](super/sheet.md) | |
 | Pack Pouncer | The play checklist in its [sheet](bearowl/sheet.md); the leap and the sputter are done | |
