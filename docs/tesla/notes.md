@@ -4,6 +4,17 @@ Phase: Concept, after 1.0, **if we make one** (owner, 2026-12-29). Nothing is bu
 
 It began as the X-01 and moved here on 2026-12-29, because the Tesla T-60 already looks the part. **The mockups and mesh findings below were made on an X-01**; nothing has been tried on the T-60. The X-01 is now another suit: [`../x01/notes.md`](../x01/notes.md).
 
+## The direction (chat, 2027-01-01), newest
+- **Less artillery, more short range (owner).** Zaku has the long shots ([`../zaku/abilities.md`](../zaku/abilities.md)).
+- **A Tesla coil aura and a Tesla rifle on the back or a shoulder (owner): "just dangerous to everyone".**
+- **Its place among the end-game suits (proposed wording):** the hazard. Aegis shields, Zaku is artillery, Kaiju melee rage, Mercury infiltration, the King gets into heads (the last three: owner). Its range is a room or a crowd, between Kaiju's contact and Zaku's distance.
+- **The danger is the drawback (proposed):** leave companions at home, and use it for big fights, not settlement defense, as the owner once said of irresponsible weapons (`../decisions.md`, 2026-12-28).
+- **Proposed: one Tesla rifle replaces the turret pods and their lasers** below, and the Ion Gun goes to Zaku, which has "ion or solar cannon" on its list.
+- To check:
+  1. Do the aura and the arcs hurt settlers and companions, and do they turn hostile? The same question is open for Aegis's Tesla mod ([`../juggernaut/mods.md`](../juggernaut/mods.md), "Test first").
+  2. Does the rifle's arc jump between targets when a script fires it? From general knowledge, not read in the files.
+  3. What sets the rifle off: marks, a block, or by itself. Not discussed.
+
 ## Said before the move, carried over (owner, 2026-12-29)
 - Like Aegis: an extra slot on each piece that holds a special ability.
 - **No added defense and no extra plating.** Energy and utility instead.
