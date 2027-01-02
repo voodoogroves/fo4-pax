@@ -8,7 +8,7 @@ From two chats, 2027-01-01; this is the second, and it replaces the first layout
 |---|---|---|
 | Helmet | **The pulse:** marks one more visible enemy every few seconds, the closest first, then outward | Owner |
 | Torso | **The big gun:** in combat it fires slowly by itself, at the **farthest** mark | Owner |
-| Left arm | **The shield is the trigger:** a block starts the gun's firing routine, even out of combat | Owner |
+| Left arm | **The shield is the trigger:** an unarmed block starts the gun's firing routine, even out of combat | Owner |
 | Right arm | Tighter hip fire for the gun in your hands | Owner's "maybe" |
 | One leg | Faster reload for the gun in your hands | Owner |
 | Other leg | Stagger reduction, copied from Aegis | Owner |
@@ -27,7 +27,8 @@ Which leg gets which job is open. These are the suit's own slots; the regular sl
 ## The gun
 
 - **By itself (owner):** slow, only in combat.
-- **On a block (owner):** one block starts one routine, whatever fits the gun: one shot, a few, or a burst. It is a 2 to 3 second thing already. The reason in the story: with no weapon in hand, blocking really helps the reload.
+- **Tied to the unarmed block animation (owner):** fists up starts the gun. A block with a melee weapon does not, and a gun bash does not.
+- **On that block (owner):** one block starts one routine, whatever fits the gun: one shot, a few, or a burst. It is a 2 to 3 second thing already. The reason in the story: with no weapon in hand, blocking really helps the reload.
 - Proposed: a routine runs to its end before the next can start, so tapping block does not add shots. No mark in sight: nothing fires and nothing is spent.
 - **Safe zone (owner):** explosive guns do not shoot anything within about 5 m. First check how wide the missile's blast is: if it is wider than 5 m, a target at 6 m still hurts the wearer.
 - **Accuracy (owner):** not very accurate; it depends on the wearer's Perception and on the gun.
@@ -55,20 +56,19 @@ Which leg gets which job is open. These are the suit's own slots; the regular sl
 ## What exists already
 
 - **Firing at marks:** Kaiju's shoulder guns, `papyrus/PAX/KaijuGuns.psc`, built and played. They read the game's list of marked enemies (`ReconTargets` of `ReconScopeQuest`), fire from 5 to 50 m at hostile targets in view, aim better with Perception and stay quiet while sneaking. To change: farthest instead of closest, and only in combat or on a block. They fire out of combat today.
-- **Seeing a block:** `papyrus/PAX/Defend.psc`, played. It also answers a gun bash, which this suit should ignore. It can tell bare fists from a melee weapon, so "no weapon" can be a strict rule.
+- **Seeing a block:** `papyrus/PAX/Defend.psc`, played. It also answers a gun bash, which this suit should ignore. It can tell bare fists from a melee weapon (`GetEquippedItemType`, 0 is bare fists), which is the check for the unarmed block.
 - **Missiles fired by a script:** `papyrus/PAX/ReturnFire.psc`, an early Aegis version, also picks the farthest shooter.
 - **Reload and hip fire:** both on Scrappy, 15% each, played ([`../scrappy/sheet.md`](../scrappy/sheet.md)). Reload sits on an arm there.
 - **Stagger reduction:** Aegis's right leg, played.
 
 ## To settle
 
-1. Is a melee weapon in hand fine for the block, or bare fists only? The owner's words are "put away its held weapon".
-2. Which leg gets which job, and whether the jump assist goes in a regular slot.
-3. Numbers: the gun's own pace in combat, damage for each gun, the pulse's seconds.
+1. Which leg gets which job, and whether the jump assist goes in a regular slot.
+2. Numbers: the gun's own pace in combat, damage for each gun, the pulse's seconds.
 
 ## To check on the Deck
 
-1. **Putting a gun away:** is holstering enough to block with the fists, or does it have to be unequipped?
+1. **Putting a gun away:** is holstering enough to block with the fists, or does it have to be unequipped? And does a Power Fist give the same unarmed block, and count as bare fists in the script?
 2. Can a script add an enemy to the marked list on a timer, and does the mark show?
 3. Taking ammo from the inventory by script, a part of a core included, and holding fire at none.
 4. XP for the gun's kills. Kaiju's notes have the same open question.
