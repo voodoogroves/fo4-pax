@@ -119,6 +119,36 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - In 76 the barrel sets it, and the gun fires plain syringes *(web)*. Proposed: five barrels, one for each color, found along the trail. The base game's syringer is left alone.
 - **The generic faster reload is fine for it (owner).** Built and played on Scrappy (15%) and Pharos (25%), on the harpoon gun too, so a one-shot gun should be no problem. Try it on the rod once there is one. The wikis say Quick Hands can lose its speed bonus on getting in or out of power armor until the weapon is equipped again *(web)*; ours uses the same effect, so **check Scrappy and Pharos for it.**
 
+### What it looks like, and how it is held (chat, 2027-01-01)
+Nothing is modeled or tested. Looks and grip only; what it does is above.
+
+- **Base: the pipe revolver, with some pneumatics, extra tubes and pipes, on a wood and antler frame (owner, leaning).**
+- **One weapon, two forms (owner's idea, from the pipe guns):** a grip makes a pipe gun a pistol, a stock makes it a rifle. Same barrels, swapped at the bench. Both are guns, so Intimidation works with both.
+
+| | Scepter (grip) | Staff (stock) |
+|---|---|---|
+| Shape (proposed) | The shaft is the grip: it runs up through the fist and a little below it | Long and level |
+| Bash | The pistol's chop down, like a mace | The rifle's twist and hit with the butt: a mess of antlers on the outside of the stock (owner) |
+
+- **Head: an antler crown on top, for the scepter and the staff (owner).** Proposed: the four-point Sign; you aim between its two tall points.
+- **Spike: if a bayonet makes the bash a stab, the bayonet is the spike at the end (owner).** Proposed: at the front, where the dart comes out, since a stab goes forward; a spike at the bottom of the shaft would not touch anyone.
+- **Keep clear (proposed):** antlers on the outside and back of the stock only, as the inside is at the shoulder and would show in first person. A thin, even shaft, not far below the fist.
+- **Turned down for now:** a melee staff. It could block, so the left arm would work, but it cannot fire or intimidate.
+
+**Free test, nothing to build. In power armor, with a pipe revolver:** bash with a grip, with a stock, and with each plus a bayonet (chop, twist or stab?), in first and third person; then watch the reload. The same for a pipe bolt-action and the base syringer, to compare. What the bashes look like is from the owner and from memory, not read in the files.
+
+**Then the cheapest mock-up:** a plain stick on a pistol in the suit. Does the fist sit right on an upright shaft?
+
+**Syringer and scepter mods to learn from** *(web)*. Study how they work; ask the author before using any of their files.
+
+| Mod | What to learn |
+|---|---|
+| [Pistol grips for the syringer](https://www.nexusmods.com/fallout4/mods/22762) | The three pipe grips fit it, so a syringer can be a pistol |
+| [Pipe bolt-action stocks for the syringer](https://www.nexusmods.com/fallout4/mods/96055) | Full, Comfort, Skeletal and Sniper stocks carry over |
+| [A syringer renaming mod](https://www.nexusmods.com/fallout4/mods/34248) | Names it Syringer Pistol or Syringer Rifle by its form |
+| [Makeshift Air Dart Rifle](https://www.nexusmods.com/fallout4/mods/61943) | A syringer alternative with its own frames; names S.R.O. - Syringer Overhaul as the fuller rework (no link yet) |
+| [Alien Sceptre Replica](https://www.nexusmods.com/fallout4/mods/37383) | A scepter that is a pistol, with Pax and Frenzy shots set by a mod. Its thick, uneven handle clips the hand, and the body when walking in first person |
+
 ## The quest: "Do Not Pursue" (proposed)
 - The notes are warnings, not hints, and each one gives away the next place by accident.
 - The objectives argue: "Stop." "Leave it alone." "(Optional) Go home." "Fine."
