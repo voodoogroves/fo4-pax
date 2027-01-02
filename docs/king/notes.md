@@ -119,10 +119,34 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - In 76 the barrel sets it, and the gun fires plain syringes *(web)*. Proposed: five barrels, one for each color, found along the trail. The base game's syringer is left alone.
 - **The generic faster reload is fine for it (owner).** Built and played on Scrappy (15%) and Pharos (25%), on the harpoon gun too, so a one-shot gun should be no problem. Try it on the rod once there is one. The wikis say Quick Hands can lose its speed bonus on getting in or out of power armor until the weapon is equipped again *(web)*; ours uses the same effect, so **check Scrappy and Pharos for it.**
 
+### The simplest plan (owner, 2027-01-01, if the tests below hold)
+**A skin on a normal syringer, with a spiked barrel and a spooky stock. Then you learn other darts and load them (owner).** It wins over the pipe revolver base and the seven barrels where they differ; those stay as the other option.
+
+- **Made of parts (proposed):** a new barrel and a new stock for the base game's syringer, which has both slots, so there may be no new gun to make. You find a normal syringer at the hospital and turn it into the rod at a bench. If parts alone do not do it, a copy of the syringer.
+- **The muzzle (owner):** two long spikes and two short, arranged like a crown, with wire around the barrel. It is the Sign. Teeth, horns, antlers or nails (the spikes, resized).
+  - Proposed: the long pair below the barrel and the short pair above, slightly wider, so the view is clear when you aim; all leaning out a little. A scrap of yellow cloth under the wire.
+- **The stock (owner):** antler or bone. Proposed: one family each, antler on the stock and teeth along the barrel, nails for a crude first version.
+
+**Two ways to load (owner); the first is the lean, not settled:**
+
+| | Load each dart | Generic darts, the receiver sets the effect |
+|---|---|---|
+| Changing the shot in a fight | Yes | Only with a second rod |
+| Speed | Slow | Fast |
+| What holds it back | Each dart costs something to make | Needs a limit, such as AP |
+| On the trail | You learn better darts | You find receivers |
+| Glass reservoir of glowing liquid, its glow a little different for each shot (owner) | One color, gold like his cracks (proposed) | Easy, one for each receiver |
+
+**Check first, on the Deck:**
+1. Normal syringer, two kinds of dart, in a fight: does tapping reload open the Pip-Boy and stop time, so you can pick (owner thinks so)? Players do say tapping reload changes the dart *(web)*.
+2. Do our own darts show in that list? Does a copy of the syringer open it too?
+3. Can a new barrel and stock go on the base syringer without changing its own record?
+4. The bash: can our barrel count as a bayonet, and is that a stab? The syringer may have no muzzle slot, so the spikes would be part of the barrel. If it is not a stab, you hit with the stock.
+
 ### What it looks like, and how it is held (chat, 2027-01-01)
 Nothing is modeled or tested. Looks and grip only; what it does is above.
 
-- **Base: the pipe revolver, with some pneumatics, extra tubes and pipes, on a wood and antler frame (owner, leaning).**
+- **Base, before the simplest plan above: the pipe revolver, with some pneumatics, extra tubes and pipes, on a wood and antler frame (owner, leaning).**
 - **One weapon, two forms (owner's idea, from the pipe guns):** a grip makes a pipe gun a pistol, a stock makes it a rifle. Same barrels, swapped at the bench. Both are guns, so Intimidation works with both.
 
 | | Scepter (grip) | Staff (stock) |
