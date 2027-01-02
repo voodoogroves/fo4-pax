@@ -29,7 +29,7 @@ Simplified by the owner. **Special or unusual (owner):** an ordinary effect move
 | Torso | **Recall:** about to die, it takes you to a beacon you set, from anywhere, once per in-game day | The game's own Stealth Boy mod (owner) |
 | Left arm | **Ghost:** strike from hiding and you stay cloaked through the leap; kill, and you stay cloaked about 3 s more, moving or not (agreed) | Optimized Bracers |
 | Right arm | **Long reach** (was Long Blitz): more melee range in VATS, with or without the Blitz perk, and stacks with it | Optimized Bracers |
-| Both legs | **AP comes back while standing still** (owner), as on Aegis's left leg | Overdrive Servos on one, Optimized on the other |
+| Both legs | **AP comes back while standing still** (owner), the same effect as Aegis's left leg, **Potential Energy** (sharing the name: proposed) | Overdrive Servos on one, Optimized on the other |
 
 - **Only the locked column is fixed (owner):** a regular slot takes anything an X-01 piece normally takes, a Jet Pack included, plus ours: our own stealth, Sealed Suit, BioCommMesh. Recon Sensors are a helmet mod in the game, so they left the right arm.
 - **Hide for as long as you like, in one place (owner):** the stock Stealth Boy drains 1 AP a second and cloaks only while crouched and still *(read)*; the legs pay for it. It fits the story, a suit made to sit unseen in someone's home for days.
