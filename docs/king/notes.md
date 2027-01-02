@@ -84,6 +84,14 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
   - **For the whole suit:** `PowerArmorPreventArmorDamageKeyword` `001EDF43`, which Paladin Danse has, stops wear on the whole suit. A script may be able to add it to the player while he is worn, and take it off after; untested, so test it first.
 - **If a piece does not break, leave it at A (owner).** Read as the lining: the weakest level, A, and not F. So it protects little but never goes.
 
+### He does not mix (owner's idea, 2027-01-02: "I'd maybe love")
+
+Mixing his pieces with others would probably be fine, but he could refuse: a "will not work mixed", and the suit **dumps you out**.
+- Proposed: a script on his pieces looks when you get in; with a stranger's piece on the frame, you hear the line and are put out again.
+- **Better than a message (owner): a voice line from Nate or Nora,** "that won't work" or similar. Proposed: the one you do not play as, as below under "He follows you", so the suit seems to answer in your lost spouse's voice; the plain choice is the player's own voice.
+- To find: a recorded line that fits, in both voices. Playing a base game line from a script is still an open question for this whole suit. If it fails: a short text message.
+- To check: whether `SwitchToPowerArmor(None)` puts the player out cleanly, in a fight and in tight places. Bare spots on the frame: refuse those too, or not?
+
 ### Helmet
 - **Newer, and it wins over the proposals here: [`crown.md`](crown.md)** (owner, 2026-12-31). The head is the Disciples' heavy hood in yellow with a blank face of pale enamel plates; the crown is mixed iron spikes on an oval hoop. Pictures only so far, nothing built.
 - **It has to be able to wear a crown and a mask; if the helmet needs changing for that, we change it (owner).**

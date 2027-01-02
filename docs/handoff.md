@@ -40,6 +40,8 @@ Each set has its own handoff. Open that one and leave the others alone. Its word
 
 [Zaku](zaku/handoff.md) (T-51, working title, Aegis's offensive partner) is a concept and not in 1.0: sketches only.
 
+**The T-51 suits should become one family whose pieces mix** (owner, 2027-01-02), after 1.0: [`t51-parts.md`](t51-parts.md).
+
 **Phase 2 (Aegis, Kaiju, Mercury) ships as an update to PAX** (owner, 2026-12-31). Aegis and Kaiju stay in `PAX.esp`, also in 1.0: not placed, recipes hidden (`PAXShowSingleSets`), and nothing has to move. Mercury is worked on in the MO2 mod `PAX2` and goes into PAX for phase 2; its ids change then, so pieces in a save are lost.
 
 The [Nuka-World sentry](nuka-sentry/notes.md) is paused and not in 1.0.
