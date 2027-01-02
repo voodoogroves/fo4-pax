@@ -14,10 +14,10 @@
 | Right leg | Calibrated Shocks: carry more | Pads on the thigh and shin |
 
 **Material:** Bomb Squad Finish: **vanilla's Explosive Shielding on every piece,** 2% off explosions each, 12% for six (owner, 2027-01-01; was +1 Endurance). The Dense leg it replaces gave 50%; 8% a piece was offered and turned down.
-**Numbers:** all starting guesses. Lining C, and E on the legs, since most damage to power armor, blasts above all, lands there (owner, 2026-12-31): 820 damage and 630 energy resistance in all. Frag at 40% health. Blanket every 5 s, lasts 8 s. Sight 7000 units (about 100 m), at most 40 things lit, nearest 21 m first, looks again every 2 s.
+**Numbers:** all starting guesses. Lining D on every piece, +60 each (owner, 2027-01-01; C, and E on the legs, before): 860 damage and 670 energy resistance in all (worked out). Frag at 40% health. Blanket every 5 s, lasts 8 s. Sight 7000 units (about 100 m), at most 40 things lit, nearest 21 m first, looks again every 2 s.
 **The fuse is 1.5 s (proposed):** the blast hurts the wearer too, and the Stimpak needs a head start. A bare frag cost 150 of 295 health in a vault suit and about 50 in power armor (both played, with Dense's half not counted); six shielded pieces take 12% off it.
 **Lit up:** armed mines, trap bombs, gas, oxygen and fuel tanks, cars: 99 records from the base game and Nuka-World.
-**Recipes:** the T-45 piece, its lining and the mods' vanilla recipes, cloth and leather for the pads (proposed), springs for the reload, and 3 fragmentation grenades for the left leg. **Perks (owner, 2027-01-01):** Armorer 1 and Medic 2 on the torso (level 18, not the Medic Pump's Science 4, level 41); Gun Nut 2 and Armorer 1 on the left arm (13); Demolition Expert 2 and Armorer 2 on the right arm and left leg (13); Science 2 on the right leg and helmet (17).
+**Recipes:** the T-45 piece, its lining and the mods' vanilla recipes, cloth and leather for the pads (proposed), springs for the reload, and 3 fragmentation grenades for the left leg. **Perks (owner, 2027-01-01):** Armorer 2, Lining D's own, on every piece, plus: Medic 2 on the torso (level 18, not the Medic Pump's Science 4, level 41); Gun Nut 2 on the left arm (13); Demolition Expert 2 on the right arm and left leg (13); Science 2 on the right leg and helmet (17).
 
 ## Gaps
 1. Not everything is played yet; the list below.

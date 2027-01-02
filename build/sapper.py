@@ -2,7 +2,7 @@
 """The Sapper T-45 set's records, for build_plugin.py: six craftable pieces, their locked mods and recipes (docs/sapper/sheet.md). Standard library.
 
 Each piece is a copy of a vanilla T-45 piece with our model (models/writesapper45.py: PAX\\Armor\\Sapper*.nif), the matching name ("T-45" reads the word in
-docs/sapper/text.md) and one default combination of mods, locked the usual way (build/kaiju.py): Lining C, E on the legs, one Misc mod or none, and the null material,
+docs/sapper/text.md) and one default combination of mods, locked the usual way (build/kaiju.py): Lining D, one Misc mod or none, and the null material,
 which materials.py swaps for his own.
   - torso: the T-45's own Medic Pump;
   - helmet: the hazard sight (papyrus/PAX/SapperSight.psc), which lights up everything in the list `hazards` makes;
@@ -22,11 +22,11 @@ import settext
 from build_plugin import CHEMLAB, GAME, PAX_CATEGORY, RELOAD_EFFECT, naming, record, sub, text, u32
 from cherrybomb import includes, mod_costs, vanilla
 from juggernaut import DENSE_COST
-from supert45 import LINING_A, LINING_C, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES as T45
+from supert45 import LINING_A, MISC_NULL, MOD_KEYWORDS, OMODS, PIECES as T45
 
 TEXT = settext.read_text("sapper")
 NAMING = 0x04000958
-LINING = {**LINING_C, "left leg": 0x182D19, "right leg": 0x182D19}      # Lining E on the legs: blasts mostly hit those (owner, 2026-12-31)
+LINING = {"torso": 0x182D16, "left arm": 0x182D12, "right arm": 0x182D12, "left leg": 0x182D13, "right leg": 0x182D13, "helmet": 0x182D11}      # Lining D on every piece (owner, 2027-01-01; C, and E on the legs, before)
 SIGHT_EFFECT, SIGHT_ENCH, HAZARDS = 0x040009F6, 0x040009F7, 0x040009F8
 BLANKET_PERK, BLANKET_EFFECT, BLANKET_SPELL = 0x040009FB, 0x040009FC, 0x040009FD      # the script asks for the spell by number
 DROP_EFFECT, DROP_ENCH, COVER_EFFECT, COVER_ENCH = 0x04000A06, 0x04000A07, 0x04000A02, 0x04000A03
@@ -53,9 +53,9 @@ PIECES = {
 
 
 # The perks, by what each piece does (owner, 2027-01-01: Gun Nut or Demolition Expert rather than Science where it fits): level 13 on the left arm (reload), and on the right
-# arm and left leg (explosions; Demolition Expert 2 is level 10, Armorer 2 is 13); 17 on the sight and the vanilla leg mod; the torso 18.
-SCIENCE_2, GUN_NUT_2, DEMOLITION_2, ARMORER_1, ARMORER_2 = 0x264DA, 0x4A0DB, 0x4C924, 0x4B254, 0x4B255
-PERKS = {"left arm": (GUN_NUT_2, ARMORER_1), "right arm": (DEMOLITION_2, ARMORER_2), "left leg": (DEMOLITION_2, ARMORER_2), "right leg": (SCIENCE_2, ARMORER_2), "helmet": (SCIENCE_2, ARMORER_1)}
+# arm and left leg (explosions; Demolition Expert 2 is level 10); Lining D's own Armorer 2, level 13, on every piece; 17 on the sight and the vanilla leg mod; the torso 18.
+SCIENCE_2, GUN_NUT_2, DEMOLITION_2, ARMORER_2 = 0x264DA, 0x4A0DB, 0x4C924, 0x4B255
+PERKS = {"left arm": (GUN_NUT_2, ARMORER_2), "right arm": (DEMOLITION_2, ARMORER_2), "left leg": (DEMOLITION_2, ARMORER_2), "right leg": (SCIENCE_2, ARMORER_2), "helmet": (SCIENCE_2, ARMORER_2)}
 
 
 def blanket():
@@ -152,7 +152,7 @@ def piece(vanilla_piece, vanilla_model, part):
     for item, n in extras:
         total[item] = total.get(item, 0) + n
     if part == "torso":
-        checks = sentry.perk_checks(perks, edid)           # Armorer 1 and Medic 2 (sentry.ADD_PERK), level 18
+        checks = sentry.perk_checks(perks, edid)           # Armorer 2, from the lining, and Medic 2 (sentry.ADD_PERK), level 18
     else:
         any_check = next(iter(perks.values()))
         checks = [any_check[:12] + struct.pack("<I", perk) + any_check[16:] for perk in PERKS[part]]
@@ -171,4 +171,4 @@ def groups():
     word = TEXT["general"]["word"]
     return worn() + sight() + blanket() + [
         ("OMOD", [m[0] for m in made]), ("ARMO", [m[1] for m in made]), ("COBJ", [m[2] for m in made]),
-        ("INNR", [naming(NAMING, "PAXSapperTorsoNaming", {"T-45": word, "T-45c": word, "T-45e": word}, mod_words=False)])]      # Lining C reads "T-45c", E "T-45e"
+        ("INNR", [naming(NAMING, "PAXSapperTorsoNaming", {"T-45": word, "T-45d": word}, mod_words=False)])]      # Lining D reads "T-45d"
