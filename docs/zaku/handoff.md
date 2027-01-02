@@ -3,6 +3,14 @@
 Phase: Concept (sketches only: nothing is built, installed or played)
 Updated: 2027-01-01. Not in 1.0. Aegis's offensive partner, on the T-51: one big gun that fires at designated targets. It should read as a tank. Gundam and Zaku suits are the inspiration, not something to copy. The name is a placeholder.
 
+**The name has to change before release (owner): we cannot use Zaku.** Not picked yet. Candidates (owner, 2027-01-01):
+
+- **Ballista:** the ancient siege weapon that threw one big shot a long way. Next to Aegis: the shield and the siege engine.
+- **Bellona:** the Roman goddess of war, against Pax, which means peace. Fits "War and Peace".
+- **Onager:** a Roman catapult named after a wild donkey, for its kick. The owner "also kinda" likes it.
+
+The game's own tank has no name to borrow: its record is `Tank01`, and wikis call it the main battle tank *(web)*. Files and folders stay `zaku` until a name is picked.
+
 ## The look (owner)
 
 - **Gun:** a missile launcher on the right, sitting low between the helmet and the shoulder pad, in a main ring with a slim triangular brace to a smaller second ring. No iron sights.
