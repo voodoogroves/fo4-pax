@@ -59,4 +59,4 @@ Give each piece its own space: helmet, each shoulder, back, chest, forearms. A p
 4. The cowl moved to Aegis's helmet.
 5. Pharos's diver helmet turning beside the gun.
 
-Not for 1.0: Cherry Bomb and Pharos do not change for this.
+**1.0 (owner):** "I don't think we'd change much at all", mostly making sure the glass dome fits. So Cherry Bomb and Pharos stay as they are, and the new parts are fitted round them. Proposed: nothing here holds up 1.0; if the dome does need a small change, before the release is the time to make it.
