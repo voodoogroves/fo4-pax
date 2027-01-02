@@ -22,10 +22,13 @@ Updated: 2027-01-01. Not in 1.0. Aegis's offensive partner, on the T-51: one big
 | Gun | Role | Ammo on the back |
 |---|---|---|
 | Missile launcher | first to build | missiles |
-| Railway rifle, long barrel | slow, big shot | spikes |
-| Laser, sniper barrel | not set | fusion cells |
-| Gauss rifle | not set | 2mm canisters |
-| Assault rifle, short barrel | faster firing | drum and belt |
+| Gauss rifle | one big shot | 2mm canisters |
+| Ion or solar cannon (instead of the laser) | one big shot | fusion cores |
+| Cryolator | freezes, 2 to 3 shots | cryo cells |
+| Railway rifle, long barrel | 3 to 5 slower shots | spikes |
+| *Maybe:* assault rifle, short barrel | a longer burst | drum and belt |
+
+The cannons and the cryolator were added 2027-01-01 and have not been drawn. Shots and ammo: [`abilities.md`](abilities.md), "The guns and what they cost".
 
 Only the missile launcher has been drawn on this back mount. The rest were drawn on the shoulder mount below.
 
@@ -47,11 +50,11 @@ Model units, standing pose, X to the wearer's right, Y forward, Z up. From mocku
 
 1. Does the suit still open and close with the pack on its back?
 2. Does the launcher block the view, or clip with the arms raised?
-3. What the pieces do in numbers, and what the legs do: [`abilities.md`](abilities.md).
+3. What the pieces do in numbers: [`abilities.md`](abilities.md). What each one does was settled 2027-01-01.
 
 ## Next
 
-1. **Settle the abilities** ([`abilities.md`](abilities.md), "To settle"), then write `sheet.md`. This needs only the docs, so it works from any machine.
+1. **Settle what is left** ([`abilities.md`](abilities.md), "To settle"), then write `sheet.md`. This needs only the docs, so it works from any machine.
 2. On the Deck: a looks-only test of the torso and the shield in game, to answer 1 and 2 above.
 
 Mockup scripts and pictures are on the owner's Deck only, git-ignored: `work/zaku/mockup_zaku18.py` (this design), `work/zaku/hold_shoulder/` (the shoulder mount), `work/renders/zaku/zaku_concept.png`.
