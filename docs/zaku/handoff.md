@@ -27,9 +27,8 @@ Updated: 2027-01-01. Not in 1.0. Aegis's offensive partner, on the T-51: one big
 | Cryolator | freezes, 2 to 3 shots | cryo cells |
 | Railway rifle, long barrel | 3 to 5 slower shots | spikes |
 | *Maybe:* assault rifle, short barrel | a longer burst | drum and belt |
-| *Maybe:* incinerator | 2 to 3 shots | fuel tank |
 
-The cannons, the cryolator and the incinerator were added 2027-01-01 and have not been drawn. Shots and ammo: [`abilities.md`](abilities.md), "The guns and what they cost".
+The cannons and the cryolator were added 2027-01-01 and have not been drawn. Shots and ammo: [`abilities.md`](abilities.md), "The guns and what they cost".
 
 Only the missile launcher has been drawn on this back mount. The rest were drawn on the shoulder mount below.
 

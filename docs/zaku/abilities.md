@@ -46,12 +46,12 @@ Which leg gets which job is open. These are the suit's own slots; the regular sl
 | Cryolator | 2 to 3 shots | 1 cell a shot | Rarity |
 | Railway rifle | 3 to 5 slower shots | 1 spike a shot | Weight in Survival |
 | *Maybe:* assault rifle | A longer burst | about 12 rounds | Only how many it uses |
-| *Maybe:* incinerator | 2 to 3 shots | about 25 fuel | Only how much it uses |
 
-- **Proposed: a block costs about one missile, 25 caps,** where price is the limit. Base prices *(web)*: fusion core 200, missile 25, 2mm and cryo cell 10, fusion cell 3, 5.56 2, spike and flamer fuel 1.
+- **Proposed: a block costs about one missile, 25 caps,** where price is the limit. Base prices *(web)*: fusion core 200, missile 25, 2mm and cryo cell 10, fusion cell 3, 5.56 2, spike 1.
 - **Ion or solar (owner):** they make more sense to look at than the laser, which was only there to check the size. The owner is not sold on fusion cells. The Ion Gun burns cores anyway *(web, [`../kaiju/notes.md`](../kaiju/notes.md))*; the solar cannon uses cells, but our script takes the ammo, so it can take a core. Either model needs its Creation Club pack.
 - **Cryolator (owner):** the only one that freezes. The normal one is a short spray, wrong for a gun that shoots far. Proposed: the crystallizing barrel, which should fire ice shots further *(not checked)*.
-- The two maybes are the assistant's sorting: their ammo is cheap. The owner named both as guns with a burst.
+- The assault rifle as a maybe is the assistant's sorting: its ammo is cheap. The owner named it as the one with the longer burst.
+- **The incinerator went to Aegis as a possibility (owner, 2027-01-01):** [`../juggernaut/mods.md`](../juggernaut/mods.md), "Ideas".
 
 ## What exists already
 
