@@ -22,7 +22,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - **Slots as on the PAX 2 suits (owner):** the effect above is locked, the regular slot is the player's. AP back while standing still, as planned for Aegis and Mercury, starts in the right leg's regular slot (proposed).
 - **How strong (owner):** taking an enemy out of the fight is about half of making one switch sides; paralyzing is strong too. So Command, Incite and Lock Joint hit one enemy and cost AP; the others may hit a group (proposed).
 - **Needs Chemist and Intimidation (owner),** unlike the other suits. The crafting screen shows two perks at most, so they replace Armorer and Science. Proposed: Chemist on the rod and its barrels, Intimidation (rank 2, where Incite starts) on the crown, mask and cloak.
-- **The rod has all the effects; Berserk and Command are the most useful,** as the suit has neither (owner). Seven barrels: Berserk, Command, Pax, Yellow Belly, Lock Joint, Mind Cloud, Endangerol. The trail below gives five, so Mind Cloud and Endangerol need a place. Command needs our own dart; Berserk's strength of 10 may be a level cap ([`lookups.md`](lookups.md), 1).
+- **The rod has all the effects; Berserk and Command are the most useful,** as the suit has neither (owner). Seven barrels: Berserk, Command, Pax, Yellow Belly, Lock Joint, Mind Cloud, Endangerol. All seven have a place on the trail since 2027-01-01 ("Each step matches a piece of the suit"). Command needs our own dart; Berserk's strength of 10 may be a level cap ([`lookups.md`](lookups.md), 1).
 - **AP:** a block costs none (`fActionPointsBlockBase` is 0, read). A plain bash probably costs none, not checked. Ours can (Aegis: about 15). A gun cannot block, so with the rod out the left arm does nothing.
 - **Overlap, accepted for now:** fear on a kill is also Pack Pouncer's helmet.
 - **Dropped:** everyone turning on one enemy you pick (owner). Left off the suit: Incite, because Intimidation already gives it (owner), and Command (proposed; the same perk's rank 3).
@@ -126,6 +126,7 @@ The partner of the black goat ([`../whisperer/black-goat.md`](../whisperer/black
 - **The muzzle (owner):** two long spikes and two short, arranged like a crown, with wire around the barrel. It is the Sign. Teeth, horns, antlers or nails (the spikes, resized).
   - Proposed: the long pair below the barrel and the short pair above, slightly wider, so the view is clear when you aim; all leaning out a little. A scrap of yellow cloth under the wire.
 - **The stock (owner):** antler or bone. Proposed: one family each, antler on the stock and teeth along the barrel, nails for a crude first version.
+- **The wrap (owner): yellow cloth, the way snipers wrap a rifle.** Proposed: tight, uneven strips around the barrel behind the spikes and the thin part of the stock, one short stiff tail. It is part of the model and does not move. It hides the syringer and the joins. Leave the loading place, the sights and the glass bare. The first step is only a wrapped plain stock. Pax: "Wrapped the grip. It was cold."
 
 **Two ways to load (owner); the first is the lean, not settled:**
 
@@ -222,6 +223,25 @@ Nothing is modeled or tested. Looks and grip only; what it does is above.
 
 ## A recipe at every step (owner's idea; the table is proposed, agreed 2026-12-31)
 **Pax was looking into syringers and got sucked into the King (owner).** Each stop gives something useful, and something better left alone.
+
+### Each step matches a piece of the suit (owner's idea, 2027-01-01)
+**The suit's effects line up with the new darts. A step whose effect is a duplicate, or blank, takes an advanced dart that has no match, or a syringer upgrade. The bash arm's step is also the one that puts the spiked muzzle on (owner).** The order below is proposed. It wins over the older table under it.
+
+| Stop | Dart you learn | Syringer upgrade | The King | The piece it hints at |
+|---|---|---|---|---|
+| HalluciGen | **Berserk** (no match on the suit) | None: no gun yet | Nothing yet | None |
+| Medford Memorial | **Pax** | The syringer itself, then the yellow wrap | A strange patient file | Left arm: block, Pacify |
+| Parsons Asylum | **Yellow Belly** | The antler stock | The mask | Helmet: kill, Fear |
+| Dunwich Borers | **Lock Joint** | **The spiked muzzle** | The crown | Right arm: bash, Stagger and maybe Lock Joint |
+| Nahant Chapel | **Mind Cloud,** then **Command** (no match) | None | The cloak | Torso: low health, Mind Cloud. Left leg: Poise, which repeats Pacify, so it takes Command |
+| Lonely Chapel | **Endangerol,** before you go in | None | The Sign, then the throne | Right leg: stand still, Hold Court |
+
+- Seven darts, six pieces, each used once. Each dart does by hand what the suit later does by itself.
+- Crown and muzzle come from the same strange metal at Dunwich (proposed).
+- Command stays at Nahant, because it is what makes Pax quit.
+- **Open:** Berserk is one of the two most useful darts and comes first. Proposed: HalluciGen gives a crude one that does not work on tougher enemies, and a better one comes later.
+
+**The older table (barrels and colors):**
 
 | Stop | Useful: a barrel for the rod | Crazy: the King |
 |---|---|---|
