@@ -229,17 +229,20 @@ Nothing is modeled or tested. Looks and grip only; what it does is above.
 
 | Stop | Dart you learn | Syringer upgrade | The King | The piece it hints at |
 |---|---|---|---|---|
-| HalluciGen | **Berserk** (no match on the suit) | None: no gun yet | Nothing yet | None |
+| HalluciGen | **Endangerol** | None: no gun yet | Nothing yet | Right leg: stand still, Hold Court |
 | Medford Memorial | **Pax** | The syringer itself, then the yellow wrap | A strange patient file | Left arm: block, Pacify |
 | Parsons Asylum | **Yellow Belly** | The antler stock | The mask | Helmet: kill, Fear |
 | Dunwich Borers | **Lock Joint** | **The spiked muzzle** | The crown | Right arm: bash, Stagger and maybe Lock Joint |
 | Nahant Chapel | **Mind Cloud,** then **Command** (no match) | None | The cloak | Torso: low health, Mind Cloud. Left leg: Poise, which repeats Pacify, so it takes Command |
-| Lonely Chapel | **Endangerol,** before you go in | None | The Sign, then the throne | Right leg: stand still, Hold Court |
+| Lonely Chapel | **Berserk** (no match on the suit), before you go in | None | The Sign, then the throne | None |
 
 - Seven darts, six pieces, each used once. Each dart does by hand what the suit later does by itself.
 - Crown and muzzle come from the same strange metal at Dunwich (proposed).
 - Command stays at Nahant, because it is what makes Pax quit.
-- **Open:** Berserk is one of the two most useful darts and comes first. Proposed: HalluciGen gives a crude one that does not work on tougher enemies, and a better one comes later.
+- **Berserk is last and Endangerol first (owner, 2027-01-01).** His reasons: two things cause berserk, HalluciGen and Fever Blossom; the chapel is near Nuka-World, where you can farm the blossoms; and the darts would likely be 1/1, read as one ingredient for one dart.
+  - Proposed: either one makes the dart, HalluciGen gas or a Fever Blossom. To check: that the gas is an item you can carry, and how one dart can take either (two recipes, most likely).
+  - Proposed story: HalluciGen's reports show the frenzy as the failure. At the chapel, the last recipe is that same failure, made on purpose. Pax never got that far; the recipe is Castaigne's.
+  - Endangerol is Pax's first try, and wrong: it makes people easier to hurt. Pax (proposed words): "Opposite of the point. Start over."
 
 **The older table (barrels and colors):**
 
