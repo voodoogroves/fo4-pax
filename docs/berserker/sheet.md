@@ -1,7 +1,7 @@
 # Berserker: build sheet
 
 **Job:** they come to you, and you hit back harder. Every melee kill pulls the rest onto you.
-**Frame:** T-60. **State:** new layout built, not played; legs changed 2026-12-31 (owner); locked. **Look:** Wasteland sentry war plates, spikes, horned crest, red lamp.
+**Frame:** T-60. **State:** new layout built, not played; legs changed again 2027-01-01 (owner); locked. **Look:** Wasteland sentry war plates, spikes, horned crest, red lamp.
 
 | Piece | The one thing it does | From |
 |---|---|---|
@@ -9,10 +9,12 @@
 | Torso | **Reactive Plates:** half of melee damage goes back to the attacker | The T-60 torso's own vanilla mod; built, not played |
 | Left arm | Optimized Bracers | Its own slot; no change |
 | Right arm | Optimized Bracers | Its own slot; no change |
-| Left leg | Optimized Servos: sprinting costs less AP, 20% a leg | The T-60 leg's own vanilla mod (owner, 2026-12-31; was Kinetic Dynamo) |
-| Right leg | Optimized Servos | The same (was Pneumatic) |
+| Left leg | **Bloodlust:** a melee kill gives back 30 AP, no cooldown | Our script (owner, 2027-01-01; was Optimized Servos) |
+| Right leg | **Spikes:** 10% of melee damage goes back to the attacker; with the torso, 60% | Welded Rebar's effect at its vanilla size (owner, 2027-01-01; was Optimized Servos) |
 
 **Numbers:** Lining F, the same as Bulwark. The two differ by what they do, not by their armor.
+
+**Recipes (owner, 2027-01-01):** Armorer 4 (Lining F's own, level 39) on every piece, with Big Leagues 3 on the helmet and Blacksmith 3 on the rest. Only Strength is needed; before, Science and Intimidation asked for Intelligence 6 and Charisma 10. He is one of the late suits.
 
 **Material:** Military: +1 Strength, needs all six pieces on.
 
@@ -39,7 +41,8 @@ None in the code: the new layout is **built 2026-12-24 and read back from the pl
 The new layout, all in the one check session ([`../play-session.md`](../play-session.md)):
 
 - [ ] War cry works with another torso on
-- [ ] Both legs new: sprinting costs clearly less AP, more with both than with one (`tgm` off)
+- [ ] Left leg: a melee kill gives 30 AP at once, once a kill; a gun kill gives none
+- [ ] Right leg: a melee attacker gets hurt with the leg alone, and more with the torso too
 - [ ] Reactive Plates hurt a melee attacker
 - [ ] Dense is gone: `player.hasperk 00245B04` reads 0 in the full suit
 - [ ] Recipes craft again: the torso's and both legs' change

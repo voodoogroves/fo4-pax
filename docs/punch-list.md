@@ -18,7 +18,7 @@ One save that never wore older pieces, everything crafted new, test messages on.
 
 **Changed or never played**
 - [ ] **B1. Bulwark,** after the 2026-12-31 moves: Guardian from the left arm, also with another suit's torso; Medic Pump from the torso; Dense on the left leg; harder to stagger with the right leg. Guardian heals a companion and a settler, not enemies, and nothing happens out of combat. (sheet)
-- [ ] **B2. Berserker:** sprinting costs less AP with the legs; war cry with another torso on; Reactive Plates hurt a melee attacker. His whole layout is unplayed. (sheet)
+- [ ] **B2. Berserker:** a melee kill gives AP back (left leg); attackers get hurt by the right leg alone; war cry with another torso on; Reactive Plates hurt a melee attacker. His whole layout is unplayed. (sheet)
 - [ ] **B3. Big Brother:** the disguise starts with all six on in any order, stops when one comes off, drops after a hit, and survives a save and reload. His whole layout is unplayed, and the helmet's script is new. (sheet)
 - [ ] **B4. Trainings:** Blast Drill and Stability Compensators do something; Crushing Blows and Servo Control break nothing; Looming Presence takes two dividends; the Nuka mixer works with Fine Manipulation.
 
@@ -49,7 +49,7 @@ One save that never wore older pieces, everything crafted new, test messages on.
 
 ## D. Release, after A to C
 
-- [ ] **D1. Test messages off** in the six scripts that still show them: `SentryGuardian`, `SuperDisguise`, `PharosFlash`, `PharosBeacon`, `SapperDrop`, `SapperBlanket`. Then the final full build.
+- [ ] **D1. Test messages off** in the six scripts that still show them: `SentryGuardian`, `SuperDisguise`, `PharosFlash`, `PharosBeacon`, `SapperDrop`, `SapperBlanket`, and `BerserkerLust` (new 2027-01-01). Then the final full build.
 - [ ] **D2. Packaging script, for Nexus:** archives, readme and zip. PAX has none; Regalia's `build/package.py` is the start.
 - [ ] **D3. Test the zip itself:** installed by itself on a clean profile with a new save, no test mods: find a tape, craft a piece, wear it, save, reload.
 - [ ] **D4. Page, requirements** (all DLC, and the Creation Club bundle or at least the Handmade Shotgun; check Nexus's rule on Creation Club models inside a mod's own files before uploading) **and what it changes in the game,** from `compatibility.md`.

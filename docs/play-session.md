@@ -53,7 +53,7 @@ Each suit's session adds its lines here. Its sheet's own play checklist counts t
 | All | Effects work without the set's torso (except Big Brother's disguise) | |
 | All nine | The material's effect (each [sheet](suits.md)'s Material line), and no paint offered at the workbench | |
 | Bulwark | The play checklist in its [sheet](sentry/sheet.md); four pieces changed 2026-12-31, craft them anew | |
-| Berserker | The play checklist in its [sheet](berserker/sheet.md); both legs changed 2026-12-31, craft them anew | |
+| Berserker | The play checklist in its [sheet](berserker/sheet.md); both legs changed 2027-01-01, craft them anew | |
 | Big Brother | The play checklist in its [sheet](super/sheet.md) | |
 | Pack Pouncer | The play checklist in its [sheet](bearowl/sheet.md); the leap and the sputter are done | |
 | Black Goat | The play checklist in its [sheet](whisperer/sheet.md); the cooldowns after a relaunch | |

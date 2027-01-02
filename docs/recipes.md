@@ -33,12 +33,12 @@ Written by `build/recipes.py` from the built plugin; do not edit it here. Every 
 
 | Piece | Perks | Level | Stat | Materials |
 |---|---|---|---|---|
-| Torso | Science 1, Armorer 4 | 39 | Intelligence 6, Strength 3 | 1 T-60 Chest Piece, 27 Aluminum, 7 Asbestos, 10 Ceramic, 6 Circuitry, 2 Copper, 26 Adhesive, 17 Nuclear Material, 5 Rubber, 2 Screw, 1 Fury, 3 Cloth |
-| Left arm | Blacksmith 1, Armorer 4 | 39 | Strength 4, Strength 3 | 1 T-60 Left Arm, 19 Aluminum, 11 Ceramic, 5 Circuitry, 4 Copper, 17 Adhesive, 7 Rubber, 7 Steel, 3 Screw, 2 Nuclear Material |
-| Right arm | Blacksmith 1, Armorer 4 | 39 | Strength 4, Strength 3 | 1 T-60 Right Arm, 19 Aluminum, 11 Ceramic, 5 Circuitry, 7 Copper, 17 Adhesive, 9 Rubber, 8 Steel, 4 Screw, 2 Nuclear Material |
-| Left leg | Science 3, Armorer 4 | 39 | Intelligence 6, Strength 3 | 1 T-60 Left Leg, 20 Aluminum, 8 Ceramic, 5 Circuitry, 2 Copper, 9 Fiberglass, 16 Adhesive, 4 Rubber, 5 Spring, 4 Steel, 2 Screw, 2 Nuclear Material |
-| Right leg | Science 3, Armorer 4 | 39 | Intelligence 6, Strength 3 | 1 T-60 Right Leg, 20 Aluminum, 8 Ceramic, 5 Circuitry, 2 Copper, 9 Fiberglass, 16 Adhesive, 4 Rubber, 5 Spring, 5 Steel, 2 Screw, 2 Nuclear Material |
-| Helmet | Armorer 4, Intimidation 1 | 39 | Strength 3, Charisma 10 | 1 T-60 Helm, 16 Aluminum, 1 Bone, 8 Ceramic, 6 Circuitry, 1 Copper, 1 Fiber Optics, 15 Adhesive, 5 Rubber, 4 Steel, 1 Psycho, 2 Nuclear Material |
+| Torso | Blacksmith 3, Armorer 4 | 39 | Strength 4, Strength 3 | 1 T-60 Chest Piece, 27 Aluminum, 7 Asbestos, 10 Ceramic, 6 Circuitry, 2 Copper, 26 Adhesive, 17 Nuclear Material, 5 Rubber, 2 Screw, 1 Fury, 3 Cloth |
+| Left arm | Blacksmith 3, Armorer 4 | 39 | Strength 4, Strength 3 | 1 T-60 Left Arm, 19 Aluminum, 11 Ceramic, 5 Circuitry, 4 Copper, 17 Adhesive, 7 Rubber, 7 Steel, 3 Screw, 2 Nuclear Material |
+| Right arm | Blacksmith 3, Armorer 4 | 39 | Strength 4, Strength 3 | 1 T-60 Right Arm, 19 Aluminum, 11 Ceramic, 5 Circuitry, 7 Copper, 17 Adhesive, 9 Rubber, 8 Steel, 4 Screw, 2 Nuclear Material |
+| Left leg | Blacksmith 3, Armorer 4 | 39 | Strength 4, Strength 3 | 1 T-60 Left Leg, 15 Aluminum, 8 Ceramic, 5 Circuitry, 2 Copper, 11 Adhesive, 4 Rubber, 4 Steel, 2 Screw, 2 Nuclear Material |
+| Right leg | Blacksmith 3, Armorer 4 | 39 | Strength 4, Strength 3 | 1 T-60 Right Leg, 17 Aluminum, 8 Ceramic, 5 Circuitry, 2 Copper, 14 Adhesive, 4 Rubber, 11 Steel, 2 Screw, 2 Nuclear Material |
+| Helmet | Big Leagues 3, Armorer 4 | 39 | Strength 2, Strength 3 | 1 T-60 Helm, 16 Aluminum, 1 Bone, 8 Ceramic, 6 Circuitry, 1 Copper, 1 Fiber Optics, 15 Adhesive, 5 Rubber, 4 Steel, 1 Psycho, 2 Nuclear Material |
 
 ## Big Brother
 
