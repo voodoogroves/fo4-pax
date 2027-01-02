@@ -10,7 +10,7 @@ Updated: 2027-01-01. Not in 1.0. Aegis's offensive partner, on the T-51: one big
 - **Back:** one housing over both tanks, sunk into them, as close to the body as it goes and leaning with them. Six missiles stand in a magazine on the left. It must never block the valve that opens the suit.
 - **Helmet:** the T-51's own, with its normal eyes for now (a red slit eye is paused). The headlamp moves to the left, away from the gun.
 - **Shoulders:** stock, and free to change later.
-- **Arms:** a super mutant Heavy Gauntlet shield on each, in dark worn metal.
+- **Arms:** a super mutant Heavy Gauntlet shield on the left, in dark worn metal; the right stays stock, free for the weapon. Two shields were drawn too; the owner left the choice open and the assistant picked one.
 - **Shins:** the tank side pods from Aegis's arms.
 
 ## Rules so far
@@ -41,19 +41,17 @@ Model units, standing pose, X to the wearer's right, Y forward, Z up. From mocku
 - **Tanks:** they lean 14.6 degrees forward. The frame has tanks of its own under the armor's, so the housing can hide them but not replace them. The gimbal arm clears them by 0.6.
 - **Helmet:** of the T-45, T-51 and T-60, the T-51 needs the least room to turn. Checked at up to 80 degrees each way, which is a guess at what the game does.
 - **Shoulder pads:** 0.6 from the pack at the tightest, swung up to 50 degrees.
-- **Shields:** `models/placeshield.py` with `--arm pa_t51_larm.nif --slide -4.5 --tilt -12 --roll -40 --out 10.8 --mounts`, mirrored for the right arm. The right one is 6.1 from the weapon grip; on a super mutant it is 7.8.
+- **Shields:** `models/placeshield.py` with `--arm pa_t51_larm.nif --slide 0 --tilt -12 --roll -40 --out 5.0 --mounts` for the left. If the right arm ever gets one, use `--slide -4.5 --out 10.8` and mirror it: 6.1 from the weapon grip, against 7.8 on a super mutant and 2.9 in the lower place.
 
 ## Not known yet
 
 1. Does the suit still open and close with the pack on its back?
-2. Does the right shield show in first person, or cut into large weapons?
-3. Does the launcher block the view, or clip with the arms raised?
-4. How targets are designated, and what the gun does in numbers. Kaiju's shoulder guns are the nearest thing we have.
-5. What the other five pieces do.
+2. Does the launcher block the view, or clip with the arms raised?
+3. What the pieces do in numbers, and what the legs do: [`abilities.md`](abilities.md).
 
 ## Next
 
-1. Settle how targets are marked and what each piece does, then write `sheet.md`.
-2. A looks-only test of the torso and both shields in game, to answer 1 to 3.
+1. **Settle the abilities** ([`abilities.md`](abilities.md), "To settle"), then write `sheet.md`. This needs only the docs, so it works from any machine.
+2. On the Deck: a looks-only test of the torso and the shield in game, to answer 1 and 2 above.
 
-Mockup scripts and pictures are on the owner's Deck only, git-ignored: `work/zaku/mockup_zaku17.py` (this design), `work/zaku/hold_shoulder/` (the shoulder mount), `work/renders/zaku/zaku_concept.png`.
+Mockup scripts and pictures are on the owner's Deck only, git-ignored: `work/zaku/mockup_zaku18.py` (this design), `work/zaku/hold_shoulder/` (the shoulder mount), `work/renders/zaku/zaku_concept.png`.
