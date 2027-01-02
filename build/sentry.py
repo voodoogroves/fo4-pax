@@ -5,13 +5,13 @@ locked mods and recipes. Standard library. What each piece does: docs/sentry/she
 Each piece is a copy of a vanilla T-60 piece with our model (models/writesentry.py: PAX\\Armor\\Sentry*.nif), the matching name
 ("T-60" reads "Bulwark") and a default combination of vanilla mods, locked the Cherry Bomb way (build/cherrybomb.py `piece`):
   - the Misc slot holds a power armor mod where the piece has one (torso the T-60's own Medic Pump; right arm Optimized Bracers), else the null one (`SLOT`);
-  - our own effects sit on the worn enchantment (`WORN`): helmet block taunt, left arm Guardian, right leg the stagger reduction build/berserker.py makes;
-  - Lining F replaces the lining (`LINING_F`, our copies in `LINING_OWN`; the left leg's also carries vanilla's Dense, `with_dense`); the material is
+  - our own effects sit on the worn enchantment (`WORN`): helmet block taunt, left arm Guardian, left leg Potential Energy (`potential`, no script), right leg the stagger reduction build/berserker.py makes;
+  - Lining F replaces the lining (`LINING_F`, our copies in `LINING_OWN`); the material is
     the plain null one;
   - every "ma_" keyword but T-60 and Material is stripped, so the workbench offers nothing to swap but paint (which materials.py then takes away).
 Nothing is tethered to the torso (dropped by the owner, 2026-12-24).
-Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, and `EXTRAS`.
-Ids `0x04000990` to `0x040009B2` and `0x04000A6B` to `0x04000A71`, never reused. Retired: `0x040009B1` (the resistance spell), `0x04000A60` to
+Recipes sit on the PAX tab and use up the matching T-60 piece, the vanilla recipes of its Misc mod and Lining F, and `EXTRAS`; the perks are `PERK` and Armorer 4.
+Ids `0x04000990` to `0x040009B2` `0x04000A6B` to `0x04000A71`, `0x04000AA1` and `0x04000AA2`, never reused. Retired: `0x040009B1` (the resistance spell), `0x04000A60` to
 `0x04000A62` (the tether's marker keyword and two enchantments), `0x04000A6D` to `0x04000A6F` (the shield's perk, effect and enchantment).
 `0x04000A6B` and `0x04000A6C`, Kinetic Dynamo and Medic Pump on a leg (`CLONES`), are on no new piece since 2026-12-31 but stay in the plugin: legs already crafted hold them.
 """
@@ -51,14 +51,14 @@ PIECES = ((0x00140C42, 0x00055F8B, (0x04000990, 0x04000991, 0x04000992, 0x040009
 # Lining F in place of the lining (vanilla T-60 ids): arm, leg, torso, helmet.
 LINING_F = {"PAXSentryArmLeft": 0x18209D, "PAXSentryArmRight": 0x18209D, "PAXSentryLegLeft": 0x18209E, "PAXSentryLegRight": 0x18209E,
             "PAXSentryTorso": 0x1820A1, "PAXSentryHelm": 0x18209C}
-# Our own copies of Lining F, plain but for the left leg's Dense. They used to carry Dense, Braced, Pneumatic and Padded; the ids stay because pieces already crafted hold them.
+# Our own copies of Lining F, all plain. They used to carry Dense, Braced, Pneumatic and Padded; the ids stay because pieces already crafted hold them.
 LINING_OWN = {"PAXSentryTorso": 0x040009AA, "PAXSentryArmLeft": 0x040009AB, "PAXSentryLegLeft": 0x040009AC,
               "PAXSentryLegRight": 0x040009AD, "PAXSentryHelm": 0x040009A9}
 # Braced on a shield arm, as vanilla has it: Big Brother's only, since Bulwark's holds Guardian (owner, 2026-12-31). From 2026-12-24: both effect entries of the regular-armor mod, its enchantment (25) and its own
 # ArmorBlockPercent (15), so ours matches theirs. In game the stat reads 15 (2026-12-24). The keyword between them only names the item; left out.
 BRACED = 0x1833A0                                                 # mod_armor_Universal_Lining_LimbArm_BetterBlocking
 BRACED_COST = 0x194093                                            # its light metal armor version, the one with a recipe
-DENSE, DENSE_COST, STAGGER_COST = 0x245B14, 0x245B10, 0x245AE7      # the regular armor's Dense for a torso; the light metal versions of Dense and Pneumatic, the ones with a recipe
+STAGGER_COST, KINETIC_COST = 0x245AE7, 0x1D0257             # Pneumatic's light metal version, the one with a recipe; PA_T60_Leg_Misc_APRegen, Kinetic Servos: what Potential Energy costs
 STAGGER_ENCH = 0x04000A65                                         # the stagger reduction that adds to the training's: build/berserker.py makes it (own_pneumatic)
 HEADLAMP_VANILLA = 0x19B652                                       # PA_T60_Helmet_Headlamp_Bright: the bright lamp (owner, 2026-12-19); plain is 0x1507B4
 HEADLAMP = 0x040009B2        # our copy of that mod with the T-60 bright lamp's own model (vanilla points the T-60 mod at the T-45 lamp, which lit 90 degrees off in third person)
@@ -74,10 +74,10 @@ MEDIC_TORSO = 0x18103F                                    # PA_T60_Torso_Misc_Me
 SLOT = {"PAXSentryTorso": MEDIC_TORSO, "PAXSentryArmLeft": MISC_NULL, "PAXSentryHelm": MISC_NULL,
         "PAXSentryLegLeft": MISC_NULL, "PAXSentryLegRight": MISC_NULL,
         "PAXSentryArmRight": 0x1CFE4A}                    # PA_T60_Arm_Misc_Optimized: Optimized Bracers (cheaper power attacks)
-# Recipe (owner, 2026-12-19 and 2026-12-24): the T-60 piece, the vanilla recipes of its Misc mod, Lining F and (legs, `PRICED`) Dense or Pneumatic, extra steel on the shield arm, and one
+# Recipe (owner, 2026-12-19 and 2026-12-24): the T-60 piece, the vanilla recipes of its Misc mod, Lining F and (legs, `PRICED`) Kinetic Servos or Pneumatic, extra steel on the shield arm, and one
 # Blood Pack on the helmet for the taunt.
 STEEL, BLOOD_PACK = 0x0001FABD, 0x00052409        # c_Steel, Bloodpack
-PRICED = {"PAXSentryLegLeft": DENSE_COST, "PAXSentryLegRight": STAGGER_COST}
+PRICED = {"PAXSentryLegLeft": KINETIC_COST, "PAXSentryLegRight": STAGGER_COST}
 EXTRAS = {"PAXSentryArmLeft": ((STEEL, 10),), "PAXSentryHelm": ((BLOOD_PACK, 1),)}
 # Extra plating is HP only (owner 2026-12-18): +50% of base + Lining F health, nothing on DR or ER. Torso 440+300, limbs 110+75.
 EXTRA_HP = {"PAXSentryTorso": 370, "PAXSentryArmLeft": 93, "PAXSentryArmRight": 93, "PAXSentryLegLeft": 93, "PAXSentryLegRight": 93, "PAXSentryHelm": 93}
@@ -88,7 +88,15 @@ TAUNT_EFFECT, TAUNT_ENCH = 0x040009AF, 0x040009B0
 GUARDIAN_EFFECT, GUARDIAN_ENCH = 0x04000A70, 0x04000A71
 MEDIC_EFFECT, MEDIC_ENCH = 0x001C67F4, 0x0007C716              # PA_MedicPumpEffect, EnchPA_MedicPump: a constant effect that can carry a script
 WORN_ENIT = 0x00245BDE                                         # the vanilla worn enchantment whose settings ours copy
-WORN = {"PAXSentryHelm": TAUNT_ENCH, "PAXSentryArmLeft": GUARDIAN_ENCH, "PAXSentryLegRight": STAGGER_ENCH}
+# The left leg's Potential Energy (owner, 2027-01-01): 1 AP a second while you stand still. Our copy of the effect with which the vanilla power armor Stealth Boy takes AP,
+# turned round to give it, under that spell's own "not moving" condition. It adds AP directly, so it does not wait for ordinary recovery. Planned for Aegis's and Mercury's legs too.
+POTENTIAL_EFFECT, POTENTIAL_ENCH, AP_A_SECOND = 0x04000AA1, 0x04000AA2, 1.0
+AP_DRAIN, DETRIMENTAL, ACTION_POINTS, IS_MOVING = 0x0003E060, 0x4, 0x2D5, 25      # DisDamageActionPoints
+WORN = {"PAXSentryHelm": TAUNT_ENCH, "PAXSentryArmLeft": GUARDIAN_ENCH, "PAXSentryLegLeft": POTENTIAL_ENCH, "PAXSentryLegRight": STAGGER_ENCH}
+# The perks (owner, 2027-01-01): what each piece is about, in place of Science and the helmet's Intimidation. Armorer 4 is Lining F's own and keeps every piece at level 39.
+MEDIC_2, MEDIC_3, BLACKSMITH_3, TOUGHNESS_3, ARMORER_4 = 0x6FA1C, 0x6FA1D, 0x264D8, 0x4A0AF, 0x1797EA
+PERK = {"PAXSentryTorso": MEDIC_3, "PAXSentryArmLeft": MEDIC_2, "PAXSentryArmRight": BLACKSMITH_3,
+        "PAXSentryLegLeft": TOUGHNESS_3, "PAXSentryLegRight": TOUGHNESS_3, "PAXSentryHelm": TOUGHNESS_3}
 
 
 def worn_enchantment(formid, edid, name, effect):
@@ -113,14 +121,19 @@ def with_braced(data):
     return bytes(data)
 
 
-def with_dense(data):
-    """A lining's mod data with Dense's two effect entries added at the end (as juggernaut.dense_lining)."""
-    borrowed = dict(vanilla("OMOD", DENSE))["DATA"][-48:]
-    if [struct.unpack_from("<I", borrowed, at)[0] for at in (12, 36)] != [0x245B03, 0x245B02]:
-        raise SystemExit("FAIL: the vanilla Dense mod is not as expected")
-    data = bytearray(data + borrowed)
-    struct.pack_into("<I", data, 4, struct.unpack_from("<I", data, 4)[0] + 2)
-    return bytes(data)
+def potential():
+    """Potential Energy: its effect and the left leg's worn enchantment."""
+    data = bytearray(dict(vanilla("MGEF", AP_DRAIN))["DATA"])
+    flags = struct.unpack_from("<I", data, 0)[0]
+    if not flags & DETRIMENTAL or struct.unpack_from("<I", data, 64)[0] != 0 or struct.unpack_from("<I", data, 68)[0] != ACTION_POINTS:
+        raise SystemExit("FAIL: the vanilla AP drain is not as expected")
+    struct.pack_into("<I", data, 0, flags & ~DETRIMENTAL)
+    name = "Potential Energy"
+    effect = record("MGEF", POTENTIAL_EFFECT, b"".join([text("EDID", "PAXPotentialEnergyEffect"), text("FULL", name), sub("DATA", bytes(data)), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    still = struct.pack("<B3xfH2xIIIIi", 0, 0.0, IS_MOVING, 0, 0, 0, 0, -1)
+    return effect, record("ENCH", POTENTIAL_ENCH, b"".join([
+        text("EDID", "PAXPotentialEnergyEnch"), sub("OBND", bytes(12)), text("FULL", name), sub("ENIT", dict(vanilla("ENCH", WORN_ENIT))["ENIT"]),
+        u32("EFID", POTENTIAL_EFFECT), sub("EFIT", struct.pack("<fII", AP_A_SECOND, 0, 0)), sub("CTDA", still)]))
 
 
 def moved_mod(misc):
@@ -136,14 +149,10 @@ def keyword(edid):
     return next(f for _, f, r in esp.records(str(GAME), {"KYWD"}) if dict(r).get("EDID", b"").rstrip(b"\0").decode() == edid)
 
 
-INTIMIDATION_1 = 0x001D02B5
+NO_SCIENCE = {"PAXKaijuArmLeft", "PAXKaijuArmRight", "PAXSapperTorso"}     # the station lists two perks at most (owner, 2026-12-19): these drop their lining's Science
 
 
-NO_SCIENCE = {"PAXSentryArmLeft", "PAXSentryArmRight", "PAXSentryHelm", "PAXBerserkerArmRight", "PAXBerserkerArmLeft", "PAXBerserkerHelm", "PAXKaijuArmLeft", "PAXKaijuArmRight", "PAXSapperTorso"}     # the station lists two perks at most (owner, 2026-12-19): the arms drop Lining F's Science 1
-
-
-MEDIC_2 = 0x6FA1C                                          # Medic02: Sapper's torso asks for it instead of the Medic Pump's Science! 4 (owner, 2026-12-31)
-ADD_PERK = {"PAXBerserkerHelm": INTIMIDATION_1, "PAXSentryHelm": INTIMIDATION_1, "PAXSapperTorso": MEDIC_2}      # a perk asked for besides the mods' own: the two taunting helmets want Intimidation 1
+ADD_PERK = {"PAXSapperTorso": MEDIC_2}                     # a perk asked for besides the mods' own: Sapper's torso, instead of the Medic Pump's Science! 4 (owner, 2026-12-31)
 
 
 def perk_checks(perks, edid):
@@ -186,7 +195,7 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
         mods.append(record("OMOD", lining, b"".join(
             text("EDID", "PAXSentryLining%X" % (lining & 0xFFF)) if t == "EDID" else text("FULL", words["lining name"]) if t == "FULL"
             else text("DESC", words["lining description"]) if t == "DESC"
-            else sub("DATA", with_dense(d)) if t == "DATA" and edid == "PAXSentryLegLeft" else sub(t, d) for t, d in vanilla("OMOD", LINING_F[edid]))))
+            else sub(t, d) for t, d in vanilla("OMOD", LINING_F[edid]))))
     misc = SLOT[edid]
     included = [OMOD_ID, lining, misc, MATERIAL_NULL] + ([HEADLAMP] if edid == "PAXSentryHelm" else [])   # the lamp is its own mod: without it the light works and nothing shows
     combination = (struct.pack("<II", len(included), 0) + bytes(4) + struct.pack("<hBBH", -1, 1, 0, 0)
@@ -218,12 +227,15 @@ def piece(vanilla_piece, model_mod, ids, edid, name, model, desc):
     total, perks = mod_costs({misc, LINING_F[edid]} | ({PRICED[edid]} if edid in PRICED else set()))
     for item, n in EXTRAS.get(edid, ()):
         total[item] = total.get(item, 0) + n
+    if ARMORER_4 not in perks:
+        raise SystemExit("FAIL: %s's lining no longer asks for Armorer 4" % edid)
+    check = perks[ARMORER_4]
     parts = [(vanilla_piece, 1)] + sorted(total.items())
     cobj = record("COBJ", COBJ_ID, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),
         text("DESC", TEXT["general"]["recipe"]),
         u32("CNAM", ARMO_ID), u32("BNAM", CHEMLAB), u32("FNAM", PAX_CATEGORY), u32("INTV", 1)]
-        + [sub("CTDA", d) for d in perk_checks(perks, edid)]))
+        + [sub("CTDA", d) for d in (check[:12] + struct.pack("<I", PERK[edid]) + check[16:], check)]))
     return mods, armo, cobj, naming(INNR_ID, edid + "Naming", {"T-60": TEXT["general"]["word"], "T-60f": TEXT["general"]["word"]}, mod_words=False)   # Lining F reads "T-60f"
 
 
@@ -232,5 +244,6 @@ def groups():
     made = [piece(*p) for p in PIECES]
     taunt, taunt_ench = scripted(TAUNT_EFFECT, TAUNT_ENCH, "PAXSentryTaunt", "PAX:SentryTaunt", "Bulwark")
     guardian, guardian_ench = scripted(GUARDIAN_EFFECT, GUARDIAN_ENCH, "PAXSentryGuardian", "PAX:SentryGuardian", "Guardian")
-    return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("MGEF", [taunt, guardian]),
-            ("ENCH", [taunt_ench, guardian_ench]), ("COBJ", [m[2] for m in made]), ("OMOD", [o for m in made for o in m[0]] + [moved_mod(m) for m in CLONES])]
+    energy, energy_ench = potential()
+    return [("INNR", [m[3] for m in made]), ("ARMO", [m[1] for m in made]), ("MGEF", [taunt, guardian, energy]),
+            ("ENCH", [taunt_ench, guardian_ench, energy_ench]), ("COBJ", [m[2] for m in made]), ("OMOD", [o for m in made for o in m[0]] + [moved_mod(m) for m in CLONES])]

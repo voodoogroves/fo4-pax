@@ -2,7 +2,7 @@
 
 2026-12-31. The one list of what is left before release, **besides the text pass and the pictures**. Tick things here. Where a line says "sheet", the exact steps are in that suit's `sheet.md` checklist; console setup is in [`play-session.md`](play-session.md).
 
-Already played and working is not listed: Sapper's torso and right arm, Pharos's abilities, Black Goat's puncher layout, Scrappy's guns and arms, Pouncer's bleed, fear and jet, Cherry Bomb's launchers, the tapes, Pax's Place, and five of the nine trainings (the other four are in B4).
+Already played and working is not listed: Sapper's right arm, Pharos's reload, marking and material, Black Goat's first puncher layout, Scrappy's guns and arms, Pouncer's bleed, fear and jet, Cherry Bomb's launchers, the tapes, Pax's Place, and five of the nine trainings (the other four are in B4).
 
 ## A. Work at the desk (assistant, no game)
 
@@ -17,18 +17,18 @@ Already played and working is not listed: Sapper's torso and right arm, Pharos's
 One save that never wore older pieces, everything crafted new, test messages on. Most important first.
 
 **Changed or never played**
-- [ ] **B1. Bulwark,** after the 2026-12-31 moves: Guardian from the left arm, also with another suit's torso; Medic Pump from the torso; Dense on the left leg; harder to stagger with the right leg. Guardian heals a companion and a settler, not enemies, and nothing happens out of combat. (sheet)
-- [ ] **B2. Berserker:** sprinting costs less AP with the legs; war cry with another torso on; Reactive Plates hurt a melee attacker. His whole layout is unplayed. (sheet)
+- [ ] **B1. Bulwark,** after the 2026-12-31 moves and the 2027-01-01 left leg: Guardian from the left arm, also with another suit's torso; Medic Pump from the torso; AP back while standing still from the left leg; explosions hurt a little less with every piece; harder to stagger with the right leg. Guardian heals a companion and a settler, not enemies, and nothing happens out of combat. (sheet)
+- [ ] **B2. Berserker:** a melee kill gives AP back (left leg); attackers get hurt by the right leg alone; war cry with another torso on; Reactive Plates hurt a melee attacker. His whole layout is unplayed. (sheet)
 - [ ] **B3. Big Brother:** the disguise starts with all six on in any order, stops when one comes off, drops after a hit, and survives a save and reload. His whole layout is unplayed, and the helmet's script is new. (sheet)
 - [ ] **B4. Trainings:** Blast Drill and Stability Compensators do something; Crushing Blows and Servo Control break nothing; Looming Presence takes two dividends; the Nuka mixer works with Fine Manipulation.
 
 **Loose ends on suits already played**
 - [ ] **B5. Pack Pouncer:** the landing blast (fun, or better than punching?), no fall damage, settlers stay friendly, save and reload. (sheet)
-- [ ] **B6. Sapper:** the look while moving, reload on a launcher, the sight and the lamp. (sheet)
-- [ ] **B7. Cherry Bomb:** no shot with the torso off or from another drink; companion and settlers unhurt. His sheet also says "Weapon away: a drink, no shot", but since 2026-12-25 the weapon should not matter: check that it fires. (sheet)
-- [ ] **B8. Black Goat:** madness on enemies over level 50, and after quitting and relaunching; friends stay calm. (sheet)
+- [ ] **B6. Sapper:** the 2027-01-01 split: Stimpak from the torso at 50%, frag from the left leg at 40%, explosions hurt less with every piece; the look while moving, reload on a launcher, the sight and the lamp. (sheet)
+- [ ] **B7. Cherry Bomb:** sprinting costs clearly less AP with both arms (new 2027-01-01); no rads from a Nuka Cherry with the helmet on (new); no shot with the torso off or from another drink; companion and settlers unhurt. His sheet also says "Weapon away: a drink, no shot", but since 2026-12-25 the weapon should not matter: check that it fires. (sheet)
+- [ ] **B8. Black Goat:** the 2027-01-01 layout: bleed from the left leg, both arms hit harder, madness from the right leg, also with another torso; madness on enemies over level 50, and after quitting and relaunching; friends stay calm. (sheet)
 - [ ] **B9. Scrappy:** one shell left gives one blast; carry weight on each leg; traffic light and toy car clear the head. (sheet)
-- [ ] **B10. Pharos:** does the anchor cut into the foot when walking; reload at 15%.
+- [ ] **B10. Pharos:** the 2027-01-01 split: Stimpak from the torso at 50%, flash from the helmet at 30%, Hold Steady from the right leg; does the anchor cut into the foot when walking; reload at 15%.
 
 **Every suit, while wearing it**
 - [ ] **B11.** All six recipes craft; the material bonus works; the workbench offers nothing to swap; first-person arms look right; the headlamp works; frame rate is fine on the Deck.
@@ -49,7 +49,7 @@ One save that never wore older pieces, everything crafted new, test messages on.
 
 ## D. Release, after A to C
 
-- [ ] **D1. Test messages off** in the six scripts that still show them: `SentryGuardian`, `SuperDisguise`, `PharosFlash`, `PharosBeacon`, `SapperDrop`, `SapperBlanket`. Then the final full build.
+- [ ] **D1. Test messages off** in the six scripts that still show them: `SentryGuardian`, `SuperDisguise`, `PharosFlash`, `PharosBeacon`, `SapperDrop`, `SapperBlanket`, and `BerserkerLust` (new 2027-01-01). Then the final full build.
 - [ ] **D2. Packaging script, for Nexus:** archives, readme and zip. PAX has none; Regalia's `build/package.py` is the start.
 - [ ] **D3. Test the zip itself:** installed by itself on a clean profile with a new save, no test mods: find a tape, craft a piece, wear it, save, reload.
 - [ ] **D4. Page, requirements** (all DLC, and the Creation Club bundle or at least the Handmade Shotgun; check Nexus's rule on Creation Club models inside a mod's own files before uploading) **and what it changes in the game,** from `compatibility.md`.

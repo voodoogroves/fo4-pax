@@ -1,7 +1,7 @@
 # Berserker: handoff
 
 Phase: Prototype
-Updated: 2026-12-31. No active branch (PR #222). Optimized Servos on both legs (owner), in place of Kinetic Dynamo and Pneumatic.
+Updated: 2027-01-01. Branch `feature/balance-pass`: **Bloodlust on the left leg, Spikes on the right, Blacksmith 3 and Big Leagues 3 in the recipes; built, not played.** Craft both legs anew. Bloodlust watches for OnDying, as Pack Pouncer's fear; the war cry still waits for OnKill, which was about 3 seconds late there: if it feels slow in play, give it the same.
 
 - **State:** the new layout in [`sheet.md`](sheet.md) is built and read back from the plugin (2026-12-24), installed, **not played**. The tether is out. Models and look did not change.
 - **Files:** `build/berserker.py`, `models/writeberserker.py`, `papyrus/PAX/BerserkerRoar.psc`; quick build `build/berserker-quick.sh`
@@ -17,7 +17,6 @@ Updated: 2026-12-31. No active branch (PR #222). Optimized Servos on both legs (
 ## Know first
 - **Craft new pieces on a clean save.** Pieces from the old build may keep old effects: a torso crafted before 2026-12-28 still has Welded Rebar.
 - Our copy of Pneumatic is still made in `build/berserker.py` (`own_pneumatic`), for the right legs of Bulwark, Aegis and Kaiju.
-- Both legs' recipes ask for Science 3 and Armorer 4, as vanilla does for the servos. Not crafted yet.
 - Backup of the plugin before this: `work/backups/PAX-before-berserker-new-layout.esp`.
 - Check the effects by their perks: `player.hasperk 00245B04` (Dense) and `player.hasperk 00245AFE` (vanilla's Pneumatic) should both read 0 now.
 - Test on a save that never wore an older build of the pieces: a perk from the old Dense leg stayed stuck in one save, and `removeperk` did not clear it.

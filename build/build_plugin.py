@@ -187,6 +187,11 @@ SLOT = {"Scrappy Raider Left Leg": SHOCKS, "Scrappy Raider Right Leg": SHOCKS}
 # The torso is its two shotguns and nothing else (owner, 2026-12-30); 0x04000A7E, Optimized Bracers' effect, is retired.
 HIDDEN = {"Scrappy Raider Helmet": (BIOCOMM,), "Scrappy Raider Torso": ()}
 BUNDLE = {"Scrappy Raider Helmet": 0x04000A7B, "Scrappy Raider Torso": 0x04000A7F, "Scrappy Raider Brick Left Arm": 0x04000A91, "Scrappy Raider Bladed Right Arm": 0x04000A93}
+# The perks Scrappy's pieces ask for, so that he comes at level 13 to 17 (owner, 2027-01-01; none before): guns for the torso and arms, and the helmet's
+# BioCommMesh has its vanilla Science 2, without the Armorer 4 (level 39).
+GUN_NUT_2, ARMORER_1, ARMORER_2, SCIENCE_2 = 0x0004A0DB, 0x0004B254, 0x0004B255, 0x000264DA
+PERKS = {"Scrappy Raider Torso": (GUN_NUT_2, ARMORER_1), "Scrappy Raider Brick Left Arm": (GUN_NUT_2, ARMORER_1), "Scrappy Raider Bladed Right Arm": (GUN_NUT_2, ARMORER_1),
+         "Scrappy Raider Left Leg": (ARMORER_2,), "Scrappy Raider Right Leg": (ARMORER_2,), "Scrappy Raider Helmet": (SCIENCE_2,)}
 BUNDLE_EFFECT = {"Scrappy Raider Helmet": 0x040009D7}   # the effect that sets the mod's actor value
 # The gun arms (owner, 2026-12-30). Left: reload speed, the way Quick Hands gives it. Right: hip-fire spread, the way Steady Aim does, shotguns included.
 RELOAD_EFFECT, HIP_EFFECT, HIP_PERK = 0x04000A92, 0x04000A94, 0x04000A95
@@ -290,7 +295,8 @@ def crafted_leg(ids, piece, vanilla_mod, model, edids, name, junk, stats, kept_m
     recipe = record("COBJ", own_recipe, b"".join([
         text("EDID", edids[2]), sub("FVPA", b"".join(struct.pack("<2I", *c) for c in cost.items())),
         text("DESC", warning or RECIPE_WARNING), u32("CNAM", own),
-        u32("BNAM", CHEMLAB), u32("FNAM", category), u32("INTV", 1)]))
+        u32("BNAM", CHEMLAB), u32("FNAM", category), u32("INTV", 1)]
+        + [sub("CTDA", struct.pack("<B3xfHH4Ii", 0, 1.0, 448, 0, perk, 0, 2, 0x14, -1)) for perk in PERKS.get(name, ())]))      # HasPerk, asked of the player, as the vanilla recipes do
     return omod, armo, recipe
 # A special ingredient is something you would go out and get on purpose (owner, 2026-12-27). Any other junk a piece wears is paid for in what it breaks
 # down into, so no junk needs a recipe of its own. Scrappy's three (0x04000870 to 0x04000872) are gone; those ids are retired.

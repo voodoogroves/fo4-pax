@@ -32,15 +32,15 @@ abilities: Optimized Bracers.
 
 ## left leg
 name: Berserker Left Leg
-description: A T-60 left leg in a sentry bot's war plate, with spikes up the shin. Optimized Servos: sprinting costs less AP, so go to them.
-abilities: Optimized Servos: sprinting costs less AP.
+description: A T-60 left leg in a sentry bot's war plate, with spikes up the shin. Bloodlust: kill something in melee and you get Action Points back, so go find the next one.
+abilities: Bloodlust: a melee kill gives back 30 AP.
 lining name: Lining F
 lining description: Lining F armor.
 
 ## right leg
 name: Berserker Right Leg
-description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin. Optimized Servos: sprinting costs less AP.
-abilities: Optimized Servos: sprinting costs less AP.
+description: A T-60 right leg in a sentry bot's war plate, with spikes up the shin. Hit you up close, and they get hurt too.
+abilities: Spikes: 10% of melee damage goes back to the attacker, on top of Reactive Plates.
 lining name: Lining F
 lining description: Lining F armor.
 

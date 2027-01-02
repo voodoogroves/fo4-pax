@@ -42,7 +42,7 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 | Piece | What happens |
 |---|---|
 | Big Brother's three +1 Strength limbs | Allowed, not tethered |
-| Cherry Bomb's Kinetic Servos (arms) and Optimized Servos (helmet) | Allowed, not tethered: odd placement is what makes it itself |
+| Cherry Bomb's Optimized Servos (arms; until 2027-01-01 Kinetic Servos there, and Optimized on the helmet) | Allowed, not tethered: odd placement is what makes it itself |
 | Scrappy Raider's Optimized Bracers (torso) | Allowed: the shotguns are not strong enough alone (owner) |
 | Dark Whisperer's stealth on every piece | Allowed, the exception in guideline 2 |
 
@@ -57,10 +57,10 @@ A mod on the slot the game made it for needs no home slot (Optimized Bracers on 
 
 | Suit | Helmet | Torso | Left arm | Right arm | Left leg | Right leg |
 |---|---|---|---|---|---|---|
-| **Bulwark** (moved 2026-12-31, owner) | Block taunt | Medic Pump | Guardian: a block in combat heals allies nearby a little | Optimized Bracers | Dense | Stacking stagger reduction |
+| **Bulwark** (moved 2026-12-31, owner) | Block taunt | Medic Pump | Guardian: a block in combat heals allies nearby a little | Optimized Bracers | Potential Energy: AP back while standing still (2027-01-01) | Stacking stagger reduction |
 | **Berserker** | War cry, +10% melee damage for 10 s | Reactive Plates (was Welded Rebar until 2026-12-28, owner) | Optimized Bracers | Optimized Bracers | Optimized Servos (owner, 2026-12-31) | Optimized Servos |
 | **Big Brother** | Disguise (needs all six) | Motion-Assist Servos (+2 Strength) | Braced | +1 Strength | +1 Strength | +1 Strength |
-| **Cherry Bomb** | Optimized Servos | Nuka Cherry launcher | Kinetic Servos | Kinetic Servos | Overdrive Servos | Overdrive Servos |
+| **Cherry Bomb** | Rad Scrubbers (owner, 2027-01-01) | Nuka Cherry launcher | Optimized Servos (owner, 2027-01-01) | Optimized Servos | Overdrive Servos | Overdrive Servos |
 | **Pack Pouncer** | Bite: punches bleed | Leap: 3x jump height | Hydraulic Bracers | Hydraulic Bracers | Explosive Vent | Explosive Vent |
 | **Dark Whisperer** (stealth on every piece) | Gets into heads: a kill makes enemies nearby flee, +10 to the chance to pacify | The way out: frenzy pulse on a block or gun bash; under 20% health, time slows and you take half damage | Stealth only | Stealth only | Sleek | Sleek |
 | **Scrappy Raider** | BioCommMesh (chems last 50% longer), headlamp | Shotguns on a block or gun bash, Optimized Bracers | Hydraulic Bracers | Hydraulic Bracers | Calibrated Shocks | Calibrated Shocks |
@@ -110,7 +110,7 @@ Read from the built plugin. The owner would rather no suit did what a training d
 | Training | Suits that do the same | What happens |
 |---|---|---|
 | Stability Compensators | Bulwark, Aegis, Kaiju | Meant to stack (owner) |
-| Blast Drill | Bulwark, Sapper, Aegis and Kaiju have Dense (half blast damage) | Should multiply: 37.5% of the damage gets through with both. Worked out, not played |
+| Blast Drill | Aegis and Kaiju have Dense (half blast damage) until their next layout is built | Should multiply: 37.5% of the damage gets through with both. Worked out, not played |
 | Crushing Blows | Kaiju's left arm ignores the same 10% | Open; Kaiju is not confirmed for 1.0 |
 | Servo Control, Fire Suppression | None | Fine |
 | Looming Presence | None. Dark Whisperer's +10 is for Intimidation with a gun, not speech | Fine |

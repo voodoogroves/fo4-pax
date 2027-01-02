@@ -16,8 +16,8 @@ material: Photovoltaic coating: AP comes back faster in sunlight, more with ever
 
 ## torso
 name: Pharos Torso
-description: A lighthouse on your back and lamps on your chest. When a hit leaves you badly hurt it uses a Stimpak, and the lamp flashes and staggers enemies around you.
-abilities: A hit under 40% health uses a Stimpak, and a flash staggers enemies within 5 m. No Stimpak, no flash. Replaces the Medic Pump.
+description: A lighthouse on your back and lamps on your chest. When a hit leaves you hurt, it uses a Stimpak for you.
+abilities: Medic Pump: a hit under 50% health uses a Stimpak.
 
 ## left arm
 name: Pharos Left Arm
@@ -36,10 +36,10 @@ abilities: Calibrated Shocks: carry more.
 
 ## right leg
 name: Pharos Right Leg
-description: Comes with its own rope, anchor and buoy. Increases carry weight.
-abilities: Calibrated Shocks: carry more.
+description: Comes with its own rope, anchor and buoy. Hold steady: friends who stay near you are harder to hurt.
+abilities: Hold Steady: friendly people and animals within 14 m get +50 damage and +50 energy resistance. Not you.
 
 ## helmet
 name: Pharos Helmet
-description: A diver's helmet that keeps the beacon lit. Friends who stay in its light are harder to hurt.
-abilities: Beacon: friendly people and animals within 14 m get +50 damage and +50 energy resistance. Not you.
+description: A diver's helmet that keeps the beacon lit. When you are nearly down, the lighthouse flashes and staggers the enemies around you.
+abilities: Flash: falling under 30% health staggers enemies within 5 m.

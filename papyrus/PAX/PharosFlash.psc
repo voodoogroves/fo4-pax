@@ -1,27 +1,30 @@
 Scriptname PAX:PharosFlash extends ActiveMagicEffect
-{Pharos's torso: a hit that finds the wearer under Low health uses a Stimpak, and the lighthouse lamp flashes and staggers every enemy near. No Stimpak, no flash: they
-are the only limit (owner, 2026-12-30). It takes the place of the Medic Pump and works as vanilla's does (PA_MedicPumpScript): a hit starts it, and it does not
-look again until the Stimpak has had Pause seconds to work, or one bad moment would use up several.
-Runs while the torso is worn: an effect of its worn enchantment (build/pharos.py). The stagger is Aegis's (PAX:Countermeasures); the blast is only a look.}
+{Pharos's helmet (owner, 2027-01-01; the torso before, tied to a Stimpak): when the wearer falls under Low health, the lighthouse lamp flashes and staggers every
+enemy near. Once each time the health falls under the line: it has to rise over it again first. No cooldown beyond that, as Black Goat's madness (GoatBreath.psc).
+The torso's Medic Pump works at 50%, so this is for when that was not enough, or there is no Stimpak left.
+The flash comes from the lamp on the torso, or from the helmet when another torso is worn.
+Runs while the helmet is worn: an effect of its worn enchantment (build/pharos.py). The stagger is Aegis's (PAX:Countermeasures); the blast is only a look.}
 
 ; Settings (script constants: changing them needs only a recompile). 70 units are about a meter.
 bool Property Testing = true AutoReadOnly      ; messages, for the test
-float Property Low = 0.40 AutoReadOnly         ; the share of full health; Medic Pump's is 0.5, Emergency Protocols' 0.2
-float Property Pause = 5.0 AutoReadOnly        ; seconds, the Medic Pump's own
+float Property Low = 0.30 AutoReadOnly         ; the share of full health (owner: 25 or 30); Medic Pump's is 0.5, Emergency Protocols' 0.2
+float Property Look = 0.25 AutoReadOnly        ; seconds between looks at the health
 float Property Reach = 350.0 AutoReadOnly      ; the stagger: 5 meters all round (owner)
 float Property LampOut = -13.3 AutoReadOnly    ; the lamp's flame on the suit: to the right, forward and up (models/mockup_pharoslamp.py --lantern)
 float Property LampAhead = -15.4 AutoReadOnly
 float Property LampUp = 186.5 AutoReadOnly
-int Property PauseTimer = 1 AutoReadOnly
+float Property HeadUp = 140.0 AutoReadOnly      ; without the torso: about the helmet
+int Property LookTimer = 1 AutoReadOnly
 
 Actor wearer
 ActorValue health
-Potion stimpak
 Spell stagger
 Keyword noStagger
+Keyword torsoWorn
 Explosion burst
 ObjectReference point
 bool active
+bool ready
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()
@@ -29,22 +32,23 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	EndIf
 	wearer = akTarget
 	health = Game.GetHealthAV()
-	stimpak = Game.GetForm(0x00023736) as Potion
 	stagger = Game.GetFormFromFile(0x00000A27, "PAX.esp") as Spell                 ; PAXPharosStagger
 	burst = Game.GetFormFromFile(0x00000A24, "PAX.esp") as Explosion               ; PAXPharosFlashBlast
 	noStagger = Game.GetForm(0x001C5020) as Keyword                                ; those the game never staggers
+	torsoWorn = Game.GetFormFromFile(0x00000A4A, "PAX.esp") as Keyword             ; PAXPharosTorsoWorn
 	Form marker = Game.GetForm(0x0000003B)                                         ; XMarker, invisible
-	If !health || !stimpak || !stagger || !burst || !noStagger || !marker
+	If !health || !torsoWorn || !stagger || !burst || !noStagger || !marker
 		Debug.Notification("Pharos flash: something is missing")
 		Return
 	EndIf
+	ready = false                              ; put on while already low: nothing until the health has been up
 	active = true
 	point = wearer.PlaceAtMe(marker, 1, false, false)
 	If !active
 		RemovePoint()                          ; taken off while the point was being made
 		Return
 	EndIf
-	RegisterForHitEvent(wearer)
+	StartTimer(Look, LookTimer)
 	If Testing
 		Debug.Notification("Pharos flash ready")
 	EndIf
@@ -52,8 +56,7 @@ EndEvent
 
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	active = false
-	UnregisterForAllHitEvents()
-	CancelTimer(PauseTimer)
+	CancelTimer(LookTimer)
 	RemovePoint()
 EndEvent
 
@@ -66,23 +69,18 @@ Function RemovePoint()
 	EndIf
 EndFunction
 
-Event OnHit(ObjectReference akTarget, ObjectReference akAggressor, Form akSource, Projectile akProjectile, bool abPowerAttack, bool abSneakAttack, bool abBashAttack, bool abHitBlocked, string asMaterialName)
-	If !active
-		Return
-	EndIf
-	If !wearer.IsDead() && wearer.GetValuePercentage(health) < Low && wearer.GetItemCount(stimpak) > 0
-		StartTimer(Pause, PauseTimer)
-		wearer.EquipItem(stimpak, false, true)
-		Show()
-		Shake()
-	Else
-		RegisterForHitEvent(wearer)
-	EndIf
-EndEvent
-
 Event OnTimer(int aiTimerID)
-	If aiTimerID == PauseTimer && active
-		RegisterForHitEvent(wearer)
+	If aiTimerID == LookTimer && active
+		If wearer.GetValuePercentage(health) >= Low
+			ready = true
+		ElseIf ready && !wearer.IsDead()
+			ready = false
+			Show()
+			Shake()
+		EndIf
+		If active
+			StartTimer(Look, LookTimer)
+		EndIf
 	EndIf
 EndEvent
 
@@ -90,7 +88,11 @@ EndEvent
 Function Show()
 	float heading = wearer.GetAngleZ()
 	If point
-		point.MoveTo(wearer, LampOut * Math.Cos(heading) + LampAhead * Math.Sin(heading), LampAhead * Math.Cos(heading) - LampOut * Math.Sin(heading), LampUp, false)
+		If wearer.WornHasKeyword(torsoWorn)
+			point.MoveTo(wearer, LampOut * Math.Cos(heading) + LampAhead * Math.Sin(heading), LampAhead * Math.Cos(heading) - LampOut * Math.Sin(heading), LampUp, false)
+		Else
+			point.MoveTo(wearer, 0.0, 0.0, HeadUp, false)
+		EndIf
 	EndIf
 	If point
 		point.PlaceAtMe(burst, 1, false, false)
@@ -129,6 +131,6 @@ Function Shake()
 		i += 1
 	EndWhile
 	If Testing
-		Debug.Notification("Pharos flash: Stimpak used, " + caught.Length + " enemies caught")
+		Debug.Notification("Pharos flash: " + caught.Length + " enemies caught")
 	EndIf
 EndFunction

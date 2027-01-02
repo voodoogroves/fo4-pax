@@ -13,8 +13,8 @@ TA="$MESHES/meshes/actors/powerarmor/characterassets/mods"
 for pair in larm:LeftArm rarm:RightArm body:Torso; do
 	cp -f "$TA/pa_t60_${pair%%:*}_1st.nif" "$SN/Berserker${pair##*:}_1st.nif" 2>/dev/null || true
 done
-"$REPO/build/compile.sh" PAX:BerserkerRoar
-cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/BerserkerRoar.pex" "$MOD/Scripts/PAX/"
+"$REPO/build/compile.sh" PAX:BerserkerRoar PAX:BerserkerLust
+cp "${PAPYRUS_HOME:-$HOME/Games/papyrus}/out/PAX/"{BerserkerRoar,BerserkerLust}.pex "$MOD/Scripts/PAX/"
 rm -f "$MOD/PAX.esp"
 python3 -I "$REPO/build/build_plugin.py" "$MOD/PAX.esp"
 [ "${1:-}" = "--no-install" ] || "$REPO/build/install-mo2.sh"

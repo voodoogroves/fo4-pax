@@ -1,6 +1,6 @@
 # Scrappy Raider: build sheet
 
-**Job:** the first suit, a gun suit since 2026-12-30 (it was a puncher). Weak protection, a lot of health, and two shotgun blasts when you block or bash.
+**Job:** an early suit (level 13 to 17 since 2027-01-01, owner; the first suit before), a gun suit since 2026-12-30 (it was a puncher). Weak protection, a lot of health, and two shotgun blasts when you block or bash.
 **Frame:** Raider. **State:** second look built and installed 2026-12-30; played, and all its effects work; locked, paint too. **Look:** road signs, toys and kitchen junk welded on.
 
 | Piece | The one thing it does | From |
@@ -32,7 +32,7 @@ No tether: every piece works without the Scrappy torso.
 - **Gone (owner, 2026-12-24):** the left arm's punches that ignore 10% armor (now the Crushing Blows training).
 - **BioCommMesh replaced the bleed on the helmet** (owner, 2026-12-27). It works on top of the Chemist perk. Pack Pouncer still has the bleed.
 - **Names** carry no word from a built-in mod in front, as on the other reshaped suits (proposed). "Bladed" and "Brick" are gone from the arms too (owner, 2026-12-27).
-- **Recipes** follow the mods: the helmet now pays for BioCommMesh, the left arm for 18 shotgun shells, the right arm and torso for plain steel.
+- **Recipes** follow the mods: the helmet now pays for BioCommMesh, the left arm for 18 shotgun shells, the right arm and torso for plain steel. **Perks (owner, 2027-01-01):** Gun Nut 2 and Armorer 1 on the torso and arms (level 13), Armorer 2 on the legs (13; the vanilla mod's Science 2 would ask for Intelligence 6), Science 2 on the helmet (17; vanilla BioCommMesh also asks Armorer 4, level 39).
 
 ## Gaps
 The second look is **built 2026-12-30 and read back from the plugin.** What is left is proof in game.
@@ -61,6 +61,6 @@ The second look is **built 2026-12-30 and read back from the plugin.** What is l
 - [ ] "Done means" list in the production spec
 
 ## Open
-- Whether the recipes should ask for perks. None do today (proposed: leave it so, this is the first suit).
+- ~~Whether the recipes should ask for perks.~~ They do since 2027-01-01 (owner); see Recipes.
 
 Text: [`text.md`](text.md). Notes: [`../attachments/notes.md`](../attachments/notes.md).

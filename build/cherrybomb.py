@@ -3,8 +3,8 @@
 
 Each piece is a copy of a vanilla T-51 piece with our model (models/writecherrybomb.py, writebowl.py: PAX\\Armor\\CherryBomb*.nif),
 the matching name ("T-51" reads "Cherry Bomb") and a default combination of vanilla mods, made to be fixed:
-  - the Misc mod replaces the null placeholder: legs Overdrive Servos, arms Kinetic Servos and
-    helmet Optimized Servos (those two are copies of the leg mods' records with the part's target keywords, `CLONES`);
+  - the Misc mod replaces the null placeholder: legs Overdrive Servos, arms Optimized Servos
+    (a copy of the leg mod's record with the arms' target keywords, `CLONES`) and helmet Rad Scrubbers;
     the torso keeps the null one, and its launchers run from its worn enchantment (`launcher`, papyrus/PAX/CherryLauncher.psc);
   - Lining C replaces Lining A (+40 DR and +40 ER a piece);
   - every "ma_" keyword except T-51 and Material is removed from the piece, so the workbench offers no Misc, lining or
@@ -55,13 +55,14 @@ LINING = {0x77D9D: 0x179D35, 0x77D9C: 0x179D3E, 0x77D45: 0x179D38, 0x77D44: 0x17
 # The Misc mod of each piece. The leg mods have no arm or helmet version, but every Misc mod shares one attach point
 # (0x17DAA7) and differs in the target keywords (MNAM): our id: (vanilla mod to copy, vanilla mod whose target keywords
 # it takes, name, description).
-CLONES = {0x04000920: (0x1D0240, 0x17A5A6, "Kinetic Servos", "Increases Action Point refresh speed while moving."),
-          0x04000921: (0x17A5B8, 0x16B6E6, "Optimized Servos", "Reduces Action Point cost for sprinting.")}
+# Ids 0x04000920 (Kinetic Servos for the arms) and 0x04000921 (Optimized Servos for the helmet) are retired (owner, 2027-01-01).
+CLONES = {0x040009DD: (0x17A5B8, 0x17A5A6, "Optimized Servos", "Reduces Action Point cost for sprinting.")}
 SLOT = {"PAXCherryBombLegLeft": 0x1D024E, "PAXCherryBombLegRight": 0x1D024E,        # Overdrive Servos
-        "PAXCherryBombArmLeft": 0x04000920, "PAXCherryBombArmRight": 0x04000920,    # Kinetic Servos, arm copy
-        "PAXCherryBombHelmet": 0x04000921,                                          # Optimized Servos, helmet copy
+        "PAXCherryBombArmLeft": 0x040009DD, "PAXCherryBombArmRight": 0x040009DD,    # Optimized Servos, arm copy
+        "PAXCherryBombHelmet": 0x1CFEB2,                                            # Rad Scrubbers, the T-51 helmet's own; covers Nuka Cherry too
         "PAXCherryBombTorso": MISC_NULL}                                            # the launchers are its one thing
-COST = {"PAXCherryBombTorso": 0x1D0331}                   # the launchers cost what the Kinetic Dynamo they replaced did
+COST = {"PAXCherryBombTorso": 0x1D0331}                   # the launchers cost the materials of the Kinetic Dynamo they replaced,
+TORSO_SCIENCE = 0x000264DA                                # but ask Science 2, not its Science 4 (owner, 2027-01-01)
 # The torso's launchers: a script effect on its worn enchantment. Ids 0x04000A82 and 0x04000A83 (the drink as spells) are retired.
 LAUNCHER_EFFECT, LAUNCHER_ENCH = 0x04000A80, 0x04000A81
 # The launchers' weapon (the sentry's launcher), its projectile (the small missile of the sentry's cluster shell, slower so that it comes down sooner)
@@ -190,6 +191,9 @@ def piece(torso, model_mod, ids, edid, name, model, desc, addon=None, words=TEXT
     for item, n in EXTRAS[edid]:
         total[item] = total.get(item, 0) + n
     science = max((k for k in perks if k != ARMORER_1), default=None)
+    if edid == "PAXCherryBombTorso":            # the same check, for another perk
+        perks[TORSO_SCIENCE] = perks[science][:12] + struct.pack("<I", TORSO_SCIENCE) + perks[science][16:]
+        science = TORSO_SCIENCE
     parts = [(torso, 1)] + sorted(total.items())
     cobj = record("COBJ", COBJ_ID, b"".join([
         text("EDID", edid + "Recipe"), sub("FVPA", b"".join(struct.pack("<2I", *x) for x in parts)),

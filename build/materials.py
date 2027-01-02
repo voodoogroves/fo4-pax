@@ -20,8 +20,8 @@ from cherrybomb import mod_costs
 NULL, KEYWORD = 0x77D3B, 0x18DFCB                         # PA_Material_Null, ma_PA_Material
 PAINT_SLOT = 0x17DAA8                                     # ap_PowerArmor_Paint: a piece's model mod opens it
 SUNLIGHT, NIGHTFALL = 0x7C712, 0x04000B69                 # EnchPA_PhotovotaicCoating, and our copy that works at night
-# what a suit's copy has instead: {the vanilla number: ours}. Sapper's is the Strength paint's effect and the hidden value that counts its pieces, both for Endurance (sapper.py)
-SWAP = {"whisperer": {SUNLIGHT: NIGHTFALL}, "sapper": {0x238383: 0x04000A05, 0x23C9E2: 0x23C9E5}}
+# what a suit's copy has instead: {the vanilla number: ours}
+SWAP = {"whisperer": {SUNLIGHT: NIGHTFALL}}
 HOUR = 0x38                                               # GLOB GameHour
 SUITS = {  # docs folder: how its pieces' editor ids start, our mod, the vanilla paint
     "scrappy": ("PAXScrap", None, 0x1E2154),              # Titanium Plating, as health
@@ -29,9 +29,9 @@ SUITS = {  # docs folder: how its pieces' editor ids start, our mod, the vanilla
     "cherrybomb": ("PAXCherryBomb", 0x04000B62, 0x1B39B1),      # Hot Rod Flames
     "bearowl": ("PAXBearOwl", 0x04000B63, 0x1B39AF),      # Hot Rod Shark
     "whisperer": ("PAXWhisp", 0x04000B64, 0x203A16),      # Photovoltaic, made Nightfall
-    "sentry": ("PAXSentry", 0x04000B65, 0x23AB90),        # Minuteman
+    "sentry": ("PAXSentry", 0x04000B65, 0x1979AA),        # Explosive Shielding, the T-60's
     "berserker": ("PAXBerserker", 0x04000B66, 0x1979A8),  # Military
-    "sapper": ("PAXSapper", 0x04000B67, 0x1979A0),        # Military, the T-45's, made Endurance
+    "sapper": ("PAXSapper", 0x04000B67, 0x1979A2),        # Explosive Shielding, the T-45's
     "pharos": ("PAXPharos", 0x04000B68, 0x203A15),        # Photovoltaic
     "kaiju": ("PAXKaiju", 0x04000B6A, 0x1979A0),          # Military, the T-45's
 }

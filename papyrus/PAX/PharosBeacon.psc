@@ -1,7 +1,7 @@
 Scriptname PAX:PharosBeacon extends ActiveMagicEffect
-{Pharos's helmet, the beacon: everyone near the wearer who is not hostile gets more damage and energy resistance for as long as they stay near. Not the wearer.
+{Pharos's right leg, Hold Steady (the helmet's beacon until 2027-01-01): everyone near the wearer who is not hostile gets more damage and energy resistance for as long as they stay near. Not the wearer.
 Every Round seconds each friend in range gets the shelter spell (build/pharos.py), which lasts a little longer than a round, so it runs out soon after they leave
-or the helmet comes off. The old one is taken off first, so it never adds up. Runs while the helmet is worn in power armor: an effect of its worn enchantment.
+or the leg comes off. The old one is taken off first, so it never adds up. Runs while the leg is worn in power armor: an effect of its worn enchantment.
 Friends are found as in PAX:SentryGuardian.}
 
 bool Property Testing = true AutoReadOnly       ; messages, for the test
@@ -21,7 +21,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	wearer = akTarget
 	shelter = Game.GetFormFromFile(0x00000A47, "PAX.esp") as Spell      ; PAXPharosShelter
 	If !shelter
-		Debug.Notification("Pharos beacon: the spell is missing")
+		Debug.Notification("Hold Steady: the spell is missing")
 		Return
 	EndIf
 	active = true
@@ -63,7 +63,7 @@ Function Shine()
 		i += 1
 	EndWhile
 	If Testing && friends.Length != lastCount
-		Debug.Notification("Beacon: " + friends.Length + " friends in the light")
+		Debug.Notification("Hold Steady: " + friends.Length + " friends near")
 	EndIf
 	lastCount = friends.Length
 EndFunction
